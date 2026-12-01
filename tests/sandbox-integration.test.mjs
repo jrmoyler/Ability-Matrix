@@ -1,5 +1,5 @@
 // Guards the one-sandbox structure:
-//   - the five source packs are vendored into the sandbox byte-for-byte
+//   - the seven source packs are vendored into the sandbox byte-for-byte
 //   - every catalog entry and preset for a source pack matches that pack's own settings.js
 //   - every native sandbox ability has a catalog entry and preset
 //   - every castable is sorted into exactly one element
@@ -18,7 +18,9 @@ const hash = (value) => createHash('sha256').update(value).digest('hex');
 const baseline = json('tests/fixtures/original-inventory.json');
 const catalog = json('presets/catalog.json');
 const library = json('presets/library.json');
-const SOURCE_PACKS = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting'];
+const SOURCE_PACKS = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2'];
+/** The WebGPU packs added on top of the original 230 (ten shots each). */
+const SHOT_PACKS = ['vfx-shots', 'vfx-shots-2'];
 const NATIVE_PACKS = ['collective', 'matrix-new', 'atlas', 'codex'];
 
 function filesUnder(dir, skip = ['node_modules', 'dist', '.git']) {
@@ -62,9 +64,10 @@ test('every native sandbox ability is catalogued with a preset', async () => {
   }
 });
 
-test('the sandbox hosts 230 castable abilities with unique uids', () => {
+test('the sandbox hosts 250 castable abilities with unique uids', () => {
   const castable = catalog.abilities.filter((a) => a.status === 'live' && ['ability', 'summon', 'buff'].includes(a.kind));
-  assert.equal(castable.length, 230);
+  assert.equal(castable.length, 250);
+  for (const pack of SHOT_PACKS) assert.equal(castable.filter((a) => a.pack === pack).length, 10, pack);
   assert.equal(catalog.abilities.filter((a) => a.pack === 'codex').length, 152);
   assert.equal(new Set(catalog.abilities.map((a) => a.uid)).size, catalog.abilities.length);
   assert.equal(catalog.abilities.filter((a) => a.status === 'archived').length, 7);
@@ -84,7 +87,12 @@ test('every castable belongs to exactly one known element', async () => {
   // The catalog's element list is the display order, with live counts that add up.
   assert.deepEqual(catalog.elements.map((e) => e.id), ELEMENT_GROUPS.map((e) => e.id));
   assert.equal(catalog.elements.reduce((n, e) => n + e.count, 0), castable.length);
-  for (const e of catalog.elements) assert.equal(e.count, 10, `${e.id} has ${e.count}, expected 10`);
+  // The original 230 are ten to an element; the twenty VFX shots sit on top.
+  for (const e of catalog.elements) {
+    const original = castable.filter((a) => a.element === e.id && !SHOT_PACKS.includes(a.pack)).length;
+    assert.equal(original, 10, `${e.id} has ${original} originals, expected 10`);
+  }
+  assert.equal(castable.filter((a) => SHOT_PACKS.includes(a.pack)).length, 20);
 });
 
 test('codex abilities carry their element in their own meta, matching the map', async () => {

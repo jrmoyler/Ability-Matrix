@@ -12,6 +12,8 @@ const PACKS = {
   'linear-extended': { repo: 'achrefelouafi/LinearAbiltyCastingExtendedThreeJS', title: 'Linear Ability Casting Extended' },
   handcast: { repo: 'achrefelouafi/HandCastAbilityThreeJS', title: 'Hand Cast Ability' },
   casting: { repo: 'achrefelouafi/AbilityCastingThreeJS', title: 'Ability Casting (Elemental Sandbox)' },
+  'vfx-shots': { repo: 'achrefelouafi/VFXPlaygroundGen2ThreeJS', title: 'VFX Shots', renderer: 'webgpu' },
+  'vfx-shots-2': { repo: 'achrefelouafi/VFXPlayground2Gen2ThreeJS', title: 'VFX Shots 2', renderer: 'webgpu' },
   collective: { repo: 'collective-ai (new)', title: 'Collective Originals', native: true },
   'matrix-new': { repo: 'collective-ai (new)', title: 'Matrix New', native: true },
   atlas: { repo: 'collective-ai (new)', title: 'Ability Atlas', native: true },

@@ -1,6 +1,6 @@
 # Collective Ability Matrix
 
-**279 castable abilities** (274 abilities, 3 buffs, 2 summons) from 10 groups: the original 230, **sorted into 23 elements, ten each**, and 49 Matrix Expansion casts (every element has at least two), plus 11 character moves (walk, run and dash among them) and 7 archived effects, all in **one sandbox**: one scene, one character and one set of target dummies.
+**299 castable abilities** (294 abilities, 3 buffs, 2 summons) from 12 groups: the original 230, **sorted into 23 elements, ten each**, 49 Matrix Expansion casts (every element has at least two) and the 20 cinematic **VFX Shots** (WebGPU + TSL, sorted into the same elements on top of their ten), plus 11 character moves (walk, run and dash among them) and 7 archived effects, all in **one sandbox**: one scene, one character and one set of target dummies.
 
 Open the matrix, pick any ability, cast it, tune it, and copy its settings as a preset for your own Three.js games. Walk the caster around the arena while you do it.
 
@@ -38,11 +38,13 @@ An unstamped `sw.js` (a source checkout, `vite` dev) is a pass-through, so local
 | Linear Extended | vendored `linear-extended` engine | 10 | Includes the Cyber Serpent model |
 | Hand Cast | vendored `handcast` engine | 9 | Includes the drone, monowheel and phoenix rigs; the two summons are drivable |
 | Ability Casting | vendored `casting` engine | 9 | The shark, wolf, dragon, gyroscope, amethyst, tome and reliquary rigs, with ragdolls |
+| VFX Shots | vendored `vfx-shots` engine, on the WebGPU layer | 10 | Timed cinematic shots (Prism Cathedral, Mercury Hydra, Solar Lotus …) with the cathedral, whale, djinn and wraith GLBs. See [The WebGPU layer](#the-webgpu-layer-vfx-shots) |
+| VFX Shots 2 | vendored `vfx-shots-2` engine, on the WebGPU layer | 10 | Ink Kraken, Event Horizon, Tempest Crown, Paper Dragon, Thousand Blades …, all procedural |
 | Matrix Expansion | sandbox engine (native) | 49 | Live: casts with their own combat rules (echoes, inherited marks, recorded paths, deployed sentries) through the expansion combat adapter, including one next-wave cast per element. See [Matrix Expansion](#matrix-expansion--49) |
 
 ### How the source packs run inside it
 
-The five source repos each ship their own copy of the particle, decal, burst, aim and pooling systems, and those copies drifted apart. Their abilities are written against their own copies. So the sandbox does **not** port them; it runs each one verbatim:
+The seven source repos each ship their own copy of the particle, decal, burst, aim and pooling systems, and those copies drifted apart. Their abilities are written against their own copies. So the sandbox does **not** port them; it runs each one verbatim:
 
 - **Vendored code.** `packs/sandbox/src/vendor/<pack>/` is a byte-for-byte copy of `packs/<pack>/src`; the test suite checks this.
 - **Own systems.** Each pack keeps its own AbilityManager, ParticleEngine, DecalSystem, BurstSystem, AimController, settings and editor folders. They are hosted by `src/sandbox/createRuntime.js`.
@@ -51,12 +53,27 @@ The five source repos each ship their own copy of the particle, decal, burst, ai
 
 Every ability is addressed by uid: `<pack>/<id>`, for example `casting/dragon` or `atlas/stillpoint`.
 
+### The WebGPU layer (VFX Shots)
+
+The two VFX Shots repos ([VFXPlaygroundGen2ThreeJS](https://github.com/achrefelouafi/VFXPlaygroundGen2ThreeJS) and [VFXPlayground2Gen2ThreeJS](https://github.com/achrefelouafi/VFXPlayground2Gen2ThreeJS)) are written for `WebGPURenderer` and TSL node materials. The sandbox draws with `WebGLRenderer`, and neither renderer can draw the other's materials, so porting them would mean rewriting every shader. They are hosted verbatim on a second renderer instead (`src/sandbox/shots/`):
+
+- **One stacked canvas.** `GpuLayer.js` owns a `WebGPURenderer` (WebGL2 backend where WebGPU is missing; `?shotBackend=webgl` forces it) on a transparent canvas over the sandbox canvas. Its camera is the sandbox camera, copied after the rig and shake each frame, and it draws right after the sandbox frame (`App#renderLayers`).
+- **Same bodies, same floor.** The caster, every dummy and the floor are mirrored in as depth-only proxies that share their geometry and skeletons, so a shot passes behind a body (standing or ragdolled) and stays out of the floor. The packs' depth prepasses (hardware depth for VFX Shots, linear eye distance for VFX Shots 2) are drawn from the same proxies.
+- **Same light.** The sandbox sun, rim, ambient, hemisphere, fog and HDR are mirrored into the layer; the shots' own light pool lights the layer and borrows the sandbox pool, so the arena glows with the spell.
+- **Their dummies are ours.** A shot is choreographed round three named mannequins. `ShotDummies.js` gives those names to the three sandbox bodies nearest the shot's ring spots, draws the shot's statuses (chrome coat, frost, burn, veins, lightning, holo, drain, cracks, tint, rim, hit flash) on them as a skin (`StatusSkin.js`), freezes them in place on a full freeze, and throws every body in the circle on the shot's first lethal blow.
+- **Their rune ring.** Spells light the packs' inlaid rune circle through `ctx.runes`; `RuneDecal.js` lays the pack's own rune canvases under the shot.
+- **Their pipeline, minus their arena.** Depth prepass, scene, bloom and ACES are kept; the planar floor reflection, colour grade, vignette and screen distortion belong to their own arena and are left out. The layer is composited with premultiplied alpha, so solid meshes cover the sandbox and additive light adds to it.
+
+Every shot is a far cast on its own 5 m zone circle, as in the packs' caster mode. The pack's editor folders are its own spell panels (every key of the spell, grouped into shape, glow and colour). The packs' showcase camera, timeline scrubbing and capture harness stay in their own repos (`packs/vfx-shots`, `packs/vfx-shots-2`).
+
 ### Pack-only features
 
 Two features stay in their original packs and are not in the hosted sandbox:
 
 - **Hand-tracking cast** (Hand Cast and Ability Casting, `M`). It needs a webcam.
 - **Duel Hall burn** (Ability Casting, `` ` ``). It needs that pack's gothic hall scene.
+
+The VFX Shots packs' showcase mode and timeline scrubber (freeze, scrub and step a cast) are tools of their own pages and are not in the sandbox; every shot itself is.
 
 ## What's here
 
@@ -68,7 +85,8 @@ packs/sandbox/             the one sandbox (Vite app)
   src/assets/codex/        each pure-element cast's own geometry module (<Cast>Geometry.js) and RigKit.js, the toolkit they share
   src/config/elements.js   every castable's element
   src/sandbox/Locomotion.js walking, running, dashing
-  src/vendor/<pack>/       the five source packs, verbatim
+  src/sandbox/shots/       the WebGPU layer the two VFX Shots packs draw on
+  src/vendor/<pack>/       the seven source packs, verbatim
   src/vendor/runtimes/     how each pack is hosted (models, summons, buffs)
 packs/<pack>/              each source pack and the collective, still runnable on its own
 packs/atlas/               the asset-free Atlas prototype (presets/runtime.js)
@@ -223,7 +241,7 @@ Formations: **Ring** (the original scatter round the caster), **Line** (one rank
 
 Every castable has one element, set in `packs/sandbox/src/config/elements.js` and carried in the catalog as `element`. The matrix groups its spellbook by element by default; switch to **By pack** to see where each one came from. The keys each source pack uses on its own are in that pack's README.
 
-### Fire · 10
+### Fire · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -237,8 +255,9 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Meteor Swarm | `collective/swarm` | Collective Originals | zone | 2–16 | 3.6 |
 | Emberveil Lattice | `matrix-new/emberveil` | Matrix New | zone | 0–16 | 5.5 |
 | Solar Lash **new** | `codex/solarlash` | Elemental Codex | line | 2–20 |  |
+| Solar Lotus **WebGPU** | `vfx-shots/solar` | VFX Shots | zone | 0–14 | 5 |
 
-### Frost · 10
+### Frost · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -252,8 +271,9 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Rime Halo **new** | `codex/rimehalo` | Elemental Codex | zone | 2–18 | 4.6 |
 | Whiteout Needle **new** | `codex/whiteout` | Elemental Codex | line | 2–18 |  |
 | Glacier Calving **new** | `codex/calving` | Elemental Codex | zone | 2–18 | 5 |
+| Cryo Dendrite Nova **WebGPU** | `vfx-shots/cryo` | VFX Shots | zone | 0–14 | 5 |
 
-### Lightning · 10
+### Lightning · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -267,8 +287,9 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Arc Relay | `atlas/relay` | Ability Atlas | line | 3–18 |  |
 | Ball Lightning **new** | `codex/balllightning` | Elemental Codex | line | 2–20 |  |
 | Fulgur Cage **new** | `codex/fulgur` | Elemental Codex | zone | 2–18 | 4.4 |
+| Tempest Crown **WebGPU** | `vfx-shots-2/tempest` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
-### Water · 10
+### Water · 13
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -282,8 +303,11 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Glass Tide **new** | `codex/glasstide` | Elemental Codex | line | 2–18 |  |
 | Undertow Chains **new** | `codex/undertow` | Elemental Codex | zone | 2–18 | 4.8 |
 | Pearl Tempest **new** | `codex/pearltempest` | Elemental Codex | line | 2–18 |  |
+| Mercury Hydra **WebGPU** | `vfx-shots/mercury` | VFX Shots | zone | 0–14 | 5 |
+| Ink Kraken **WebGPU** | `vfx-shots-2/ink` | VFX Shots 2 | zone | 6.5–18 | 5 |
+| Maelstrom Tide **WebGPU** | `vfx-shots-2/maelstrom` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
-### Earth · 10
+### Earth · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -297,6 +321,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Sinter Plate **new** | `codex/sinter` | Elemental Codex | zone | 2–18 | 4.2 |
 | Loess Curtain **new** | `codex/loess` | Elemental Codex | line | 2–18 |  |
 | Keystone Drop **new** | `codex/keystone` | Elemental Codex | zone | 2–18 | 4.45 |
+| Sand Djinn **WebGPU** | `vfx-shots/djinn` | VFX Shots | zone | 0–14 | 5 |
 
 ### Crystal · 10
 
@@ -343,7 +368,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Cadence Volley **new** | `codex/cadence` | Elemental Codex | line | 2–18 |  |
 | Glissando Sweep **new** | `codex/glissando` | Elemental Codex | line | 2–18 |  |
 
-### Nature · 10
+### Nature · 12
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -357,6 +382,8 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Mycelium Wake **new** | `codex/mycelium` | Elemental Codex | line | 2–18 |  |
 | Thorn Volley **new** | `codex/thornvolley` | Elemental Codex | line | 2–18 |  |
 | Bloom Crown **new** | `codex/bloomcrown` | Elemental Codex | zone | 2–18 | 4.4 |
+| Abyssal Spore Bloom **WebGPU** | `vfx-shots/spore` | VFX Shots | zone | 0–14 | 5 |
+| Sakura Tempest **WebGPU** | `vfx-shots-2/sakura` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
 ### Poison · 10
 
@@ -373,7 +400,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Noxious Halo **new** | `codex/noxioushalo` | Elemental Codex | zone | 2–18 | 4.5 |
 | Vitriol Rain **new** | `codex/vitriol` | Elemental Codex | zone | 2–18 | 4.8 |
 
-### Light · 10
+### Light · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -387,6 +414,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Filament Volley **new** | `codex/filament` | Elemental Codex | line | 2–18 |  |
 | Noon Blade **new** | `codex/noonblade` | Elemental Codex | line | 2–18 |  |
 | Lattice Flare **new** | `codex/latticeflare` | Elemental Codex | zone | 2–18 | 4.2 |
+| Prism Cathedral **WebGPU** | `vfx-shots/prism` | VFX Shots | zone | 0–14 | 5 |
 
 ### Holy · 10
 
@@ -403,7 +431,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Vow Cage **new** | `codex/vowcage` | Elemental Codex | zone | 2–18 | 4.45 |
 | Hymn Well **new** | `codex/hymnwell` | Elemental Codex | zone | 2–18 | 4.2 |
 
-### Cosmic · 10
+### Cosmic · 12
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -417,8 +445,10 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Magnetar Volley **new** | `codex/magnetar` | Elemental Codex | line | 2–18 |  |
 | Zodiac Halo **new** | `codex/zodiac` | Elemental Codex | zone | 2–18 | 4.45 |
 | Quark Spire **new** | `codex/quarkspire` | Elemental Codex | zone | 2–18 | 4.7 |
+| Aurora Leviathan **WebGPU** | `vfx-shots/aurora` | VFX Shots | zone | 0–14 | 5 |
+| Starfall Barrage **WebGPU** | `vfx-shots-2/starfall` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
-### Gravity · 10
+### Gravity · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -432,8 +462,9 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Mass Lance **new** | `codex/masslance` | Elemental Codex | line | 2–18 |  |
 | Shear Orbit **new** | `codex/shearorbit` | Elemental Codex | line | 2–18 |  |
 | Plumb Swing **new** | `codex/plumbswing` | Elemental Codex | line | 2–18 |  |
+| Event Horizon **WebGPU** | `vfx-shots-2/horizon` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
-### Shadow · 10
+### Shadow · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -447,6 +478,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Penumbra Sheet **new** | `codex/penumbra` | Elemental Codex | line | 2–18 |  |
 | Dusk Spire **new** | `codex/duskspire` | Elemental Codex | zone | 2–18 | 4.45 |
 | Mourn Halo **new** | `codex/mournhalo` | Elemental Codex | zone | 2–18 | 4.2 |
+| Banshee Requiem **WebGPU** | `vfx-shots/banshee` | VFX Shots | zone | 0–14 | 5 |
 
 ### Void · 10
 
@@ -463,7 +495,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Quietus Halo **new** | `codex/quietus` | Elemental Codex | zone | 2–18 | 4.45 |
 | Unspire **new** | `codex/unspire` | Elemental Codex | zone | 2–18 | 4.7 |
 
-### Blood · 10
+### Blood · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -477,8 +509,9 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Crimson Baptism **new** | `codex/baptism` | Elemental Codex | zone | 2–18 | 4.4 |
 | Heartstake **new** | `codex/heartstake` | Elemental Codex | line | 2–18 |  |
 | Vein Lattice **new** | `codex/veinlattice` | Elemental Codex | zone | 2–18 | 4.6 |
+| Blood Eclipse **WebGPU** | `vfx-shots-2/eclipse` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
-### Arcane · 10
+### Arcane · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -492,8 +525,9 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Ley Whip **new** | `codex/leywhip` | Elemental Codex | line | 2–18 |  |
 | Mana Well **new** | `codex/manawell` | Elemental Codex | zone | 2–18 | 4.7 |
 | Sigil Volley **new** | `codex/sigilvolley` | Elemental Codex | line | 2–18 |  |
+| Thousand Blades **WebGPU** | `vfx-shots-2/blades` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
-### Illusion · 10
+### Illusion · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -507,8 +541,9 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Feint Cage **new** | `codex/feintcage` | Elemental Codex | zone | 2–18 | 4.7 |
 | Glamour Sweep **new** | `codex/glamour` | Elemental Codex | line | 2–18 |  |
 | Afterimage Swing **new** | `codex/afterimage` | Elemental Codex | line | 2–18 |  |
+| Paper Dragon **WebGPU** | `vfx-shots-2/paper` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
-### Time · 10
+### Time · 11
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -522,6 +557,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Late Bolt **new** | `codex/latebolt` | Elemental Codex | line | 2–18 |  |
 | Chrono Well **new** | `codex/chronowell` | Elemental Codex | zone | 2–18 | 4.45 |
 | Tick Cage **new** | `codex/tickcage` | Elemental Codex | zone | 2–18 | 4.2 |
+| Chrono Fracture **WebGPU** | `vfx-shots/chrono` | VFX Shots | zone | 0–14 | 5 |
 
 ### Motion · 10
 
@@ -538,7 +574,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Press Cage **new** | `codex/presscage` | Elemental Codex | zone | 2–18 | 4.45 |
 | Surge Well **new** | `codex/surgewell` | Elemental Codex | zone | 2–18 | 4.7 |
 
-### Tech · 10
+### Tech · 12
 
 | Ability | uid | Group | Kind / aim | Range (m) | Circle (m) |
 |---------|-----|-------|------------|-----------|------------|
@@ -552,6 +588,8 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Raster Lance **new** | `codex/raster` | Elemental Codex | line | 2–18 |  |
 | Gimbal Whip **new** | `codex/gimbal` | Elemental Codex | line | 2–18 |  |
 | Hardpoint Halo **new** | `codex/hardpoint` | Elemental Codex | zone | 2–18 | 4.45 |
+| Orbital Lance **WebGPU** | `vfx-shots/orbital` | VFX Shots | zone | 0–14 | 5 |
+| Glitch Cascade **WebGPU** | `vfx-shots-2/glitch` | VFX Shots 2 | zone | 6.5–18 | 5 |
 
 ### Force · 10
 

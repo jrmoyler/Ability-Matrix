@@ -355,7 +355,10 @@ export class App {
       character: this.character,
       frame,
       settings,
-      input: this.input
+      input: this.input,
+      // The WebGPU packs draw on a canvas stacked over this one.
+      canvas: this.renderer.gl.domElement,
+      renderer: this.renderer
     };
   }
 
@@ -662,6 +665,7 @@ export class App {
     this.contactShadows.render(this.scene);
     this.post.sync(this.elapsed, this.flash);
     this.post.render();
+    this.renderLayers();
 
     for (const node of hidden) node.visible = false;
     for (const node of culled) node.frustumCulled = true;
@@ -801,6 +805,11 @@ export class App {
       spikes: this.abilities.active.reduce((total, ability) => total + ability.instanceCount, 0),
       abilities: this.abilities.active.length + [...this.runtimes.values()].reduce((n, r) => n + r.active.length, 0)
     }));
+  }
+
+  /** Hosted engines that draw on their own canvas (the WebGPU layer) draw now. */
+  renderLayers() {
+    for (const runtime of this.runtimes.values()) runtime.afterRender?.();
   }
 
   /* ------------------------------------------------------------------ */
