@@ -360,10 +360,11 @@ test('same commands and incoming events produce byte-identical state and cues at
   assert.equal(replay(60), replay(120));
 });
 
-test('all 230 existing castable contracts keep identical reactions with idle managers attached', () => {
+test('all 250 existing castable contracts keep identical reactions with idle managers attached', () => {
   const catalog = JSON.parse(readFileSync(new URL('../presets/catalog.json', import.meta.url)));
   const live = catalog.abilities.filter((a) => a.status === 'live' && a.kind !== 'move');
-  assert.equal(live.length, 230);
+  // The original 230 and the 20 VFX Shots.
+  assert.equal(live.length, 250);
   for (const a of live) {
     const run = (enabled) => {
       const { m } = arena();

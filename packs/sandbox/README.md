@@ -34,9 +34,10 @@ The matrix page (`../../index.html`) embeds this sandbox with `?hud=0` and acts 
 | `src/config/elements.js` | The element of every castable |
 | `src/sandbox/Locomotion.js` | Walking, running and dashing; the gait itself is in `SandboxCharacter.js` |
 | `src/config/sandbox.js` | The native groups and their order |
-| `src/vendor/<pack>/` | The five source packs, byte-for-byte copies of `packs/<pack>/src` |
+| `src/vendor/<pack>/` | The seven source packs, byte-for-byte copies of `packs/<pack>/src` |
 | `src/vendor/runtimes/<pack>.js` | How each source pack is hosted: models, summons, buffs and editor folders |
 | `src/sandbox/createRuntime.js` | The generic host for a source pack's engine |
+| `src/sandbox/shots/` | The WebGPU layer the two VFX Shots packs draw on: a stacked `WebGPURenderer` canvas (`GpuLayer.js`), their dummies on ours (`ShotDummies.js`, `StatusSkin.js`), their rune ring (`RuneDecal.js`) and their host (`createShotRuntime.js`) |
 | `src/sandbox/SandboxCharacter.js` | The shared caster |
 | `src/bridge/MatrixBridge.js` | The `window.matrix` / postMessage API |
 | `SANDBOX_NATIVE_CONTRACT.md` | The rules a native ability follows |

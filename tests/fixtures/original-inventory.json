@@ -28,8 +28,16 @@
       "sha256": "7e34c82f4192ab714bb7d66d7ffdc84e76db73c4b5e3d93e25173b76eb62908e"
     },
     "sandbox": {
-      "count": 1628,
-      "sha256": "5630cb0608e8b13267e3089673ea3a9a799db22bb3741b80ae7c4c972e4bca42"
+      "count": 1819,
+      "sha256": "a814d64206b96416b949a5d8e72c23e06d1b26957fac6b7fff27817e04789187"
+    },
+    "vfx-shots": {
+      "count": 153,
+      "sha256": "9087eac06a9c1cfd3daf10051f6b34ed12f4d34baff26adb6692a1f898e33fab"
+    },
+    "vfx-shots-2": {
+      "count": 145,
+      "sha256": "6a2c4ca55a56c3043a26c4f7e18aec7308abaff477a6db60a0d9f7a971634fad"
     }
   },
   "atlasSource": {

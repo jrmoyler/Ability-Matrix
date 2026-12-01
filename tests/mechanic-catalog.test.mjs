@@ -32,7 +32,8 @@ test('matrix mechanic catalog matches every live runtime move and its own elemen
   }
   const catalog = JSON.parse(readFileSync(new URL('../presets/catalog.json', import.meta.url)));
   const original = catalog.abilities.filter(a => a.status === 'live' && ['ability','summon','buff'].includes(a.kind));
-  assert.equal(original.length, 230);
+  // The original 230 and the 20 VFX Shots; mechanics are catalogued apart from them.
+  assert.equal(original.length, 250);
   assert.ok(rows.every(row => !catalog.abilities.some(a => a.uid === row.uid)));
 });
 

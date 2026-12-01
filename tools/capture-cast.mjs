@@ -126,10 +126,11 @@ try {
   }
   // Step the simulation without paying for a render per frame, then render once.
   const tick = (n) => page.evaluate((n) => {
-    const render = app.post.render, shadow = app.contactShadows.render;
-    try { app.post.render = () => {}; app.contactShadows.render = () => {}; for (let i = 0; i < n; i++) app.frame(); }
-    finally { app.post.render = render; app.contactShadows.render = shadow; }
-    app.contactShadows.render(app.scene); app.post.render();
+    // The WebGPU packs' layer (renderLayers) is skipped and drawn the same way.
+    const render = app.post.render, shadow = app.contactShadows.render, layers = app.renderLayers;
+    try { app.post.render = () => {}; app.contactShadows.render = () => {}; app.renderLayers = () => {}; for (let i = 0; i < n; i++) app.frame(); }
+    finally { app.post.render = render; app.contactShadows.render = shadow; app.renderLayers = layers; }
+    app.contactShadows.render(app.scene); app.post.render(); app.renderLayers?.();
   }, n);
 
   for (const uid of uids) {
