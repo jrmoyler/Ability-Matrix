@@ -51,7 +51,11 @@ test('the sandbox loads both packs on demand, on the WebGPU layer', () => {
   }
   // The sandbox draws the layer after its own frame, and hands it its canvas.
   const app = read('packs/sandbox/src/core/App.js');
-  assert.match(app, /this\.post\.render\(\);\n\s+this\.renderLayers\(\);/);
+  // In the per-frame loop, not only in the shader warm-up (_warmDraw).
+  const frameBody = app.slice(app.indexOf('\n  frame() {'), app.indexOf('\n  }\n', app.indexOf('\n  frame() {')));
+  assert.match(frameBody, /this\.post\.render\(\);[^\n]*\n(\s*\/\/[^\n]*\n)*\s+this\.renderLayers\(\);/, 'frame() draws the WebGPU layer');
+  const warm = app.slice(app.indexOf('\n  _warmDraw('), app.indexOf('\n  }\n', app.indexOf('\n  _warmDraw(')));
+  assert.match(warm, /this\.renderLayers\(\);/, '_warmDraw() draws it too');
   assert.match(app, /canvas: this\.renderer\.gl\.domElement/);
 });
 
@@ -192,4 +196,76 @@ test('statuses, tints, rims and flashes land on the named body and clear on rele
   dummies.release();
   assert.equal(skin.u.coat.value, 0);
   assert.equal(layer.skinOf.get(body.meshes[0]), undefined);
+});
+
+test('overlapping shots keep their own hit regions and kill guards', async () => {
+  const atA = [fakeBody(0, -12), fakeBody(2, -9)];
+  const atB = [fakeBody(30, -12), fakeBody(32, -9)];
+  const { dummies, Vector3 } = await setup([...atA, ...atB], { killOnLethal: false });
+  const zoneA = dummies.zone;
+  // A second cast lands 30 m away while the first is still in the air.
+  const zoneB = dummies.bind(new Vector3(30, 0, -10), new Vector3(0, 0, -1), 5);
+  assert.notEqual(zoneA, zoneB);
+  // The first cast's lethal moment (VFX Shots 2: onSpellHit with its ability).
+  dummies.killZone(undefined, zoneA);
+  assert.ok(atA.every((b) => !b.alive), 'the first cast kills where it landed');
+  assert.ok(atB.every((b) => b.alive), 'not where the later cast is landing');
+  // …and has not used up the later cast's one kill.
+  dummies.killZone(undefined, zoneB);
+  assert.ok(atB.every((b) => !b.alive));
+});
+
+test('a lethal blow lands in the zone of the cast that struck it', async () => {
+  const atA = [fakeBody(0, -12)];
+  const atB = [fakeBody(30, -12)];
+  const { dummies, Vector3 } = await setup([...atA, ...atB]);
+  const zoneA = dummies.zone;
+  const zoneB = dummies.bind(new Vector3(30, 0, -10), new Vector3(0, 0, -1), 5);
+  // The runtime marks the first cast active around its own update.
+  const previous = dummies.useZone(zoneA);
+  dummies.hit('all', { strength: 0.9, time: 0 });
+  dummies.useZone(previous);
+  assert.ok(!atA[0].alive && atB[0].alive);
+  // A blow scheduled ahead by the later cast waits on that cast's own clock.
+  dummies.useZone(zoneB);
+  dummies.hit('all', { strength: 0.9, time: 0.5 });
+  dummies.useZone(null);
+  dummies.stepZone(zoneB, 0.4);
+  assert.ok(atB[0].alive, 'not before its time');
+  dummies.stepZone(zoneB, 0.5);
+  assert.ok(!atB[0].alive);
+});
+
+test('a dressed body keeps an opaque depth proxy under its status skin', async () => {
+  const { GpuLayer } = await load('packs/sandbox/src/sandbox/shots/GpuLayer.js');
+  const { Mesh, BoxGeometry, MeshBasicMaterial } = await import('three');
+  const added = new Set();
+  const depthOnly = { name: 'depth', transparent: false };
+  const fake = Object.assign(Object.create(GpuLayer.prototype), {
+    _proxies: new Map(),
+    _overlays: new Map(),
+    _seen: new Set(),
+    skinOf: new WeakMap(),
+    depthOnly,
+    host: {},
+    scene: { add: (o) => added.add(o), remove: (o) => added.delete(o) }
+  });
+  const body = new Mesh(new BoxGeometry(), new MeshBasicMaterial());
+  body.updateMatrixWorld();
+  const skin = { name: 'skin', transparent: true };
+  fake.skinOf.set(body, skin);
+  fake._mirror(body);
+  const depth = fake._proxies.get(body);
+  const overlay = fake._overlays.get(body);
+  assert.equal(depth.material, depthOnly, 'the depth proxy stays depth-only and opaque');
+  assert.equal(overlay.material, skin);
+  assert.ok(added.has(depth) && added.has(overlay));
+  assert.ok(depth.renderOrder < overlay.renderOrder);
+  // Undressed: the overlay goes, the occluder stays.
+  fake.skinOf.delete(body);
+  fake._seen.clear();
+  fake._mirror(body);
+  fake._dropUnseen();
+  assert.ok(added.has(depth));
+  assert.ok(!added.has(overlay));
 });

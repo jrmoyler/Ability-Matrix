@@ -791,6 +791,8 @@ export class App {
     gl.shadowMap.needsUpdate = true;
     this.post.sync(this.elapsed, this.flash);
     this.post.render();
+    // The WebGPU packs (VFX Shots) draw their stacked canvas over this frame.
+    this.renderLayers();
 
     /* ---- readouts ---- */
     for (const element of ELEMENTS) {

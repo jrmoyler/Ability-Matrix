@@ -18,6 +18,13 @@
  *   - the first lethal blow of a cast (strength ≥ 0.55, the threshold VFX Shots
  *     2 uses for its own NPCs) throws every standing body inside the cast's
  *     circle, the same way the sandbox's other far casts do.
+ *
+ * Each cast keeps its own hit region (a "zone": centre, direction, radius,
+ * whether it has killed, any lethal blow still scheduled). Several shots can
+ * be in the air at once (the packs run four at a time), so a blow is always
+ * resolved against the zone of the cast that struck it — the runtime marks
+ * that cast active around its update (`useZone`) — never against whichever
+ * cast happened to be bound last.
  */
 import { Object3D, Vector3 } from 'three';
 import { StatusSkin } from './StatusSkin.js';
@@ -58,7 +65,9 @@ export class ShotDummies {
     this.forward = new Vector3(0, 0, -1);
     this.zoneRadius = 5;
     this._now = 0;
-    this._killed = false;
+    /** the latest cast's hit region, and the one a blow is being struck in */
+    this.zone = null;
+    this._activeZone = null;
     /** name → { root, dummy|null, skin|null, hits, freeze } */
     this._entries = new Map(NAMES.map((name) => [name, this._entry(name)]));
     /** sandbox Dummy → StatusSkin, made once per body */
@@ -86,7 +95,15 @@ export class ShotDummies {
     if (this.forward.lengthSq() < 1e-6) this.forward.set(0, 0, -1);
     this.forward.normalize();
     this.zoneRadius = zoneRadius ?? 5;
-    this._killed = false;
+    // A new region for this cast; earlier casts keep theirs.
+    this.zone = {
+      centre: this.centre.clone(),
+      forward: this.forward.clone(),
+      radius: this.zoneRadius,
+      killed: false,
+      pendingLethal: undefined,
+      stepped: false
+    };
     _side.crossVectors(this.forward, _up).normalize();
 
     const reach = RING_RADIUS * 2.2;
@@ -107,6 +124,35 @@ export class ShotDummies {
       this._dress(entry, best);
       entry.root.position.copy(best ? best.position : _spot).setY(0);
       this._face(entry);
+    }
+    return this.zone;
+  }
+
+  /**
+   * Make `zone` the one blows are struck in (until the next call); returns the
+   * previous one so a caller can restore it. `null` falls back to the latest.
+   */
+  useZone(zone) {
+    const previous = this._activeZone;
+    this._activeZone = zone ?? null;
+    return previous;
+  }
+
+  /** The zone a blow struck now belongs to. */
+  _zone() {
+    return this._activeZone ?? this.zone;
+  }
+
+  /**
+   * Resolve `zone`'s scheduled lethal blow against its own cast's clock
+   * (shot time `t`). The runtime calls this after each cast's update.
+   */
+  stepZone(zone, t) {
+    if (!zone) return;
+    zone.stepped = true;
+    if (zone.pendingLethal !== undefined && zone.pendingLethal <= t + 1e-6) {
+      zone.pendingLethal = undefined;
+      this.killZone(undefined, zone);
     }
   }
 
@@ -153,20 +199,25 @@ export class ShotDummies {
     entry.meshes = [];
   }
 
-  /** Throw every standing body inside the cast's circle, out of its middle. */
-  killZone(extra = ZONE_PADDING) {
-    if (this._killed) return 0;
-    this._killed = true;
+  /**
+   * Throw every standing body inside a cast's circle, out of its middle —
+   * once per cast. `zone` defaults to the cast striking now, else the latest.
+   */
+  killZone(extra = ZONE_PADDING, zone = this._zone()) {
+    if (!zone || zone.killed) return 0;
+    zone.killed = true;
+    zone.pendingLethal = undefined;
     const field = this.field;
     if (!field?.findTargets) return 0;
     const hit = this.hostSettings?.dummies?.hit;
     if (hit && hit.enabled === false) return 0;
-    const radius = this.zoneRadius * (hit?.zoneScale ?? 1) + extra;
-    const bodies = [...field.findTargets(this.centre.x, this.centre.z, radius, _found)];
+    const { centre, forward } = zone;
+    const radius = zone.radius * (hit?.zoneScale ?? 1) + extra;
+    const bodies = [...field.findTargets(centre.x, centre.z, radius, _found)];
     let n = 0;
     for (const dummy of bodies) {
-      _delta.set(dummy.position.x - this.centre.x, 0, dummy.position.z - this.centre.z);
-      if (_delta.lengthSq() < 1e-6) _delta.copy(this.forward);
+      _delta.set(dummy.position.x - centre.x, 0, dummy.position.z - centre.z);
+      if (_delta.lengthSq() < 1e-6) _delta.copy(forward);
       else _delta.normalize();
       for (const entry of this._entries.values()) {
         if (entry.dummy === dummy && entry.freeze >= 0.999 && dummy.mixer) dummy.mixer.timeScale = 1;
@@ -263,8 +314,11 @@ export class ShotDummies {
       if (e.hits.length >= 24) e.hits.shift();
       e.hits.push({ time, flash, color });
     }
-    if (this.killOnLethal && strength >= LETHAL && time <= this._now + 1e-6) this.killZone();
-    else if (this.killOnLethal && strength >= LETHAL) this._pendingLethal = Math.min(this._pendingLethal ?? Infinity, time);
+    if (!this.killOnLethal || strength < LETHAL) return;
+    const zone = this._zone();
+    if (!zone) return;
+    if (time <= this._now + 1e-6) this.killZone(undefined, zone);
+    else zone.pendingLethal = Math.min(zone.pendingLethal ?? Infinity, time);
   }
 
   clearHits(name = 'all') {
@@ -275,9 +329,12 @@ export class ShotDummies {
   update(now) {
     const t = Number.isFinite(now) ? Math.max(0, Number(now)) : this._now;
     this._now = t;
-    if (this._pendingLethal !== undefined && this._pendingLethal <= t + 1e-6) {
-      this._pendingLethal = undefined;
-      this.killZone();
+    // A zone its runtime steps on its own clock is resolved there (stepZone);
+    // otherwise the latest cast's blow falls on this clock.
+    const zone = this.zone;
+    if (zone && !zone.stepped && zone.pendingLethal !== undefined && zone.pendingLethal <= t + 1e-6) {
+      zone.pendingLethal = undefined;
+      this.killZone(undefined, zone);
     }
     for (const e of this._entries.values()) {
       if (e.dummy?.alive) {
@@ -302,7 +359,7 @@ export class ShotDummies {
 
   resetAll() {
     this._now = 0;
-    this._pendingLethal = undefined;
+    if (this.zone) this.zone.pendingLethal = undefined;
     for (const e of this._entries.values()) {
       e.hits.length = 0;
       if (e.freeze >= 0.999 && e.dummy?.mixer) e.dummy.mixer.timeScale = 1;

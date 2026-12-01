@@ -1,6 +1,6 @@
 # Handoff: continuing the castable upgrades
 
-State after PR #23 (branch `claude/castables-finish-upgrades`), which followed PR #22 (merged).
+State after PR #25 (branch `claude/bold-fermi-ullbrj`), which followed PR #24 (VFX Shots) and PR #23.
 
 ## Done
 - PR #21: 23 next-wave castables (one per element), a shared Codex rig pass over the 81 generated casts, 26 casts upgraded, the Arch-Wizard duel, the quality standard, reference storyboards and the capture tool.
@@ -22,9 +22,17 @@ State after PR #23 (branch `claude/castables-finish-upgrades`), which followed P
   - **Tests changed:** `tests/expansion-2026/mirage-procession.test.mjs` compares the departing masks against the configured `maskSize` instead of 1. The sonic assertions in `tests/upgrade-collective-chain-sonic.test.mjs` and the glissando assertions in `tests/upgrade-codex-eventcage-filament-glissando.test.mjs` now check the new forms instead of the old rings, domes and lime wall.
   - **Keys whose meaning changed:** Mass Lance `lanceStab` (planted lean), `lanceBury` (pommel depth), `lanceRadius` (guard radius); Crosscut's `front*` keys size the blades, `crashLunge` is the run-on, `scourCross` the crossing angle.
 
+- PR #25:
+  - **VFX Shots fixes (follow-up to #24).** `App.frame()` never drew the WebGPU layer (only `_warmDraw()` did), so all 20 shots cast and hit but were invisible; now drawn every frame and the test checks `frame()` itself. A dressed body keeps its opaque depth proxy under the status-skin overlay. Each shot cast keeps its own hit zone and kill guard (`ShotDummies.bind` returns a zone; the runtime runs each ability's update in its zone).
+  - **Next 10 Codex template casts.** 8 raised to an honest 8: latebolt, latticeflare, lensewell, leywhip, magnetar, mournhalo, needleglass, nullwell. 2 raised to 7 after three passes each and recorded as `upgraded-7`: katabatic (the head still reads as a translucent slab, not fog pouring along the ground; the rime reads as a stain) and loess (the drift reads as stepping stones from the caster to the heap; the curtain's lower edge is still near a box).
+  - About half the first passes landed at 7 and needed one fix-up: latebolt (dial over the caster, all one orange), mournhalo (pale lavender), magnetar (saturated magenta columns, pale trails over the caster).
+  - **Tests changed:** new `tests/upgrade-codex-{latebolt-needleglass,latticeflare-lensewell,leywhip-magnetar,mournhalo-nullwell,katabatic-loess}.test.mjs`; `tests/vfx-shots.test.mjs` gains three tests. npm test 940/940; the build passes.
+  - Headless captures run slowly with the WebGPU layer on software rendering (about 1 fps); the sandbox's 1/20 s delta clamp then makes every cast run in slow motion. That is the capture environment, not the cast.
+
 ## Still to do, in priority order
-1. **45 Codex template casts not started**, the `rig` entries with `status: not-started` (scores 5–7): katabatic, latebolt, latticeflare, lensewell, leywhip, loess, magnetar, mournhalo, needleglass, nullwell, overtone, penumbra, plumbswing, presslance, raster, reliclash, scarp, shearforce, shearorbit, shearstep, sigilvolley, sinter, slingwell, subtone, tensor, tickcage, vectorlance, whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
-2. **Re-audit the 31 implemented mechanic moves** in `packs/sandbox/src/combat/ucsm/mechanics/`.
+1. **Katabatic and Loess** (`upgraded-7`): see the notes above for what keeps each at 7.
+2. **35 Codex template casts not started**, the `rig` entries with `status: not-started` (scores 5–7): overtone, penumbra, plumbswing, presslance, raster, reliclash, scarp, shearforce, shearorbit, shearstep, sigilvolley, sinter, slingwell, subtone, tensor, tickcage, vectorlance, whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
+3. **Re-audit the 31 implemented mechanic moves** in `packs/sandbox/src/combat/ucsm/mechanics/`.
 
 ## How the work was run
 - **Briefs** are in `briefs/`: `upgrade.md` for upgrading existing casts, `rig-upgrade.md` for the Codex template casts, `new-cast.md` for building a new one, `codex-system.md` for the shared rig.
@@ -50,5 +58,5 @@ State after PR #23 (branch `claude/castables-finish-upgrades`), which followed P
 - **After any change:**
   - Run `node tools/extract-presets.mjs` and `node tools/extract-expansion.mjs`.
   - Re-baseline `tests/fixtures/castables-230-baseline.json` and the sandbox hash in `tests/fixtures/original-inventory.json` for the casts you changed on purpose. Check that only those casts' entries changed; every vendored source pack must stay byte-identical.
-  - Run `npm test` and `npm run build`. At the end of PR #23: 909/909, and the build passes.
+  - Run `npm test` and `npm run build`. At the end of PR #25: 940/940, and the build passes.
   - Boot-check the sandbox. A broken editor key takes the whole app down; `tests/expansion-2026/editor-keys.test.mjs` guards the expansion casts.

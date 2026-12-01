@@ -152,8 +152,10 @@ export class GpuLayer {
     this.floor.layers.set(LAYER_WORLD);
     this.scene.add(this.floor);
 
-    /** host mesh → its proxy in this scene */
+    /** host mesh → its depth-only proxy in this scene (always opaque) */
     this._proxies = new Map();
+    /** host mesh → its status-skin overlay, drawn on top of the depth proxy */
+    this._overlays = new Map();
     this._seen = new Set();
     /** host mesh (or dummy) → the material its proxy draws with, if not depth-only */
     this.skinOf = new WeakMap();
@@ -366,30 +368,51 @@ export class GpuLayer {
         this._mirror(node);
       });
     }
-    for (const [mesh, proxy] of this._proxies) {
-      if (this._seen.has(mesh)) continue;
-      this.scene.remove(proxy);
-      this._proxies.delete(mesh);
+    this._dropUnseen();
+  }
+
+  /** Remove proxies of bodies gone from view, and overlays of undressed bodies. */
+  _dropUnseen() {
+    for (const map of [this._proxies, this._overlays]) {
+      for (const [mesh, proxy] of map) {
+        if (this._seen.has(mesh) && (map === this._proxies || this.skinOf.has(mesh))) continue;
+        this.scene.remove(proxy);
+        map.delete(mesh);
+      }
     }
   }
 
+  /**
+   * Mirror one body mesh. Its depth-only proxy is always there and always
+   * opaque, so it lays the body's depth before any opaque spell mesh draws.
+   * A body a shot has dressed also gets a status-skin overlay on top: that
+   * material is transparent (drawn after the opaque queue), so it can only
+   * colour the body, never be what hides spell geometry behind it.
+   */
   _mirror(mesh) {
     this._seen.add(mesh);
-    let proxy = this._proxies.get(mesh);
+    const proxy = this._proxyFor(this._proxies, mesh, this.depthOnly, -100, 'ShotLayerProxy');
+    const skin = this.skinOf.get(mesh);
+    if (skin) this._proxyFor(this._overlays, mesh, skin, -50, 'ShotLayerSkin');
+    return proxy;
+  }
+
+  _proxyFor(map, mesh, material, renderOrder, prefix) {
+    let proxy = map.get(mesh);
     if (!proxy) {
       if (mesh.isSkinnedMesh) {
-        proxy = new SkinnedMesh(mesh.geometry, this.depthOnly);
+        proxy = new SkinnedMesh(mesh.geometry, material);
         proxy.bindMode = mesh.bindMode;
         proxy.bind(mesh.skeleton, mesh.bindMatrix);
       } else {
-        proxy = new Mesh(mesh.geometry, this.depthOnly);
+        proxy = new Mesh(mesh.geometry, material);
       }
-      proxy.name = `ShotLayerProxy_${mesh.name}`;
+      proxy.name = `${prefix}_${mesh.name}`;
       proxy.matrixAutoUpdate = false;
       proxy.frustumCulled = false;
       proxy.layers.set(LAYER_WORLD);
       proxy.userData.source = mesh;
-      this._proxies.set(mesh, proxy);
+      map.set(mesh, proxy);
       this.scene.add(proxy);
     }
     if (proxy.geometry !== mesh.geometry) proxy.geometry = mesh.geometry;
@@ -398,10 +421,9 @@ export class GpuLayer {
       if (proxy.skeleton !== mesh.skeleton) proxy.bind(mesh.skeleton, mesh.bindMatrix);
       proxy.bindMatrix.copy(mesh.bindMatrix);
     }
-    const skin = this.skinOf.get(mesh);
-    const material = skin ?? this.depthOnly;
     if (proxy.material !== material) proxy.material = material;
-    proxy.renderOrder = skin ? -50 : -100;
+    proxy.renderOrder = renderOrder;
+    return proxy;
   }
 
   /**
