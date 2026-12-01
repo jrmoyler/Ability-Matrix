@@ -2143,7 +2143,8 @@
    ],
    "onScreen": "A pale teal sail hangs over the group while concentric ring sheets and fluttering streaks stream along the line from the caster, leaving a faint teal wisp trail at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "upgraded-7",
+   "newScore": 7
   },
   {
    "uid": "codex/latebolt",
@@ -2166,7 +2167,8 @@
    ],
    "onScreen": "Pale white fan sheets and cream capsule bolts line the path to an ornate glyph at the dummies, then an orange fan trail stays on the floor.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/latticeflare",
@@ -2189,7 +2191,8 @@
    ],
    "onScreen": "A gold wireframe lattice tower stands in the circle among hatched translucent walls, dummies are flung, and a gold floor stain remains after the tower goes.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/lensewell",
@@ -2212,7 +2215,8 @@
    ],
    "onScreen": "A bright lilac disc with shards forms under the dummies, a short white obelisk rises at 1.3 s over a pale splash, and a pale pool with small debris remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/leywhip",
@@ -2236,7 +2240,8 @@
    ],
    "onScreen": "A white ribbon whips from the caster down the line, a blue radial fan decal spreads along the path and stays, and white tick glyphs litter the floor while dummies are tagged.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/loess",
@@ -2259,7 +2264,8 @@
    ],
    "onScreen": "A row of wooden spindle posts on a long rail rises along the line, brown starburst decals lay a strip to the group, the posts gather into a pile there and a brown strip remains at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "upgraded-7",
+   "newScore": 7
   },
   {
    "uid": "codex/magnetar",
@@ -2284,7 +2290,8 @@
    ],
    "onScreen": "Two tall white-pink translucent curtains frame the caster and the line, then dissolve into a pink floor stripe with small glows at the dummy cluster.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/mournhalo",
@@ -2306,7 +2313,8 @@
    ],
    "onScreen": "A violet grid-faceted ring wall surrounds the dummies on a speckled violet pool, tightens into a shallow bowl and leaves a dark violet stain.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/needleglass",
@@ -2329,7 +2337,8 @@
    ],
    "onScreen": "A long pale-lilac segmented glass needle sits across the caster while a thin white arc sweeps the scene and a lavender beam lies along the line, fading by 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/nullwell",
@@ -2351,7 +2360,8 @@
    ],
    "onScreen": "A speckled blue pool forms under the dummies, a blue grid-faceted funnel rises over a ring at 1.3 s, and a small funnel remains over a dark pool.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/overtone",
@@ -3118,5 +3128,5 @@
    "status": "not-started"
   }
  ],
- "updatedOn": "2026-10-31"
+ "updatedOn": "2026-12-01"
 }
