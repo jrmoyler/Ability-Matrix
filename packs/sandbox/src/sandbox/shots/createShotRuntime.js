@@ -25,6 +25,8 @@ import { ShotDummies } from './ShotDummies.js';
 import { RuneDecal } from './RuneDecal.js';
 
 const _centre = new Vector3();
+/** Marks an ability (pooled, so reused) whose update already runs in its own zone. */
+const IN_ZONE = Symbol('shotZone');
 
 /** Host frame keys that mean the same thing to a WebGPU pack. */
 const SHARED_FRAME = ['uTime', 'uDelta', 'uLightDir'];
@@ -72,7 +74,9 @@ export async function createShotRuntime(spec) {
   ctx.lights = lights;
   // Caster mode: the cast lands where it was aimed and bodies may die.
   ctx.isShowcase = () => false;
-  ctx.onSpellHit = () => dummies.killZone();
+  // A cast's lethal moment kills in that cast's own circle, not the latest one.
+  const zones = new WeakMap();
+  ctx.onSpellHit = (ability) => dummies.killZone(undefined, zones.get(ability) ?? undefined);
 
   // Pre-passes some shots render with the layer's renderer (Orbital Lance's volume).
   layer.beforeRender.add((gl, camera) => runtime.manager.preRender?.(gl, camera, null));
@@ -85,11 +89,43 @@ export async function createShotRuntime(spec) {
   const baseCast = runtime.cast;
   runtime.cast = (id, origin, direction, distance) => {
     _centre.copy(origin).setY(0).addScaledVector(direction, Math.max(0, distance));
-    dummies.bind(_centre, direction, zoneRadiusOf(id));
-    const ability = baseCast(id, origin, direction, distance);
-    if (ability) lastCentre = ability.centre ?? _centre.clone();
+    const zone = dummies.bind(_centre, direction, zoneRadiusOf(id));
+    // Blows struck while the shot spawns belong to this cast's zone.
+    const previous = dummies.useZone(zone);
+    let ability;
+    try {
+      ability = baseCast(id, origin, direction, distance);
+    } finally {
+      dummies.useZone(previous);
+    }
+    if (ability) {
+      lastCentre = ability.centre ?? _centre.clone();
+      zones.set(ability, zone);
+      inZone(ability);
+    }
     return ability;
   };
+
+  /**
+   * Run every update of `ability` inside its own zone, and resolve its
+   * scheduled lethal blow on its own clock. Wrapped once per pooled instance;
+   * the zone is looked up per call, so a reused ability follows its new cast.
+   */
+  function inZone(ability) {
+    if (ability[IN_ZONE]) return;
+    ability[IN_ZONE] = true;
+    const update = ability.update;
+    ability.update = function (dt) {
+      const zone = zones.get(this);
+      const previous = dummies.useZone(zone);
+      try {
+        return update.call(this, dt);
+      } finally {
+        dummies.useZone(previous);
+        dummies.stepZone(zone, this.t ?? this.age ?? 0);
+      }
+    };
+  }
 
   const baseUpdate = runtime.update;
   runtime.update = (dt, raw) => {
