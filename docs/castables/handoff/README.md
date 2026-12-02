@@ -32,11 +32,13 @@ Review branch for PR #26, following the ten-cast pass in PR #25.
 - PR #26:
   - Loess Curtain reached 8 with a continuous, wind-rippled bank of silt.
   - Katabatic Sheet reached 8 after replacing the outer fog shell with individually feathered billows. The nose breaks into separate pockets during travel, and the cloud slumps around the targets while rime remains visible on the floor.
-  - Seven Codex upgrades reached 8 in isolated captures at 8 m. The storyboards link to four frames each (0.20, 0.43, 1.07 and 1.83 seconds): [Overtone Halo](../codex/overtone.md), [Penumbra Sheet](../codex/penumbra.md), [Plumb Swing](../codex/plumbswing.md), [Press Lance](../codex/presslance.md), [Raster Lance](../codex/raster.md), [Relic Lash](../codex/reliclash.md), [Scarp Break](../codex/scarp.md).
-  - The new pose tests cover travel, impact, exit, resource disposal and finite material values for older energy presets. All 948 tests and the full build passed.
+  - The first seven Codex upgrades have storyboards at 8 m: [Overtone Halo](../codex/overtone.md), [Penumbra Sheet](../codex/penumbra.md), [Plumb Swing](../codex/plumbswing.md), [Press Lance](../codex/presslance.md), [Raster Lance](../codex/raster.md), [Relic Lash](../codex/reliclash.md), [Scarp Break](../codex/scarp.md).
+  - The new pose tests cover travel, impact, exit, resource disposal and finite material values for older energy presets. The initial seven-cast pass had 948 passing tests.
+
+Raster Lance and Relic Lash needed a second pass on motion. The revised scan and whip snap, plus the next ten Codex casts, each earned 8/10 in the [gameplay review with motion previews and contact sheets](pr-26-motion-review.md). All 970 tests and the full production build passed on this revision.
 
 ## Still to do, in priority order
-1. **28 Codex template casts not started**, beginning with shearforce, shearorbit, shearstep, sigilvolley, sinter, slingwell, subtone, tensor, tickcage, vectorlance, whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
+1. **18 Codex template casts not started**, beginning with whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
 2. **Re-audit the 31 implemented mechanic moves** in `packs/sandbox/src/combat/ucsm/mechanics/`.
 
 ## How the work was run

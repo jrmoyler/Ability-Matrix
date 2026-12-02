@@ -2547,7 +2547,8 @@
    ],
    "onScreen": "A tall peach shear glyph stands at the dummies while a red-orange band with burst stars and flanking coin cards runs down the line, leaving a red floor trail.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/shearorbit",
@@ -2569,7 +2570,8 @@
    ],
    "onScreen": "White arcs loop over the line while tan rock blocks orbit and drop along it onto a brown strip, then the brown strip remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/shearstep",
@@ -2592,7 +2594,8 @@
    ],
    "onScreen": "Rows of flat red slabs and a white rail step down the line with ripple rings to the dummies, a few targets fall, and a faint red trail remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/sigilvolley",
@@ -2614,7 +2617,8 @@
    ],
    "onScreen": "Curtains of thin white-blue arc lines with star sigils sweep from the caster to the dummies, a ring flashes at the target, and a fading blue fan stays on the floor.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/sinter",
@@ -2640,7 +2644,8 @@
    ],
    "onScreen": "A ring of ochre plates sits round the dummies, flattens outward into a sunburst of plates that pins the targets, and leaves an orange crust disc.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/slingwell",
@@ -2663,7 +2668,8 @@
    ],
    "onScreen": "Cream spiral rings lie under the dummies, a pale cone lifts with orange-brown radial streaks as dummies are flung, and a brown crater stain remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/subtone",
@@ -2685,7 +2691,8 @@
    ],
    "onScreen": "A lime wire dome at the target and floating wire loop glyphs sit over green ripple bands running down the line, which shrink to a green ripple strip.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/tensor",
@@ -2709,7 +2716,8 @@
    ],
    "onScreen": "An orange bar cage stands round the dummies, a red pressure pool spreads beneath as it tightens, and it collapses to a red stain.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/tickcage",
@@ -2731,7 +2739,8 @@
    ],
    "onScreen": "A ring of copper-brown slabs stands round the group from f8, topples inward into a pile and leaves an orange-brown floor stain at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/vectorlance",
@@ -2754,7 +2763,8 @@
    ],
    "onScreen": "A thin red beam with ripple rings and small arrow glyphs runs from the caster to a faceted orange crystal head among the dummies, then fades to a faint red smear.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/whisperwell",
@@ -3135,5 +3145,5 @@
    "status": "not-started"
   }
  ],
- "updatedOn": "2026-12-01"
+ "updatedOn": "2026-12-02"
 }

@@ -9,7 +9,17 @@ const casts = {
   presslance: 'PressLance',
   raster: 'RasterLance',
   reliclash: 'RelicLash',
-  scarp: 'ScarpBreak'
+  scarp: 'ScarpBreak',
+  shearforce: 'ShearForce',
+  shearorbit: 'ShearOrbit',
+  shearstep: 'ShearStep',
+  sigilvolley: 'SigilVolley',
+  sinter: 'SinterPlate',
+  slingwell: 'SlingWell',
+  subtone: 'SubtoneLance',
+  tensor: 'TensorCage',
+  tickcage: 'TickCage',
+  vectorlance: 'VectorLance'
 };
 
 for (const [id, name] of Object.entries(casts)) {
@@ -20,7 +30,7 @@ for (const [id, name] of Object.entries(casts)) {
     const g = { glow: 1, opacity: 1, shaderIntensity: 1 };
     const cast = {
       age: 0.2,
-      impactTime: 0.55,
+      impactTime: 0,
       fadeTime: 0,
       u: 0.4,
       length: 11,
@@ -40,6 +50,7 @@ for (const [id, name] of Object.entries(casts)) {
     signature.mesh.getMatrixAt(0, matrix);
     const travel = matrix.clone();
     cast.age = 1.25;
+    cast.impactTime = 0.55;
     cast.u = 1;
     state.beat = 0.9;
     state.phrase = 1;
@@ -55,11 +66,76 @@ for (const [id, name] of Object.entries(casts)) {
     signature.update(cast, state, c, g);
     assert.equal(signature.mesh.visible, false);
     let disposed = 0;
-    const parts = [signature.mesh, ...signature.mesh.children];
+    const parts = [];
+    signature.mesh.traverse((part) => parts.push(part));
     for (const part of parts)
       for (const resource of [part, part.geometry, part.material])
         resource.addEventListener('dispose', () => disposed++);
     signature.dispose();
     assert.equal(disposed, 3 * parts.length);
+  });
+}
+
+// Exercise the same owners that the sandbox selects. This also checks that
+// each helper gets the current cast, with a fresh pose after pooled reuse.
+for (const id of [
+  'raster',
+  'reliclash',
+  'shearforce',
+  'shearorbit',
+  'shearstep',
+  'sigilvolley',
+  'sinter',
+  'slingwell',
+  'subtone',
+  'tensor',
+  'tickcage',
+  'vectorlance'
+]) {
+  test(`${id} casts through its sandbox owner at two ranges`, async () => {
+    const name = casts[id] + 'Ability';
+    const module = await import(`../packs/sandbox/src/abilities/codex/${name}.js`);
+    const { settings } = await import('../packs/sandbox/src/config/settings.js');
+    const { default: spec } = await import(`../packs/sandbox/src/config/codex/${id}.js`);
+    settings[id] ??= structuredClone(spec.settings);
+    const uniforms = new Proxy(
+      {},
+      {
+        get(target, key) {
+          return (target[key] ??= { value: { set() {}, copy() {} } });
+        }
+      }
+    );
+    const ability = new module[name]({
+      particles: { get: () => ({ uniforms, setGradient() {}, emit() {} }) },
+      lights: { acquire: () => ({}), set() {}, release() {} },
+      decals: { spawn() {} },
+      bursts: { spawn() {} },
+      flash: { trigger() {} },
+      shake: { add() {}, rumble() {} },
+      dummies: {
+        findTargets(x, z, r, out) {
+          out.length = 0;
+          return out;
+        }
+      }
+    });
+    for (const range of [11, 4]) {
+      ability.spawn(new Vector3(1, 0, 2), new Vector3(1, 0, 0), range);
+      let sawTravel = false,
+        sawImpact = false;
+      for (let i = 0; ability.isActive && i < 500; i++) {
+        ability.update(1 / 30);
+        if (ability.signature.mesh.visible) {
+          sawTravel ||= ability.phase === 'travel';
+          sawImpact ||= ability.phase === 'impact';
+          ability.signature.mesh.traverse((m) => assert.ok(m.instanceMatrix.array.every(Number.isFinite)));
+        }
+      }
+      assert.ok(sawTravel && sawImpact);
+      assert.equal(ability.isActive, false);
+      assert.equal(ability.signature.mesh.visible, false);
+    }
+    ability.dispose();
   });
 }

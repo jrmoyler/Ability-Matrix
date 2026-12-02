@@ -2,14 +2,9 @@
 
 `codex/reliclash` · Holy
 
-A gilded chain casts a travelling wave between the hand and the marked target.
-
-| Beat | Appearance in the sandbox |
+| Beat | Gameplay camera at 8 m |
 |---|---|
-| Anticipation and travel | Twenty-four alternating links extend downrange. A bead marks each joint. A ribbed reliquary on the final link leads the sideways whip. |
-| Impact and linger | At full extension the wave loses most of its amplitude and the chain settles over the branded path. |
-| Exit | The moving form contracts as its ground field cools and erodes. |
+| Anticipation and travel | A loop travels down the articulated chain as the brass seal swings wide of the cast line. |
+| Impact and linger | The seal overshoots the target, the last links snap straight, and the slack runs back toward the caster. |
 
-Elongated open links with alternating twist keep the chain readable along its full length. The cast reuses an instanced mesh across activations. Its original combat implementation owns hits and timing.
-
-[Four gameplay frames at 8 m](../sheets/codex__reliclash-sheet.jpg)
+[Motion preview](../motion/reliclash.webp) · [Six labelled frames](../sheets/codex__reliclash-sheet.jpg)

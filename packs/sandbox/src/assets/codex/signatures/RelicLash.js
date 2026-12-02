@@ -1,14 +1,25 @@
-import { TorusGeometry } from 'three';
+import { TorusGeometry, Vector3 } from 'three';
 import { assembly, sculpture, surface, turned } from './Sculpture.js';
 
-function lashPoint(p, t, cast, state, config) {
+const first = new Vector3(),
+  last = new Vector3(),
+  tangent = new Vector3();
+const forward = new Vector3(0, 0, 1);
+
+// A raised bight travels from hand to tip. On arrival it overshoots the
+// target sideways, pulls taut, and sends a smaller recoil back to the hand.
+function lashPoint(out, t, cast, state, config) {
   const reach = cast.u * cast.length;
-  const start = Math.min(1.25, reach * 0.4);
-  const phase = t * 6.4 - cast.age * 6;
-  const bow = Math.sin(t * Math.PI) * Math.min(1, reach / 3) * (1 - 0.65 * state.beat);
-  p.position.set(
-    0.34 * (1 - t) + Math.sin(phase) * bow * 2.1 * config.heroSwing,
-    0.42 + (1 - t) * 0.5 + bow * (1.0 + 0.65 * Math.cos(phase)),
+  const start = Math.min(1.35, reach * 0.4);
+  const since = cast.impactTime + cast.fadeTime;
+  const crest = state.phrase ? 1 - Math.min(1, since * 1.25) : cast.u;
+  const wave = Math.exp(-Math.pow((t - crest) / 0.19, 2));
+  const tension = state.phrase ? Math.exp(-since * 2.6) : 1;
+  const fan = Math.sin(Math.PI * t);
+  const snap = state.phrase ? Math.sin(since * 12) * Math.exp(-since * 3.6) : Math.sin(Math.PI * cast.u);
+  out.set(
+    0.65 * (1 - t) + (fan * (1.35 + 1.9 * wave) * tension + t * t * snap * 2.8) * config.heroSwing,
+    0.4 + 0.65 * (1 - t) + tension * (wave * (0.5 + 1.7 * fan) + fan * 0.52),
     start + (reach - start) * t
   );
 }
@@ -35,13 +46,16 @@ export function createSignature() {
         Math.PI / 2
       )
     ],
-    24,
+    18,
     (p, i, n, cast, s, c) => {
-      const t = (i + 0.5) / n;
-      const phase = t * 6.4 - cast.age * 6;
-      lashPoint(p, t, cast, s, c);
-      p.rotation.set(0.17 * Math.sin(phase), 0.24 * Math.cos(phase), (i % 2) * Math.PI * 0.45);
-      p.scale.set(0.59, 0.59, Math.max(0.15, (cast.u * cast.length) / (n * 0.7 * Math.max(0.1, c.heroSize))));
+      lashPoint(first, i / n, cast, s, c);
+      lashPoint(last, (i + 1) / n, cast, s, c);
+      p.position.addVectors(first, last).multiplyScalar(0.5);
+      tangent.subVectors(last, first);
+      const span = Math.max(0.01, tangent.length());
+      p.quaternion.setFromUnitVectors(forward, tangent.multiplyScalar(1 / span));
+      p.rotateZ((i % 2) * Math.PI * 0.47);
+      p.scale.set(0.46, 0.46, Math.max(0.06, span / (0.71 * Math.max(0.1, c.heroSize))));
     }
   );
   // The terminal seal has a dark glass core and three pierced bronze ribs.
@@ -65,7 +79,7 @@ export function createSignature() {
     pendant.push(surface(cage, '#b79559', 0, -0.1, 0, 0, (rib * Math.PI) / 3));
   }
   const seal = sculpture(pendant, 1, (p, i, n, cast, s, c) => {
-    lashPoint(p, 1, cast, s, c);
+    lashPoint(p.position, 1, cast, s, c);
     p.position.y += 0.24 + 0.18 * Math.sin(cast.age * 4.2);
     p.rotation.set(0.59 + s.beat * 0.55, cast.age * 2.8, 0.36 * Math.sin(cast.age * 4.1));
     p.scale.setScalar(0.85);

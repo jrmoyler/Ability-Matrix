@@ -71,7 +71,7 @@ export function sculpture(parts, count, animate) {
       scale.makeScale(size, size, size);
       for (let i = 0; i < count; i++) {
         pose.position.set(0, 0, 0);
-        pose.rotation.set(0, 0, 0);
+        pose.rotation.set(0, 0, 0, 'XYZ');
         pose.scale.set(1, 1, 1);
         animate(pose, i, count, cast, st, c);
         pose.updateMatrix();
