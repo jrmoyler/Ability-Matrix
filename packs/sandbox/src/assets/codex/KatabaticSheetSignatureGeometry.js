@@ -58,3 +58,24 @@ export function createKatabaticSlabGeometry({ cols = 140, rows = 30 } = {}) {
 export function createKatabaticRimeGeometry({ cols = 48, rows = 12 } = {}) {
   return grid(cols, rows, -0.1, 1.15, -1, 1);
 }
+
+/** Disconnected camera-facing billows. The first two rows track the head,
+ * the last row drifts through its wake. Each quad carries its own noise seed. */
+export function createKatabaticBillowGeometry() {
+  const position = [], plume = [], indices = [];
+  for (let i = 0; i < 33; i++) {
+    const lane = (i % 11 - 5) / 5;
+    const row = Math.floor(i / 11);
+    for (const [x, y] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
+      position.push(x, y, 0);
+      plume.push(lane, row, i * 2.39996);
+    }
+    const j = i * 4;
+    indices.push(j,j+1,j+2,j,j+2,j+3);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(position, 3));
+  geometry.setAttribute('aPlume', new Float32BufferAttribute(plume, 3));
+  geometry.setIndex(indices);
+  return geometry;
+}

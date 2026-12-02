@@ -1,6 +1,6 @@
 # Handoff: continuing the castable upgrades
 
-State after PR #25 (branch `claude/bold-fermi-ullbrj`), which followed PR #24 (VFX Shots) and PR #23.
+Review branch for PR #26, following the ten-cast pass in PR #25.
 
 ## Done
 - PR #21: 23 next-wave castables (one per element), a shared Codex rig pass over the 81 generated casts, 26 casts upgraded, the Arch-Wizard duel, the quality standard, reference storyboards and the capture tool.
@@ -29,10 +29,15 @@ State after PR #25 (branch `claude/bold-fermi-ullbrj`), which followed PR #24 (V
   - **Tests changed:** new `tests/upgrade-codex-{latebolt-needleglass,latticeflare-lensewell,leywhip-magnetar,mournhalo-nullwell,katabatic-loess}.test.mjs`; `tests/vfx-shots.test.mjs` gains three tests. npm test 940/940; the build passes.
   - Headless captures run slowly with the WebGPU layer on software rendering (about 1 fps); the sandbox's 1/20 s delta clamp then makes every cast run in slow motion. That is the capture environment, not the cast.
 
+- PR #26:
+  - Loess Curtain reached 8 with a continuous, wind-rippled bank of silt.
+  - Katabatic Sheet reached 8 after replacing the outer fog shell with individually feathered billows. The nose breaks into separate pockets during travel, and the cloud slumps around the targets while rime remains visible on the floor.
+  - Seven Codex upgrades reached 8 in isolated captures at 8 m. The storyboards link to four frames each (0.20, 0.43, 1.07 and 1.83 seconds): [Overtone Halo](../codex/overtone.md), [Penumbra Sheet](../codex/penumbra.md), [Plumb Swing](../codex/plumbswing.md), [Press Lance](../codex/presslance.md), [Raster Lance](../codex/raster.md), [Relic Lash](../codex/reliclash.md), [Scarp Break](../codex/scarp.md).
+  - The new pose tests cover travel, impact, exit, resource disposal and finite material values for older energy presets. All 948 tests and the full build passed.
+
 ## Still to do, in priority order
-1. **Katabatic Sheet** remains at 7. Its front now divides into low, translucent fingers and the floor shows between individual frost marks. In the 8 m capture, the taper at either side of the front still describes a single surface. Loess Curtain reached 8 in this pass. Its dust front has an irregular, porous hem and drops a continuous wind-rippled bank that connects the caster’s path to the burial mound. Both sheets show frames 6, 13, 27 and 49. [Katabatic Sheet](../sheets/codex__katabatic-sheet.jpg) · [Loess Curtain](../sheets/codex__loess-sheet.jpg)
-2. **35 Codex template casts not started**, the `rig` entries with `status: not-started` (scores 5–7): overtone, penumbra, plumbswing, presslance, raster, reliclash, scarp, shearforce, shearorbit, shearstep, sigilvolley, sinter, slingwell, subtone, tensor, tickcage, vectorlance, whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
-3. **Re-audit the 31 implemented mechanic moves** in `packs/sandbox/src/combat/ucsm/mechanics/`.
+1. **28 Codex template casts not started**, beginning with shearforce, shearorbit, shearstep, sigilvolley, sinter, slingwell, subtone, tensor, tickcage, vectorlance, whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
+2. **Re-audit the 31 implemented mechanic moves** in `packs/sandbox/src/combat/ucsm/mechanics/`.
 
 ## How the work was run
 - **Briefs** are in `briefs/`: `upgrade.md` for upgrading existing casts, `rig-upgrade.md` for the Codex template casts, `new-cast.md` for building a new one, `codex-system.md` for the shared rig.

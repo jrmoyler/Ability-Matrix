@@ -2143,8 +2143,8 @@
    ],
    "onScreen": "A pale teal sail hangs over the group while concentric ring sheets and fluttering streaks stream along the line from the caster, leaving a faint teal wisp trail at 2.3 s.",
    "captureError": null,
-   "status": "upgraded-7",
-   "newScore": 7
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/latebolt",
@@ -2383,7 +2383,8 @@
    ],
    "onScreen": "A glowing lime-yellow ring of scribble strokes lies under the dummies, flings them outward, and settles into a green pool with a faint rim.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/penumbra",
@@ -2404,7 +2405,8 @@
    ],
    "onScreen": "A violet panel curtain hangs at the target while violet streaks and a dark wake run down the line, dummies drop, and a faint dark trail remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/plumbswing",
@@ -2425,7 +2427,8 @@
    ],
    "onScreen": "A huge cream faceted plumb bob on a rod hangs and swings across the foreground beside the caster while a long arc line crosses the scene, leaving a floor stripe and debris.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/presslance",
@@ -2448,7 +2451,8 @@
    ],
    "onScreen": "A large orange press plate slams among the dummies while flat peach shards and burst stars fill a red band down the line, which remains as a red trail.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/raster",
@@ -2471,7 +2475,8 @@
    ],
    "onScreen": "A white scan stripe sweeps down the line among flat cyan slats and long bars to the dummies, rings flash, and a faint cyan scanline trail stays.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/reliclash",
@@ -2494,7 +2499,8 @@
    ],
    "onScreen": "Small flat gold chain links line the path from caster to the dummies over a warm floor glow, a chain arcs over the group, and a gold smear remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/scarp",
@@ -2518,7 +2524,8 @@
    ],
    "onScreen": "A drum of tan box blocks stands over the group behind a striped translucent sheet, bursts outward with an orange flash that flings the dummies, and leaves a crumbled pile on an orange stain at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/shearforce",

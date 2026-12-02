@@ -1173,7 +1173,7 @@ const SLAB_FRAGMENT = /* glsl */ `
     alpha *= mix(1.0, smoothstep(0.2, 0.6, tear), smoothstep(0.6, 0.98, vH) * 0.8);
     float dn = snoise(vWorld * 0.85 + vec3(0.0, uTime * 0.4, uSeed)) * 0.5 + 0.5;
     float keep = smoothstep(uDissolve * 1.15 - 0.08, uDissolve * 1.15 + 0.04, dn);
-    alpha *= keep;
+    alpha *= keep * (1.0 - smoothstep(0.30, 0.76, abs(vGrid.y))) * 0.55;
     col += uColorTint * (1.0 - smoothstep(0.0, 0.12, keep)) * step(0.001, uDissolve) * 0.5;
     if (alpha < 0.01) discard;
     gl_FragColor = vec4(col * mix(1.0, uGlobalGlow, 0.5), clamp(alpha, 0.0, 1.0));
@@ -1188,6 +1188,50 @@ const SLAB_FRAGMENT = /* glsl */ `
  * dissolve on the way out. The owner fills the pose (`setPose`) each frame;
  * `sync` reads the look from settings.katabatic.
  */
+const BILLOW_VERTEX = /* glsl */ `
+  attribute vec3 aPlume;
+  uniform vec3 uOrigin, uDir, uSide;
+  uniform float uHead, uTail, uLength, uHeight, uHalfW, uShell, uRoll;
+  uniform float uNose, uShear, uSpread, uSlump, uSeed;
+  varying vec2 vPuff;
+  varying float vPhase;
+  void main() {
+    vPhase = aPlume.z + uSeed;
+    float phase = vPhase + 0.55 * uRoll;
+    float row = aPlume.y;
+    float at = mix(uTail, uHead, 1.0 - row * (0.17 + 0.11 * sin(vPhase)));
+    at += (sin(phase) * 0.55 + 0.35 - row * 0.25) * uNose;
+    float run = clamp(at / max(1.0, uLength), 0.0, 1.3);
+    float side = aPlume.x * uHalfW * (1.0 + uSpread) + uShear * run * run;
+    float scale = (0.68 + 0.22 * sin(vPhase)) * (1.0 + uShell * 0.35);
+    float height = max(0.12, uHeight * (1.0 - uSlump) * scale);
+    vec3 centre = uOrigin + uDir * at + uSide * side;
+    centre.y += height * (0.61 + 0.19 * cos(phase));
+    vec4 view = viewMatrix * vec4(centre, 1.0);
+    view.xy += position.xy * vec2(scale * uHalfW * 0.58, height * 0.69);
+    vPuff = position.xy;
+    gl_Position = projectionMatrix * view;
+  }
+`;
+const BILLOW_FRAGMENT = /* glsl */ `
+  uniform vec3 uColorTint, uColorBody, uColorDeep;
+  uniform float uRoll, uShellAlpha, uOpacity, uDissolve;
+  varying vec2 vPuff;
+  varying float vPhase;
+  ${noiseGLSL}
+  void main() {
+    vec3 sampleAt = vec3(vPuff * 1.24, vPhase + uRoll * 0.16);
+    float churn = snoise(sampleAt) + 0.36 * snoise(sampleAt * 2.5);
+    float density = 1.0 - dot(vPuff, vPuff) + churn * 0.49;
+    float alpha = smoothstep(0.10 + uDissolve, 0.86 + uDissolve, density);
+    alpha *= (1.0 - smoothstep(0.66, 1.0, length(vPuff))) * uShellAlpha * uOpacity * (1.0 - uDissolve);
+    if (alpha < 0.01) discard;
+    vec3 col = mix(uColorDeep, uColorBody, smoothstep(-0.7, 0.5, churn));
+    col = mix(col, uColorTint, smoothstep(-0.5, 1.0, churn + 0.65 * vPuff.y) * 0.48);
+    gl_FragColor = vec4(col, min(0.85, alpha));
+  }
+`;
+
 export function createKatabaticSlabMaterial(haze = false) {
   const material = new ShaderMaterial({
     transparent: true,
@@ -1234,8 +1278,8 @@ export function createKatabaticSlabMaterial(haze = false) {
       uColorBody: { value: new Color() },
       uColorDeep: { value: new Color() }
     }),
-    vertexShader: SLAB_VERTEX,
-    fragmentShader: SLAB_FRAGMENT
+    vertexShader: haze ? BILLOW_VERTEX : SLAB_VERTEX,
+    fragmentShader: haze ? BILLOW_FRAGMENT : SLAB_FRAGMENT
   });
   material.userData.sync = () => {
     const c = settings[ID];
