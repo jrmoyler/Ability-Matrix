@@ -1087,7 +1087,12 @@ const CURTAIN_VERTEX = /* glsl */ `
   vec3 curtainPoint(vec2 g) {
     float x = g.x * uHalfW;
     float boil = snoise(vec3(g.x * 2.2, g.y * 1.5 - uTime * uChurn, uSeed)) * 0.5 + 0.5;
-    float h = g.y * uHeight * uGrow;
+    // Three uneven tongues entrain silt from the ground. Arch the hem
+    // between their roots and sweep the outer flanks back into the wake.
+    float roots = 0.5 + 0.5 * cos(g.x * 8.3 + 1.4 * boil + uSeed);
+    float foot = pow(max(0.0, 1.0 - g.y), 2.0);
+    float h = uHeight * uGrow * (g.y + foot * 0.17 * roots * roots);
+    x *= 1.0 - 0.24 * g.y * g.y;
     // Billowed, ragged top: puffs push the upper edge up and down.
     float puffTop = 1.0 - abs(snoise(vec3(g.x * 1.6, uTime * uChurn * 0.4, uSeed + 6.0)));
     h += 0.12 * uFray * uHeight * uGrow * g.y * g.y * (puffTop - 0.5);
@@ -1096,7 +1101,7 @@ const CURTAIN_VERTEX = /* glsl */ `
     float crack = uSnap * sin(g.x * 9.0 - uTime * 26.0) * g.y;
     // The hem rolls forward along the floor in a churning dust roll.
     float hemRoll = pow(1.0 - g.y, 3.0) * (0.5 + 0.5 * sin(g.x * 5.0 - uTime * 3.0 + uSeed));
-    float z = pleat + belly + crack + 0.25 * uFray * (boil - 0.5) * g.y + 0.7 * hemRoll;
+    float z = pleat + belly + crack + 0.25 * uFray * (boil - 0.5) * g.y + 0.7 * hemRoll - uHalfW * 0.65 * g.x * g.x;
     // Tip forward about the hem.
     float a = uFall * 1.5707963;
     float y1 = h * cos(a) - z * sin(a);
@@ -1183,7 +1188,9 @@ const CURTAIN_FRAGMENT = /* glsl */ `
     float hemN = snoise(vec3(vGrid.x * 4.0 - uTime * 1.2, uSeed + 3.0, uTime * 0.3)) * 0.5 + 0.5;
     float hemN2 = snoise(vec3(vGrid.x * 9.0 + uTime * 0.8, uSeed + 8.0, 0.0)) * 0.5 + 0.5;
     float hem = smoothstep(0.0, 0.05 + 0.3 * hemN * hemN2 + 0.1 * hemN, vH);
-    float alpha = uOpacity * top * ends * hem * (0.9 + 0.1 * puff);
+    float dust = smoothstep(-0.48, 0.48, snoise(fp * 1.7 + grain * 0.18));
+    col = mix(col, uColorTint, (1.0 - vH) * dust * 0.19);
+    float alpha = uOpacity * top * ends * hem * mix(0.22, 0.92, dust);
     // As it slams down it turns to settling dust.
     alpha *= 1.0 - smoothstep(0.6, 1.0, uFall);
     float dn = snoise(vWorld * 0.8 + vec3(0.0, uTime * 0.5, uSeed)) * 0.5 + 0.5;

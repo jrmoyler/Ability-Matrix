@@ -30,7 +30,7 @@ State after PR #25 (branch `claude/bold-fermi-ullbrj`), which followed PR #24 (V
   - Headless captures run slowly with the WebGPU layer on software rendering (about 1 fps); the sandbox's 1/20 s delta clamp then makes every cast run in slow motion. That is the capture environment, not the cast.
 
 ## Still to do, in priority order
-1. **Katabatic and Loess** (`upgraded-7`): see the notes above for what keeps each at 7.
+1. **Katabatic Sheet** remains at 7. Its front now divides into low, translucent fingers and the floor shows between individual frost marks. In the 8 m capture, the taper at either side of the front still describes a single surface. Loess Curtain reached 8 in this pass. Its dust front has an irregular, porous hem and drops a continuous wind-rippled bank that connects the caster’s path to the burial mound. Both sheets show frames 6, 13, 27 and 49. [Katabatic Sheet](../sheets/codex__katabatic-sheet.jpg) · [Loess Curtain](../sheets/codex__loess-sheet.jpg)
 2. **35 Codex template casts not started**, the `rig` entries with `status: not-started` (scores 5–7): overtone, penumbra, plumbswing, presslance, raster, reliclash, scarp, shearforce, shearorbit, shearstep, sigilvolley, sinter, slingwell, subtone, tensor, tickcage, vectorlance, whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
 3. **Re-audit the 31 implemented mechanic moves** in `packs/sandbox/src/combat/ucsm/mechanics/`.
 

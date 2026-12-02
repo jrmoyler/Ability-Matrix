@@ -8,9 +8,9 @@ import { BufferGeometry, Float32BufferAttribute, Sphere, Vector3 } from 'three';
  *    curtain material hangs, pleats, bellies, snaps and tips in its vertex
  *    stage. `aGrid.x` −1..1 across the curtain, `aGrid.y` 0..1 hem → top.
  *  - `createLoessRidgeGeometry` — the drift the curtain lays along the line:
- *    a low, broken field of small dunes of varied size and spacing, set off
+ *    a continuous winding bank with asymmetric shoulders, displaced
  *    left and right of the line, each with a long back, a steep slip face
- *    and ripples turned its own way, bare floor between them. x across in metres (half-width `width`), y up in
+ *    and wind ripples across the crest. x across in metres (half-width `width`), y up in
  *    metres, z 0..1 along the line (the owner stretches it to the cast's
  *    length). `aAlong` (= z) lets the material reveal it behind the head.
  *    The colour attribute carries the ramp position (dark silt in the troughs
@@ -80,53 +80,21 @@ export function createLoessRidgeGeometry({ cols = 48, rows = 240, width = 1.6, n
   const col = [];
   const along = [];
   const index = [];
-  // A broken drift: `count` small dunes of varied size and spacing, set off
-  // left and right of the line, each with a gentle windward back and a steep
-  // slip face turned its own way; bare floor between them.
-  const dunes = [];
-  let z0 = 0.02;
-  for (let k = 0; k < count && z0 < 0.97; k++) {
-    const r = (n) => hash(k * 13.7 + n + seed * 5.1);
-    const len = 0.03 + 0.07 * r(1);
-    const zc = Math.min(0.97, z0 + len * (0.4 + 0.5 * r(2)));
-    z0 = zc + len * (0.2 + 0.9 * r(3));
-    const h = (near + (far - near) * zc) * (0.6 + 0.55 * r(4));
-    dunes.push({
-      zc,
-      len,
-      xc: (r(5) - 0.5) * width * 1.1,
-      hw: 0.35 + 0.55 * r(6),
-      h: Math.min(far, Math.max(near * 0.8, h)),
-      lee: r(7) < 0.5 ? -1 : 1,
-      ang: (r(8) - 0.5) * 1.4
-    });
-  }
+  // Wind deposits a continuous bank. Its shallow windward slope rolls up
+  // to a winding crest, then breaks sharply into the narrow lee face.
   for (let j = 0; j <= rows; j++) {
     const z = j / rows;
+    const crest = width * (lump(z * 3, seed) - 0.5) * 0.85;
+    const breadth = width * (0.72 + 0.24 * lump(z * 5, seed + 1));
+    const height = (near + (far - near) * z) * (0.8 + 0.2 * lump(z * 8, seed));
+    const toe = Math.min(1, z * 18, (1 - z) * 20);
     for (let i = 0; i <= cols; i++) {
       const X = ((i / cols) * 2 - 1) * width;
-      let y = -0.03;
-      let f = 0;
-      let ang = 0;
-      for (let k = 0; k < dunes.length; k++) {
-        const d = dunes[k];
-        const u = (z - d.zc) / d.len;
-        const v = (X - d.xc) / d.hw;
-        // Slip face on the lee side of each dune, a long back on the other.
-        const vs = v * d.lee > 0 ? v * 1.8 : v * 0.8;
-        const q = u * u + vs * vs;
-        if (q >= 1) continue;
-        const b = Math.pow(1 - q, 1.4);
-        const hh = d.h * b;
-        if (hh > y) {
-          y = hh;
-          f = b;
-          ang = d.ang;
-        }
-      }
-      // Ripples, turned a different way on each dune.
-      const ripple = 0.03 * Math.sin((X * Math.cos(ang) + z * 10 * Math.sin(ang + 1.2)) * 9 + lump(z * 20, seed + 2) * 2) * f;
-      y = Math.max(-0.03, y + ripple);
+      const offset = (X - crest) / breadth;
+      const slope = Math.abs(offset) * (offset > 0 ? 2.2 : 1.05);
+      const f = Math.pow(Math.max(0, 1 - slope), 1.35);
+      const ripple = 0.055 * Math.sin(z * count * Math.PI * 2 + offset * 5) * f;
+      const y = (height * f + ripple) * toe - 0.025;
       pos.push(X, y, z);
       along.push(z);
       const k2 = Math.min(1, f * 1.5) * (ripple > 0 ? 1 : 0.6);
