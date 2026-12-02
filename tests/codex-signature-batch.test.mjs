@@ -139,3 +139,27 @@ for (const id of [
     ability.dispose();
   });
 }
+
+// A planted lance should carry its travel roll into contact. Resetting its
+// roll at the phase boundary made the fins jump by about two radians.
+test('Vector Lance carries its fin orientation across the contact frame', async () => {
+  const { createSignature } = await import('../packs/sandbox/src/assets/codex/signatures/VectorLance.js');
+  const { default: preset } = await import('../packs/sandbox/src/config/codex/vectorlance.js');
+  const signature = createSignature();
+  const cast = {
+    origin: new Vector3(), direction: new Vector3(0, 0, 1), age: 0.5, u: 1,
+    length: 8, isActive: true, impactTime: 0, fadeTime: 0
+  };
+  const globals = { opacity: 1, shaderIntensity: 1, glow: 1 };
+  const finAxis = (phrase) => {
+    signature.update(cast, { fade: 1, phrase }, preset.settings, globals);
+    const instance = new Matrix4();
+    signature.mesh.getMatrixAt(0, instance);
+    return new Vector3(1, 0, 0).transformDirection(instance);
+  };
+  try {
+    assert.ok(finAxis(0).angleTo(finAxis(1)) < 0.6);
+  } finally {
+    signature.dispose();
+  }
+});

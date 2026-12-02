@@ -1,5 +1,5 @@
 import { TorusGeometry } from 'three';
-import { sculpture, surface, turned } from './Sculpture.js';
+import { assembly, sculpture, surface, turned } from './Sculpture.js';
 import { sinceImpact } from './Profiles.js';
 
 // A split bass horn, with each diaphragm oscillating down the bore.
@@ -19,7 +19,7 @@ export function createSignature() {
     ],
     28
   );
-  return sculpture(
+  const bells = sculpture(
     [
       surface(throat, '#88725a', 0, 0, 0, -Math.PI / 2),
       surface(new TorusGeometry(0.55, 0.037, 8, 28), '#caab76', 0, 0, -0.5),
@@ -54,4 +54,39 @@ export function createSignature() {
       p.scale.set(0.86, 0.86, 0.72 + 0.48 * breathe + Math.min(sinceImpact(cast), 0.5) * 0.3);
     }
   );
+  // Each pressure front leaves the bell, widens, then thins into the sound field.
+  const shells = sculpture(
+    [
+      surface(
+        turned(
+          [
+            [0.4, 0],
+            [0.53, 0.025],
+            [0.57, 0.08],
+            [0.51, 0.09]
+          ],
+          28
+        ),
+        '#c3a565',
+        0,
+        0,
+        0,
+        -Math.PI / 2
+      )
+    ],
+    3,
+    (p, i, n, cast, s) => {
+      const fan = i - 1;
+      const cycle = (cast.age * 1.65 + i / 3) % 1;
+      const envelope = Math.sin(Math.PI * cycle);
+      p.position.set(
+        fan * (1.1 + cycle * 0.64),
+        0.93 + 0.29 * (1 - Math.abs(fan)),
+        cast.u * cast.length - 0.55 * Math.abs(fan) - 0.8 - cycle * 1.65
+      );
+      p.rotation.set(-0.2, fan * 0.4, 0);
+      p.scale.setScalar((0.32 + cycle * 1.18) * envelope + 0.001);
+    }
+  );
+  return assembly(bells, shells);
 }

@@ -35,7 +35,7 @@ Review branch for PR #26, following the ten-cast pass in PR #25.
   - The first seven Codex upgrades have storyboards at 8 m: [Overtone Halo](../codex/overtone.md), [Penumbra Sheet](../codex/penumbra.md), [Plumb Swing](../codex/plumbswing.md), [Press Lance](../codex/presslance.md), [Raster Lance](../codex/raster.md), [Relic Lash](../codex/reliclash.md), [Scarp Break](../codex/scarp.md).
   - The new pose tests cover travel, impact, exit, resource disposal and finite material values for older energy presets. The initial seven-cast pass had 948 passing tests.
 
-Raster Lance and Relic Lash needed a second pass on motion. The revised scan and whip snap, plus the next ten Codex casts, each earned 8/10 in the [gameplay review with motion previews and contact sheets](pr-26-motion-review.md). All 970 tests and the full production build passed on this revision.
+Raster Lance and Relic Lash needed a second pass on motion. The revised scan and whip snap, plus the next ten Codex casts, each earned 8/10 in the [gameplay review with motion previews and contact sheets](pr-26-motion-review.md). The second pass extended the review through each cast’s exit and checked the four revised silhouettes at the regular play distance. All 971 tests and the full production build passed.
 
 ## Still to do, in priority order
 1. **18 Codex template casts not started**, beginning with whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.

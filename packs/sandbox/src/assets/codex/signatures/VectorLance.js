@@ -37,6 +37,25 @@ export function createSignature() {
       .rotateZ(a);
     parts.push(surface(fin, k === 0 ? '#e3a965' : '#415d64'));
   }
+  // A stepped ferrule separates the piercing tip from the fin assembly.
+  parts.push(
+    surface(
+      turned(
+        [
+          [0.14, 0.32],
+          [0.25, 0.37],
+          [0.25, 0.44],
+          [0.16, 0.47]
+        ],
+        12
+      ),
+      '#c39b70',
+      0,
+      0,
+      0,
+      Math.PI / 2
+    )
+  );
   parts.push(surface(new BoxGeometry(0.12, 0.12, 0.72), '#edb87e', 0, 0.14, -0.17));
   return sculpture(parts, 1, (p, i, n, cast, s, c) => {
     const t = sinceImpact(cast);
@@ -49,8 +68,8 @@ export function createSignature() {
     );
     p.rotation.set(
       pitch,
-      0.48 + 0.3 * pin + 0.18 * (1 - cast.u),
-      s.phrase ? 0.12 * Math.sin(t * 18) * Math.exp(-t * 4) : cast.u * 2
+      0.68 + 0.48 * pin + 0.18 * (1 - cast.u),
+      s.phrase ? 2 + 0.42 * Math.sin(t * 14) * Math.exp(-t * 2.2) : cast.u * 2
     );
   });
 }
