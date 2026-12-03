@@ -5,7 +5,7 @@ import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
 import { LineTrail } from './LineTrail.js';
 import { createKatabaticSheetPieceGeometry, createKatabaticSheetHeroGeometry } from '../../assets/codex/KatabaticSheetGeometry.js';
-import { createKatabaticSlabGeometry, createKatabaticRimeGeometry } from '../../assets/codex/KatabaticSheetSignatureGeometry.js';
+import { createKatabaticBillowGeometry, createKatabaticSlabGeometry, createKatabaticRimeGeometry } from '../../assets/codex/KatabaticSheetSignatureGeometry.js';
 import {
   createKatabaticSheetBodyMaterial,
   createKatabaticSheetLensMaterial,
@@ -195,7 +195,8 @@ export class KatabaticSheetAbility extends Ability {
     this.slab = this._mesh(this.slabGeometry, this.slabMaterial, LAYER.VFX, 11);
     // A second, looser layer of fog billowing off the core.
     this.hazeMaterial = createKatabaticSlabMaterial(true);
-    this.haze = this._mesh(this.slabGeometry, this.hazeMaterial, LAYER.VFX, 12);
+    this.billowGeometry = createKatabaticBillowGeometry();
+    this.haze = this._mesh(this.billowGeometry, this.hazeMaterial, LAYER.VFX, 12);
     this.rimeGeometry = createKatabaticRimeGeometry();
     this.rimeMaterial = createKatabaticRimeMaterial();
     this.rime = this._mesh(this.rimeGeometry, this.rimeMaterial, LAYER.VFX, 2);
@@ -1055,6 +1056,7 @@ export class KatabaticSheetAbility extends Ability {
     this.slabGeometry.dispose();
     this.slabMaterial.dispose();
     this.hazeMaterial.dispose();
+    this.billowGeometry.dispose();
     this.rimeGeometry.dispose();
     this.rimeMaterial.dispose();
     super.dispose();

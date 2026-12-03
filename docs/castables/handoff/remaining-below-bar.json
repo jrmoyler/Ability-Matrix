@@ -2143,8 +2143,8 @@
    ],
    "onScreen": "A pale teal sail hangs over the group while concentric ring sheets and fluttering streaks stream along the line from the caster, leaving a faint teal wisp trail at 2.3 s.",
    "captureError": null,
-   "status": "upgraded-7",
-   "newScore": 7
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/latebolt",
@@ -2264,8 +2264,8 @@
    ],
    "onScreen": "A row of wooden spindle posts on a long rail rises along the line, brown starburst decals lay a strip to the group, the posts gather into a pile there and a brown strip remains at 2.3 s.",
    "captureError": null,
-   "status": "upgraded-7",
-   "newScore": 7
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/magnetar",
@@ -2383,7 +2383,8 @@
    ],
    "onScreen": "A glowing lime-yellow ring of scribble strokes lies under the dummies, flings them outward, and settles into a green pool with a faint rim.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/penumbra",
@@ -2404,7 +2405,8 @@
    ],
    "onScreen": "A violet panel curtain hangs at the target while violet streaks and a dark wake run down the line, dummies drop, and a faint dark trail remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/plumbswing",
@@ -2425,7 +2427,8 @@
    ],
    "onScreen": "A huge cream faceted plumb bob on a rod hangs and swings across the foreground beside the caster while a long arc line crosses the scene, leaving a floor stripe and debris.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/presslance",
@@ -2448,7 +2451,8 @@
    ],
    "onScreen": "A large orange press plate slams among the dummies while flat peach shards and burst stars fill a red band down the line, which remains as a red trail.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/raster",
@@ -2471,7 +2475,8 @@
    ],
    "onScreen": "A white scan stripe sweeps down the line among flat cyan slats and long bars to the dummies, rings flash, and a faint cyan scanline trail stays.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/reliclash",
@@ -2494,7 +2499,8 @@
    ],
    "onScreen": "Small flat gold chain links line the path from caster to the dummies over a warm floor glow, a chain arcs over the group, and a gold smear remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/scarp",
@@ -2518,7 +2524,8 @@
    ],
    "onScreen": "A drum of tan box blocks stands over the group behind a striped translucent sheet, bursts outward with an orange flash that flings the dummies, and leaves a crumbled pile on an orange stain at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/shearforce",
@@ -2540,7 +2547,8 @@
    ],
    "onScreen": "A tall peach shear glyph stands at the dummies while a red-orange band with burst stars and flanking coin cards runs down the line, leaving a red floor trail.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/shearorbit",
@@ -2562,7 +2570,8 @@
    ],
    "onScreen": "White arcs loop over the line while tan rock blocks orbit and drop along it onto a brown strip, then the brown strip remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/shearstep",
@@ -2585,7 +2594,8 @@
    ],
    "onScreen": "Rows of flat red slabs and a white rail step down the line with ripple rings to the dummies, a few targets fall, and a faint red trail remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/sigilvolley",
@@ -2607,7 +2617,8 @@
    ],
    "onScreen": "Curtains of thin white-blue arc lines with star sigils sweep from the caster to the dummies, a ring flashes at the target, and a fading blue fan stays on the floor.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/sinter",
@@ -2633,7 +2644,8 @@
    ],
    "onScreen": "A ring of ochre plates sits round the dummies, flattens outward into a sunburst of plates that pins the targets, and leaves an orange crust disc.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/slingwell",
@@ -2656,7 +2668,8 @@
    ],
    "onScreen": "Cream spiral rings lie under the dummies, a pale cone lifts with orange-brown radial streaks as dummies are flung, and a brown crater stain remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/subtone",
@@ -2678,7 +2691,8 @@
    ],
    "onScreen": "A lime wire dome at the target and floating wire loop glyphs sit over green ripple bands running down the line, which shrink to a green ripple strip.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/tensor",
@@ -2702,7 +2716,8 @@
    ],
    "onScreen": "An orange bar cage stands round the dummies, a red pressure pool spreads beneath as it tightens, and it collapses to a red stain.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/tickcage",
@@ -2724,7 +2739,8 @@
    ],
    "onScreen": "A ring of copper-brown slabs stands round the group from f8, topples inward into a pile and leaves an orange-brown floor stain at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/vectorlance",
@@ -2747,7 +2763,8 @@
    ],
    "onScreen": "A thin red beam with ripple rings and small arrow glyphs runs from the caster to a faceted orange crystal head among the dummies, then fades to a faint red smear.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8
   },
   {
    "uid": "codex/whisperwell",
@@ -3128,5 +3145,5 @@
    "status": "not-started"
   }
  ],
- "updatedOn": "2026-12-01"
+ "updatedOn": "2026-12-02"
 }

@@ -1053,7 +1053,10 @@ const SLAB_VERTEX = /* glsl */ `
     float a = g.y * 1.5707963;
     float across = sin(a) * w;
     float up = cos(a);
-    float crown = pow(max(up, 0.0), 0.3);
+    // Offset the leading fingers across the wind. Their shoulders have
+    // separate heights and velocities, so the nose rolls in uneven lobes.
+    float rolls = 0.5 + 0.5 * cos(g.y * 8.5 + uRoll * 0.42 + uSeed);
+    float crown = pow(max(up, 0.0), 0.85) * (0.45 + 0.32 * rolls);
     float lobe = uCleft * uSpread * exp(-g.y * g.y * 9.0) * smoothstep(-uHeadLen, 0.0, x);
     float n = snoise(vec3(d * 0.6 - uTime * 0.9, g.y * 2.2, uSeed));
     float top = uHeight * (1.0 - uSlump);
@@ -1070,6 +1073,7 @@ const SLAB_VERTEX = /* glsl */ `
     float hf = clamp(y / max(0.05, h * top), 0.0, 1.0);
     float fwd = uNose * uOver * tn * sin(3.1415927 * hf) * (1.0 - 0.5 * uSlump);
     hNorm = clamp(y / max(0.05, uHeight), 0.0, 1.0);
+    fwd += uNose * rise * (rolls - 0.45) * (0.6 + tn);
     dOut = d;
     return uOrigin + uDir * (d + fwd) + uSide * across + vec3(0.0, y + 0.01, 0.0);
   }
@@ -1142,14 +1146,16 @@ const SLAB_FRAGMENT = /* glsl */ `
     float streak = smoothstep(0.55, 0.95, st);
     // Ramp: deep in the folds and at the base, saturated cold through the
     // puffs, pale ice only on the sunlit tops of the puffs; no white glaze.
-    float t = clamp(puff * 0.55 + lam * 0.35 + vH * 0.3 - 0.28, 0.0, 1.0);
+    // Diffuse forward scattering within each billow softens its boundary.
+    float vapor = smoothstep(-0.55, 0.65, snoise(fp * 0.76 + b2 * 0.36));
+    float t = clamp(0.22 + 0.42 * vapor + 0.17 * lam + 0.12 * vH, 0.0, 1.0);
     vec3 col = mix(uColorDeep, uColorBody, smoothstep(0.1, 0.62, t));
     col = mix(col, uColorTint, smoothstep(0.62, 0.98, t) * 0.7);
     col += uColorTint * streak * uStreak * (0.2 + 0.8 * vH) * 0.35;
     // Spray off the crest of the rolled head: a soft frosty band, not a glaze.
     float crown = 1.0 - smoothstep(0.55, 0.95, abs(vGrid.y));
     float lip = smoothstep(0.0, 0.2, vTn) * (1.0 - smoothstep(0.35, 0.7, vTn)) * crown * smoothstep(0.55, 0.9, puff);
-    col += uColorCore * lip * uLip * 0.5 * uShaderIntensity * (1.0 - uSlumpF);
+    col += uColorCore * lip * uLip * 0.13 * uShaderIntensity * (1.0 - uSlumpF);
     // Dense through the middle, thin vapour at the limb, ragged where it meets
     // the floor and torn into streamers along the crown; the tail thins out.
     float alpha = uOpacity * smoothstep(0.0, 0.35, vGrid.x) * (0.6 + 0.4 * smoothstep(0.1, 0.5, vH));
@@ -1158,12 +1164,16 @@ const SLAB_FRAGMENT = /* glsl */ `
     alpha *= mix(1.0, smoothstep(0.35, 0.8, puff) * uShellAlpha, layer);
     float fringe = 1.0 - abs(vGrid.y) + (puff - 0.5) * 0.4;
     alpha *= smoothstep(0.0, 0.25, fringe);
-    alpha *= smoothstep(0.05, 0.4, puff) * 0.35 + 0.65;
+    // Open gaps through the core as well as the outer haze, and feather
+    // the nose to zero density where its surface meets the floor.
+    float density = 0.5 + 0.5 * snoise(fp * 0.84 + vec3(0.0, b2, 0.0));
+    alpha *= smoothstep(0.16, 0.69, density + 0.12 * b2);
+    alpha *= 1.0 - smoothstep(0.62 + 0.14 * density, 1.0, vTn);
     float tear = snoise(vec3((vD + uTime * uFlow) * 0.45, vGrid.y * 6.0, uSeed + 11.0)) * 0.5 + 0.5;
     alpha *= mix(1.0, smoothstep(0.2, 0.6, tear), smoothstep(0.6, 0.98, vH) * 0.8);
     float dn = snoise(vWorld * 0.85 + vec3(0.0, uTime * 0.4, uSeed)) * 0.5 + 0.5;
     float keep = smoothstep(uDissolve * 1.15 - 0.08, uDissolve * 1.15 + 0.04, dn);
-    alpha *= keep;
+    alpha *= keep * (1.0 - smoothstep(0.30, 0.76, abs(vGrid.y))) * 0.55;
     col += uColorTint * (1.0 - smoothstep(0.0, 0.12, keep)) * step(0.001, uDissolve) * 0.5;
     if (alpha < 0.01) discard;
     gl_FragColor = vec4(col * mix(1.0, uGlobalGlow, 0.5), clamp(alpha, 0.0, 1.0));
@@ -1178,6 +1188,50 @@ const SLAB_FRAGMENT = /* glsl */ `
  * dissolve on the way out. The owner fills the pose (`setPose`) each frame;
  * `sync` reads the look from settings.katabatic.
  */
+const BILLOW_VERTEX = /* glsl */ `
+  attribute vec3 aPlume;
+  uniform vec3 uOrigin, uDir, uSide;
+  uniform float uHead, uTail, uLength, uHeight, uHalfW, uShell, uRoll;
+  uniform float uNose, uShear, uSpread, uSlump, uSeed;
+  varying vec2 vPuff;
+  varying float vPhase;
+  void main() {
+    vPhase = aPlume.z + uSeed;
+    float phase = vPhase + 0.55 * uRoll;
+    float row = aPlume.y;
+    float at = mix(uTail, uHead, 1.0 - row * (0.17 + 0.11 * sin(vPhase)));
+    at += (sin(phase) * 0.55 + 0.35 - row * 0.25) * uNose;
+    float run = clamp(at / max(1.0, uLength), 0.0, 1.3);
+    float side = aPlume.x * uHalfW * (1.0 + uSpread) + uShear * run * run;
+    float scale = (0.68 + 0.22 * sin(vPhase)) * (1.0 + uShell * 0.35);
+    float height = max(0.12, uHeight * (1.0 - uSlump) * scale);
+    vec3 centre = uOrigin + uDir * at + uSide * side;
+    centre.y += height * (0.61 + 0.19 * cos(phase));
+    vec4 view = viewMatrix * vec4(centre, 1.0);
+    view.xy += position.xy * vec2(scale * uHalfW * 0.58, height * 0.69);
+    vPuff = position.xy;
+    gl_Position = projectionMatrix * view;
+  }
+`;
+const BILLOW_FRAGMENT = /* glsl */ `
+  uniform vec3 uColorTint, uColorBody, uColorDeep;
+  uniform float uRoll, uShellAlpha, uOpacity, uDissolve;
+  varying vec2 vPuff;
+  varying float vPhase;
+  ${noiseGLSL}
+  void main() {
+    vec3 sampleAt = vec3(vPuff * 1.24, vPhase + uRoll * 0.16);
+    float churn = snoise(sampleAt) + 0.36 * snoise(sampleAt * 2.5);
+    float density = 1.0 - dot(vPuff, vPuff) + churn * 0.49;
+    float alpha = smoothstep(0.10 + uDissolve, 0.86 + uDissolve, density);
+    alpha *= (1.0 - smoothstep(0.66, 1.0, length(vPuff))) * uShellAlpha * uOpacity * (1.0 - uDissolve);
+    if (alpha < 0.01) discard;
+    vec3 col = mix(uColorDeep, uColorBody, smoothstep(-0.7, 0.5, churn));
+    col = mix(col, uColorTint, smoothstep(-0.5, 1.0, churn + 0.65 * vPuff.y) * 0.48);
+    gl_FragColor = vec4(col, min(0.85, alpha));
+  }
+`;
+
 export function createKatabaticSlabMaterial(haze = false) {
   const material = new ShaderMaterial({
     transparent: true,
@@ -1224,8 +1278,8 @@ export function createKatabaticSlabMaterial(haze = false) {
       uColorBody: { value: new Color() },
       uColorDeep: { value: new Color() }
     }),
-    vertexShader: SLAB_VERTEX,
-    fragmentShader: SLAB_FRAGMENT
+    vertexShader: haze ? BILLOW_VERTEX : SLAB_VERTEX,
+    fragmentShader: haze ? BILLOW_FRAGMENT : SLAB_FRAGMENT
   });
   material.userData.sync = () => {
     const c = settings[ID];
@@ -1359,7 +1413,7 @@ const RIME_FRAGMENT = /* glsl */ `
     vec3 col = uColorDeep * (0.85 + 0.3 * grain);
     // A faint hoar haze in the clumps, the feathers dim frost over it.
     col = mix(col, uColorRime, (halo * 0.35 + smoothstep(0.55, 0.85, clumps) * 0.18) * edgeFall);
-    col = mix(col, uColorFrost, feather * 0.6);
+    col = mix(col, uColorFrost, feather * 0.94);
     float glint = step(0.985, fract(sin(dot(floor(r * 9.0), vec2(12.9898, 78.233))) * 43758.5453));
     glint *= 0.5 + 0.5 * sin(uTime * 7.0 + vWorld.x * 31.0);
     col += uColorCore * glint * spine * present * uGlow * 0.6;
@@ -1368,7 +1422,7 @@ const RIME_FRAGMENT = /* glsl */ `
     col = mix(col, uColorFrost, fresh * 0.35 * uGlow);
     float er = snoise(vec3(vWorld.xz * 0.7, uSeed + 9.0)) * 0.5 + 0.5;
     mask *= smoothstep(uErode - 0.05, uErode + 0.12, er);
-    float alpha = mask * uOpacity * (0.8 + 0.2 * cover);
+    float alpha = mask * uOpacity * clamp(0.08 + 0.95 * cover + 0.18 * fresh, 0.0, 1.0);
     if (alpha < 0.01) discard;
     gl_FragColor = vec4(col * mix(1.0, uGlobalGlow, 0.3), clamp(alpha, 0.0, 1.0));
   }

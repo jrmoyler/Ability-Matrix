@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Vector3 } from 'three';
+import { createLoessRidgeGeometry } from '../packs/sandbox/src/assets/codex/LoessCurtainSignatureGeometry.js';
 import { settings } from '../packs/sandbox/src/config/settings.js';
 import { KatabaticSheetAbility, buildEditor as katabaticEditor } from '../packs/sandbox/src/abilities/codex/KatabaticSheetAbility.js';
 import katabatic from '../packs/sandbox/src/config/codex/katabatic.js';
@@ -196,4 +197,18 @@ test('loess: reuse resets, editor exposes every key, dispose frees', () => {
   a.destroy();
   a.dispose();
   assert.equal(disposed, 5);
+});
+
+test('loess leaves a continuous crest between tapered ends', () => {
+  const cols = 24;
+  const rows = 64;
+  const ridge = createLoessRidgeGeometry({ cols, rows });
+  const vertices = ridge.getAttribute('position');
+  for (let row = 0; row <= rows; row++) {
+    const heights = Array.from({ length: cols + 1 }, (_, i) => vertices.getY(row * (cols + 1) + i));
+    const crest = Math.max(...heights);
+    if (row === 0 || row === rows) assert.ok(crest <= 0, 'buried toe');
+    else assert.ok(crest > 0, `continuous deposit at row ${row}`);
+  }
+  ridge.dispose();
 });
