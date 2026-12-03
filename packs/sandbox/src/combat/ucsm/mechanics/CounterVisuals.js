@@ -1,4 +1,5 @@
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, MeshStandardMaterial, Shape, Vector2, Vector3 } from 'three';
+import { buildCounterImpact, poseCounterImpact, returnPath } from './CounterReturns.js';
 import { createCounterHeroGeometry, COUNTER_HERO_SLUGS } from './CounterHeroGeometry.js';
 import {
   addGround,
@@ -54,13 +55,13 @@ import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from './presets.js';
  *
  * ## The return (`reversal` cue, 0.7 s)
  *
- *   1. **trail** — eight shader segments from defender to attacker, revealed by
+ *   1. **trail** — eight shader segments on the move’s own trajectory, revealed by
  *      the projectile as it passes and then bleeding out.
  *   2. **projectile** — the hero surface, scaled down and turned to face its
  *      travel, with a solid core and a mote wake.
- *   3. **impact** — solid rings and the element's shards at the move's real
- *      footprint / splash radius, a shockwave and its distortion twin, a floor
- *      mark and a burst of motes; scaled in on the hit and out before removal.
+ *   3. **impact** — the move’s own articulated sculpture at its footprint or
+ *      splash radius. A secondary floor mark, distortion and motes support
+ *      the silhouette as its parts unfold and settle.
  *   4. **beat feedback** — camera shake, a flash in the move's edge colour and
  *      a point-light punch on the landing tick (`ConvergenceCounterStanceFeedback.js`).
  *
@@ -177,12 +178,12 @@ const TRAIL_SEGMENTS = 8;
 
 /** Solid material, floor mark and mote behaviour of each counter. */
 const STYLE = {
-  'backdraft-reprisal': { solid: 'fire', ground: GROUND_PATTERN.SCORCH, motes: MOTE_STYLE.RISE, shard: 'fang' },
-  'feedback-execution': { solid: 'storm', ground: GROUND_PATTERN.ARC, motes: MOTE_STYLE.ORBIT, shard: 'box' },
-  'undertow-reversal': { solid: 'water', ground: GROUND_PATTERN.RIPPLE, motes: MOTE_STYLE.ORBIT, shard: 'sphere' },
-  'faultline-retort': { solid: 'strata', ground: GROUND_PATTERN.FRACTURE, motes: MOTE_STYLE.RISE, shard: 'shard' },
-  'facet-reprisal': { solid: 'ice', ground: GROUND_PATTERN.FACET, motes: MOTE_STYLE.FALL, shard: 'shard' },
-  'shatterpoint-reversal': { solid: 'ice', ground: GROUND_PATTERN.RIME, motes: MOTE_STYLE.FALL, shard: 'shard' }
+  'backdraft-reprisal': { solid: 'fire', ground: GROUND_PATTERN.SCORCH, motes: MOTE_STYLE.RISE },
+  'feedback-execution': { solid: 'storm', ground: GROUND_PATTERN.ARC, motes: MOTE_STYLE.ORBIT },
+  'undertow-reversal': { solid: 'water', ground: GROUND_PATTERN.RIPPLE, motes: MOTE_STYLE.ORBIT },
+  'faultline-retort': { solid: 'strata', ground: GROUND_PATTERN.FRACTURE, motes: MOTE_STYLE.RISE },
+  'facet-reprisal': { solid: 'ice', ground: GROUND_PATTERN.FACET, motes: MOTE_STYLE.FALL },
+  'shatterpoint-reversal': { solid: 'ice', ground: GROUND_PATTERN.RIME, motes: MOTE_STYLE.FALL }
 };
 
 const slugOf = (uid) => uid?.split('/').at(-1);
@@ -466,14 +467,15 @@ export function buildCounterReversal(v, g, data, profile) {
   const seed = COUNTER_HERO_SLUGS.indexOf(slug);
 
   // 1. Trail: a fixed eight segments keeps a long return as cheap as a short one.
-  _dir.copy(end).sub(start).normalize();
+  const path = returnPath(slug, start, end, TRAIL_SEGMENTS);
   for (let i = 0; i < TRAIL_SEGMENTS; i++) {
-    _a.copy(start).lerp(end, i / TRAIL_SEGMENTS);
-    _b.copy(start).lerp(end, (i + 1) / TRAIL_SEGMENTS);
+    _a.copy(path[i]);
+    _b.copy(path[i + 1]);
+    _dir.copy(_b).sub(_a).normalize();
     _mid.copy(_a).add(_b).multiplyScalar(0.5);
-    // Each segment is 35% longer than its span so the feathered ends overlap
+    // Each segment overlaps its neighbors so the feathered ends connect
     // and the chain reads as one continuous streak.
-    const segment = v.mesh(form(v, 'trail'), r.trail, g, _mid.x, _mid.y, _mid.z, 0.34, Math.max(0.01, _a.distanceTo(_b) * 1.35), 0.34);
+    const segment = v.mesh(form(v, 'trail'), r.trail, g, _mid.x, _mid.y, _mid.z, 0.14, Math.max(0.01, _a.distanceTo(_b) * 1.15), 0.14);
     segment.quaternion.setFromUnitVectors(UP, _dir);
     segment.userData.counterTrail = i;
     bindVfx(v, segment, 'counter', { role: 'surface', life: REVERSAL_LIFE, seed: seed + i * 0.3 });
@@ -482,29 +484,22 @@ export function buildCounterReversal(v, g, data, profile) {
   // 2. Projectile: the hero surface, facing its travel, with a solid core and a wake.
   const orb = v.mesh(heroGeometry(v, data.uid), r.veil, g, start.x, start.y, start.z, 0.26, 0.26, 0.26);
   orb.quaternion.setFromUnitVectors(FORWARD, _dir);
-  orb.userData.counterProjectile = { start, end };
+  orb.userData.counterProjectile = { start, end, path };
   bindVfx(v, orb, 'counter', { role: 'surface', life: REVERSAL_LIFE, seed });
   const core = v.mesh('sphere', style.solid, orb, 0, 0.9, 0, 0.55);
   core.castShadow = false;
   addMotes(v, orb, 'counter', r.wake, r.moteMat, { name: 'counter-wake', life: REVERSAL_LIFE, seed });
 
-  // 3. Impact at the attacker, sized to the move's real footprint / splash.
+  // 3. Face the sculpture along the return and size it to the real footprint.
   const impact = new Group();
   impact.name = 'counter-impact';
   impact.userData.counterImpact = true;
   g.add(impact);
   const radius = profile?.footprint ?? profile?.splash ?? 1.2;
-  v.ring(impact, style.solid, radius, 0.12);
-  v.ring(impact, style.solid, radius * 0.62, 0.18);
-  const shardGeo = style.shard === 'fang' ? form(v, 'fang') : style.shard;
-  for (let i = 0; i < 10; i++) {
-    const a = (i * TAU) / 10;
-    const shard = v.mesh(shardGeo, style.solid, impact, Math.sin(a) * radius * 0.65, 0.2, Math.cos(a) * radius * 0.65, 0.1, 0.35 + (i % 3) * 0.1, 0.1);
-    shard.rotation.z = Math.sin(a) * 0.7;
-    shard.rotation.x = Math.cos(a) * 0.7;
-  }
+  impact.rotation.y = Math.atan2(-start.x, -start.z);
+  buildCounterImpact(v, impact, slug, radius, name => form(v, name));
   const timed = { life: REVERSAL_LIFE, delay: g.userData.counterTravel, seed };
-  addShock(v, impact, 'counter', r.shock, r.warp, radius * 1.15, { ...timed, name: 'counter-shock' });
+  addShock(v, impact, 'counter', r.shock, r.warp, radius, { ...timed, name: 'counter-shock', strength: 0.32 });
   addGround(v, impact, 'counter', r.ground, radius, { ...timed, name: 'counter-impact-ground' });
   addMotes(v, impact, 'counter', r.burst, r.burstMat, { ...timed, name: 'counter-burst' });
   return true;
@@ -521,6 +516,7 @@ const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 let _travel = 0, _age = 0, _reduced = false, _progress = 0, _burn = 1, _bleed = 1;
 
 function animateNode(node) {
+  if (node.userData.counterImpactMotion) poseCounterImpact(node, _age - _travel, _reduced);
   const m = node.userData.counterMotion;
   if (m && !_reduced) {
     const w = Math.sin(_age * (m.type === 'bolt' ? 22 : 7) + m.phase * 1.7);
@@ -546,8 +542,10 @@ function animateNode(node) {
     if (vfx) vfx.fade = _bleed;
   }
   if (node.userData.counterProjectile) {
-    const { start, end } = node.userData.counterProjectile;
-    node.position.copy(start).lerp(end, _progress);
+    const { path } = node.userData.counterProjectile;
+    const step = _progress * TRAIL_SEGMENTS;
+    const index = Math.min(TRAIL_SEGMENTS - 1, Math.floor(step));
+    node.position.lerpVectors(path[index], path[index + 1], step - index);
     node.visible = _progress < 1;
   }
   if (node.userData.counterImpact) {
@@ -556,7 +554,7 @@ function animateNode(node) {
     else {
       const grow = clamp01((_age - _travel) / 0.16);
       const exit = clamp01((REVERSAL_LIFE - _age) / 0.15);
-      node.scale.setScalar(Math.max(0.01, Math.min(0.45 + 0.55 * grow, exit)));
+      node.scale.setScalar(Math.max(0.01, Math.min(0.78 + 0.22 * grow, exit)));
     }
   }
 }

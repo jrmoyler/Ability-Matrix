@@ -75,3 +75,48 @@ test('explicit arena clear removes both live and already departing weave geometr
   assert.equal(scene.children.length, 0, 'the next cast starts with an empty scene');
   v.dispose();
 });
+
+test('every weave carries a distinct, bounded, pooled silhouette at the gameplay scale', () => {
+  const {v} = make();
+  const cases = [['infernal-circuit', 'fire'], ['cryostasis-mesh','frost'], ['neural-thunder-grid','storm'],
+    ['hydrostatic-labyrinth','water'], ['tectonic-triangulation','earth'], ['prismatic-cathedral','crystal'], ['jetstream-loom','wind']];
+  const silhouettes = new Set();
+  for (const [slug, style] of cases) {
+    const uid = 'mechanics/weave/' + slug;
+    const key = 'weaveMetalwork:' + style;
+    const first = v.build('anchor', {uid});
+    const geometry = meshes(first).find((mesh) => mesh.geometry.name === key)?.geometry;
+    assert.ok(geometry && geometry.getAttribute('position').array.every(Number.isFinite), slug);
+    assert.ok(geometry.boundingSphere.radius < 2, slug);
+    assert.ok(meshes(v.build('anchor', {uid})).some((mesh) => mesh.geometry === geometry), slug);
+    silhouettes.add(JSON.stringify(geometry.getAttribute('position').array.slice(0, 90)));
+  }
+  assert.equal(silhouettes.size, cases.length);
+  v.dispose();
+});
+
+test('fire and frost direct contacts mark actual target positions exactly once per pulse', () => {
+  for (const [uid, effect] of [['mechanics/weave/infernal-circuit','kindle'],['mechanics/weave/cryostasis-mesh','rime']]) {
+    const {m,s,v} = make();
+    for (const [id, x] of [['a',2],['b',9]])
+      s.weave.activate({id, uid, family:'weave', ownerId:'caster', position:[x,0,0]});
+    m.advance(); m.advance();
+    const impacts = m.cues.filter((c) => c.weaveEffect === effect);
+    assert.equal(impacts.length, 1);
+    assert.deepEqual(impacts[0].position, m.entities.get('enemy').position);
+    assert.equal(meshes(v.build('weave-burst', impacts[0])).length, 3);
+    v.dispose();
+  }
+});
+
+test('a perfectly countered weave crossing leaves no contact mark on the defender', () => {
+  const {m,s,v} = make();
+  const uid = 'mechanics/weave/infernal-circuit';
+  for (const [id, x] of [['a',2],['b',9]])
+    s.weave.activate({id, uid, ownerId:'caster', family:'weave', position:[x,0,0]});
+  s.counter.activate({ id:'guard', ownerId:'enemy', family:'counter', position:[5,0,0], direction:[-1,0,0] });
+  m.advance();
+  assert.ok(m.cues.some((c) => c.phase === 'reversal'));
+  assert.equal(m.cues.some((c) => c.weaveEffect === 'kindle'), false);
+  v.dispose();
+});

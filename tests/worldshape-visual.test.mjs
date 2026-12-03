@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { floodChannel } from '../packs/sandbox/src/combat/ucsm/mechanics/WorldshapeFormations.js';
 import { MECHANIC_PRESETS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
 import { Scene, Vector3 } from 'three';
 import { CombatStateManager } from '../packs/sandbox/src/combat/ucsm/CombatStateManager.js';
@@ -159,4 +160,44 @@ test('each Worldshape uses pooled faceted terrain at its physical footprint', ()
     assert.ok(!first.children.some(n => n.geometry?.type === 'CylinderGeometry'), preset.name);
     view.dispose();
   }
+});
+
+test('cover and walkable ramp occupy their footprint on the first active frame', () => {
+  for (const p of [MECHANIC_PRESETS.worldshape, ...WORLDSHAPE_VARIANTS.filter(v => v.ridges.length)]) {
+    const { view, m, region } = setup(p);
+    view.update();
+    const root = view.items.get(region.id).g;
+    assert.deepEqual(root.scale.toArray(), [1, 1, 1], p.name);
+    const rocks = root.children.filter(n => n.userData.worldshapeMotion?.type === 'uplift');
+    assert.equal(rocks.length, region.ridges.length);
+    for (const rock of rocks) assert.equal(rock.scale.y, 0.30);
+    const initial = rocks.map(rock => rock.position.toArray());
+    m.tick += m.budget.tickRate;
+    view.update();
+    for (const [i, rock] of rocks.entries()) {
+      assert.deepEqual(rock.position.toArray(), initial[i]);
+      assert.equal(rock.scale.y, 1, p.name);
+    }
+    view.dispose();
+  }
+});
+
+test('animated foam follows its raised stream channel in the actual force direction', () => {
+  const p = WORLDSHAPE_VARIANTS.find(v => v.current);
+  const { view, region } = setup(p), root = view.build('worldshape', region);
+  const yaw = Math.atan2(region.direction[0], region.direction[2]);
+  assert.equal(root.getObjectByName('worldshapeHero:the-living-floodplain').rotation.y, yaw);
+  const flecks = animated(root).filter(n => n.userData.worldshapeMotion.type === 'current');
+  for (const age of [0.28, 1.2, 5.4, 17.8]) {
+    animateWorldshape(root, age, false);
+    for (const fleck of flecks) {
+      const { dx, dz, phase, lane, radius, speed, span } = fleck.userData.worldshapeMotion;
+      const u = (phase + speed * age) % 1;
+      const along = fleck.position.x * dx + fleck.position.z * dz;
+      const side = fleck.position.x * dz - fleck.position.z * dx;
+      assert.ok(Math.abs(along - (u * 2 - 1) * span) < 1e-8);
+      assert.ok(Math.abs(side - floodChannel(lane, u) * radius) < 1e-8);
+    }
+  }
+  view.dispose();
 });

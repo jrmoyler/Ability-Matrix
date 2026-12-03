@@ -144,7 +144,7 @@ export class WeavingManager {
               }
             }
           }
-          if (profile.behavior === 'draft') s.cue('weave-burst', { ...c, position: [...s.m.entities.get(ids[0]).position], weaveEffect: 'draft', radius: profile.width });
+          if (profile.behavior === 'draft') s.cue('weave-burst', { ...c, position: [...s.m.entities.get(ids[0]).position], weaveEffect: 'draft', radius: profile.width, laneDirection: [shape.bx - shape.ax, shape.bz - shape.az] });
           if (profile.behavior === 'quake') {
             const origin = s.m.entities.get(ids[0]).position;
             const c2 = { ...c, id: `${c.id}:quake`, position: [...origin] };
@@ -246,7 +246,7 @@ export class StanceManager {
       intensity: 1 + a.bank
     });
     this.active.delete(ownerId);
-    s.cue('finisher', { ...c, visualRadius: p.finisherRadius });
+    s.cue('finisher', { ...c, visualRadius: p.finisherRadius, bankFraction: a.bank / p.bankCap });
     return true;
   }
   modify(e) {
@@ -541,7 +541,9 @@ export class WorldshapeManager {
           const c = { ...r, id: `${r.id}:pulse:${this.s.m.tick}` };
           // Keep the pulse due if the event budget is exhausted. A visual
           // impact must not advertise damage that could not be queued.
-          if (this.s.area(c, disc(r.position, p.radius), p.damage)) {
+          // A field pulse rises from the local ground under each actor.
+          // Its ridges screen line attacks, including shots fired across it.
+          if (this.s.area(c, disc(r.position, p.radius), p.damage, { groundPulse: true })) {
             this.s.cue('terrain-pulse', c);
             r.nextPulse = this.s.m.tick + this.s.t(p.pulse);
           }
@@ -694,20 +696,22 @@ export class MechanicSystems {
     });
     return true;
   }
-  targets(c, shape, swept = false, { allowEgress = false, eligible } = {}) {
+  targets(c, shape, swept = false, { allowEgress = false, eligible, groundPulse = false } = {}) {
     const team = this.m.entities.get(c.ownerId)?.teamId;
     return sorted(this.m.entities)
       .filter((e) => {
-        if (!e.alive || e.teamId === team || (eligible && !eligible(e.id)) || this.worldshape.blocked(c.position, e.position, 0, { allowEgress })) return false;
-        if (shapeContains(shape, e.position[0], e.position[2])) return true;
-        const prior = this.m.positionAt(e.id);
-        return swept && prior && shapesOverlap(shape, segment(prior, e.position));
+        if (!e.alive || e.teamId === team || (eligible && !eligible(e.id))) return false;
+        if (!shapeContains(shape, e.position[0], e.position[2])) {
+          const prior = swept && this.m.positionAt(e.id);
+          if (!prior || !shapesOverlap(shape, segment(prior, e.position))) return false;
+        }
+        return groundPulse || !this.worldshape.blocked(c.position, e.position, 0, { allowEgress });
       })
       .slice(0, this.b.maxTargets)
       .map((e) => e.id);
   }
-  area(c, shape, damage) {
-    const ids = this.targets(c, shape);
+  area(c, shape, damage, options) {
+    const ids = this.targets(c, shape, false, options);
     return !ids.length || this.emit(c, { type: 'hit', targetIds: ids, shape, damage });
   }
   result(c, reason) {
@@ -785,6 +789,16 @@ export class MechanicSystems {
     this.weave.beforeEvent(e);
     this.counter.intercept(e);
     this.stance.modify(e);
+    // Aim each crossing mark at a surviving contact after counter filtering.
+    // This hook runs only for ingested hits; a broken edge cannot flash later.
+    if (e.type === 'hit' && e.mechanic === 'weave' && ['fire', 'frost'].includes(e.element)) {
+      for (const id of e.targetIds.slice(0, this.b.maxTargets)) {
+        const target = this.m.entities.get(id);
+        if (target?.alive && target.teamId !== e.teamId)
+          this.cue('weave-burst', { id: JSON.stringify([e.eventId, id]), uid: e.abilityUid, family: 'weave',
+            ownerId: e.ownerId, position: target.position, weaveEffect: e.element === 'fire' ? 'kindle' : 'rime' });
+      }
+    }
   }
   afterEvent(e) {
     // Damage commits before this hook. End a defeated owner's mechanics now,

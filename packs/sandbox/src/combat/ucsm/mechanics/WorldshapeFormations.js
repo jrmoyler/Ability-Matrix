@@ -2,7 +2,7 @@ import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, MeshStandard
 
 const TAU = 2 * Math.PI;
 const palette = {
-  continental: [0x604637, 0x795843, 0x99785b, 0xbaa28a],
+  continental: [0x735844, 0x846650, 0x967a60, 0xac9274],
   scorched: [0x241e25, 0x302832, 0x493431, 0xdc5820],
   glacier: [0x134b60, 0x23788b, 0x569fa9, 0xa0c6cb],
   stormground: [0x242337, 0x41394f, 0x61536f, 0xb5a2d8],
@@ -10,9 +10,31 @@ const palette = {
   floodplain: [0x164454, 0x205c6b, 0x4f8a8b, 0xb0c9b8]
 };
 
+// Main bedrock cuts (x, z, height, breadth, depth, bearing, horizontal slip).
+// Field order follows its actual collision layout: a broken escarpment, a
+// split upright slab and a stack of offset terraces.
+const BEDROCK = [
+  [[-.32,-.22,1.37,.57,.39,.18,.29],[.05,.04,1.10,.68,.42,.23,.21],
+    [.38,.21,.64,.46,.33,.10,.17],[-.40,.34,.42,.41,.30,.52,.04]],
+  [[-.26,-.14,1.78,.42,.29,-.32,-.16],[.28,.13,1.40,.37,.37,-.26,.14],
+    [-.36,.37,.49,.47,.30,.22,.04],[.32,-.36,.38,.32,.23,.64,.03]],
+  [[-.42,-.08,.64,.45,.42,-.22,.10],[-.06,.10,.89,.60,.50,-.34,.04],
+    [.28,.06,1.13,.55,.38,-.19,-.11],[.35,-.30,.49,.43,.29,.11,.06]]
+];
+
 function noise(n) {
   const value = Math.sin(n * 74.237 + 18.95) * 43914.37;
   return value - Math.floor(value);
+}
+
+// The same centerline shapes the raised water and its moving foam. Bars split
+// neighboring lanes in opposite directions as the stream enters the shoal.
+export function floodChannel(lane, progress) {
+  const side = lane * 0.185;
+  const meander = Math.sin(progress * 8.8 + 0.38 * lane) * 0.079
+    + Math.sin(progress * 17.6 - 0.24 * lane) * 0.022;
+  const split = Math.exp(-((progress - 0.41) ** 2) / 0.016) * Math.sin(lane * 2.2 + 1) * 0.078;
+  return side + (meander + split) * Math.sin(progress * Math.PI);
 }
 
 /** Lofts irregular, closed cross-sections; vertex colour keeps the cut faces and bedding visible at distance. */
@@ -56,20 +78,23 @@ function sculpture(style, variation) {
 
   if (style === 'continental' || style === 'scorched') {
     const molten = style === 'scorched';
-    const plates = molten ? 9 : 6;
+    const bedrock = BEDROCK[variation % BEDROCK.length];
+    const plates = molten ? 9 : bedrock.length;
     for (let i = 0; i < plates; i++) {
       const a = i * 2.399 + seed, off = i ? 0.36 + 0.27 * noise(i + seed) : 0;
-      const x = Math.cos(a) * off, z = Math.sin(a) * off;
-      const height = i ? 0.38 + 0.84 * noise(seed + 9 * i) : 1.5 + 0.38 * noise(seed);
-      const width = i ? 0.42 : 0.65, depth = width * (molten ? 0.68 : 0.56);
+      const faultDip = 0.07 + noise(i + seed + 21) * 0.19;
+      const widthHint = i ? 0.42 : 0.65;
+      const [x, z, height, width, depth, heading, slip] = molten ?
+        [Math.cos(a)*off, Math.sin(a)*off, i ? 0.38 + 0.84*noise(seed+9*i) : 1.5 + 0.38*noise(seed),
+          widthHint, widthHint*0.68, a+0.35, 0.18] : bedrock[i];
       const sections = [];
       for (const t of [0, 0.21, 0.32, 0.35, 0.66, 0.71, 0.94, 1]) {
         const notch = t === 0.32 || t === 0.66 ? 0.8 : 1;
         const taper = 1 - 0.42 * t;
-        sections.push([x + t * 0.18, height * t - 0.06, z + t * 0.07,
-          width * taper * notch, depth * taper * notch, (0.02 + 0.19 * t) * height]);
+        sections.push([x + t * slip, height * t - 0.06, z + t * faultDip,
+          width * taper * notch, depth * taper * notch, (0.02 + faultDip * t) * height]);
       }
-      loft(sections, molten ? 6 : 8, a + 0.35, i * 19, (l, side) => {
+      loft(sections, molten ? 6 : 8, heading, i * 19, (l, side) => {
         if (molten && (l === 3 || l === 5) && (side + i) % 4) return swatches[3];
         return swatches[molten ? (side + i + l) % 3 : (l === 3 || l === 5 ? 3 : (i + Math.floor(l / 2)) % 3)];
       });
@@ -111,16 +136,18 @@ function sculpture(style, variation) {
     // Anabranching flow: dark transparent-looking troughs, broken whitecaps on
     // fast bends and fine mineral gravel exposed between shallow channels.
     for (let channel = -3; channel <= 3; channel++) {
-      const side = channel * 0.19, span = Math.sqrt(0.83 ** 2 - side ** 2);
+      const side = channel * 0.185, span = Math.sqrt(0.83 ** 2 - side ** 2);
       let previous;
       for (let i = 0; i <= 32; i++) {
         const t = i / 32, z = (t * 2 - 1) * span;
-        const x = side + Math.sin(9 * t + channel * 0.7) * 0.075 + Math.sin(17 * t) * 0.016;
-        const w = Math.sin(Math.PI * t) ** 0.67 * (0.024 + 0.016 * Math.sin(t * 15 + channel));
-        const row = [[x - w, 0.035, z], [x + 0.1 * w, 0.055 + Math.abs(w) * 0.8, z], [x + w, 0.032, z]];
+        const x = floodChannel(channel, t);
+        const w = Math.sin(Math.PI * t) ** 0.67 * (0.035 + 0.023 * Math.sin(t * 14 + channel * 1.3));
+        // Broad, intermittent crests leave stretches of dark water upstream.
+        const breaking = Math.max(0, Math.sin(t * 17 + channel * 1.8));
+        const row = [[x - w, 0.035, z], [x + 0.1 * w, 0.038 + Math.abs(w) * (0.8 + breaking * 1.8), z], [x + w, 0.032, z]];
         if (previous) {
           for (let j = 0; j < 2; j++) {
-            const col = swatches[j && Math.sin(t * 33 + channel) > 0.66 ? 3 : j ? 2 : 1];
+            const col = swatches[j && breaking > 0.83 ? 3 : j && breaking > 0.33 ? 2 : j ? 1 : 0];
             face(previous[j], row[j], previous[j + 1], col);
             face(previous[j + 1], row[j], row[j + 1], col);
           }
@@ -139,6 +166,48 @@ function sculpture(style, variation) {
         loft([[cx, 0.005, cz, w, d, 0], [cx, 0.035, cz, w, d, 0.012],
           [cx, 0.064 + (1 - q) * 0.08, cz, w * 0.6, d * 0.5, 0.01]],
         6, a, 13 * i, (layer, side) => stones[(layer + side + i) % 3]);
+      }
+    }
+  }
+  if (style !== 'floodplain') {
+    // Collision cover meets the floor through formations specific to its
+    // material: overlapping rock ledges, lava toes, ice rafts, branched
+    // discharge scars, or a skirt of fallen mirror splinters.
+    const groundColors = {
+      continental: [0x4f453b,0x8d7760,0xad9477],
+      scorched: [0x302427,0x543132,0xf07836],
+      glacier: [0x22505a,0x3f8a9a,0x91bfc0],
+      stormground: [0x343039,0x4d4459,0x8e8ca5],
+      glass: [0x353745,0x596076,0xa4a6b0]
+    }[style];
+    for (let i = 0; i < 13; i++) {
+      const a = i * 2.399 + seed * 0.27, ca = Math.cos(a), sa = Math.sin(a);
+      const reach = 0.75 + 0.42 * noise(i + seed + 1);
+      const bend = (noise(seed + i * 5) - 0.5) * 0.54;
+      if (style === 'glacier' || style === 'glass' || style === 'continental') {
+        const ice = style === 'glacier', earth = style === 'continental';
+        const width = earth ? 0.38 : ice ? 0.31 : 0.16;
+        const height = (earth ? 0.32 : ice ? 0.21 : 0.12) * (0.65 + 0.5 * noise(seed + i));
+        loft([[ca * reach * 0.70,0,sa * reach * 0.70,width,0.17,0.01],
+          [ca * reach * 0.76,height * 0.5,sa * reach * 0.76,width * 1.1,0.15,0.05],
+          [ca * reach * 0.69,height,sa * reach * 0.69,width * 0.72,0.10,0.10]],
+          earth ? 7 : 5, a + bend, seed + i * 9, (l, side) => groundColors[l > 2 ? 2 : (side + i) % 2]);
+      } else {
+        const lava = style === 'scorched';
+        let prev;
+        for (let j = 0; j <= 7; j++) {
+          const t = j / 7, l = (0.24 + t * 0.8) * reach;
+          const jog = bend * Math.sin(t * Math.PI) + Math.sin(j * 3.7 + i) * (lava ? 0.025 : 0.065) * t;
+          const x = ca * l - sa * jog, z = sa * l + ca * jog;
+          const w = (lava ? 0.12 : 0.065) * (1 - 0.88 * t);
+          const row = [[x - sa*w,0.018,z + ca*w],[x,0.026+w*0.6,z],[x + sa*w,0.018,z - ca*w]];
+          if (prev) for (let k=0;k<2;k++) {
+            const col = groundColors[k && (i+j)%5!==0 ? 2 : (j+i)%2];
+            face(prev[k],row[k],prev[k+1],col);
+            face(prev[k+1],row[k],row[k+1],col);
+          }
+          prev=row;
+        }
       }
     }
   }
@@ -164,17 +233,39 @@ export function addFormation(view, group, style, index, x, z, radius) {
     // Minute surface variations soften the broad planar faces. Bedding is
     // continuous across the uplift, whilst ice and glass catch oblique veins.
     const banded = style === 'continental' || style === 'scorched';
+    const surfaceLight = {
+      // Hot bedding emits inside the seam; broad cooled faces stay dark.
+      scorched: `float heat = smoothstep(0.07,0.36,vColor.r-vColor.b);
+        totalEmissiveRadiance += vec3(0.42,0.065,0.008)*heat*(0.7+0.3*sin(cutClock*2.8+vCut.x*5.));`,
+      // Milky rime gathers along protected edges above deeper blue ice.
+      glacier: `float rim = pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),2.8);
+        float lamina = smoothstep(0.80,0.99,sin(dot(vCut,vec3(18.,7.,-12.))+sin(vCut.y*8.)));
+        totalEmissiveRadiance += vec3(0.055,0.13,0.16)*(0.72*rim+0.18*lamina);`,
+      // A grazing angle splits the colour reflected in the mirrored panes.
+      glass: `float rim = pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),2.5);
+        vec3 iridescence = mix(vec3(0.16,0.045,0.085),vec3(0.035,0.11,0.18),
+          0.5+0.5*sin(dot(normal,vec3(11.,4.,9.))+vCut.y*4.));
+        totalEmissiveRadiance += iridescence*rim;`,
+      stormground: `float arc = pow(max(0.0,sin(12.*vCut.y-cutClock*10.+vCut.x*7.)),12.);
+        float vein = pow(max(0.0,sin(25.*vCut.x+14.*vCut.z+sin(vCut.y*7.))),9.);
+        totalEmissiveRadiance += vec3(0.14,0.12,0.35)*arc*vein;`
+    }[style];
     material.onBeforeCompile = shader => {
+      shader.uniforms.cutClock = view.terrainTime;
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCut;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCut = position;');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCut;')
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>',
+        '#include <common>\nvarying vec3 vCut;\nuniform float cutClock;')
         .replace('#include <color_fragment>', `#include <color_fragment>
           float grain = sin(dot(vCut,vec3(71.,34.,23.))) * sin(dot(vCut,vec3(32.,67.,45.)));
-          float bed = sin(dot(vCut,vec3(${banded ? '3.,51.,7.' : '34.,-9.,21.'})) + sin(vCut.z*7.)*.55);
-          diffuseColor.rgb *= 0.93 + 0.07*grain + 0.10*bed;
+          float bed = sin(dot(vCut,vec3(${banded ? '3.,49.,7.' : '34.,-9.,21.'}))
+            + sin(vCut.z*7.+vCut.y*3.)*.9 + sin(vCut.x*16.)*0.22);
+          diffuseColor.rgb *= 0.93 + 0.09*grain + 0.11*bed;
           diffuseColor.rgb += vec3(0.025,0.032,0.034)*smoothstep(0.90,0.998,bed);`);
+      if (surfaceLight) shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n' + surfaceLight);
     };
-    material.customProgramCacheKey = () => `worldshape-cut-${style}`;
+    material.customProgramCacheKey = () => `worldshape-cut-${style}-2`;
     view.mat[materialKey] = material;
     view.resources.push(material);
   }

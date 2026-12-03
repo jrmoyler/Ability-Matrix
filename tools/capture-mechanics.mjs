@@ -1,5 +1,7 @@
 // From the repository root after npm ci at root and in packs/sandbox:
-//   node tools/capture-mechanics.mjs [output-directory] [family-or-slug ...]
+//   node tools/capture-mechanics.mjs [output-directory] [family-or-slug ...] [--crowd]
+// --crowd repeats each command with six rigged practice targets and an opposing
+// orbit, writing a separate -crowd image so the primary review stays intact.
 // Install Playwright and Chromium. PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE
 // optionally select a local installation. Keep one software renderer active.
 import { createServer } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
@@ -7,7 +9,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const [directory = 'evidence/mechanics/quality-review', ...filter] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const crowded = args.includes('--crowd');
+const [directory = 'evidence/mechanics/quality-review', ...filter] = args.filter((arg) => arg !== '--crowd');
 const moves = JSON.parse(readFileSync('presets/mechanics/catalog.json')).abilities
   .filter((row) => !filter.length || filter.includes(row.family) || filter.includes(row.id));
 if (!moves.length) throw Error('No registered mechanic matched the filter');
@@ -29,12 +33,20 @@ try {
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto(server.resolvedUrls.local[0] + '?hud=0', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.matrix?.selectMechanic && window.app?.duel, null, { timeout: 180000 });
-  await page.evaluate(async () => {
+  await page.evaluate(async (crowded) => {
     app.stop();
     const { settings } = await import('/src/config/settings.js');
-    settings.camera.distance = 8;
+    settings.camera.distance = crowded ? 10.5 : 8;
     settings.camera.zoomDamping = 1e-9;
-    settings.dummies.enabled = false;
+    settings.dummies.enabled = crowded;
+    if (crowded) {
+      // Opposite shoulder, elevated enough to expose crossing lanes.
+      app.camera.position.copy(app.rig.controls.target).add(app.character.position.clone().set(5.7, 4, 4));
+      app.rig.controls.update();
+      Object.assign(settings.dummies, {
+        count: 6, formation: 'line', mix: { standard: 2, armored: 2, caster: 2, runner: 0, giant: 0 }
+      });
+    }
     app.dummies.reset();
     app.environment.sun.shadow.mapSize.set(512, 512);
     app.environment.sun.shadow.map?.dispose();
@@ -66,19 +78,51 @@ try {
     };
     window.captureKinds = () => [...app.combat.mechanics.presentation.items.values()].map((i) => i.kind);
     captureSteps(5);
-  });
+    window.setCrowd = (family) => {
+      // Set up six normal arena opponents before the command. Terrain captures
+      // keep actors out of the ridge placements so the cast is legally possible.
+      const positions = family === 'worldshape'
+        ? [[-2.8, 1.1], [-4.6, -1.3], [-3.5, -6.6], [0.4, -8.4], [4.8, -6.8], [4.5, 0.9]]
+        : [[-2.1, 0.4], [-3.9, -2.4], [-1.4, -5.8], [1.7, -4.1], [3.8, -2.7], [2.3, 1.1]];
+      app.dummies.reset();
+      const slots = app.dummies.ownSlots;
+      if (slots.length !== positions.length) throw Error('Practice field did not create six opponents');
+      slots.forEach(({ dummy }, i) => {
+        const [x, z] = positions[i];
+        dummy.place(x, z, Math.atan2(-x, -z));
+      });
+      captureSteps(2);
+    };
+  }, crowded);
   const frame = async (slug, kind, phase = '') => {
-    const data = await page.evaluate((kind) => {
+    // Run every gameplay assertion in both scenarios. Save the same active frame in both views
+    // and the stance release or convergence decay when it changes the occupied space.
+    const save = !crowded || ['', 'release', 'decay', 'contact', 'aftershock'].includes(phase);
+    const data = await page.evaluate(({ kind, crowded, save }) => {
       const h = app.combat.mechanics;
       const preview = (kind === 'terrain-aim' && h.worldshapePreview?.visible && !h.terrainPlacementReason)
         || (kind === 'weave-aim' && h.weavePreview.visible && !h.weavePlacement.reason && h.weavePlacement.links.length === 1)
         || (kind === 'ingredient-aim' && h.convergencePreview.visible && h.convergenceIngredientCount === 1);
       if (!preview && !captureKinds().includes(kind)) throw Error('Missing ' + kind + ': ' + JSON.stringify(app.combat.mechanics.systems.results));
+      if (!save) return null;
+      if (crowded) {
+        const nearScreen = app.dummies.ownSlots.filter(({ dummy }) => {
+          const point = dummy.position.clone();
+          point.y += 0.9;
+          point.project(app.camera);
+          return dummy.root.visible && Math.abs(point.x) < 1 && Math.abs(point.y) < 1 && Math.abs(point.z) < 1;
+        });
+        if (nearScreen.length < 3) throw Error('Fewer than three arena opponents in the camera frustum');
+      }
+      app.renderer.gl.shadowMap.needsUpdate = true;
       app.contactShadows.render(app.scene);
       app.post.render();
       return app.canvas.toDataURL('image/jpeg', 0.89).split(',')[1];
-    }, kind);
-    writeFileSync(join(directory, slug + (phase ? '-' + phase : '') + '.jpg'), Buffer.from(data, 'base64'));
+    }, { kind, crowded, save });
+    if (save) {
+      const suffix = (crowded ? '-crowd' : '') + (phase ? '-' + phase : '');
+      writeFileSync(join(directory, slug + suffix + '.jpg'), Buffer.from(data, 'base64'));
+    }
   };
   for (const { uid, family, id, element } of moves) {
     await page.evaluate(() => {
@@ -90,6 +134,7 @@ try {
       captureSteps(3);
       if (captureKinds().length) throw Error('Previous mechanic survived cleanup');
     });
+    if (crowded) await page.evaluate((family) => setCrowd(family), family);
     if (family === 'weave') {
       await page.evaluate((uid) => {
         captureCast(uid, -1.5, -2.8); captureSteps(33);
@@ -98,10 +143,43 @@ try {
       await frame(id, 'weave-aim', 'aim');
       await page.evaluate((uid) => {
         captureCast(uid, 1.4, -3); captureSteps(34);
+      }, uid);
+      await frame(id, 'link', 'edge');
+      await page.evaluate((uid) => {
         captureCast(uid, 0, -5.2); captureSteps(31);
         if (app.combat.mechanics.systems.weave.links.length !== 3) throw Error('Incomplete weave');
       }, uid);
       await frame(id, 'link');
+      if (crowded) {
+        await page.evaluate((uid) => {
+          const h = app.combat.mechanics, m = h.systems.m;
+          const p = h.systems.preset({ uid, family: 'weave' });
+          const [front, adjacent] = app.dummies.ownSlots;
+          const [anchor] = m.anchors.values();
+          const [x, , z] = anchor.position;
+          const start = m.tick;
+          if (p.behavior === 'shatter') {
+            front.dummy.place(x + 0.4, z, 0);
+            captureSteps(1);
+            m.submit({ type: 'terrain-impact', ownerId: app.combat._dummyId(front.dummy), teamId: 'targets',
+              abilityUid: 'practice/anchor-breaker', element: 'earth', position: [x, 0, z],
+              shape: { kind: 'disc', x, z, r: 0.5 }, intensity: 2 });
+          } else {
+            // Place a live opponent across the lane; swept intersection, chain,
+            // quake and enclosed triangle resolution run through ordinary UCSM ticks.
+            front.dummy.place(0, p.behavior === 'flood' ? -3.65 : -2.9, 0);
+            adjacent.dummy.place(0.4, -1.5, 0);
+          }
+          for (let i = 0; i < 45; i++) {
+            captureSteps(1);
+            const hit = m.recentEvents.some((e) => e.abilityUid === uid && e.type === 'hit' && e.tick >= start);
+            const burst = [...h.presentation.items.values()].some((item) => item.kind === 'weave-burst' && item.data.weaveEffect === p.behavior);
+            if (p.behavior ? burst : hit) { captureSteps(3); return; }
+          }
+          throw Error('Missing crowd interaction for ' + uid);
+        }, uid);
+        await frame(id, 'link', 'contact');
+      }
     } else {
       if (family === 'worldshape') {
         await page.evaluate((uid) => captureAim(uid, 1, -3), uid);
@@ -124,9 +202,13 @@ try {
         if (family === 'counter') {
           for (let tick = 0; tick < 12 && !manager.counterWindows.has('caster'); tick++) captureSteps(1);
         } else {
-          captureSteps({ stance: 38, worldshape: 46, convergence: 31 }[family]);
+          captureSteps({ stance: 38, worldshape: 46, convergence: 8 }[family]);
         }
       }, { uid, family });
+      if (family === 'convergence') {
+        await frame(id, 'anticipation', 'charge');
+        await page.evaluate(() => captureSteps(23));
+      }
       if (family === 'counter') {
         await frame(id, family, 'opening');
         await page.evaluate(() => captureSteps(5));
@@ -142,15 +224,22 @@ try {
         await frame(id, family);
       }
       if (family === 'counter' || family === 'stance') {
-        await page.evaluate((family) => {
+        await page.evaluate(({ family, crowded }) => {
           const s = app.combat.mechanics.systems, m = s.m;
-          // A staged hostile hit enters through UCSM and runs normal interception, banking and recoil.
-          m.upsertEntity({ id: 'practice-attacker', teamId: 'targets', position: [1, 0, -3], health: 50, alive: true });
+          // In the crowd the counter returns to a rendered, registered arena opponent.
+          // Solo captures seed a practice owner at a matched point.
+          let attacker = 'practice-attacker';
+          if (crowded && family === 'counter') {
+            attacker = app.combat._dummyId(app.dummies.ownSlots[3].dummy);
+            if (!m.entities.get(attacker)?.alive) throw Error('Counter attacker unavailable');
+          } else {
+            m.upsertEntity({ id: attacker, teamId: 'targets', position: [1, 0, -3], health: 50, alive: true });
+          }
           const held = s.stance.active.get('caster'), preset = held && s.preset(held);
           if (family === 'stance') m.entities.get('caster').shields = 50;
           const count = family === 'stance' ? 3 : 1;
           for (let i = 0; i < count; i++) {
-            m.submit({ type: 'hit', ownerId: 'practice-attacker', teamId: 'targets', targetIds: ['caster'],
+            m.submit({ type: 'hit', ownerId: attacker, teamId: 'targets', targetIds: ['caster'],
               damage: preset ? Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02) : 0.4,
               abilityUid: 'practice/strike', element: 'fire' });
             captureSteps(3);
@@ -159,13 +248,15 @@ try {
             captureSteps(40);
             if (held.bank < preset.bankCap - 0.001) throw Error('Incomplete stance bank ' + held.bank);
           }
-        }, family);
+        }, { family, crowded });
         if (family === 'stance') {
           await frame(id, 'stance', 'charged');
           await page.evaluate((uid) => { matrix.selectMechanic(uid); captureSteps(6); }, uid);
           await frame(id, 'finisher', 'release');
         } else {
           await frame(id, 'reversal', 'return');
+          await page.evaluate(() => captureSteps(4));
+          await frame(id, 'reversal', 'aftershock');
         }
       }
       if (family === 'convergence') {

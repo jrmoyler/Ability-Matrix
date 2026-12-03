@@ -1,3 +1,4 @@
+import { addStanceRelease } from './StanceRelease.js';
 import {
   AdditiveBlending,
   BufferGeometry,
@@ -247,7 +248,7 @@ export function initStanceResources(view) {
   addGeo('stanceFlameSheet', sheet('flame'));
   addGeo('stanceWaterSheet', sheet('water'));
   // The outer edge is exactly unit radius, allowing a true gameplay boundary.
-  addGeo('stanceBoundary', new TorusGeometry(0.985, 0.015, 6, 64));
+  addGeo('stanceBoundary', new TorusGeometry(0.993, 0.007, 6, 80));
   const crystal = new IcosahedronGeometry(1, 0);
   crystal.scale(0.28, 1.15, 0.21);
   addGeo('stanceCrystal', crystal);
@@ -295,13 +296,13 @@ function beatMaterials(view, element) {
  * Layered, element-specific combat beat. The unit boundary is scaled to the
  * gameplay radius by the caller (finisher only).
  */
-export function buildStancePhase(view, g, phase, element) {
+export function buildStancePhase(view, g, phase, element, bankFraction = 0) {
   const el = ELEMENT_MATERIAL[element] ? element : 'force';
   const mat = ELEMENT_MATERIAL[el];
   const primary = ELEMENT_FORM[el];
   const life = STANCE_PHASE_LIFE[phase] ?? 0.5;
   const finisher = phase === 'finisher';
-  const amount = finisher ? 12 : phase === 'anticipation' ? 8 : 6;
+  const amount = finisher ? 5 : phase === 'anticipation' ? 8 : 6;
   registerRig(view, g);
   if (BEAT_WEIGHT[phase]) armBeat(g, 'stance', el, BEAT_WEIGHT[phase]);
 
@@ -313,9 +314,7 @@ export function buildStancePhase(view, g, phase, element) {
   boundary.renderOrder = 6;
   boundary.userData.stanceBoundary = finisher;
   if (finisher) {
-    const inner = view.ring(g, `stanceBoundary:${el}`, 0.54, 0.055);
-    inner.castShadow = false;
-    inner.userData.stanceWave = true;
+    addStanceRelease(view, g, el, life, bankFraction);
   }
 
   // 2. Beat forms: direct children so the presentation's beat hook finds them.
@@ -335,9 +334,12 @@ export function buildStancePhase(view, g, phase, element) {
 
   // 4 + 5. Floor mark and, on the striking beats, the shockwave.
   const m = beatMaterials(view, el);
-  addGround(view, g, 'stance', m.ground, finisher ? 1 : 0.9, { name: `stance-${phase}-ground`, life, strength: finisher ? 1 : 0.6, seed: STANCE_PHASE_LIFE[phase] });
-  if (phase !== 'anticipation')
-    addShock(view, g, 'stance', m.shock, finisher ? m.warp : null, finisher ? 1 : 0.95, { name: `stance-${phase}-shock`, life, seed: 1 });
+  const ground = addGround(view, g, 'stance', m.ground, finisher ? 1 : 0.9, { name: `stance-${phase}-ground`, life, strength: finisher ? 1 : 0.6, seed: STANCE_PHASE_LIFE[phase] });
+  if (finisher) ground.userData.vfx.fade = 0.37;
+  if (phase !== 'anticipation') {
+    const shock = addShock(view, g, 'stance', m.shock, finisher ? m.warp : null, finisher ? 1 : 0.95, { name: `stance-${phase}-shock`, life, seed: 1 });
+    if (finisher) shock.userData.vfx.fade = 0.31;
+  }
 }
 
 /* ------------------------------------------------------------------------ */
@@ -359,8 +361,6 @@ export function buildStanceRig(view, g, element) {
       const spike = mesh('stanceSpike', i % 2 ? 'fire' : 'bronze', g, Math.sin(a) * 0.54, 2.17, Math.cos(a) * 0.54, 0.16, 0.36 + (i % 3) * 0.11, 0.16);
       spike.rotation.z = Math.sin(a) * 0.3;
       spike.rotation.x = -Math.cos(a) * 0.3;
-      const flare = mesh('shard', 'fire', g, Math.sin(a) * 0.92, 0.65 + (i % 2) * 0.4, Math.cos(a) * 0.92, 0.09, 0.42, 0.09);
-      flare.rotation.z = Math.sin(a) * 0.45;
     }
   } else if (element === 'frost') {
     // Glacier pauldrons: three lapped steel pieces step down each shoulder.
@@ -379,7 +379,9 @@ export function buildStanceRig(view, g, element) {
     }
     for (let i = 0; i < 8; i++) {
       const a = i * TAU / 8;
-      mesh('stanceSpike', 'steel', g, Math.sin(a) * 0.45, 2.13, Math.cos(a) * 0.45, 0.12, 0.2 + (i % 2) * 0.2, 0.12);
+      const prong = mesh('stanceSpike', i%2 ? 'stanceGlacialSteel' : 'ice', g,
+        Math.sin(a)*0.45, 2.13, Math.cos(a)*0.45, 0.11, 0.19+0.23*(1+Math.cos(a))*.5, 0.12);
+      prong.rotation.set(-Math.cos(a)*.24, 0, Math.sin(a)*.24);
     }
   } else if (element === 'storm') {
     // Obsidian field coils frame the shoulders. Electrode tips catch each

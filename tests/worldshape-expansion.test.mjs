@@ -173,3 +173,19 @@ test('flood current integrates only the submerged distance on entry, exit and th
     assert.ok(Math.abs(moved[2] - submerged * p.current) < 1e-8);
   }
 });
+
+test('a terrain pulse reaches ground behind its own cover while the same ridge still blocks a shot', () => {
+  for (const p of WORLDSHAPE_VARIANTS.filter(spec => spec.ridges.length)) {
+    const { m, s, region } = setup(p);
+    const ridge = region.ridges[0];
+    const scale = (p.radius - 0.15) / Math.hypot(ridge.x, ridge.z);
+    const pos = [ridge.x * scale, 0, ridge.z * scale];
+    m.setPosition('enemy', ...pos);
+    assert.equal(s.worldshape.blocked(region.position, pos), true, p.name);
+    m.setPosition('ally', ...pos);
+    const hp = m.entities.get('enemy').health;
+    ticks(m, s.t(p.pulse) + 1);
+    assert.ok(m.entities.get('enemy').health < hp, p.name);
+    assert.equal(m.entities.get('ally').health, 20, p.name);
+  }
+});

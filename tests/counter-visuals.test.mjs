@@ -130,3 +130,43 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
     }
   });
 }
+
+test('each counter returns along its own path and resolves into distinct moving geometry', () => {
+  const paths = new Set(), silhouettes = new Set();
+  for (const p of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
+    const { m, v } = rig();
+    v.cue({ kind: 'mechanic', phase: 'reversal', family: 'counter', uid: p.uid, id: p.uid, tick: 0,
+      from: [-4, 3, 0], position: [3, 1, 2] });
+    v.update();
+    const root = [...v.items.values()][0].g;
+    let projectile;
+    root.traverse(node => { if (node.userData.counterProjectile) projectile = node; });
+    const path = projectile.userData.counterProjectile.path.map(point => point.toArray());
+    assert.deepEqual(path[0], [-7, 3.15, -2]);
+    assert.deepEqual(path.at(-1), [0, 1.15, 0]);
+    assert.ok(path.flat().every(Number.isFinite));
+    paths.add(JSON.stringify(path));
+
+    const impact = root.getObjectByName('counter-impact');
+    const solids = [], moving = [];
+    impact.traverse(node => {
+      if (node.isMesh && node.material.isMeshStandardMaterial) solids.push([node.geometry.type, node.geometry.attributes.position.count]);
+      if (node.userData.counterImpactMotion) moving.push(node);
+    });
+    silhouettes.add(JSON.stringify(solids));
+    assert.ok(moving.length >= 5 && solids.length <= 20, p.name);
+    const pose = () => moving.map(node => [...node.position.toArray(), ...node.rotation.toArray().slice(0, 3)]);
+    m.tick = 1;
+    v.update();
+    const landed = pose();
+    m.tick += 5;
+    v.update();
+    assert.notDeepEqual(pose(), landed, p.name);
+    v.reducedMotion = true;
+    v.update();
+    assert.deepEqual(pose(), landed, 'static resolved pose');
+    v.dispose();
+  }
+  assert.equal(paths.size, 6);
+  assert.equal(silhouettes.size, 6);
+});

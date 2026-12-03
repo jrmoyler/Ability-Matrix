@@ -141,7 +141,7 @@ export class MechanicControls {
     const sound = document.createElement('button');
     sound.textContent = 'Mechanic sound: off';
     sound.onclick = () => {
-      host.sound = !host.sound;
+      host.setSound(!host.sound);
       sound.textContent = `Mechanic sound: ${host.sound ? 'on' : 'off'}`;
     };
     this.root.append(sound);

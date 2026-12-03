@@ -274,3 +274,33 @@ test('aim expiry threshold matches command resolution on adjacent ticks', () => 
     assert.equal(eligible, remaining);
   }
 });
+
+test('each reaction has a pooled colored signature, a separate wind-up, and a reversible motion preference', async () => {
+  const { MECHANIC_PRESETS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  const { poseConvergence } = await import('../packs/sandbox/src/combat/ucsm/mechanics/ConvergenceArt.js');
+  const { s } = setup(), presentation = new MechanicPresentation(new Scene(),s);
+  for (const p of [MECHANIC_PRESETS.convergence, ...CONVERGENCE_VARIANTS]) {
+    const cast = {family:p.family, uid:p.uid, direction:[1,0,0]};
+    const first = presentation.build('convergence',cast), second = presentation.build('convergence',cast);
+    const signature = first.getObjectByName('reaction-form:'+p.element);
+    const duplicate = second.getObjectByName(signature.name);
+    assert.equal(signature.geometry, duplicate.geometry, p.name);
+    assert.equal(signature.material, duplicate.material, p.name);
+    const vertices = signature.geometry.getAttribute('position');
+    assert.ok(vertices.count > 100 && vertices.count < 2500, p.name);
+    assert.equal(vertices.count, signature.geometry.getAttribute('color').count, p.name);
+    assert.ok([...vertices.array].every(Number.isFinite));
+    const motion = node => [...node.position.toArray(), ...node.scale.toArray(), ...node.quaternion.toArray()];
+    const rest = motion(signature);
+    poseConvergence(first, 0.17, false);
+    assert.notDeepEqual(motion(signature), rest, p.name);
+    poseConvergence(first, 0.4, true);
+    assert.deepEqual(motion(signature), rest, p.name);
+    const windup = presentation.build('anticipation',cast);
+    const charge = windup.getObjectByName('reaction-charge:'+p.element);
+    assert.ok(charge && charge.geometry !== signature.geometry, p.name);
+    poseConvergence(windup, 0.3, false);
+    if (['water','earth','crystal'].includes(p.element)) assert.equal(charge.parent.rotation.y, 0, p.name);
+  }
+  presentation.dispose();
+});

@@ -1,3 +1,4 @@
+import { addStanceInsignia } from './StanceRelease.js';
 import { Group, RingGeometry } from 'three';
 import {
   addGround,
@@ -211,6 +212,7 @@ export function addStanceHero(v, group, uid) {
   const slug = (uid ?? 'mechanics/stance/aegis-exemplar').split('/').at(-1);
   if (!STANCE_HEROES.includes(slug)) return false;
   // The regalia is built by now: bind its solid pieces to sink out with the rig.
+  addStanceInsignia(v, group, v.s.preset({ family: 'stance', uid }).element);
   registerRig(v, group);
   bindRigSolids(v, group, 'stance');
   const [core, edge] = STANCE_HERO_COLORS[slug];

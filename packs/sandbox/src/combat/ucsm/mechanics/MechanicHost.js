@@ -1,3 +1,4 @@
+import { MechanicSound } from './MechanicSound.js';
 import { createConvergenceTelegraph } from './ConvergenceTelegraph.js';
 import { Raycaster, Plane, Vector2, Vector3 } from 'three';
 import { MechanicSystems } from './MechanicSystems.js';
@@ -65,16 +66,21 @@ export class MechanicHost {
       1 - ((clientY - rect.top) / rect.height) * 2
     );
     this.ray.setFromCamera(this.pointer, this.app.camera);
-    if (!this.ray.ray.intersectPlane(this.plane, this.target)) return false;
-    const c = this.app.character.position,
-      f = this.selected,
+    const selfCast = this.selected === 'stance' || this.selected === 'counter';
+    const c = this.app.character.position;
+    if (!this.ray.ray.intersectPlane(this.plane, this.target)) {
+      if (!selfCast) return false;
+      // Guards and forms stay on the actor even when the pointer crosses the horizon.
+      this.target.copy(c).add(this.ray.ray.direction);
+    }
+    const f = this.selected,
       p = MECHANIC_VARIANTS[this.selectedUid] ?? P[f];
     const direction = this.target.clone().sub(c).setY(0);
     const length = direction.length();
     if (length < 0.001) direction.set(0, 0, 1);
     else direction.normalize();
     const at = c.clone().addScaledVector(direction, Math.min(p.range, length));
-    return this.cast(f, ['stance', 'counter'].includes(f) ? [c.x, c.y, c.z] : [at.x, 0, at.z], [
+    return this.cast(f, selfCast ? [c.x, c.y, c.z] : [at.x, 0, at.z], [
       direction.x,
       0,
       direction.z
@@ -223,41 +229,24 @@ export class MechanicHost {
       if (outcome) this.app.hud.showToast(outcome, 1600);
     }
     if (c.kind === 'mechanic' && c.phase === 'refused') this.app.hud.showToast(c.reason, 2000);
-    if (
-      !this.sound ||
-      c.kind !== 'mechanic' ||
-      !['anticipation', 'reversal', 'finisher', 'convergence', 'block', 'terrain-pulse'].includes(c.phase)
-    )
-      return;
+    if (!this.sound || this.audio?.state !== 'running' || c.kind !== 'mechanic') return;
     if (c.phase === 'terrain-pulse') {
       if (this.lastTerrainAudio !== undefined && c.tick - this.lastTerrainAudio < this.systems.m.ticksFor(0.25)) return;
       this.lastTerrainAudio = c.tick;
     }
+    this.synth?.play(c.phase, this.systems.preset(c));
+  }
+  setSound(enabled) {
     const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
+    this.sound = !!(Audio && enabled);
+    if (!this.sound) {
+      this.synth?.clear();
+      return;
+    }
+    // Unlock the context during the settings-button gesture on touch devices.
     this.audio ??= new Audio();
-    if (this.audio.state === 'suspended') void this.audio.resume();
-    const osc = this.audio.createOscillator(),
-      gain = this.audio.createGain(),
-      now = this.audio.currentTime;
-    const element = MECHANIC_VARIANTS[c.uid]?.element;
-    const freq = c.phase === 'terrain-pulse'
-      ? ({ fire: 105, frost: 480, storm: 215, water: 150, crystal: 620 }[element] ?? 180)
-      : ({ weave: 160, stance: 100, counter: 730, worldshape: 65, convergence: 330 }[c.family] ?? 220);
-    osc.type = c.family === 'worldshape' ? 'triangle' : 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.45, now + 0.25);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-    osc.connect(gain);
-    gain.connect(this.audio.destination);
-    osc.start(now);
-    osc.stop(now + 0.32);
-    osc.onended = () => {
-      osc.disconnect();
-      gain.disconnect();
-    };
+    this.synth ??= new MechanicSound(this.audio);
+    if (this.audio.state !== 'running') void this.audio.resume().catch(() => {});
   }
   update() {
     this.presentation.update();
@@ -306,13 +295,19 @@ export class MechanicHost {
         if (['stance', 'counter'].includes(this.selected)) this.preview.position.copy(origin);
         this.preview.scale.setScalar(p.radius ?? 0.7);
       } else {
-        this.preview.visible = false;
+        this.preview.visible = this.selected === 'stance' || this.selected === 'counter';
+        if (this.preview.visible) {
+          this.preview.position.copy(this.app.character.position);
+          this.preview.scale.setScalar(0.7);
+        }
         if (customPreview) customPreview.visible = false;
       }
     }
     this.controls.update();
   }
   clear() {
+    this.synth?.clear();
+    this.lastTerrainAudio = undefined;
     this.systems.reset();
     this.presentation.clear();
     this.threats = [];

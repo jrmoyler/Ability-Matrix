@@ -1,4 +1,4 @@
-import { addFormation } from './WorldshapeFormations.js';
+import { addFormation, floodChannel } from './WorldshapeFormations.js';
 import { worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { Group, Mesh } from 'three';
 import { LAYER } from '../../../core/Layers.js';
@@ -29,6 +29,7 @@ import { createWorldshapeGround } from './WorldshapeHeroGeometry.js';
  * `WorldshapeBeats#worldshapeBeat`, played by the host that owns `app`.
  */
 const TAU = Math.PI * 2;
+const RISE_TIME = { continental:0.55, scorched:0.38, glacier:0.65, stormground:0.30, glass:0.44 };
 
 /** Tag a node for `animateWorldshape`, recording its authored rest pose. */
 function motion(node, type, phase = 0, extra = {}) {
@@ -81,22 +82,35 @@ export function buildWorldshapeVariant(v, g, data, spec) {
   ridges.forEach(([x, z, r], i) => {
     const formation = addFormation(v, g, style, i, x, z, r);
     formation.position.y = (spec.height ?? 0) * Math.max(0, 1 - Math.hypot(x, z) / radius);
+    motion(formation, 'uplift', i * 0.045, { style, yaw: formation.rotation.y });
   });
   if (style === 'stormground' && ridges.length === 2) {
     // An intermittent fork crosses the ionized path between the fulgurites.
     // The dark gap between strikes leaves the physical cover readable.
     const [[ax, az], [bx, bz]] = ridges;
     const path = new Group();
+    // Each stroke is a direction-aligned prism with its endpoints on the same
+    // electrical path, including the two secondary earthward streamers.
+    const stroke = (from, to, thickness) => {
+      const delta = to.clone().sub(from);
+      const mesh = v.mesh('box', 'storm', path, (from.x + to.x) / 2, (from.y + to.y) / 2,
+        (from.z + to.z) / 2, thickness, delta.length(), thickness);
+      mesh.quaternion.setFromUnitVectors(v.up, delta.normalize());
+    };
     let last = v.vector(ax, 1.33, az);
     for (let i = 1; i <= 13; i++) {
       const t = i / 13, bend = Math.sin(Math.PI * t);
       const jag = Math.sin(i * 5.21) * bend * 0.23;
       const next = v.vector(ax + (bx - ax) * t + dx * jag,
         1.33 - bend * 0.45 + jag * 0.75, az + (bz - az) * t + dz * jag);
-      const delta = next.clone().sub(last);
-      const arc = v.mesh('box', 'storm', path, (last.x + next.x) / 2, (last.y + next.y) / 2,
-        (last.z + next.z) / 2, 0.022, delta.length(), 0.022);
-      arc.quaternion.setFromUnitVectors(v.up, delta.normalize());
+      stroke(last, next, 0.024);
+      if (i === 4 || i === 9) {
+        const sign = i === 4 ? 1 : -1;
+        const fork = next.clone().add(v.vector(dx * sign * 0.37, -0.22, dz * sign * 0.37));
+        const tip = fork.clone().add(v.vector(dz * 0.17 + dx * sign * 0.24, -0.39, -dx * 0.17 + dz * sign * 0.24));
+        stroke(next, fork, 0.016);
+        stroke(fork, tip, 0.009);
+      }
       last = next;
     }
     path.userData.worldshapeMotion = { type: 'discharge' };
@@ -106,15 +120,18 @@ export function buildWorldshapeVariant(v, g, data, spec) {
   if (style === 'floodplain') {
     const water = addFormation(v, g, style, 0, 0, 0, radius);
     water.rotation.y = Math.atan2(dx, dz);
-    // Short broken foam streaks follow the physical current in each channel.
-    for (let lane = -2; lane <= 2; lane++) for (let i = 0; i < 3; i++) {
-      const side = lane * 0.72, span = Math.sqrt((radius * 0.78) ** 2 - side * side);
-      const marker = v.mesh('box', 'terrainFoam', g, 0, 0.095, 0, 0.045, 0.025, 0.18 + 0.12 * ((i + 1) % 3));
+    // Flecks share the stream mesh's centerlines and turn with each bend.
+    // Stagger both speed and spacing so the water never reads like a conveyor.
+    for (let lane = -3; lane <= 3; lane++) for (let i = 0; i < 2; i++) {
+      const side = lane * 0.185, span = radius * Math.sqrt(0.83 ** 2 - side ** 2);
+      const marker = v.mesh('shard', 'terrainFoam', g, 0, 0.105, 0,
+        0.036 + 0.012 * (i + 1), 0.022, 0.09 + 0.046 * (1 + Math.sin(lane + i)));
+      const phase = ((lane + 3) * 0.173 + i * 0.49 + 0.12) % 1;
+      const speed = 0.11 + 0.04 * Math.cos(lane * 1.7);
+      const along = span * (2 * phase - 1), cross = radius * floodChannel(lane, phase);
+      marker.position.set(dx * along + dz * cross, 0.105, dz * along - dx * cross);
       marker.rotation.y = Math.atan2(dx, dz);
-      const phase = (i + 0.5 + 0.13 * (lane % 2)) / 3;
-      const along = span * (2 * phase - 1);
-      marker.position.set(dx * along + dz * side, 0.095, dz * along - dx * side);
-      motion(marker, 'current', phase, { dx, dz, side, span });
+      motion(marker, 'current', phase, { dx, dz, lane, radius, span, speed });
     }
     return;
   }
@@ -145,14 +162,23 @@ export function animateWorldshape(root, age, reducedMotion) {
   root.traverse((node) => {
     const m = node.userData.worldshapeMotion;
     if (!m) return;
-    if (m.type === 'discharge') {
+    if (m.type === 'uplift') {
+      const t = Math.min(1, Math.max(0, (age - m.phase) / RISE_TIME[m.style]));
+      const settle = t * (2 - t);
+      // The foot remains planted and visible as soon as cover is active.
+      node.scale.y = 0.30 + 0.70 * settle;
+      node.rotation.y = m.yaw + (m.style === 'glass' ? 0.19 : m.style === 'glacier' ? 0.10 : 0) * (1 - settle);
+    } else if (m.type === 'discharge') {
       const beat = age % 0.8;
       node.visible = beat < 0.17 || (beat > 0.27 && beat < 0.33);
     } else if (m.type === 'current') {
-      const u = ((m.phase + age * 0.14) % 1 + 1) % 1;
-      const along = (u * 2 - 1) * m.span;
-      node.position.x = m.dx * along + m.dz * m.side;
-      node.position.z = m.dz * along - m.dx * m.side;
+      const u = ((m.phase + age * m.speed) % 1 + 1) % 1;
+      const along = (u * 2 - 1) * m.span, side = floodChannel(m.lane, u) * m.radius;
+      const tangent = (floodChannel(m.lane, Math.min(1, u + 0.01)) - floodChannel(m.lane, u)) * m.radius;
+      node.position.x = m.dx * along + m.dz * side;
+      node.position.z = m.dz * along - m.dx * side;
+      node.rotation.y = Math.atan2(m.dx, m.dz) + Math.atan2(tangent, 0.02 * m.span);
+      node.scale.y = m.baseScale * Math.min(1, (1 - Math.abs(u * 2 - 1)) * 9);
     } else if (m.type === 'ember') node.position.y = m.baseY + 0.35 * ((age * 0.7 + m.phase) % 1);
     else if (m.type === 'flame') node.scale.y = m.baseScale * (0.82 + 0.18 * Math.sin(age * 9 + m.phase));
     else if (m.type === 'arc') node.scale.y = m.baseScale * (0.35 + 0.65 * Math.abs(Math.sin(age * 13 + m.phase)));

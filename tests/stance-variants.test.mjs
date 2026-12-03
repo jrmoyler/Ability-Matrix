@@ -322,3 +322,16 @@ test('spellbook selection cannot discharge a different form, including the base 
   m.advance();
   assert.equal(s.stance.active.has('caster'), false);
 });
+
+test('finisher feedback uses the authoritative bank fraction of the equipped form', () => {
+  for (const form of [MECHANIC_PRESETS.stance, ...STANCE_VARIANTS]) {
+    const {m, s} = setup(form);
+    hit(m, { damage: 0.4 }); ticks(m, 2);
+    const stored = s.stance.active.get('caster').bank;
+    assert.ok(stored > 0 && stored < form.bankCap, form.name);
+    assert.equal(s.stance.finish('caster'), true);
+    const cue = m.cues.findLast(c => c.phase === 'finisher');
+    assert.equal(cue.bankFraction, stored / form.bankCap);
+    assert.equal(cue.visualRadius, form.finisherRadius);
+  }
+});

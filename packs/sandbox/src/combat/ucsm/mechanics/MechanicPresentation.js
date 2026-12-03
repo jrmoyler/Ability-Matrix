@@ -1,6 +1,8 @@
+import { poseStanceRelease } from './StanceRelease.js';
+import { carvedWeaveMesh } from './WeaveMetalwork.js';
 import { clearWeaveExits, updateWeaveExits } from './WeaveExit.js';
 import { buildCounterOutcome, buildCounterGuard, buildCounterReversal, animateCounterVisual } from './CounterVisuals.js';
-import { drawConvergenceArt, drawConvergenceCharge } from './ConvergenceArt.js';
+import { drawConvergenceArt, drawConvergenceCharge, poseConvergence } from './ConvergenceArt.js';
 import { addConvergenceHero } from './ConvergenceHeroGeometry.js';
 import { addWorldshapeHero } from './WorldshapeHeroGeometry.js';
 import { addStanceHero } from './StanceHeroGeometry.js';
@@ -220,14 +222,17 @@ export class MechanicPresentation {
       const p = this.s.preset(data);
       g.userData.stancePhase = kind;
       g.userData.stanceRadius = data.visualRadius ?? p.finisherRadius;
-      buildStancePhase(this, g, kind, p.element);
+      buildStancePhase(this, g, kind, p.element, data.bankFraction);
       addStancePhaseSurface(this, g, p.element, kind);
     } else if (kind === 'anchor' && buildWeaveAnchor(this, g, data)) {
       // Built by the variant-specific sculptor.
     } else if (kind === 'anchor' && frostWeave) {
       this.mesh('base', 'steel', g, 0, 0, 0, 0.8, 0.7, 0.8);
       this.ring(g, 'ice', 0.7, 0.15);
-      this.mesh('shard', 'weaveGlacier', g, 0, 1.15, 0, 0.28, 1.05, 0.28);
+      for (let i = 0; i < 3; i++) {
+        const branch = carvedWeaveMesh(this, 'frost', i === 1 ? 'weaveHoarfrost' : 'weaveGlacier', g, 0, 0.24, 0, 1, 1 - i * 0.06, 1);
+        branch.rotation.y = i * Math.PI / 3;
+      }
       for (let i = 0; i < 6; i++) {
         const a = i * TAU / 6;
         const shard = this.mesh('shard', i % 2 ? 'weaveGlacier' : 'weaveHoarfrost', g, Math.sin(a) * 0.48, 0.65, Math.cos(a) * 0.48, 0.13, 0.55, 0.13);
@@ -247,8 +252,8 @@ export class MechanicPresentation {
         joint.rotation.y = (i * TAU) / 3;
         joint.userData.hinge = i;
         g.add(joint);
-        this.mesh('box', 'iron', joint, 0.3, 1.1, 0, 0.15, 0.7, 0.18).rotation.z = -0.4;
-        this.mesh('shard', 'fire', joint, 0.35, 1.65, 0, 0.1, 0.36, 0.1);
+        carvedWeaveMesh(this, 'fire', 'bronze', joint);
+        this.mesh('shard', 'fire', joint, 0.53, 1.68, 0, 0.075, 0.30, 0.07);
       }
       this.mesh('shard', 'fire', g, 0, 1.2, 0, 0.22, 0.48, 0.22);
     } else if (kind === 'link' && buildWeaveLink(this, g, data)) {
@@ -260,10 +265,10 @@ export class MechanicPresentation {
         const a = (i * TAU) / 6,
           p = this.mesh(
             'shield',
-            i % 2 ? 'steel' : 'gold',
+            i % 2 ? 'steel' : 'stanceGlacialSteel',
             g,
             Math.sin(a) * 0.82,
-            1.25,
+            i % 2 ? 1.2 : 0.84,
             Math.cos(a) * 0.82,
             0.66,
             i % 2 ? 0.75 : 0.62,
@@ -376,7 +381,7 @@ export class MechanicPresentation {
     }
     if (kind === 'anchor') buildWeaveAnchorSurface(this, g, data.uid);
     if (kind === 'convergence') addConvergenceHero(this, g, data.uid);
-    if (kind === 'worldshape') addWorldshapeHero(this, g, data.uid, (MECHANIC_VARIANTS[data.uid] ?? P.worldshape).radius);
+    if (kind === 'worldshape') addWorldshapeHero(this, g, data.uid, (MECHANIC_VARIANTS[data.uid] ?? P.worldshape).radius, data.direction);
     if (kind === 'stance') addStanceHero(this, g, data.uid);
     return g;
   }
@@ -515,23 +520,7 @@ export class MechanicPresentation {
       if (i.kind === 'convergence' || (i.kind === 'anticipation' && i.data.family === 'convergence')) {
         const direction = i.data.direction ?? [0, 0, 1];
         i.g.rotation.y = Math.atan2(direction[0], direction[2]);
-        if (!this.reducedMotion && (!i.data.uid || i.data.uid.endsWith('/storm-catalyst')) && i.kind === 'convergence') i.g.rotation.y += age * 1.8;
-        // The boundary flash marks the instantaneous hit, not a persistent
-        // damage zone. The central sculpture can continue its shorter decay.
-        i.g.traverse((n) => { if (n.userData.convergenceLayer === 'impact') n.visible = age < 0.5; });
-        if (this.reducedMotion) continue;
-        i.g.traverse((n) => {
-          if (n.userData.convergenceLayer === 'charge') n.rotation.y = age * 0.7;
-          if (n.userData.convergenceLayer === 'impact') n.scale.y = Math.min(1, Math.max(0.1, age / 0.2));
-          const motion = n.userData.convergenceMotion;
-          if (!motion) return;
-          const { kind, phase, scale, position } = motion;
-          if (kind === 'flame') n.scale.y = scale.y * (0.8 + 0.2 * Math.sin(age * 15 + phase));
-          else if (kind === 'crystal') n.scale.y = scale.y * Math.min(1, Math.max(0.02, (age - phase * 0.04) / 0.3));
-          else if (kind === 'droplet') n.position.y = position.y + 0.13 * Math.sin(age * 7 + phase * 0.8);
-          else if (kind === 'eruption') n.scale.y = scale.y * Math.min(1, Math.max(0.02, (age - phase * 0.12) / 0.28));
-          else if (kind === 'prism') n.scale.copy(scale).multiplyScalar(0.8 + 0.2 * Math.sin(age * 9 - phase));
-        });
+        poseConvergence(i.g, age, this.reducedMotion);
       }
       if (i.kind === 'counter' || i.g.userData.counterReversal) {
         const perfectOpen = Number.isFinite(i.data.perfectUntil) ? wanted.has(id) && s.m.tick < i.data.perfectUntil : undefined;
@@ -543,6 +532,9 @@ export class MechanicPresentation {
         if (i.kind === 'whiff') i.g.position.y = i.data.position[1] - (this.reducedMotion ? 0 : progress * 0.25);
       }
       if (i.kind === 'finisher') {
+        for (const child of i.g.children) {
+          if (child.userData.releasePetal) poseStanceRelease(child, age, this.reducedMotion);
+        }
         if (i.g.userData.stancePhase) i.g.scale.set(i.g.userData.stanceRadius, 1, i.g.userData.stanceRadius);
         else i.g.scale.setScalar(1 + age * 7);
       }
@@ -550,8 +542,9 @@ export class MechanicPresentation {
       else if (i.kind === 'reversal' && !i.g.userData.stancePhase) i.g.scale.setScalar(0.5 + age * 2);
       if (i.kind === 'worldshape') {
         const exit = i.exitStart === undefined ? 1 : Math.max(0, 1 - (s.m.tick - i.exitStart) / s.m.budget.tickRate / 0.3);
-        const enter = this.reducedMotion ? 1 : Math.min(1, age / 0.35);
-        i.g.scale.set(exit, enter * exit, exit);
+        // The terrain height and footprint are live from activation. Individual
+        // outcrops rise from their planted feet; walking surfaces keep full scale.
+        i.g.scale.set(exit, exit * exit, exit);
         animateWorldshape(i.g, age, this.reducedMotion);
       }
     }
