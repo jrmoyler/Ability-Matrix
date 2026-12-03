@@ -200,11 +200,6 @@ function sheet(style) {
   return g;
 }
 
-/**
- * Shared per-view assets, built once with the presentation: no per-cast
- * geometry or material to leak. Element materials are the kit's surface
- * shader (filaments, fresnel, reveal, dissolve) on the shared clock.
- */
 // Cross-sections run from the pointed hem to the shoulder. A raised central
 // spine and turned-back edges make the plates readable under arena lighting.
 function armorPlate(widths, ridge, sweep) {
@@ -228,6 +223,11 @@ function armorPlate(widths, ridge, sweep) {
   return geo;
 }
 
+/**
+ * Shared per-view assets, built once with the presentation: no per-cast
+ * geometry or material to leak. Element materials are the kit's surface
+ * shader (filaments, fresnel, reveal, dissolve) on the shared clock.
+ */
 export function initStanceResources(view) {
   const addGeo = (name, value) => {
     value.name ||= name;

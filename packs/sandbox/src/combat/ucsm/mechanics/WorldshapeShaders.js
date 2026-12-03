@@ -316,6 +316,23 @@ const GROUND_FRAGMENT = /* glsl */ `
   ${commonGLSL}
   ${BURN_GLSL}
 
+  // F2-F1 approaches zero on a fracture between two facets. Track both
+  // nearest sites in one search so dark pane interiors remain uninterrupted.
+  vec2 fracturedCell(vec2 p) {
+    vec2 origin = floor(p), local = fract(p);
+    float nearest = 9.0, next = 9.0, id = 0.0;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      vec2 offset = vec2(float(i), float(j));
+      vec2 site = offset + hash21(dot(origin + offset, vec2(7.13,113.17))) - local;
+      float d = dot(site, site);
+      if (d < nearest) {
+        next = nearest; nearest = d;
+        id = hash11(dot(origin + offset,vec2(31.7,57.1)));
+      } else next = min(next, d);
+    }
+    return vec2(sqrt(next) - sqrt(nearest), id);
+  }
+
   void main() {
     float r = length(vUnit);
     vec2 w = vWorld.xz * uScale;
@@ -333,14 +350,16 @@ const GROUND_FRAGMENT = /* glsl */ `
       glow = seam * (0.65 + 0.35 * snoise01(vec3(w * 2.0, t * 0.9)));
     } else if (k == 1) {
       // Glacier: blue-white rime with thin crystalline fracture lines.
-      vec2 cell = voronoi2(w * 1.8);
-      float frac = smoothstep(0.5, 0.62, cell.x);
-      body = 0.55 + 0.45 * n;
+      vec2 cell = fracturedCell(w * vec2(1.45,2.1) + vec2(0.15*n,0.));
+      float frac = 1.0 - smoothstep(0.016, 0.060, cell.x);
+      body = 0.40 + 0.55 * cell.y;
       glow = frac * 0.8 + step(0.985, hash13(floor(vec3(w * 14.0, floor(t * 3.0))))) * 1.5;
     } else if (k == 2) {
       // Stormground: an ionised lattice; cells strobe as charge hops across.
-      vec2 grid = abs(fract(w * 0.9) - 0.5);
-      float lattice = 1.0 - smoothstep(0.0, 0.04, min(grid.x, grid.y));
+      float branch = abs(sin(w.x * 2.4 + sin(w.y * 3.3 + n * 1.5) + w.y * 1.5));
+      float fork = abs(sin(w.y * 3.8 - sin(w.x * 4.5) + w.x * 1.2));
+      float lattice = (1.0 - smoothstep(0.025, 0.095, branch)) +
+        (1.0 - smoothstep(0.02, 0.06, fork)) * (1.0-smoothstep(0.1,0.65,branch));
       float strobe = step(0.6, hash13(vec3(floor(w * 0.9), floor(t * 10.0))));
       body = 0.6 + 0.3 * n;
       glow = lattice * (0.25 + 0.9 * strobe);
@@ -353,8 +372,8 @@ const GROUND_FRAGMENT = /* glsl */ `
       glow = caustic * 1.2 + streak * 0.35;
     } else if (k == 4) {
       // Glass: prismatic facets, each cell its own shade, bright facet edges.
-      vec2 cell = voronoi2(w * 1.1);
-      float facetEdge = smoothstep(0.45, 0.6, cell.x);
+      vec2 cell = fracturedCell(vec2(w.x + w.y * 0.35, w.y * 1.3));
+      float facetEdge = 1.0 - smoothstep(0.008, 0.042, cell.x);
       body = 0.4 + 0.6 * cell.y;
       glow = facetEdge + 0.25 * step(0.9, fract(cell.y * 7.0 + t * 0.3));
     } else {

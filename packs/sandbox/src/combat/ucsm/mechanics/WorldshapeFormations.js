@@ -83,8 +83,9 @@ function sculpture(style, variation) {
       const a = i * 2.399 + noise(seed + i) * 0.45, lean = 0.34 + 0.15 * noise(seed + 2 * i);
       const off = i ? 0.25 + 0.2 * noise(i + seed) : 0;
       const x = Math.cos(a) * off, z = Math.sin(a) * off;
-      const h = i ? 0.45 + 1.15 * noise(7 + seed + i) : ice ? 1.65 : 1.95;
-      const w = ice ? 0.53 : 0.37, d = ice ? 0.28 : 0.16;
+      const h = ice ? (i ? 0.40 + 0.76 * noise(7 + seed + i) : 1.25) :
+        (i ? 0.45 + 1.15 * noise(7 + seed + i) : 1.95);
+      const w = ice ? 0.71 : 0.37, d = ice ? 0.36 : 0.16;
       const sections = [[x, -0.04, z, w, d, 0]];
       for (const [t, breadth, cut] of [[0.35, 1, 0.06], [0.77, 0.86, 0.13], [1, 0.6, 0.27]]) {
         sections.push([x + t * Math.cos(a) * lean, t * h, z + t * Math.sin(a) * lean,
@@ -127,6 +128,19 @@ function sculpture(style, variation) {
         previous = row;
       }
     }
+    // Gravel bars sit low enough to wade through; current divides around the shoals.
+    for (let bar = 0; bar < 3; bar++) {
+      const x = [-0.52, 0.19, 0.48][bar], z = [0.2, -0.35, 0.27][bar];
+      const stones = [0x405054, 0x58686b, 0x798683];
+      for (let i = 0; i < 16; i++) {
+        const a = i * 2.399, q = Math.sqrt((i + 1) / 16);
+        const cx = x + Math.cos(a) * 0.07 * q, cz = z + Math.sin(a) * 0.18 * q;
+        const w = 0.018 + (1 - q) * 0.045, d = w * 1.52;
+        loft([[cx, 0.005, cz, w, d, 0], [cx, 0.035, cz, w, d, 0.012],
+          [cx, 0.064 + (1 - q) * 0.08, cz, w * 0.6, d * 0.5, 0.01]],
+        6, a, 13 * i, (layer, side) => stones[(layer + side + i) % 3]);
+      }
+    }
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
@@ -147,6 +161,20 @@ export function addFormation(view, group, style, index, x, z, radius) {
     const polished = style === 'glass' || style === 'glacier' || style === 'floodplain';
     const material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide,
       roughness: polished ? 0.28 : 0.83, metalness: style === 'glass' ? 0.5 : 0.06 });
+    // Minute surface variations soften the broad planar faces. Bedding is
+    // continuous across the uplift, whilst ice and glass catch oblique veins.
+    const banded = style === 'continental' || style === 'scorched';
+    material.onBeforeCompile = shader => {
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCut;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCut = position;');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCut;')
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float grain = sin(dot(vCut,vec3(71.,34.,23.))) * sin(dot(vCut,vec3(32.,67.,45.)));
+          float bed = sin(dot(vCut,vec3(${banded ? '3.,51.,7.' : '34.,-9.,21.'})) + sin(vCut.z*7.)*.55);
+          diffuseColor.rgb *= 0.93 + 0.07*grain + 0.10*bed;
+          diffuseColor.rgb += vec3(0.025,0.032,0.034)*smoothstep(0.90,0.998,bed);`);
+    };
+    material.customProgramCacheKey = () => `worldshape-cut-${style}`;
     view.mat[materialKey] = material;
     view.resources.push(material);
   }

@@ -133,7 +133,6 @@ export class MechanicPresentation {
     geo('shard', new OctahedronGeometry(1, 0));
     geo('box', new BoxGeometry(1, 1, 1));
     geo('sphere', new SphereGeometry(1, 16, 10));
-    geo('terrainFloor', new CylinderGeometry(1, 1, 0.06, 64));
     // Sculpted radial strata, bounded by the same 1.1m collision cylinder.
     const positions = [],
       indices = [],

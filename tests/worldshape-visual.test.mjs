@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { MECHANIC_PRESETS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
 import { Scene, Vector3 } from 'three';
 import { CombatStateManager } from '../packs/sandbox/src/combat/ucsm/CombatStateManager.js';
 import { MechanicSystems } from '../packs/sandbox/src/combat/ucsm/mechanics/MechanicSystems.js';
@@ -140,8 +141,7 @@ test('reduced-motion pulses hold a fixed size and clear without animated retract
   view.dispose();
 });
 
-test('each Worldshape uses pooled faceted terrain at its physical footprint', async () => {
-  const { MECHANIC_PRESETS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+test('each Worldshape uses pooled faceted terrain at its physical footprint', () => {
   for (const preset of [MECHANIC_PRESETS.worldshape, ...WORLDSHAPE_VARIANTS]) {
     const { view, region } = setup(preset);
     const first = view.build('worldshape', region), second = view.build('worldshape', region);
@@ -156,7 +156,7 @@ test('each Worldshape uses pooled faceted terrain at its physical footprint', as
         assert.deepEqual([mesh.position.x, mesh.position.z, mesh.scale.x], [ridge.x, ridge.z, ridge.r]);
       }
     }
-    assert.ok(!first.children.some(n => n.geometry === view.geo.terrainFloor), preset.name);
+    assert.ok(!first.children.some(n => n.geometry?.type === 'CylinderGeometry'), preset.name);
     view.dispose();
   }
 });

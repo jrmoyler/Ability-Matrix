@@ -82,6 +82,27 @@ export function buildWorldshapeVariant(v, g, data, spec) {
     const formation = addFormation(v, g, style, i, x, z, r);
     formation.position.y = (spec.height ?? 0) * Math.max(0, 1 - Math.hypot(x, z) / radius);
   });
+  if (style === 'stormground' && ridges.length === 2) {
+    // An intermittent fork crosses the ionized path between the fulgurites.
+    // The dark gap between strikes leaves the physical cover readable.
+    const [[ax, az], [bx, bz]] = ridges;
+    const path = new Group();
+    let last = v.vector(ax, 1.33, az);
+    for (let i = 1; i <= 13; i++) {
+      const t = i / 13, bend = Math.sin(Math.PI * t);
+      const jag = Math.sin(i * 5.21) * bend * 0.23;
+      const next = v.vector(ax + (bx - ax) * t + dx * jag,
+        1.33 - bend * 0.45 + jag * 0.75, az + (bz - az) * t + dz * jag);
+      const delta = next.clone().sub(last);
+      const arc = v.mesh('box', 'storm', path, (last.x + next.x) / 2, (last.y + next.y) / 2,
+        (last.z + next.z) / 2, 0.022, delta.length(), 0.022);
+      arc.quaternion.setFromUnitVectors(v.up, delta.normalize());
+      last = next;
+    }
+    path.userData.worldshapeMotion = { type: 'discharge' };
+    path.visible = false;
+    g.add(path);
+  }
   if (style === 'floodplain') {
     const water = addFormation(v, g, style, 0, 0, 0, radius);
     water.rotation.y = Math.atan2(dx, dz);
@@ -124,7 +145,10 @@ export function animateWorldshape(root, age, reducedMotion) {
   root.traverse((node) => {
     const m = node.userData.worldshapeMotion;
     if (!m) return;
-    if (m.type === 'current') {
+    if (m.type === 'discharge') {
+      const beat = age % 0.8;
+      node.visible = beat < 0.17 || (beat > 0.27 && beat < 0.33);
+    } else if (m.type === 'current') {
       const u = ((m.phase + age * 0.14) % 1 + 1) % 1;
       const along = (u * 2 - 1) * m.span;
       node.position.x = m.dx * along + m.dz * m.side;

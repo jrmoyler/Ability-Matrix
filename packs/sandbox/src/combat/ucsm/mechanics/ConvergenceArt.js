@@ -6,6 +6,7 @@ import {
   PlaneGeometry,
   Group,
   LatheGeometry,
+  TorusGeometry,
   TubeGeometry,
   Vector2,
   Vector3
@@ -201,6 +202,7 @@ const EXTRA_OVERLAY = { storm: '#c9b8ff' };
 const lathe = (profile, segments) => new LatheGeometry(profile.map(([x, y]) => new Vector2(x, y)), segments);
 
 const FORMS = {
+  rim: () => new TorusGeometry(1, 0.014, 6, 96),
   /** A footed iron bowl: foot, waist, flared lip turned back in. */
   brazier: () =>
     lathe([[0, 0], [0.9, 0], [1, 0.08], [0.72, 0.18], [0.52, 0.36], [0.7, 0.55], [0.96, 0.62], [0.9, 0.7], [0.5, 0.52], [0, 0.46]], 14),
@@ -291,17 +293,48 @@ function animate(mesh, kind, phase = 0) {
 const BODY = {
   glacial: [0x285d85, 0x04172b, 0.24, 0.19],
   brine: [0x146777, 0x031a25, 0.27, 0.21],
-  basalt: [0x3c3839, 0x000000, 0.11, 0.87],
-  shale: [0x695546, 0x020100, 0.15, 0.81],
-  amethyst: [0x753797, 0x160527, 0.47, 0.25],
-  tourmaline: [0x176876, 0x03151b, 0.37, 0.19],
-  amber: [0xa65f30, 0x240d05, 0.50, 0.23]
+  basalt: [0x555258, 0x050404, 0.11, 0.87],
+  shale: [0x827468, 0x080604, 0.15, 0.81],
+  amethyst: [0xaa78b9, 0x140e21, 0.25, 0.26],
+  tourmaline: [0x54a69d, 0x071818, 0.25, 0.23],
+  amber: [0xbb9174, 0x210e06, 0.31, 0.23]
 };
 function body(v, key) {
   const [color, emissive, metalness, roughness] = BODY[key];
-  return poolMaterial(v, `convergenceBody:${key}`, () => new MeshStandardMaterial({
-    color, emissive, metalness, roughness, flatShading: key !== 'brine', side: key === 'brine' ? DoubleSide : FrontSide
-  }));
+  return poolMaterial(v, `convergenceBody:${key}`, () => {
+    const water = key === 'brine', rock = key === 'basalt' || key === 'shale';
+    const mat = new MeshStandardMaterial({
+      color, emissive, metalness, roughness, flatShading: !water, side: water ? DoubleSide : FrontSide
+    });
+    // The curling sheet's UV follows its root up to the folding lip. Irregular
+    // foam rides the lip; the darker trough retains its own reflected light.
+    const pattern = water ? `
+      float eddy = sin(vFold.x * 23.0 + vFold.z * 4.0 + uFlowClock * 1.4) * 0.035
+                + sin(vFold.x * 51.0 - uFlowClock * 1.8) * 0.019;
+      float foam = smoothstep(0.79, 0.97, vFoldUv.y + eddy) * (0.65 + 0.35*sin(vFold.x*51.0 + vFoldUv.y*15.0));
+      float lace = smoothstep(0.90, 0.99, sin(vFoldUv.y*23.0 + vFold.x*2.2 + eddy*19.0 - uFlowClock));
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.24,.65,.62), .5*lace*vFoldUv.y);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.69,.91,.85), foam);
+    ` : rock ? `
+      float seam = sin(vFold.y * 59.0 + vFold.x * 9.0 + sin(vFold.z * 8.0) * 1.7);
+      float grain = fract(sin(dot(floor(vFold*58.0),vec3(31.3,57.1,71.9)))*1534.37);
+      diffuseColor.rgb *= .84 + .16*grain + .20*smoothstep(.54,.98,seam);
+    ` : `
+      float cleavage = abs(fract(vFold.y*2.4 + vFold.z*.45 + vFold.x*.7)-.5);
+      diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.37,.60,.67), .23*(1.0-smoothstep(.008,.038,cleavage)));
+    `;
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uFlowClock = v.terrainTime;
+      shader.vertexShader = shader.vertexShader.replace('#include <common>',
+        '#include <common>\nvarying vec3 vFold; varying vec2 vFoldUv;').replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nvFold = position; vFoldUv = uv;');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>',
+        '#include <common>\nvarying vec3 vFold; varying vec2 vFoldUv; uniform float uFlowClock;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\n' + pattern);
+    };
+    mat.customProgramCacheKey = () => `convergence-body-${key}`;
+    return mat;
+  });
 }
 
 /** Fire nova: brazier, ribs, a core of tongues and a ring of flames. */
@@ -329,8 +362,8 @@ function sculptPromethean(v, g) {
 /** Frost crown: a core spire, six steel-footed satellites, struts between. */
 function sculptCrystallization(v, g) {
   const m = (...a) => v.mesh(...a);
-  v.ring(g, body(v, 'glacial'), 3.0, 0.1);
-  v.ring(g, 'steel', 2.35, 0.12);
+  m(form(v, 'rim'), body(v, 'glacial'), g, 0, 0.1, 0, 3).rotation.x = Math.PI / 2;
+  m(form(v, 'rim'), 'steel', g, 0, 0.12, 0, 2.35).rotation.x = Math.PI / 2;
   animate(m(form(v, 'spire'), body(v, 'glacial'), g, 0, 0.1, 0, 1.25, 1.1, 1.25), 'crystal', 0);
   for (let i = 0; i < 3; i++) {
     const a = (i * TAU) / 3 + 0.5;
@@ -384,7 +417,7 @@ function sculptLithification(v, g) {
       const a = (j * TAU) / 4;
       m('shard', 'strata', g, Math.sin(a) * 0.95, 0.2, z + Math.cos(a) * 0.95, 0.3, 0.32, 0.3);
     }
-    v.ring(g, body(v, 'shale'), 1.15, 0.12).position.z = z;
+    m(form(v, 'rim'), body(v, 'shale'), g, 0, 0.12, z, 1.15).rotation.x = Math.PI / 2;
   }
   m('box', 'bronze', g, 0, 0.1, 0, 0.09, 0.08, 6);
 }
