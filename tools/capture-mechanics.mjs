@@ -124,6 +124,24 @@ try {
       writeFileSync(join(directory, slug + suffix + '.jpg'), Buffer.from(data, 'base64'));
     }
   };
+  // Render the actual Web Audio graph offline. This verifies signal, headroom
+  // and distinct material cues without enabling sound during visual capture.
+  await page.evaluate(async (moves) => {
+    const { MechanicSound } = await import('/src/combat/ucsm/mechanics/MechanicSound.js');
+    const phase = { weave: 'anchor', stance: 'finisher', counter: 'reversal', worldshape: 'worldshape', convergence: 'convergence' };
+    const signatures = new Set();
+    for (const move of moves) {
+      const ctx = new OfflineAudioContext(1, 22050, 44100);
+      new MechanicSound(ctx).play(phase[move.family], move);
+      const pcm = (await ctx.startRendering()).getChannelData(0);
+      const peak = pcm.reduce((p, sample) => Math.max(p, Math.abs(sample)), 0);
+      if (!(peak > 0.01 && peak < 0.2)) throw Error('Out-of-range cue for ' + move.uid);
+      const digest = await crypto.subtle.digest('SHA-256', pcm.buffer);
+      const key = new Uint8Array(digest).join('.');
+      if (signatures.has(key)) throw Error('Duplicate audio cue for ' + move.uid);
+      signatures.add(key);
+    }
+  }, moves);
   for (const { uid, family, id, element } of moves) {
     await page.evaluate(() => {
       matrix.clear();

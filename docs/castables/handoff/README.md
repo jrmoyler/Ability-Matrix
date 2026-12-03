@@ -43,7 +43,7 @@ The remaining 18 casts from Whisper Well through Keystone Drop passed individual
 
 ## Playable mechanics review
 
-All 31 implemented moves passed the 8 m desktop review, scoring 8.5–9.2/10. The [per-move scorecard and gameplay sheets](mechanics-review/README.md) cover aiming, combat outcomes and corrective visual passes for all five families.
+All 31 implemented moves passed a second desktop review at an 8 m solo camera and a 10.5 m camera with six opponents. Scores ranged from 8.9 to 9.7/10. The [per-move scorecard and gameplay sheets](mechanics-review/README.md) cover aiming, combat outcomes and corrective visual passes for all five families.
 
 ## How the work was run
 - **Briefs** are in `briefs/`: `upgrade.md` for upgrading existing casts, `rig-upgrade.md` for the Codex template casts, `new-cast.md` for building a new one, `codex-system.md` for the shared rig.
