@@ -2788,7 +2788,9 @@
    ],
    "onScreen": "Flat green cone shards circle the dummies over a bright disc, a spiky green column shoots up at 1.3 s over a green pool, then shrinks to a small spike.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#whisper-well"
   },
   {
    "uid": "codex/zodiac",
@@ -2812,7 +2814,9 @@
    ],
    "onScreen": "A flat violet zodiac sigil with glyph rings lies under the dummy cluster, a dome pops and flings them outward, and a dark violet floor stain remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#zodiac-halo"
   },
   {
    "uid": "codex/bindrune",
@@ -2833,7 +2837,9 @@
    ],
    "onScreen": "A ring of blue-violet rune slabs stands at the target inside a translucent wavy wall, holds, then bursts outward flinging dummies and leaves a blue speckled stain with debris.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#bind-rune"
   },
   {
    "uid": "codex/caustic",
@@ -2855,7 +2861,9 @@
    ],
    "onScreen": "A bright golden beam runs from the caster to the target over a dappled gold floor strip with ray streaks, a thin lance and ring mark the far end, and a gold scar remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8,
+   "review": "final-eighteen/README.md#caustic-lance"
   },
   {
    "uid": "codex/censers",
@@ -2875,7 +2883,9 @@
    ],
    "onScreen": "A gold spire with glowing gold censers hanging from a crossbar stands among the dummies, swings and shrinks into a small cluster on a dappled gold pool.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 9,
+   "review": "final-eighteen/README.md#censer-march"
   },
   {
    "uid": "codex/chronowell",
@@ -2897,7 +2907,9 @@
    ],
    "onScreen": "A gold clockwork drum with orbiting gold pieces sits on the group, rises into a tall hourglass column over a pale peach floor splat, then collapses to a small flare on an orange stain at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 9,
+   "review": "final-eighteen/README.md#chrono-well"
   },
   {
    "uid": "codex/hymnwell",
@@ -2918,7 +2930,9 @@
    ],
    "onScreen": "A ring of glowing gold slabs and floating rods forms round the dummies, a crown of tall gold pillars rises over a speckled gold floor stain at 1.3 s, then shrinks.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#hymn-well"
   },
   {
    "uid": "codex/manawell",
@@ -2939,7 +2953,9 @@
    ],
    "onScreen": "Small pale-blue shards drift into a ring round the group, a translucent dome with pale crystal spikes rises over a dark-blue rune sigil and flings the dummies, then fades to a faint spire at 2.3 s.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#mana-well"
   },
   {
    "uid": "codex/noonblade",
@@ -2961,7 +2977,9 @@
    ],
    "onScreen": "A huge flat gold crescent blade with a sunburst swings at the caster inside an arena-wide yellow ring, a gold strip runs to the target, and a gold scar and blade fragment remain.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8,
+   "review": "final-eighteen/README.md#noon-blade"
   },
   {
    "uid": "codex/photonwell",
@@ -2982,7 +3000,9 @@
    ],
    "onScreen": "Gold shards rain onto a glowing disc under the dummies, a translucent pyramid with a bright core stands over it as dummies are flung, then a dappled gold pool remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 9,
+   "review": "final-eighteen/README.md#photon-well"
   },
   {
    "uid": "codex/prismfault",
@@ -3003,7 +3023,9 @@
    ],
    "onScreen": "A violet prism star at the target sends a faceted violet floor strip down the line flanked by small crystals, rings pop at the far end, and the violet strip remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#prism-fault"
   },
   {
    "uid": "codex/quarkspire",
@@ -3025,7 +3047,9 @@
    ],
    "onScreen": "A tall lavender double-helix column stands in the target circle over a dark-purple rippling pool, dummies are thrown off, and it shrinks to a small helix over the pool.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#quark-spire"
   },
   {
    "uid": "codex/rotor",
@@ -3045,7 +3069,9 @@
    ],
    "onScreen": "A tall stack of teal rotor blades stands in the circle from the first frame with a teal noise curtain and ripple pool, dummies are buffeted, and by 2.3 s only a small stack over a teal ripple stain remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#rotor-stack"
   },
   {
    "uid": "codex/shardchoir",
@@ -3065,7 +3091,9 @@
    ],
    "onScreen": "A ring of violet crystal spires stands around the dummies, folds inward into a fan of slabs and settles into a violet shard-strewn stain.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8,
+   "review": "final-eighteen/README.md#shard-choir"
   },
   {
    "uid": "codex/surgewell",
@@ -3086,7 +3114,9 @@
    ],
    "onScreen": "Red shards are drawn into the centre of the zone, a tall red helix column surges up with a ripple floor and flings the dummies, then it shrinks to a faint stain.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#surge-well"
   },
   {
    "uid": "codex/tidebar",
@@ -3104,7 +3134,9 @@
    ],
    "onScreen": "A ring of lit bronze bars stands round the dummies, tilts inward at 1.3 s over radial light rays, and collapses into a dark brown crater stain.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8,
+   "review": "final-eighteen/README.md#tide-bars"
   },
   {
    "uid": "codex/vowcage",
@@ -3124,7 +3156,9 @@
    ],
    "onScreen": "Gold bars draw a dome over the dummies inside a translucent hatched drum, turn upright and break outward, flinging dummies, and a gold pool remains.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 9,
+   "review": "final-eighteen/README.md#vow-cage"
   },
   {
    "uid": "codex/keystone",
@@ -3142,7 +3176,9 @@
    ],
    "onScreen": "Keystones fall into a tall ring of lit ochre stones round the dummies, crush inward into a cracked mound with an orange dust burst that throws the targets, and leave an orange crater.",
    "captureError": null,
-   "status": "not-started"
+   "status": "passed-8",
+   "newScore": 8.5,
+   "review": "final-eighteen/README.md#keystone-drop"
   }
  ],
  "updatedOn": "2026-12-02"
