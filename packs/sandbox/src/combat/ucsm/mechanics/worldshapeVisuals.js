@@ -1,3 +1,4 @@
+import { worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { Group, Mesh } from 'three';
 import { LAYER } from '../../../core/Layers.js';
 import { WORLDSHAPE_TERRAINS } from './WorldshapeLook.js';
@@ -32,6 +33,25 @@ const TAU = Math.PI * 2;
 function motion(node, type, phase = 0, extra = {}) {
   node.userData.worldshapeMotion = { type, phase, baseY: node.position.y, baseScale: node.scale.y, ...extra };
   return node;
+}
+
+/** Unscaled ground plan, in cast-local coordinates (+Z is forward). */
+export function buildWorldshapeTelegraph(view, group, spec) {
+  const material = { fire: 'fire', frost: 'ice', storm: 'storm', water: 'water', crystal: 'ice', earth: 'bronze' }[spec.element];
+  view.ring(group, material, spec.radius, 0.06).name = 'field-boundary';
+  for (const [right, forward, radius] of worldshapeRidgeLayout(spec)) {
+    const ridge = view.ring(group, material, radius);
+    ridge.position.set(right, 0.07, forward);
+    ridge.name = 'ridge-footprint';
+  }
+  if (spec.current) {
+    for (const forward of [-1.4, 0, 1.4]) {
+      for (const side of [-1, 1]) {
+        const arm = view.mesh('box', material, group, side * 0.2, 0.08, forward, 0.06, 0.05, 0.62);
+        arm.rotation.y = -side * Math.PI / 4;
+      }
+    }
+  }
 }
 
 /** Render the same collision centres used by the worldshape simulation. */

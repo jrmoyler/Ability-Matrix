@@ -1,3 +1,4 @@
+import { Group, RingGeometry } from 'three';
 import {
   addGround,
   addMotes,
@@ -232,5 +233,25 @@ export function addStanceHero(v, group, uid) {
   addMotes(v, group, 'stance', points, pointMat, { name: points, seed: identity });
   addGround(v, group, 'stance', ground, 1.35, { name: 'stance-aura', seed: identity, strength: 0.7 });
   addMotes(v, group, 'stance', orbit, orbitMat, { name: 'stance-orbit-motes', seed: identity + 0.5 });
+
+  // Each quarter seals as damage is banked. Per-owner transforms keep the
+  // readout independent even when two forms share geometry and material.
+  poolGeometry(v, 'stanceBankQuarter', () => {
+    const arc = new RingGeometry(1.37, 1.47, 18, 1, 0.06, Math.PI / 2 - 0.12);
+    const uv = arc.getAttribute('uv');
+    for (let row = 0; row < 2; row++) {
+      for (let i = 0; i <= 18; i++) uv.setXY(row * 19 + i, i / 18, row);
+    }
+    return arc.rotateX(-Math.PI / 2);
+  });
+  const seals = new Group();
+  seals.name = 'bank-quarters';
+  group.add(seals);
+  for (let i = 0; i < 4; i++) {
+    const arc = v.mesh('stanceBankQuarter', mat, seals, 0, 0.045);
+    arc.rotation.y = i * Math.PI / 2;
+    arc.visible = false;
+    bindVfx(v, arc, 'stance', { role: 'surface', seed: identity });
+  }
   return true;
 }

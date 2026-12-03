@@ -1,3 +1,4 @@
+import { submergedDistance, worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { convergenceStrikeShapes } from './ConvergenceVariants.js';
 import { shapeContains, shapesOverlap } from '../CombatStateManager.js';
 import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS, MECHANIC_BUDGET } from './presets.js';
@@ -21,14 +22,28 @@ export class WeavingManager {
     this.floodCooldowns = new Map();
     this.floodCasts = new Map();
   }
+  placement(c) {
+    const s = this.s, p = s.preset(c);
+    const own = [...this.anchors.values()].filter((a) => a.ownerId === c.ownerId);
+    const links = [];
+    let reason = null;
+    if (Math.hypot(c.position[0], c.position[2]) > s.b.arenaRadius) reason = 'outside cast range';
+    else if (own.length >= p.maxAnchors || this.anchors.size >= s.b.maxAnchors) reason = 'anchor limit';
+    else if (own.some((a) => (a.uid ?? P.weave.uid) !== (c.uid ?? P.weave.uid))) reason = 'remove existing anchors before changing weave';
+    else if (own.some((a) => dist(a.position, c.position) < 1.5)) reason = 'anchors too close';
+    else if (own.length) {
+      const withinReach = own.filter((a) => dist(a.position, c.position) <= p.maxLink);
+      for (const a of withinReach)
+        if (!s.worldshape.blocked(a.position, c.position)) links.push(a);
+      if (!withinReach.length) reason = `link exceeds ${p.maxLink} m`;
+      else if (!links.length) reason = 'link blocked by terrain';
+    }
+    return { links, reason };
+  }
   activate(c) {
-    const s = this.s,
-      p = s.preset(c),
-      own = sorted(this.anchors).filter((a) => a.ownerId === c.ownerId);
-    if (own.length >= p.maxAnchors || this.anchors.size >= s.b.maxAnchors) return 'anchor limit';
-    if (own.some((a) => (a.uid ?? P.weave.uid) !== (c.uid ?? P.weave.uid))) return 'remove existing anchors before changing weave';
-    if (own.some((a) => dist(a.position, c.position) < 1.5)) return 'anchors too close';
-    if (own.length && !own.some((a) => dist(a.position, c.position) <= p.maxLink)) return 'link exceeds 14 m';
+    const { reason } = this.placement(c);
+    if (reason) return reason;
+    const s = this.s, p = s.preset(c);
     const a = { ...c, id: c.id, health: p.anchorHealth, expiresTick: s.m.tick + s.t(p.life) };
     this.anchors.set(a.id, a);
     s.cue('anchor', a);
@@ -89,6 +104,7 @@ export class WeavingManager {
       }
     this.links = [];
     this.floodCasts.clear();
+    for (const [owner, until] of this.floodCooldowns) if (until <= s.m.tick) this.floodCooldowns.delete(owner);
     for (const [id, until] of this.hitCooldowns) if (until <= s.m.tick) this.hitCooldowns.delete(id);
     const all = sorted(this.anchors);
     for (let i = 0; i < all.length; i++)
@@ -108,15 +124,15 @@ export class WeavingManager {
         const link = { id: `${a.id}:${b.id}`, ownerId: a.ownerId, uid: a.uid, shape,
           anchorIds: [a.id, b.id], castIds: [c.id, `${c.id}:chain`, `${c.id}:quake`], reservations: [] };
         this.links.push(link);
-        const ids = s.targets(c, shape, true).filter((id) => !this.hitCooldowns.has(weaveCooldownKey(a.ownerId, id)));
+        const eligible = (id) => !this.hitCooldowns.has(weaveCooldownKey(a.ownerId, id));
+        const ids = s.targets(c, shape, true, { eligible });
         if (ids.length && s.emit(c, { type: 'hit', targetIds: ids, shape, damage: profile.damage })) {
           const until = s.m.tick + s.t(profile.pulse);
           for (const id of ids) this.hitCooldowns.set(weaveCooldownKey(a.ownerId, id), until);
           link.reservations.push({ eventId: `${c.id}:hit`, targets: ids, until, processed: false });
           if (profile.behavior === 'chain') {
             const origin = s.m.entities.get(ids[0]).position;
-            const near = s.targets({ ...c, position: origin }, disc(origin, profile.chainRadius))
-              .filter((id) => !ids.includes(id) && !this.hitCooldowns.has(weaveCooldownKey(a.ownerId, id)))
+            const near = s.targets({ ...c, position: origin }, disc(origin, profile.chainRadius), false, { eligible })
               .slice(0, profile.chainTargets);
             if (near.length) {
               const chain = { ...c, id: `${c.id}:chain`, position: [...origin] };
@@ -132,8 +148,11 @@ export class WeavingManager {
           if (profile.behavior === 'quake') {
             const origin = s.m.entities.get(ids[0]).position;
             const c2 = { ...c, id: `${c.id}:quake`, position: [...origin] };
-            const others = s.targets(c2, disc(origin, profile.quakeRadius)).filter((id) => !ids.includes(id));
-            if (others.length) s.emit(c2, { type: 'hit', targetIds: others, shape: disc(origin, profile.quakeRadius), damage: profile.quakeDamage });
+            const others = s.targets(c2, disc(origin, profile.quakeRadius), false, { eligible });
+            if (others.length && s.emit(c2, { type: 'hit', targetIds: others, shape: disc(origin, profile.quakeRadius), damage: profile.quakeDamage })) {
+              for (const id of others) this.hitCooldowns.set(weaveCooldownKey(a.ownerId, id), until);
+              link.reservations.push({ eventId: `${c2.id}:hit`, targets: others, until, processed: false });
+            }
             s.cue('weave-burst', { ...c2, weaveEffect: 'quake', radius: profile.quakeRadius });
           }
         }
@@ -202,10 +221,14 @@ export class StanceManager {
     else if (kind === 'retort') a.pendingRetorts.push({ c, targetId });
     return true;
   }
-  finish(ownerId) {
+  finish(ownerId, expectedUid) {
     this.lastFinishFailure = null;
     const a = this.active.get(ownerId);
     if (!a) { this.lastFinishFailure = 'no active stance'; return false; }
+    if (expectedUid && expectedUid !== this.s.preset(a).uid) {
+      this.lastFinishFailure = 'different stance active';
+      return false;
+    }
     const s = this.s,
       e = s.m.entities.get(ownerId);
     const p = s.preset(a), c = stanceCast(a, `${a.id}:finish`, e.position);
@@ -246,9 +269,16 @@ export class StanceManager {
         a.hits++;
         if (a.hits % 2 === 0) {
           const first = s.m.entities.get(e.targetIds[0]);
-          const other = first && sorted(s.m.entities).find((target) => target.alive && target.teamId !== e.teamId &&
-            !e.targetIds.includes(target.id) && dist(target.position, first.position) <= 4 &&
-            !s.worldshape.blocked(first.position, target.position));
+          let other;
+          let closest = Infinity;
+          // Identifier order breaks equal-distance ties deterministically.
+          if (first) for (const target of sorted(s.m.entities)) {
+            if (!target.alive || target.teamId === e.teamId || e.targetIds.includes(target.id)) continue;
+            const distance = dist(target.position, first.position);
+            if (distance > 4 || distance >= closest || s.worldshape.blocked(first.position, target.position)) continue;
+            closest = distance;
+            other = target;
+          }
           if (other) {
             const c = stanceCast(a, `${a.id}:arc:${e.eventId}`, first.position);
             if (this.reserve(a, 'arc', c, other.id)) this.flush(a, 1);
@@ -367,7 +397,7 @@ export class CounterManager {
           [id]: (e.damageByTarget?.[id] ?? e.damage ?? 0) * p.reduction
         };
         e.intensityByTarget = { ...e.intensityByTarget, [id]: e.intensity * p.reduction };
-        s.cue('partial', w);
+        s.cue('partial', { ...w, position: [...target.position] });
         return true;
       }
       const c = { ...w, id: `${w.id}:return`, position: [...source.position] };
@@ -378,7 +408,7 @@ export class CounterManager {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
-      if (!s.emit(c, { type: 'hit', targetIds: [source.id], tags: ['counter-return'], damage: p.damage })) {
+      if (!s.emit(c, { type: 'hit', targetIds: [source.id], tags: ['counter-return'], sourcePosition: target.position, damage: p.damage })) {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
@@ -393,8 +423,11 @@ export class CounterManager {
     for (const [id, w] of this.windows)
       if (!this.s.alive(id) || w.expiresTick <= this.s.m.tick) {
         this.windows.delete(id);
-        this.s.cue('whiff', w);
-        if (this.s.alive(id)) this.s.actor(id).recoveryUntil = this.s.m.tick + this.s.t(this.s.preset(w).recovery);
+        if (this.s.alive(id)) {
+          this.s.cue('whiff', { ...w, position: [...this.s.m.entities.get(id).position] });
+          const actor = this.s.actor(id);
+          actor.recoveryUntil = Math.max(actor.recoveryUntil, this.s.m.tick + this.s.t(this.s.preset(w).recovery));
+        }
       }
   }
 }
@@ -405,24 +438,28 @@ export class WorldshapeManager {
     this.s = s;
     this.regions = new Map();
   }
-  activate(c) {
-    const s = this.s,
-      p = s.preset(c);
-    if (this.regions.size >= s.b.maxWorldshapes) return 'terrain budget';
-    if (Math.hypot(c.position[0], c.position[2]) + p.radius > s.b.arenaRadius) return 'terrain outside arena';
-    if (sorted(this.regions).some((r) => dist(r.position, c.position) < p.radius + s.preset(r).radius))
-      return 'terrain overlap';
+  placement(c) {
+    const s = this.s, p = s.preset(c);
+    if (this.regions.size >= s.b.maxWorldshapes) return { reason: 'terrain budget' };
+    if (Math.hypot(c.position[0], c.position[2]) + p.radius > s.b.arenaRadius)
+      return { reason: 'terrain outside arena' };
+    for (const region of this.regions.values()) {
+      if (dist(region.position, c.position) < p.radius + s.preset(region).radius)
+        return { reason: 'terrain overlap' };
+    }
     const [dx, , dz] = c.direction;
-    const layout = p.ridges ?? [-2.6, 0, 2.6].map((n) => [n, 0, p.ridgeRadius]);
-    const ridges = layout.map(([right, forward, radius]) =>
+    const ridges = worldshapeRidgeLayout(p).map(([right, forward, radius]) =>
       disc([c.position[0] + dz * right + dx * forward, 0, c.position[2] - dx * right + dz * forward], radius));
-    if (
-      [...s.m.entities.values()].some(
-        (e) =>
-          e.alive && ridges.some((r) => shapeContains({ ...r, r: r.r + 0.55 }, e.position[0], e.position[2]))
-      )
-    )
-      return 'terrain would trap an actor';
+    for (const e of s.m.entities.values()) {
+      if (e.alive && ridges.some(r => Math.hypot(r.x - e.position[0], r.z - e.position[2]) <= r.r + 0.55))
+        return { reason: 'terrain would trap an actor' };
+    }
+    return { ridges };
+  }
+  activate(c) {
+    const s = this.s, p = s.preset(c);
+    const { reason, ridges } = this.placement(c);
+    if (reason) return reason;
     const r = { ...c, ridges, expiresTick: s.m.tick + s.t(p.life), nextPulse: s.m.tick + s.t(p.pulse ?? p.life) };
     if (!s.emit(c, { type: 'terrain-impact', shape: disc(c.position, p.radius), durationTicks: s.t(p.life) })) return 'event budget';
     this.regions.set(r.id, r);
@@ -470,11 +507,14 @@ export class WorldshapeManager {
       else if (!this.movementBlocked(from, z, radius)) out.splice(0, 3, ...z);
       else out.splice(0, 3, ...from);
     }
-    // Floodplain current is an environmental force, applied equally to all movers.
-    for (const r of sorted(this.regions)) {
+    // Only the submerged part of the swept path contributes to drift,
+    // including dashes that enter and leave the water during one step.
+    const endpointX = out[0], endpointZ = out[2];
+    for (const r of this.regions.values()) {
       const p = this.s.preset(r);
-      if (!p.current || dist(out, r.position) > p.radius) continue;
-      const drift = dist(from, out) * p.current;
+      if (!p.current) continue;
+      const drift = submergedDistance(from, endpointX, endpointZ, r.position, p.radius) * p.current;
+      if (!drift) continue;
       const pushed = [out[0] + r.direction[0] * drift, out[1], out[2] + r.direction[2] * drift];
       if (!this.movementBlocked(out, pushed, radius)) out.splice(0, 3, ...pushed);
     }
@@ -514,19 +554,20 @@ export class ConvergenceManager {
   constructor(s) {
     this.s = s;
   }
-  activate(c) {
-    const s = this.s,
-      p = s.preset(c),
-      shape = disc(c.position, p.radius);
-    const ingredients = sorted(s.m.regions)
-      .filter(
-        (r) =>
-          r.expiresTick > s.m.tick &&
-          r.element !== p.element &&
-          shapesOverlap(shape, r.shape) &&
-          resolvePair(r.element, p.element).tier <= TIER.RULE
-      )
+  ingredients(p, position, tick = this.s.m.tick) {
+    const manager = this.s.m;
+    const shape = disc(position, p.radius);
+    // Reservations live on accepted impact events. Interrupting one returns
+    // its ingredients immediately, without a second lifecycle to clean up.
+    const claimed = new Set(manager.queue.flatMap(event => event.consumeRegions));
+    return sorted(manager.regions)
+      .filter(r => r.expiresTick > tick && !claimed.has(r.id) && r.element !== p.element &&
+        shapesOverlap(shape, r.shape) && resolvePair(r.element, p.element).tier <= TIER.RULE)
       .slice(0, p.maxIngredients);
+  }
+  activate(c) {
+    const s = this.s, p = s.preset(c), shape = disc(c.position, p.radius);
+    const ingredients = this.ingredients(p, c.position);
     if (!ingredients.length) return 'needs a compatible active region';
     const seen = new Set();
     const strikes = convergenceStrikeShapes(p, c).map((strike) => {
@@ -591,7 +632,7 @@ export class MechanicSystems {
   }
   preset(c) { return MECHANIC_VARIANTS[c.uid] ?? P[c.family]; }
   command({ family, uid, ownerId = 'caster', position, direction = [0, 0, 1], action = 'cast', commandId }) {
-    if (!P[family]) return { ok: false, reason: 'unimplemented mechanic' };
+    if (!Object.hasOwn(P, family)) return { ok: false, reason: 'unimplemented mechanic' };
     if (uid && uid !== P[family].uid && MECHANIC_VARIANTS[uid]?.family !== family)
       return { ok: false, reason: 'unknown mechanic variant' };
     if (!this.alive(ownerId)) return { ok: false, reason: 'unknown or dead owner' };
@@ -611,6 +652,8 @@ export class MechanicSystems {
     if (this.commands.length >= this.b.maxCommands) return { ok: false, reason: 'command budget' };
     const id = commandId ?? `mc:${this.m.tick}:${this.sequence++}`;
     if (this.seen.has(id)) return { ok: false, reason: 'duplicate command' };
+    // Reserve the actor slot when accepting input, including other commands in this tick.
+    this.actor(ownerId);
     this.seen.add(id);
     this.seenOrder.push(id);
     if (this.seenOrder.length > 4096) this.seen.delete(this.seenOrder.shift());
@@ -619,7 +662,7 @@ export class MechanicSystems {
     this.commands.push({
       id,
       family,
-      uid: uid ?? P[family].uid,
+      uid: uid ?? (family === 'stance' && action === 'finish' ? this.stance.active.get(ownerId)?.uid : null) ?? P[family].uid,
       ownerId,
       position: position.map(snap),
       direction: [direction[0] / length, 0, direction[2] / length],
@@ -651,11 +694,11 @@ export class MechanicSystems {
     });
     return true;
   }
-  targets(c, shape, swept = false, { allowEgress = false } = {}) {
+  targets(c, shape, swept = false, { allowEgress = false, eligible } = {}) {
     const team = this.m.entities.get(c.ownerId)?.teamId;
     return sorted(this.m.entities)
       .filter((e) => {
-        if (!e.alive || e.teamId === team || this.worldshape.blocked(c.position, e.position, 0, { allowEgress })) return false;
+        if (!e.alive || e.teamId === team || (eligible && !eligible(e.id)) || this.worldshape.blocked(c.position, e.position, 0, { allowEgress })) return false;
         if (shapeContains(shape, e.position[0], e.position[2])) return true;
         const prior = this.m.positionAt(e.id);
         return swept && prior && shapesOverlap(shape, segment(prior, e.position));
@@ -668,7 +711,7 @@ export class MechanicSystems {
     return !ids.length || this.emit(c, { type: 'hit', targetIds: ids, shape, damage });
   }
   result(c, reason) {
-    this.results.push({ id: c.id, family: c.family, tick: this.m.tick, ok: !reason, reason: reason ?? null });
+    this.results.push({ id: c.id, ownerId: c.ownerId, family: c.family, uid: c.uid, tick: this.m.tick, ok: !reason, reason: reason ?? null });
     if (this.results.length > 64) this.results.shift();
     if (reason) this.cue('refused', { ...c, reason });
   }
@@ -706,7 +749,7 @@ export class MechanicSystems {
         continue;
       }
       if (c.action === 'finish') {
-        const ok = c.family === 'stance' && this.stance.finish(c.ownerId);
+        const ok = c.family === 'stance' && this.stance.finish(c.ownerId, c.uid);
         this.result(c, ok ? null : (c.family === 'stance' ? this.stance.lastFinishFailure : 'no active stance'));
         continue;
       }
@@ -744,7 +787,6 @@ export class MechanicSystems {
     this.stance.modify(e);
   }
   afterEvent(e) {
-    for (const id of e.consumeRegions ?? []) this.m.regions.delete(id);
     // Damage commits before this hook. End a defeated owner's mechanics now,
     // including events already extracted for the rest of this same tick.
     if (e.type === 'hit') for (const id of e.targetIds)
@@ -794,6 +836,7 @@ export class MechanicSystems {
     this.commands = [];
     this.pending = [];
     this.actors.clear();
+    this.results.length = 0;
     this.weave.links = [];
     this.weave.hitCooldowns.clear();
     this.weave.floodCooldowns.clear();

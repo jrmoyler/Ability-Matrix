@@ -62,3 +62,21 @@ export const WORLDSHAPE_VARIANTS = Object.freeze([
     ridges: [[-2.2, -1.6, 0.65], [2.2, -1.6, 0.65], [-2.2, 1.6, 0.65], [2.2, 1.6, 0.65]], style: 'glass'
   })
 ]);
+
+/** Local right/forward offsets shared by placement checks and aiming. */
+export function worldshapeRidgeLayout(spec) {
+  return spec.ridges ?? [-2.6, 0, 2.6].map(right => [right, 0, spec.ridgeRadius]);
+}
+
+/** Length of the horizontal movement segment submerged in the circular field. */
+export function submergedDistance(from, toX, toZ, center, radius) {
+  const dx = toX - from[0], dz = toZ - from[2];
+  const length = Math.hypot(dx, dz);
+  if (!length) return 0;
+  const x = center[0] - from[0], z = center[2] - from[2];
+  const along = (x * dx + z * dz) / length;
+  const across = (x * dz - z * dx) / length;
+  if (Math.abs(across) >= radius) return 0;
+  const halfChord = Math.sqrt(radius * radius - across * across);
+  return Math.max(0, Math.min(length, along + halfChord) - Math.max(0, along - halfChord));
+}

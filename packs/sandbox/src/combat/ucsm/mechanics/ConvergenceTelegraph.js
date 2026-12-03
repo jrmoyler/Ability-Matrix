@@ -90,6 +90,11 @@ export function createConvergenceTelegraph(p) {
     outline(points, strikeMat, 'strike-footprint');
     fill(points.slice(0, -1));
   }
+  root.userData.setIngredientCount = (count) => {
+    reactionMat.opacity = count ? 0.95 : 0.45;
+    strikeMat.opacity = count ? 0.95 : 0.35;
+    fillMat.opacity = count ? 0.16 : 0.03;
+  };
   root.userData.dispose = () => {
     for (const g of geometries) g.dispose();
     reactionMat.dispose();

@@ -74,3 +74,53 @@ test('effect pool remains capped and reduced motion leaves guard poses stable', 
   assert.equal(impact.visible, true); assert.equal(projectile.visible, false);
   v.dispose();
 });
+
+for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
+  test(`${preset.name}: moving guard, window timing and elevated return`, () => {
+    for (const outcome of ['perfect', 'partial', 'whiff']) {
+      const { m, s, v } = rig();
+      m.upsertEntity({ id: 'foe', teamId: 'enemy', position: [6, 3, 8], health: 10 });
+      s.command({ family: 'counter', uid: preset.uid });
+      while (!s.counter.windows.has('caster')) m.advance();
+      const window = s.counter.windows.get('caster');
+      m.setPosition('caster', 2, 1, 4);
+      if (outcome !== 'perfect') while (m.tick < window.perfectUntil) m.advance();
+      // A renderer may first see the guard after several simulation ticks.
+      v.update();
+      const guard = v.items.get(window.id).g;
+      const veil = guard.getObjectByName('counter-hero:' + preset.uid.split('/').at(-1));
+      assert.equal(veil.userData.vfx.strength > 1, outcome === 'perfect');
+      if (outcome === 'whiff') {
+        while (m.tick <= window.expiresTick) m.advance();
+      } else {
+        m.submit({ type: 'hit', ownerId: 'foe', teamId: 'enemy', abilityUid: 'linear/fire', element: 'fire',
+          position: [6, 3, 8], targetIds: ['caster'], damage: 0.4 });
+        m.advance();
+      }
+      const phase = outcome === 'perfect' ? 'reversal' : outcome;
+      const cue = m.cues.find(c => c.phase === phase);
+      assert.ok(cue, phase);
+      v.cue(cue);
+      v.update();
+      const item = v.items.get(v.effects.at(-1));
+      if (outcome === 'perfect') {
+        let projectile;
+        item.g.traverse(n => { if (n.userData.counterProjectile) projectile = n; });
+        assert.deepEqual(projectile.position.toArray(), [-4, -2 + 1.15, -4]);
+        m.advance();
+        const hit = m.effects.find(e => e.kind === 'damage' && e.targetId === 'foe');
+        assert.deepEqual(hit.from, [2, 4]);
+      } else {
+        assert.deepEqual(item.g.position.toArray(), [2, 1, 4]);
+        assert.equal(item.g.children.length, outcome === 'partial' ? 2 : 3);
+        v.reducedMotion = true;
+        v.update();
+        m.tick += 2;
+        v.update();
+        assert.deepEqual(item.g.scale.toArray(), [1, 1, 1]);
+        assert.deepEqual(item.g.position.toArray(), [2, 1, 4]);
+      }
+      v.dispose();
+    }
+  });
+}

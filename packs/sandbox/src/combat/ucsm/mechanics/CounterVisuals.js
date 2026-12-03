@@ -337,6 +337,25 @@ function guardPieces(v, g, orbit, slug) {
   }
 }
 
+/** A caught hit crosses two plates. A missed guard sheds three broken pieces. */
+export function buildCounterOutcome(v, g, data, phase) {
+  const style = STYLE[slugOf(data.uid)];
+  if (!style) return false;
+  if (phase === 'partial') {
+    for (const side of [-1, 1]) {
+      const plate = v.mesh(form(v, 'crescent'), style.solid, g, side * 0.24, 1.2, 0.8, 0.68, 0.8, 1);
+      plate.rotation.z = side * 0.85;
+    }
+  } else {
+    for (const side of [-1, 0, 1]) {
+      const chip = v.mesh('shard', style.solid, g, side * 0.54, 0.22 + Math.abs(side) * 0.1, 0.76, 0.09, 0.3, 0.1);
+      chip.rotation.z = side * 1.15;
+    }
+  }
+  g.rotation.y = Math.atan2(data.direction?.[0] ?? 0, data.direction?.[2] ?? 1);
+  return true;
+}
+
 /** Build the guard rig for `uid`. Returns false for a counter it does not know. */
 export function buildCounterGuard(v, g, uid) {
   const slug = slugOf(uid);
@@ -378,10 +397,11 @@ export function buildCounterReversal(v, g, data, profile) {
   const slug = slugOf(data.uid);
   const style = STYLE[slug];
   if (!style || !Array.isArray(data.from) || !Array.isArray(data.position)) return false;
-  const start = new Vector3(data.from[0] - data.position[0], 1.15, data.from[2] - data.position[2]);
+  const start = new Vector3().fromArray(data.from).sub(new Vector3().fromArray(data.position));
+  start.y += 1.15;
   const end = new Vector3(0, 1.15, 0);
   const distance = start.distanceTo(end);
-  if (!Number.isFinite(distance) || distance > 30) return false;
+  if (!Number.isFinite(distance) || Math.hypot(start.x, start.z) > 30) return false;
   g.userData.counterReversal = true;
   g.userData.counterSlug = slug;
   g.userData.counterLanded = false;
@@ -488,12 +508,12 @@ function animateNode(node) {
  * Drive one counter rig (guard or return) at `age` seconds. Called by the
  * presentation every update; allocation-free and a pure function of `age`.
  */
-export function animateCounterVisual(root, age, reducedMotion = false) {
+export function animateCounterVisual(root, age, reducedMotion = false, perfectOpen = age < root.userData.counterPerfect) {
   _age = age;
   _reduced = reducedMotion;
   _progress = reducedMotion ? 1 : clamp01(age / TRAVEL);
   // The guard burns hotter while the perfect window is open.
-  _burn = root.userData.counterPerfect !== undefined && age < root.userData.counterPerfect ? COUNTER_LOOK.perfectGlow : 1;
+  _burn = perfectOpen ? COUNTER_LOOK.perfectGlow : 1;
   // The trail bleeds out once the return has landed.
   _bleed = 1 - clamp01((age - TRAVEL) / Math.max(0.02, COUNTER_LOOK.trailBleed));
   if (root.userData.counterGuard && !reducedMotion) {

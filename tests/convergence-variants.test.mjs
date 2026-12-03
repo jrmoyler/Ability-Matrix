@@ -212,3 +212,48 @@ test('charge and hit boundary overlays remain readable over raised terrain at fu
     v.dispose(); assert.equal(disposed,v.resources.length);
   }
 });
+
+test('two casters resolving on the same tick cannot spend the same ingredient', async () => {
+  const { MECHANIC_PRESETS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  for (const p of [MECHANIC_PRESETS.convergence, ...CONVERGENCE_VARIANTS]) {
+    const { m, s } = setup();
+    seed(m, p.ingredientExample ?? 'water');
+    for (const ownerId of ['caster', 'ally']) {
+      assert.ok(s.command({family:'convergence', uid:p.uid, ownerId, position:[0,0,0]}).ok);
+    }
+    for (let tick = 0; tick <= s.t(p.anticipation); tick++) m.advance();
+    assert.deepEqual(s.results.map(r => r.ok), [true, false], p.name);
+    assert.match(s.results[1].reason, /compatible active region/);
+    assert.equal(s.actor('ally').energy, s.b.energy, p.name);
+    const impacts = m.recentEvents.filter(e => e.type === 'terrain-impact' && e.abilityUid === p.uid);
+    assert.equal(impacts.length, 1, p.name);
+    assert.equal(impacts[0].ownerId, 'caster');
+  }
+});
+
+test('cancelled convergence releases queued ingredients, and aim excludes expiring imprints', () => {
+  const p = CONVERGENCE_VARIANTS[0], { m, s } = setup();
+  seed(m, p.ingredientExample);
+  const c = {family:'convergence', uid:p.uid, ownerId:'caster', id:'claim', position:[0,0,0], direction:[0,0,1]};
+  const [ingredient] = s.convergence.ingredients(p, c.position);
+  assert.equal(s.convergence.ingredients(p, c.position, ingredient.expiresTick).length, 0);
+  assert.equal(s.convergence.activate(c), null);
+  assert.equal(s.convergence.ingredients(p, c.position).length, 0);
+  s.cancel('caster');
+  assert.deepEqual(s.convergence.ingredients(p, c.position), [ingredient]);
+});
+
+test('convergence exchanges its own ingredient slot on a full board', () => {
+  const p = CONVERGENCE_VARIANTS[0], { m, s } = setup();
+  m.budget.maxRegions = 2;
+  m.submit({type:'terrain-impact', ownerId:'caster', teamId:'player', abilityUid:'test/remote',
+    element:'storm', position:[20,0,0], shape:{kind:'disc',x:20,z:0,r:1}, durationTicks:20});
+  m.advance();
+  const [remoteId] = m.regions.keys();
+  seed(m, p.ingredientExample);
+  assert.equal(s.convergence.activate({family:'convergence', uid:p.uid, ownerId:'caster', id:'exchange',
+    position:[0,0,0], direction:[0,0,1]}), null);
+  m.advance();
+  assert.ok(m.regions.has(remoteId));
+  assert.equal(m.regions.size, 2);
+});

@@ -7,6 +7,7 @@ import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS } from './presets.js';
 import { shapeContains } from '../CombatStateManager.js';
 import { issueMechanicCast } from './MechanicCommand.js';
 import { attachMechanicFeedback } from './ConvergenceCounterStanceFeedback.js';
+import { WeavePlacementPreview } from './WeavePlacementPreview.js';
 import { weaveBeat } from './WeaveBeats.js';
 import { worldshapeBeat } from './WorldshapeBeats.js';
 
@@ -40,7 +41,9 @@ export class MechanicHost {
     this.preview = this.presentation.build('anticipation', { family: 'worldshape' });
     this.preview.name = 'MechanicAim';
     this.preview.visible = false;
-    this.app.scene.add(this.preview);
+    this.weavePreview = new WeavePlacementPreview();
+    this.app.scene.add(this.preview, this.weavePreview);
+    this.worldshapePreview = null;
     this.convergencePreview = null;
     this.convergencePreviewUid = null;
     this.onMove = (e) => {
@@ -81,18 +84,40 @@ export class MechanicHost {
     if (!P[family]) return false;
     if (uid && MECHANIC_VARIANTS[uid]?.family !== family) return false;
     if (this.app.paused || !this.adapter.enabled) return false;
+    const held = family === 'stance' && this.systems.stance.active.get('caster');
+    if (held) {
+      if ((uid ?? P.stance.uid) !== held.uid) {
+        const reason = `Release ${this.systems.preset(held).name} before entering another stance.`;
+        this.app.hud.showToast(reason, 2200);
+        return { ok: false, reason };
+      }
+      return this.cast(family, null, [0, 0, 1], 'finish', held.uid);
+    }
     this.selectedUid = uid;
-    if (family === 'convergence' && uid && this.convergencePreviewUid !== uid) {
+    if (family === 'worldshape') {
+      const terrainUid = uid ?? P.worldshape.uid;
+      if (this.worldshapePreview?.userData.uid !== terrainUid) {
+        this.worldshapePreview?.removeFromParent();
+        this.worldshapePreview = this.presentation.build('anticipation', { family, uid: terrainUid });
+        const blocked = this.presentation.mesh('box', 'fire', this.worldshapePreview, 0, 0.16, 0, 0.16, 0.08, 2.4);
+        blocked.rotation.y = Math.PI / 4;
+        this.presentation.mesh('box', 'fire', blocked, 0, 0, 0, 15, 1, 1 / 15);
+        blocked.visible = false;
+        this.worldshapePreview.userData.blocked = blocked;
+        this.worldshapePreview.userData.uid = terrainUid;
+        this.worldshapePreview.visible = false;
+        this.app.scene.add(this.worldshapePreview);
+      }
+    }
+    const convergenceUid = uid ?? P.convergence.uid;
+    if (family === 'convergence' && this.convergencePreviewUid !== convergenceUid) {
       if (this.convergencePreview) {
         this.app.scene.remove(this.convergencePreview);
         this.convergencePreview.userData.dispose();
       }
-      this.convergencePreview = createConvergenceTelegraph(MECHANIC_VARIANTS[uid]);
-      this.convergencePreviewUid = uid;
+      this.convergencePreview = createConvergenceTelegraph(MECHANIC_VARIANTS[uid] ?? P.convergence);
+      this.convergencePreviewUid = convergenceUid;
       this.app.scene.add(this.convergencePreview);
-    }
-    if (family === 'stance' && this.systems.stance.active.has('caster')) {
-      return this.cast(family, null, [0, 0, 1], 'finish', uid);
     }
     this.app.activeAim.cancel();
     this.selected = family;
@@ -237,9 +262,12 @@ export class MechanicHost {
   }
   update() {
     this.presentation.update();
-    this.controls.update();
-    const customPreview = this.selected === 'convergence' && this.selectedUid === this.convergencePreviewUid && this.convergencePreview;
-    this.preview.visible = !!this.selected && !customPreview;
+    this.convergenceIngredientCount = null;
+    this.terrainPlacementReason = null;
+    const customPreview = this.selected === 'convergence' && (this.selectedUid ?? P.convergence.uid) === this.convergencePreviewUid && this.convergencePreview;
+    const terrainPreview = this.selected === 'worldshape' && this.worldshapePreview;
+    this.preview.visible = !!this.selected && !customPreview && !terrainPreview;
+    if (this.worldshapePreview) this.worldshapePreview.visible = false;
     if (this.convergencePreview) this.convergencePreview.visible = !!customPreview;
     if (this.selected) {
       this.ray.setFromCamera(this.pointer, this.app.camera);
@@ -249,14 +277,38 @@ export class MechanicHost {
         const delta = this.target.clone().sub(origin).setY(0);
         delta.clampLength(0, p.range);
         this.preview.position.copy(origin).add(delta).setY(0.06);
+        if (terrainPreview) {
+          terrainPreview.visible = true;
+          terrainPreview.position.copy(this.preview.position);
+          terrainPreview.rotation.y = Math.atan2(delta.x, delta.z);
+          const yaw = terrainPreview.rotation.y;
+          const { reason } = this.systems.worldshape.placement({
+            family: 'worldshape', uid: p.uid, position: terrainPreview.position.toArray(),
+            direction: [Math.sin(yaw), 0, Math.cos(yaw)]
+          });
+          this.terrainPlacementReason = reason;
+          terrainPreview.userData.blocked.visible = !!reason;
+        }
+        if (this.selected === 'weave') {
+          const position = [this.preview.position.x, 0, this.preview.position.z];
+          const placement = this.systems.weave.placement({ family: 'weave', uid: p.uid, ownerId: 'caster', position });
+          this.weavePreview.aim(position, p, placement);
+        }
         if (customPreview) {
           this.convergencePreview.position.copy(this.preview.position);
           this.convergencePreview.rotation.y = Math.atan2(delta.x, delta.z);
+          const resolveTick = this.systems.m.tick + this.systems.t(p.anticipation);
+          this.convergenceIngredientCount = this.systems.convergence.ingredients(p, this.preview.position.toArray(), resolveTick).length;
+          this.convergencePreview.userData.setIngredientCount(this.convergenceIngredientCount);
         }
         if (['stance', 'counter'].includes(this.selected)) this.preview.position.copy(origin);
         this.preview.scale.setScalar(p.radius ?? 0.7);
+      } else {
+        this.preview.visible = false;
+        if (customPreview) customPreview.visible = false;
       }
     }
+    this.controls.update();
   }
   clear() {
     this.systems.reset();
@@ -267,13 +319,17 @@ export class MechanicHost {
     // PackAdapter returns immediately after disabling UCSM, so hide these
     // here rather than relying on another presentation update.
     this.preview.visible = false;
+    if (this.weavePreview) this.weavePreview.visible = false;
     if (this.convergencePreview) this.convergencePreview.visible = false;
+    if (this.worldshapePreview) this.worldshapePreview.visible = false;
   }
   dispose() {
     this.clear();
     this.controls.dispose();
     this.presentation.dispose();
+    this.weavePreview.dispose();
     this.app.scene.remove(this.preview);
+    this.worldshapePreview?.removeFromParent();
     if (this.convergencePreview) {
       this.app.scene.remove(this.convergencePreview);
       this.convergencePreview.userData.dispose();

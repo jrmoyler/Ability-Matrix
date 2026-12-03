@@ -1,4 +1,4 @@
-import { buildCounterGuard, buildCounterReversal, animateCounterVisual } from './CounterVisuals.js';
+import { buildCounterOutcome, buildCounterGuard, buildCounterReversal, animateCounterVisual } from './CounterVisuals.js';
 import { drawConvergenceArt, drawConvergenceCharge } from './ConvergenceArt.js';
 import { addConvergenceHero } from './ConvergenceHeroGeometry.js';
 import { addWorldshapeHero } from './WorldshapeHeroGeometry.js';
@@ -24,7 +24,7 @@ import {
 import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS } from './presets.js';
 import { buildStanceRig, buildStancePhase, initStanceResources } from './stance-presentation.js';
 import { buildWeaveAnchor, buildWeaveAnchorSurface, buildWeaveLink, buildWeaveCue, weaveMaterial } from './WeavePresentation.js';
-import { buildWorldshapeVariant, buildWorldshapePulse, animateWorldshape } from './worldshapeVisuals.js';
+import { buildWorldshapeTelegraph, buildWorldshapeVariant, buildWorldshapePulse, animateWorldshape } from './worldshapeVisuals.js';
 const TAU = Math.PI * 2;
 const up = new Vector3(0, 1, 0);
 
@@ -251,6 +251,8 @@ export class MechanicPresentation {
       }
       this.ring(g, 'gold', 0.9, 0.12);
       this.ring(g, 'force', 0.48, 2.05);
+    } else if (data.family === 'counter' && ['partial', 'whiff'].includes(kind) && buildCounterOutcome(this, g, data, kind)) {
+      // Deflections and missed windows resolve at the defender.
     } else if (kind === 'counter' && buildCounterGuard(this, g, data.uid)) {
       // Element-specific guard rig.
     } else if (kind === 'reversal' && buildCounterReversal(this, g, data, MECHANIC_VARIANTS[data.uid])) {
@@ -272,6 +274,8 @@ export class MechanicPresentation {
         shard.rotation.z = -a;
       }
       this.mesh('shield', 'steel', g, 0, 1.3, 1.1, 0.65, 0.7, 0.5);
+    } else if (kind === 'anticipation' && data.family === 'worldshape' && data.uid) {
+      buildWorldshapeTelegraph(this, g, MECHANIC_VARIANTS[data.uid] ?? P.worldshape);
     } else if (kind === 'worldshape' && buildWorldshapeVariant(this, g, data, MECHANIC_VARIANTS[data.uid])) {
       // The authored variant rig is built by worldshapeVisuals.
     } else if (kind === 'worldshape') {
@@ -387,7 +391,7 @@ export class MechanicPresentation {
   add(id, kind, data, life = null) {
     const g = this.build(kind, data);
     g.position.fromArray(data.position ?? [0, 0, 0]);
-    if ((kind === 'convergence' || (kind === 'anticipation' && data.family === 'convergence')) && data.direction)
+    if ((kind === 'convergence' || (kind === 'anticipation' && ['worldshape', 'convergence'].includes(data.family))) && data.direction)
       g.rotation.y = Math.atan2(data.direction[0], data.direction[2]);
     if (kind === 'link') g.position.set(0, 0, 0);
     this.scene.add(g);
@@ -404,6 +408,7 @@ export class MechanicPresentation {
       convergence: (MECHANIC_VARIANTS[c.uid] ?? P.convergence).life,
       block: 0.25,
       partial: 0.3,
+      whiff: 0.3,
       'anchor-break': 0.5,
       'anchor-expire': 0.45,
       'weave-burst': 0.6,
@@ -463,7 +468,7 @@ export class MechanicPresentation {
       if (i.life) scale *= Math.min(1, Math.max(0.01, (i.life - age) / 0.18));
       // Convergence damage lands immediately at the full footprint. Keep its
       // boundary at full world scale on the first frame; animate only detail.
-      if (i.kind === 'convergence') scale = 1;
+      if (i.kind === 'convergence' || (i.kind === 'anticipation' && i.data.family === 'worldshape')) scale = 1;
       if (this.reducedMotion && (i.kind === 'stance' || i.g.userData.stancePhase)) scale = 1;
       if (this.reducedMotion && i.data.family === 'convergence' && ['anticipation', 'convergence'].includes(i.kind)) scale = 1;
       if (this.reducedMotion && ['anchor', 'link', 'weave-burst', 'anchor-break', 'anchor-expire'].includes(i.kind)) scale = 1;
@@ -494,6 +499,10 @@ export class MechanicPresentation {
             n.rotation.z =
               (1 - scale) * 0.7 + (!this.reducedMotion ? 0.035 * Math.sin(age * 3 + n.userData.hinge) : 0);
         });
+      if (i.kind === 'stance') {
+        const charge = (i.data.bank ?? 0) / s.preset(i.data).bankCap;
+        i.g.getObjectByName('bank-quarters')?.children.forEach((arc, index) => { arc.visible = charge >= (index + 1) / 4; });
+      }
       if (i.kind === 'stance' && !this.reducedMotion) i.g.rotation.y += Math.sin(age * 1.5) * 0.08;
       if (i.kind === 'stance' && !this.reducedMotion)
         i.g.traverse((n) => { if (n.userData.orbit) n.rotation.z = n.userData.orbitBase + age * 0.5 * n.userData.orbit; });
@@ -531,7 +540,15 @@ export class MechanicPresentation {
           else if (kind === 'prism') n.scale.copy(scale).multiplyScalar(0.8 + 0.2 * Math.sin(age * 9 - phase));
         });
       }
-      if (i.kind === 'counter' || i.g.userData.counterReversal) animateCounterVisual(i.g, age, this.reducedMotion);
+      if (i.kind === 'counter' || i.g.userData.counterReversal) {
+        const perfectOpen = Number.isFinite(i.data.perfectUntil) ? wanted.has(id) && s.m.tick < i.data.perfectUntil : undefined;
+        animateCounterVisual(i.g, age, this.reducedMotion, perfectOpen);
+      }
+      if (i.data.family === 'counter' && ['partial', 'whiff'].includes(i.kind)) {
+        const progress = age / i.life;
+        i.g.scale.setScalar(this.reducedMotion ? 1 : 1 - progress * 0.32);
+        if (i.kind === 'whiff') i.g.position.y = i.data.position[1] - (this.reducedMotion ? 0 : progress * 0.25);
+      }
       if (i.kind === 'finisher') {
         if (i.g.userData.stancePhase) i.g.scale.set(i.g.userData.stanceRadius, 1, i.g.userData.stanceRadius);
         else i.g.scale.setScalar(1 + age * 7);
