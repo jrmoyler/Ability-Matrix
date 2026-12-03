@@ -216,8 +216,9 @@ const GROUND_FRAGMENT = /* glsl */ `
     float rad = length(q) * 2.0;
     float ang = atan(q.y, q.x);
     float grain = snoise(vec3(vWorld.xz * 0.85, uSeed)) * 0.5 + 0.5;
-    float pat = step(0.55, abs(sin(ang * 5.0 + uSeed))) * (1.0 - smoothstep(0.85, 1.05, rad));
-    pat = clamp(pat, 0.0, 1.0);
+    // Forked rune strokes.
+    float engraving = min(abs(rad-0.47-0.16*abs(sin(ang*3.0))), abs(sin(ang*2.5))*rad + 0.09*abs(rad-0.51));
+    float pat = 1.0 - smoothstep(0.012, 0.043 + fwidth(engraving), engraving);
     float rag = fbm3(vec3(vWorld.xz * 0.45, uSeed * 3.7)) * 0.5 + 0.5;
     // A ragged disc that lands from the centre out.
     float reach = rad * (0.84 + 0.3 * rag);

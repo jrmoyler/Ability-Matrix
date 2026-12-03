@@ -1,3 +1,5 @@
+import { poseSignature } from './poseSignature.js';
+import { createSignature } from '../../assets/codex/signatures/NoonBlade.js';
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
@@ -106,6 +108,8 @@ export class NoonBladeAbility extends Ability {
     this.group.add(this.detail.mesh);
     this.rig = new RigHero(createNoonBladeHeroGeometry(), this.heroMaterial, ARCH, ZONE);
     this.group.add(this.rig.mesh);
+    this.signature = createSignature();
+    this.group.add(this.signature.mesh);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);
     this.lens = this._mesh(this.bodyGeometry, this.lensMaterial, LAYER.DISTORTION, 0);
@@ -236,6 +240,7 @@ export class NoonBladeAbility extends Ability {
     this.trail.reset();
     this.detail.hide();
     this.rig.hide();
+    this.signature.mesh.visible = false;
     this.body.visible = false;
     this.voice.visible = false;
     this.lens.visible = false;
@@ -367,8 +372,8 @@ export class NoonBladeAbility extends Ability {
     this.trailMaterial.userData.sync(st, this.trail, this._travelTime());
     this.scarMaterial.userData.sync(st, this.trail, this._travelTime());
     this.trail.show(this.isActive);
-    this.detail.update(TWIST, ZONE, st, c, this.age);
-    this.rig.update(st, c, this.age);
+    poseSignature(this, TWIST, ZONE, st, c, g);
+    this.groundMaterial.uniforms.uOpacity.value *= 2.15;
     const show = fade > 0.02 && (grow > 0.02 || open > 0.02);
     this.body.visible = show;
     this.voice.visible = show;
@@ -822,6 +827,7 @@ export class NoonBladeAbility extends Ability {
     this.ground.visible = false;
     this.detail.hide();
     this.rig.hide();
+    this.signature.mesh.visible = false;
     this.trail.hide();
   }
 
@@ -830,6 +836,7 @@ export class NoonBladeAbility extends Ability {
     this.trailMaterial.dispose();
     this.scarMaterial.dispose();
     this.detail.dispose();
+    this.signature.dispose();
     this.rig.dispose();
     this.detailMaterial.dispose();
     this.heroMaterial.dispose();

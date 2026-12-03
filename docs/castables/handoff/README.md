@@ -37,9 +37,13 @@ Review branch for PR #26, following the ten-cast pass in PR #25.
 
 Raster Lance and Relic Lash needed a second pass on motion. The revised scan and whip snap, plus the next ten Codex casts, each earned 8/10 in the [gameplay review with motion previews and contact sheets](pr-26-motion-review.md). The second pass extended the review through each cast’s exit and checked the four revised silhouettes at the regular play distance. All 971 tests and the full production build passed.
 
-## Still to do, in priority order
-1. **18 Codex template casts not started**, beginning with whisperwell, zodiac, bindrune, caustic, censers, chronowell, hymnwell, manawell, noonblade, photonwell, prismfault, quarkspire, rotor, shardchoir, surgewell, tidebar, vowcage, keystone.
-2. **Re-audit the 31 implemented mechanic moves** in `packs/sandbox/src/combat/ucsm/mechanics/`.
+## Final Codex template pass
+
+The remaining 18 casts from Whisper Well through Keystone Drop passed individual gameplay review at 8 m. The [scorecard and three-pass comparison sheets](final-eighteen/README.md) cover each cast, its corrective work and the regression results.
+
+## Still to do
+
+Re-audit the 31 implemented mechanic moves in the sandbox combat mechanics directory.
 
 ## How the work was run
 - **Briefs** are in `briefs/`: `upgrade.md` for upgrading existing casts, `rig-upgrade.md` for the Codex template casts, `new-cast.md` for building a new one, `codex-system.md` for the shared rig.

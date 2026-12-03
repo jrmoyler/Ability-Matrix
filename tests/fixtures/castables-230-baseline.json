@@ -615,11 +615,11 @@
     },
     "codex/keystone": {
       "record": "643d54924f79dc33c0b7d65164ac9ce031dccb12600241a142881abf026891af",
-      "preset": "5b37d6d4b697c9bfa1306595c5e8d80aad59bf6fe1fdbc94b858a2f82335b0f2"
+      "preset": "085ebfd7158006aab0be60a4a96161cc075c34c50da49052e4b2b58afa4a218e"
     },
     "codex/prismfault": {
       "record": "822a1eb71eed392f7755b9d05c0661df81f2eda478f94dd9ae900c53bfae2fb6",
-      "preset": "3112bba33bc7874e8fb861f510c2a3532de72a48e04efbd1a55c53cd6d806d44"
+      "preset": "c7fae2f927894998736c25c8daaa7507653ac355cdb77314cf07a9a87e858a84"
     },
     "codex/geodecage": {
       "record": "74322e4725d96cf8b165a6b0705f751d00362d925dd32bd022e522fe92bf7e2b",
@@ -627,7 +627,7 @@
     },
     "codex/shardchoir": {
       "record": "2fcc10ead69f74b60469542d5b6323c79b125705fc25e682ba380fe7a5c9fb42",
-      "preset": "c6706190a3045fc887efb25c3e35d5e7134bd07beb5b05c0006c1a9474f0e3a0"
+      "preset": "9312cc52a1adbcc33c1be7f8b18d9438659a6ed1a972d8bd25598c92214acba3"
     },
     "codex/lensewell": {
       "record": "8d4b07e5c8401357d3a0863ec7fbfc0ce47b3a683f0942cc4abf2cd29f274776",
@@ -647,7 +647,7 @@
     },
     "codex/rotor": {
       "record": "6d61689a404318516a30227632760a000a5c3ea45e556af7d8ea89f8ec46b8c9",
-      "preset": "128260cc314a37d84868f9001fcb785b0f9c2c954732e6c4d5350fa986e4ed9d"
+      "preset": "4c1f4b78b0a5cdfc323c4761628da5ed08927678bbc9698bad975bbabc88fb08"
     },
     "codex/venturi": {
       "record": "46961a33bdf2181331cc4b63fd6e738eeead63a2eafa8d28285273f92e8915af",
@@ -671,7 +671,7 @@
     },
     "codex/whisperwell": {
       "record": "02684175ba3f9bc5f7f951a7a962c5e9b775da117fb4a50565cc3efa8ea9709c",
-      "preset": "7343eb1635015b43cd2c995fda0d44c8cb52e810d7cc0e7e072823d6212c2680"
+      "preset": "9963e64ad680c1593882ea46551856a70f3bab53ad1cdaeac880c067711df6ba"
     },
     "codex/cadence": {
       "record": "d1a1e341662a7921c3a48afab5a799a1d351c6c97c3b6692e997506e7fe590a8",
@@ -683,7 +683,7 @@
     },
     "codex/caustic": {
       "record": "a908f68fe5a5ff5b3216eb603e20883703a008e0349f62a5be191a743c28c023",
-      "preset": "476239a84fe6b97a96041060b0943c4fdbfb599e7c663bcd32b0bc87e25600bb"
+      "preset": "59b75b32875990aa0170a35bed7ca1faa2b9dd9ee5e04b30e7df57265d77fb67"
     },
     "codex/aureole": {
       "record": "9f788c5318f818c08e6f72d7e8fdebef3ab327c6aa5913916ff25568b4b8066a",
@@ -691,7 +691,7 @@
     },
     "codex/photonwell": {
       "record": "1b6e32d96a349c8fb8059406dc80eddb5499ba44deb3682a3a6a895626a3f049",
-      "preset": "3a5ec10a3ad60de4c2930e1c0ae6790a1f71bfd1532db5f487b3607c699f892b"
+      "preset": "5f597b195699166d6c07c4d5ec3dfc6ce450f68c194e526c10a3e36507b4f026"
     },
     "codex/filament": {
       "record": "f2555a93a1e84993f52183cecc2de8b447be3349ec48dc138ff9b87c7f9d8c89",
@@ -699,7 +699,7 @@
     },
     "codex/noonblade": {
       "record": "09cd7a80efd15363087dec6bb2db4214ec152b18586832b47beeeb3dcd767cc8",
-      "preset": "c91f64163364d18883e2c4b4a7696bdfdb8bf059c67c3c6465b0b35c6b2d0fe9"
+      "preset": "8e2b13758880790958dae214b87797f87240e2e273f7357a0dc55c0dc0ec880b"
     },
     "codex/latticeflare": {
       "record": "1d56ca8b433f11c501ba719899096af5fdc4b448e3b337caa318263385faad95",
@@ -707,7 +707,7 @@
     },
     "codex/censers": {
       "record": "81395585384a3d818651f23f597228f9ea9414f27de8948b7d3fada4b6ee2af4",
-      "preset": "6b12936c3e0b7635731e862abde91cc67c3741c858fdbe0f9c731e68bc421f32"
+      "preset": "dfa404c3cd1a6732b0c64dbf0905022a61ef5f4218965b6b092edb21e730a48d"
     },
     "codex/reliclash": {
       "record": "9bed2233cd96fd9a7ceae84321e9a1f62cd0ddfcfe9a4521bfc1b6e46543e9ff",
@@ -715,11 +715,11 @@
     },
     "codex/vowcage": {
       "record": "664e483a7ba3015bbad42cab3a904d0045d9f01db02a86d2b2a1e5bdb11a701b",
-      "preset": "3731b1d2115bd47fd5a602f367026ddff9bd5982103b4e6679d434d74a1a1ff4"
+      "preset": "986d333cef3f1435637fb65c5d9ac28e8704c16afefcc5df112c9d04abe689de"
     },
     "codex/hymnwell": {
       "record": "bf9a534b66610cdafd6aa1a760f0ac7dd1aa16478eaad57f85f0857df744a8ec",
-      "preset": "277b36620cfc99b3319ff8b4e08837f5950f71d9090dfaf8058902baaa2d50a6"
+      "preset": "6bcb8c0cfe5f33c9ee86840fa6d70bcb890b9275a8fe3b9cd39d04a4b782f27a"
     },
     "codex/redshift": {
       "record": "e338bbf99fac48efdae39ed8609586ec522b90e90da15f2027c5b50faf7d2e61",
@@ -731,11 +731,11 @@
     },
     "codex/zodiac": {
       "record": "cc67f4362a65ace2fd76b38690679d09d16b53336289256a7947c4dc8852d454",
-      "preset": "bd6d7e1c2d1ae3c7a182c882e0662ba5b741741aeb5b3789ad9106f5207548be"
+      "preset": "27c2919d55f0d6a13ca545e5fa2c042adfe08ceb8609639a5c0c5c2a31805b5b"
     },
     "codex/quarkspire": {
       "record": "87750ca46097482a6a9c3e69adb4ffefacca4316bc2f22741cef9eb00fe92c35",
-      "preset": "380fe28d5c8ad702fde1066c3fc4dc06730de495df0af763a372de67a2d93bd4"
+      "preset": "abf2420fc4d2665df07669ac9a33d9ad4a9781e0da44d4045e0f127fcd37441e"
     },
     "codex/slingwell": {
       "record": "b94856a7144924941399d85fbf7afb92b0ffb7f0efdb083ba54e0e662c7bfefe",
@@ -743,7 +743,7 @@
     },
     "codex/tidebar": {
       "record": "4cb6481e373cdd377bb8981c42e1176ec6992c3d07a078425a409ed264c2ecfe",
-      "preset": "e8ea1cd6d7e21da87ba8aafd2b958dc9e61fd39f2f75209023c3ae594c01a506"
+      "preset": "0d65094dc60325cf671bd74fb0ad8209138318d7efe942320b99e09eda1db9a9"
     },
     "codex/perigee": {
       "record": "dc431582f0ffce4deb6651b558c389d0a126f301b882ddd3fc73fe80e2884988",
@@ -803,7 +803,7 @@
     },
     "codex/bindrune": {
       "record": "caf93f5ff42ed0a0fae4a914508b1c413a53eab1afb76bcadad4fb3b115d7339",
-      "preset": "4077933cccc2c6daa4ce8354d996dc8e051ea785cd62bc9dee1ad5e665d7f9d3"
+      "preset": "353d24f39c46cf1dddf8408c82765c14e46d952d6bbcec3fc0fba93eb0a35b7d"
     },
     "codex/leywhip": {
       "record": "72c04e8daec48b460edcb2ab4497d2b21f6c34c72c14aef6737716560c2b9487",
@@ -811,7 +811,7 @@
     },
     "codex/manawell": {
       "record": "e71db0dfcb87db4e4780d9d1758bbb87f4d29a1d3c9dd3895b90960c65efb7b9",
-      "preset": "a1828fcc290917718607ddeff894b0eaf2a0ab6c0cc1595bce2292867bee1398"
+      "preset": "df7ed32b4ffe98e8b725f77d48b1889aff4acb017adce42f0cec9385837310d3"
     },
     "codex/sigilvolley": {
       "record": "76a736f1c4339ef2d70cc9cbabd16f4edf3d82cfa2f92f40362debf3c7e1ec08",
@@ -847,7 +847,7 @@
     },
     "codex/chronowell": {
       "record": "d95c3c98f1e89591cfd0ab891323274aa698333ed0721232c8e1c2be938c5332",
-      "preset": "20a78fec8b05735240337313cef2f37d8ff825ebb607074042ada91ea0995e76"
+      "preset": "da542ded18c7bf8bddea385c7cda01139a5555c85fafaa470b3a8740f1ceecd6"
     },
     "codex/tickcage": {
       "record": "b890d4ac4bfdc76cba7ae1d9212353aa82cdb21b2aa896bf5a0cd4912ad269f0",
@@ -879,7 +879,7 @@
     },
     "codex/surgewell": {
       "record": "eccaa9c5978a9fdecb82563fc819a507d50ed466069fc4a38c43347126a2a3b8",
-      "preset": "ce77a75bd5789f0c09c618ab36051c102c04a0aba7782d00a0a804b0177e6b67"
+      "preset": "f39fba8862c242fa37557abcd93c2bcfbca0c906c99485440b0f949d049e5bbd"
     },
     "codex/servopylon": {
       "record": "c8622ff7581a769a45f6b6e73cc721773259fca7182ae3c9dd403f4c04637dea",
@@ -955,14 +955,14 @@
     "packs/sandbox/src/abilities/codex/BallLightningAbility.js": "c809485c4e9d2eb193f51c39722edc8b99eb75900772de4bccb795a71b503d0b",
     "packs/sandbox/src/abilities/codex/BasaltColumnsAbility.js": "d7d81d499c0bb82a2ad5b7f8667c89d7a413e5e60aeba145a6c13cc145ce2319",
     "packs/sandbox/src/abilities/codex/BileLanceAbility.js": "b5f63bb46c2dc24edfab49640d0e21a053a3f56d08cc91bf0705b5d1019bf118",
-    "packs/sandbox/src/abilities/codex/BindRuneAbility.js": "b013bf91c2fb3a2eb63b70e9a322f79f3050ab80411bde3eb94c6e5053b15a32",
+    "packs/sandbox/src/abilities/codex/BindRuneAbility.js": "3dc2b5e4368ea7f725562ff03087411a41e706d83ed4c7419878ee9b7a952e56",
     "packs/sandbox/src/abilities/codex/BloomCrownAbility.js": "f0f1ad36d2b2b4f2e5465baea838b86848742a1eb1486caea3a72cdea38e82d0",
     "packs/sandbox/src/abilities/codex/BriarCathedralAbility.js": "e569c88cc00b6be6daa18485cb5740131034e225ff72c548e20d8c4ba099278b",
     "packs/sandbox/src/abilities/codex/BrineGeyserAbility.js": "c8ab3942b500efaaafa805f7248cfe92e09b6d2f6db2d839ef4dc340322d2096",
     "packs/sandbox/src/abilities/codex/CadenceVolleyAbility.js": "37e06c58a237835471d24fbdf1a6fb5265e2bc2d2c184aa7137d07557b9d1d45",
-    "packs/sandbox/src/abilities/codex/CausticLanceAbility.js": "744105d46e2ae97d9db52a9f789afa6301d60aa83c6d000b13d02c4e80b78c3a",
-    "packs/sandbox/src/abilities/codex/CenserMarchAbility.js": "76b56e2bfa8ba30f2181dc825e5fa7f64de3c2b5c439e46689b76d4f7b47e53b",
-    "packs/sandbox/src/abilities/codex/ChronoWellAbility.js": "08f02ece781320e5951e20b7056e52c1f0ed5436335bdc4b457b81748e1d5a7a",
+    "packs/sandbox/src/abilities/codex/CausticLanceAbility.js": "0f404501c7a86c96908c1460403bade25e801c4149a84f77e9bb929be161b994",
+    "packs/sandbox/src/abilities/codex/CenserMarchAbility.js": "6d2c9834138f69a33b0fd1669a472707cefb9c80f83602a61a16ee382779aac7",
+    "packs/sandbox/src/abilities/codex/ChronoWellAbility.js": "c57506a5cad59d2eaf8cac4af7469f65d83420e2437e39514dbf81c60e83b03e",
     "packs/sandbox/src/abilities/codex/ClangorCageAbility.js": "d967f55ee1e539681d697b5d7a1e144320f9e2eae73f49ff9677bb5cf84d5afc",
     "packs/sandbox/src/abilities/codex/ClotArmorAbility.js": "6f85e3aebdaadfc527e8f5df25f05497b462864d998e5e9c659bfa52d7306610",
     "packs/sandbox/src/abilities/codex/CometHarpoonAbility.js": "58cf1eb68a306b51cd03d7ec7a69a38f8227de94780ee07e127dfefd52952c81",
@@ -998,10 +998,10 @@
     "packs/sandbox/src/abilities/codex/HoarfrostMirrorAbility.js": "b580b64d2310399c82d17bf5a66a21dbfad000c0566d2f60bc42c5506e65f4ef",
     "packs/sandbox/src/abilities/codex/HollowVolleyAbility.js": "2ca8081c15a75ba1626e914ac6d734a9dd76604e13e09144326c2eb23d189d18",
     "packs/sandbox/src/abilities/codex/HourglassSunderAbility.js": "f31d05427fb5cd2018f5b9b1f06b0825745590b6f2cb982e595568a87cb79aad",
-    "packs/sandbox/src/abilities/codex/HymnWellAbility.js": "fbf719ba72f9a69d591947cf563bcf11a84bb377ab0372b373f632892f2de9a8",
+    "packs/sandbox/src/abilities/codex/HymnWellAbility.js": "1d63fe39a42c47e58e777357436df7ac8413fd2dd2882d05d237771cf4bbfb27",
     "packs/sandbox/src/abilities/codex/ImpulseWellAbility.js": "7e6d176217d9e5915b31592309aab2d0c288ef9b0c748e14cece62e18c31494c",
     "packs/sandbox/src/abilities/codex/KatabaticSheetAbility.js": "658496ee0f1c473261184aebd0f85f23667e654224bd41c163ec7c2682090a39",
-    "packs/sandbox/src/abilities/codex/KeystoneDropAbility.js": "7fd2e3aa064a80d2d33ecdd22866dba1566f7f972defe1c6b85242309631f894",
+    "packs/sandbox/src/abilities/codex/KeystoneDropAbility.js": "29ff6a77c56cfadb3fcd615654aaccb8937413b6abaf20e283711e4db7a6b84d",
     "packs/sandbox/src/abilities/codex/KineticHaloAbility.js": "72419cea48310113d5f6b373f08593addd8c2ebce640e20423ae5c41827d6e26",
     "packs/sandbox/src/abilities/codex/LateBoltAbility.js": "312c28086d3479b73ae8488707901021729143c367a15fe763eb709be197e96b",
     "packs/sandbox/src/abilities/codex/LatticeFlareAbility.js": "780915edfcc97ba040f9f8708c66ebc2b03405be065f11a7aff7679e24b93c3f",
@@ -1011,7 +1011,7 @@
     "packs/sandbox/src/abilities/codex/LoessCurtainAbility.js": "6553f9a2dd90a3622c12bd923dde18dcb4d1b9c85ebdb1206bf16e20b6ac9938",
     "packs/sandbox/src/abilities/codex/MaelstromVortexAbility.js": "3c3d1b2a5a0138b3cbc6f1c82c6c3b93ec2344557877ecf5efa96e5a56fb798e",
     "packs/sandbox/src/abilities/codex/MagnetarVolleyAbility.js": "778e07391ff2d880246012c3d9ce523b840d4ce915f240e29b074e3e400e1731",
-    "packs/sandbox/src/abilities/codex/ManaWellAbility.js": "2054087ce3a93a21eade08c32cfcd22551be78046c76bf01f70567973bc520eb",
+    "packs/sandbox/src/abilities/codex/ManaWellAbility.js": "9cdffb923b4eaf0002fca68cbf3f5f7f3956d6391427cad146508178430ebe25",
     "packs/sandbox/src/abilities/codex/MassLanceAbility.js": "3b0d5dc428abac8ecc390aa54c5fe10e3d43fe350de54b783a9b6c9ee5b43736",
     "packs/sandbox/src/abilities/codex/MiasmaSpitAbility.js": "2afca77573d6d3966661dd5ef9d781ff4433bd63527c7dce4acfccd9dce156d2",
     "packs/sandbox/src/abilities/codex/MindLatticeAbility.js": "b51ab7c3713adefdb59c016732a2beee1dff638bf567ca98e512303d6cd32479",
@@ -1022,7 +1022,7 @@
     "packs/sandbox/src/abilities/codex/NebulaCollapseAbility.js": "7b1c402efd2b8baec2e42414c4c8984f63e22a51391806cb09af0ad3efceed69",
     "packs/sandbox/src/abilities/codex/NeedleGlassAbility.js": "2d8cb3ae2e5523de6d4493bc951a9aedfd027912517a3c34538c5f8819723697",
     "packs/sandbox/src/abilities/codex/NightfallScytheAbility.js": "26198f75671b117bbe89c6aa1136ef7e1671d4620a56058495227ed88eee8a82",
-    "packs/sandbox/src/abilities/codex/NoonBladeAbility.js": "53f22affa172d3c1664d2d706d97e663a9e4203444e0a8815a05ca27671ba14e",
+    "packs/sandbox/src/abilities/codex/NoonBladeAbility.js": "36a65903122de596afe19e1a659dad5c396c783d773258f7f01978354c929f9a",
     "packs/sandbox/src/abilities/codex/NoxiousHaloAbility.js": "442fa8abd7ee156232079a96b8af795f3532e4dfe0485c4c13256d5da13d9559",
     "packs/sandbox/src/abilities/codex/NullWellAbility.js": "f58825ef05d9fbfd634941f6bb84ab250ba85c8bce665960fc2d72bbcfd54837",
     "packs/sandbox/src/abilities/codex/OrbitLockAbility.js": "2605471a1691b94816c48f39321e7b26f4cb102285864d6de0b295d8206286f6",
@@ -1034,17 +1034,17 @@
     "packs/sandbox/src/abilities/codex/PenumbraSheetAbility.js": "6066a726f3586a6ad8606c60cd11dd8f9d9791e3254c82dbe329399bbc6a3293",
     "packs/sandbox/src/abilities/codex/PerigeeHaloAbility.js": "20980a825f0ea8679fe5eb7103d5d866a84b4d071d624bf2433b178de5546713",
     "packs/sandbox/src/abilities/codex/PermafrostBloomAbility.js": "97532bc3ca0b01b240b1e6b13a9276337e7bb6f6d79f356c1659584cdb9c08ea",
-    "packs/sandbox/src/abilities/codex/PhotonWellAbility.js": "564a2b02d2adbd13e9f80785ef6bad5fd47ac5c71d3eb988eccbc6903e9b61d5",
+    "packs/sandbox/src/abilities/codex/PhotonWellAbility.js": "5191b8a996e60af06d8f01d49d7225252e4520a483a3c497fc935703a25d9364",
     "packs/sandbox/src/abilities/codex/PlagueSwarmAbility.js": "7dfe51966526ab75d06608e334af539e4c7096d8ef2dc100f044db37916efefa",
     "packs/sandbox/src/abilities/codex/PlumbSwingAbility.js": "ed9ec2a857d7470b8a649a517ebeff37677d1d43190a16ca906a4ecd87334575",
     "packs/sandbox/src/abilities/codex/PollenNovaAbility.js": "e01abe7200e2638c69c1ed179a5623affede51e8f38b48064dbf86c648684b63",
     "packs/sandbox/src/abilities/codex/PressCageAbility.js": "062ecbe419f4c954199822997b0ac6fa7733564f69a45ed3c619cddacc6e3db1",
     "packs/sandbox/src/abilities/codex/PressLanceAbility.js": "d5d4a7ec11745dfb70ca5adff8ae8de604b4fc630eda334be555acc687820ec0",
-    "packs/sandbox/src/abilities/codex/PrismFaultAbility.js": "4191713657427e6d8839ee4d2dbf782ffa8ccd1efbc3d3bfe40fd2d77ad044a8",
+    "packs/sandbox/src/abilities/codex/PrismFaultAbility.js": "c2cf776b3f76b720478c9df07d82e05d7c6e3f6d45c9dffe70cdfc518f41cc91",
     "packs/sandbox/src/abilities/codex/PrismLieAbility.js": "7f81d34ebf5d68e17f71ad732e001fcaca46e171ecddc8583610b539d3c620ce",
     "packs/sandbox/src/abilities/codex/PulsarLashAbility.js": "6e8ed1a29b9553a7365316f112f465225b84de3cd7cb0b4b48c920266f2ed1a9",
     "packs/sandbox/src/abilities/codex/PureBodyGeometries.js": "b182255456b79c750fca9f4614c9224e2743523f5e4aae0f07792a7925bcdefb",
-    "packs/sandbox/src/abilities/codex/QuarkSpireAbility.js": "7dba832f733ff25784b53b306a2c2f72d42fccede81502ae90aa6c835d8dd2bc",
+    "packs/sandbox/src/abilities/codex/QuarkSpireAbility.js": "cbad58f4fd9644a3f3a8b70c952ade8464979a8f8adbb63d1ae88ccd94ba9c8d",
     "packs/sandbox/src/abilities/codex/QuartzSpireAbility.js": "316c288d9244c600baf1c9f1266f2a76fff3e82332d3ec060ef9229694ceb88c",
     "packs/sandbox/src/abilities/codex/QuietusHaloAbility.js": "e2d76ff7c738443500f8f2b78aec9984bb89c5d3a0191fd2b1004d130ef7546a",
     "packs/sandbox/src/abilities/codex/RailgunLanceAbility.js": "8a5b8fe21525e718ebb5fc86b4b445593434da0b9a5178a5d0dc734e7ad9d975",
@@ -1057,7 +1057,7 @@
     "packs/sandbox/src/abilities/codex/RigHero.js": "183ca8454b5942bde55465fa0ee404e442309e6794e3c34bf6bf32f3d2e28bb9",
     "packs/sandbox/src/abilities/codex/RimeHaloAbility.js": "93709fc3bfc3fa9c2a59ef679bdad7bf3d2f34e963d1134cbaf3f208f97c2c84",
     "packs/sandbox/src/abilities/codex/RiptideLashAbility.js": "6156358f814fbd551a46511f4bfb9a10fa586d99a03313b3963e4b12420b9c2c",
-    "packs/sandbox/src/abilities/codex/RotorStackAbility.js": "cab66da1f78550c2ad9e80f7902411abbdd221d4d8dca8d9017d48dd7ab9c544",
+    "packs/sandbox/src/abilities/codex/RotorStackAbility.js": "51db01526b1d0af988646c31707e83d81db515e74bd1a34e2e28481d28db916c",
     "packs/sandbox/src/abilities/codex/RuneMeteorAbility.js": "b652be3e1b04ea4f6c462ca8f83f0419b633665c7f6044c76b72d719c7219cfd",
     "packs/sandbox/src/abilities/codex/SanguineTideAbility.js": "b8878fa7c35cbcd5fc11a2a10ee536c1c93e12098de5e0b53308392e5a1808b7",
     "packs/sandbox/src/abilities/codex/ScarpBreakAbility.js": "5f5e14d871f611f973e6ed1d4403b13b56da76ecb3c083ddd5db26944147e8f4",
@@ -1066,7 +1066,7 @@
     "packs/sandbox/src/abilities/codex/SeraphicDescentAbility.js": "cae2108fe28261d8f7db271cd27d8021e75b9dc8418e96568023ca8de63f42d0",
     "packs/sandbox/src/abilities/codex/ServoPylonAbility.js": "2f4f210eab407b5a37529e1f855b207f1f430ae10af40adf9fbb954c41823d8d",
     "packs/sandbox/src/abilities/codex/ShadePuppetsAbility.js": "42cd4c44a42243dc089675b821544e010f0703e4e83c4fa8796321e22274e188",
-    "packs/sandbox/src/abilities/codex/ShardChoirAbility.js": "99886e27e901f005a6656b8761cd9a74a4c1a5f52ca0a49bc921efb0f3c53bc0",
+    "packs/sandbox/src/abilities/codex/ShardChoirAbility.js": "51982e6f2ef115776d1a76207ee62f58eb55f37ad1f5e27c77c5137ccdef329f",
     "packs/sandbox/src/abilities/codex/ShearForceAbility.js": "036b6c0d559ff67d53513e00d9b987613a5450f3a61cddbd2c3e9e905609e9f3",
     "packs/sandbox/src/abilities/codex/ShearOrbitAbility.js": "ac721c6742fbb2c9e60361c4edc733741ddf6c7997353ee35777510dbde12d8e",
     "packs/sandbox/src/abilities/codex/ShearStepAbility.js": "0e2c15a1d2056a15be7f5094ace8f337e8b94d23ed8f7cdceae855a7c45ccd3f",
@@ -1081,11 +1081,11 @@
     "packs/sandbox/src/abilities/codex/SporeCoffinAbility.js": "7f43865c660340a650618e07ed4e875ca29360a94f583756fb57fc3c34b33cc3",
     "packs/sandbox/src/abilities/codex/StasisBellAbility.js": "e88bb012eb94aeb1fb9f7449fc65f94a7bc426cf57a7557e05b91e7347122328",
     "packs/sandbox/src/abilities/codex/SubtoneLanceAbility.js": "10ba0771537378d27b8181fab535bb1543d265ec44d03a82c0904b8c2622ad2b",
-    "packs/sandbox/src/abilities/codex/SurgeWellAbility.js": "de5fd6598a659c636bbc4ab9fe3332caf0019276fee9dea385fab1f6f2c4ce6d",
+    "packs/sandbox/src/abilities/codex/SurgeWellAbility.js": "f96ed32cc39b2a3ce19b2770f0ff656ba54dc260265330256128307b82a03f4d",
     "packs/sandbox/src/abilities/codex/TensorCageAbility.js": "86113ade729652b527b44c683ebb3b1116ec5120f6427d4ef90b8634c9f7dc3a",
     "packs/sandbox/src/abilities/codex/ThornVolleyAbility.js": "7cdc763b05ced485599bcb4af0e34fa09a7bfb091682a43bc0588c6eb2684f04",
     "packs/sandbox/src/abilities/codex/TickCageAbility.js": "5de65c957ae8a6f402ee72b352ffc7f9bccec115aa4c707814890c76802cc29d",
-    "packs/sandbox/src/abilities/codex/TideBarsAbility.js": "30e9c24734accab6044cf10b6045aac425a1180f6f08ac6c1c03febac7830132",
+    "packs/sandbox/src/abilities/codex/TideBarsAbility.js": "1aaab0e422acec804df5dcaa0b717b4d957ecb2f0830577b5b8eb35377e3cb77",
     "packs/sandbox/src/abilities/codex/UmbralGuillotineAbility.js": "c2d3ecc3b0fa168d222cb68b8fc27d97b41a29ed89605bdc86eabcfe4ebd8b4f",
     "packs/sandbox/src/abilities/codex/UndertowChainsAbility.js": "0a387c39515411eb6229532aba8609425a94941ffe2c930954c61899b0eeb014",
     "packs/sandbox/src/abilities/codex/UnspireAbility.js": "bbd444ec7d28ed8d33ee75547ed98079c1bf5bcd970b3003bb8df5985f8846d2",
@@ -1096,12 +1096,12 @@
     "packs/sandbox/src/abilities/codex/VitriolRainAbility.js": "a551eba6becb5539ea7d11a1f968aa849503fb28b4e95fcdd5dbc0d3f6a73fcc",
     "packs/sandbox/src/abilities/codex/VoidBloomAbility.js": "90ebfd68a37c51e1f724d41eb66f0ddc67399ce532af799b6d6b68b24f5643d0",
     "packs/sandbox/src/abilities/codex/VortexBellAbility.js": "b8de0c5a2d636e446013653f2ca33738390fb50dfc333fc78a50f5445425796a",
-    "packs/sandbox/src/abilities/codex/VowCageAbility.js": "00c1861cc16d492e4226b40541664ea4c8a72766605378c8bbd88c85c90e1833",
-    "packs/sandbox/src/abilities/codex/WhisperWellAbility.js": "4499f614ab0a746cfe3ace9fe7dece7385269516d2de3ccafd2b9916abcf8bb3",
+    "packs/sandbox/src/abilities/codex/VowCageAbility.js": "cb35e5fd696d5da7f37bd0b5fd88a30d4d2c6a691a1c34734a5a94cb8c7d4fee",
+    "packs/sandbox/src/abilities/codex/WhisperWellAbility.js": "f6f29380b09705df9e22e6ad347ad5e4e5454bd94d7f3e6c9ff0d23f78f28088",
     "packs/sandbox/src/abilities/codex/WhiteoutNeedleAbility.js": "7d7552f30f8a11236c09136bf1f6dbff50bc546613d2a93147f805a922e2e5bf",
     "packs/sandbox/src/abilities/codex/WraithHostAbility.js": "0c1a572ccc3fb721129be68d3779a54be590d7e3dc9121e7b16788f1df1e8b54",
     "packs/sandbox/src/abilities/codex/ZephyrShurikenAbility.js": "9bdf85d5170f3897f0da845d02a571414f43a716db7b41aa761765bc5459b6ec",
-    "packs/sandbox/src/abilities/codex/ZodiacHaloAbility.js": "10e050d3ceea6ed90bee12abf77265d8832889016bcd2502dafb6d598059007b",
+    "packs/sandbox/src/abilities/codex/ZodiacHaloAbility.js": "86d28dc18d83eca12dd92cf8d2d78c249a0d285f76f4d93665ce1901d3f7c9f6",
     "packs/sandbox/src/abilities/codex/index.js": "7addb6a955f3711520613943d40df969fc395e879733ae3ecbbdbd22c5e73710",
     "packs/sandbox/src/abilities/collective/AegisBulwarkAbility.js": "c87cd13bfb31183be98ea6fea9e329c293515376c56e0fe899d3d3f45e747a36",
     "packs/sandbox/src/abilities/collective/BlinkStepAbility.js": "2c8e88b6807065c8cb4136dd9518cda22962678fd8add32767234eac4cf21270",
@@ -1358,14 +1358,14 @@
     "packs/sandbox/src/materials/codex/BallLightningMaterials.js": "e18b06a1dfb22bf843ac84526ce0b03bc37cb9c9de526ab7dd3f79ae1a7f40b6",
     "packs/sandbox/src/materials/codex/BasaltColumnsMaterials.js": "a3f6f86bf21ab4ff254b8c67ccd696e130bf3d34513dbf12f1007374df22f402",
     "packs/sandbox/src/materials/codex/BileLanceMaterials.js": "d97a4bcdcdc2665406de49783aba26667cea52355c8aba4a048c30aad5682209",
-    "packs/sandbox/src/materials/codex/BindRuneMaterials.js": "5b0cca2547ad237546706a02c0235733e3a666492939df309ee2c890bcb3041a",
+    "packs/sandbox/src/materials/codex/BindRuneMaterials.js": "d20eb983fc678dd20dea95e27b371434b181d7af97f89ac26859c479aaf37b17",
     "packs/sandbox/src/materials/codex/BloomCrownMaterials.js": "058ebce171b5ec69c42617df017a15483b0992ab3beeedb4e0072b087780ba2d",
     "packs/sandbox/src/materials/codex/BriarCathedralMaterials.js": "762d6cdcbbda4973db7b09426a621db592b8d44830ce0acd6b999dbfbdfe1b42",
     "packs/sandbox/src/materials/codex/BrineGeyserMaterials.js": "bf3f4c0b8eda2da884ca4e7b79e8b33a3c90fe36599d93480ace753a350209d2",
     "packs/sandbox/src/materials/codex/CadenceVolleyMaterials.js": "fdd801f78c131b19ed9015313f2bb74c9bb8ea8881c19a1c3a6f0b6b9a9e295d",
-    "packs/sandbox/src/materials/codex/CausticLanceMaterials.js": "a80c71f8c763ff2606ebc420b1362dde0c353e2dbfef6bbd11da61a298cbd2b0",
-    "packs/sandbox/src/materials/codex/CenserMarchMaterials.js": "e8113a4f8b6944a8ee4a76f5a6fcec02977a4fc833d026a65e1d19e60c0bc9ca",
-    "packs/sandbox/src/materials/codex/ChronoWellMaterials.js": "cfc2c5423d4e672d04bf5ea4e0375f1b1094605fca65d5a077833687a35e4641",
+    "packs/sandbox/src/materials/codex/CausticLanceMaterials.js": "85d9d2f0e661a36a60a2f4cfaf40693d80164560a008d6892ae92efab8a1fab1",
+    "packs/sandbox/src/materials/codex/CenserMarchMaterials.js": "0590c2b591b24363655933153f603ded58ee66dc9bfd16410713a89411c00b92",
+    "packs/sandbox/src/materials/codex/ChronoWellMaterials.js": "cd822f1bf608b4329b2543e7a49f70ec29f4caefcba316c1ff3a555702c47d42",
     "packs/sandbox/src/materials/codex/ClangorCageMaterials.js": "5c8ebf4810e56e0fed5d2dcf8c1151bdb8a8f0cbef399b52e6267eabf822528e",
     "packs/sandbox/src/materials/codex/ClotArmorMaterials.js": "346014eb34b2f67fe89f4dfba2f595193733604a819c3c952d10c63a46fcaf4f",
     "packs/sandbox/src/materials/codex/CometHarpoonMaterials.js": "3fbde9492bfa06cfec9e3876ae078013c25d2c108e152b269ab5cbfb05e7cf0f",
@@ -1400,10 +1400,10 @@
     "packs/sandbox/src/materials/codex/HoarfrostMirrorMaterials.js": "79dbdc46c96d49ef72fb57c2e3516455507b7e42c24e34d70a39d0d6c53385bb",
     "packs/sandbox/src/materials/codex/HollowVolleyMaterials.js": "e71b32ea5d8af4a5e62610e511a5bf676cc88a7122e9a567dbdb2a15cff380d8",
     "packs/sandbox/src/materials/codex/HourglassSunderMaterials.js": "7c0e9c54ce66a5748de39245bd07be564efd3fac0947019885bce13e861500fa",
-    "packs/sandbox/src/materials/codex/HymnWellMaterials.js": "4d5ff8ac24f83831984367c87bd9c276e26d35722e621b78032483b6a852acf2",
+    "packs/sandbox/src/materials/codex/HymnWellMaterials.js": "a1011da49731cc0d31dcf2ca5aab8e433f8617da0ff1c9b0eb2bc09947cfb44a",
     "packs/sandbox/src/materials/codex/ImpulseWellMaterials.js": "1792df1ba3b8060e16b5da8cfb59c6834319e6f8f09ac328af3c505ee2868560",
     "packs/sandbox/src/materials/codex/KatabaticSheetMaterials.js": "e193c8cf925567506c223a07e663d01690920f22ac2ada55898846d2f02b5427",
-    "packs/sandbox/src/materials/codex/KeystoneDropMaterials.js": "d36595ee1729b949281d21634ac3d1aca9826d643d984b61ed6ff7d33967916d",
+    "packs/sandbox/src/materials/codex/KeystoneDropMaterials.js": "ed7b5ee5bd711aee4174566008c0bc80bf9dfc63f1345c4ec7d02ed442677655",
     "packs/sandbox/src/materials/codex/KineticHaloMaterials.js": "fbb172c1b2063e9c2dd1a3f9e82a04655d8e39d1b2a81e8720c1f7a7fe200f7e",
     "packs/sandbox/src/materials/codex/LateBoltMaterials.js": "657f374657bebd62dfd7f6dc3207c99edae2ed2bf62cb14c9d8ea97fd8f2962c",
     "packs/sandbox/src/materials/codex/LatticeFlareMaterials.js": "fc7764a910b2de9178baa199a71aa8f7724352dd26fb88ebc4f5042d67970752",
@@ -1412,7 +1412,7 @@
     "packs/sandbox/src/materials/codex/LoessCurtainMaterials.js": "e1bce09f29ebac6578e9c7adeba685b6ce582fec3f6e41ccd6920367c8f1cce2",
     "packs/sandbox/src/materials/codex/MaelstromVortexMaterials.js": "7c808210856df53cdb965c8af6155e1cffacc48afbb6d9c000bd787a24b1cf0b",
     "packs/sandbox/src/materials/codex/MagnetarVolleyMaterials.js": "a384cdf40ba274a237b8e5b85240eb22160ba72b5610c92c2052c3fdf36a7e99",
-    "packs/sandbox/src/materials/codex/ManaWellMaterials.js": "18fac4848fdbb3a5c0119949d589e229a617a09015a3452002059e257ed33e67",
+    "packs/sandbox/src/materials/codex/ManaWellMaterials.js": "f31b23182b254efc90a3399b858cc5b94c4c117fd5409652fdc1481b56f2ee0f",
     "packs/sandbox/src/materials/codex/MassLanceMaterials.js": "86f3db49ed590080c9a5a05324bbaf6f1cf3a01d4d1fc9c444d3f2168ac2b22d",
     "packs/sandbox/src/materials/codex/MiasmaSpitMaterials.js": "16ff3893c0543a1f5bee7da03a2920c0de66803325aaa0e49fa190e3642a81db",
     "packs/sandbox/src/materials/codex/MindLatticeMaterials.js": "463d7229db92396dc3836205b4394dcfb9055448fee63bfa9fd9ba141a3fa94d",
@@ -1423,7 +1423,7 @@
     "packs/sandbox/src/materials/codex/NebulaCollapseMaterials.js": "31698d615ad3016fdc83599f2eebc1e784962b46bd8c464357205764d2071944",
     "packs/sandbox/src/materials/codex/NeedleGlassMaterials.js": "769c7880430f93147470f65ec3ded6f7fa15ebd022c2b4a3bf881cdc2d71c224",
     "packs/sandbox/src/materials/codex/NightfallScytheMaterials.js": "1757813b19abf4d4b73a04cfca6ebefde134c64e435ae76e15abe6a35109c4eb",
-    "packs/sandbox/src/materials/codex/NoonBladeMaterials.js": "e46cc0e8d3076a28a0646fc13f17df6ede40dee38f80afb1ae1aad3ceb03cc43",
+    "packs/sandbox/src/materials/codex/NoonBladeMaterials.js": "e1936787869bf0db1697747299099b6ecea6d5de3e28787a22f6d333b7425ebb",
     "packs/sandbox/src/materials/codex/NoxiousHaloMaterials.js": "1477ecccc5d2fec4d68f858bc6d0859af1f8eb1253fc880077cce508c24f80db",
     "packs/sandbox/src/materials/codex/NullWellMaterials.js": "4e427fed8a5f9f89eae23aaf87210a655ae5eedd60d2c7b9f9d331f09ddacbd0",
     "packs/sandbox/src/materials/codex/OrbitLockMaterials.js": "2c6a9e658c9647aa3105a7d109a66a5e114a66fc20630313e3a7d9507122eace",
@@ -1435,16 +1435,16 @@
     "packs/sandbox/src/materials/codex/PenumbraSheetMaterials.js": "7f931c931f574742f4a6f9e1408bf02d245e2280b12bb8baeea80b21393063aa",
     "packs/sandbox/src/materials/codex/PerigeeHaloMaterials.js": "d05a64374f632c7c39bd3cf512303c7390534adc0fc801efcd7bf22f6bde08cb",
     "packs/sandbox/src/materials/codex/PermafrostBloomMaterials.js": "7d9242dc89340dc0ffe961ea1ff5209228197824e9c25bd286a99840b004b7a7",
-    "packs/sandbox/src/materials/codex/PhotonWellMaterials.js": "6514d9ecca95d857bd6bff5beebf30806823dca30a4b882261dcc783c8429d77",
+    "packs/sandbox/src/materials/codex/PhotonWellMaterials.js": "43a259f432a0aa3b5c113366350518f58614796dec6f5594f6a0f21ce21d1e0f",
     "packs/sandbox/src/materials/codex/PlagueSwarmMaterials.js": "2b0f856d457479b217658d26da721c273d489e776951fc7b37e4049ae009c447",
     "packs/sandbox/src/materials/codex/PlumbSwingMaterials.js": "c5aaf3ff16e00101b63dd6877bf05269072b887e82f7dcb0f8e7c4d9d2295d7e",
     "packs/sandbox/src/materials/codex/PollenNovaMaterials.js": "893550b8376613f9cf432ddd94ea26cd56746967c9382aa7078662084b631f74",
     "packs/sandbox/src/materials/codex/PressCageMaterials.js": "0157c669896d1f12ae6eca4c174c12f2ee20b4f505d51c7d69a90f4ee525f133",
     "packs/sandbox/src/materials/codex/PressLanceMaterials.js": "e7adbcb37c0f0fedd560503f640dc2be19c5be263599ce466dbc34c35310c963",
-    "packs/sandbox/src/materials/codex/PrismFaultMaterials.js": "4cd5d3f4a7119a93593bc932a3888db9e7d7bd0ec279dbc1f96267171edb6bce",
+    "packs/sandbox/src/materials/codex/PrismFaultMaterials.js": "efa03fd7e4fee9f92ff61d79c43cfb23df975c7f2df0eb05b11c9880be4e1c2c",
     "packs/sandbox/src/materials/codex/PrismLieMaterials.js": "4077a5ac11659750c79d4e2786698e562a8d8391063900f0eb028ffeeeb4928e",
     "packs/sandbox/src/materials/codex/PulsarLashMaterials.js": "ea39c1a07416f8f1091ba035a0427c38e3e5d8731cbed95d0e4d0b1a49d4d6ce",
-    "packs/sandbox/src/materials/codex/QuarkSpireMaterials.js": "f9ef88925cf6c448e8bfc5e280bff80e8498199df59295051ed21d114a3fc41f",
+    "packs/sandbox/src/materials/codex/QuarkSpireMaterials.js": "d35128cf4ed0367b32d702f23265a5f7cab69c6b22148ed384508aff42e10a36",
     "packs/sandbox/src/materials/codex/QuartzSpireMaterials.js": "706a9d9582bc038932b6a81cfc51188b3bbec779138d849d12b56db635cdd35e",
     "packs/sandbox/src/materials/codex/QuietusHaloMaterials.js": "c100893ff59cef54b6798f09434d1196a50c38ee6ee448ed7a8762ac58674c7e",
     "packs/sandbox/src/materials/codex/RailgunLanceMaterials.js": "f6eb02e88b3abe27080c0b29423e1d120ae7310a5a427cda69189892b62b77ac",
@@ -1456,7 +1456,7 @@
     "packs/sandbox/src/materials/codex/RiftPendulumMaterials.js": "ef29f2e65d6b20829b6c6f3ba24d6a82996bb971de790ff1dd256332f595481c",
     "packs/sandbox/src/materials/codex/RimeHaloMaterials.js": "865e5c152ac1dea52532de223acab2c5761fb83ab50aa70065d3f9ec2c066109",
     "packs/sandbox/src/materials/codex/RiptideLashMaterials.js": "8cd7883d2a36eedd002b578a0f3356d6026fbc75daf08a6c738cf36ead031213",
-    "packs/sandbox/src/materials/codex/RotorStackMaterials.js": "4b6606bdcb2a2294ceb7822dcd928598f9592a7ce541a6278b62112a7412cd06",
+    "packs/sandbox/src/materials/codex/RotorStackMaterials.js": "71d3f7afe84983026ea51e723ac709454f061fc76dfe89219127440a1d91fed3",
     "packs/sandbox/src/materials/codex/RuneMeteorMaterials.js": "cd677931f665bba214484c246ed49d878ed4eb48bd5712d2e8a7b2e89b37f5e8",
     "packs/sandbox/src/materials/codex/SanguineTideMaterials.js": "9c24e1b03d74c015f5e5bfb5b0a02b7a4b9b5fa36ebc08602835817cb0f9d269",
     "packs/sandbox/src/materials/codex/ScarpBreakMaterials.js": "c74192c199dbc4960805b97ba028d33606f6ab68ea70b84ce98d03771a902ba9",
@@ -1465,7 +1465,7 @@
     "packs/sandbox/src/materials/codex/SeraphicDescentMaterials.js": "5a64625a2445212cae8336dbfba67a7ea5c0d2116e4ba83712ad94b48fe229bc",
     "packs/sandbox/src/materials/codex/ServoPylonMaterials.js": "469eca02dc05ca5c181cef7e7a16b7e5af3adcc05d16dce890a82edf1eeede05",
     "packs/sandbox/src/materials/codex/ShadePuppetsMaterials.js": "0bb9068783ffe9a8725c1951ee84f951cb878be94c647ec145e34964b0a005b0",
-    "packs/sandbox/src/materials/codex/ShardChoirMaterials.js": "d4c3b1a8899d31f7c6bab2024ca04d9e64b8c7db4f0b566c104a77d258dad9c9",
+    "packs/sandbox/src/materials/codex/ShardChoirMaterials.js": "063f3b145a27dd67ac3fc4ba73f2750fcf32874da5b1adccfd241ba9b07edd2f",
     "packs/sandbox/src/materials/codex/ShearForceMaterials.js": "79d7e6284d9cd957361759ac454a1f255e9dcbd5c4beddf125d10a1ce0717c46",
     "packs/sandbox/src/materials/codex/ShearOrbitMaterials.js": "326cbe24962cbcada00d9cb9d4454726fbe6aa214a5c7907a78402f47191d8ad",
     "packs/sandbox/src/materials/codex/ShearStepMaterials.js": "f5efd64a34368502fc47d6d32fac12ef1ae15a2bfce9daba2736cd35125f4b09",
@@ -1480,11 +1480,11 @@
     "packs/sandbox/src/materials/codex/SporeCoffinMaterials.js": "67a7e8fcb49063ce3ee5c626c8927352e025745b8c1049dc7b2d3efbeed2deb7",
     "packs/sandbox/src/materials/codex/StasisBellMaterials.js": "0e27390037be18cee27020e594650156b54266e3ccdf0119da6821c46c1fd697",
     "packs/sandbox/src/materials/codex/SubtoneLanceMaterials.js": "b6825d23c0db502dd73f5e1c164c81f1597a0164b52cbb38de7093d0dcf110ba",
-    "packs/sandbox/src/materials/codex/SurgeWellMaterials.js": "4b067de57f26db794a384466f74ee17d5b1018f91be54f2d0239e629682bd152",
+    "packs/sandbox/src/materials/codex/SurgeWellMaterials.js": "2cafcf20f0b03f4c67f0b8ff30f8033d5c7af529682cc3f8873fb136f5db1322",
     "packs/sandbox/src/materials/codex/TensorCageMaterials.js": "5e6020c927ee2d5d2e9563ce415c04b4e92d706b9b2fa8df491f318fd6925edc",
     "packs/sandbox/src/materials/codex/ThornVolleyMaterials.js": "fe2a7768ea53fdea109bc4c1374d83f64c00d182a35f13d72e491a9403401219",
     "packs/sandbox/src/materials/codex/TickCageMaterials.js": "2334ccb74e28f4abcc29b2f2b47e3cef530760ee6c5e5459c7c0c3d82fbac2a0",
-    "packs/sandbox/src/materials/codex/TideBarsMaterials.js": "ccd4d0720634dd3424a360f3482e70e12d1ce03aa91aafa2eb1614bddfd0e00b",
+    "packs/sandbox/src/materials/codex/TideBarsMaterials.js": "9e04664c17a572745b526d5c9872ce187cfc45ec01797cdd3f4f915020783e89",
     "packs/sandbox/src/materials/codex/UmbralGuillotineMaterials.js": "66f3ae8b11113ebd4d3f26272de1a9c32e3d396c74fe996b3d1d9d4c1c126bed",
     "packs/sandbox/src/materials/codex/UndertowChainsMaterials.js": "8bf03c7d5451c1d876f345af09a1adb8a365d351c321e071f5d525279dc58ec6",
     "packs/sandbox/src/materials/codex/UnspireMaterials.js": "b2271481e7ec9dd2633df50f9d4a2b91fdaa8a0c6a7ac83daa9e64d4fda6ba56",
@@ -1495,12 +1495,12 @@
     "packs/sandbox/src/materials/codex/VitriolRainMaterials.js": "fc195bb8b31b14c8d6c75a4051ad2f39ba5fd2dc706eb2c640327f9cd915587c",
     "packs/sandbox/src/materials/codex/VoidBloomMaterials.js": "fd12b7119e4f2a07be9382ff6f4e734295405b52376e3b749fb980d5bad1fa49",
     "packs/sandbox/src/materials/codex/VortexBellMaterials.js": "a6ec1be44aeef8710c2c6a7282b68b57c4e1647b7c7cf92e7ee3e9c0f5af7edc",
-    "packs/sandbox/src/materials/codex/VowCageMaterials.js": "a33f7ec22ad18b670f9fdd66bec24c34918848304eb24b3c08e710333b4256da",
-    "packs/sandbox/src/materials/codex/WhisperWellMaterials.js": "ead5124376eed9cc1e9ea59c506d4d0a8f78c830cd583221ca32633509352ec4",
+    "packs/sandbox/src/materials/codex/VowCageMaterials.js": "d2590809a3985c37e80def854b112760cdb264c194c12587965a031a99d3ab38",
+    "packs/sandbox/src/materials/codex/WhisperWellMaterials.js": "c3636c8b48e980f573de81d3a1126b572f62613798c252649c2b36ae743c23fa",
     "packs/sandbox/src/materials/codex/WhiteoutNeedleMaterials.js": "3f433558095731455f549623666e69530221014bf6963a50347e607cbd32ba85",
     "packs/sandbox/src/materials/codex/WraithHostMaterials.js": "5d6be1bd52e3722ab4050a6b45af9e1bfd0918af0948c900e462c380a2ebbb3b",
     "packs/sandbox/src/materials/codex/ZephyrShurikenMaterials.js": "f17ef7189cf41d450cf489ea646f2b7dd3d8023ed81f6026daf1929ba2aa1bdc",
-    "packs/sandbox/src/materials/codex/ZodiacHaloMaterials.js": "2966035da7a4728a102a29d8a2b561e7a548ef3a6f406e482dd5f59239b09807",
+    "packs/sandbox/src/materials/codex/ZodiacHaloMaterials.js": "dc5844f36e5eafcaccaac45b6f21bb76fc7662b801f1c2a0073119ecca24aefd",
     "packs/sandbox/src/materials/collective/AegisBulwarkMaterial.js": "030d9ba88ba9883d016ffa9092ab70a78345bcf67333eea949ec9b868a9cb490",
     "packs/sandbox/src/materials/collective/BlinkStepMaterials.js": "329159523d84e59db74e1f32301ef76b93c162b6dd4fac9b047f549b707af15a",
     "packs/sandbox/src/materials/collective/ChainArcBoltMaterial.js": "f097a446c3ea7f8fc87aa41a4227263258e23c46889249572a8c0605d14790aa",

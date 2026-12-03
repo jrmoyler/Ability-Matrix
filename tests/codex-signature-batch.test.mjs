@@ -19,7 +19,25 @@ const casts = {
   subtone: 'SubtoneLance',
   tensor: 'TensorCage',
   tickcage: 'TickCage',
-  vectorlance: 'VectorLance'
+  vectorlance: 'VectorLance',
+  whisperwell: 'WhisperWell',
+  zodiac: 'ZodiacHalo',
+  bindrune: 'BindRune',
+  caustic: 'CausticLance',
+  censers: 'CenserMarch',
+  chronowell: 'ChronoWell',
+  hymnwell: 'HymnWell',
+  manawell: 'ManaWell',
+  noonblade: 'NoonBlade',
+  photonwell: 'PhotonWell',
+  prismfault: 'PrismFault',
+  quarkspire: 'QuarkSpire',
+  rotor: 'RotorStack',
+  shardchoir: 'ShardChoir',
+  surgewell: 'SurgeWell',
+  tidebar: 'TideBars',
+  vowcage: 'VowCage',
+  keystone: 'KeystoneDrop'
 };
 
 for (const [id, name] of Object.entries(casts)) {
@@ -66,13 +84,14 @@ for (const [id, name] of Object.entries(casts)) {
     signature.update(cast, state, c, g);
     assert.equal(signature.mesh.visible, false);
     let disposed = 0;
-    const parts = [];
-    signature.mesh.traverse((part) => parts.push(part));
-    for (const part of parts)
-      for (const resource of [part, part.geometry, part.material])
-        resource.addEventListener('dispose', () => disposed++);
+    const resources = [];
+    signature.mesh.traverse((part) => {
+      if (part.isInstancedMesh) resources.push(part);
+      if (part.isMesh) resources.push(part.geometry, part.material);
+    });
+    for (const resource of resources) resource.addEventListener('dispose', () => disposed++);
     signature.dispose();
-    assert.equal(disposed, 3 * parts.length);
+    assert.equal(disposed, resources.length);
   });
 }
 
@@ -90,7 +109,25 @@ for (const id of [
   'subtone',
   'tensor',
   'tickcage',
-  'vectorlance'
+  'vectorlance',
+  'whisperwell',
+  'zodiac',
+  'bindrune',
+  'caustic',
+  'censers',
+  'chronowell',
+  'hymnwell',
+  'manawell',
+  'noonblade',
+  'photonwell',
+  'prismfault',
+  'quarkspire',
+  'rotor',
+  'shardchoir',
+  'surgewell',
+  'tidebar',
+  'vowcage',
+  'keystone'
 ]) {
   test(`${id} casts through its sandbox owner at two ranges`, async () => {
     const name = casts[id] + 'Ability';
@@ -129,7 +166,13 @@ for (const id of [
         if (ability.signature.mesh.visible) {
           sawTravel ||= ability.phase === 'travel';
           sawImpact ||= ability.phase === 'impact';
-          ability.signature.mesh.traverse((m) => assert.ok(m.instanceMatrix.array.every(Number.isFinite)));
+          ability.signature.mesh.traverse((m) => {
+            if (m.isInstancedMesh) assert.ok(m.instanceMatrix.array.every(Number.isFinite));
+            if (m.isMesh) {
+              m.updateMatrix();
+              assert.ok(m.matrix.elements.every(Number.isFinite));
+            }
+          });
         }
       }
       assert.ok(sawTravel && sawImpact);
