@@ -13,5 +13,6 @@
   "perfect": 0.13,
   "partial": 0.2,
   "reduction": 0.5,
-  "damage": 1
+  "damage": 1,
+  "detail": "Perfect timing turns the incoming hit into a frost strike against its source."
 }

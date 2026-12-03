@@ -1,10 +1,11 @@
 import {
   CatmullRomCurve3,
-  CylinderGeometry,
-  ExtrudeGeometry,
+  DoubleSide,
+  FrontSide,
+  MeshStandardMaterial,
+  PlaneGeometry,
   Group,
   LatheGeometry,
-  Shape,
   TubeGeometry,
   Vector2,
   Vector3
@@ -221,29 +222,33 @@ const FORMS = {
     g.computeVertexNormals();
     return g;
   },
-  /** Basalt column: a hex prism whose top is broken off at a tilt. */
+  /** Stepped basalt strata fractured on an oblique joint. */
   column: () => {
-    const g = new CylinderGeometry(0.42, 0.48, 1, 6, 2).toNonIndexed();
+    const g = lathe([[0,-0.5],[0.51,-0.5],[0.51,-0.32],[0.45,-0.29],[0.46,-0.11],
+      [0.50,-0.08],[0.45,0.08],[0.39,0.11],[0.41,0.25],[0.36,0.28],[0.33,0.49],[0,0.49]], 7).toNonIndexed();
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      if (y > 0.4) p.setY(i, y + 0.16 * x + 0.07 * Math.sin(z * 9));
+      const tilt = y * (0.25 * x + 0.15 * z);
+      p.setXYZ(i, x + y * 0.13, y + tilt, z + y * y * 0.16);
     }
     g.computeVertexNormals();
     return g;
   },
-  /** A curling wave crest, extruded across the aim. */
+  /** An open wave face curling along the aim. */
   crest: () => {
-    const s = new Shape();
-    s.moveTo(-0.7, 0);
-    s.lineTo(0.85, 0);
-    s.quadraticCurveTo(1.25, 0.55, 0.95, 1.05);
-    s.quadraticCurveTo(0.6, 1.35, 0.32, 1.02);
-    s.quadraticCurveTo(0.62, 1.0, 0.62, 0.72);
-    s.quadraticCurveTo(0.45, 0.35, -0.7, 0);
-    const g = new ExtrudeGeometry(s, { depth: 0.9, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2, curveSegments: 10 });
-    g.translate(0, 0, -0.45);
-    g.rotateY(-Math.PI / 2); // profile in the y/z plane, curling toward +Z
+    // A folded sheet with a hollow barrel and a ragged lip. The root spans
+    // the channel; the lip draws inward as it curls over the open water.
+    const g = new PlaneGeometry(1, 1, 18, 24), pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const across = 2 * pos.getX(i), t = pos.getY(i) + 0.5;
+      const angle = t * 4.25 + 0.14 * across;
+      const crest = 1.25 - 0.45 * across * across;
+      pos.setXYZ(i, across * (1.1 - t * 0.36),
+        0.08 + crest * (1 - Math.cos(angle)) * 0.78 + Math.sin(11 * across + t * 5) * t * 0.1,
+        0.24 * across * across + t * 0.88 - Math.sin(angle) * 0.8);
+    }
+    g.computeVertexNormals();
     return g;
   },
   /** A conductor coil wound around the storm mast. */
@@ -255,15 +260,15 @@ const FORMS = {
     }
     return new TubeGeometry(new CatmullRomCurve3(points), 160, 0.035, 6, false);
   },
-  /** A triangular prism blade with bevelled edges. */
+  /** A five-sided gem with a canted, asymmetric crown and pavilion. */
   prism: () => {
-    const s = new Shape();
-    s.moveTo(0, 0.6);
-    s.lineTo(0.22, -0.4);
-    s.lineTo(-0.22, -0.4);
-    s.closePath();
-    const g = new ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 1 });
-    g.translate(0, 0, -0.07);
+    const g = lathe([[0,-0.75],[0.25,-0.24],[0.29,0.02],[0.18,0.31],[0,0.85]], 5).toNonIndexed();
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i);
+      pos.setXYZ(i, pos.getX(i) + y * 0.16, y, pos.getZ(i) * 0.72);
+    }
+    g.computeVertexNormals();
     return g;
   }
 };
@@ -280,6 +285,23 @@ function form(v, name) {
 function animate(mesh, kind, phase = 0) {
   mesh.userData.convergenceMotion = { kind, phase, scale: mesh.scale.clone(), position: mesh.position.clone() };
   return mesh;
+}
+
+// Opaque facets take scene light. Emission stays on the narrow reaction seams.
+const BODY = {
+  glacial: [0x285d85, 0x04172b, 0.24, 0.19],
+  brine: [0x146777, 0x031a25, 0.27, 0.21],
+  basalt: [0x3c3839, 0x000000, 0.11, 0.87],
+  shale: [0x695546, 0x020100, 0.15, 0.81],
+  amethyst: [0x753797, 0x160527, 0.47, 0.25],
+  tourmaline: [0x176876, 0x03151b, 0.37, 0.19],
+  amber: [0xa65f30, 0x240d05, 0.50, 0.23]
+};
+function body(v, key) {
+  const [color, emissive, metalness, roughness] = BODY[key];
+  return poolMaterial(v, `convergenceBody:${key}`, () => new MeshStandardMaterial({
+    color, emissive, metalness, roughness, flatShading: key !== 'brine', side: key === 'brine' ? DoubleSide : FrontSide
+  }));
 }
 
 /** Fire nova: brazier, ribs, a core of tongues and a ring of flames. */
@@ -307,19 +329,19 @@ function sculptPromethean(v, g) {
 /** Frost crown: a core spire, six steel-footed satellites, struts between. */
 function sculptCrystallization(v, g) {
   const m = (...a) => v.mesh(...a);
-  v.ring(g, 'ice', 3.0, 0.1);
+  v.ring(g, body(v, 'glacial'), 3.0, 0.1);
   v.ring(g, 'steel', 2.35, 0.12);
-  animate(m(form(v, 'spire'), 'ice', g, 0, 0.1, 0, 1.25, 1.1, 1.25), 'crystal', 0);
+  animate(m(form(v, 'spire'), body(v, 'glacial'), g, 0, 0.1, 0, 1.25, 1.1, 1.25), 'crystal', 0);
   for (let i = 0; i < 3; i++) {
     const a = (i * TAU) / 3 + 0.5;
-    const s = animate(m(form(v, 'spire'), 'ice', g, Math.sin(a) * 0.45, 0, Math.cos(a) * 0.45, 0.6, 0.55, 0.6), 'crystal', 1 + i);
+    const s = animate(m(form(v, 'spire'), body(v, 'glacial'), g, Math.sin(a) * 0.45, 0, Math.cos(a) * 0.45, 0.6, 0.55, 0.6), 'crystal', 1 + i);
     s.rotation.set(Math.cos(a) * 0.3, a, -Math.sin(a) * 0.3);
   }
   for (let i = 0; i < 6; i++) {
     const a = (i * TAU) / 6, x = Math.sin(a), z = Math.cos(a);
     m('base', 'steel', g, x * 3, 0.1, z * 3, 0.5, 0.5, 0.5);
-    animate(m(form(v, 'spire'), 'ice', g, x * 3, 0.15, z * 3, 0.85, 0.8, 0.85), 'crystal', i + 4).rotation.y = a;
-    const lean = m(form(v, 'spire'), 'ice', g, x * 2.5, 0.05, z * 2.5, 0.38, 0.4, 0.38);
+    animate(m(form(v, 'spire'), body(v, 'glacial'), g, x * 3, 0.15, z * 3, 0.85, 0.8, 0.85), 'crystal', i + 4).rotation.y = a;
+    const lean = m(form(v, 'spire'), body(v, 'glacial'), g, x * 2.5, 0.05, z * 2.5, 0.38, 0.4, 0.38);
     lean.rotation.set(-z * 0.55, a, x * 0.55);
     m('box', 'steel', g, x * 2.15, 0.14, z * 2.15, 0.08, 0.08, 1).rotation.y = a;
   }
@@ -328,20 +350,21 @@ function sculptCrystallization(v, g) {
 /** Water wave: hoops along the aim, droplets on them, three cresting curls. */
 function sculptHydrodynamic(v, g) {
   const m = (...a) => v.mesh(...a);
-  for (let i = 0; i < 5; i++) {
-    const z = -1.6 + i * 1.6;
+  for (let i = 0; i < 3; i++) {
+    const z = -1.3 + i * 3.1;
     const r = 0.7 + i * 0.15;
-    const arc = v.ring(g, i % 2 ? 'steel' : 'water', r, 0.35 + i * 0.2);
+    const arc = v.ring(g, body(v, 'brine'), r, 0.35 + i * 0.2);
     arc.position.z = z;
+    // Torus rings are authored in XY: this upright crest crosses the wave
+    // path (+Z) with the droplets, instead of turning edge-on to them.
     arc.rotation.x = 0;
-    arc.rotation.y = Math.PI / 2;
-    for (let j = 0; j < 6; j++) {
-      const a = (j * Math.PI) / 5;
-      animate(m('sphere', 'water', g, Math.cos(a) * r, 0.35 + Math.sin(a) * r, z, 0.12 + (j % 2) * 0.05), 'droplet', i * 6 + j);
+    for (let j = 0; j < 5; j++) {
+      const a = (j * Math.PI) / 4;
+      animate(m('sphere', 'water', g, Math.cos(a) * r, arc.position.y + Math.sin(a) * r, z, 0.05 + (j % 2) * 0.03), 'droplet', i * 6 + j);
     }
   }
   for (let c = 0; c < 3; c++) {
-    animate(m(form(v, 'crest'), 'water', g, (c - 1) * 0.3, 0, -0.6 + c * 2.4, 0.9, 0.75 + c * 0.1, 0.8), 'droplet', c * 3);
+    animate(m(form(v, 'crest'), body(v, 'brine'), g, (c - 1) * 0.3, 0, -0.6 + c * 2.4, 0.9, 0.75 + c * 0.1, 0.8), 'droplet', c * 3);
   }
   for (const x of [-1, 1]) m('shaft', 'water', g, x * 1.1, 0.1, 2, 0.2, 7, 0.2).rotation.x = Math.PI / 2;
 }
@@ -351,17 +374,17 @@ function sculptLithification(v, g) {
   const m = (...a) => v.mesh(...a);
   for (let i = -1; i <= 1; i++) {
     const z = i * 2.5;
-    animate(m(form(v, 'column'), 'rock', g, 0, 0.9, z, 1, 1.8 + 0.3 * (1 - Math.abs(i)), 1), 'eruption', i + 1);
+    animate(m(form(v, 'column'), body(v, 'basalt'), g, 0, 0.9, z, 1, 1.8 + 0.3 * (1 - Math.abs(i)), 1), 'eruption', i + 1);
     for (let j = 0; j < 5; j++) {
       const a = (j * TAU) / 5 + i;
-      const col = animate(m(form(v, 'column'), j % 2 ? 'strata' : 'rock', g, Math.sin(a) * 0.72, 0.45, z + Math.cos(a) * 0.72, 0.55, 0.9 + (j % 3) * 0.2, 0.55), 'eruption', i + 1 + j * 0.3);
+      const col = animate(m(form(v, 'column'), body(v, j % 2 ? 'shale' : 'basalt'), g, Math.sin(a) * 0.72, 0.45, z + Math.cos(a) * 0.72, 0.55, 0.9 + (j % 3) * 0.2, 0.55), 'eruption', i + 1 + j * 0.3);
       col.rotation.set(Math.cos(a) * 0.2, a, -Math.sin(a) * 0.2);
     }
     for (let j = 0; j < 4; j++) {
       const a = (j * TAU) / 4;
       m('shard', 'strata', g, Math.sin(a) * 0.95, 0.2, z + Math.cos(a) * 0.95, 0.3, 0.32, 0.3);
     }
-    v.ring(g, 'gold', 1.15, 0.12).position.z = z;
+    v.ring(g, body(v, 'shale'), 1.15, 0.12).position.z = z;
   }
   m('box', 'bronze', g, 0, 0.1, 0, 0.09, 0.08, 6);
 }
@@ -370,16 +393,17 @@ function sculptLithification(v, g) {
 function sculptPrismatic(v, g) {
   const m = (...a) => v.mesh(...a);
   v.ring(g, 'gold', 0.8, 0.1);
-  animate(m(form(v, 'prism'), 'ice', g, 0, 1, 0, 1.4, 1.5, 1.4), 'prism', 0);
+  animate(m(form(v, 'prism'), body(v, 'amethyst'), g, 0, 1, 0, 1.4, 1.5, 1.4), 'prism', 0);
   for (const a of [-0.48, 0, 0.48]) {
     const x = Math.sin(a), z = Math.cos(a);
-    const beam = m('shaft', 'ice', g, x * 3, 0.8, z * 3, 0.22, 6, 0.22);
+    const glass = body(v, a < 0 ? 'tourmaline' : a > 0 ? 'amber' : 'amethyst');
+    const beam = m('shaft', glass, g, x * 3, 0.8, z * 3, 0.22, 6, 0.22);
     beam.quaternion.setFromUnitVectors(UP, _dir.set(x, 0, z));
     for (let j = 1; j <= 4; j++) {
-      const blade = animate(m(form(v, 'prism'), j % 2 ? 'gold' : 'ice', g, x * j * 1.3, 0.8, z * j * 1.3, 0.6, 0.7, 0.6), 'prism', j);
+      const blade = animate(m(form(v, 'prism'), glass, g, x * j * 1.3, 0.8, z * j * 1.3, 0.6, 0.7, 0.6), 'prism', j);
       blade.rotation.set(0, a + Math.PI / 2, a);
     }
-    m(form(v, 'prism'), 'ice', g, x * 6, 0.8, z * 6, 0.9, 1.1, 0.9).rotation.set(0, a, a);
+    m(form(v, 'prism'), glass, g, x * 6, 0.8, z * 6, 0.9, 1.1, 0.9).rotation.set(0, a, a);
   }
 }
 

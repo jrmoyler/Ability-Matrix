@@ -14,6 +14,7 @@
   "life": 1.8,
   "radius": 3.8,
   "maxIngredients": 3,
+  "detail": "Use a storm imprint to split three narrow beams toward a spread of enemies. Each beam reaches 6 m from the aim point.",
   "damage": 0.75,
   "ingredientExample": "storm"
 }

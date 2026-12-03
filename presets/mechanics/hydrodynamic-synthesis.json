@@ -14,6 +14,7 @@
   "life": 1.8,
   "radius": 4,
   "maxIngredients": 3,
+  "detail": "Aim through a fire imprint along a line of enemies. The wave reaches 2 m behind the aim point and 6 m beyond it.",
   "damage": 0.8,
   "ingredientExample": "fire"
 }

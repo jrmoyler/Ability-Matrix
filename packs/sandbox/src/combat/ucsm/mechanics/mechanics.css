@@ -89,3 +89,14 @@
   padding-right: 8px;
   font-weight: 650;
 }
+
+.mechanic-controls:not([open]) .mechanic-aim-status:not(:empty) {
+  display: block;
+  margin-top: 2px;
+  color: #efc77c;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mechanic-controls[open] .mechanic-aim-status {
+  display: none;
+}

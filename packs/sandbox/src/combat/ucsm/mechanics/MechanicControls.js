@@ -2,15 +2,15 @@ import { MECHANIC_PRESETS as P, CRYOSTASIS_MESH, COUNTER_VARIANTS } from './pres
 import { STANCE_VARIANTS } from './stance-presets.js';
 import { WEAVE_VARIANTS, weaveHint } from './WeaveVariants.js';
 import { CONVERGENCE_VARIANTS } from './ConvergenceVariants.js';
-import { WORLDSHAPE_VARIANTS } from './worldshapeVariants.js';
+import { WORLDSHAPE_VARIANTS, worldshapeHint } from './worldshapeVariants.js';
 import './mechanics.css';
 import { MECHANIC_FAMILIES } from '../registry.js';
 const families = Object.keys(P);
 const hints = {
   weave: weaveHint(),
   stance: 'Absorb incoming damage. Select the held stance again to spend its bank on a radial finisher.',
-  counter: 'Time the frost guard just before a telegraphed strike lands.',
-  worldshape: 'Aim at clear ground. Ridges block movement and line attacks for 10 s.',
+  counter: 'Raise the guard just before an incoming strike lands.',
+  worldshape: worldshapeHint(P.worldshape),
   convergence: 'Cast onto a compatible elemental imprint, such as water. The imprint is consumed; shaped terrain remains.'
 };
 export class MechanicControls {
@@ -24,6 +24,9 @@ export class MechanicControls {
     this.root.open = false;
     const title = document.createElement('summary');
     title.textContent = 'Combat mechanics';
+    this.aimStatus = document.createElement('span');
+    this.aimStatus.className = 'mechanic-aim-status';
+    title.append(this.aimStatus);
     this.root.append(title);
     this.status = document.createElement('p');
     this.status.setAttribute('aria-live', 'polite');
@@ -52,7 +55,7 @@ export class MechanicControls {
       b.type = 'button';
       b.textContent = p.name;
       b.dataset.mechanicUid = p.uid;
-      b.title = `Time ${p.name} against an incoming attack.`;
+      b.title = p.detail;
       b.addEventListener('click', () => host.select('counter', p.uid));
       this.root.append(b);
       return b;
@@ -87,7 +90,7 @@ export class MechanicControls {
       button.type = 'button';
       button.textContent = preset.name;
       button.dataset.uid = preset.uid;
-      button.title = `Shape ${preset.element} terrain; aim at a clear area.`;
+      button.title = worldshapeHint(preset);
       button.addEventListener('click', () => host.select('worldshape', preset.uid));
       this.root.append(button);
       return button;
@@ -190,19 +193,49 @@ export class MechanicControls {
     this.weaves.forEach((b, i) => b.setAttribute('aria-pressed', String(h.selected === 'weave' && h.selectedUid === WEAVE_VARIANTS[i].uid)));
     CONVERGENCE_VARIANTS.forEach((p, i) => this.convergenceButtons[i].setAttribute('aria-pressed', String(h.selected === 'convergence' && h.selectedUid === p.uid)));
     for (const b of this.worldshapeButtons) b.setAttribute('aria-pressed', String(h.selected === 'worldshape' && h.selectedUid === b.dataset.uid));
-    const convergence = CONVERGENCE_VARIANTS.find((p) => p.uid === h.selectedUid);
+    const convergence = CONVERGENCE_VARIANTS.find((p) => p.uid === h.selectedUid) ?? P.convergence;
     const ingredients = h.convergenceIngredientCount;
     const ready = ingredients == null ? '' : ingredients
       ? ` · ${ingredients} eligible imprint${ingredients === 1 ? '' : 's'} at aim`
       : ' · Aim at an imprint that will last through the charge';
     const hint = h.selected === 'weave' ? weaveHint(h.selectedUid) :
-      h.selected === 'convergence' && convergence
-        ? `Cast on a compatible elemental imprint, such as ${convergence.ingredientExample}. Cyan shows ingredient range; gold shows strike area. The imprint is consumed; shaped terrain remains.`
+      h.selected === 'convergence'
+        ? convergence.detail
         : h.selected ? hints[h.selected] : 'Alt+Z/X/C/V/B select · click arena to cast · Esc cancel';
     let aimHint = h.selected === 'convergence' ? hint + ready : hint;
-    if (h.selected === 'worldshape' && h.terrainPlacementReason)
-      aimHint = `Placement blocked · ${h.terrainPlacementReason}`;
+    if (h.selected === 'weave' && h.weavePlacement) {
+      const { reason, links } = h.weavePlacement;
+      aimHint = reason ? `Placement blocked · ${reason}` : links.length
+        ? `${hint} · ${links.length} prospective link${links.length === 1 ? '' : 's'}`
+        : hint;
+    }
+    if (h.selected === 'counter') {
+      const guard = s.preset({ family: 'counter', uid: h.selectedUid });
+      const milliseconds = ticks => Math.round(1000 * ticks / s.m.budget.tickRate);
+      const perfectTicks = s.t(guard.perfect);
+      const partialTicks = s.t(guard.perfect + guard.partial) - perfectTicks;
+      aimHint = `${guard.detail} Guard opens in ${milliseconds(s.t(guard.anticipation))} ms · Reflect for ${milliseconds(perfectTicks)} ms, then reduce damage by ${Math.round((1 - guard.reduction) * 100)}% for ${milliseconds(partialTicks)} ms.`;
+    }
+    if (h.selected === 'worldshape') {
+      const terrain = WORLDSHAPE_VARIANTS.find(p => p.uid === h.selectedUid) ?? P.worldshape;
+      aimHint = h.terrainPlacementReason ? `Placement blocked · ${h.terrainPlacementReason}` : worldshapeHint(terrain);
+    }
     if (this.hint.textContent !== aimHint) this.hint.textContent = aimHint;
+
+    // The arena stays usable with the panel folded. Keep the information that
+    // changes the player's next action visible on its summary.
+    let summary = '';
+    if (h.selected) {
+      const move = s.preset({ family: h.selected, uid: h.selectedUid });
+      const reason = h.weavePlacement?.reason || h.terrainPlacementReason;
+      if (reason) summary = reason;
+      else if (h.selected === 'convergence' && ingredients != null)
+        summary = ingredients ? `${ingredients} compatible imprint${ingredients === 1 ? '' : 's'}` : 'Needs a compatible imprint';
+      else if (h.selected === 'weave' && h.weavePlacement)
+        summary = `${move.name} · ${h.weavePlacement.links.length ? 'link anchors' : 'place anchor'}`;
+      else summary = move.name;
+    } else if (held) summary = stanceLabel;
+    if (this.aimStatus.textContent !== summary) this.aimStatus.textContent = summary;
   }
   dispose() {
     window.removeEventListener('keydown', this.key, true);

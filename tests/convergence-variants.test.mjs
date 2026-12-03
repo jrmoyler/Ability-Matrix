@@ -257,3 +257,20 @@ test('convergence exchanges its own ingredient slot on a full board', () => {
   assert.ok(m.regions.has(remoteId));
   assert.equal(m.regions.size, 2);
 });
+
+test('aim expiry threshold matches command resolution on adjacent ticks', () => {
+  const p = CONVERGENCE_VARIANTS[0];
+  for (const remaining of [0, 1]) {
+    const { m, s } = setup();
+    seed(m, p.ingredientExample);
+    const resolveTick = m.tick + s.t(p.anticipation);
+    const [region] = m.regions.values();
+    region.expiresTick = resolveTick + remaining;
+    const eligible = s.convergence.ingredients(p, [0,0,0], resolveTick).length;
+    assert.ok(s.command({family:p.family, uid:p.uid, position:[0,0,0]}).ok);
+    while (m.tick <= resolveTick) m.advance();
+    assert.equal(s.results.at(-1).tick, resolveTick);
+    assert.equal(s.results.at(-1).ok, Boolean(eligible));
+    assert.equal(eligible, remaining);
+  }
+});

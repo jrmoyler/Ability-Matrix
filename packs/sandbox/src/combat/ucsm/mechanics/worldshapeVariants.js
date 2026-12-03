@@ -80,3 +80,13 @@ export function submergedDistance(from, toX, toZ, center, radius) {
   const halfChord = Math.sqrt(radius * radius - across * across);
   return Math.max(0, Math.min(length, along + halfChord) - Math.max(0, along - halfChord));
 }
+
+export function worldshapeHint(spec) {
+  const life = `The field lasts ${spec.life} s.`;
+  if (spec.current)
+    return `Aim the chevrons downstream. Moving through water carries actors along the current. ${life}`;
+  const cover = `Place ${worldshapeRidgeLayout(spec).length} ridges on clear ground to block movement and line attacks.`;
+  if (spec.pulse)
+    return `${cover} ${spec.element[0].toUpperCase() + spec.element.slice(1)} pulses every ${spec.pulse} s. ${life}`;
+  return `${cover} The center rises into a walkable ramp. ${life}`;
+}

@@ -80,9 +80,10 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
     for (const outcome of ['perfect', 'partial', 'whiff']) {
       const { m, s, v } = rig();
       m.upsertEntity({ id: 'foe', teamId: 'enemy', position: [6, 3, 8], health: 10 });
-      s.command({ family: 'counter', uid: preset.uid });
-      while (!s.counter.windows.has('caster')) m.advance();
+      assert.equal(s.command({ family: 'counter', uid: preset.uid }).ok, true);
+      for (let tick = 0; tick <= s.t(preset.anticipation); tick++) m.advance();
       const window = s.counter.windows.get('caster');
+      assert.ok(window, 'guard opened');
       m.setPosition('caster', 2, 1, 4);
       if (outcome !== 'perfect') while (m.tick < window.perfectUntil) m.advance();
       // A renderer may first see the guard after several simulation ticks.
@@ -90,6 +91,8 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
       const guard = v.items.get(window.id).g;
       const veil = guard.getObjectByName('counter-hero:' + preset.uid.split('/').at(-1));
       assert.equal(veil.userData.vfx.strength > 1, outcome === 'perfect');
+      assert.ok(veil.userData.vfx.introFloor >= 0.8, 'veil visible when the guard opens');
+      assert.ok(guard.getObjectByName('counter-orbit').scale.x >= 0.9, 'guard silhouette visible immediately');
       if (outcome === 'whiff') {
         while (m.tick <= window.expiresTick) m.advance();
       } else {
@@ -108,6 +111,9 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
         item.g.traverse(n => { if (n.userData.counterProjectile) projectile = n; });
         assert.deepEqual(projectile.position.toArray(), [-4, -2 + 1.15, -4]);
         m.advance();
+        v.update();
+        assert.equal(projectile.visible, false);
+        assert.equal(item.g.getObjectByName('counter-impact').visible, true);
         const hit = m.effects.find(e => e.kind === 'damage' && e.targetId === 'foe');
         assert.deepEqual(hit.from, [2, 4]);
       } else {

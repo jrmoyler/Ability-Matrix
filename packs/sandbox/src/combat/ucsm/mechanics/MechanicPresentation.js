@@ -1,3 +1,4 @@
+import { clearWeaveExits, updateWeaveExits } from './WeaveExit.js';
 import { buildCounterOutcome, buildCounterGuard, buildCounterReversal, animateCounterVisual } from './CounterVisuals.js';
 import { drawConvergenceArt, drawConvergenceCharge } from './ConvergenceArt.js';
 import { addConvergenceHero } from './ConvergenceHeroGeometry.js';
@@ -76,6 +77,15 @@ export class MechanicPresentation {
     }
     material('crystal', 0xe1bfff, 0x844ed0, 0.25);
     material('wind', 0xb8fff1, 0x399b9c, 0.15);
+    // Body faces take scene light. Only the narrow energy rails and terminals
+    // use the pale shared element materials.
+    material('weaveGlacier', 0x286180, 0x082b42, 0.32);
+    material('weaveHoarfrost', 0x519ab6, 0x123448, 0.24);
+    material('weaveAmethyst', 0x71378e, 0x240b39, 0.31);
+    this.mat.weaveAmethyst.flatShading = true;
+    material('weaveVane', 0x257775, 0x052e28, 0.44);
+    material('weaveWinding', 0x78559e, 0x24143c, 0.63);
+    material('weaveInsulator', 0x384454, 0x060714, 0.30);
     // Terrain-only materials keep this layer independent of the established 230 castables.
     this.terrainTime = { value: 0 };
     for (const [name, color, glow, metal] of [
@@ -94,6 +104,23 @@ export class MechanicPresentation {
           .replace('#include <color_fragment>', `#include <color_fragment>\nfloat detail = sin(vTerrainLocal.x * 31.0 + sin(vTerrainLocal.z * 13.0) * 2.0 + terrainClock * ${name === 'terrainWater' ? '1.5' : '0.18'}) * sin(vTerrainLocal.z * 29.0 - vTerrainLocal.y * 11.0);\nfloat strata = sin(vTerrainLocal.y * 48.0 + vTerrainLocal.x * 8.0 + vTerrainLocal.z * 5.0);\ndiffuseColor.rgb *= 0.85 + 0.11 * detail + 0.07 * strata;`);
       };
       mat.customProgramCacheKey = () => `worldshape-detail-${name}-v1`;
+    }
+    material('terrainFoam', 0x9bcbc4, 0x072421, 0.06);
+    for (const [name, color] of [['continentalGround', 0x625044], ['glacialGround', 0x386271]]) {
+      material(name, color, 0, 0.08);
+      const ground = this.mat[name];
+      ground.transparent = true;
+      ground.depthWrite = false;
+      ground.roughness = 0.78;
+      ground.onBeforeCompile = shader => {
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vGroundXZ;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundXZ = position.xz;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vGroundXZ;')
+          .replace('#include <color_fragment>', `#include <color_fragment>
+            float cut = sin(dot(vGroundXZ,vec2(4.0,2.0)) + sin(vGroundXZ.y * 2.4));
+            float perimeter = length(vGroundXZ) / ${P.worldshape.radius.toFixed(2)} + 0.07 * cut;
+            diffuseColor.a *= (0.45 + 0.12 * cut) * (1.0 - smoothstep(0.68, 1.0, perimeter));`);
+      };
     }
     this.geo = {};
     const geo = (name, g) => {
@@ -201,10 +228,10 @@ export class MechanicPresentation {
     } else if (kind === 'anchor' && frostWeave) {
       this.mesh('base', 'steel', g, 0, 0, 0, 0.8, 0.7, 0.8);
       this.ring(g, 'ice', 0.7, 0.15);
-      this.mesh('shard', 'ice', g, 0, 1.15, 0, 0.28, 1.05, 0.28);
+      this.mesh('shard', 'weaveGlacier', g, 0, 1.15, 0, 0.28, 1.05, 0.28);
       for (let i = 0; i < 6; i++) {
         const a = i * TAU / 6;
-        const shard = this.mesh('shard', 'ice', g, Math.sin(a) * 0.48, 0.65, Math.cos(a) * 0.48, 0.13, 0.55, 0.13);
+        const shard = this.mesh('shard', i % 2 ? 'weaveGlacier' : 'weaveHoarfrost', g, Math.sin(a) * 0.48, 0.65, Math.cos(a) * 0.48, 0.13, 0.55, 0.13);
         shard.rotation.z = Math.sin(a) * 0.45;
         shard.rotation.x = Math.cos(a) * 0.45;
         const brace = this.mesh('box', 'steel', g, Math.sin(a) * 0.55, 0.32, Math.cos(a) * 0.55, 0.07, 0.55, 0.07);
@@ -239,8 +266,8 @@ export class MechanicPresentation {
             Math.sin(a) * 0.82,
             1.25,
             Math.cos(a) * 0.82,
-            0.8,
-            0.85,
+            0.66,
+            i % 2 ? 0.75 : 0.62,
             0.8
           );
         p.rotation.y = a;
@@ -274,44 +301,10 @@ export class MechanicPresentation {
         shard.rotation.z = -a;
       }
       this.mesh('shield', 'steel', g, 0, 1.3, 1.1, 0.65, 0.7, 0.5);
-    } else if (kind === 'anticipation' && data.family === 'worldshape' && data.uid) {
-      buildWorldshapeTelegraph(this, g, MECHANIC_VARIANTS[data.uid] ?? P.worldshape);
-    } else if (kind === 'worldshape' && buildWorldshapeVariant(this, g, data, MECHANIC_VARIANTS[data.uid])) {
-      // The authored variant rig is built by worldshapeVisuals.
+    } else if ((kind === 'terrain-aim' || kind === 'anticipation') && data.family === 'worldshape' && data.uid) {
+      buildWorldshapeTelegraph(this, g, MECHANIC_VARIANTS[data.uid] ?? P.worldshape, kind === 'terrain-aim');
     } else if (kind === 'worldshape') {
-      this.mesh('ramp', 'strata', g, 0, P.worldshape.height / 2, 0);
-      const [dx, , dz] = data.direction;
-      for (let i = 0; i < 3; i++) {
-        const n = (i - 1) * 2.6,
-          x = dz * n,
-          z = -dx * n;
-        const ridge = this.mesh('ridge', 'rock', g, x, 1.2, z);
-        ridge.rotation.y = i * 0.7;
-        for (let layer = 0; layer < 3; layer++)
-          this.mesh(
-            'ridge',
-            'strata',
-            g,
-            x,
-            0.35 + layer * 0.65,
-            z,
-            0.91 - layer * 0.12,
-            0.035,
-            0.91 - layer * 0.12
-          ).rotation.y = i * 0.7;
-        for (let k = 0; k < 3; k++)
-          this.mesh(
-            'shard',
-            'rock',
-            g,
-            x + Math.sin(k * 2.1) * 0.85,
-            0.25,
-            z + Math.cos(k * 2.1) * 0.85,
-            0.3,
-            0.4,
-            0.3
-          );
-      }
+      buildWorldshapeVariant(this, g, data, MECHANIC_VARIANTS[data.uid] ?? P.worldshape);
     } else if (kind === 'anticipation' && data.family === 'convergence' && data.uid && drawConvergenceCharge(this, g, data.uid)) {
       // Distinct pre-impact charge uses the variant's elemental material.
     } else if (kind === 'convergence' && data.uid && drawConvergenceArt(this, g, data.uid)) {
@@ -428,6 +421,7 @@ export class MechanicPresentation {
     }
   }
   update() {
+    updateWeaveExits(this);
     const s = this.s,
       wanted = new Set();
     this.terrainTime.value = this.reducedMotion ? 0 : s.m.seconds;
@@ -566,6 +560,7 @@ export class MechanicPresentation {
   }
   clear() {
     for (const id of [...this.items.keys()]) this.remove(id);
+    clearWeaveExits(this);
     this.effects = [];
   }
   dispose() {

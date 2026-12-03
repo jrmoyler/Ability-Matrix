@@ -1,4 +1,4 @@
-import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, Shape, Vector2, Vector3 } from 'three';
+import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, MeshStandardMaterial, Shape, Vector2, Vector3 } from 'three';
 import { createCounterHeroGeometry, COUNTER_HERO_SLUGS } from './CounterHeroGeometry.js';
 import {
   addGround,
@@ -76,10 +76,10 @@ import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from './presets.js';
 
 const PALETTE = {
   'backdraft-reprisal': { core: '#ff8a3a', edge: '#ffd27a' },
-  'feedback-execution': { core: '#b9a5ff', edge: '#f2ecff' },
+  'feedback-execution': { core: '#7756dd', edge: '#e1cfff' },
   'undertow-reversal': { core: '#3cc4f0', edge: '#bff1ff' },
   'faultline-retort': { core: '#d29a5e', edge: '#ffcf73' },
-  'facet-reprisal': { core: '#e3c2ff', edge: '#9ef3ff' },
+  'facet-reprisal': { core: '#8047b9', edge: '#69dce9' },
   'shatterpoint-reversal': { core: '#a8eaff', edge: '#ffffff' }
 };
 
@@ -173,8 +173,6 @@ const _dir = new Vector3();
 
 /** Matches the presentation's reversal cue duration. */
 const REVERSAL_LIFE = 0.7;
-/** Fraction of the reversal spent travelling (seconds). */
-const TRAVEL = 0.24;
 const TRAIL_SEGMENTS = 8;
 
 /** Solid material, floor mark and mote behaviour of each counter. */
@@ -212,6 +210,45 @@ const FORMS = {
     const g = new ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2, curveSegments: 20 });
     g.translate(0, -0.55, -0.03);
     return g;
+  },
+  cutGem: () => {
+    const stone = new LatheGeometry([[0, -0.66], [0.38, 0.05], [0.36, 0.12], [0.21, 0.36], [0, 0.36]].map(([x, y]) => new Vector2(x, y)), 7).toNonIndexed();
+    stone.computeVertexNormals();
+    return stone;
+  },
+  faultSlab: () => {
+    const face = new Shape();
+    face.moveTo(-0.38, -0.6);
+    face.lineTo(-0.52, 0.18);
+    face.lineTo(-0.28, 0.56);
+    face.lineTo(0.03, 0.45);
+    face.lineTo(0.3, 0.76);
+    face.lineTo(0.46, 0.54);
+    face.lineTo(0.4, -0.24);
+    face.lineTo(0.21, -0.58);
+    face.closePath();
+    return new ExtrudeGeometry(face, { depth: 0.28, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.09, bevelSegments: 1 });
+  },
+  fork: () => {
+    const face = new Shape();
+    face.moveTo(-0.07, -0.65);
+    face.lineTo(0.22, 0.04);
+    face.lineTo(0.045, 0.02);
+    face.lineTo(0.27, 0.62);
+    face.lineTo(-0.16, -0.08);
+    face.lineTo(0.005, -0.07);
+    face.closePath();
+    return new ExtrudeGeometry(face, { depth: 0.06, bevelEnabled: false });
+  },
+  breaker: () => {
+    // A hollow curling lip with an open lee side, cut in section like a wave.
+    const lip = new Shape();
+    lip.moveTo(-1, -0.45);
+    lip.bezierCurveTo(-0.14, -0.4, -0.38, 0.81, 0.49, 0.76);
+    lip.bezierCurveTo(0.81, 0.74, 0.88, 0.48, 0.71, 0.35);
+    lip.bezierCurveTo(0.71, 0.64, 0.43, 0.65, 0.32, 0.42);
+    lip.bezierCurveTo(0.06, -0.28, -0.05, -0.6, -1, -0.45);
+    return new ExtrudeGeometry(lip, { depth: 0.1, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.025, bevelSegments: 2, curveSegments: 16 });
   },
   /** A curved fang: a slim lathe bent forward toward its tip. */
   fang: () => {
@@ -292,27 +329,32 @@ function guardPieces(v, g, orbit, slug) {
   } else if (slug === 'feedback-execution') {
     for (let i = 0; i < 7; i++) {
       const a = (i / 6 - 0.5) * Math.PI * 0.9;
-      const bolt = v.mesh('box', 'storm', orbit, Math.sin(a) * 1.05, 1.1, Math.cos(a) * 1.05, 0.1, 1.1, 0.1);
-      bolt.rotation.z = (i % 2 ? 1 : -1) * 0.45;
+      const bolt = v.mesh(form(v, 'fork'), i % 2 ? 'terrainStorm' : 'storm', orbit, Math.sin(a) * 1.05, 1.05 + 0.12 * Math.cos(a), Math.cos(a) * 1.05, 0.85, 0.9, 1);
+      bolt.rotation.z = -a * 0.36;
       mark(bolt, 'bolt', i);
       mark(v.mesh('shard', 'storm', orbit, Math.sin(a) * 1.05, 1.75, Math.cos(a) * 1.05, 0.1, 0.22, 0.1), 'bolt', i + 0.5);
     }
     mark(v.ring(g, 'storm', 0.8, 0.12), 'ring', 0);
   } else if (slug === 'undertow-reversal') {
-    for (let i = 0; i < 4; i++) {
-      const ring = v.ring(orbit, 'water', 0.55 + i * 0.2, 0.45 + i * 0.35);
-      ring.rotation.y = i * 0.36;
-      mark(ring, 'ring', i);
+    for (const side of [-1, 1]) {
+      const wave = v.mesh(form(v, 'breaker'), 'water', orbit, side * 0.66, 0.86, 0.88, side * 0.78, 1.2, 1);
+      wave.rotation.y = -side * 0.32;
+      mark(wave, 'swell', side);
+      const foam = v.mesh(form(v, 'breaker'), 'ice', orbit, side * 0.68, 1.06, 0.8, side * 0.68, 0.99, 0.32);
+      mark(foam, 'swell', side + 0.25);
     }
     for (let i = 0; i < 8; i++) {
       const a = (i * TAU) / 8;
-      mark(v.mesh('sphere', 'water', orbit, Math.sin(a) * 0.9, 0.8 + (i % 3) * 0.4, Math.cos(a) * 0.9, 0.13), 'droplet', i);
+      const drop = v.mesh(form(v, 'fang'), 'water', orbit, Math.sin(a) * 1.03, 1.05 + 0.4 * Math.cos(a), Math.cos(a) * 0.72, 0.12, 0.19 + i % 3 * 0.05, 0.12);
+      drop.rotation.z = -Math.sin(a) * 0.9;
+      mark(drop, 'droplet', i);
     }
   } else if (slug === 'faultline-retort') {
     for (let i = 0; i < 7; i++) {
       const a = (i / 6 - 0.5) * Math.PI;
-      const rock = v.mesh('ridge', i % 2 ? 'strata' : 'rock', orbit, Math.sin(a) * 1.1, 0.5, Math.cos(a) * 1.1, 0.35, 0.42, 0.35);
-      rock.rotation.y = i * 0.65;
+      const height = 0.58 + 0.38 * Math.abs(Math.sin(a)) + 0.12 * (i % 2);
+      const rock = v.mesh(form(v, 'faultSlab'), i % 2 ? 'strata' : 'rock', orbit, Math.sin(a) * 1.12, 0.55 * height, Math.cos(a) * 1.05, 0.48, height, 0.8);
+      rock.rotation.set(-0.12, a * 0.55, -0.28 * Math.sin(a));
       mark(rock, 'rock', i);
       mark(v.mesh('shard', 'gold', orbit, Math.sin(a) * 1.05, 0.8, Math.cos(a) * 1.05, 0.06, 0.35, 0.06), 'spark', i);
     }
@@ -325,15 +367,21 @@ function guardPieces(v, g, orbit, slug) {
     }
     mark(v.mesh('shield', 'steel', g, 0, 1.3, 1.1, 0.65, 0.7, 0.5), 'facet', 0);
   } else {
-    // facet-reprisal
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 8 - 0.5) * Math.PI;
-      const facet = v.mesh('shard', i % 2 ? 'ice' : 'steel', orbit, Math.sin(a) * 1.05, 1.2, Math.cos(a) * 1.05, 0.23, 0.6, 0.12);
-      facet.rotation.y = a;
-      mark(facet, 'facet', i);
+    const amethyst = poolMaterial(v, 'counterAmethyst', () => new MeshStandardMaterial({
+      color: 0x542484, roughness: 0.22, metalness: 0.32, emissive: 0x220f39
+    }));
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 6 - 0.5) * Math.PI;
+      const size = 0.66 + 0.26 * Math.abs(Math.sin(a));
+      const x = Math.sin(a) * 1.15, z = Math.cos(a) * 1.06;
+      const gem = v.mesh(form(v, 'cutGem'), amethyst, orbit, x, 1.22 + Math.cos(a) * 0.3, z, size, size, size * 0.65);
+      gem.rotation.set(0.12, a + i * 0.32, a * 0.5);
+      mark(gem, 'facet', i);
+      const crown = v.mesh(form(v, 'cutGem'), 'terrainGlass', gem, 0, 0.16, 0, 0.58, 0.61, 0.58);
+      crown.rotation.y = 0.45;
     }
-    mark(v.ring(g, 'ice', 0.7, 0.2), 'ring', 0);
-    mark(v.ring(g, 'steel', 1.1, 0.15), 'ring', 1);
+    mark(v.ring(g, 'iron', 0.84, 0.15), 'ring', 0);
+    mark(v.ring(g, 'terrainGlass', 1.05, 0.13), 'ring', 1);
   }
 }
 
@@ -371,19 +419,24 @@ export function buildCounterGuard(v, g, uid) {
   hero.renderOrder = 5;
   bindVfx(v, hero, 'counter', { role: 'surface', seed: COUNTER_HERO_SLUGS.indexOf(slug) });
   // 1. Solid guard: crescent plate behind the veil, then the orbiting pieces.
-  const plate = v.mesh(form(v, 'crescent'), style.solid, g, 0, 1.3, 0.98, 0.95, 0.8, 1);
-  mark(plate, 'plate', 0);
+  if (slug === 'shatterpoint-reversal' || slug === 'backdraft-reprisal') {
+    const plate = v.mesh(form(v, 'crescent'), style.solid, g, 0, 1.3, 0.98, 0.95, 0.8, 1);
+    mark(plate, 'plate', 0);
+  }
   const orbit = new Group();
   orbit.name = 'counter-orbit';
   g.add(orbit);
   mark(orbit, 'orbit', slug === 'undertow-reversal' ? 1 : 0);
   guardPieces(v, g, orbit, slug);
   // 3 + 4. Ward mark at the feet (resized live by animateNode) and the guard motes.
-  const ward = addGround(v, g, 'counter', r.ground, COUNTER_LOOK.wardRadius, { name: 'counter-ward', seed: 2 });
+  const ward = addGround(v, g, 'counter', r.ground, COUNTER_LOOK.wardRadius, { name: 'counter-ward', seed: 2, strength: slug === 'facet-reprisal' ? 0.42 : 0.78 });
   ward.userData.counterWard = true;
   addMotes(v, g, 'counter', r.ring, r.moteMat, { name: 'counter-guard-motes', seed: COUNTER_HERO_SLUGS.indexOf(slug) });
   // The solid plate and pieces sink out with the window (the shader layers
   // above dissolve on the same rig exit).
+  // A newly active guard is already able to reflect. Its silhouette and ward
+  // must therefore read on the opening frame, even on a three-tick window.
+  g.traverse(node => { if (node.userData.vfx) node.userData.vfx.introFloor = 0.82; });
   bindRigSolids(v, g, 'counter');
   return true;
 }
@@ -403,6 +456,9 @@ export function buildCounterReversal(v, g, data, profile) {
   const distance = start.distanceTo(end);
   if (!Number.isFinite(distance) || Math.hypot(start.x, start.z) > 30) return false;
   g.userData.counterReversal = true;
+  // The intercepted event queues its reply for the next simulation step.
+  // The residual trail lasts longer, but contact and feedback land on that step.
+  g.userData.counterTravel = 1 / v.s.m.budget.tickRate;
   g.userData.counterSlug = slug;
   g.userData.counterLanded = false;
   registerRig(v, g);
@@ -447,7 +503,7 @@ export function buildCounterReversal(v, g, data, profile) {
     shard.rotation.z = Math.sin(a) * 0.7;
     shard.rotation.x = Math.cos(a) * 0.7;
   }
-  const timed = { life: REVERSAL_LIFE, delay: TRAVEL, seed };
+  const timed = { life: REVERSAL_LIFE, delay: g.userData.counterTravel, seed };
   addShock(v, impact, 'counter', r.shock, r.warp, radius * 1.15, { ...timed, name: 'counter-shock' });
   addGround(v, impact, 'counter', r.ground, radius, { ...timed, name: 'counter-impact-ground' });
   addMotes(v, impact, 'counter', r.burst, r.burstMat, { ...timed, name: 'counter-burst' });
@@ -462,7 +518,7 @@ const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 // Per-call state for the traversal below: module scratch instead of a closure,
 // so animating a rig allocates nothing per frame.
-let _age = 0, _reduced = false, _progress = 0, _burn = 1, _bleed = 1;
+let _travel = 0, _age = 0, _reduced = false, _progress = 0, _burn = 1, _bleed = 1;
 
 function animateNode(node) {
   const m = node.userData.counterMotion;
@@ -472,9 +528,10 @@ function animateNode(node) {
       node.rotation.y = m.rotation.y + Math.sin(_age * 3) * 0.12;
       // The guard snaps up with a small overshoot.
       const t = clamp01(_age / 0.12);
-      node.scale.setScalar(1 + 0.12 * Math.sin(t * Math.PI) - (1 - t) * 0.6);
+      node.scale.setScalar(1 + 0.08 * Math.sin(t * Math.PI) - (1 - t) * 0.08);
     } else if (m.type === 'ring') node.rotation.z = m.rotation.z + _age * (m.phase % 2 ? -1 : 1) * 0.6;
     else if (m.type === 'droplet') node.position.y = m.position.y + w * 0.14;
+    else if (m.type === 'swell') node.position.y = m.position.y + w * 0.06;
     else if (m.type === 'rock') node.position.y = m.position.y + w * 0.045;
     else if (m.type === 'facet') node.rotation.z = m.rotation.z + w * 0.09;
     else if (m.type === 'plate') node.rotation.x = m.rotation.x - 0.25 * (1 - clamp01(_age / 0.12));
@@ -497,9 +554,9 @@ function animateNode(node) {
     node.visible = _progress >= 1;
     if (_reduced) node.scale.setScalar(1);
     else {
-      const grow = clamp01((_age - TRAVEL) / 0.16);
+      const grow = clamp01((_age - _travel) / 0.16);
       const exit = clamp01((REVERSAL_LIFE - _age) / 0.15);
-      node.scale.setScalar(Math.max(0.01, Math.min(grow, exit)));
+      node.scale.setScalar(Math.max(0.01, Math.min(0.45 + 0.55 * grow, exit)));
     }
   }
 }
@@ -511,17 +568,18 @@ function animateNode(node) {
 export function animateCounterVisual(root, age, reducedMotion = false, perfectOpen = age < root.userData.counterPerfect) {
   _age = age;
   _reduced = reducedMotion;
-  _progress = reducedMotion ? 1 : clamp01(age / TRAVEL);
+  _travel = root.userData.counterTravel ?? 0;
+  _progress = reducedMotion || !_travel ? 1 : clamp01(age / _travel);
   // The guard burns hotter while the perfect window is open.
   _burn = perfectOpen ? COUNTER_LOOK.perfectGlow : 1;
   // The trail bleeds out once the return has landed.
-  _bleed = 1 - clamp01((age - TRAVEL) / Math.max(0.02, COUNTER_LOOK.trailBleed));
+  _bleed = 1 - clamp01((age - _travel) / Math.max(0.02, COUNTER_LOOK.trailBleed));
   if (root.userData.counterGuard && !reducedMotion) {
     // Snap up with a small overshoot, then draw in over the window's exit.
     const v = rigView(root);
     const exit = v ? rigExit(v, root, COUNTER_LOOK.exitTime) : 0;
     const t = clamp01(age / Math.max(0.02, COUNTER_LOOK.introTime));
-    const enter = 0.82 + 0.18 * t + 0.08 * Math.sin(t * Math.PI);
+    const enter = 0.95 + 0.05 * t + 0.06 * Math.sin(t * Math.PI);
     root.scale.setScalar(Math.max(0.01, enter * (1 - 0.45 * exit * exit)));
   }
   root.traverse(animateNode);

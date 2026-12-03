@@ -139,3 +139,24 @@ test('reduced-motion pulses hold a fixed size and clear without animated retract
   assert.equal(view.items.has('terrain'), false);
   view.dispose();
 });
+
+test('each Worldshape uses pooled faceted terrain at its physical footprint', async () => {
+  const { MECHANIC_PRESETS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  for (const preset of [MECHANIC_PRESETS.worldshape, ...WORLDSHAPE_VARIANTS]) {
+    const { view, region } = setup(preset);
+    const first = view.build('worldshape', region), second = view.build('worldshape', region);
+    const formations = first.children.filter(n => n.name.startsWith('terrain-formation-'));
+    assert.equal(formations.length, region.ridges.length || 1, preset.name);
+    for (const [index, mesh] of formations.entries()) {
+      assert.equal(mesh.geometry, second.getObjectByName(mesh.name).geometry);
+      assert.ok(mesh.geometry.attributes.position.count >= 200, mesh.name);
+      assert.equal(mesh.geometry.attributes.color.count, mesh.geometry.attributes.position.count);
+      if (region.ridges.length) {
+        const ridge = region.ridges[index];
+        assert.deepEqual([mesh.position.x, mesh.position.z, mesh.scale.x], [ridge.x, ridge.z, ridge.r]);
+      }
+    }
+    assert.ok(!first.children.some(n => n.geometry === view.geo.terrainFloor), preset.name);
+    view.dispose();
+  }
+});

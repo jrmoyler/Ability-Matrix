@@ -57,3 +57,21 @@ test('chain and flood cues carry resolved spatial data; break, expiry and active
  for(const [id,pos] of [['x',[1,0,0]],['y',[9,0,0]],['z',[5,0,8]]])next.s.weave.activate({id,uid:w.uid,family:'weave',ownerId:'caster',position:pos,direction:[0,0,1]});
  next.m.advance();const flood=next.m.cues.find(c=>c.weaveEffect==='flood');assert.deepEqual(flood.triangle,[[1,0,0],[9,0,0],[5,0,8]]);assert.ok(meshes(next.v.build('weave-burst',flood)).length>=10);next.v.dispose();
 });
+
+test('explicit arena clear removes both live and already departing weave geometry', () => {
+  const { m, s, v, scene } = make();
+  const preset = WEAVE_VARIANTS[0];
+  const anchor = { family: 'weave', uid: preset.uid, ownerId: 'caster', direction: [0, 0, 1] };
+  s.weave.activate({ ...anchor, id: 'one', position: [1, 0, 0] });
+  s.weave.activate({ ...anchor, id: 'two', position: [5, 0, 0] });
+  m.advance();
+  v.update();
+  m.anchors.delete('one');
+  m.advance();
+  v.update();
+  assert.ok(scene.children.length > v.items.size, 'normal expiry retains a departing mesh');
+  s.reset();
+  v.clear();
+  assert.equal(scene.children.length, 0, 'the next cast starts with an empty scene');
+  v.dispose();
+});

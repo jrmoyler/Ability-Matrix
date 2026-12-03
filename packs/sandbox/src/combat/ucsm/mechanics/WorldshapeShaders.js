@@ -364,7 +364,7 @@ const GROUND_FRAGMENT = /* glsl */ `
       glow = (1.0 - smoothstep(0.0, 0.06, contour)) * 0.45;
     }
 
-    float rim = 1.0 - smoothstep(1.0 - max(uEdgeFeather, 0.01), 1.0, r);
+    float rim = 1.0 - smoothstep(1.0 - max(uEdgeFeather, 0.01), 1.0, r + (n - 0.38) * 0.32);
     float shown = smoothstep(0.0, 0.05, uRise * 1.12 - r);
     float front = (1.0 - smoothstep(0.0, 0.07, abs(uRise * 1.12 - r - 0.03))) * (1.0 - smoothstep(0.85, 1.0, uRise));
     vec2 d = burnMask(snoise01(vec3(w * 1.7, identity)), 1.0 - uExit, 0.06);
@@ -374,7 +374,7 @@ const GROUND_FRAGMENT = /* glsl */ `
     vec3 crust = mix(uTail, uEdge, body * 0.45);
     vec3 light = mix(tint, uCore, clamp(glow - 0.4, 0.0, 1.0)) * glow * uGlow * charge * gutter;
     vec3 col = crust + light + uCore * (front + d.y) * 2.0;
-    float alpha = (0.45 * body + 0.55 * clamp(glow, 0.0, 1.0)) * rim * shown * d.x * uOpacity + (front + d.y) * rim;
+    float alpha = (0.19 * body + 0.72 * clamp(glow, 0.0, 1.0)) * rim * shown * d.x * uOpacity + (front + d.y) * rim;
     if (alpha < 0.002) discard;
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
   }

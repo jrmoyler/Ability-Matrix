@@ -14,6 +14,7 @@
   "life": 1.8,
   "radius": 3.6,
   "maxIngredients": 3,
+  "detail": "Center the nova on a group standing near water. The entire 3.6 m disc strikes at once.",
   "damage": 1.1,
   "ingredientExample": "water"
 }

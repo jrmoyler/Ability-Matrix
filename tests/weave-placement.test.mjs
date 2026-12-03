@@ -71,3 +71,36 @@ test('Tectonic shockwaves respect target immunity when a fresh foe enters the li
   assert.ok(m.entities.get('fresh').health < 10);
   assert.equal(m.entities.get('nearby').health, after);
 });
+
+test('armed weave replaces the generic aim and retracts on missed aim, family switch or clear', async () => {
+  const { register } = await import('node:module');
+  register('data:text/javascript,' + encodeURIComponent(
+    "export async function load(url, context, next) { return url.endsWith('.css') ? {format:'module',source:'',shortCircuit:true} : next(url,context); }"
+  ), import.meta.url);
+  const { MechanicHost } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicHost.js');
+  const { Group, Vector3 } = await import('three');
+  const m = new CombatStateManager();
+  let hitGround = true;
+  const host = {
+    systems: new MechanicSystems(m), app: {character: {position: new Vector3()}},
+    presentation: {update(){}, clear(){}}, controls: {update(){}},
+    selected: 'weave', selectedUid: null, preview: new Group(),
+    weavePreview: new WeavePlacementPreview(), target: new Vector3(),
+    ray: {setFromCamera(){}, ray: {intersectPlane(_plane, target){return hitGround ? target.set(2,0,4) : null;}}}
+  };
+  const update = () => MechanicHost.prototype.update.call(host);
+  update();
+  assert.equal(host.weavePreview.visible, true);
+  assert.equal(host.preview.visible, false);
+  assert.deepEqual(host.weavePlacement, {links: [], reason: null});
+  hitGround = false; update();
+  assert.equal(host.weavePreview.visible, false);
+  assert.equal(host.weavePlacement, null);
+  hitGround = true; host.selected = 'stance'; update();
+  assert.equal(host.weavePreview.visible, false);
+  assert.equal(host.preview.visible, true);
+  host.selected = 'weave'; update();
+  MechanicHost.prototype.clear.call(host);
+  assert.equal(host.weavePreview.visible, false);
+  host.weavePreview.dispose();
+});

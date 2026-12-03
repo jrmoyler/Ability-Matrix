@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { Scene } from 'three';
+import { MechanicPresentation } from '../packs/sandbox/src/combat/ucsm/mechanics/MechanicPresentation.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -53,14 +55,16 @@ test('bridge arms each base and variant through its exact family without routing
 });
 
 test('spellbook selections reach the real host and arm each mechanic family', () => {
-  const app = { paused: false, activeAim: { cancel() {} }, hud: { showToast() {} }, scene: { add() {}, remove() {} } };
+  const app = { paused: false, activeAim: { cancel() {} }, hud: { showToast() {} }, scene: new Scene() };
   const host = Object.create(MechanicHost.prototype);
   Object.assign(host, { app, adapter: { enabled: true }, systems: { stance: { active: new Map() } }, selected: null, selectedUid: null });
   app.combat = { enabled: true, mechanics: host };
-  // Convergence variants create a visible aiming mesh; avoid depending on a renderer.
+  host.presentation = new MechanicPresentation(app.scene, host.systems);
   for (const p of [...Object.values(MECHANIC_PRESETS), ...Object.values(MECHANIC_VARIANTS)]) {
     armMechanic(app, p.uid);
     assert.equal(host.selected, p.family, p.uid);
     assert.equal(host.selectedUid, MECHANIC_VARIANTS[p.uid] ? p.uid : null, p.uid);
   }
+  host.presentation.dispose();
+  host.convergencePreview.userData.dispose();
 });

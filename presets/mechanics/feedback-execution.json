@@ -15,5 +15,6 @@
   "reduction": 0.5,
   "damage": 0.7,
   "splash": 3,
-  "splashDamage": 0.45
+  "splashDamage": 0.45,
+  "detail": "A perfect return strikes the attacker and arcs to nearby enemies."
 }

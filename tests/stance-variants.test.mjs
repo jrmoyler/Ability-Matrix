@@ -302,3 +302,23 @@ test('the bank seals show completed quarters for all forms in reduced motion', (
     view.dispose();
   }
 });
+
+test('spellbook selection cannot discharge a different form, including the base spellbook entry', async () => {
+  const { register } = await import('node:module');
+  const cssLoader = "export function load(url, ctx, next) { return url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, ctx) }";
+  register('data:text/javascript,' + encodeURIComponent(cssLoader), import.meta.url);
+  const { MechanicHost } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicHost.js');
+  const form = STANCE_VARIANTS[0], {m, s} = setup(form);
+  const host = Object.assign(Object.create(MechanicHost.prototype), {
+    systems: s, adapter: {enabled: true},
+    app: {paused: false, _throwBody() {}, hud: {showToast() {}}}
+  });
+  for (const uid of [null, STANCE_VARIANTS[1].uid]) {
+    assert.equal(host.select('stance', uid).ok, false);
+    assert.equal(s.commands.length, 0);
+    assert.equal(s.stance.active.get('caster').uid, form.uid);
+  }
+  assert.equal(host.select('stance', form.uid).ok, true);
+  m.advance();
+  assert.equal(s.stance.active.has('caster'), false);
+});

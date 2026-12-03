@@ -98,12 +98,7 @@ export class MechanicHost {
       const terrainUid = uid ?? P.worldshape.uid;
       if (this.worldshapePreview?.userData.uid !== terrainUid) {
         this.worldshapePreview?.removeFromParent();
-        this.worldshapePreview = this.presentation.build('anticipation', { family, uid: terrainUid });
-        const blocked = this.presentation.mesh('box', 'fire', this.worldshapePreview, 0, 0.16, 0, 0.16, 0.08, 2.4);
-        blocked.rotation.y = Math.PI / 4;
-        this.presentation.mesh('box', 'fire', blocked, 0, 0, 0, 15, 1, 1 / 15);
-        blocked.visible = false;
-        this.worldshapePreview.userData.blocked = blocked;
+        this.worldshapePreview = this.presentation.build('terrain-aim', { family, uid: terrainUid });
         this.worldshapePreview.userData.uid = terrainUid;
         this.worldshapePreview.visible = false;
         this.app.scene.add(this.worldshapePreview);
@@ -223,6 +218,10 @@ export class MechanicHost {
     this.presentation.cue(c);
     weaveBeat(this.app, c);
     worldshapeBeat(this.app, c);
+    if (this.drill && c.family === 'counter' && c.ownerId === 'caster') {
+      const outcome = { reversal: 'Perfect guard · strike returned', partial: 'Partial guard · time the guard later for a reversal', whiff: 'Guard expired · wait for the incoming strike' }[c.phase];
+      if (outcome) this.app.hud.showToast(outcome, 1600);
+    }
     if (c.kind === 'mechanic' && c.phase === 'refused') this.app.hud.showToast(c.reason, 2000);
     if (
       !this.sound ||
@@ -264,9 +263,11 @@ export class MechanicHost {
     this.presentation.update();
     this.convergenceIngredientCount = null;
     this.terrainPlacementReason = null;
+    this.weavePlacement = null;
     const customPreview = this.selected === 'convergence' && (this.selectedUid ?? P.convergence.uid) === this.convergencePreviewUid && this.convergencePreview;
     const terrainPreview = this.selected === 'worldshape' && this.worldshapePreview;
-    this.preview.visible = !!this.selected && !customPreview && !terrainPreview;
+    if (this.weavePreview) this.weavePreview.visible = false;
+    this.preview.visible = !!this.selected && this.selected !== 'weave' && !customPreview && !terrainPreview;
     if (this.worldshapePreview) this.worldshapePreview.visible = false;
     if (this.convergencePreview) this.convergencePreview.visible = !!customPreview;
     if (this.selected) {
@@ -280,7 +281,7 @@ export class MechanicHost {
         if (terrainPreview) {
           terrainPreview.visible = true;
           terrainPreview.position.copy(this.preview.position);
-          terrainPreview.rotation.y = Math.atan2(delta.x, delta.z);
+          terrainPreview.rotation.y = delta.lengthSq() < 1e-6 ? 0 : Math.atan2(delta.x, delta.z);
           const yaw = terrainPreview.rotation.y;
           const { reason } = this.systems.worldshape.placement({
             family: 'worldshape', uid: p.uid, position: terrainPreview.position.toArray(),
@@ -292,6 +293,7 @@ export class MechanicHost {
         if (this.selected === 'weave') {
           const position = [this.preview.position.x, 0, this.preview.position.z];
           const placement = this.systems.weave.placement({ family: 'weave', uid: p.uid, ownerId: 'caster', position });
+          this.weavePlacement = placement;
           this.weavePreview.aim(position, p, placement);
         }
         if (customPreview) {
