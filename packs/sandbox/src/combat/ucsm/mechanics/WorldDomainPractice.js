@@ -13,13 +13,7 @@ export function stageWorldPractice(auto, r, p) {
   dummy?.place(foe[0], foe[2], Math.atan2(-r.direction[0], -r.direction[2]));
   m.setPosition(id, ...foe);
   const rear = domainPoint(r, 0.1, -1.35);
-  const caster = m.entities.get('caster');
-  let previousShield;
   if (p.element === 'blood' || p.element === 'force') {
-    if (caster.shields > 0) {
-      previousShield = caster.shields;
-      caster.shields = 0;
-    }
     app.character.position.fromArray(rear);
     m.setPosition('caster', ...rear);
   }
@@ -49,18 +43,17 @@ export function stageWorldPractice(auto, r, p) {
     app.character.position.fromArray(emerged);
     m.setPosition('caster', ...emerged);
   }
-  if (dummy && previousShield === undefined) return null;
-  const stake = dummy ? null : createPracticeProp(auto.host.presentation, foe);
+  if (dummy) return null;
+  const stake = createPracticeProp(auto.host.presentation, foe);
   return {
     update() {
       const actor = m.entities.get(id);
-      if (!stake || !actor) return;
+      if (!actor) return;
       stake.visible = actor.alive;
       stake.position.fromArray(actor.position);
     },
     dispose() {
-      stake?.removeFromParent();
-      if (previousShield !== undefined && caster.alive) caster.shields = Math.max(caster.shields,previousShield);
+      stake.removeFromParent();
     },
   };
 }

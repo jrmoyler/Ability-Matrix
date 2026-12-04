@@ -253,7 +253,7 @@ export class MechanicHost {
       }
       if (shapeContains(shape, target.position[0], target.position[2])) {
         const preset = MECHANIC_VARIANTS[t.counterUid];
-        if (preset?.counterEffect) this.prepareCounterThreat(preset, m.entities.get(t.ownerId), target, t.id);
+        if (preset) this.prepareCounterThreat(preset, m.entities.get(t.ownerId), target, t.id);
         m.submit({
           eventId: t.id,
           type: 'hit',

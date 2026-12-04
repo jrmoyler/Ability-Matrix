@@ -17,10 +17,26 @@ export async function manual(d,uid) {
   await d.select(producer);
   await d.clickArm();
   await d.advance(2);
-  await d.aim(-4.5,-1);
-  await d.advance(36);
-  const live=await d.frame.evaluate(id=>[...app.combat.manager.regions.values()].some(r=>r.sourceUid===id),producer);
-  if(!live) throw Error('Worldshaping prerequisite did not produce '+element+' with '+producer);
+  const points=await d.frame.evaluate(id=>{
+    const h=app.combat.mechanics,c=app.character.position,shape=h.auto.presetOf(id);
+    const candidates=[[-4.5,-1],[-4,-3],[-3,-1],[-1,-4],[3,-3],[1,-5],[-2,-5],[3,-1],[4,-4],[-3,-5],[0,-4]];
+    return candidates.filter(([x,z])=>{
+      const len=Math.hypot(x-c.x,z-c.z);
+      const request={ownerId:'caster',uid:id,family:'worldshape',position:[x,0,z],direction:[(x-c.x)/len,0,(z-c.z)/len]};
+      const pos=review.aim(x,z),bounds=app.canvas.getBoundingClientRect();
+      return !h.systems.worldshape.placement(request).reason && pos.x>10 && pos.y>10 && pos.x<bounds.width-10 && pos.y<bounds.height-10;
+    });
+  },producer);
+  let live=false;
+  for(const [x,z] of points) {
+    await d.clickArm();
+    await d.advance(2);
+    await d.aim(x,z);
+    await d.advance(38);
+    live=await d.frame.evaluate(id=>[...app.combat.manager.regions.values()].some(r=>r.sourceUid===id),producer);
+    if(live) break;
+  }
+  if(!live) throw Error('No '+element+' ingredient from '+producer+'; eligible spots '+JSON.stringify(points)+'; results '+JSON.stringify(await d.frame.evaluate(()=>app.combat.mechanics.systems.results.slice(-5))));
   await d.select(uid);
   await d.clickArm();
   await d.advance(2);
@@ -30,6 +46,33 @@ export async function manual(d,uid) {
 export function stage(ctx) {
   const {app,m,p,state}=ctx;
   state.shieldBefore ??= m.entities.get('caster').shields || 0;
+  if(!p.beats && !state.formation) {
+    const charge=ctx.items.find(i=>i.kind==='anticipation' && i.data.uid===p.uid);
+    if(charge) {
+      state.formation=true;
+      const [x,,z]=charge.data.position,[dx,,dz]=charge.data.direction;
+      // Two indexed strike witnesses and one explicitly outside the attack.
+      const patterns={
+        nova:[[.08,.04],[0,2.5],[4.5,0]],
+        crown:[[.08,.04],[0,3],[1.5,2.598]],
+        wave:[[.08,.04],[0,3],[2,0]],
+        eruption:[[.08,.04],[0,2.5],[2,0]],
+        fan:[[.08,.04],[1.848,3.548],[.95,3.9]],
+        light:[[.08,.04],[0,3],[1.5,0]],
+        sound:[[.08,.04],[1.2,2],[-1.2,2]],
+        poison:[[.08,.04],[-1.8,-1],[2.2,.55]]
+      };
+      const marks=patterns[p.pattern] ?? [[.08,.04],[0,2.5],[1.2,2]];
+      state.witnesses=[];
+      app.dummies.ownSlots.forEach(({dummy},i)=>{
+        const [u,v]=marks[i%marks.length];
+        dummy.place(x+u*dz+v*dx,z-u*dx+v*dz,0);
+        const id=app.combat._dummyId(dummy),body=m.entities.get(id);
+        state.witnesses.push({id,role:i===2?'off-shape':'strike',x:x+u*dz+v*dx,z:z-u*dx+v*dz});
+        if(body){body.health=10;body.maxHealth=10;}
+      });
+    }
+  }
   if(p.beats) stageFinal(ctx,false);
   else state.enemies ??= app.dummies.ownSlots.map(({dummy})=>app.combat._dummyId(dummy));
 }
@@ -78,6 +121,12 @@ export function observe(ctx) {
   } else if(['sound','poison'].includes(p.element)) {
     const echo=m.recentEvents.find(e=>e.type==='hit' && e.abilityUid===p.uid && e.castId.includes(':response:') && e.targetIds.length);
     if(echo) phase.payoff=summary+'; secondary strike '+echo.damage+' to '+echo.targetIds.join(', ');
-  } else phase.payoff=summary+'; '+hits[0].damage+' shaped hit to '+struck;
+  } else {
+    const witnesses=state.witnesses;
+    if(!witnesses || !witnesses.slice(0,2).every(w=>hits.filter(e=>e.targetIds.includes(w.id)).length===1)) return phase;
+    if(hits.some(e=>e.targetIds.includes(witnesses[2].id))) return phase;
+    if(p.pattern==='light' && !witnesses.slice(0,2).every(w=>m.entities.get(w.id).statuses.some(t=>t.tag==='illuminated'))) return phase;
+    phase.payoff=summary+'; '+p.pattern+' struck '+struck+' once each for '+hits[0].damage+'; off-shape witness '+witnesses[2].id+' had zero hits';
+  }
   return phase;
 }

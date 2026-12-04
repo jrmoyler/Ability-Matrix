@@ -105,12 +105,26 @@ try {
     });
   });
   await page.locator('#selectOnly').check();
+  let inputs=[];
+  const ledger = () => frame.evaluate(()=>{
+    const s=app.combat.mechanics.systems, m=s.m;
+    const actor=s.actor('caster');
+    return {
+      tick:m.tick, energy:actor.energy, cooldowns:{...actor.cooldowns},
+      recoveryUntil:actor.recoveryUntil,
+      bodies:[...m.entities.values()].filter(e=>e.alive).map(e=>({id:e.id,health:e.health,shield:e.shields,at:e.position})),
+      anchors:[...m.anchors.keys()], regions:[...m.regions.keys()],
+      terrain:[...s.worldshape.regions.keys()], forms:[...s.stance.active.keys()],
+      counterWindows:[...s.counter.windows.keys()], pending:s.pending.length
+    };
+  });
   const d = {
     page, frame, out,
-    select: uid => page.locator('#list [data-uid="'+uid+'"]').click(),
-    clickCast: () => page.locator('#castBtn').click(),
-    clickArm: () => page.locator('#armBtn').click(),
+    select: uid => { inputs.push({select:uid}); return page.locator('#list [data-uid="'+uid+'"]').click(); },
+    clickCast: () => { inputs.push('Cast'); return page.locator('#castBtn').click(); },
+    clickArm: () => { inputs.push('Arm'); return page.locator('#armBtn').click(); },
     aim: async (x,z) => {
+      inputs.push({arena:[x,z]});
       const position=await frame.evaluate(([x,z])=>review.aim(x,z),[x,z]);
       await frame.locator('#viewport').click({position,force:true});
     },
@@ -123,10 +137,12 @@ try {
   const failures=[];
   for (const uid of moves) {
     const slug=uid.split('/').at(-1);
-    const frames = {};
+    const frames = {}, routes={};
     for (const mode of ['cast','arm']) {
       try {
+        inputs=[];
         await d.reset(uid,mode);
+        const before=await ledger();
         await d.select(uid);
         await page.evaluate(()=>{replies.length=0;});
         if(mode==='cast') await d.clickCast();
@@ -150,6 +166,7 @@ try {
         }
         if(!ok) throw Error(JSON.stringify(await frame.evaluate(()=>review.diagnostic())));
         frames[mode]=await d.phases();
+        routes[mode]={inputs,before,after:await ledger()};
         console.log('verified',uid,mode);
       } catch(error) {
         failures.push({uid,mode,error:error.message});
@@ -201,7 +218,7 @@ try {
     );
     await writeFile(resolve(out, slug + '.jpg'), Buffer.from(sheet, 'base64'));
     for (const pair of Object.values(frames)) for (const f of Object.values(pair)) delete f.image;
-    await writeFile(resolve(out, slug + '.json'), JSON.stringify({ uid, ...frames }, null, 2) + '\n');
+    await writeFile(resolve(out, slug + '.json'), JSON.stringify({ uid, routes, ...frames }, null, 2) + '\n');
     console.log('verified', uid);
   }
   if (failures.length) throw Error(JSON.stringify(failures));

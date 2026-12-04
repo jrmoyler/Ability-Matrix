@@ -1,0 +1,45 @@
+[
+  {
+    "uid": "mechanics/convergence/kinetic-convergence",
+    "setup": "perfect counter during push",
+    "targetsAfterFiltering": [],
+    "before": [
+      0,
+      0,
+      0
+    ],
+    "after": [
+      0,
+      0,
+      0
+    ],
+    "displacement": 0,
+    "healthAfterDeposit": 10,
+    "healthAfterCounter": 9,
+    "healthAfterSettlement": 9
+  },
+  {
+    "uid": "mechanics/convergence/vital-covenant",
+    "setup": "perfect counter during draw",
+    "targetsAfterFiltering": [],
+    "before": [
+      0,
+      0,
+      0
+    ],
+    "after": [
+      0,
+      0,
+      0
+    ],
+    "displacement": 0,
+    "healthAfterDeposit": 8.2,
+    "healthAfterCounter": 7.199999999999999,
+    "healthAfterSettlement": 7.199999999999999
+  },
+  {
+    "uid": "mechanics/convergence/sacred-concordance",
+    "setup": "empty arena, one-click Cast",
+    "shieldAfter": 0.75
+  }
+]

@@ -15,9 +15,9 @@ async function arm(d,uid) {
   await d.advance(2);
 }
 async function capture(d,id,stage) {
-  const image=await d.frame.evaluate(()=>review.snapshot());
+  await d.frame.evaluate(()=>review.snapshot());
   const file=id+'-'+stage+'.jpg';
-  await writeFile(join(d.out,file),Buffer.from(image.split(',')[1],'base64'));
+  await d.page.locator('#stage').screenshot({path:join(d.out,file),type:'jpeg',quality:88});
   return file;
 }
 async function inspect(d,row) {
@@ -44,8 +44,13 @@ export async function pairs(d) {
     await play(row.source,weave?-1:0,weave?-3:-2,38);
     const started=await inspect(d,row);
     assert.ok(weave?started.anchors.length===1:started.held===row.source,'producer partially active');
+    await arm(d,row.fusion);
+    await d.aim(1,-3);
+    steps.push(row.fusion+' → Arm → arena (1, -3)');
+    await d.advance(7);
+    const charged=await inspect(d,row);
     const deniedBefore=await capture(d,row.id,'contested-trigger');
-    await play(row.fusion,1,-3,38);
+    await d.advance(12);
     const denied=await inspect(d,row);
     assert.ok(denied.results.some(r=>r.uid===row.fusion && !r.ok && r.reason.includes('compatible')),'early convergence refused');
     assert.equal(denied.impacts.length,0,'no early ingredient consumed');
@@ -60,10 +65,16 @@ export async function pairs(d) {
     const ingredients=primed.regions.filter(r=>r.element===row.element && r.uid===row.source);
     assert.ok(ingredients.length,'live ingredient from named source');
     const successBefore=await capture(d,row.id,'successful-trigger');
-    await play(row.fusion,1,-3,30);
+    await arm(d,row.fusion);
+    await d.aim(1,-3);
+    steps.push(row.fusion+' → Arm → arena (1, -3)');
+    await d.advance(11);
+    const charging=await inspect(d,row);
+    ingredients.push(...charging.regions.filter(r=>r.element===row.element && r.uid===row.source));
+    await d.advance(17);
     const payoff=await inspect(d,row);
     const impact=payoff.impacts.find(e=>e.consumed.some(id=>ingredients.some(r=>r.id===id)));
-    assert.ok(impact,'named producer imprint consumed');
+    assert.ok(impact,'named producer imprint consumed: '+JSON.stringify({ingredients,charging,payoff}));
     const reaction=payoff.reactions.find(r=>r.sources.includes(impact.id) && r.elements.includes(row.element));
     assert.ok(reaction,'typed reaction committed');
     assert.ok(impact.consumed.every(id=>!payoff.regions.some(r=>r.id===id)),'consumption persisted');
@@ -71,7 +82,7 @@ export async function pairs(d) {
     const chain={id:row.id,names:row.moves,setup:'Standard visible practice bodies; simulation clock fixed at 30 Hz.',
       scenarios:[
         {kind:'contested',input:deniedSteps,expected:'Fusion before the ingredient is available must refuse and refund.',observed:denied.results.at(-1),
-          frames:[deniedBefore,deniedAfter],before:started,after:denied},
+          frames:[deniedBefore,deniedAfter],before:started,chargeLedger:charged,after:denied},
         {kind:'successful',input:steps.slice(deniedSteps.length),expected:row.enabled+'. The fusion consumes the live compatible imprint and resolves a typed reaction.',
           observed:{impact,reaction},frames:[successBefore,successAfter],before:primed,after:payoff}
       ]};

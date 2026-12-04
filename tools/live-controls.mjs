@@ -54,6 +54,8 @@ try {
     await press(page.locator('#armBtn'));
     await frame.waitForFunction(()=>!app.combat.mechanics.systems.stance.active.has('caster'));
     const release=await state();
+    console.log(key, 'Cast, Arm and release verified');
+    await press(page.locator('#pauseBtn'));
     const details=frame.locator('.mechanic-controls');
     await press(details.locator('summary'));
     const filter=details.locator('select'), familyControls={};
@@ -63,7 +65,7 @@ try {
       assert.equal(await choices.count(),23);
       const reachable=[];
       for(const b of [choices.first(),choices.last()]){
-        await b.scrollIntoViewIfNeeded();
+        await b.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
         const hit=await b.evaluate(el=>{
           const r=el.getBoundingClientRect();
           return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));

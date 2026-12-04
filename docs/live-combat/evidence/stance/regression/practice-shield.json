@@ -1,0 +1,171 @@
+{
+  "regression": "One-click stance granted permanent practice shields",
+  "base": "a8237db",
+  "candidate": "85cb705",
+  "method": "Same one-click finish regression and simulator on each side. Captured shield after release. Each run begins with an unshielded player and one opponent; fields held and struck show the finisher consumed the stance and landed.",
+  "command": "node --test --test-name-pattern='one-click finishes' tests/sovereign-actions.test.mjs",
+  "before": [
+    {
+      "uid": "mechanics/stance/astral-imperator",
+      "shield": 45.709199999999996,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/singularity-sovereign",
+      "shield": 48.86127137254901,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/king-of-the-last-night",
+      "shield": 44.81394285714285,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/the-unwritten-form",
+      "shield": 46.406044444444454,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/crimson-archon",
+      "shield": 46.69964210526315,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/archmage-unbound",
+      "shield": 45.06084827586207,
+      "held": 0,
+      "struck": [
+        "dummy:0"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/the-thousand-faced-sovereign",
+      "shield": 44.28338947368421,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/eternal-second",
+      "shield": 46.07804705882353,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/vector-ascendant",
+      "shield": 43.258147826086955,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/warframe-overdrive",
+      "shield": 46.83519487179488,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "uid": "mechanics/stance/astral-imperator",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/singularity-sovereign",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/king-of-the-last-night",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/the-unwritten-form",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/crimson-archon",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/archmage-unbound",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "dummy:0"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/the-thousand-faced-sovereign",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/eternal-second",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/vector-ascendant",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    },
+    {
+      "uid": "mechanics/stance/warframe-overdrive",
+      "shield": 0,
+      "held": 0,
+      "struck": [
+        "practice-attacker"
+      ]
+    }
+  ]
+}

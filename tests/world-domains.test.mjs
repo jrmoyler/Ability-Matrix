@@ -252,3 +252,21 @@ test('force bridge joins two ramps between three retaining walls, with independe
   assert.ok(foe.health < 8);
   assert.equal(rear.health, 8);
 });
+
+test('one-click terrain preserves existing shield and spends it on real incoming hits', async () => {
+  const { stageWorldPractice } = await import('../packs/sandbox/src/combat/ucsm/mechanics/WorldDomainPractice.js');
+  const { s, m, r, p, actor } = field('force');
+  const owner = m.entities.get('caster');
+  const enemy = actor('foe', 0, 1);
+  owner.shields = 1;
+  const app = { combat: { _byId: new Map([[enemy.id, { place() {} }]]) },
+    character: { position: { fromArray() {} } } };
+  const staged = stageWorldPractice({app,systems:s,_attacker:()=>enemy.id},r,p);
+  assert.equal(owner.shields,1,'terrain setup must respect shields from other families');
+  m.submit({type:'hit',ownerId:enemy.id,teamId:'targets',targetIds:['caster'],
+    element:'fire',damage:0.3,abilityUid:'practice/attack'});
+  m.advance();
+  staged?.dispose();
+  assert.equal(owner.health,owner.maxHealth);
+  assert.equal(owner.shields,0.7,'cleanup must not restore shields spent on impact');
+});

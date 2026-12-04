@@ -162,6 +162,7 @@ export function alliedWindow(systems, windows, target) {
 export function counterPracticeHit(preset, drill = false) {
   if (preset?.practiceHit) return preset.practiceHit;
   const damage = drill ? 0.3 : 0.4;
+  if (preset?.uid === 'mechanics/counter/undertow-reversal') return {element:'motion', damage, tags:['rush']};
   const tag = preset?.meleeReach ? 'melee' : (drill || preset?.store) ? 'projectile' : 'pulse';
   return { element: preset?.antidote ? 'poison' : 'fire', damage, tags: [tag] };
 }

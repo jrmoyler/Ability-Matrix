@@ -1,0 +1,134 @@
+{
+  "key": "desktop",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "device": "Emulated mouse viewport",
+  "browser": "158.0.8127.0",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "inputs": [
+    "Clear",
+    "Cast Continental Uprising",
+    "Select without casting",
+    "Choose Aegis Exemplar",
+    "Arm",
+    "Click arena",
+    "Arm again to release"
+  ],
+  "cast": {
+    "tick": 44,
+    "ridges": [
+      {
+        "id": "mc:21:1",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "ridges": 3
+      }
+    ],
+    "stance": null,
+    "energy": 80.86666666666665,
+    "results": [
+      {
+        "id": "mc:21:1",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "ok": true,
+        "reason": null
+      }
+    ]
+  },
+  "arm": {
+    "tick": 82,
+    "ridges": [
+      {
+        "id": "mc:21:1",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "ridges": 3
+      }
+    ],
+    "stance": "mechanics/stance/aegis-exemplar",
+    "energy": 78.99999999999994,
+    "results": [
+      {
+        "id": "mc:21:1",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "id": "mc:66:2",
+        "uid": "mechanics/stance/aegis-exemplar",
+        "ok": true,
+        "reason": null
+      }
+    ]
+  },
+  "release": {
+    "tick": 91,
+    "ridges": [
+      {
+        "id": "mc:21:1",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "ridges": 3
+      }
+    ],
+    "stance": null,
+    "energy": 77.4999999999999,
+    "results": [
+      {
+        "id": "mc:21:1",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "id": "mc:66:2",
+        "uid": "mechanics/stance/aegis-exemplar",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "id": "mc:90:3",
+        "uid": "mechanics/stance/aegis-exemplar",
+        "ok": true,
+        "reason": null
+      }
+    ]
+  },
+  "familyControls": {
+    "weave": {
+      "count": 23,
+      "reachable": [
+        "Alt+Z · Infernal Circuit",
+        "Kinetic Truss"
+      ]
+    },
+    "stance": {
+      "count": 23,
+      "reachable": [
+        "Alt+X · Aegis Exemplar · 17.0s",
+        "Warframe Overdrive"
+      ]
+    },
+    "counter": {
+      "count": 23,
+      "reachable": [
+        "Alt+C · Shatterpoint Reversal",
+        "Newtonian Judgment"
+      ]
+    },
+    "worldshape": {
+      "count": 23,
+      "reachable": [
+        "Alt+V · Continental Uprising · 11.5s",
+        "Bastion Geometry"
+      ]
+    },
+    "convergence": {
+      "count": 23,
+      "reachable": [
+        "Alt+B · Storm Catalyst",
+        "Kinetic Convergence"
+      ]
+    }
+  }
+}

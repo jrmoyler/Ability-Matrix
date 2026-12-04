@@ -126,3 +126,27 @@ test('both player practice controls supply a reversible hit for every counter', 
     }
   }
 });
+
+test('Feedback interrupts the attacker’s charge while an unrelated hostile still completes its own cast',()=>{
+  const {m,s,hit}=arena('feedback-execution');
+  m.upsertEntity({id:'other',teamId:'red',position:[5,0,0],health:20});
+  const charge=s.command({family:'worldshape',ownerId:'foe',position:[-6,0,-4]});
+  const other=s.command({family:'worldshape',ownerId:'other',position:[6,0,-4]});
+  m.advance();
+  hit({tags:['pulse']});
+  for(let i=0;i<32;i++)m.advance();
+  assert.equal(s.results.find(r=>r.id===charge.id)?.reason,'Interrupted by Feedback Execution');
+  assert.ok(s.results.find(r=>r.id===other.id)?.ok);
+  assert.deepEqual([...s.worldshape.regions.values()].map(r=>r.ownerId),['other']);
+});
+
+test('Undertow diverts a rush perpendicular to contact; an ordinary shot still leaves its water imprint',()=>{
+  for(const tags of [['rush'],['projectile']]){
+    const {m,hit,entity}=arena('undertow-reversal');
+    const before=[...entity('foe').position];
+    hit({tags}); m.advance();
+    assert.equal(entity('foe').position[0],before[0]);
+    assert.equal(entity('foe').position[2]!==before[2],tags.includes('rush'));
+    assert.ok([...m.regions.values()].some(r=>r.element==='water'));
+  }
+});

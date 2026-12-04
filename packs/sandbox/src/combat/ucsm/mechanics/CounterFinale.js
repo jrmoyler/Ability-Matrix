@@ -108,7 +108,18 @@ function shift(s, entity, end, preserveHome = false) {
 }
 
 export function finalReward(p, defender, source, hit, s, direction) {
-  if (!p.counterEffect) return;
+  // Early water and storm returns keep their catalog footprint/splash; a
+  // rushing or charging opponent permits the additional signature response.
+  const waterRush = p.uid === 'mechanics/counter/undertow-reversal' && hit.tags.includes('rush');
+  if (p.uid === 'mechanics/counter/feedback-execution') {
+    const charging = s.pending.filter(c => c.ownerId === source.id);
+    if (charging.length) {
+      s.pending = s.pending.filter(c => c.ownerId !== source.id);
+      for (const cast of charging) s.result(cast, 'Interrupted by Feedback Execution');
+      return { rule: 'feedback', recipient: source.id, interrupted: charging.map(c => c.id) };
+    }
+  }
+  if (!p.counterEffect && !waterRush) return;
   const a = [...defender.position],
     b = [...source.position],
     dx = b[0] - a[0],
@@ -119,7 +130,7 @@ export function finalReward(p, defender, source, hit, s, direction) {
     x = length > 0.001 ? dx / length : direction[0],
     z = length > 0.001 ? dz / length : direction[2];
   const evidence = { rule: p.counterEffect, recipient: source.id, sourceBefore: b, defenderBefore: a };
-  switch (p.counterEffect) {
+  switch (waterRush ? 'motion' : p.counterEffect) {
     case 'gravity':
       // The ground-contact burst is the landing of the captured force. Actors
       // already grounded still receive the heavy status and radial impact.
@@ -239,6 +250,11 @@ export function advanceHeartbeats(s) {
 // Only opt-in practice owns this setup. Live guards always read the actual
 // incoming hit, the manager's real position history and existing constructs.
 export function prepareCounterPractice(s, p, source, defender, eventId) {
+  if (p.uid === 'mechanics/counter/feedback-execution') {
+    // A real, costed hostile wind-up is capable of finishing when the
+    // player misses. A perfect return interrupts only this attacker's charge.
+    s.command({ family: 'worldshape', ownerId: source.id, position: [...source.position] });
+  }
   if (p.counterEffect === 'void') {
     const at = defender.position;
     s.m.submit({

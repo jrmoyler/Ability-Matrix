@@ -40,6 +40,18 @@ export function observe(ctx) {
     return finale ? {payoff:prefix+finale} : undefined;
   }
   let effect='returned '+fmt(ret.damage)+' '+ret.element+' damage';
+  if(p.uid.endsWith('/feedback-execution')){
+    const stopped=cue.data.counterOutcome?.interrupted;
+    if(!stopped?.length || !stopped.every(id=>s.results.some(r=>r.id===id && r.reason==='Interrupted by Feedback Execution')))return;
+    effect+='; interrupted hostile cast '+stopped.join(', ');
+  }
+  if(p.uid.endsWith('/undertow-reversal')){
+    const outcome=cue.data.counterOutcome;
+    if (!outcome) return;
+    const distance=Math.hypot(outcome.sourceAfter[0]-outcome.sourceBefore[0],outcome.sourceAfter[2]-outcome.sourceBefore[2]);
+    if(distance<.2)return;
+    effect+='; rushing attacker diverted '+fmt(distance)+' m sideways';
+  }
   if (p.footprint){
     const imprint=[...m.regions.values()].find(r=>r.sourceUid===p.uid && r.element===p.element);
     if(!imprint) return;
@@ -84,10 +96,10 @@ export async function manual(d){
       const h=app.combat.mechanics,t=h.threats.find(t=>!t.targetAnchorId);
       return t ? t.impact-h.systems.m.tick : null;
     });
-    if(due>=6 && due<=7)break;
-    await d.advance(due>9?due-7:1);
+    if(due>=4 && due<=5)break;
+    await d.advance(due>7?due-5:1);
   }
-  if(!(due>=6&&due<=7))throw Error('Incoming-attack drill never offered a timed contact');
+  if(!(due>=4&&due<=5))throw Error('Incoming-attack drill never offered a timed contact');
   await d.aim(.55,-2.5);
   await d.advance(15);
   await drill(d,false);
