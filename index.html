@@ -397,7 +397,9 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
 <script>
 const $ = (id) => document.getElementById(id);
 const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'mechanics', 'moves'];
-const NEW_PACKS = ['collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion'];
+const NEW_PACKS = ['collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'mechanics'];
+// Everything the Collective added on top of the source packs carries a "new" tag.
+const isNew = (a) => NEW_PACKS.includes(a.pack);
 const KINDS = { ability: 'Abilities', summon: 'Summons', buff: 'Buffs', mechanic: 'Combat mechanics', move: 'Moves', archived: 'Archived' };
 const store = {
   get(k, d) { try { const v = localStorage.getItem('matrix.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -407,7 +409,7 @@ const store = {
 let catalog = null, packs = {}, current = null, livePack = null, ready = false, pending = [];
 let autoOn = false, gauntlet = null, paused = false;
 const tried = new Set(store.get('tried', []));
-const filters = { q: '', kind: new Set(['ability', 'summon', 'buff', 'mechanic']), cast: new Set(), pack: new Set(), element: new Set(), view: store.get('view', 'cards'), group: store.get('group', 'element') };
+const filters = { q: '', kind: new Set(Object.keys(KINDS)), cast: new Set(), pack: new Set(), element: new Set(), view: store.get('view', 'cards'), group: store.get('group', 'element') };
 let advanced = store.get('advanced', false);
 if (!advanced && filters.group === 'pack') filters.group = 'element';
 document.body.classList.toggle('advanced', advanced);
@@ -665,7 +667,7 @@ function render() {
   if (!items.length) { list.innerHTML = `<p class="note">${emptyCopy()}</p>`; return; }
   if (filters.view === 'table') {
     list.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Ability</th><th>Element</th>${advanced ? '<th>Pack</th>' : ''}<th>Aim</th><th>Range m</th><th>Circle m</th><th>CD s</th><th>Tried</th></tr></thead><tbody>${
-      items.map((a) => `<tr data-uid="${a.uid}" style="--a:${a.accent || 'var(--accent)'}"><td><span class="sw" style="background:${a.accent || '#555'}"></span>${a.label}${a.pack === 'codex' ? ' <span class="tag-new">new</span>' : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
+      items.map((a) => `<tr data-uid="${a.uid}" style="--a:${a.accent || 'var(--accent)'}"><td><span class="sw" style="background:${a.accent || '#555'}"></span>${a.label}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
     }</tbody></table></div>`;
   } else {
     // Grouped by element (what it is) or by pack (where it came from).
@@ -683,7 +685,7 @@ function render() {
         link = pk.repo.includes('/') && !pk.repo.includes('new') ? `<a href="https://github.com/${pk.repo}" target="_blank" rel="noopener">${pk.repo.split('/')[1]}</a>` : (g === 'moves' ? `<a>one shared caster</a>` : `<a>${pk.count} new \u00b7 Collective AI</a>`);
       }
       return `<div class="pack-head"><span>${title}</span>${link}</div><div class="cards">${
-        members.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${a.accent || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${a.label}${a.pack === 'codex' ? ' <span class="tag-new">new</span>' : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.kind === 'ability' ? a.cast : a.kind}${advanced && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
+        members.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${a.accent || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${a.label}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.kind === 'ability' ? a.cast : a.kind}${advanced && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
       }</div>`;
     }).join('');
   }
