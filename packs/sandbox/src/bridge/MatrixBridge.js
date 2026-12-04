@@ -58,7 +58,8 @@ export function installMatrixBridge(app, packId = 'sandbox') {
   const flat = new Vector3();
   const target = new Vector3();
   let autoTimer = null;
-  let autoUid = null;
+  let autoSession = null;
+  let castRequest;
   let castCount = 0;
   let initialTimer = null;
 
@@ -104,13 +105,15 @@ export function installMatrixBridge(app, packId = 'sandbox') {
 
   async function select(uid) {
     cancelInitial();
+    castRequest = null;
     return app.select(uid);
   }
 
   async function arm(uid) {
     cancelInitial();
+    castRequest = null;
     await app.select(uid);
-    if (!app.activeAim.isArmed) await app.arm(uid);
+    if (app.slot.uid === uid && !app.activeAim.isArmed) await app.arm(uid);
   }
 
   // Mechanics use the same spellbook but retain their own ground/self input.
@@ -123,26 +126,33 @@ export function installMatrixBridge(app, packId = 'sandbox') {
 
   async function cast(uid, options = {}) {
     cancelInitial();
+    const request = castRequest = Symbol();
     await app.select(uid);
+    const current = () => request === castRequest && app.slot.uid === uid;
+    if (!current()) return false;
     const slot = app.slot;
     const runtime = slot.runtime;
     if (runtime?.isSummon(slot.id)) {
-      await app.arm(uid);
-      post({ matrix: 'cast', uid, summon: true });
-      return true;
+      const fired = await app.arm(uid);
+      post({ matrix: 'cast', uid, summon: true, fired });
+      return fired;
     }
-    for (let i = 0; i < 600 && (app.cooldowns.get(uid) ?? 0) > 0; i++) await wait(50);
     if (app.paused) app.input.emit('action', 'togglePause');
+    for (let i = 0; i < 600 && current() && (app.cooldowns.get(uid) ?? 0) > 0; i++) await wait(50);
+    if (!current()) return false;
     const config = (runtime ? runtime.settings : settings)[slot.id] ?? {};
-    if (!app.activeAim.isArmed) await app.arm(uid);
+    if (!app.activeAim.isArmed && !(await app.arm(uid))) return false;
     const aim = app.activeAim;
     await frame();
+    if (!current()) return false;
     const point = aimPoint(config, aim, options.fraction ?? 0.7);
     aim.point(new Vector2(point.x, point.y));
     await frame();
     await frame();
+    if (!current()) return false;
     aim.point(new Vector2(point.x, point.y));
     await frame();
+    if (!current()) return false;
     const fired = aim.confirm();
     if (fired) castCount += 1;
     post({ matrix: 'cast', uid, fired, count: castCount });
@@ -153,21 +163,23 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     cancelInitial();
     clearTimeout(autoTimer);
     autoTimer = null;
-    autoUid = null;
+    autoSession = null;
+    castRequest = null;
   }
 
   function auto(uid, seconds = 4) {
     cancelInitial();
     stopAuto();
-    autoUid = uid;
+    const session = autoSession = Symbol();
     const loop = async () => {
-      if (autoUid !== uid) return;
+      if (autoSession !== session) return;
       try {
         await cast(uid);
       } catch (error) {
         post({ matrix: 'error', message: String(error?.message ?? error) });
       }
       const b = await block(uid);
+      if (autoSession !== session) return;
       const cooldown = b.settings[b.id]?.cooldown ?? 0;
       autoTimer = setTimeout(loop, Math.max(seconds, cooldown) * 1000);
     };
@@ -275,8 +287,7 @@ export function installMatrixBridge(app, packId = 'sandbox') {
           api.action(data.action, data.slot);
           break;
         case 'runAction':
-          await api.runAction(data.packId, data.action);
-          post({ matrix: 'cast', uid: `${data.packId}/${data.action}`, fired: true });
+          post({ matrix: 'cast', uid: `${data.packId}/${data.action}`, fired: await api.runAction(data.packId, data.action) });
           break;
         case 'move':
           api.move(data.name);

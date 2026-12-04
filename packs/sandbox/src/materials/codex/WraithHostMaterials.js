@@ -379,7 +379,7 @@ const WRAITH_FRAGMENT = /* glsl */ `
     float eyeHalo = exp(-dot(e, e) / (es * es * 9.0)) * front * 0.25;
 
     float darkFace = 1.0 - face * uFaceDark;
-    vec3 color = uColorBody * haze * darkFace
+    vec3 color = uColorBody * haze * darkFace * (0.66 + 0.34 * cos(bearing * 6.0 + v * 3.7 + wisp))
                + uColorRim * fres * uRimGlow * darkFace * (0.7 + 0.3 * wisp)
                + uColorEye * (eye * uEyeGlow + eyeHalo * uEyeGlow)
                + uColorFray * fray * 3.0;
@@ -505,7 +505,7 @@ const WAIL_FRAGMENT = /* glsl */ `
     float n = snoise(vec3(vUv2 * 3.0, uTime * 1.5 + uSeed));
     vec2 dir = normalize(vUv2 + 1e-5);
     vec2 offset = dir * (0.8 + 0.2 * n);
-    float mask = smoothstep(1.0, 0.6, r) * smoothstep(0.0, 0.15, r);
+    float mask = (1.0 - smoothstep(0.6, 1.0, r)) * smoothstep(0.0, 0.15, r);
     float strength = uStrength * uShaderIntensity * wave * mask;
     if (strength < 0.002) discard;
     gl_FragColor = vec4(offset * 0.5 + 0.5, strength, mask);

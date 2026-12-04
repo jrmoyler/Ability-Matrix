@@ -69,9 +69,9 @@ export const CONFIG = Object.freeze({
     /* ================================================================ */
     /* 1 · THE THUNDERHEAD                                               */
     /* ================================================================ */
-    cloudHeight: 3.0, // metres above the host's feet (the belly hangs well over a 1.8 m body)
+    cloudHeight: 2.64, // metres above the host's feet (the belly hangs well over a 1.8 m body)
     cloudSize: 1.5, // minimum scale of the cluster (≈ 2.9 m across at 1)
-    cloudZoneSpan: 1.4, // cloud width × the attach circle's diameter (≈ 7 m over the 2.5 m circle); 0 = use size only
+    cloudZoneSpan: 1.19, // cloud width × the attach circle's diameter (≈ 7 m over the 2.5 m circle); 0 = use size only
     cloudFlatten: 0.72, // vertical squash
     cloudBillow: 0.12, // metres of fine billow on every lobe
     cloudBillowScale: 1.6, // billow noise frequency
@@ -85,10 +85,10 @@ export const CONFIG = Object.freeze({
     cloudSwell: 0.14, // the cloud grows by this share as it feeds, across the ride
     cloudSurge: 0.06, // lobes heave out on every bolt (× bolt power)
     cloudShade: 0.62, // overall body brightness before lightning (low = a black storm)
-    cloudSkyFill: 0.15, // sky catching the lobe tops
-    cloudFlashWash: 0.03, // how much a flash lights the dense faces (the gaps always light)
-    cloudCrownLight: 0.2, // how far the sun-facing upper lobes reach the crown tint
-    cloudLining: 0.7, // the thin silver lining on the lobes' edges
+    cloudSkyFill: 0.34, // sky catching the lobe tops
+    cloudFlashWash: 0.08, // how much a flash lights the dense faces (the gaps always light)
+    cloudCrownLight: 0.56, // how far the sun-facing upper lobes reach the crown tint
+    cloudLining: 1.17, // the thin silver lining on the lobes' edges
     cloudEmber: 0.3, // violet smoulder in the crevices between flashes
     cloudEdge: 1.6, // how deep the silhouette is torn into wisps
     cloudFollow: 6, // how tightly it trails its host (1/s)
@@ -98,9 +98,9 @@ export const CONFIG = Object.freeze({
     softFade: 0.5, // metres of soft intersection with the scene
     flashGlow: 1.7, // brightness of lightning inside the cloud
     idleFlash: 1.6, // ambient sheet-lightning flickers per second
-    colorCloudDark: '#020208', // deep: the belly
-    colorCloudMid: '#1d2145', // body (slate indigo)
-    colorCloudLit: '#6a73b4', // tint: the sun-lit crown
+    colorCloudDark: '#101526', // deep: the belly
+    colorCloudMid: '#3f4b70', // body (slate indigo)
+    colorCloudLit: '#92a5c1', // tint: the sun-lit crown
     colorCloudFlash: '#c9c4ff', // core: lightning inside it
 
     /* ================================================================ */
@@ -200,7 +200,7 @@ export const CONFIG = Object.freeze({
     /* 8 · GROUND & DISTORTION                                           */
     /* ================================================================ */
     shadowRadius: 1.8, // metres (× cloud size)
-    shadowOpacity: 0.85,
+    shadowOpacity: 0.64,
     crackleGlow: 0.5, // the net of charge crawling over the pool (idle; floods on a strike)
     crackleScale: 1.3, // cells per metre of that net
     scorchDarken: 0.8, // the charred centre under the host, grown as it feeds

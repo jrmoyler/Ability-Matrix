@@ -558,7 +558,7 @@ export class KatabaticSheetAbility extends Ability {
   _spray() {
     const c = settings[ID];
     const g = settings.global;
-    const n = Math.round(c.spraySnow * g.particleCount * g.explosionIntensity);
+    const n = Math.round(c.spraySnow * 0.56 * g.particleCount * g.explosionIntensity);
     const L = this.length;
     for (let i = 0; i < n; i++) {
       const out = i % 2 === 0 ? -1 : 1;
@@ -585,8 +585,8 @@ export class KatabaticSheetAbility extends Ability {
     };
     sync(this.dust, c.colorDustA, c.colorDustB, c.colorDustC, c.colorDustD, c.dustSize, 1, 0.4);
     this.dust.uniforms.uOpacity.value = c.dustOpacity * g.opacity;
-    sync(this.streaks, c.colorStreakA, c.colorStreakB, c.colorStreakC, c.colorStreakD, c.streakSize, 2 * g.glow, 0);
-    this.streaks.uniforms.uStretch.value = c.streakStretch;
+    sync(this.streaks, c.colorStreakA, c.colorStreakB, c.colorStreakC, c.colorStreakD, c.streakSize, 0.84 * g.glow, 0);
+    this.streaks.uniforms.uStretch.value = c.streakStretch * 0.56;
     sync(this.motes, c.colorMoteA, c.colorMoteB, c.colorMoteC, c.colorMoteD, c.moteSize, 1.6 * g.glow, 0.5);
     this.motes.uniforms.uOpacity.value = 0.9 * g.opacity;
     sync(this.chips, c.colorChipA, c.colorChipB, c.colorChipC, c.colorChipD, c.chipSize, 1, -9);

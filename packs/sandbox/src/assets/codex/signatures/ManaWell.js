@@ -50,6 +50,8 @@ export function createSignature() {
         cast.u * cast.length
       );
       p.rotation.y = cast.age * 1.7;
+      p.rotation.z = 0.22 * Math.sin(cast.age * 2.4);
+      p.scale.x = p.scale.z = 1.24;
       p.scale.y = 0.68 + 0.55 * clamp(t * 4);
     }
   );
@@ -87,7 +89,7 @@ export function createSignature() {
     (p, i, n, cast, s) => {
       const t = sinceImpact(cast),
         a = (tau * i) / n + cast.u * 0.45;
-      polar(p, a, s.radius * (0.39 - 0.16 * cast.u + 0.14 * clamp(t * 2)), 0.09, cast);
+      polar(p, a, s.radius * (0.43 - 0.15 * cast.u + 0.18 * clamp(t * 2)), 0.09, cast);
       p.rotation.y += Math.PI / 2;
       p.rotation.z = -0.4 + 0.61 * clamp(t * 3);
     }

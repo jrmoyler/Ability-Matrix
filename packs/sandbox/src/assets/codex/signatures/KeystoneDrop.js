@@ -71,7 +71,9 @@ export function createSignature() {
         a = (tau * i) / n;
       polar(p, a, s.radius * (0.65 - 0.27 * drop), 0.48 + (1 - drop * drop) * 1.32, cast);
       p.rotation.x = -0.17 - 0.34 * drop;
-      p.rotation.z = 0.13 * Math.cos(i) * (1 - drop);
+      p.rotation.z = 0.26 * Math.cos(i) * (1 - drop);
+      const settle = Math.max(0, t - 0.31 - i * 0.026);
+      p.position.y += 0.12 * Math.sin(settle * 21) * Math.exp(-8 * settle);
     }
   );
   const key = chased(
@@ -119,7 +121,7 @@ export function createSignature() {
         drop = clamp((t - 0.22) * 3.5);
       p.position.set(0, 0.75 + 1.76 * (1 - drop * drop), cast.u * cast.length);
       p.rotation.y = 0.34 + cast.u * 0.32;
-      p.scale.setScalar(1.13);
+      p.scale.set(1.18, 1.34, 1.18);
     }
   );
   const spalls = chased(

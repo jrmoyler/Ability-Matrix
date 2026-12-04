@@ -1,0 +1,3657 @@
+[
+  {
+    "uid": "linear/ice",
+    "label": "Frost Lance",
+    "ok": true,
+    "sheet": "linear-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear/thunder",
+    "label": "Storm Lance",
+    "ok": true,
+    "sheet": "linear-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear/meteor",
+    "label": "Cinder Fall",
+    "ok": true,
+    "sheet": "linear-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear/beam",
+    "label": "Nova Beam",
+    "ok": true,
+    "sheet": "linear-01.jpg",
+    "row": 4,
+    "frames": [
+      6,
+      18,
+      34,
+      52
+    ]
+  },
+  {
+    "uid": "linear/snare",
+    "label": "Voltaic Snare",
+    "ok": true,
+    "sheet": "linear-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear/glacier",
+    "label": "Glacial Crown",
+    "ok": true,
+    "sheet": "linear-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/pyre",
+    "label": "Pyre Crown",
+    "ok": true,
+    "sheet": "linear-ext-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/kraken",
+    "label": "Kraken Crown",
+    "ok": true,
+    "sheet": "linear-ext-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/electrical",
+    "label": "Electrical Sphere",
+    "ok": true,
+    "sheet": "linear-ext-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/earth",
+    "label": "Earthen Spire",
+    "ok": true,
+    "sheet": "linear-ext-01.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/portal",
+    "label": "Verdant Gate",
+    "ok": true,
+    "sheet": "linear-ext-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-ext/aether",
+    "label": "Tidewrought Ring",
+    "ok": true,
+    "sheet": "linear-ext-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-ext/firePortal",
+    "label": "Fire Portal",
+    "ok": true,
+    "sheet": "linear-ext-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/boost",
+    "label": "Electric Boost",
+    "ok": true,
+    "sheet": "linear-ext-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/magic",
+    "label": "Magic Boost",
+    "ok": true,
+    "sheet": "linear-ext-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-ext/fire",
+    "label": "Fire Boost",
+    "ok": true,
+    "sheet": "linear-ext-02.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "linear-extended/ward",
+    "label": "Volcanic Ward",
+    "ok": true,
+    "sheet": "linear-extended-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/acid",
+    "label": "Caustic Bloom",
+    "ok": true,
+    "sheet": "linear-extended-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/growth",
+    "label": "Arborist's Growth",
+    "ok": true,
+    "sheet": "linear-extended-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/cyber",
+    "label": "Cyber Serpent",
+    "ok": true,
+    "sheet": "linear-extended-01.jpg",
+    "row": 4,
+    "frames": [
+      2,
+      5,
+      10,
+      19
+    ]
+  },
+  {
+    "uid": "linear-extended/venom",
+    "label": "Venom Surge",
+    "ok": true,
+    "sheet": "linear-extended-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/quake",
+    "label": "Monolith Rift",
+    "ok": true,
+    "sheet": "linear-extended-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/ink",
+    "label": "Sumi Tide",
+    "ok": true,
+    "sheet": "linear-extended-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/astral",
+    "label": "Astral Void Blast",
+    "ok": true,
+    "sheet": "linear-extended-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/cascade",
+    "label": "Baleful Cascade",
+    "ok": true,
+    "sheet": "linear-extended-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "linear-extended/rend",
+    "label": "Celestial Rend",
+    "ok": true,
+    "sheet": "linear-extended-02.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/flux",
+    "label": "Shimmering Flux",
+    "ok": true,
+    "sheet": "handcast-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/voidslash",
+    "label": "Void Slash",
+    "ok": true,
+    "sheet": "handcast-01.jpg",
+    "row": 2,
+    "frames": [
+      2,
+      5,
+      10,
+      19
+    ]
+  },
+  {
+    "uid": "handcast/glacial",
+    "label": "Glacial Shard Storm",
+    "ok": true,
+    "sheet": "handcast-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/shard",
+    "label": "Corrupted Shard",
+    "ok": true,
+    "sheet": "handcast-01.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/frost",
+    "label": "Glacial Prison",
+    "ok": true,
+    "sheet": "handcast-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/toxic",
+    "label": "Toxic Shield",
+    "ok": true,
+    "sheet": "handcast-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/phoenix",
+    "label": "Serpent Tide Field",
+    "ok": true,
+    "sheet": "handcast-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/monowheel",
+    "label": "Monowheel Bot",
+    "ok": true,
+    "sheet": "handcast-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "handcast/drone",
+    "label": "Sentinel Drone",
+    "ok": true,
+    "sheet": "handcast-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/shark",
+    "label": "Abyssal Maw",
+    "ok": true,
+    "sheet": "casting-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/chains",
+    "label": "Chains of Penance",
+    "ok": true,
+    "sheet": "casting-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/dragon",
+    "label": "Dragonfire Circle",
+    "ok": true,
+    "sheet": "casting-01.jpg",
+    "row": 3,
+    "frames": [
+      14,
+      76,
+      108,
+      138
+    ]
+  },
+  {
+    "uid": "casting/gyro",
+    "label": "Stormheart Gyroscope",
+    "ok": true,
+    "sheet": "casting-01.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/amethyst",
+    "label": "Amethyst Verdict",
+    "ok": true,
+    "sheet": "casting-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/tome",
+    "label": "Astral Tome",
+    "ok": true,
+    "sheet": "casting-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/reliquary",
+    "label": "Wildroot Reliquary",
+    "ok": true,
+    "sheet": "casting-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/lance",
+    "label": "Starbreaker Lance",
+    "ok": true,
+    "sheet": "casting-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "casting/wolf",
+    "label": "Astral Fang",
+    "ok": true,
+    "sheet": "casting-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "vfx-shots/prism",
+    "label": "Prism Cathedral",
+    "ok": true,
+    "sheet": "vfx-shots-01.jpg",
+    "row": 1,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/mercury",
+    "label": "Mercury Hydra",
+    "ok": true,
+    "sheet": "vfx-shots-01.jpg",
+    "row": 2,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/solar",
+    "label": "Solar Lotus",
+    "ok": true,
+    "sheet": "vfx-shots-01.jpg",
+    "row": 3,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/chrono",
+    "label": "Chrono Fracture",
+    "ok": true,
+    "sheet": "vfx-shots-01.jpg",
+    "row": 4,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/aurora",
+    "label": "Aurora Leviathan",
+    "ok": true,
+    "sheet": "vfx-shots-01.jpg",
+    "row": 5,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/djinn",
+    "label": "Sand Djinn",
+    "ok": true,
+    "sheet": "vfx-shots-02.jpg",
+    "row": 1,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/cryo",
+    "label": "Cryo Dendrite Nova",
+    "ok": true,
+    "sheet": "vfx-shots-02.jpg",
+    "row": 2,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/spore",
+    "label": "Abyssal Spore Bloom",
+    "ok": true,
+    "sheet": "vfx-shots-02.jpg",
+    "row": 3,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/orbital",
+    "label": "Orbital Lance",
+    "ok": true,
+    "sheet": "vfx-shots-02.jpg",
+    "row": 4,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots/banshee",
+    "label": "Banshee Requiem",
+    "ok": true,
+    "sheet": "vfx-shots-02.jpg",
+    "row": 5,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/ink",
+    "label": "Ink Kraken",
+    "ok": true,
+    "sheet": "vfx-shots-2-01.jpg",
+    "row": 1,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/horizon",
+    "label": "Event Horizon",
+    "ok": true,
+    "sheet": "vfx-shots-2-01.jpg",
+    "row": 2,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/tempest",
+    "label": "Tempest Crown",
+    "ok": true,
+    "sheet": "vfx-shots-2-01.jpg",
+    "row": 3,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/paper",
+    "label": "Paper Dragon",
+    "ok": true,
+    "sheet": "vfx-shots-2-01.jpg",
+    "row": 4,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/blades",
+    "label": "Thousand Blades",
+    "ok": true,
+    "sheet": "vfx-shots-2-01.jpg",
+    "row": 5,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/eclipse",
+    "label": "Blood Eclipse",
+    "ok": true,
+    "sheet": "vfx-shots-2-02.jpg",
+    "row": 1,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/glitch",
+    "label": "Glitch Cascade",
+    "ok": true,
+    "sheet": "vfx-shots-2-02.jpg",
+    "row": 2,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/sakura",
+    "label": "Sakura Tempest",
+    "ok": true,
+    "sheet": "vfx-shots-2-02.jpg",
+    "row": 3,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/starfall",
+    "label": "Starfall Barrage",
+    "ok": true,
+    "sheet": "vfx-shots-2-02.jpg",
+    "row": 4,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "vfx-shots-2/maelstrom",
+    "label": "Maelstrom Tide",
+    "ok": true,
+    "sheet": "vfx-shots-2-02.jpg",
+    "row": 5,
+    "frames": [
+      18,
+      60,
+      98,
+      142
+    ]
+  },
+  {
+    "uid": "collective/tempest",
+    "label": "Tempest Spiral",
+    "ok": true,
+    "sheet": "collective-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/dune",
+    "label": "Dune Scourge",
+    "ok": true,
+    "sheet": "collective-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/prism",
+    "label": "Sunfall Prism",
+    "ok": true,
+    "sheet": "collective-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/chain",
+    "label": "Chain Arc",
+    "ok": true,
+    "sheet": "collective-01.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/graviton",
+    "label": "Graviton Collapse",
+    "ok": true,
+    "sheet": "collective-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/blink",
+    "label": "Blink Step",
+    "ok": true,
+    "sheet": "collective-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/sonic",
+    "label": "Resonance Pulse",
+    "ok": true,
+    "sheet": "collective-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/crimson",
+    "label": "Crimson Rite",
+    "ok": true,
+    "sheet": "collective-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/swarm",
+    "label": "Meteor Swarm",
+    "ok": true,
+    "sheet": "collective-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/aegis",
+    "label": "Aegis Bulwark",
+    "ok": true,
+    "sheet": "collective-02.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/spore",
+    "label": "Spore Bloom",
+    "ok": true,
+    "sheet": "collective-03.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "collective/chrono",
+    "label": "Chrono Fracture",
+    "ok": true,
+    "sheet": "collective-03.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      60,
+      108
+    ]
+  },
+  {
+    "uid": "matrix-new/gale",
+    "label": "Gale Sever",
+    "ok": true,
+    "sheet": "matrix-new-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/emberveil",
+    "label": "Emberveil Lattice",
+    "ok": true,
+    "sheet": "matrix-new-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/umbra",
+    "label": "Umbra Grasp",
+    "ok": true,
+    "sheet": "matrix-new-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/geode",
+    "label": "Geode Eruption",
+    "ok": true,
+    "sheet": "matrix-new-01.jpg",
+    "row": 4,
+    "frames": [
+      16,
+      44,
+      85,
+      103
+    ]
+  },
+  {
+    "uid": "matrix-new/aetherblade",
+    "label": "Aetherblade Cascade",
+    "ok": true,
+    "sheet": "matrix-new-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/mirage",
+    "label": "Mirage Construct",
+    "ok": true,
+    "sheet": "matrix-new-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/bloodroot",
+    "label": "Bloodroot Thorns",
+    "ok": true,
+    "sheet": "matrix-new-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/ionstorm",
+    "label": "Ion Storm Pillar",
+    "ok": true,
+    "sheet": "matrix-new-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/obsidianwall",
+    "label": "Obsidian Wall",
+    "ok": true,
+    "sheet": "matrix-new-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/starfall",
+    "label": "Starfall Rite",
+    "ok": true,
+    "sheet": "matrix-new-02.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/voidstep",
+    "label": "Voidstep Rift",
+    "ok": true,
+    "sheet": "matrix-new-03.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-new/crystallineheart",
+    "label": "Crystalline Heart",
+    "ok": true,
+    "sheet": "matrix-new-03.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/relay",
+    "label": "Arc Relay",
+    "ok": true,
+    "sheet": "atlas-01.jpg",
+    "row": 1,
+    "frames": [
+      12,
+      36,
+      50,
+      72
+    ]
+  },
+  {
+    "uid": "atlas/recall",
+    "label": "Chrono Recall",
+    "ok": true,
+    "sheet": "atlas-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/parallax",
+    "label": "Parallax Blink",
+    "ok": true,
+    "sheet": "atlas-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/sanctuary",
+    "label": "Dawn Sanctuary",
+    "ok": true,
+    "sheet": "atlas-01.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/polarity",
+    "label": "Polarity Garden",
+    "ok": true,
+    "sheet": "atlas-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/echoes",
+    "label": "Hall of Echoes",
+    "ok": true,
+    "sheet": "atlas-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/chakram",
+    "label": "Vector Chakram",
+    "ok": true,
+    "sheet": "atlas-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/reversal",
+    "label": "Aegis Reversal",
+    "ok": true,
+    "sheet": "atlas-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/stillpoint",
+    "label": "Stillpoint",
+    "ok": true,
+    "sheet": "atlas-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "atlas/refractor",
+    "label": "Prism Refractor",
+    "ok": true,
+    "sheet": "atlas-02.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/solarlash",
+    "label": "Solar Lash",
+    "ok": true,
+    "sheet": "codex-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/permafrost",
+    "label": "Permafrost Bloom",
+    "ok": true,
+    "sheet": "codex-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/avalanche",
+    "label": "Avalanche Wake",
+    "ok": true,
+    "sheet": "codex-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/maelstrom",
+    "label": "Maelstrom Vortex",
+    "ok": true,
+    "sheet": "codex-01.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/riptide",
+    "label": "Riptide Lash",
+    "ok": true,
+    "sheet": "codex-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/zephyr",
+    "label": "Zephyr Shuriken",
+    "ok": true,
+    "sheet": "codex-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/downburst",
+    "label": "Downburst",
+    "ok": true,
+    "sheet": "codex-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/pollen",
+    "label": "Pollen Nova",
+    "ok": true,
+    "sheet": "codex-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/seedstorm",
+    "label": "Seedstorm Volley",
+    "ok": true,
+    "sheet": "codex-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/plague",
+    "label": "Plague Swarm",
+    "ok": true,
+    "sheet": "codex-02.jpg",
+    "row": 5,
+    "frames": [
+      18,
+      66,
+      114
+    ]
+  },
+  {
+    "uid": "codex/miasma",
+    "label": "Miasma Spit",
+    "ok": true,
+    "sheet": "codex-03.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/nebula",
+    "label": "Nebula Collapse",
+    "ok": true,
+    "sheet": "codex-03.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/nightfall",
+    "label": "Nightfall Scythe",
+    "ok": true,
+    "sheet": "codex-03.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/wraiths",
+    "label": "Wraith Host",
+    "ok": true,
+    "sheet": "codex-03.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/sanguine",
+    "label": "Sanguine Tide",
+    "ok": true,
+    "sheet": "codex-03.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/glyphs",
+    "label": "Glyph Barrage",
+    "ok": true,
+    "sheet": "codex-04.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/hourglass",
+    "label": "Hourglass Sunder",
+    "ok": true,
+    "sheet": "codex-04.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/basalt",
+    "label": "Basalt Columns",
+    "ok": true,
+    "sheet": "codex-04.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/seraph",
+    "label": "Seraphic Descent",
+    "ok": true,
+    "sheet": "codex-04.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/balllightning",
+    "label": "Ball Lightning",
+    "ok": true,
+    "sheet": "codex-04.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/railgun",
+    "label": "Railgun Lance",
+    "ok": true,
+    "sheet": "codex-05.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/orbital",
+    "label": "Orbital Strike",
+    "ok": true,
+    "sheet": "codex-05.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/hoarfrost",
+    "label": "Hoarfrost Mirror",
+    "ok": true,
+    "sheet": "codex-05.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/rimehalo",
+    "label": "Rime Halo",
+    "ok": true,
+    "sheet": "codex-05.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/whiteout",
+    "label": "Whiteout Needle",
+    "ok": true,
+    "sheet": "codex-05.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/calving",
+    "label": "Glacier Calving",
+    "ok": true,
+    "sheet": "codex-06.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/fulgur",
+    "label": "Fulgur Cage",
+    "ok": true,
+    "sheet": "codex-06.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/brine",
+    "label": "Brine Geyser",
+    "ok": true,
+    "sheet": "codex-06.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/glasstide",
+    "label": "Glass Tide",
+    "ok": true,
+    "sheet": "codex-06.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/undertow",
+    "label": "Undertow Chains",
+    "ok": true,
+    "sheet": "codex-06.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/pearltempest",
+    "label": "Pearl Tempest",
+    "ok": true,
+    "sheet": "codex-07.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/faultchoir",
+    "label": "Fault Choir",
+    "ok": true,
+    "sheet": "codex-07.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/quartzspire",
+    "label": "Quartz Spire",
+    "ok": true,
+    "sheet": "codex-07.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/sirennote",
+    "label": "Siren Note",
+    "ok": true,
+    "sheet": "codex-07.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/vortexbell",
+    "label": "Vortex Bell",
+    "ok": true,
+    "sheet": "codex-07.jpg",
+    "row": 5,
+    "frames": [
+      15,
+      30,
+      56
+    ]
+  },
+  {
+    "uid": "codex/shearwall",
+    "label": "Shear Wall",
+    "ok": true,
+    "sheet": "codex-08.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/dustmarch",
+    "label": "Dust Devil March",
+    "ok": true,
+    "sheet": "codex-08.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/harmonic",
+    "label": "Harmonic Reed",
+    "ok": true,
+    "sheet": "codex-08.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/briar",
+    "label": "Briar Cathedral",
+    "ok": true,
+    "sheet": "codex-08.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/mycelium",
+    "label": "Mycelium Wake",
+    "ok": true,
+    "sheet": "codex-08.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/thornvolley",
+    "label": "Thorn Volley",
+    "ok": true,
+    "sheet": "codex-09.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/bloomcrown",
+    "label": "Bloom Crown",
+    "ok": true,
+    "sheet": "codex-09.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/acidchoir",
+    "label": "Acid Choir",
+    "ok": true,
+    "sheet": "codex-09.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/bilelance",
+    "label": "Bile Lance",
+    "ok": true,
+    "sheet": "codex-09.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/sporecoffin",
+    "label": "Spore Coffin",
+    "ok": true,
+    "sheet": "codex-09.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/noxioushalo",
+    "label": "Noxious Halo",
+    "ok": true,
+    "sheet": "codex-10.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/vitriol",
+    "label": "Vitriol Rain",
+    "ok": true,
+    "sheet": "codex-10.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/haloguillotine",
+    "label": "Halo Guillotine",
+    "ok": true,
+    "sheet": "codex-10.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/reliquarydawn",
+    "label": "Reliquary Dawn",
+    "ok": true,
+    "sheet": "codex-10.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/horizon",
+    "label": "Event Horizon",
+    "ok": true,
+    "sheet": "codex-10.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/pulsar",
+    "label": "Pulsar Lash",
+    "ok": true,
+    "sheet": "codex-11.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/darkwell",
+    "label": "Dark Matter Well",
+    "ok": true,
+    "sheet": "codex-11.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/cometharpoon",
+    "label": "Comet Harpoon",
+    "ok": true,
+    "sheet": "codex-11.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/orbitlock",
+    "label": "Orbit Lock",
+    "ok": true,
+    "sheet": "codex-11.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/umbral",
+    "label": "Umbral Guillotine",
+    "ok": true,
+    "sheet": "codex-11.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/voidbloom",
+    "label": "Void Bloom",
+    "ok": true,
+    "sheet": "codex-12.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/shadepuppet",
+    "label": "Shade Puppets",
+    "ok": true,
+    "sheet": "codex-12.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/eclipseneedle",
+    "label": "Eclipse Needle",
+    "ok": true,
+    "sheet": "codex-12.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/hemorrhage",
+    "label": "Hemorrhage Ring",
+    "ok": true,
+    "sheet": "codex-12.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/clotarmor",
+    "label": "Clot Armor",
+    "ok": true,
+    "sheet": "codex-12.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/arterial",
+    "label": "Arterial Whip",
+    "ok": true,
+    "sheet": "codex-13.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/baptism",
+    "label": "Crimson Baptism",
+    "ok": true,
+    "sheet": "codex-13.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/heartstake",
+    "label": "Heartstake",
+    "ok": true,
+    "sheet": "codex-13.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/veinlattice",
+    "label": "Vein Lattice",
+    "ok": true,
+    "sheet": "codex-13.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/sigilgate",
+    "label": "Sigil Gate",
+    "ok": true,
+    "sheet": "codex-13.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/prismlie",
+    "label": "Prism Lie",
+    "ok": true,
+    "sheet": "codex-14.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/runemeteor",
+    "label": "Rune Meteor",
+    "ok": true,
+    "sheet": "codex-14.jpg",
+    "row": 2,
+    "frames": [
+      18,
+      66,
+      114
+    ]
+  },
+  {
+    "uid": "codex/mindlattice",
+    "label": "Mind Lattice",
+    "ok": true,
+    "sheet": "codex-14.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/secondself",
+    "label": "Second Self",
+    "ok": true,
+    "sheet": "codex-14.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/rewindsnare",
+    "label": "Rewind Snare",
+    "ok": true,
+    "sheet": "codex-14.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/pendulum",
+    "label": "Pendulum Cleaver",
+    "ok": true,
+    "sheet": "codex-15.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/stasisbell",
+    "label": "Stasis Bell",
+    "ok": true,
+    "sheet": "codex-15.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/scarp",
+    "label": "Scarp Break",
+    "ok": true,
+    "sheet": "codex-15.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/sinter",
+    "label": "Sinter Plate",
+    "ok": true,
+    "sheet": "codex-15.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/loess",
+    "label": "Loess Curtain",
+    "ok": true,
+    "sheet": "codex-15.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/keystone",
+    "label": "Keystone Drop",
+    "ok": true,
+    "sheet": "codex-16.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/prismfault",
+    "label": "Prism Fault",
+    "ok": true,
+    "sheet": "codex-16.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/geodecage",
+    "label": "Geode Cage",
+    "ok": true,
+    "sheet": "codex-16.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/shardchoir",
+    "label": "Shard Choir",
+    "ok": true,
+    "sheet": "codex-16.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/lensewell",
+    "label": "Lens Well",
+    "ok": true,
+    "sheet": "codex-16.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/facetvolley",
+    "label": "Facet Volley",
+    "ok": true,
+    "sheet": "codex-17.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/needleglass",
+    "label": "Needle Glass",
+    "ok": true,
+    "sheet": "codex-17.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/katabatic",
+    "label": "Katabatic Sheet",
+    "ok": true,
+    "sheet": "codex-17.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/rotor",
+    "label": "Rotor Stack",
+    "ok": true,
+    "sheet": "codex-17.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/venturi",
+    "label": "Venturi Gate",
+    "ok": true,
+    "sheet": "codex-17.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/crosscut",
+    "label": "Crosscut Gust",
+    "ok": true,
+    "sheet": "codex-18.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/subtone",
+    "label": "Subtone Lance",
+    "ok": true,
+    "sheet": "codex-18.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/clangor",
+    "label": "Clangor Cage",
+    "ok": true,
+    "sheet": "codex-18.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/overtone",
+    "label": "Overtone Halo",
+    "ok": true,
+    "sheet": "codex-18.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/whisperwell",
+    "label": "Whisper Well",
+    "ok": true,
+    "sheet": "codex-18.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/cadence",
+    "label": "Cadence Volley",
+    "ok": true,
+    "sheet": "codex-19.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/glissando",
+    "label": "Glissando Sweep",
+    "ok": true,
+    "sheet": "codex-19.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/caustic",
+    "label": "Caustic Lance",
+    "ok": true,
+    "sheet": "codex-19.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/aureole",
+    "label": "Aureole Ring",
+    "ok": true,
+    "sheet": "codex-19.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/photonwell",
+    "label": "Photon Well",
+    "ok": true,
+    "sheet": "codex-19.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/filament",
+    "label": "Filament Volley",
+    "ok": true,
+    "sheet": "codex-20.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/noonblade",
+    "label": "Noon Blade",
+    "ok": true,
+    "sheet": "codex-20.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/latticeflare",
+    "label": "Lattice Flare",
+    "ok": true,
+    "sheet": "codex-20.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/censers",
+    "label": "Censer March",
+    "ok": true,
+    "sheet": "codex-20.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/reliclash",
+    "label": "Relic Lash",
+    "ok": true,
+    "sheet": "codex-20.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/vowcage",
+    "label": "Vow Cage",
+    "ok": true,
+    "sheet": "codex-21.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/hymnwell",
+    "label": "Hymn Well",
+    "ok": true,
+    "sheet": "codex-21.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/redshift",
+    "label": "Redshift Lance",
+    "ok": true,
+    "sheet": "codex-21.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/magnetar",
+    "label": "Magnetar Volley",
+    "ok": true,
+    "sheet": "codex-21.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/zodiac",
+    "label": "Zodiac Halo",
+    "ok": true,
+    "sheet": "codex-21.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/quarkspire",
+    "label": "Quark Spire",
+    "ok": true,
+    "sheet": "codex-22.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/slingwell",
+    "label": "Sling Well",
+    "ok": true,
+    "sheet": "codex-22.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/tidebar",
+    "label": "Tide Bars",
+    "ok": true,
+    "sheet": "codex-22.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/perigee",
+    "label": "Perigee Halo",
+    "ok": true,
+    "sheet": "codex-22.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/masslance",
+    "label": "Mass Lance",
+    "ok": true,
+    "sheet": "codex-22.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/shearorbit",
+    "label": "Shear Orbit",
+    "ok": true,
+    "sheet": "codex-23.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/plumbswing",
+    "label": "Plumb Swing",
+    "ok": true,
+    "sheet": "codex-23.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/penumbra",
+    "label": "Penumbra Sheet",
+    "ok": true,
+    "sheet": "codex-23.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/duskspire",
+    "label": "Dusk Spire",
+    "ok": true,
+    "sheet": "codex-23.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/mournhalo",
+    "label": "Mourn Halo",
+    "ok": true,
+    "sheet": "codex-23.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/nullwell",
+    "label": "Null Well",
+    "ok": true,
+    "sheet": "codex-24.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/eventcage",
+    "label": "Event Cage",
+    "ok": true,
+    "sheet": "codex-24.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/absence",
+    "label": "Absence Lance",
+    "ok": true,
+    "sheet": "codex-24.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/hollowvolley",
+    "label": "Hollow Volley",
+    "ok": true,
+    "sheet": "codex-24.jpg",
+    "row": 4,
+    "frames": [
+      15,
+      30,
+      56
+    ]
+  },
+  {
+    "uid": "codex/riftpendulum",
+    "label": "Rift Pendulum",
+    "ok": true,
+    "sheet": "codex-24.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/quietus",
+    "label": "Quietus Halo",
+    "ok": true,
+    "sheet": "codex-25.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/unspire",
+    "label": "Unspire",
+    "ok": true,
+    "sheet": "codex-25.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/bindrune",
+    "label": "Bind Rune",
+    "ok": true,
+    "sheet": "codex-25.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/leywhip",
+    "label": "Ley Whip",
+    "ok": true,
+    "sheet": "codex-25.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/manawell",
+    "label": "Mana Well",
+    "ok": true,
+    "sheet": "codex-25.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/sigilvolley",
+    "label": "Sigil Volley",
+    "ok": true,
+    "sheet": "codex-26.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/doppel",
+    "label": "Doppel Lance",
+    "ok": true,
+    "sheet": "codex-26.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/falsefloor",
+    "label": "False Floor",
+    "ok": true,
+    "sheet": "codex-26.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/mirrorhalo",
+    "label": "Mirror Halo",
+    "ok": true,
+    "sheet": "codex-26.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/feintcage",
+    "label": "Feint Cage",
+    "ok": true,
+    "sheet": "codex-26.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/glamour",
+    "label": "Glamour Sweep",
+    "ok": true,
+    "sheet": "codex-27.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/afterimage",
+    "label": "Afterimage Swing",
+    "ok": true,
+    "sheet": "codex-27.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/latebolt",
+    "label": "Late Bolt",
+    "ok": true,
+    "sheet": "codex-27.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/chronowell",
+    "label": "Chrono Well",
+    "ok": true,
+    "sheet": "codex-27.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/tickcage",
+    "label": "Tick Cage",
+    "ok": true,
+    "sheet": "codex-27.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/vectorlance",
+    "label": "Vector Lance",
+    "ok": true,
+    "sheet": "codex-28.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/slingvolley",
+    "label": "Sling Volley",
+    "ok": true,
+    "sheet": "codex-28.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/shearstep",
+    "label": "Shear Step",
+    "ok": true,
+    "sheet": "codex-28.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/orbitpendulum",
+    "label": "Orbit Pendulum",
+    "ok": true,
+    "sheet": "codex-28.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/kinethalo",
+    "label": "Kinetic Halo",
+    "ok": true,
+    "sheet": "codex-28.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/presscage",
+    "label": "Press Cage",
+    "ok": true,
+    "sheet": "codex-29.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/surgewell",
+    "label": "Surge Well",
+    "ok": true,
+    "sheet": "codex-29.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/servopylon",
+    "label": "Servo Pylon",
+    "ok": true,
+    "sheet": "codex-29.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/raster",
+    "label": "Raster Lance",
+    "ok": true,
+    "sheet": "codex-29.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/gimbal",
+    "label": "Gimbal Whip",
+    "ok": true,
+    "sheet": "codex-29.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/hardpoint",
+    "label": "Hardpoint Halo",
+    "ok": true,
+    "sheet": "codex-30.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/impulse",
+    "label": "Impulse Well",
+    "ok": true,
+    "sheet": "codex-30.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/tensor",
+    "label": "Tensor Cage",
+    "ok": true,
+    "sheet": "codex-30.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/vectorhalo",
+    "label": "Vector Halo",
+    "ok": true,
+    "sheet": "codex-30.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/shearforce",
+    "label": "Shear Force",
+    "ok": true,
+    "sheet": "codex-30.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/moment",
+    "label": "Moment Swing",
+    "ok": true,
+    "sheet": "codex-31.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "codex/presslance",
+    "label": "Press Lance",
+    "ok": true,
+    "sheet": "codex-31.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/ashen-doppelganger",
+    "label": "Ashen Doppelganger",
+    "ok": true,
+    "sheet": "matrix-expansion-01.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/absolute-zero-thread",
+    "label": "Absolute Zero Thread",
+    "ok": true,
+    "sheet": "matrix-expansion-01.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/fulminant-relay",
+    "label": "Fulminant Relay",
+    "ok": true,
+    "sheet": "matrix-expansion-01.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/thunderhead-parasite",
+    "label": "Thunderhead Parasite",
+    "ok": true,
+    "sheet": "matrix-expansion-01.jpg",
+    "row": 4,
+    "frames": [
+      12,
+      36,
+      66,
+      96
+    ]
+  },
+  {
+    "uid": "matrix-expansion/tidal-memory",
+    "label": "Tidal Memory",
+    "ok": true,
+    "sheet": "matrix-expansion-01.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/faultwake-bastion",
+    "label": "Faultwake Bastion",
+    "ok": true,
+    "sheet": "matrix-expansion-02.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/prism-choir",
+    "label": "Prism Choir",
+    "ok": true,
+    "sheet": "matrix-expansion-02.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/pressure-inversion",
+    "label": "Pressure Inversion",
+    "ok": true,
+    "sheet": "matrix-expansion-02.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/overtone-spiral",
+    "label": "Overtone Spiral",
+    "ok": true,
+    "sheet": "matrix-expansion-02.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/predatory-canopy",
+    "label": "Predatory Canopy",
+    "ok": true,
+    "sheet": "matrix-expansion-02.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/celestial-cartography",
+    "label": "Celestial Cartography",
+    "ok": true,
+    "sheet": "matrix-expansion-03.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/toxin-evolution",
+    "label": "Toxin Evolution",
+    "ok": true,
+    "sheet": "matrix-expansion-03.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/nightshade-inheritance",
+    "label": "Nightshade Inheritance",
+    "ok": true,
+    "sheet": "matrix-expansion-03.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/heliostat-verdict",
+    "label": "Heliostat Verdict",
+    "ok": true,
+    "sheet": "matrix-expansion-03.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/vigil-of-embers",
+    "label": "Vigil of Embers",
+    "ok": true,
+    "sheet": "matrix-expansion-03.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/mass-weft",
+    "label": "Mass Weft",
+    "ok": true,
+    "sheet": "matrix-expansion-04.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/hollow-meridian",
+    "label": "Hollow Meridian",
+    "ok": true,
+    "sheet": "matrix-expansion-04.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/pulse-covenant",
+    "label": "Pulse Covenant",
+    "ok": true,
+    "sheet": "matrix-expansion-04.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/spellwrights-gambit",
+    "label": "Spellwright's Gambit",
+    "ok": true,
+    "sheet": "matrix-expansion-04.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/mirage-procession",
+    "label": "Mirage Procession",
+    "ok": true,
+    "sheet": "matrix-expansion-04.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/borrowed-tomorrow",
+    "label": "Borrowed Tomorrow",
+    "ok": true,
+    "sheet": "matrix-expansion-05.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/momentum-ledger",
+    "label": "Momentum Ledger",
+    "ok": true,
+    "sheet": "matrix-expansion-05.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/adaptive-fabricator",
+    "label": "Adaptive Fabricator",
+    "ok": true,
+    "sheet": "matrix-expansion-05.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/vector-breakwater",
+    "label": "Vector Breakwater",
+    "ok": true,
+    "sheet": "matrix-expansion-05.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/combustion-debt",
+    "label": "Combustion Debt",
+    "ok": true,
+    "sheet": "matrix-expansion-05.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/winters-borrowed-breath",
+    "label": "Winter's Borrowed Breath",
+    "ok": true,
+    "sheet": "matrix-expansion-06.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/synaptic-override",
+    "label": "Synaptic Override",
+    "ok": true,
+    "sheet": "matrix-expansion-06.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/hydraulic-marionette",
+    "label": "Hydraulic Marionette",
+    "ok": true,
+    "sheet": "matrix-expansion-06.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/strata-exchange",
+    "label": "Strata Exchange",
+    "ok": true,
+    "sheet": "matrix-expansion-06.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/refraction-tribunal",
+    "label": "Refraction Tribunal",
+    "ok": true,
+    "sheet": "matrix-expansion-06.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/skyhook-draft",
+    "label": "Skyhook Draft",
+    "ok": true,
+    "sheet": "matrix-expansion-07.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/resonance-theft",
+    "label": "Resonance Theft",
+    "ok": true,
+    "sheet": "matrix-expansion-07.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/symbiotic-exchange",
+    "label": "Symbiotic Exchange",
+    "ok": true,
+    "sheet": "matrix-expansion-07.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/venom-mimicry",
+    "label": "Venom Mimicry",
+    "ok": true,
+    "sheet": "matrix-expansion-07.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/photon-doppel",
+    "label": "Photon Doppel",
+    "ok": true,
+    "sheet": "matrix-expansion-07.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/martyrs-accord",
+    "label": "Martyr's Accord",
+    "ok": true,
+    "sheet": "matrix-expansion-08.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/vacuum-genesis",
+    "label": "Vacuum Genesis",
+    "ok": true,
+    "sheet": "matrix-expansion-08.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/equivalence-engine",
+    "label": "Equivalence Engine",
+    "ok": true,
+    "sheet": "matrix-expansion-08.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/umbra-exchange",
+    "label": "Umbra Exchange",
+    "ok": true,
+    "sheet": "matrix-expansion-08.jpg",
+    "row": 4,
+    "frames": [
+      12,
+      36,
+      50,
+      72
+    ]
+  },
+  {
+    "uid": "matrix-expansion/existence-tax",
+    "label": "Existence Tax",
+    "ok": true,
+    "sheet": "matrix-expansion-08.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/hematite-arsenal",
+    "label": "Hematite Arsenal",
+    "ok": true,
+    "sheet": "matrix-expansion-09.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/countermand-sigil",
+    "label": "Countermand Sigil",
+    "ok": true,
+    "sheet": "matrix-expansion-09.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/false-victory",
+    "label": "False Victory",
+    "ok": true,
+    "sheet": "matrix-expansion-09.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/temporal-mortgage",
+    "label": "Temporal Mortgage",
+    "ok": true,
+    "sheet": "matrix-expansion-09.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/impact-dividend",
+    "label": "Impact Dividend",
+    "ok": true,
+    "sheet": "matrix-expansion-09.jpg",
+    "row": 5,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/trajectory-hijack",
+    "label": "Trajectory Hijack",
+    "ok": true,
+    "sheet": "matrix-expansion-10.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/signal-jack",
+    "label": "Signal Jack",
+    "ok": true,
+    "sheet": "matrix-expansion-10.jpg",
+    "row": 2,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/cinder-crown",
+    "label": "Cinder Crown",
+    "ok": true,
+    "sheet": "matrix-expansion-10.jpg",
+    "row": 3,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  },
+  {
+    "uid": "matrix-expansion/glacier-bell",
+    "label": "Glacier Bell",
+    "ok": true,
+    "sheet": "matrix-expansion-10.jpg",
+    "row": 4,
+    "frames": [
+      8,
+      24,
+      48
+    ]
+  }
+]

@@ -91,6 +91,7 @@ export async function create(host) {
    * null when nothing happened. `cooldowns` is the host's per-ability map.
    */
   runtime.toggleSummon = (id, cooldowns) => {
+    runtime.lastSummonChanged = false;
     const label = ELEMENT_META[id]?.label ?? id;
     if (deployed()) {
       if (id !== summonId) {
@@ -98,6 +99,7 @@ export async function create(host) {
       } else {
         if (summon.state === DroneState.RECALL) return null;
         summon.recall();
+        runtime.lastSummonChanged = true;
         cooldowns?.(id, settings[id].cooldown);
         return `${label} recalled`;
       }
@@ -108,6 +110,7 @@ export async function create(host) {
     _heading.set(Math.sin(yaw), 0, Math.cos(yaw));
     const cast = runtime.manager.cast(host.character.position, _heading, settings[id].range, id);
     if (!cast) return null;
+    runtime.lastSummonChanged = true;
     summon = cast;
     summonId = id;
     mouseFiring = keysFiring = keySteering = false;

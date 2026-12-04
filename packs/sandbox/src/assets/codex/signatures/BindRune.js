@@ -54,7 +54,11 @@ export function createSignature() {
         breakaway = clamp((t - 0.62) * 2.5),
         a = (tau * i) / n;
       polar(p, a, s.radius * (0.52 + 0.31 * breakaway), 0.08 + 0.24 * Math.sin(breakaway * Math.PI), cast);
-      p.rotation.z = (i % 2 ? 1 : -1) * breakaway * 0.8;
+      // The binding buckles at each joint before the staves peel open.
+      const recoil = Math.sin(Math.PI * breakaway) * Math.sin(2.2 * i + 9 * breakaway);
+      p.position.y += 0.16 * recoil;
+      p.rotation.z = (i % 2 ? 1 : -1) * breakaway * 0.8 + 0.19 * recoil;
+      p.scale.x = 1.14;
       p.rotation.x = 0.8 * (1 - cast.u) - 0.3 + 0.9 * breakaway;
     }
   );

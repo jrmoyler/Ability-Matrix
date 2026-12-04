@@ -80,8 +80,8 @@ export default {
     /* --- 2 · the skin (hero) --- */
     domeHeight: 0.92, // dome height (× zoneRadius)
     lipCurl: 0.16, // the floor lip curls out this far (× zoneRadius)
-    skinGlow: 1.6,
-    skinOpacity: 0.85,
+    skinGlow: 1.23,
+    skinOpacity: 0.76,
     skinFresnel: 2.6, // rim falloff power
     filmStrength: 0.8, // thin-film iridescence
     filmScale: 2.2, // thickness noise frequency
@@ -102,7 +102,7 @@ export default {
     /* --- 4 · the cosmic web --- */
     webReach: 1, // share of the threads that grow (0..1; the rest stay dark)
     webThickness: 1, // thread thickness (× base 3.5 cm × radius)
-    webGlow: 2.4,
+    webGlow: 1.85,
     webGrowSpan: 0.35, // how long one thread takes to cross (× hold)
     webTipHeat: 2.2, // white-hot growing tip
     webPulse: 1.6, // pulses running along finished threads
@@ -123,10 +123,10 @@ export default {
 
     /* --- 6 · the floor --- */
     floorRadius: 1.3, // stripped floor reaches (× zoneRadius)
-    floorGlow: 1.4,
+    floorGlow: 1.01,
     floorDarkness: 0.7, // how dark the stripped floor goes
     floorStreaks: 1, // radial streaks where the air was dragged out
-    floorRim: 1.6, // the bright tear at the lip
+    floorRim: 0.88, // the bright tear at the lip
     decalLife: 2.6, // crack and scorch decals last (s)
     crackIntensity: 1.1,
     shockwaveWidth: 0.07,

@@ -114,7 +114,7 @@ const BODY_FRAGMENT = /* glsl */ `
     float field = pow(abs(sin(vLocal * 14.00 + uTime * 1.89)) * abs(sin(vWorld.y * 3.63)), 0.65);
     float rad = length(vUv - 0.5);
     float ring = abs(fract(rad * 14.00 - uTime * 1.89) - 0.5);
-    float carved = smoothstep(0.42, 0.04, ring) + 0.40 * field;
+    float carved = (1.0 - smoothstep(0.04, 0.42, ring)) + 0.40 * field;
     vec3 col = mix(uColorC, uColorB, carved) + uColorA * uEdge * carved;
     col *= 1.0 + uPhrase * 0.18;
     float mask = uOpacity * (0.22 + 0.78 * clamp(carved, 0.0, 1.0));
@@ -768,7 +768,7 @@ ${noiseGLSL}`
   vec3 ramp = mix(uDeep, uBody, smoothstep(0.05, 0.45, s));
   ramp = mix(ramp, uTint, smoothstep(0.6, 1.0, s));
   ramp = mix(ramp, uCore, smoothstep(1.1, 1.45, s));
-  totalEmissiveRadiance += ramp * s * uGlow * flick;
+  totalEmissiveRadiance += ramp * s * s * uGlow * flick;
   // the level itself burns a little brighter as it drains: the line you watch move
   float line = exp(-pow((q.y - uFill) / 0.025, 2.0)) * step(0.02, uFill) * step(uFill, 0.98);
   totalEmissiveRadiance += uTint * line * 0.7 * uGlow * uHeat;

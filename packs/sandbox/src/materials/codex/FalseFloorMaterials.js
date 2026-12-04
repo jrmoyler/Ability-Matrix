@@ -206,7 +206,7 @@ const GROUND_FRAGMENT = /* glsl */ `
     float rad = length(q) * 2.0;
     float ang = atan(q.y, q.x);
     float grain = snoise(vec3(vWorld.xz * 0.85, uSeed)) * 0.5 + 0.5;
-    float pat = abs(sin(ang * 3.0 + uTime * 0.50)) * smoothstep(1.0, 0.2, rad);
+    float pat = abs(sin(ang * 3.0 + uTime * 0.50)) * (1.0 - smoothstep(0.2, 1.0, rad));
     pat = clamp(pat, 0.0, 1.0);
     float rag = fbm3(vec3(vWorld.xz * 0.45, uSeed * 3.7)) * 0.5 + 0.5;
     // A ragged disc that lands from the centre out.
@@ -766,7 +766,7 @@ float ffHash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) *
 {
   float st = clamp(vSigState, 0.0, 1.5);
   float flick = 1.0 - uStrain * 0.6 * step(0.5, fract(sin(floor(uTime * 18.0) * 7.31 + vSigWorld.x * 3.1 + vSigWorld.z * 1.7) * 91.7));
-  float under = smoothstep(-0.1, -0.24, vSigLocal.y);
+  float under = (1.0 - smoothstep(-0.24, -0.1, vSigLocal.y));
   float s = clamp(vSigHeat * (uSeam * flick + st * 0.55) + under * st * 0.3, 0.0, 1.6);
   vec3 ramp = mix(uDeep, uBody, smoothstep(0.0, 0.4, s));
   ramp = mix(ramp, uTint, smoothstep(0.5, 0.95, s));
@@ -851,7 +851,7 @@ const PIT_FRAGMENT = /* glsl */ `
       float row = floor(dy / 0.55);
       float bx = fract((around + row * 0.41 + uSeed) / 1.0);
       float by = fract(dy / 0.55);
-      float mortar = max(max(smoothstep(0.05, 0.0, bx), smoothstep(0.95, 1.0, bx)), max(smoothstep(0.08, 0.0, by), smoothstep(0.92, 1.0, by)));
+      float mortar = max(max((1.0 - smoothstep(0.0, 0.05, bx)), smoothstep(0.95, 1.0, bx)), max((1.0 - smoothstep(0.0, 0.08, by)), smoothstep(0.92, 1.0, by)));
       float shade = exp(-depth / 1.3);
       float n = snoise(vec3(around * 1.3, dy * 1.3, uSeed));
       col = uWall * (1.3 + 0.45 * n) * shade;
@@ -870,6 +870,7 @@ const PIT_FRAGMENT = /* glsl */ `
     float lip = exp(-pow((r - 0.975) / 0.025, 2.0)) + exp(-pow((r - uOpen + 0.03) / 0.03, 2.0)) * step(uOpen, 0.98);
     col += uPitSeam * lip * uGlow * 0.35;
     float alpha = vis * uOpacity;
+    col *= mix(vec3(.64,.48,.67),vec3(1.08),clamp(exp(-depth / 1.3) * .65 + lip * .50,0.0,1.0));
     gl_FragColor = vec4(col, alpha);
   }
 `;

@@ -47,6 +47,7 @@ for (const [id, name] of Object.entries(casts)) {
     const c = { ...spec.settings };
     const g = { glow: 1, opacity: 1, shaderIntensity: 1 };
     const cast = {
+      element: id,
       age: 0.2,
       impactTime: 0,
       fadeTime: 0,
@@ -62,6 +63,19 @@ for (const [id, name] of Object.entries(casts)) {
     assert.equal(signature.mesh.visible, true);
     for (const key of ['roughness', 'metalness', 'emissiveIntensity'])
       assert.ok(Number.isFinite(signature.mesh.material[key]), `finite PBR uniform ${key}`);
+    if (id === 'photonwell') {
+      // Its iris already has a chased-metal patch. Both patches must survive
+      // installation and participate in Three's program cache key.
+      const shader = {
+        vertexShader: '#include <begin_vertex>',
+        fragmentShader: '#include <color_fragment>\n#include <roughnessmap_fragment>',
+        uniforms: {}
+      };
+      signature.mesh.material.onBeforeCompile(shader, {});
+      assert.match(shader.fragmentShader, /chaseHeat/);
+      assert.match(shader.fragmentShader, /finishEngraving/);
+      assert.match(signature.mesh.material.customProgramCacheKey(), /chased-.*surface-optical/);
+    }
     assert.ok(signature.mesh.position.equals(cast.origin));
     assert.equal(signature.mesh.rotation.y, Math.PI / 2);
     const matrix = new Matrix4();

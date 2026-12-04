@@ -402,6 +402,7 @@ export class App {
   async select(uid, options = {}) {
     if (this.combat) { this.combat.mechanics.selected = null; this.combat.mechanics.selectedUid = null; }
     const ref = this.parse(uid);
+    const selection = this.pendingSelection = Symbol();
     const previous = this.activeAim;
 
     if (ref.native) {
@@ -414,6 +415,7 @@ export class App {
     } else {
       if (!VENDOR_PACKS[ref.pack]) throw new Error(`Unknown pack ${ref.pack}`);
       const runtime = await this.loadRuntime(ref.pack);
+      if (selection !== this.pendingSelection) return null;
       if (!runtime.ids.includes(ref.id)) throw new Error(`Unknown ability ${uid}`);
       this.slot = { ...ref, runtime };
       runtime.select(ref.id);
@@ -451,6 +453,7 @@ export class App {
     if (this.combat) { this.combat.mechanics.selected = null; this.combat.mechanics.selectedUid = null; }
     if (!uid) return false;
     if (uid !== this.slot?.uid) await this.select(uid);
+    if (uid !== this.slot?.uid) return false;
     if ((this.cooldowns.get(uid) ?? 0) > 0) {
       this.hud.showToast('Not ready');
       return false;
@@ -459,7 +462,7 @@ export class App {
     if (runtime?.isSummon(this.slot.id)) {
       const line = runtime.toggleSummon(this.slot.id, (id, seconds) => this.cooldowns.set(`${runtime.pack}/${id}`, Math.max(0, seconds)));
       if (line) this.hud.showToast(line, 3200);
-      return true;
+      return runtime.lastSummonChanged;
     }
     if (runtime?.summonOut?.()) {
       this.hud.showToast('Recall the summon first');
@@ -487,9 +490,11 @@ export class App {
   /** A pack's non-slot action (the Linear Ext buffs). */
   async runAction(pack, action) {
     const runtime = await this.loadRuntime(pack);
+    const buff = runtime.buffs?.[action]?.buff;
+    const previous = buff?.active;
     const line = runtime.action?.(action);
     if (line) this.hud.showToast(line);
-    return !!line;
+    return buff ? previous !== buff.active : !!line;
   }
 
   _cast(origin, direction, distance) {

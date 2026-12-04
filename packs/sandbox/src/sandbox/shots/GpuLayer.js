@@ -167,7 +167,7 @@ export class GpuLayer {
     this._dirty = false;
     this._size = new Vector2();
     this._ready = false;
-    this._hostLights = { entries: new Map() };
+    this._hostLights = new Map(); // originating light pool → owned sandbox handles
   }
 
   async init() {
@@ -233,9 +233,15 @@ export class GpuLayer {
     this.bloomNode = bloom(sceneColor, 0.9, 0.4, 0.85);
     this._uBloom = uniform(1.0);
     const glow = this.bloomNode.rgb.mul(this._uBloom);
-    // Premultiplied: bloom adds light without covering, so it adds no coverage.
-    const hdr = vec4(sceneColor.rgb.add(glow), clamp(sceneColor.a, 0.0, 1.0));
-    this.pipeline.outputNode = renderOutput(hdr);
+    // renderOutput unpremultiplies, tone maps, then premultiplies. Passing a
+    // zero-coverage emissive pixel into it erases the light completely. Map
+    // the accumulated radiance as opaque, then reconstruct valid premultiplied
+    // coverage for browser source-over. The brightest channel is the minimum
+    // coverage that can carry this colour without clamping or a black fringe.
+    const display = renderOutput(vec4(sceneColor.rgb.add(glow), 1.0)).rgb;
+    const emissiveCoverage = display.r.max(display.g).max(display.b);
+    const coverage = clamp(sceneColor.a.max(emissiveCoverage), 0.0, 1.0);
+    this.pipeline.outputNode = vec4(display, coverage);
     this.pipeline.needsUpdate = true;
     this._resizeBloom(pw, ph);
     this._applied = { w, h, pr };
@@ -431,40 +437,40 @@ export class GpuLayer {
    * on borrows an entry of the sandbox pool for the frame, so the floor and
    * the dummies glow with the spell as they do in its own arena.
    */
-  mirrorLights(pools) {
+  mirrorLights(pool) {
     const hostPool = this.host.lights;
     if (!hostPool) return;
-    const used = this._hostLights.entries;
-    const live = new Set();
-    for (const pool of pools) {
-      for (const entry of pool.lights) {
-        const light = entry.light;
-        if (light.intensity <= 0.01) continue;
-        live.add(entry);
-        let target = used.get(entry);
-        if (!target) {
-          target = hostPool.acquire();
-          if (!target) continue;
-          used.set(entry, target);
+    let used = this._hostLights.get(pool);
+    for (const entry of pool.lights) {
+      const light = entry.light;
+      let target = used?.get(entry);
+      if (light.intensity <= 0.01) {
+        if (target) {
+          hostPool.release(target);
+          used.delete(entry);
         }
-        target.light.position.copy(light.position);
-        target.light.color.copy(light.color);
-        target.light.intensity = light.intensity;
-        target.target = light.intensity;
-        target.light.distance = light.distance;
+        continue;
       }
+      if (!target) {
+        target = hostPool.acquire();
+        if (!target) continue;
+        if (!used) this._hostLights.set(pool, used = new Map());
+        used.set(entry, target);
+      }
+      target.light.position.copy(light.position);
+      target.light.color.copy(light.color);
+      target.light.intensity = light.intensity;
+      target.target = light.intensity;
+      target.light.distance = light.distance;
     }
-    for (const [entry, target] of used) {
-      if (live.has(entry)) continue;
-      hostPool.release(target);
-      used.delete(entry);
-    }
+    if (used?.size === 0) this._hostLights.delete(pool);
   }
 
-  releaseLights() {
-    const hostPool = this.host.lights;
-    for (const target of this._hostLights.entries.values()) hostPool?.release(target);
-    this._hostLights.entries.clear();
+  releaseLights(pool) {
+    const used = this._hostLights.get(pool);
+    if (!used) return;
+    for (const target of used.values()) this.host.lights?.release(target);
+    this._hostLights.delete(pool);
   }
 
   /* ------------------------------------------------------------------ */
@@ -491,7 +497,7 @@ export class GpuLayer {
       frame.uCameraFar.value = this.camera.far;
     }
     const bloomStrength = this.settings?.post?.bloomStrength;
-    this.bloomNode.strength.value = Number.isFinite(bloomStrength) ? Math.max(0.6, bloomStrength * 3) : 0.9;
+    this.bloomNode.strength.value = Number.isFinite(bloomStrength) ? Math.max(0, bloomStrength * 3) : 0.9;
 
     this._layerSafeBlending();
     for (const hook of this.beforeRender) hook(this.gl, this.camera);

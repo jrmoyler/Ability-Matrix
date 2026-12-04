@@ -1,9 +1,10 @@
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
+import { createQuietusHaloHeroGeometry } from '../../assets/codex/signatures/QuietusHalo.js';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
-import { createQuietusHaloPieceGeometry, createQuietusHaloHeroGeometry } from '../../assets/codex/QuietusHaloGeometry.js';
+import { createQuietusHaloPieceGeometry } from '../../assets/codex/QuietusHaloGeometry.js';
 import {
   createQuietusHaloBodyMaterial,
   createQuietusHaloLensMaterial,

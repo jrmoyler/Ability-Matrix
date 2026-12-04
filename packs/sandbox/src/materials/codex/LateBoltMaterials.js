@@ -108,7 +108,7 @@ const BODY_FRAGMENT = /* glsl */ `
   ${commonGLSL}
   void main() {
     float field = abs(fract((vLocal + uTime * 2.08) * 3.00) - 0.5);
-    float carved = smoothstep(0.48, 0.04, field);
+    float carved = (1.0 - smoothstep(0.04, 0.48, field));
     vec3 col = mix(uColorC, uColorA, carved);
     col += uColorB * abs(sin(uTime * 3.0 + vLocal * 12.0)) * uGlow * 0.35;
     col *= 1.0 + uPhrase * 0.18;
@@ -936,11 +936,11 @@ const SCAR_FRAGMENT = /* glsl */ `
     float x = abs(vUv.y);
     float along = vUv.x * uLength;
     float grain = snoise(vec3(vWorld.xz * 1.1, uSeed)) * 0.5 + 0.5;
-    float seam = smoothstep(0.1, 0.0, abs(fract(along * 1.2 + uTime * 0.3) - 0.5)) * smoothstep(0.7, 0.0, x);
+    float seam = (1.0 - smoothstep(0.0, 0.1, abs(fract(along * 1.2 + uTime * 0.3) - 0.5))) * (1.0 - smoothstep(0.0, 0.7, x));
     seam = clamp(seam, 0.0, 1.0);
     float cool = 1.0 - vAge;
     float mask = (1.0 - smoothstep(0.55, 1.0, x + (grain - 0.5) * 0.35)) * (0.45 + 0.55 * grain);
-    mask *= smoothstep(1.0, 0.6, vAge) * uOpacity;
+    mask *= (1.0 - smoothstep(0.6, 1.0, vAge)) * uOpacity;
     if (mask < 0.01) discard;
     // Dark scorched bed, with the element's hot seam cooling out of it.
     vec3 col = uColorB * 0.35 + uColorA * seam * cool * cool * uGlow;
@@ -1123,7 +1123,7 @@ varying float vBoltHeat; varying float vBoltFresh; varying float vBoltY; varying
   vec3 ramp = mix(uDeep, uBody, smoothstep(0.0, 0.35, s));
   ramp = mix(ramp, uTint, smoothstep(0.45, 0.9, s));
   ramp = mix(ramp, uCore * 1.25, smoothstep(1.05, 1.5, s));
-  totalEmissiveRadiance += ramp * s * uGlow;
+  totalEmissiveRadiance += ramp * s * smoothstep(0.08, 0.85, s) * uGlow;
   vec3 V = normalize(vViewPosition);
   float fres = pow(1.0 - abs(dot(normalize(normal), V)), 4.0);
   totalEmissiveRadiance += uBody * fres * uRim * (0.3 + 0.7 * min(p, 1.0));

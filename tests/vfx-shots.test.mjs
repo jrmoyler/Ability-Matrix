@@ -269,3 +269,28 @@ test('a dressed body keeps an opaque depth proxy under its status skin', async (
   assert.ok(added.has(depth));
   assert.ok(!added.has(overlay));
 });
+
+test('updating or disposing the second shot pack preserves the first pack’s arena light', async () => {
+  const { GpuLayer } = await load('packs/sandbox/src/sandbox/shots/GpuLayer.js');
+  const { PointLight } = await import('three');
+  const used = new Set();
+  const host = { lights: {
+    acquire() { const handle = { light: new PointLight() }; used.add(handle); return handle; },
+    release(handle) { used.delete(handle); }
+  }};
+  const layer = Object.assign(Object.create(GpuLayer.prototype), { host, _hostLights: new Map() });
+  const first = { lights: [{ light: new PointLight(0xff4040, 5) }] };
+  const second = { lights: [{ light: new PointLight(0x30aacc, 0) }] };
+  layer.mirrorLights(first);
+  const firstHandle = [...used][0];
+  layer.mirrorLights(second);
+  assert.ok(used.has(firstHandle));
+  second.lights[0].light.intensity = 3;
+  layer.mirrorLights(second);
+  assert.equal(used.size, 2);
+  layer.releaseLights(second);
+  assert.deepEqual([...used], [firstHandle]);
+  first.lights[0].light.intensity = 0;
+  layer.mirrorLights(first);
+  assert.equal(used.size, 0);
+});

@@ -1,8 +1,8 @@
 # Playable mechanics review
 
-All 31 moves received a second desktop gameplay review. The first pass averaged 8.8/10. The revised moves averaged 9.3, with individual scores from 8.9 to 9.7. These are reviewer judgments of silhouette, motion, material, contact timing and readability in a crowd. The prior scores are from the 8 m solo review.
+All 31 moves received a second desktop gameplay review. The first pass averaged 8.8/10. After the Stormground follow-up, the revised moves average 9.3, with individual scores from 9.0 to 9.7. These are reviewer judgments of silhouette, motion, material, contact timing and readability in a crowd. For Stormground, the previous score comes from the second pass. All other previous scores come from the 8 m solo review.
 
-The first two panels in each linked sheet compare the previous and current build at the same 8 m camera. The wide panels use a 10.5 m opposite-shoulder orbit with six rigged opponents in the arena. Placement previews, charges, returns and releases use the move’s actual simulation state. Selected hits and imprints are staged through UCSM to make the comparisons repeatable.
+The first two panels in each linked sheet compare builds at the same 8 m camera. Stormground compares the merged second pass with the revised discharge. The other 30 sheets carry forward their matched gameplay frames from the second pass. The wide panels use a 10.5 m opposite-shoulder orbit with six rigged opponents in the arena. Placement previews, charges, returns and releases use the move’s actual simulation state. Selected hits and imprints are staged through UCSM to make the comparisons repeatable.
 
 ## Covenant Weaving
 
@@ -52,7 +52,7 @@ Fields show collision as soon as they become active. Damaging ground pulses reac
 |---|---:|---:|---|
 | [The Scorched Kingdom](the-scorched-kingdom.jpg) | 8.8 | **9.0** | Branching hot seams connect the basalt outcrops to the field and leave the two cover positions legible. |
 | [Glacier's Dominion](glaciers-dominion.jpg) | 8.8 | **9.0** | Rime catches the edges of the overlapping pressure plates. Broken ice at their feet marks the walkable ramp. |
-| [Stormground](stormground.jpg) | 8.6 | **8.9** | Forked arcs bridge the cover nodes above a traversable lane. Against another fighter, the thinner branches lose contrast. |
+| [Stormground](stormground.jpg) | 8.9 | **9.2** | A white-cored pulse with three descending leaders links the dark cover nodes. The arc remains visible over another fighter in the reverse view. |
 | [The Living Floodplain](the-living-floodplain.jpg) | 8.5 | **9.0** | A continuous shallow jade surface connects the channels. Foam divides around the shoals in the current direction. |
 | [Continental Uprising](continental-uprising.jpg) | 8.6 | **9.1** | A stepped terrace, split slabs and an inclined escarpment identify three different cover positions from both sides. |
 | [The Glass Labyrinth](the-glass-labyrinth.jpg) | 8.7 | **9.0** | Reflective cut edges distinguish four cover clusters from both the floor fractures and the opposing fighters. |
@@ -72,7 +72,7 @@ Each move has its own wind-up before the ingredient resolves. Impact and late de
 
 ## Verification
 
-All 1,047 tests passed. The production build staged 432 files. A separate browser cast and rendered Continental Uprising in that staged build with zero page, console or HTTP errors. The 390 × 844 viewport check verified access to every move through the five family filters. Hardware frame times and human playtest scores remain unmeasured.
+The second-pass build passed 1,047 tests and staged 432 production files. A separate browser cast and rendered Continental Uprising in that staged build with zero page, console or HTTP errors. The 390 × 844 viewport check verified access to every move through the five family filters. The follow-up passed 164 mechanic-related tests, including all 23 Worldshaping tests. The Stormground tests cover pooled channel reuse, pulse visibility and reduced motion. The new 8 m and 10.5 m captures both completed the same 390 × 844 viewport check. Hardware frame times and human playtest scores remain unmeasured.
 
 Sound is opt-in. Offline Web Audio rendering produced 31 distinct signals for the primary family actions, with individual sample peaks from 0.051 to 0.090. This checks that the cues produce signal and have headroom. It does not measure perceived loudness on a particular speaker.
 

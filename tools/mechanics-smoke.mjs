@@ -1,17 +1,19 @@
 // npm install --no-save playwright && npx playwright install chromium
 // PLAYWRIGHT_MODULE can point to an already installed Playwright module.
 import { createServer } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
+const output = process.env.MECHANICS_EVIDENCE_DIR || 'evidence/mechanics';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const server = await createServer({
   root: 'packs/sandbox',
-  server: { host: '127.0.0.1', port: 5180, hmr: false, watch: { ignored: ['**/*'] } },
+  server: { host: '127.0.0.1', port: 0, hmr: false, watch: { ignored: ['**/*'] } },
   logLevel: 'error'
 });
 await server.listen();
 const browser = await chromium.launch({
   headless: true,
+  executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
   args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader']
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.75 });
@@ -21,7 +23,7 @@ page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => {
   if (m.type() === 'error') errors.push(m.text());
 });
-mkdirSync('evidence/mechanics', { recursive: true });
+mkdirSync(output, { recursive: true });
 // Deterministic test clock: normal App.frame update path; render the sampled frame.
 const ticks = async (n) =>
   page.evaluate((n) => {
@@ -66,7 +68,7 @@ const clickWorld = async (pos) => {
   await page.mouse.click(p.x, p.y);
 };
 const capture = async (name) => {
-  await page.screenshot({ path: `evidence/mechanics/${name}.png`, timeout: 120000 });
+  await page.screenshot({ path: `${output}/${name}.png`, timeout: 120000 });
 };
 const reset = async () => {
   await page.evaluate(() => {
@@ -77,8 +79,8 @@ const reset = async () => {
   await ticks(2);
 };
 try {
-  await page.goto('http://127.0.0.1:5180', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.matrix?.combat && window.app?.combat, { timeout: 120000 });
+  await page.goto(server.resolvedUrls.local[0], { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.matrix?.combat && window.app?.combat, null, { timeout: 120000 });
   await page.evaluate(() => {
     app.stop();
     app.time.tick = () => 1 / 30;
@@ -264,7 +266,7 @@ try {
     );
     checks.push({ name: 'mobile panel fits viewport', passed: true });
     writeFileSync(
-      'evidence/mechanics/browser.json',
+      `${output}/browser.json`,
       JSON.stringify(
         {
           checks,
@@ -279,6 +281,7 @@ try {
     );
     console.log(JSON.stringify({ checks, errors, telemetry }));
     assert.equal(errors.length, 0);
+    assert.ok(checks.every(check => check.passed), JSON.stringify(checks));
   }
 } finally {
   await browser.close();

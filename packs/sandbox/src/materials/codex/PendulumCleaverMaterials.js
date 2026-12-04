@@ -120,7 +120,7 @@ const METAL_FRAGMENT = /* glsl */ `
     vec3 F0 = mix(vec3(0.35), base, 0.6);
     vec3 F = F0 + (1.0 - F0) * pow(1.0 - ndv, 5.0);
     vec3 color = base * 0.18 * (0.3 + 0.7 * max(dot(N, L), 0.0));
-    color += env * F * uEnv;
+    color += env * F * uEnv * (1.0 - 0.45 * max(etch, fuller));
     color += base * pow(max(dot(N, H), 0.0), uGloss) * uSpecular;
     color += base * 0.1;
 

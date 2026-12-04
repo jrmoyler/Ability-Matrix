@@ -103,7 +103,7 @@ const BODY_FRAGMENT = /* glsl */ `
   ${commonGLSL}
   void main() {
     float field = smoothstep(0.15, 0.85, length(vUv - 0.5) + 0.25 * sin(uTime * 1.15 + vLocal * 9.00));
-    float carved = smoothstep(0.48, 0.04, field);
+    float carved = (1.0 - smoothstep(0.04, 0.48, field));
     vec3 col = mix(uColorC, uColorA, carved) * (0.20 + 0.80 * carved);
     col += uColorB * (1.0 - carved) * 0.25;
     col *= 1.0 + uPhrase * 0.18;
@@ -205,7 +205,7 @@ const GROUND_FRAGMENT = /* glsl */ `
     float rad = length(q) * 2.0;
     float ang = atan(q.y, q.x);
     float grain = snoise(vec3(vWorld.xz * 0.85, uSeed)) * 0.5 + 0.5;
-    float pat = smoothstep(0.25, 0.05, abs(rad - 0.45)) * grain;
+    float pat = (1.0 - smoothstep(0.05, 0.25, abs(rad - 0.45))) * grain;
     pat = clamp(pat, 0.0, 1.0);
     float rag = fbm3(vec3(vWorld.xz * 0.45, uSeed * 3.7)) * 0.5 + 0.5;
     // A ragged disc that lands from the centre out.
@@ -741,7 +741,8 @@ const CORE_FRAGMENT = /* glsl */ `
     float a = atan(vLocal.z, vLocal.x) + vLocal.y * 2.0;
     float band = snoise01(vec3(a * 2.0, edge * 6.0 + uTime * uSwirl * 2.5, uSeed));
     float rim = pow(edge, 5.0);
-    vec3 color = uDeep;
+    float caustic = pow(0.5 + 0.5 * cos(a * 3.0 + ndv * 19.0 + band * 2.8), 7.0);
+    vec3 color = uDeep + uRim * caustic * smoothstep(0.28, 0.88, edge) * 0.23 * uRimGlow * uGlobalGlow;
     color += uRim * rim * (0.5 + 0.9 * band) * uRimGlow * uGlobalGlow;
     color += uHot * pow(edge, 11.0) * uRimGlow * uGlobalGlow;
     gl_FragColor = vec4(color, 1.0);

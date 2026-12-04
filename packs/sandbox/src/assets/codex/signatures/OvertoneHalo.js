@@ -1,9 +1,22 @@
-import { sculpture, surface, turned } from './Sculpture.js';
+import { assembly, sculpture, surface, turned } from './Sculpture.js';
 
 // A choir of tuned bronze bells. The turned profile doubles back inside
 // the lip so the mouth stays hollow when each bell swings toward the camera.
+function hang(p, i, n, cast, s, c) {
+  const a = (i * 2 * Math.PI) / n + cast.age * 0.23 * c.heroSpin;
+  const arrive = Math.min(1, cast.u * 1.4);
+  const radius = s.radius * c.heroReach * (0.76 - 0.34 * s.beat);
+  p.position.set(
+    Math.cos(a) * radius * arrive,
+    0.65 + 0.35 * Math.sin(a * 2 + cast.age * 3),
+    cast.u * cast.length + Math.sin(a) * radius * arrive
+  );
+  p.rotation.set(0.64 * Math.sin(a + cast.age * 5) * c.heroSwing, -a, 0.34 * Math.cos(a));
+  p.scale.setScalar(0.78 + 0.18 * Math.cos(i * 2));
+}
+
 export function createSignature() {
-  return sculpture(
+  const bells = sculpture(
     [
       surface(
         turned([
@@ -32,7 +45,14 @@ export function createSignature() {
           32
         ),
         '#edcb88'
-      ),
+      )
+    ],
+    9,
+    hang
+  );
+  // The tongue lags the shell, then catches the lip on the return stroke.
+  const tongues = sculpture(
+    [
       surface(
         turned(
           [
@@ -49,16 +69,11 @@ export function createSignature() {
     ],
     9,
     (p, i, n, cast, s, c) => {
-      const a = (i * 2 * Math.PI) / n + cast.age * 0.23 * c.heroSpin;
-      const arrive = Math.min(1, cast.u * 1.4);
-      const radius = s.radius * c.heroReach * (0.76 - 0.34 * s.beat);
-      p.position.set(
-        Math.cos(a) * radius * arrive,
-        0.65 + 0.35 * Math.sin(a * 2 + cast.age * 3),
-        cast.u * cast.length + Math.sin(a) * radius * arrive
-      );
-      p.rotation.set(0.52 * Math.sin(a + cast.age * 5) * c.heroSwing, -a, 0.34 * Math.cos(a));
-      p.scale.setScalar(0.78 + 0.18 * Math.cos(i * 2));
+      hang(p, i, n, cast, s, c);
+      const bearing = (i * 2 * Math.PI) / n + cast.age * 0.23 * c.heroSpin;
+      const lag = Math.sin(bearing + cast.age * 5 - 1.05);
+      p.rotateX(0.38 * lag * c.heroSwing);
     }
   );
+  return assembly(bells, tongues);
 }

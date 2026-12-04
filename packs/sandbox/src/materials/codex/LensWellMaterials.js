@@ -827,7 +827,7 @@ ${noiseGLSL}`
   totalEmissiveRadiance += ramp * s * uGlow * flick;
   vec3 V = normalize(vViewPosition);
   float fres = pow(1.0 - abs(dot(normalize(normal), V)), 2.5);
-  totalEmissiveRadiance += mix(uDeep, uBody, 0.6) * fres * uRim;
+  totalEmissiveRadiance += mix(uDeep, uBody, 0.8) * fres * fres * uRim;
 }`
         );
     },
@@ -1014,11 +1014,11 @@ const LW_WELL_FRAGMENT = /* glsl */ `
     vec3 col = mix(uVoid, uDeep, smoothstep(uLens * 0.9, 1.0, r) * 0.7 + 0.15);
     // Inward streaks: the circle being drunk into the lens.
     float st = snoise(vec3(a * 5.0 + uSeed, r * 3.0 + uTime * uFlowRate, uSeed * 0.5));
-    float streak = smoothstep(0.35, 0.9, st) * smoothstep(uLens * 0.95, uLens * 1.25, r) * smoothstep(1.0, 0.7, r);
+    float streak = smoothstep(0.35, 0.9, st) * smoothstep(uLens * 0.95, uLens * 1.25, r) * (1.0 - smoothstep(0.7, 1.0, r));
     // Caustic net: bright crossing ridges of focused glare, cooling.
     float k1 = 1.0 - smoothstep(0.0, 0.08, abs(snoise(vec3(vP * 3.2, uSeed + uTime * 0.25))));
     float k2 = 1.0 - smoothstep(0.0, 0.08, abs(snoise(vec3(vP * 5.1 + 3.0, uSeed - uTime * 0.2))));
-    float caustic = max(k1, k2 * 0.7) * smoothstep(1.0, 0.4, r);
+    float caustic = max(k1, k2 * 0.7) * (1.0 - smoothstep(0.4, 1.0, r));
     float lip = exp(-pow((r - uReach + 0.05 + n * 0.03) / 0.045, 2.0)) * step(0.05, uReach);
     float s = (streak * uDrink * 0.9 + caustic * uCaustic + lip * 0.25) * uHeat;
     vec3 glow = mix(uBody, uTint, smoothstep(0.6, 1.0, s));

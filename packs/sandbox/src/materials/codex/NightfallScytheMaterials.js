@@ -226,6 +226,7 @@ const BLADE_FRAGMENT = /* glsl */ `
     vec2 screenUV = gl_FragCoord.xy / uResolution;
     alpha *= softFade(uSceneDepth, screenUV, vViewZ, uCameraNear, uCameraFar, uSoftFade);
     if (alpha < 0.004) discard;
+    color *= mix(vec3(.51,.40,.67),vec3(1.10),clamp(rim * .42 + core * .75 + tipHeat * .41,0.0,1.0));
     gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
   }
 `;

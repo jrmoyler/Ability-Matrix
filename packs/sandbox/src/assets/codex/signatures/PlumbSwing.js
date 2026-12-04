@@ -1,4 +1,5 @@
 import { TorusGeometry } from 'three';
+import { sinceImpact } from './Profiles.js';
 import { sculpture, surface, turned } from './Sculpture.js';
 
 export function createSignature() {
@@ -47,7 +48,10 @@ export function createSignature() {
     ],
     1,
     (p, i, n, cast, s, c) => {
-      const angle = s.phrase ? 0.29 * Math.sin(cast.age * 5) * s.fade : (1 - 2 * cast.u) * 1.08;
+      // Release at the travel angle so the bob keeps its momentum through contact.
+      const elapsed = sinceImpact(cast);
+      const ringdown = -1.08 * Math.exp(-2.9 * elapsed) * Math.cos(8.2 * elapsed);
+      const angle = s.phrase ? ringdown * s.fade : (1 - 2 * cast.u) * 1.08;
       const swing = angle * c.heroSwing;
       p.scale.setScalar(0.58);
       const drop = s.phrase ? 0.36 * s.beat : 0;
