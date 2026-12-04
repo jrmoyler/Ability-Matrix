@@ -147,6 +147,7 @@ const WALL_FRAGMENT = /* glsl */ `
       float edge = 1.0 - smoothstep(thr, thr + 0.06, field);
       col += uColorRing * edge * 5.0;
     }
+    col *= mix(vec3(.47,.41,.69),vec3(1.08),clamp(rim * .43 + lip * .51 + cut * .9,0.0,1.0));
     gl_FragColor = vec4(col * uGlobalGlow, clamp(a, 0.0, 1.0));
   }
 `;

@@ -1126,7 +1126,7 @@ varying float vSigHeat; varying float vSigPlant; varying vec3 vSigLocal; varying
   totalEmissiveRadiance += ramp * s * uGlow;
   vec3 V = normalize(vViewPosition);
   float fres = pow(1.0 - abs(dot(normalize(normal), V)), 2.5);
-  totalEmissiveRadiance += uTint * fres * uRim * (0.4 + 0.6 * min(p, 1.0));
+  totalEmissiveRadiance += uTint * fres * fres * uRim * (0.32 + 0.78 * min(p, 1.0));
 }`
         );
     },

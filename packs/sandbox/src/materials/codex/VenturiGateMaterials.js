@@ -835,7 +835,7 @@ const WALL_FRAGMENT = /* glsl */ `
     float wrap = 0.5 + 0.5 * dot(N, L);
 
     // A dark teal body, the flutes catching the sun a little.
-    vec3 color = mix(uDeep, uBody, clamp(0.25 + 0.55 * wrap + 0.25 * crest + grain, 0.0, 1.0));
+    vec3 color = mix(uDeep, uBody, clamp(0.15 + 0.49 * wrap + 0.30 * crest + grain, 0.0, 1.0));
     color *= 0.6 + uLight * 0.6 * ndl;
     // Mint only on the flute crests, the rising streaks and the throat.
     float glow = crest * 0.5 + streak * 0.55 + throat * (0.9 + 0.6 * crest);

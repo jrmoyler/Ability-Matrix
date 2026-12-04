@@ -765,6 +765,7 @@ const LINK_FRAGMENT = /* glsl */ `
     float heat = vLink.y * vGlow;
     vec3 ember = uEmber * (0.35 + 0.65 * pow(vGlow, 2.0));
     color += ember * heat * uEmberGlow * uGlobalGlow * (0.75 + 0.25 * beat);
+    color *= mix(vec3(.58,.43,.65),vec3(1.11),clamp(ndl * .52 + beat * heat * .6,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

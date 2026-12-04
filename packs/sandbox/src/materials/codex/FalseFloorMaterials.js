@@ -870,6 +870,7 @@ const PIT_FRAGMENT = /* glsl */ `
     float lip = exp(-pow((r - 0.975) / 0.025, 2.0)) + exp(-pow((r - uOpen + 0.03) / 0.03, 2.0)) * step(uOpen, 0.98);
     col += uPitSeam * lip * uGlow * 0.35;
     float alpha = vis * uOpacity;
+    col *= mix(vec3(.64,.48,.67),vec3(1.08),clamp(exp(-depth / 1.3) * .65 + lip * .50,0.0,1.0));
     gl_FragColor = vec4(col, alpha);
   }
 `;

@@ -311,6 +311,7 @@ const WALL_FRAGMENT = /* glsl */ `
     float alpha = (0.88 + 0.12 * s + fres * 0.2) * uOpacity;
     alpha *= 1.0 - smoothstep(0.92, 1.0, vG.y);
     if (alpha < 0.004) discard;
+    col *= mix(vec3(.72,.39,.43),vec3(1.07),clamp(fres * .55 + foam * .6 + spec + crest * .31,0.0,1.0));
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
   }
 `;

@@ -9,6 +9,7 @@ import {
   Vector2,
   Float32BufferAttribute
 } from 'three';
+import { installSurfaceFinish } from './SurfaceFinish.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LAYER } from '../../../core/Layers.js';
 
@@ -45,6 +46,7 @@ export function sculpture(parts, count, animate) {
   mesh.receiveShadow = true;
   mesh.visible = false;
   mesh.frustumCulled = false;
+  let finishInstalled = false;
   const local = new Matrix4();
   const scale = new Matrix4();
   return {
@@ -52,6 +54,10 @@ export function sculpture(parts, count, animate) {
     update(cast, st, c, g) {
       mesh.visible = st.fade * c.heroOpacity * g.opacity > 0.015 && cast.isActive;
       if (!mesh.visible) return;
+      if (!finishInstalled) {
+        installSurfaceFinish(material, cast.element);
+        finishInstalled = true;
+      }
       // Former energy rigs have no PBR controls in existing presets.
       material.roughness = c.heroRough ?? 0.48;
       material.metalness = c.heroMetal ?? 0.42;

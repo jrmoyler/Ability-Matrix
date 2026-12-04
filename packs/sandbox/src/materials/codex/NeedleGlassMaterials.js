@@ -1139,7 +1139,7 @@ varying float vGlassFresh; varying vec3 vGlassBary; varying vec3 vGlassWorld; va
   ramp = mix(ramp, uCore * 1.2, smoothstep(1.05, 1.5, s));
   totalEmissiveRadiance += ramp * s * uGlow;
   float fres = pow(1.0 - facing, 3.0);
-  totalEmissiveRadiance += uTint * fres * uRim * (0.35 + 0.65 * min(p, 1.0));
+  totalEmissiveRadiance += uTint * fres * fres * uRim * (0.34 + 0.82 * min(p, 1.0));
 }`
         );
     },

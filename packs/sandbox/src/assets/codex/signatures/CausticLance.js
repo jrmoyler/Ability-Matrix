@@ -48,7 +48,8 @@ export function createSignature() {
     (p, i, n, cast) => {
       const t = sinceImpact(cast);
       p.position.set(0, 1.05 + 0.25 * Math.sin(cast.u * Math.PI), cast.u * cast.length);
-      p.rotation.set(1.1 + 0.32 * clamp(t * 4), cast.u * 0.62 - 0.33, cast.u * 2.5);
+      p.rotation.set(0.91 + 0.31 * clamp(t * 4), 0.48 + cast.u * 0.35, cast.u * 1.87);
+      p.scale.set(1.38, 1.18, 1.38);
     }
   );
   const focus = chased(
@@ -74,7 +75,7 @@ export function createSignature() {
         light
       )
     ],
-    7,
+    5,
     (p, i, n, cast) => {
       const f = (i + 1) / n,
         t = sinceImpact(cast);
@@ -83,7 +84,7 @@ export function createSignature() {
         0.1 + (1 - clamp(t * 2)) * f * 0.68,
         cast.u * cast.length * f
       );
-      p.scale.set(0.8 + 0.31 * Math.sin(f * Math.PI), 1, Math.max(0.2, (cast.u * cast.length) / n));
+      p.scale.set(0.46 + 0.21 * Math.sin(f * Math.PI), 0.72, Math.max(0.2, 0.74 * cast.u * cast.length / n));
       p.rotation.y = 0.23 * Math.sin(i);
     }
   );

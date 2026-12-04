@@ -198,7 +198,7 @@ const FEATHER_FRAGMENT = /* glsl */ `
     barb = smoothstep(0.0, 0.45, barb) * smoothstep(1.0, 0.55, barb);
     float barbs = mix(1.0, 0.45 + 0.9 * barb, uBarbContrast);
 
-    vec3 color = mix(uColorRoot, uColorBody, smoothstep(0.0, 0.45, y));
+    vec3 color = mix(uColorRoot, uColorBody, smoothstep(0.0, 0.45, y)) * (0.71 + 0.29 * barbs);
     color = mix(color, uColorTip, smoothstep(0.55, 1.0, y));
     color *= barbs;
     // Light moving across the whole wing, in world space so it crosses feathers.

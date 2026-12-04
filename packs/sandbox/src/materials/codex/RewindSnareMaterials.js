@@ -409,7 +409,7 @@ const CLASP_FRAGMENT = /* glsl */ `
     float rivets = smoothstep(0.75, 0.95, cos(vBand.x * 6.2831853 * 12.0)) * (1.0 - smoothstep(0.0, 0.4, abs(vBand.y)));
     float a = edge * uFade;
     if (a < 0.004) discard;
-    gl_FragColor = vec4(uColor * uGlow * (0.7 + rivets * 1.5) * a * uGlobalGlow, a);
+    gl_FragColor = vec4(uColor * uGlow * (0.46 + 0.30 * smoothstep(0.12, 0.74, abs(vBand.y)) + rivets * 1.5) * a * uGlobalGlow, a);
   }
 `;
 

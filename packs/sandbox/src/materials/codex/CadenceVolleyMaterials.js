@@ -1091,6 +1091,7 @@ const FORK_FRAGMENT = /* glsl */ `
     color += mix(uGlowColor, uHot, vFork.z) * yoke * vFork.z * uStrike * uGlobalGlow;
     // Crumble edge.
     color = mix(color, uHot * 2.0 * uGlobalGlow, edge * edge * step(0.001, vFork.w));
+    color *= mix(vec3(.56,.63,.54),vec3(1.10),clamp(ndl * .57 + run * .45 + yoke * vFork.z + edge,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

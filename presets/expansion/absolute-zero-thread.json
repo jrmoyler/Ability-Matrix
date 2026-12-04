@@ -67,11 +67,11 @@
     "chillScale": 3,
     "chillSpeed": 0.6,
     "statueOpacity": 0.78,
-    "statueGlow": 0.8,
+    "statueGlow": 0.54,
     "statueFrost": 1.2,
     "statueRim": 1.4,
     "statueCreep": 0.35,
-    "colorStatue": "#84d9ff",
+    "colorStatue": "#4ba0ce",
     "colorStatueEmissive": "#12517a",
     "colorStatueRim": "#e6fbff",
     "ringRadius": 0.8,
@@ -152,11 +152,11 @@
     "spineChips": 8,
     "spineRough": 0.22,
     "spineGlow": 0.22,
-    "spineRimGlow": 0.6,
+    "spineRimGlow": 0.42,
     "spineFresnel": 2.6,
-    "colorSpine": "#8cc8ec",
+    "colorSpine": "#428cb9",
     "colorSpineDeep": "#0b2f5c",
-    "colorSpineRim": "#d8f6ff",
+    "colorSpineRim": "#a9daeb",
     "colorSpineCore": "#ffffff"
   }
 }

@@ -836,7 +836,7 @@ const RAM_FRAGMENT = /* glsl */ `
     // Forged steel, oxidised: dark, with hammered patches of body colour.
     float hammer = snoise01(vec3(vLocal.x * 9.0, h * 14.0, vLocal.z * 9.0 + vBar.x));
     vec3 albedo = mix(uDeep, uBody, 0.2 + 0.55 * hammer);
-    vec3 color = albedo * (0.25 + 1.2 * ndl);
+    vec3 color = albedo * (0.23 + 1.12 * ndl) * (0.76 + 0.24 * hammer);
     color += albedo * 0.25 * (0.5 + 0.5 * N.y);
     color += mix(uBody, vec3(1.0), 0.55) * pow(max(dot(N, H), 0.0), 60.0) * uSpecular;
     color += uRim * pow(1.0 - ndv, 3.0) * uRimGlow * uGlobalGlow;

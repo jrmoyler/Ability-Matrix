@@ -1093,6 +1093,7 @@ const CORE_FRAGMENT = /* glsl */ `
     float rim = pow(1.0 - ndv, 3.0);
     color += mix(uSeam, uHot, rim) * rim * uRimGlow * (0.4 + 0.6 * power) * uGlobalGlow;
     color += uSeam * vState.y * 0.35 * uGlobalGlow;
+    color *= mix(vec3(.64,.46,.59),vec3(1.10),clamp(ndl * .46 + seam * power + rim * .30,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

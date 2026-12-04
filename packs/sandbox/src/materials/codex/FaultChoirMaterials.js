@@ -278,6 +278,7 @@ const STONE_FRAGMENT = /* glsl */ `
     float sing = vSpike.y * note;
     float tip = smoothstep(0.7, 1.0, vH) * uTipGlow * sing;
     col += uColorVein * (vein * uVeinGlow * (0.25 + 0.75 * sing) + tip) * uShaderIntensity;
+    col *= mix(vec3(.65,.53,.38),vec3(1.11),clamp(diff * .54 + sing * .53 + vein * .38,0.0,1.0));
     gl_FragColor = vec4(col * uGlobalGlow, 1.0);
   }
 `;

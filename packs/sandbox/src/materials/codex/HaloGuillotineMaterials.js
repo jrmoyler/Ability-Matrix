@@ -294,6 +294,7 @@ const BLADE_FRAGMENT = /* glsl */ `
     mask *= softFade(uSceneDepth, screenUV, vViewZ, uCameraNear, uCameraFar, uSoftFade);
     if (mask < 0.004) discard;
     vec3 color = col * uGlow * (1.0 + uFlare) + uColorEdge * fray * 5.0;
+    color *= mix(vec3(.69,.52,.31),vec3(1.09),clamp(edgeCore * .82 + sheen * .4 + fray * .44,0.0,1.0));
     gl_FragColor = vec4(color * uGlobalGlow, clamp(mask, 0.0, 1.0));
   }
 `;

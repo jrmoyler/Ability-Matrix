@@ -768,7 +768,7 @@ ${noiseGLSL}`
   vec3 ramp = mix(uDeep, uBody, smoothstep(0.05, 0.45, s));
   ramp = mix(ramp, uTint, smoothstep(0.6, 1.0, s));
   ramp = mix(ramp, uCore, smoothstep(1.1, 1.45, s));
-  totalEmissiveRadiance += ramp * s * uGlow * flick;
+  totalEmissiveRadiance += ramp * s * s * uGlow * flick;
   // the level itself burns a little brighter as it drains: the line you watch move
   float line = exp(-pow((q.y - uFill) / 0.025, 2.0)) * step(0.02, uFill) * step(uFill, 0.98);
   totalEmissiveRadiance += uTint * line * 0.7 * uGlow * uHeat;

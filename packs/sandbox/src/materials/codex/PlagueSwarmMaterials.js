@@ -589,7 +589,8 @@ const SWARM_FRAGMENT = /* glsl */ `
     } else if (vPart < 2.5) {
       // A translucent blade, brightest at the leading edge, gone at the tip.
       a = (1.0 - smoothstep(0.55, 1.0, vUv.y)) * (0.35 + 0.65 * (1.0 - vUv.x)) * 0.7;
-      col = uColorWing * uWingGlow;
+      float vein = exp(-abs(vUv.x - 0.28 - 0.22 * vUv.y) * 12.0);
+      col = mix(uColorWing, uColorCore, 0.36 * vein) * uWingGlow * (0.74 + 0.48 * vein);
     } else {
       float r = length(vUv * 2.0 - 1.0);
       a = exp(-r * r * 4.0) * (1.0 - smoothstep(0.8, 1.0, r));

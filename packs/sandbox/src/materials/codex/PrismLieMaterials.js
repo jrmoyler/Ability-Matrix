@@ -128,7 +128,7 @@ const CRYSTAL_FRAGMENT = /* glsl */ `
     // Internal dispersion bands climbing the body.
     float bands = 0.5 + 0.5 * sin(vLocal.y * uIridFreq * 3.0 - uTime * 3.0 + vFacet.x);
 
-    vec3 col = uColor * uBody * (0.25 + fres * 1.5) * (0.7 + 0.3 * bands);
+    vec3 col = uColor * uBody * (0.25 + fres * 1.5) * (0.53 + 0.47 * bands);
     col += film * uIrid * (0.15 + 0.85 * fres) * (0.6 + 0.4 * bands);
     col += mix(uColor, uCore, 0.25) * edge * uEdge;
     col += uColor * fres * uRim;

@@ -843,7 +843,7 @@ const VEC_FRAGMENT = /* glsl */ `
     float ham = voronoi2(vLocal.xy * 14.0 + vVec.x * 3.0).x;
     float mott = snoise01(vLocal * 6.0 + vVec.x);
     vec3 albedo = mix(uColorDeep, uColorIron, 0.4 + 0.45 * mott);
-    vec3 col = albedo * (uAmbient + ndl * 1.1) * (0.85 + 0.15 * ham);
+    vec3 col = albedo * (uAmbient + ndl * 1.1) * (0.66 + 0.34 * ham);
     col += mix(uColorIron, uColorTint, 0.3) * spec;
     col += uColorBody * fres * 0.15 * (1.0 - cool * 0.7);
     // Heat lives only at the tip and along the cutting edges of the head (the

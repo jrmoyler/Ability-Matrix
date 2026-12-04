@@ -100,7 +100,7 @@ const STAR_FRAGMENT = /* glsl */ `
     float heat = clamp(facing * 0.75 + (n * 0.5 + 0.5) * 0.3 + crack * 0.25 + pole, 0.0, 1.0);
     vec3 col = gradient4(uColorA, uColorB, uColorC, uColorD, 1.0 - heat);
     float rim = pow(1.0 - facing, 2.2);
-    vec3 color = col * uGlow * (0.55 + 0.6 * heat) + uColorA * pole * uHotspot + uColorC * rim * uGlow * 0.6;
+    vec3 color = col * uGlow * (0.55 + 0.6 * heat) + uColorA * pole * (0.64 + 0.36 * pole) * uHotspot + uColorC * rim * uGlow * 0.6;
     gl_FragColor = vec4(color * uPower * uGlobalGlow, clamp(uPower, 0.0, 1.0));
   }
 `;

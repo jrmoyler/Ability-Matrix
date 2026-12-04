@@ -841,7 +841,7 @@ const MACHINE_FRAGMENT = /* glsl */ `
     float grain = snoise(vec3(vLocal.x * 2.0, vLocal.y * 40.0, vLocal.z * 2.0 + vServo.x)) * 0.5 + 0.5;
     float mott = snoise01(vLocal * 3.0 + vServo.x);
     vec3 albedo = mix(uColorDeep, uColorSteel, 0.6 + 0.4 * grain * mott);
-    vec3 col = albedo * (uAmbient + ndl * 1.1);
+    vec3 col = albedo * (uAmbient + ndl * 1.1) * (0.76 + 0.24 * grain);
     col += mix(uColorSteel * 2.0, uColorTint, 0.15) * spec;
     col += uColorBody * fres * 0.35;
 

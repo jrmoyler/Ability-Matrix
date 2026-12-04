@@ -1209,6 +1209,7 @@ const BARB_FRAGMENT = /* glsl */ `
     // Heat runs down from the head and cools: core → tint.
     float heat = vBarb.x * smoothstep(0.1, 1.0, h + 0.25 * vBarb.x);
     col += mix(uHot, uCore, heat * heat * 0.35) * heat * uGlow * uGlobalGlow;
+    col *= mix(vec3(.68,.57,.40),vec3(1.09),clamp(ndl * .55 + heat * .55 + wear * .22,0.0,1.0));
     gl_FragColor = vec4(col, 1.0);
   }
 `;

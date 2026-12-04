@@ -185,6 +185,13 @@ const CLOUD_FRAGMENT = /* glsl */ `
     float ember = gap * (0.55 + 0.45 * sin(uTime * (3.0 + vLobe * 5.0) + vLobe * 40.0)) * (1.0 - 0.6 * vHeight);
     color += uColorFlash * ember * uEmber * uGlobalGlow;
 
+    // Host charge lights downward-facing lobes from below. Its slow, local
+    // variation keeps a trace of the parasite visible between strike flashes.
+    float lower = (1.0 - smoothstep(0.12, 0.57, vHeight)) * max(0.0, -N.y);
+    float charge = 0.72 + 0.28 * sin(uTime * 3.4 + 1.7 * vLocal.x + vLocal.z);
+    color += uColorLit * lower * charge * (0.09 + 0.11 * open) * uLining * uGlobalGlow;
+
+
     // Sheet lightning: lit from inside, so it falls off with distance from a
     // point within the cluster and leaks out through the thin silhouette and
     // the gaps between lobes — the crevices light up, the faces stay dark.

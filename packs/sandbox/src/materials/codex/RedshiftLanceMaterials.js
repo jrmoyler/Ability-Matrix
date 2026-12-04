@@ -1109,7 +1109,7 @@ const LANCE_FRAGMENT = /* glsl */ `
     // Blued steel / obsidian: dark, with a cool sheen and a hard glint.
     float grain = snoise01(vec3(vAlong * 30.0, vAng * 2.0, 1.7));
     vec3 albedo = mix(uSteel, uSheen, 0.15 + 0.35 * grain);
-    vec3 color = albedo * (0.2 + 1.1 * ndl);
+    vec3 color = albedo * (0.22 + 1.12 * ndl) * (0.73 + 0.27 * grain);
     color += albedo * 0.3 * (0.5 + 0.5 * N.y);
     color += mix(uSheen, vec3(1.0), 0.6) * pow(max(dot(N, H), 0.0), 80.0) * uSpecular;
     color += uSheen * pow(1.0 - ndv, 4.0) * 0.35;

@@ -814,6 +814,7 @@ const BAR_FRAGMENT = /* glsl */ `
     color = mix(color, uHot * 2.0 * uGlobalGlow, burn);
     // The feint is a translucent, scan-sliced afterimage; the real cage is solid.
     float alpha = ghost > 0.5 ? uGhostAlpha * (0.55 + 0.45 * rim) * (1.0 - 0.6 * vBar.w) : 1.0;
+    color *= mix(vec3(.64,.47,.63),vec3(1.08),clamp(ndl * .56 + blade * .36 + pulse * .49 + burn,0.0,1.0));
     gl_FragColor = vec4(color, alpha);
   }
 `;

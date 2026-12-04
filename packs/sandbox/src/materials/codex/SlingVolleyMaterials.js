@@ -1140,7 +1140,7 @@ const STONE_FRAGMENT = /* glsl */ `
     // The leading edge (spin): friction heat on the pointed tips.
     float tip = smoothstep(0.62, 1.0, abs(vLocal.x));
 
-    vec3 col = albedo * (uAmbient + ndl * 1.05);
+    vec3 col = albedo * (uAmbient + ndl * 1.05) * (1.0 - 0.32 * pit);
     col += uColorTint * spec * (0.4 + 0.6 * (1.0 - depthT));
     col += uColorBody * fres * 0.8;
     float flicker = 0.75 + 0.25 * sin(uTime * 9.0 + vo.y * 20.0);

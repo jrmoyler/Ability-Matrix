@@ -1176,6 +1176,7 @@ const SLAB_FRAGMENT = /* glsl */ `
     alpha *= keep * (1.0 - smoothstep(0.30, 0.76, abs(vGrid.y))) * 0.55;
     col += uColorTint * (1.0 - smoothstep(0.0, 0.12, keep)) * step(0.001, uDissolve) * 0.5;
     if (alpha < 0.01) discard;
+    col *= mix(vec3(.51,.69,.77),vec3(1.08),clamp(crown * .48 + lip * .48 + streak * .32,0.0,1.0));
     gl_FragColor = vec4(col * mix(1.0, uGlobalGlow, 0.5), clamp(alpha, 0.0, 1.0));
   }
 `;

@@ -94,7 +94,7 @@ const BLADE_FRAGMENT = /* glsl */ `
 
     // Obsidian with a slow violet bruise moving through it.
     float n = fbm3(vec3(p * uNoiseScale, uTime * 0.25 + uSeed));
-    vec3 col = uColorBody + uColorBruise * smoothstep(0.1, 0.8, n * 0.5 + 0.5) * uBruise;
+    vec3 col = uColorBody * (0.75 + 0.25 * across) + uColorBruise * smoothstep(0.1, 0.8, n * 0.5 + 0.5) * uBruise;
 
     // The temper line, wavering a little way in from the edge.
     float hamonAt = 0.11 + 0.025 * sin(atan(p.x, R - p.y) * 18.0 + n * 2.0);

@@ -1123,7 +1123,7 @@ varying float vBoltHeat; varying float vBoltFresh; varying float vBoltY; varying
   vec3 ramp = mix(uDeep, uBody, smoothstep(0.0, 0.35, s));
   ramp = mix(ramp, uTint, smoothstep(0.45, 0.9, s));
   ramp = mix(ramp, uCore * 1.25, smoothstep(1.05, 1.5, s));
-  totalEmissiveRadiance += ramp * s * uGlow;
+  totalEmissiveRadiance += ramp * s * smoothstep(0.08, 0.85, s) * uGlow;
   vec3 V = normalize(vViewPosition);
   float fres = pow(1.0 - abs(dot(normalize(normal), V)), 4.0);
   totalEmissiveRadiance += uBody * fres * uRim * (0.3 + 0.7 * min(p, 1.0));

@@ -1056,6 +1056,7 @@ const GEYSER_FRAGMENT = /* glsl */ `
     vec2 screenUV = gl_FragCoord.xy / uResolution;
     alpha *= softFade(uSceneDepth, screenUV, vViewZ, uCameraNear, uCameraFar, uSoftFade);
     if (alpha < 0.004) discard;
+    col *= mix(vec3(.54,.63,.29),vec3(1.12),clamp(vein * .83 + fres * .34 + spec,0.0,1.0));
     gl_FragColor = vec4(col * uGlobalGlow, clamp(alpha, 0.0, 1.0));
   }
 `;

@@ -108,7 +108,7 @@ const PUPPET_FRAGMENT = /* glsl */ `
     // the pivots burn where two parts meet
     float joint = exp(-pow(vY / 0.09, 2.0)) + exp(-pow((1.0 - vY) / 0.09, 2.0));
 
-    vec3 col = uColorBody * diff * (1.0 - grain * 0.6);
+    vec3 col = uColorBody * diff * (0.85 - grain * 0.45);
     col += vec3(spec) * 0.6;
     col += uColorRim * fres * uRimGlow * uGlobalGlow;
     col += uColorJoint * joint * uJointGlow * uGlobalGlow * uShaderIntensity;

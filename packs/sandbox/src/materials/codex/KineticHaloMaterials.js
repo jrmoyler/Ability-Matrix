@@ -799,7 +799,7 @@ const WHEEL_COLOR = /* glsl */ `
     float grain = snoise(vec3(vWheel.x * 90.0, vWheelLocal.y * 6.0, face)) * 0.5 + 0.5;
     // Top and bottom are the lit body, the faces round the edge go to the deep tone.
     float lit = (face == 0.0 || face == 4.0) ? 1.0 : 0.35;
-    diffuseColor.rgb = mix(uColorDeep, uColorBody, lit * (0.75 + 0.25 * grain));
+    diffuseColor.rgb = mix(uColorDeep, uColorBody, lit * (0.55 + 0.42 * grain));
   }
 `;
 const WHEEL_EMISSIVE = /* glsl */ `

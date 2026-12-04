@@ -79,7 +79,8 @@ export async function createShotRuntime(spec) {
   ctx.onSpellHit = (ability) => dummies.killZone(undefined, zones.get(ability) ?? undefined);
 
   // Pre-passes some shots render with the layer's renderer (Orbital Lance's volume).
-  layer.beforeRender.add((gl, camera) => runtime.manager.preRender?.(gl, camera, null));
+  const preRender = (gl, camera) => runtime.manager.preRender?.(gl, camera, null);
+  layer.beforeRender.add(preRender);
 
   const zoneRadiusOf = spec.config.zoneRadiusOf ?? ((id) => settings[id]?.zoneRadius ?? 5);
   let wasActive = false;
@@ -162,7 +163,7 @@ export async function createShotRuntime(spec) {
     runes.update(time);
     const focus = runtime.manager.focus;
     runeDecal.sync(focus?.centre ?? lastCentre, Boolean(focus), dt);
-    layer.mirrorLights([lights]);
+    layer.mirrorLights(lights);
   };
 
   /** Called by the sandbox after it has drawn its own frame. */
@@ -202,7 +203,10 @@ export async function createShotRuntime(spec) {
     lights.dispose?.();
     runes.dispose();
     runeDecal.dispose();
-    layer.releaseLights();
+    layer.releaseLights(lights);
+    layer.frames.delete(spec.frame);
+    layer.beforeRender.delete(preRender);
+    runeDecal.mesh.removeFromParent();
   };
 
   runtime.layer = layer;

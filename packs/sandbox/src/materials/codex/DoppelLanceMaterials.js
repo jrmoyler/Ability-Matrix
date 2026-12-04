@@ -1074,6 +1074,7 @@ const LANCE_FRAGMENT = /* glsl */ `
     float tip = 1.0 - smoothstep(0.0, 0.25, h);
     color += uTint * tip * tip * uHeat * 0.3 * uGlobalGlow;
     color = mix(color, uHot * uHeatGlow * uGlobalGlow, max(front * step(uReveal, 0.999), bite) * 0.9);
+    color *= mix(vec3(.61,.45,.58),vec3(1.10),clamp(ndl * .64 + run * .43 + tip * .3 + bite,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

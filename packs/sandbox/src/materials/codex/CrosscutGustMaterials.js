@@ -1518,6 +1518,7 @@ const BLADE_FRAGMENT = /* glsl */ `
     glow += uColorTint * burn * 1.2 * uShaderIntensity;
     float alpha = uOpacity * (0.78 + 0.22 * streak) * (1.0 - 0.5 * fray) * smoothstep(0.0, 0.04, vU);
     alpha = max(alpha, cut * keep);
+    col *= mix(vec3(.43,.66,.67),vec3(1.07),clamp(fres * .55 + streak * .35 + cut,0.0,1.0));
     gl_FragColor = vec4((col + glow) * uGlobalGlow, clamp(alpha * keep, 0.0, 1.0));
   }
 `;

@@ -1081,6 +1081,7 @@ const BLADE_FRAGMENT = /* glsl */ `
     float rim = smoothstep(0.82, 1.0, vEdge);
     col += mix(uColorBody * 1.4, uColorCore * 1.5, uHeat) * rim * uEdgeGlow * (0.6 + 0.4 * uHeat) * uShaderIntensity;
     col += uColorCore * bite * 2.5;
+    col *= mix(vec3(.56,.48,.68), vec3(1.10), clamp(film * .42 + rim + spec * .38, 0.0, 1.0));
     gl_FragColor = vec4(col * uGlobalGlow, 1.0);
   }
 `;

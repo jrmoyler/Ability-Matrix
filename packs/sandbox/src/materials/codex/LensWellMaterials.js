@@ -827,7 +827,7 @@ ${noiseGLSL}`
   totalEmissiveRadiance += ramp * s * uGlow * flick;
   vec3 V = normalize(vViewPosition);
   float fres = pow(1.0 - abs(dot(normalize(normal), V)), 2.5);
-  totalEmissiveRadiance += mix(uDeep, uBody, 0.6) * fres * uRim;
+  totalEmissiveRadiance += mix(uDeep, uBody, 0.8) * fres * fres * uRim;
 }`
         );
     },

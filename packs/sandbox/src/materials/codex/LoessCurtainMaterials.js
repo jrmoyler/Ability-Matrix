@@ -1308,7 +1308,7 @@ const DRIFT_COLOR = /* glsl */ `
   vec3 rampC = mix(uColorDeep, uColorBody, kk);
   rampC = mix(rampC, uColorTint, clamp(vColor.g * (0.6 + 0.6 * clumpN), 0.0, 1.0));
   rampC *= 0.85 + 0.3 * grainN;
-  diffuseColor.rgb *= rampC;
+  diffuseColor.rgb *= rampC * mix(vec3(.67,.56,.42), vec3(1.13), clamp(rampC.r, 0.0, 1.0));
 `;
 
 /**

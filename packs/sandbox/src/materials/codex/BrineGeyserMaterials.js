@@ -196,6 +196,7 @@ const COLUMN_FRAGMENT = /* glsl */ `
     vec2 screenUV = gl_FragCoord.xy / uResolution;
     a *= softFade(uSceneDepth, screenUV, vViewZ, uCameraNear, uCameraFar, 0.3);
     if (a < 0.004) discard;
+    col *= mix(vec3(.39,.59,.70),vec3(1.06),clamp(foam + bands * .42 + fres * .35,0.0,1.0));
     gl_FragColor = vec4(col * uGlobalGlow, clamp(a, 0.0, 1.0));
   }
 `;

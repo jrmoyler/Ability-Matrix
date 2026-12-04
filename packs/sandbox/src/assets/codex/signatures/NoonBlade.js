@@ -106,9 +106,9 @@ export function createSignature() {
     (p, i, n, cast) => {
       const t = sinceImpact(cast),
         swing = -0.85 + cast.u * 1.45 - clamp(t * 2.9) * 1.22 + 0.13 * Math.sin(4 * t) * Math.exp(-t);
-      p.position.set(Math.sin(swing) * 0.66, 1.21 - 0.25 * clamp(t * 3), cast.u * cast.length);
-      p.rotation.set(-0.38, swing, 0.09 * Math.cos(swing));
-      p.scale.y = 1.23;
+      p.position.set(Math.sin(swing) * 0.66, 0.97 - 0.31 * clamp(t * 3), cast.u * cast.length);
+      p.rotation.set(-0.27, swing, 0.16 + 0.14 * Math.cos(swing));
+      p.scale.y = 1.42;
     }
   );
   const rays = chased(
@@ -131,7 +131,7 @@ export function createSignature() {
         t = sinceImpact(cast);
       p.position.set(Math.sin(a) * 2.2, 0.12, cast.u * cast.length + Math.cos(a) * 1.45);
       p.rotation.set(-Math.PI / 2, 0, a);
-      p.scale.y = 0.24 + 0.79 * clamp(t * 4);
+      p.scale.y = 0.16 + 0.58 * clamp(t * 4);
     }
   );
   return assembly(blade, rays);

@@ -801,6 +801,7 @@ const TUBE_FRAGMENT = /* glsl */ `
     // Foot heat where it was driven into the floor.
     float foot = 1.0 - smoothstep(0.0, 0.08, h);
     color += mix(uTint, uGlowColor, 0.4) * foot * heat * 0.35 * uGlobalGlow;
+    color *= mix(vec3(.60,.52,.39),vec3(1.08),clamp(ndl * .52 + band * .75 + foot * heat,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

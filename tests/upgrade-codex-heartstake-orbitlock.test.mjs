@@ -100,6 +100,10 @@ test('orbitlock: singularity and well form, the slam hits, the moons are dragged
     while (a.isActive && frames < 600) {
       a.update(1 / 30);
       frames++;
+      if (a.phase === 'impact' && a.impactTime === 0) {
+        assert.equal(a.vortex.visible, false, 'the unformed disc stays hidden on the transition frame');
+        assert.equal(a.lens.visible, false, 'the lens waits until the core has formed');
+      }
       if (a.core.visible) coreSeen++;
       if (a.vortex.visible) maxOuter = Math.max(maxOuter, a._vortexState.outer);
       if (a._slammed && a.planetMesh.visible) {

@@ -1271,6 +1271,7 @@ const PIPE_FRAGMENT = /* glsl */ `
     // A thin lime rim on a sounding pipe, and the bronze flare on the beat.
     color += uMouth * pow(1.0 - ndv, 3.0) * uRim * speak * uGlobalGlow;
     color += uShine * vPipe.w * uFlash * (0.3 + shine) * (0.4 + 0.6 * ndl);
+    color *= mix(vec3(.64,.58,.40),vec3(1.09),clamp(ndl * .52 + mouth * speak + shine * .35,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

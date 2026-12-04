@@ -425,7 +425,9 @@ const DETAIL_FRAGMENT = /* glsl */ `
     vec3 col = mix(uColorC, uColorB, mix(1.0, form, uDeep));
     col *= 0.86 + 0.28 * fract(vInfo.y * 0.61803 + vInfo.x * 0.37);
     col = mix(col, uColorC, pat * 0.35 * uDeep);
-    col += uColorB * pat * 0.22 * uGlow;
+    float fall = pow(0.5 + 0.5 * cos(vSpan * 8.0 + uTime * 4.4), 3.0);
+    col *= 0.74 + 0.26 * lit;
+    col += uColorB * pat * fall * 0.32 * uGlow;
     // The fresnel shell.
     col += mix(uColorB, uColorA, rim) * rim * uRim * uGlow * 1.15;
     // Hot core parts breathe.

@@ -158,7 +158,7 @@ const STONE_FRAGMENT = /* glsl */ `
     vec3 base = mix(uStone, uStoneLight, mott * 0.7 + strata * 0.15);
     vec3 L = normalize(uLightDir);
     float diff = max(dot(N, L), 0.0);
-    vec3 color = base * (0.22 + 0.78 * diff) + base * 0.12;
+    vec3 color = base * (0.28 + 0.88 * diff) * (0.75 + 0.25 * strata);
 
     // Runes carved down both broad faces.
     float face = smoothstep(0.6, 0.85, abs(vNormalL.z));

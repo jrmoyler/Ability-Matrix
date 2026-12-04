@@ -1057,7 +1057,7 @@ const BLADE_COLOR = /* glsl */ `
     float grain = snoise(vec3(vBlade.x * 30.0, vBlade.y * 4.0, uSeed)) * 0.5 + 0.5;
     // Lacquer: the deep tone over the flat, the lit body toward the thick spine.
     float spine = 1.0 - smoothstep(0.0, 0.5, vBlade.y);
-    diffuseColor.rgb = mix(uColorDeep, uColorBody, 0.35 + 0.45 * spine + 0.2 * grain);
+    diffuseColor.rgb = mix(uColorDeep, uColorBody, 0.20 + 0.56 * spine + 0.24 * grain);
     diffuseColor.rgb *= 1.0 - 0.6 * bladeSeam(vBlade);
     diffuseColor.rgb = mix(diffuseColor.rgb, uColorDeep * 0.6, uGhost * 0.5);
   }

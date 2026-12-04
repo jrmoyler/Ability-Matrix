@@ -1076,6 +1076,7 @@ const CORD_FRAGMENT = /* glsl */ `
     color += uHot * seam * uSlam * 1.4 * uGlobalGlow;
 
     color = mix(color, uHot * 1.6 * uGlobalGlow, burn);
+    color *= mix(vec3(.54,.51,.65),vec3(1.10),clamp(ndl * .45 + pulse * .68 + seam * .36 + burn,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

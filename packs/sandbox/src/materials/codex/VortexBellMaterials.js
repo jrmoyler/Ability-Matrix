@@ -159,7 +159,7 @@ const BELL_FRAGMENT = /* glsl */ `
     float lip = exp(-vY * 18.0);
     float band = uBand < 0.0 ? 0.0 : exp(-pow((vY - uBand) / max(uBandWidth, 0.01), 2.0));
 
-    vec3 col = mix(uColorC, uColorB, haze) * (uBodyGlow + rim * uRimGlow);
+    vec3 col = mix(uColorC, uColorB, haze * (0.6 + 0.4 * streakLine)) * (uBodyGlow + rim * uRimGlow);
     col += uColorA * streak * uStreakGlow * (0.4 + 0.6 * rim + 0.3 * haze);
     col += uColorA * lip * uLipGlow;
     col += uColorBand * band * uBandGlow * (0.5 + rim);

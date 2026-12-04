@@ -1045,7 +1045,7 @@ const SEED_COLOR = /* glsl */ `
     gSeedSeam = smoothstep(slit + 0.22, slit, gSeedLobe) * (1.0 - smoothstep(0.3, 0.46, abs(y)));
     float grain = snoise(vSeedLocal * 9.0) * 0.5 + 0.5;
     vec3 shell = mix(uColorShell, uColorLit, smoothstep(-0.2, 1.0, gSeedLobe) * 0.75 + 0.15 * grain);
-    diffuseColor.rgb = shell;
+    diffuseColor.rgb = shell * mix(vec3(.68,.76,.90), vec3(1.10), gSeedSeam);
   }
 `;
 const SEED_EMISSIVE = /* glsl */ `

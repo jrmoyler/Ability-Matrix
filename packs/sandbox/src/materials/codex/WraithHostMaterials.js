@@ -379,7 +379,7 @@ const WRAITH_FRAGMENT = /* glsl */ `
     float eyeHalo = exp(-dot(e, e) / (es * es * 9.0)) * front * 0.25;
 
     float darkFace = 1.0 - face * uFaceDark;
-    vec3 color = uColorBody * haze * darkFace
+    vec3 color = uColorBody * haze * darkFace * (0.66 + 0.34 * cos(bearing * 6.0 + v * 3.7 + wisp))
                + uColorRim * fres * uRimGlow * darkFace * (0.7 + 0.3 * wisp)
                + uColorEye * (eye * uEyeGlow + eyeHalo * uEyeGlow)
                + uColorFray * fray * 3.0;

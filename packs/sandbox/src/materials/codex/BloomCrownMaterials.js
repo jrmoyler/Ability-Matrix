@@ -187,6 +187,7 @@ const PETAL_FRAGMENT = /* glsl */ `
     // The charge: white-hot from the heart out as the crown gathers to strike.
     float charge = vPetal.z;
     color += uColorCharge * charge * uChargeGlow * (0.4 + 0.6 * smoothstep(1.0, 0.0, s - charge * 0.6));
+    color *= mix(vec3(.67,.45,.60),vec3(1.06),clamp(wrap * .55 + vein * .24 + charge * .6 + rim * .44,0.0,1.0));
     gl_FragColor = vec4(color * uGlobalGlow, 1.0);
   }
 `;

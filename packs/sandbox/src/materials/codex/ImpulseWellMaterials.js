@@ -974,7 +974,7 @@ const SLAB_FRAGMENT_PARS = /* glsl */ `
 const SLAB_COLOR = /* glsl */ `
   {
     float grain = snoise(vSlabLocal * 7.0 + uSeed) * 0.5 + 0.5;
-    diffuseColor.rgb = mix(uColorDeep, uColorBody, 0.35 + 0.45 * grain) * (1.0 - 0.35 * vUnder);
+    diffuseColor.rgb = mix(uColorDeep, uColorBody, 0.30 + 0.58 * grain) * (1.0 - 0.55 * vUnder);
   }
 `;
 const SLAB_EMISSIVE = /* glsl */ `

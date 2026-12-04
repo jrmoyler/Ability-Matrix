@@ -801,7 +801,7 @@ vEdge = aEdge; vPane = aPane; vInst = aInst;
   float cells = mirCells(vPane * vec2(4.0, 5.5) + vInst.x * 13.0);
   float crackLine = smoothstep(0.09 * crack, 0.0, cells) * step(0.01, crack);
   float pulse = 1.0 + uPulse;
-  totalEmissiveRadiance += refl * uReflect * (1.0 - vEdge * 0.7);
+  totalEmissiveRadiance += refl * uReflect * (0.76 - vEdge * 0.54);
   totalEmissiveRadiance += uRimColor * fres * uRim * pulse;
   totalEmissiveRadiance += uSky * streak * uStreak;
   totalEmissiveRadiance += uEdgeColor * frameLine * uFrame * pulse * (0.85 + 0.15 * sin(uTime * 6.0 + vMW.y * 3.0));

@@ -104,7 +104,7 @@ const LINK_FRAGMENT = /* glsl */ `
     float spec = pow(max(dot(N, H), 0.0), 70.0);
     vec3 sky = skyAt(reflect(-V, N)) * uEnvAmt;
 
-    vec3 col = mix(uColorA, uColorB, diff * 0.8 + fres * 0.3) * uCore;
+    vec3 col = mix(uColorA, uColorB, clamp(diff * 0.68 + fres * 0.28 + vein * 0.12, 0.0, 1.0)) * uCore;
     col += sky * (0.15 + fres * 0.7);
     col += uColorC * (fres * uRimGlow + vein * 1.4 * uShaderIntensity + sparkle * 2.0 + spec * 3.0);
     col += uColorC * vLink.x * 2.5;

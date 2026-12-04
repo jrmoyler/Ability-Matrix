@@ -798,6 +798,7 @@ const BAR_FRAGMENT = /* glsl */ `
     // The erase front burns white, then violet, then into the dark.
     color = mix(color, uHot * 2.4 * uGlobalGlow, edge * edge);
     color += uRim * edge * 1.5 * uGlobalGlow;
+    color *= mix(vec3(.45,.59,.78),vec3(1.10),clamp(face * .4 + lit * .6 + newest * .55 + edge,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

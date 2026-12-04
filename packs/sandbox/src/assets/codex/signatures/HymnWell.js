@@ -64,9 +64,10 @@ export function createSignature() {
       const k = i - 5,
         t = sinceImpact(cast),
         note = Math.max(0, Math.cos(t * 6 - Math.abs(k) * 0.65));
-      p.position.set(k * 0.39, 0.15, cast.u * cast.length + 0.075 * k * k);
+      const rest = Math.sign(k) * 0.21;
+      p.position.set(k * 0.38 + rest, 0.11 + 0.16 * note, cast.u * cast.length + 0.085 * k * k);
       p.rotation.z = -k * 0.055;
-      p.scale.y = 0.6 + 0.13 * Math.abs(k) + 0.26 * note;
+      p.scale.y = 0.50 + 0.18 * Math.abs(k) + 0.32 * note;
     }
   );
   const reed = chased(

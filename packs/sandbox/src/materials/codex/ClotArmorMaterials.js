@@ -204,6 +204,7 @@ const PLATE_FRAGMENT = /* glsl */ `
 
     vec3 emit = uColorRim * glow + uColorCrack * (cr * uCrackGlow + burn * uEdgeGlow);
     color += emit * uGlobalGlow * uShaderIntensity;
+    color *= mix(vec3(.75,.45,.49),vec3(1.08),clamp(lip * .52 + gloss + cr * .70 + rim * .37,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

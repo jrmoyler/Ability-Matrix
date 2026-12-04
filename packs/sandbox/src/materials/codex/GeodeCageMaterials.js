@@ -862,6 +862,7 @@ const GEO_FRAGMENT = /* glsl */ `
     color += uGlow * bed * inner * 0.12 * heat * uCrystalGlow * uGlobalGlow;
 
     color = mix(color, uHot * 2.0 * uGlobalGlow, burn);
+    color *= mix(vec3(.60,.48,.70),vec3(1.08),clamp(crystal * .58 + seam * .56 + inner * .27 + burn,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

@@ -179,6 +179,7 @@ const STAKE_FRAGMENT = /* glsl */ `
     vec3 dry = uColorDry * (0.35 + 0.65 * diff) + uColorDry * fres * 0.4;
     col = mix(col, dry, uDry);
     col += uColorHot * fray * 3.0 * uGlobalGlow;
+    col *= mix(vec3(.69,.40,.46),vec3(1.10),clamp(surge * .82 + vein * .42 + heart * .44 + spec,0.0,1.0));
     gl_FragColor = vec4(col, 1.0);
   }
 `;

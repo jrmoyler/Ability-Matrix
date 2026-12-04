@@ -1107,7 +1107,7 @@ float maulHash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719)))
   vec3 ramp = mix(uDeep, uBody, smoothstep(0.0, 0.35, h));
   ramp = mix(ramp, uHot, smoothstep(0.35, 0.8, h));
   ramp = mix(ramp, vec3(1.0, 0.92, 0.8) * 1.6, smoothstep(0.95, 1.4, h));
-  totalEmissiveRadiance += ramp * h * uGlow * flick;
+  totalEmissiveRadiance += ramp * h * smoothstep(0.05, 0.84, h) * uGlow * flick;
   vec3 V = normalize(vViewPosition);
   float fres = pow(1.0 - abs(dot(normalize(normal), V)), 3.0);
   totalEmissiveRadiance += uRimColor * fres * uRim;

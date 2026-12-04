@@ -1082,6 +1082,7 @@ const LANCE_FRAGMENT = /* glsl */ `
     // The unmaking front burns white, then violet, then into the dark.
     color = mix(color, uHot * 2.2 * uGlobalGlow, edge * edge);
     color += uRim * edge * 1.4 * uGlobalGlow;
+    color *= mix(vec3(.56,.63,.84), vec3(1.10), clamp(ndl * .74 + seam * .52 + edge, 0.0, 1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;

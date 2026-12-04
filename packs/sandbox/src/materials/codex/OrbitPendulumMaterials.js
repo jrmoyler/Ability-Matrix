@@ -846,7 +846,7 @@ const TRAIL_FRAGMENT = /* glsl */ `
     float carved = clamp(field, 0.0, 1.0);
     vec3 col = mix(uColorC, uColorA, vAlong);
     col += uColorB * carved * uEdge * 0.5;
-    float core = (1.0 - smoothstep(0.0, 0.32, x)) * (1.0 - vAge);
+    float core = (1.0 - smoothstep(0.06, 0.28, abs(x - 0.18 * sin(vAlong * 3.14159)))) * (1.0 - vAge);
     col = mix(col, uColorB, core * uCore);
     // Breaks up from the tail forward, the way an old beam goes to embers.
     float n = snoise01(vec3(vLocal * uLength * 1.3 - uTime * 0.7, vUv.y * 1.4, uSeed));

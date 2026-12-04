@@ -70,7 +70,7 @@ export default {
     archSeamGlow: 1, // glow of the cracks and runes in the stone
     archRunes: 1, // strength of the rune bands marching along the frame
     archGloss: 0.8, // specular sheen of the stone
-    archColor: '#221b33', // the stone itself
+    archColor: '#3a2c49', // the stone itself
     waveTime: 0.55, // seconds a strike wave takes to run caster → front
 
     /* ================================================================ */
@@ -93,7 +93,7 @@ export default {
     weaveDensity: 6, // threads across the corridor
     weaveThread: 0.05, // thread thickness (fraction of a cell)
     weaveGlow: 0.6, // thread brightness (the weave rides on the filled field)
-    fieldGlow: 1.3, // emissive gain of the filled bent-space field
+    fieldGlow: 0.87, // emissive gain of the filled bent-space field
     fieldFlow: 0.6, // how fast its bands drag toward the front
     rimGlow: 1, // the crushed lip along the capsule edge
     waveWidth: 0.45, // metres of the strike wave's bright front
@@ -133,7 +133,7 @@ export default {
     /* ================================================================ */
     compressionScale: 1, // compression ring size
     compressionDuration: 0.5, // seconds a compression wave runs
-    compressionGlow: 1, // emissive gain
+    compressionGlow: 0.82, // emissive gain
     contactScale: 1.3, // contact rosette size, × zoneRadius
     contactDuration: 0.6, // seconds a rosette lasts
     contactGlow: 1.2, // rosette, burst and decal strength
@@ -142,12 +142,12 @@ export default {
     weightFall: 0.22, // seconds it takes to land (burst + crack on landing)
     weightLinger: 1.4, // seconds it settles, sinks and dissolves
     weightSink: 0.55, // how far it sinks into the floor, × its size
-    weightGlow: 1.4, // its seams' flare on landing
+    weightGlow: 0.98, // its seams' flare on landing
     weightShake: 0.12, // trauma on each landing (× explosionIntensity)
     threadLength: 7, // metres of warp thread the weight hangs from
     threadWidth: 0.05, // its radius, metres
     threadSnap: 0.35, // seconds it takes to snap and whip away after landing
-    threadGlow: 1.2, // its brightness
+    threadGlow: 0.75, // its brightness
 
     /* ================================================================ */
     /* 6 · THE LENS — screen-space pull toward the spine                 */

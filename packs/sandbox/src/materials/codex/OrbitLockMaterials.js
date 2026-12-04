@@ -258,7 +258,7 @@ const PLANET_FRAGMENT = /* glsl */ `
     crack = pow(crack, mix(24.0, 6.0, clamp(uFissure, 0.0, 1.0)));
     float seam = max(crack, smoothstep(0.92, 1.0, bands) * 0.6);
     vec3 fissure = mix(uColorBand, uColorCore, seam) * seam * uGlow * 2.2;
-    vec3 col = rock + fissure + uColorRim * fres * uRim;
+    vec3 col = rock * (0.73 + 0.27 * bands) + fissure + uColorRim * fres * uRim;
     col += mix(uColorBand, uColorCore, uHeat) * uHeat * 2.5 * (0.4 + seam);
 
     // Burning into the floor: noise threshold with a hot edge.

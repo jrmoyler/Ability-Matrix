@@ -1130,6 +1130,7 @@ const METAL_FRAGMENT = /* glsl */ `
     color += mix(uSeam, uHot, uHeat) * edge * (0.25 + 1.2 * uHeat) * uEdgeGlow * uGlobalGlow;
 
     color = mix(color, uHot * 2.0 * uGlobalGlow, burn);
+    color *= mix(vec3(.52,.65,.70),vec3(1.09),clamp(ndl * .45 + edge * .78 + seam * .40 + burn,0.0,1.0));
     gl_FragColor = vec4(color, 1.0);
   }
 `;
