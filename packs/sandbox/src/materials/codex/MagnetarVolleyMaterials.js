@@ -877,11 +877,11 @@ const SCAR_FRAGMENT = /* glsl */ `
     float x = abs(vUv.y);
     float along = vUv.x * uLength;
     float grain = snoise(vec3(vWorld.xz * 1.1, uSeed)) * 0.5 + 0.5;
-    float seam = smoothstep(0.55, 1.0, grain) * smoothstep(0.8, 0.0, x);
+    float seam = smoothstep(0.55, 1.0, grain) * (1.0 - smoothstep(0.0, 0.8, x));
     seam = clamp(seam, 0.0, 1.0);
     float cool = 1.0 - vAge;
     float mask = (1.0 - smoothstep(0.55, 1.0, x + (grain - 0.5) * 0.35)) * (0.45 + 0.55 * grain);
-    mask *= smoothstep(1.0, 0.6, vAge) * uOpacity;
+    mask *= (1.0 - smoothstep(0.6, 1.0, vAge)) * uOpacity;
     if (mask < 0.01) discard;
     // Dark scorched bed, with the element's hot seam cooling out of it.
     vec3 col = uColorB * 0.35 + uColorA * seam * cool * cool * uGlow;
@@ -1253,7 +1253,7 @@ const FIELD_FRAGMENT = /* glsl */ `
     float t = vUv.x;
     float ph = fract(t * 2.0 - vState.z + vShell * 0.37);
     float packet = smoothstep(0.7, 0.95, ph) * (1.0 - smoothstep(0.95, 1.0, ph));
-    float ends = smoothstep(0.0, 0.1, t) * smoothstep(1.0, 0.9, t);
+    float ends = smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(0.9, 1.0, t));
     vec3 color = uDeepE * 0.5 + uSeam * (0.05 + 0.6 * packet);
     gl_FragColor = vec4(color * uGlow * uGlobalGlow * ends * vState.x * (1.0 - 0.3 * vShell), 1.0);
   }

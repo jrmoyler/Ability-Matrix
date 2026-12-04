@@ -275,10 +275,10 @@ const ORB_FRAGMENT = /* glsl */ `
     float core = pow(ndv, 4.0);
     vec3 env = texture2D(uEnvMap, equirectUv(reflect(-V, N))).rgb;
 
-    vec3 col = inner * uFacetGlow + uCore * core * uCoreGlow;
+    vec3 col = inner * uFacetGlow * 0.76 + uCore * (core * core) * uCoreGlow * 0.72;
     // Every facet catches the light differently.
     float facet = hash13(floor(N * 9.0) + uSeed);
-    col += uCrystal * facet * 0.6 * uFacetGlow + env * 0.5;
+    col += uCrystal * facet * 0.44 * uFacetGlow + env * (0.16 + 0.28 * facet);
     col += uRimColor * pow(1.0 - ndv, 2.5) * uRimGlow;
     col *= 1.0 + uFlare * 2.0;
     gl_FragColor = vec4(col * uGlobalGlow, 1.0);

@@ -215,7 +215,7 @@ const GROUND_FRAGMENT = /* glsl */ `
     float rad = length(q) * 2.0;
     float ang = atan(q.y, q.x);
     float grain = snoise(vec3(vWorld.xz * 0.85, uSeed)) * 0.5 + 0.5;
-    float pat = smoothstep(0.25, 0.05, abs(rad - 0.45)) * grain;
+    float pat = (1.0 - smoothstep(0.05, 0.25, abs(rad - 0.45))) * grain;
     pat = clamp(pat, 0.0, 1.0);
     float rag = fbm3(vec3(vWorld.xz * 0.45, uSeed * 3.7)) * 0.5 + 0.5;
     // A ragged disc that lands from the centre out.

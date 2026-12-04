@@ -135,8 +135,8 @@ const WALL_FRAGMENT = /* glsl */ `
     col += uColorBase * base * uBaseGlow;
     col += uColorRing * cut * uCutGlow;
 
-    float a = uOpacity * (inner ? 0.85 : 1.0);
-    a = max(a, clamp(lip + base * 0.5, 0.0, 1.0));
+    float a = uOpacity * (inner ? 0.18 : 0.24) + bands * flick * 0.22 + cut * 0.45;
+    a = max(a, clamp(lip * 0.84 + base * 0.35, 0.0, 1.0));
 
     // Shredding away after the shear, from the cut outward.
     if (uShred > 0.0) {

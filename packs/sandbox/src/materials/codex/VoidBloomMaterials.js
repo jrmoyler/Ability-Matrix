@@ -138,7 +138,7 @@ const PETAL_FRAGMENT = /* glsl */ `
     float fres = pow(max(1.0 - ndv, 0.0), 2.5);
 
     // Veins: a midrib and herringbone side veins, pulses running to the base.
-    float midrib = exp(-pow(abs(u / 0.06), 2.0)) * smoothstep(0.98, 0.7, v);
+    float midrib = exp(-pow(abs(u / 0.06), 2.0)) * (1.0 - smoothstep(0.7, 0.98, v));
     float hv = fract(v * uVeins - au * 1.4 + vSeed);
     float side = (1.0 - smoothstep(0.0, 0.06, min(hv, 1.0 - hv))) * smoothstep(0.08, 0.25, au) * (1.0 - smoothstep(0.7, 0.92, au));
     float pulse = pow(max(0.5 + 0.5 * sin((v * 2.5 + uFlow + vSeed) * 6.2831853), 0.0), 4.0);

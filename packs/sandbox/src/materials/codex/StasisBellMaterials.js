@@ -101,9 +101,9 @@ const BRASS_FRAGMENT = /* glsl */ `
     // Inscription bands round the waist and the sound-bow: a row of glyph
     // dashes between two rules.
     float y = vLocal.y;
-    float band1 = smoothstep(0.012, 0.0, abs(y + 0.47) - 0.05);
-    float band2 = smoothstep(0.012, 0.0, abs(y + 0.86) - 0.025);
-    float rules = smoothstep(0.006, 0.0, abs(abs(y + 0.47) - 0.05)) + smoothstep(0.006, 0.0, abs(abs(y + 0.86) - 0.025));
+    float band1 = (1.0 - smoothstep(0.0, 0.012, abs(y + 0.47) - 0.05));
+    float band2 = (1.0 - smoothstep(0.0, 0.012, abs(y + 0.86) - 0.025));
+    float rules = (1.0 - smoothstep(0.0, 0.006, abs(abs(y + 0.47) - 0.05))) + (1.0 - smoothstep(0.0, 0.006, abs(abs(y + 0.86) - 0.025)));
     float glyph = step(0.55, hash13(vec3(floor(vAng * 64.0), floor((y + 0.47) * 40.0), 3.0))) * band1;
     float engr = clamp((rules + glyph * 0.8 + band2 * step(0.5, fract(vAng * 48.0))) * uInscribe, 0.0, 1.0) * uEngrave;
     // Turned rings on everything else.

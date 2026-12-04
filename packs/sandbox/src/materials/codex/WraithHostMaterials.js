@@ -505,7 +505,7 @@ const WAIL_FRAGMENT = /* glsl */ `
     float n = snoise(vec3(vUv2 * 3.0, uTime * 1.5 + uSeed));
     vec2 dir = normalize(vUv2 + 1e-5);
     vec2 offset = dir * (0.8 + 0.2 * n);
-    float mask = smoothstep(1.0, 0.6, r) * smoothstep(0.0, 0.15, r);
+    float mask = (1.0 - smoothstep(0.6, 1.0, r)) * smoothstep(0.0, 0.15, r);
     float strength = uStrength * uShaderIntensity * wave * mask;
     if (strength < 0.002) discard;
     gl_FragColor = vec4(offset * 0.5 + 0.5, strength, mask);

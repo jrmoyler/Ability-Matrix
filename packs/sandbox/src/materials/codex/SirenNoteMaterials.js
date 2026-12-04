@@ -601,7 +601,7 @@ const GROUND_FRAGMENT = /* glsl */ `
     float mk = 0.5 - 0.5 * cos(uMorph);
     float f = mix(fa, fb, mk * 0.65);
     float line = 1.0 - smoothstep(uLineWidth * 0.3, uLineWidth, abs(f));
-    float lobe = smoothstep(0.05, 0.45, f) + 0.45 * smoothstep(-0.05, -0.5, f);
+    float lobe = smoothstep(0.05, 0.45, f) + 0.45 * (1.0 - smoothstep(-0.5, -0.05, f));
 
     float behind = step(vP.x, uReach);
     float lip = smoothstep(uReach - 0.4, uReach, vP.x) * behind;

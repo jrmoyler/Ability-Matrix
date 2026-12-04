@@ -328,7 +328,7 @@ const STRING_FRAGMENT = /* glsl */ `
     float halo = exp(-y * 3.0) * 0.35;
     // tension pulses running crown → puppet
     float pulse = pow(0.5 + 0.5 * sin(vRib.x * 14.0 - uTime * uPulseRate + vIdx * 1.7), 10.0);
-    float ends = smoothstep(0.0, 0.03, vRib.x) * smoothstep(1.0, 0.97, vRib.x);
+    float ends = smoothstep(0.0, 0.03, vRib.x) * (1.0 - smoothstep(0.97, 1.0, vRib.x));
     vec3 col = (uColorCore * core + uColorHalo * halo) * uGlow * (1.0 + pulse * uPulseGlow);
     float a = (core + halo) * ends * vAlpha;
     if (a < 0.003) discard;

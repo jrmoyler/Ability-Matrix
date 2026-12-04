@@ -60,7 +60,7 @@ const STAKE_PROFILE = /* glsl */ `
 
   float stakeR(float s, float ang) {
     // the shaft behind the heart, flaring into three fins at the tail
-    float r = 0.55 + uFins * smoothstep(0.07, 0.0, s) * (0.35 + pow(abs(cos(ang * 1.5)), 6.0));
+    float r = 0.55 + uFins * (1.0 - smoothstep(0.0, 0.07, s)) * (0.35 + pow(abs(cos(ang * 1.5)), 6.0));
     // the shaft ahead of the heart narrows to a needle
     float t = clamp((s - 0.24) / 0.76, 0.0, 1.0);
     float shaft = pow(1.0 - t, max(uTaper, 0.05));

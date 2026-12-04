@@ -444,6 +444,8 @@ export class VoidBloomAbility extends Ability {
     this.veins.visible = true;
     this.petalMesh.visible = true;
     this.lightBoost = c.lightIntensity * 0.5;
+    // Initialize the visible impact layers in this frame, including on pooled reuse.
+    this.onFade(0, 0);
   }
 
   onFade(dt, t) {

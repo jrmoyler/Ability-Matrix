@@ -19,6 +19,15 @@ test('hosted bursts reuse a single outward surface and swapped frame textures ke
     config: { settings: {}, ELEMENTS: [] }, frame: own, ParticleEngine: System,
     DecalSystem: System, BurstSystem: System, AbilityManager: System, AimController: System
   });
+  const rig = { group: new Group() };
+  let acquisitions = 0;
+  runtime.manager.pools = new Map([['meteor', {
+    acquire() { acquisitions++; return rig; },
+    release(item) { assert.equal(item, rig); }
+  }]]);
+  assert.equal(runtime.prewarm('meteor'), rig);
+  assert.equal(acquisitions, 1);
+  assert.equal(runtime.prewarm('missing'), null);
   const shell = new Mesh(undefined, new MeshBasicMaterial());
   shell.material.side = DoubleSide;
   runtime.ctx.bursts.group.add(shell);
@@ -37,4 +46,31 @@ test('hosted bursts reuse a single outward surface and swapped frame textures ke
   assert.equal(own.texture.value, shared.texture.value);
   assert.equal(texture.version, 0);
   runtime.dispose();
+});
+
+test('presentation tuning follows live dials without accumulating on pooled materials', async () => {
+  const { shapeSerpent, shapeTowerDust } = await import('../packs/sandbox/src/sandbox/vendorPresentation.js');
+  const uniforms = (...keys) => Object.fromEntries(keys.map((key) => [key, { value: 0 }]));
+  const dust = { uniforms: uniforms('uOpacity', 'uSizeScale') };
+  const settings = {
+    global: { particleSize: 1, opacity: 0.8 }, earth: { dustSize: 1, dustAmount: 1 },
+    cyber: { wireSolid: 0.3, facetFill: 0.02, wireHaloGain: 0.25, ghostOpacity: 0.2, trailOpacity: 0.7 }
+  };
+  const wire = { defines: { PASS: 0 }, uniforms: uniforms('uWireSolid', 'uFacetFill', 'uWireHaloGain') };
+  const wake = { defines: { PASS: 3 }, uniforms: uniforms('uOpacity') };
+  const serpent = { element: 'cyber', bodyMaterials: [wire, wake], trailMaterial: { uniforms: uniforms('uOpacity') } };
+  const particles = { systems: new Map([['earth.dust', dust]]) };
+  for (let i = 0; i < 3; i++) {
+    shapeTowerDust(particles, settings);
+    shapeSerpent([serpent], settings);
+  }
+  assert.equal(dust.uniforms.uSizeScale.value, 0.74);
+  assert.equal(wire.uniforms.uFacetFill.value, settings.cyber.facetFill * 2.2);
+  assert.ok(wake.uniforms.uOpacity.value > 0);
+  settings.global.opacity = 0;
+  shapeTowerDust(particles, settings);
+  shapeSerpent([serpent], settings);
+  assert.equal(dust.uniforms.uOpacity.value, 0);
+  assert.equal(wake.uniforms.uOpacity.value, 0);
+  assert.equal(serpent.trailMaterial.uniforms.uOpacity.value, 0);
 });

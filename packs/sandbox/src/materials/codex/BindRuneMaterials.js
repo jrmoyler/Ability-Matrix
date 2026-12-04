@@ -114,7 +114,7 @@ const BODY_FRAGMENT = /* glsl */ `
   ${commonGLSL}
   void main() {
     float field = abs(sin(atan(vUv.y - 0.5, vUv.x - 0.5) * 9.00 + vLocal * 2.08));
-    float carved = smoothstep(0.48, 0.04, field);
+    float carved = (1.0 - smoothstep(0.04, 0.48, field));
     vec3 col = mix(uColorC, uColorA, carved);
     col += uColorB * step(0.62, carved) * uEdge * 0.8;
     col *= 1.0 + uPhrase * 0.18;

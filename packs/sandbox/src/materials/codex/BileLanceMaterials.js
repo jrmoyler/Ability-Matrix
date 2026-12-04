@@ -172,7 +172,7 @@ const LANCE_FRAGMENT = /* glsl */ `
     vec3 murk = mix(uColorD, uColorC, smoothstep(-0.45, 0.55, flow * uShaderIntensity));
 
     // Light runs down the troughs of the flutes, in beads.
-    float trough = smoothstep(0.15, -0.85, vGroove);
+    float trough = (1.0 - smoothstep(-0.85, 0.15, vGroove));
     float beads = 0.55 + 0.45 * sin(d * 7.0 + uFlow * 5.0 + vAng);
     float tip = pow(smoothstep(0.78, 1.0, vS), 2.0);
 

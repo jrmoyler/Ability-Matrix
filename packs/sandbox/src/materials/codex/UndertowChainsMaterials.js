@@ -241,7 +241,7 @@ const POOL_FRAGMENT = /* glsl */ `
     float spec = pow(max(dot(N, normalize(uLightDir + V)), 0.0), 80.0);
 
     // Depth: shallow at the rim, deep inward, an abyss as it is dragged under.
-    float depth = smoothstep(1.0, 0.0, rn);
+    float depth = (1.0 - smoothstep(0.0, 1.0, rn));
     vec3 col = mix(uColorShallow, uColorDeep, depth);
     float hole = smoothstep(0.55 * uPull + 0.05, 0.0, rn) * uPull;
     col = mix(col, uColorAbyss, clamp(depth * uAbyss * (0.4 + 0.6 * uPull) + hole, 0.0, 1.0));
@@ -295,7 +295,7 @@ const PULL_FRAGMENT = /* glsl */ `
     vec2 dir = normalize(inward.xy + round.xy * 0.6 + vec2(1e-4));
     float band = 0.5 + 0.5 * sin(6.2831853 * (r * uRingFreq + uRings));
     float n = snoise(vec3(vP * 0.8, uSeed)) * 0.3;
-    float strength = uStrength * uShaderIntensity * mask * (0.3 + 0.7 * band + n) * (0.35 + 0.65 * uPull) * smoothstep(1.0, 0.7, rn);
+    float strength = uStrength * uShaderIntensity * mask * (0.3 + 0.7 * band + n) * (0.35 + 0.65 * uPull) * (1.0 - smoothstep(0.7, 1.0, rn));
     if (strength < 0.002) discard;
     gl_FragColor = vec4(dir * 0.5 + 0.5, strength, mask);
   }

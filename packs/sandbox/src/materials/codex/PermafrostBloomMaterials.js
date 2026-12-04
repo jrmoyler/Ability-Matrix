@@ -213,7 +213,9 @@ const RIME_FRAGMENT = /* glsl */ `
     /* --- colour --- */
     vec3 col = mix(uColorDeep, uColorB, frost * 0.72);
     col = mix(col, uColorA * uGlow, clamp(ferns * 0.58 + arms * 0.85, 0.0, 1.0));
-    col += uColorFront * band * uFrontGlow;
+    // Blue ice below the rime gives the standing needles a readable silhouette.
+    col *= mix(vec3(0.32, 0.52, 0.70), vec3(0.78, 0.88, 0.97), arms);
+    col += uColorFront * band * uFrontGlow * 0.71;
     col += uColorSparkle * glint;
     float a = max(frost * uOpacity, max(ferns, arms) * 0.95);
     a = max(a, band * 0.9);
@@ -486,6 +488,7 @@ const ICE_FRAGMENT = /* glsl */ `
     float keep = crack <= 0.0 ? 1.0 : step(crack * 1.05, dn);
     float edge = crack <= 0.0 ? 0.0 : (1.0 - smoothstep(crack * 1.05, crack * 1.05 + 0.08, dn)) * keep;
     if (keep < 0.5) discard;
+    col *= mix(vec3(0.42, 0.66, 0.87), vec3(1.0), clamp(spec + fres * 0.44, 0.0, 1.0));
     col += uColorA * edge * 4.0;
 
     float a = clamp(uOpacity * (0.72 + 0.28 * clamp(fres, 0.0, 1.0)) + cracks * 0.2, 0.0, 1.0) * uFade;

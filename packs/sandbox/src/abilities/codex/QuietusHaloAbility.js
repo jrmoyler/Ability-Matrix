@@ -1,9 +1,10 @@
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
+import { createQuietusHaloIris } from '../../assets/codex/signatures/QuietusHalo.js';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
-import { createQuietusHaloPieceGeometry, createQuietusHaloHeroGeometry } from '../../assets/codex/QuietusHaloGeometry.js';
+import { createQuietusHaloPieceGeometry } from '../../assets/codex/QuietusHaloGeometry.js';
 import {
   createQuietusHaloBodyMaterial,
   createQuietusHaloLensMaterial,
@@ -101,7 +102,7 @@ export class QuietusHaloAbility extends Ability {
     this.heroMaterial = createQuietusHaloDetailMaterial(true);
     this.detail = new DetailLayer(createQuietusHaloPieceGeometry(), this.detailMaterial);
     this.group.add(this.detail.mesh);
-    this.rig = new RigHero(createQuietusHaloHeroGeometry(), this.heroMaterial, ARCH, ZONE);
+    this.rig = new RigHero(createQuietusHaloIris(), this.heroMaterial, ARCH, ZONE);
     this.group.add(this.rig.mesh);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);

@@ -689,7 +689,7 @@ const CRATER_FRAGMENT = /* glsl */ `
 
     // Hot, the pool is all molten; cooling, a crust closes over it and only
     // the seams stay open.
-    float crust = smoothstep(0.7, 0.2, h);
+    float crust = (1.0 - smoothstep(0.2, 0.7, h));
     float molten = pool * mix(1.0, crack, crust);
     vec3 emit = heatRamp(h) * uGlow * molten * h;
     emit += heatRamp(h * 0.7 + 0.15) * uCrackGlow * crack * bowl * (1.0 - pool * (1.0 - crust)) * max(h, uHeat * 0.6) * 0.6;

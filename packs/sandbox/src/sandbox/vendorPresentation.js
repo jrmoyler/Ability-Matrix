@@ -41,3 +41,23 @@ export function shapeTowerDust(particles, settings) {
   dust.uniforms.uOpacity.value = settings.earth.dustAmount * settings.global.opacity * 0.21;
   dust.uniforms.uSizeScale.value = settings.earth.dustSize * settings.global.particleSize * 0.74;
 }
+
+/** Resolve the solid facets before the overlapping helix and wake at short range. */
+export function shapeSerpent(active, settings) {
+  const c = settings.cyber;
+  const opacity = settings.global.opacity;
+  for (const ability of active) {
+    if (ability.element !== 'cyber') continue;
+    for (const mat of ability.bodyMaterials) {
+      const u = mat.uniforms;
+      if (mat.defines.PASS === 0) {
+        u.uWireSolid.value = c.wireSolid * 1.35;
+        u.uFacetFill.value = c.facetFill * 2.2;
+        u.uWireHaloGain.value = c.wireHaloGain * 0.66;
+      } else if (mat.defines.PASS === 3) {
+        u.uOpacity.value = c.ghostOpacity * opacity * 0.65;
+      }
+    }
+    ability.trailMaterial.uniforms.uOpacity.value = c.trailOpacity * opacity * 0.62;
+  }
+}

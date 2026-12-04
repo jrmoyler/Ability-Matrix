@@ -112,7 +112,7 @@ const BODY_FRAGMENT = /* glsl */ `
   ${commonGLSL}
   void main() {
     float field = step(0.55, abs(fract(vWorld.y * 6.00 + uTime * 1.77) - 0.5) * 2.0);
-    float carved = smoothstep(0.48, 0.04, field);
+    float carved = (1.0 - smoothstep(0.04, 0.48, field));
     vec3 col = mix(uColorC, uColorA, step(0.5, carved));
     col += uColorB * carved * uGlow;
     col *= 1.0 + uPhrase * 0.18;

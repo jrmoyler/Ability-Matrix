@@ -1,4 +1,4 @@
-import { hostBursts, shapeTowerDust } from './vendorPresentation.js';
+import { hostBursts, shapeSerpent, shapeTowerDust } from './vendorPresentation.js';
 
 /**
  * Hosts one source pack's engine inside the sandbox scene.
@@ -152,6 +152,17 @@ export function createRuntime(spec) {
 
     /** Build one instance of an ability now, so its first cast does not hitch. */
     prewarm(id) {
+      // These source warmers prepare every concurrent slot (up to four full
+      // rigs). The shared catalog only needs the next cast on selection.
+      if (pack === 'linear' || pack === 'vfx-shots' || pack === 'vfx-shots-2') {
+        const pool = manager.pools.get(id);
+        if (!pool) return null;
+        const ability = pool.acquire();
+        pool.release(ability);
+        // The shot's TSL rig lives on a different renderer. Its first live
+        // draw compiles it; the WebGL warm draw cannot prepare that layer.
+        return pack === 'linear' ? ability : null;
+      }
       return manager.prewarm?.(id) ?? null;
     },
 
@@ -169,6 +180,7 @@ export function createRuntime(spec) {
       syncGlobals();
       manager.update(dt);
       if (pack === 'linear-ext') shapeTowerDust(particles, settings);
+      if (pack === 'linear-extended') shapeSerpent(manager.active, settings);
     },
 
     /** After the dummies have been stepped: hits, then anything drawn on bodies. */

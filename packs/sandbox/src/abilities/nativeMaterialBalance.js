@@ -40,15 +40,19 @@ export function balanceNativeMaterials(entry) {
   const profile = balances[entry.ID];
   if (!profile) return entry;
   class BalancedAbility extends entry.Ability {
-    constructor(...args) {
-      super(...args);
+    constructor(context) {
+      super(context);
       for (const [name, ratios] of Object.entries(profile)) {
         const material = this[name];
         const sync = material.userData.sync;
         const adjustments = Object.entries(ratios).map(([key, factor]) => [material.uniforms[key], factor]);
-        material.userData.sync = (...state) => {
-          sync(...state);
-          for (const [uniform, factor] of adjustments) uniform.value *= factor;
+        material.userData.sync = function () {
+          const result = sync.apply(this, arguments);
+          for (let i = 0; i < adjustments.length; i++) {
+            const [uniform, factor] = adjustments[i];
+            uniform.value *= factor;
+          }
+          return result;
         };
       }
     }

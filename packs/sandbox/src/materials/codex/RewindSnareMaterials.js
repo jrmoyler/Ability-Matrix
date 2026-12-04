@@ -210,7 +210,7 @@ const FILM_FRAGMENT = /* glsl */ `
     // A ghost image in every frame: different for each, strobing as it runs.
     vec2 fp = vec2(fu - 0.5, vV * 0.6);
     float img = fbm3(vec3(fp * uImageScale * 2.0, frameIdx * 1.7 + uSeed));
-    float figure = smoothstep(0.25, 0.0, length(fp * vec2(1.6, 1.0) - vec2(0.0, 0.08))) * 0.6;
+    float figure = (1.0 - smoothstep(0.0, 0.25, length(fp * vec2(1.6, 1.0) - vec2(0.0, 0.08)))) * 0.6;
     img = clamp(img * 0.6 + 0.4 + figure, 0.0, 1.0);
     float strobe = 1.0 - uFlicker * uRun * step(0.55, hash11(frameIdx * 3.1 + floor(uTime * 14.0)));
 
