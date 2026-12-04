@@ -5,7 +5,7 @@ const dir = new URL('../presets/expansion/', import.meta.url);
 mkdirSync(dir, { recursive: true });
 const abilities = expansionRoster().map(({ uid, ID, config, status }) => {
   const m = config.meta, s = config.settings;
-  const glyph = m.glyph ? `<svg class="glyph-svg" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${m.glyph}</svg>` : null;
+  const glyph = m.icon ? `<img class="cast-icon" src="${m.icon}" alt="" width="30" height="30">` : m.glyph ? `<svg class="glyph-svg" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${m.glyph}</svg>` : null;
   const row = { uid, pack: 'matrix-expansion', id: ID, kind: 'ability', element: m.element,
     label: m.label, hint: m.hint ?? '', accent: m.accent ?? '#fff', key: m.key ?? '', cast: m.cast ?? 'line',
     castAnim: s.castAnim, cooldown: s.cooldown, range: s.range, minRange: s.minRange ?? 0,

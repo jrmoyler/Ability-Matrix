@@ -381,6 +381,18 @@ const GROUND_FRAGMENT = /* glsl */ `
       float facetEdge = 1.0 - smoothstep(0.008, 0.042, cell.x);
       body = 0.4 + 0.6 * cell.y;
       glow = facetEdge + 0.25 * step(0.9, fract(cell.y * 7.0 + t * 0.3));
+    } else if(k >= 6) {
+      float angle = atan(vUnit.y,vUnit.x);
+      float vein;
+      if(k == 6) vein = sin(w.x*4. + sin(w.y*2.-t)*.8);
+      else if(k == 7) vein = cos(r*48.-t*3.) * smoothstep(.40,.47,r);
+      else if(k == 8) vein = cos(angle*7.+r*7.+n*4.);
+      else if(k == 9) vein = 1.-min(1.,fracturedCell(w*2.+vec2(n*.22)).x*7.);
+      else if(k == 10) vein = sin(angle*24.)*smoothstep(.62,.80,r);
+      else if(k == 11) vein = cos((r-.08*cos(4.*angle))*36.);
+      else vein = 1.-min(1.,fracturedCell(w*.75+vec2(t*.045,0.)).x*6.);
+      body = .36+.30*n;
+      glow = smoothstep(.72,.98,vein)*(.27+.20*n);
     } else {
       // Continental: contour strata of raised rock.
       float slip = dot(vUnit, vec2(0.81,0.59)) + 0.09*sin(w.y*1.9) + 0.15*n;

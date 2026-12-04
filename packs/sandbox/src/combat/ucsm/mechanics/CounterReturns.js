@@ -1,3 +1,4 @@
+import { buildWaveImpact } from './CounterWaveArt.js';
 import { Group, Vector3 } from 'three';
 
 import { returnSurface } from './CounterReturnSurfaces.js';
@@ -119,7 +120,7 @@ const impacts = {
 };
 
 export function buildCounterImpact(view, root, slug, radius, form) {
-  impacts[slug](view, root, radius, form);
+  if (!buildWaveImpact(view, root, slug, animatePiece)) impacts[slug](view, root, radius, form);
 }
 
 function animatePiece(node, motion) {
@@ -144,6 +145,13 @@ export function returnPath(slug, start, end, segments) {
     const t = i / segments, envelope = Math.sin(Math.PI * t);
     let side = 0, lift = 0;
     switch (slug) {
+      case 'vacuum-riposte': side = Math.sin(t*turn)*envelope*0.62; lift = Math.cos(t*turn)*envelope*0.4; break;
+      case 'dissonance-break': side = Math.sin(t*turn*2)*0.46; lift = envelope*0.2; break;
+      case 'briar-retribution': side = Math.sin(t*turn*1.5)*0.33; lift = -envelope*0.78; break;
+      case 'antivenom-paradox': side = Math.sin(t*turn*1.5)*envelope*0.60; lift = envelope*0.40; break;
+      case 'flashpoint-riposte': side = 0; lift = 0.8*(1-Math.abs(2*t-1)); break;
+      case 'divine-intercession': side = envelope*(1-2*t)*1.2; lift = envelope*1.33; break;
+      case 'stellar-return': side = Math.sin(t*Math.PI*1.5)*envelope*0.90; lift = envelope*(1.7-t); break;
       case 'backdraft-reprisal': lift = envelope * 0.92; side = Math.sin(t * turn) * 0.18; break;
       case 'shatterpoint-reversal': side = t < 0.5 ? t * 0.4 : (t - 1) * 0.4; lift = envelope * 0.06; break;
       case 'feedback-execution': side = (i % 2 ? 1 : -1) * envelope * 0.52; lift = envelope * (i % 3 ? 0.08 : 0.46); break;

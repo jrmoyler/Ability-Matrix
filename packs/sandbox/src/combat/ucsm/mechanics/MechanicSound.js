@@ -8,7 +8,15 @@ const materials = {
   water:   { hz: 294, wave: 'sine',     partial: 1.50, mix: 0.20 },
   earth:   { hz: 110, wave: 'triangle', partial: 2.14, mix: 0.17 },
   force:   { hz: 185, wave: 'triangle', partial: 2.00, mix: 0.22 },
-  wind:    { hz: 392, wave: 'sine',     partial: 1.88, mix: 0.16 }
+  wind:    { hz: 392, wave: 'sine',     partial: 1.88, mix: 0.16 },
+  sound:   { hz: 370, wave: 'sine',     partial: 2.99, mix: 0.30 },
+  nature:  { hz: 262, wave: 'triangle', partial: 1.67, mix: 0.18 },
+  poison:  { hz: 139, wave: 'triangle', partial: 1.07, mix: 0.38 },
+  light:   { hz: 659, wave: 'sine',     partial: 3.01, mix: 0.19 },
+  holy:    { hz: 349, wave: 'sine',     partial: 1.25, mix: 0.35 },
+  cosmic:  { hz: 207, wave: 'triangle', partial: 2.61, mix: 0.23 },
+  gravity: { hz: 98,  wave: 'triangle', partial: 1.03, mix: 0.36 },
+  shadow:  { hz: 123, wave: 'sine',     partial: 1.17, mix: 0.24 }
 };
 const registers = { weave: 1, stance: 0.8, counter: 1.5, worldshape: 0.63, convergence: 1.2 };
 // [starting ratio, ending ratio, duration in seconds, attack in seconds, level]

@@ -13,15 +13,15 @@ const make = () => {
  return {m,s,v,scene};
 };
 const meshes = (g) => {const out=[];g.traverse(n=>{if(n.isMesh)out.push(n);});return out;};
-test('five weave links have distinct finite bounded layouts with a fixed mesh budget', () => {
+test('weave links have distinct finite bounded layouts with a fixed mesh budget', () => {
  const {v}=make(), signatures=[];
  for(const p of WEAVE_VARIANTS){
   const g=v.build('link',{uid:p.uid,shape:{kind:'capsule',ax:2,az:4,bx:12,bz:4,r:p.width}}), ms=meshes(g);
   assert.ok(ms.length <= 20 && ms.length >= 10,p.name);
-  for(const mesh of ms){assert.ok(mesh.position.toArray().every(Number.isFinite));assert.ok(mesh.scale.toArray().every(Number.isFinite));assert.ok(Math.abs(mesh.position.z-4)<=p.width,p.name);}
+  for(const mesh of ms){assert.ok(mesh.position.toArray().every(Number.isFinite));assert.ok(mesh.scale.toArray().every(Number.isFinite));if(mesh.parent===g)assert.ok(Math.abs(mesh.position.z-4)<=p.width,p.name);}
   signatures.push(JSON.stringify(ms.map(n=>[n.geometry.type,n.position.toArray(),n.scale.toArray()])));
  }
- assert.equal(new Set(signatures).size,5);v.dispose();
+ assert.equal(new Set(signatures).size,WEAVE_VARIANTS.length);v.dispose();
 });
 test('link markers and anchor details animate on combat ticks, remain fixed with reduced motion, and clear', () => {
  const run=(reduced)=>{

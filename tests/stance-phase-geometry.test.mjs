@@ -25,7 +25,7 @@ test('each phase and element has distinct finite geometry within its gameplay ra
     assert.deepEqual(p.array,repeat.attributes.position.array);
     repeat.dispose();g.dispose();
   }
-  assert.equal(signatures.size,24);
+  assert.equal(signatures.size,STANCE_PHASES.length * STANCE_PHASE_ELEMENTS.length);
 });
 
 test('phase surfaces and motes reuse bounded resources, obey reduced motion and dispose',()=>{
@@ -76,6 +76,6 @@ test('each held crest becomes a bank-scaled radial release with deterministic mo
     assert.ok(motion.equals(petal.matrix), form.name);
     view.reducedMotion=false;
   }
-  assert.equal(outlines.size,6);
+  assert.equal(outlines.size,1 + STANCE_VARIANTS.length);
   view.dispose();
 });

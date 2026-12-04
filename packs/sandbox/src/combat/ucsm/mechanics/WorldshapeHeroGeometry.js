@@ -1,3 +1,4 @@
+import { fieldLines, FIELD_PALETTES } from './WorldshapeExpansionArt.js';
 import { floodChannel } from './WorldshapeFormations.js';
 import { BufferGeometry, Float32BufferAttribute, Mesh, Points } from 'three';
 import { LAYER } from '../../../core/Layers.js';
@@ -154,7 +155,7 @@ export function createWorldshapeHero(slug) {
       }
       ribbon([[0, 0], [Math.sin(a) * 0.76, Math.cos(a) * 0.76]], 0.018);
     }
-  } else {
+  } else if (!fieldLines(slug,ribbon)) {
     // Continental: five rough contour rings, a topographic survey of the uplift.
     for (let k = 0; k < 5; k++) {
       const r = 0.18 + k * 0.145, points = [];
@@ -285,7 +286,7 @@ export function addWorldshapeHero(v, group, uid, radius, direction) {
     ensure('mat', v, `worldshapeHeroMaterial:${slug}`, () => createWorldshapeLinesMaterial(slug, clock, elevation)),
     group, `worldshapeHero:${slug}`);
   lines.scale.set(radius, 1, radius);
-  if (terrain === 'floodplain' && direction) lines.rotation.y = Math.atan2(direction[0], direction[2]);
+  if ((terrain === 'floodplain' || FIELD_PALETTES[terrain]) && direction) lines.rotation.y = Math.atan2(direction[0], direction[2]);
   attachWorldshapeFx(lines, v, fx('lines'));
 
   // 2 · Ground treatment, a hair inside the rim.

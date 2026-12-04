@@ -16,8 +16,8 @@ const setup = (behavior) => {
  const place = (id, position) => assert.equal(s.weave.activate({id,uid:p.uid,family:'weave',ownerId:'caster',position,direction:[0,0,1]}),null);
  return {m,s,p,place};
 };
-test('all five weave moves are selectable and unique', () => {
- assert.equal(WEAVE_VARIANTS.length,5);
+test('all weave variants are selectable and unique', () => {
+ assert.equal(WEAVE_VARIANTS.length,13);
  for (const p of WEAVE_VARIANTS) assert.ok(IMPLEMENTED_MECHANICS.some(x => x.uid === p.uid && x.selectable));
 });
 test('weave hints describe each variant and the player-only draft effect', () => {
@@ -148,8 +148,8 @@ test('a cancelled link hit does not reserve the target cooldown for a surviving 
  m.advance();
  assert.ok(m.entities.get('fresh').health < 10, 'surviving edge can hit on the next tick');
 });
-test('five distinct anchor arrangements use finite real geometry and release resources', () => {
+test('distinct anchor arrangements use finite real geometry and release resources', () => {
  const {s} = setup('chain'); const v = new MechanicPresentation(new Scene(),s); const signatures=[];
  for (const p of WEAVE_VARIANTS) { const g=v.build('anchor',{uid:p.uid}); const records=[]; g.traverse(n => {if(n.isMesh) records.push([n.geometry.type,n.position.toArray(),n.scale.toArray()]);}); assert.ok(records.length >= 9,p.name); signatures.push(JSON.stringify(records)); }
- assert.equal(new Set(signatures).size,5); v.dispose();
+ assert.equal(new Set(signatures).size,WEAVE_VARIANTS.length); v.dispose();
 });

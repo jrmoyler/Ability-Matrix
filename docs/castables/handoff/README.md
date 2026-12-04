@@ -41,9 +41,11 @@ Raster Lance and Relic Lash needed a second pass on motion. The revised scan and
 
 The remaining 18 casts from Whisper Well through Keystone Drop passed individual gameplay review at 8 m. The [scorecard and three-pass comparison sheets](final-eighteen/README.md) cover each cast, its corrective work and the regression results.
 
+The [45-entry expansion](expansion-forty-five/README.md) adds nine standard casts and 36 playable mechanics to this baseline. Its scorecard links to each new cast’s reviewed gameplay frames.
+
 ## Playable mechanics review
 
-All 31 implemented moves passed a second desktop review at an 8 m solo camera and a 10.5 m camera with six opponents. After the Stormground follow-up, scores range from 9.0 to 9.7/10. The [per-move scorecard and gameplay sheets](mechanics-review/README.md) cover aiming, combat outcomes and corrective visual passes for all five families.
+The 31 moves available in PR #29 passed a second desktop review at an 8 m solo camera and a 10.5 m camera with six opponents. After the Stormground follow-up, scores range from 9.0 to 9.7/10. The [per-move scorecard and gameplay sheets](mechanics-review/README.md) cover aiming, combat outcomes and corrective visual passes for all five families.
 
 ## How the work was run
 - **Briefs** are in `briefs/`: `upgrade.md` for upgrading existing casts, `rig-upgrade.md` for the Codex template casts, `new-cast.md` for building a new one, `codex-system.md` for the shared rig.

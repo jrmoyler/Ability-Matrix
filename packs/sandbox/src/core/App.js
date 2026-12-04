@@ -737,7 +737,10 @@ export class App {
       this.character.turnToward(aim.facing, settings.character.turnRate, raw);
     }
     this.character.update(dt);
-    if (this.combat?.enabled) this.character.position.y = this.combat.mechanics.systems.worldshape.heightAt(this.character.position.toArray());
+    if (this.combat?.enabled) {
+      const systems = this.combat.mechanics.systems;
+      this.character.position.y = systems.worldshape.heightAt(this.character.position.toArray()) + systems.stance.airStepHeight('caster');
+    }
 
     for (const [element, remaining] of this.cooldowns) {
       if (remaining > 0) this.cooldowns.set(element, Math.max(0, remaining - raw));
@@ -756,7 +759,7 @@ export class App {
       const terrain = this.combat.mechanics.systems.worldshape;
       const resolved = terrain.resolveAbilityMovement(beforeAbilityMovement, this.character.position.toArray());
       if (resolved[0] !== beforeAbilityMovement[0] || resolved[2] !== beforeAbilityMovement[2])
-        resolved[1] = terrain.heightAt(resolved);
+        resolved[1] = terrain.heightAt(resolved) + this.combat.mechanics.systems.stance.airStepHeight('caster');
       this.character.position.fromArray(resolved);
     }
     // The targets step first, then read the casts that were just advanced: a

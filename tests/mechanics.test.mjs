@@ -185,13 +185,18 @@ test('Shatterpoint: perfect, partial, whiff, uncounterable, exactly-once and no 
   assert.ok(whiff.m.cues.some((c) => c.phase === 'whiff'));
 });
 
-test('five additional counter moves guard, return their own elemental hit, and remain hostile-only', () => {
+function counterThreat(m, p, extra = {}) {
+  if (p.meleeReach) m.setPosition('enemy', 3, 0, 0);
+  incoming(m, { element: p.antidote ? 'poison' : 'fire', ...extra });
+}
+
+test('all additional counter moves guard, return their own elemental hit, and remain hostile-only', () => {
   for (const p of COUNTER_VARIANTS) {
     const { m, s } = arena();
     m.upsertEntity({ id: 'enemy2', teamId: 'enemy', position: [8, 0, 1], health: 10 });
     assert.equal(s.command({ family: 'counter', uid: p.uid }).ok, true, p.name);
     ticks(m, s.t(p.anticipation) + 1);
-    incoming(m);
+    counterThreat(m, p);
     m.advance();
     assert.equal(m.entities.get('caster').health, 1, p.name);
     m.advance();
@@ -233,18 +238,18 @@ test('all variant guards respect partial timing, uncounterable attacks and cance
     };
     const partial = open();
     ticks(partial.m, partial.s.t(p.perfect));
-    incoming(partial.m);
+    counterThreat(partial.m, p);
     partial.m.advance();
     assert.ok(Math.abs(partial.m.entities.get('caster').health - (1 - 0.4 * p.reduction)) < 1e-9, p.name);
     partial.m.advance();
     assert.equal(partial.m.entities.get('enemy').health, 10, `${p.name}: partial has no return`);
     const immune = open();
-    incoming(immune.m, { tags: ['uncounterable'] });
+    counterThreat(immune.m, p, { tags: ['uncounterable'] });
     immune.m.advance();
     assert.equal(immune.m.entities.get('caster').health, 0.6, p.name);
     const cancelled = open();
     cancelled.s.cancel('caster');
-    incoming(cancelled.m);
+    counterThreat(cancelled.m, p);
     cancelled.m.advance();
     assert.equal(cancelled.m.entities.get('caster').health, 0.6, p.name);
     assert.equal(cancelled.s.counter.windows.size, 0, p.name);

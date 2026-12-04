@@ -1,3 +1,4 @@
+import { FIELD_PALETTES, ensureTerrainPaint, buildExpandedTerrain } from './WorldshapeExpansionArt.js';
 import { addStormgroundDischarge } from './StormgroundDischarge.js';
 import { addFormation, floodChannel } from './WorldshapeFormations.js';
 import { worldshapeRidgeLayout } from './worldshapeVariants.js';
@@ -40,7 +41,7 @@ function motion(node, type, phase = 0, extra = {}) {
 
 /** Unscaled ground plan, in cast-local coordinates (+Z is forward). */
 export function buildWorldshapeTelegraph(view, group, spec, aiming) {
-  const material = { fire: 'fire', frost: 'ice', storm: 'storm', water: 'water', crystal: 'ice', earth: 'bronze' }[spec.element];
+  const material = FIELD_PALETTES[spec.style] ? ensureTerrainPaint(view,spec.style) : { fire: 'fire', frost: 'ice', storm: 'storm', water: 'water', crystal: 'ice', earth: 'bronze' }[spec.element];
   view.ring(group, material, spec.radius, 0.06).name = 'field-boundary';
   for (const [right, forward, radius] of worldshapeRidgeLayout(spec)) {
     const ridge = view.ring(group, material, radius);
@@ -73,12 +74,16 @@ export function buildWorldshapeVariant(v, g, data, spec) {
   const [dx, , dz] = data.direction;
   const ridges = data.ridges?.map(r => [r.x - data.position[0], r.z - data.position[2], r.r]) ??
     worldshapeRidgeLayout(spec).map(([side, fore, r]) => [dz * side + dx * fore, -dx * side + dz * fore, r]);
-  if (spec.height) {
+  if (spec.height && !FIELD_PALETTES[style]) {
     const ramp = v.geo.ramp.parameters;
     const material = style === 'glacier' ? 'glacialGround' : 'continentalGround';
     const surface = v.mesh('ramp', material, g, 0, spec.height / 2, 0,
       radius / ramp.radius, spec.height / ramp.height, radius / ramp.radius);
     surface.name = style === 'glacier' ? 'glacier-surface' : 'continental-surface';
+  }
+  if (FIELD_PALETTES[style]) {
+    buildExpandedTerrain(v,g,data,spec,ridges);
+    return;
   }
   ridges.forEach(([x, z, r], i) => {
     const formation = addFormation(v, g, style, i, x, z, r);
@@ -128,12 +133,26 @@ export function buildWorldshapeVariant(v, g, data, spec) {
 
 /** Animation is a pure function of combat time; reduced motion holds the authored first pose. */
 export function animateWorldshape(root, age, reducedMotion) {
-  if (reducedMotion) return;
   root.traverse((node) => {
     const m = node.userData.worldshapeMotion;
     if (!m) return;
+    if (m.type === 'spillway') {
+      if (!reducedMotion) {
+        const t = (m.phase + age * .35) % 1;
+        const z = (t - .5) * m.span;
+        node.position.set(m.x + .16 * Math.sin(t * 6 + m.phase), m.height * (1 - Math.hypot(m.x,z) / m.radius) + .18 + .28*Math.sin(t*Math.PI), z);
+        node.scale.setScalar(.35 + .65*Math.sin(t*Math.PI));
+      }
+      return;
+    }
+    if (m.type === 'meridian') {
+      // The sweep indicates the authoritative hit lane, including under reduced motion.
+      node.rotation.y = Math.atan2(m.direction[0], m.direction[2]) + age * .78;
+      return;
+    }
+    if (reducedMotion) return;
     if (m.type === 'uplift') {
-      const t = Math.min(1, Math.max(0, (age - m.phase) / RISE_TIME[m.style]));
+      const t = Math.min(1, Math.max(0, (age - m.phase) / (RISE_TIME[m.style] ?? .48)));
       const settle = t * (2 - t);
       // The foot remains planted and visible as soon as cover is active.
       node.scale.y = 0.30 + 0.70 * settle;
@@ -168,7 +187,7 @@ const STYLE_SLUG = {
 
 /** Shader shockwave for one pulse, on the pooled ground disc. */
 function pulseShock(v, g, data, spec, r) {
-  const slug = STYLE_SLUG[spec?.style] ?? 'continental-uprising';
+  const slug = FIELD_PALETTES[spec?.style] ? spec.style : STYLE_SLUG[spec?.style] ?? 'continental-uprising';
   const geoKey = 'worldshapeGround:geometry';
   if (!v.geo[geoKey]) {
     v.geo[geoKey] = createWorldshapeGround();
@@ -196,7 +215,7 @@ function pulseShock(v, g, data, spec, r) {
 export function buildWorldshapePulse(v, g, data, spec) {
   const r = spec?.radius ?? 4;
   const style = spec?.style;
-  const material = { scorched: 'fire', glacier: 'ice', stormground: 'storm', floodplain: 'water', glass: 'terrainGlass' }[style] ?? 'gold';
+  const material = FIELD_PALETTES[style] ? ensureTerrainPaint(v,style) : { scorched: 'fire', glacier: 'ice', stormground: 'storm', floodplain: 'water', glass: 'terrainGlass' }[style] ?? 'gold';
   if (style === 'floodplain') {
     const [dx, , dz] = data.direction ?? [0, 0, 1];
     for (let i = 0; i < 13; i++) {

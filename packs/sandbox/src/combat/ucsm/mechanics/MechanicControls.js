@@ -2,6 +2,7 @@ import { MECHANIC_PRESETS as P, CRYOSTASIS_MESH, COUNTER_VARIANTS } from './pres
 import { STANCE_VARIANTS } from './stance-presets.js';
 import { WEAVE_VARIANTS, weaveHint } from './WeaveVariants.js';
 import { CONVERGENCE_VARIANTS } from './ConvergenceVariants.js';
+import { WORLDSHAPE_EXPANSION } from './WorldshapeExpansion.js';
 import { WORLDSHAPE_VARIANTS, worldshapeHint } from './worldshapeVariants.js';
 import './mechanics.css';
 import { MECHANIC_FAMILIES } from '../registry.js';
@@ -85,7 +86,7 @@ export class MechanicControls {
       b.addEventListener('click', () => host.select('convergence', p.uid));
       this.root.append(b); return b;
     });
-    this.worldshapeButtons = WORLDSHAPE_VARIANTS.map((preset) => {
+    this.worldshapeButtons = [...WORLDSHAPE_VARIANTS, ...WORLDSHAPE_EXPANSION].map((preset) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = preset.name;

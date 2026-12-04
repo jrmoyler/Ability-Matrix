@@ -82,6 +82,7 @@ export function submergedDistance(from, toX, toZ, center, radius) {
 }
 
 export function worldshapeHint(spec) {
+  if (spec.detail) return spec.detail + " The field lasts " + spec.life + " s.";
   const life = `The field lasts ${spec.life} s.`;
   if (spec.current)
     return `Aim the chevrons downstream. Moving through water carries actors along the current. ${life}`;

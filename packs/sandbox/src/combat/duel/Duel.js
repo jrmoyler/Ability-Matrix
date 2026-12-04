@@ -1,5 +1,6 @@
 import { Color, MathUtils, Quaternion, Vector3 } from 'three';
 
+import { constrainEnemyStep, crossesExcision, interceptLine, illusionTarget } from '../../abilities/expansion-2026/final-standard/fields.js';
 import { settings, ELEMENT_META, castShapeOf, zoneRadiusOf } from '../../config/settings.js';
 import { ELEMENT_OF } from '../../config/elements.js';
 import { AbilityManager } from '../../abilities/AbilityManager.js';
@@ -8,7 +9,7 @@ import { VENDOR_PACKS } from '../../sandbox/vendors.js';
 import { MECHANIC_PRESETS, MECHANIC_VARIANTS, PLAYABLE_MECHANICS } from '../ucsm/mechanics/presets.js';
 import { WizardBody, loadWizardAssets } from './WizardBody.js';
 import { DuelBrain, difficultyOf, DIFFICULTIES } from './DuelAI.js';
-import { DuelRound, castTouches } from './DuelReferee.js';
+import { DuelRound, beforeBody, castTouches } from './DuelReferee.js';
 import { DuelTelegraph } from './DuelTelegraph.js';
 import { buildLoadout, classifyCastable, classifyMechanic, filterCastables } from './DuelLoadout.js';
 
@@ -288,6 +289,7 @@ export class Duel {
     this._standWizard();
     this.app.dummies.addBody(wizard);
     this.ownerId = this.app.combat?._dummyId?.(wizard) ?? null;
+    this.cpuCtx.expansionOwnerId = this.ownerId;
     this._setStatus(mode === 'duel' ? `Duel · ${this.difficulty.label}` : `Watching · ${this.difficulty.label}`);
     this._emit('start');
     return this.state();
@@ -431,6 +433,21 @@ export class Duel {
         zoneRadius: record.radius * settings.dummies.hit.zoneScale,
         lineRadius: settings.dummies.hit.radius
       };
+      if (record.shape === 'line') {
+        const ax = record.frontX ?? ability.origin.x, az = record.frontZ ?? ability.origin.z;
+        const bx = ability.position.x, bz = ability.position.z;
+        const limit = beforeBody(ax, az, bx, bz, body, body.r + cast.lineRadius);
+        if (interceptLine(this.app.abilities.ctx, ax, az, ax + (bx - ax) * limit, az + (bz - az) * limit,
+          ability.origin.x, ability.origin.z)) {
+          // Every native and hosted pack uses the same DONE pool contract.
+          // The owning manager releases its lights, meshes and state next tick.
+          ability.phase = 'done';
+          record.hit = true;
+          return;
+        }
+        record.frontX = bx;
+        record.frontZ = bz;
+      }
       if (!castTouches(cast, body)) return;
       record.hit = true;
       this._hitPlayer(this.difficulty.damage, record.label, ability.direction);
@@ -470,8 +487,11 @@ export class Duel {
       this._dodge.t -= dt;
     }
     const p = wizard.position;
-    p.x += vx * dt;
-    p.z += vz * dt;
+    const [dxStep,dzStep] = constrainEnemyStep(app.abilities.ctx,p.x,p.z,vx*dt,vz*dt);
+    if (!crossesExcision(app.abilities.ctx,p.x,p.z,p.x+dxStep,p.z+dzStep)) {
+      p.x += dxStep;
+      p.z += dzStep;
+    }
     // Never on top of the player; never out of the arena.
     const player = app.character.position;
     const dx = p.x - player.x;
@@ -521,6 +541,8 @@ export class Duel {
     const app = this.app;
     if (this.mode === 'duel') {
       const p = app.character.position;
+      const decoy = illusionTarget(app.abilities.ctx,p);
+      if (decoy !== p) return {x:decoy.x,z:decoy.z,velocity:{x:0,z:0}};
       const last = (this._lastPlayer ??= p.clone());
       const velocity = { x: (p.x - last.x) * 30, z: (p.z - last.z) * 30 };
       last.copy(p);

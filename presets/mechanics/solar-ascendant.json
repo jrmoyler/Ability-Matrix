@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/solar-ascendant",
+  "family": "stance",
+  "name": "Solar Ascendant",
+  "element": "light",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 1.14,
+  "reduction": 0.22,
+  "finisherRadius": 4.6,
+  "damage": 1.05,
+  "passive": "horizon",
+  "detail": "Cross two cast trails within 2.5 seconds to strike foes within 1.35 m of the crossing and bank 0.45 power."
+}

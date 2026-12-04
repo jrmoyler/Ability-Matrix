@@ -2,6 +2,8 @@
 
 Coverage follows the live base, expansion and mechanic catalogs on this branch. Each name links to the reviewed gameplay sequence. The row number locates that cast on its sheet.
 
+The [45-entry expansion review](../expansion-forty-five/README.md) covers this wave in detail.
+
 ## Results
 
 | Pack | Reviewed | At least 9 | Lowest | Highest |
@@ -14,19 +16,19 @@ Coverage follows the live base, expansion and mechanic catalogs on this branch. 
 | [linear](#linear) | 6 | 6 | 9.0 | 9.4 |
 | [linear-ext](#linear-ext) | 10 | 10 | 9.0 | 9.6 |
 | [linear-extended](#linear-extended) | 10 | 10 | 9.0 | 9.5 |
-| [matrix-expansion](#matrix-expansion) | 49 | 49 | 9.0 | 9.3 |
+| [matrix-expansion](#matrix-expansion) | 58 | 58 | 9.0 | 9.3 |
 | [matrix-new](#matrix-new) | 12 | 12 | 9.0 | 9.4 |
-| [mechanics](#mechanics) | 31 | 31 | 9.0 | 9.7 |
+| [mechanics](#mechanics) | 67 | 67 | 9.0 | 9.7 |
 | [vfx-shots](#vfx-shots) | 10 | 10 | 9.1 | 9.6 |
 | [vfx-shots-2](#vfx-shots-2) | 10 | 10 | 9.1 | 9.6 |
 
-**330 of 330** met the visual review threshold. The lowest individual judgment was 9.0/10.
+**375 of 375** met the visual review threshold. The lowest individual judgment was 9.0/10.
 
 ## Review conditions
 
 The desktop review considers silhouette, motion, material, impact and target readability. Standard castable sheets show three target dummies from an 8 m camera, with 480 × 300 source frames, fixed 30 Hz simulation and 512 px shadows. The VFX Shots sheets include the browser’s composited effect layer. Scores are editorial judgments. The standard capture tool exercises aim and cast, buff activation or summon deployment in the sandbox. The mechanic sheets include solo and crowded views. Thirty mechanic sheets carry forward from PR #28 and Stormground was recaptured. A physical-phone performance grade requires hardware measurements.
 
-Catalog accounting includes 299 live castables and 31 mechanics. The base catalog separately lists seven archived entries and eleven movement or pack controls. These have no castable grade.
+Catalog accounting includes 308 live castables and 67 mechanics. The base catalog separately lists seven archived entries and eleven movement or pack controls. These have no castable grade.
 
 The [machine-readable scorecard](scorecard.json) includes each UID and the SHA-256 of its reviewed sheet.
 
@@ -353,6 +355,15 @@ Profile a crowded fight on the Galaxy A15 and measure frame times during overlap
 | [Photon Doppel](../standard-review/matrix-expansion-07.jpg) | 5 | 9.3 | The gold silhouette resolves into an arms-out double above the ring. Its orbiting ribbons separate clearly from both the figure and the surrounding fighters. |
 | [Prism Choir](../standard-review/matrix-expansion-02.jpg) | 2 | 9.3 | Floating seeds divide their light into three colored wedges. Pink, blue and green spires then rise at different points around the floor mark. |
 | [Signal Jack](../standard-review/matrix-expansion-10.jpg) | 2 | 9.3 | The magenta dish tilts above a square trace network. The circular scan reaches its edge and fades, revealing individual traces below the mast. |
+| [Lithic Momentum](../standard-review/new-lithicMomentum.jpg) | 1 | 9.1 | The wheel approaches edge-on above paired tread marks, slews broadside to reveal a layered axle and broken basalt plates, then settles into its track. |
+| [Diamond Remembrance](../standard-review/new-diamondRemembrance.jpg) | 1 | 9.2 | Blue striations separate the orbiting facets from the hovering pale crystal. The footprint echoes the triangular facets as they open and draw inward. |
+| [Antiphase](../standard-review/new-antiphase.jpg) | 1 | 9.0 | Two ribbed jade forks frame an opposing pair of pale waves. The waveform traced on the ground follows the vibrating tines. |
+| [Daybreak Exposure](../standard-review/new-daybreakExposure.jpg) | 1 | 9.2 | A dark opening becomes visible between the two ranks of gold rays as six shutters turn. The small light at its center holds focus as the surrounding sundial fades. |
+| [Absolution](../standard-review/new-absolution.jpg) | 1 | 9.3 | The bronze chalice has luminous gold handles, etched bands and a curling white plume that changes silhouette above the flower-shaped sanctuary. |
+| [Lagrange Trap](../standard-review/new-lagrangeTrap.jpg) | 1 | 9.1 | The dark and violet gyroscope rotates around a distinct central mass, with three pale satellites exchanging height above crossed orbital traces. |
+| [Spatial Excision](../standard-review/new-spatialExcision.jpg) | 1 | 9.0 | A pair of dark torn panels opens around two wavering lilac edges. Loose splinters change height on both sides of the narrow floor seam. |
+| [Paradox Audience](../standard-review/new-paradoxAudience.jpg) | 1 | 9.2 | The three crowned witnesses turn between frontal and profile views. Angled brows, projecting nose bridges and thin eye slits remain visible over three linked marks. |
+| [Inertia Verdict](../standard-review/new-inertiaVerdict.jpg) | 1 | 9.0 | Paired rows of bronze jaws close at different angles over exposed crossbars. The dark forward rails and floor chevrons keep the axis readable between the teeth. |
 
 ## matrix-new
 
@@ -406,6 +417,42 @@ Profile a crowded fight on the Galaxy A15 and measure frame times during overlap
 | [Shatterpoint Reversal](../mechanics-review/shatterpoint-reversal.jpg) | — | 9.6 | Separated ice blades frame the interception, then spread into a distinct fan around the attacker. |
 | [Undertow Reversal](../mechanics-review/undertow-reversal.jpg) | — | 9.6 | From behind the caster, the return terminates in a tilted breaker with a foam rim and translucent face. |
 | [Backdraft Reprisal](../mechanics-review/backdraft-reprisal.jpg) | — | 9.7 | The compact fire guard unwinds toward the attacker. A bright returning crest makes the endpoint readable across the crowd. |
+| [Harmonic Interference](../expansion-forty-five/harmonic-interference.jpg) | — | 9.3 | Blue-steel tuning forks, brass channels and suspended strikers read from the first placement. In the six-target scene a pale standing wave links the forks and three bright junction rings mark the closed resonance. |
+| [Worldroot Network](../expansion-forty-five/worldroot-network.jpg) | — | 9.2 | Folded foliage and branching trunks distinguish individual trees at crowd distance. Dark green conduits stay close to the ground and a green root spiral wraps the opponent where it crosses the linked roots. |
+| [Plague Circuit](../expansion-forty-five/plague-circuit.jpg) | — | 9.1 | The three exposed yellow-green glass vessels keep their silhouettes against the crowd. Separate yellow packets travel along the conduits and the contaminated crossing flashes the same color as the liquid. |
+| [Helios Array](../expansion-forty-five/helios-array.jpg) | — | 9.2 | Gold mirror petals cup a white sun in each collector. From the wide camera, three amber rays converge at the occupied crossing, visibly distinct from the outline of the triangle. |
+| [Sanctum Concord](../expansion-forty-five/sanctum-concord.jpg) | — | 9.1 | Winged ivory shrines frame the lane with gold halos. On hostile contact the crossing flashes gold around the protected character while opponents outside the consecrated path stay readable. |
+| [Constellation Engine](../expansion-forty-five/constellation-engine.jpg) | — | 9.3 | Tilted brass orreries and suspended stars distinguish the anchors. The crowd view clearly separates the vertical violet strike at the triangle center from the three perimeter stars. |
+| [Lagrangian Architecture](../expansion-forty-five/lagrangian-architecture.jpg) | — | 9.1 | Opposed blue yokes frame black and white masses. The wide contact view shows a blue-white diversion arc on the protected span, visually distinct from the thin orbit paths. |
+| [Penumbra Web](../expansion-forty-five/penumbra-web.jpg) | — | 9.1 | Open crescent blades frame the landing points. The crowd contact frame shows a violet streak joining the former position to the occupied far gate, with the third gate readable behind them. |
+| [Diamond Sovereign](../expansion-forty-five/diamond-sovereign.jpg) | — | 9.1 | Blue-violet facets flank the caster and lengthen on block. Six paired crystal blades open above a lavender disc, leaving the caster and nearby knocked-down targets visible. |
+| [Skybreaker Form](../expansion-forty-five/skybreaker-form.jpg) | — | 9.3 | Swept teal vanes give the shoulders a horizontal span. Four curved banks of vanes twist into a pale cyclone around the open center, and the struck front target lifts inside its rim. |
+| [Maestro of Ruin](../expansion-forty-five/maestro-of-ruin.jpg) | — | 9.2 | Two graduated ranks of violet pipes bracket the shoulders. Paired tuning forks rise from five positions around the finisher, with the floor ripples visible between them. |
+| [The Elderwild Avatar](../expansion-forty-five/the-elderwild-avatar.jpg) | — | 9.1 | The worn branches open above the shoulders. Forked trunks rise out of the cracked green bed at release, and raised veins separate the leaves from the dark bark. |
+| [Venom Regent](../expansion-forty-five/venom-regent.jpg) | — | 9.1 | Emerald glands frame the dark jaws. On release the recurved ivory fangs turn inward above a violet disc, giving the teeth a clear silhouette against the bodies in the ring. |
+| [Solar Ascendant](../expansion-forty-five/solar-ascendant.jpg) | — | 9.3 | A thin solar disc rises behind a fan of gold blades. Seven sweeping sabres describe the release over a branching gold field, with open gaps around the caster. |
+| [Seraphic Judgment](../expansion-forty-five/seraphic-judgment.jpg) | — | 9.2 | Overlapping feathers and a narrow halo remain distinct over the shoulders after the shading pass. Four fans open at the rim and leave the center clear on release. |
+| [Vacuum Riposte](../expansion-forty-five/vacuum-riposte.jpg) | — | 9.2 | Five curved pressure blades open around a clear centre. The pale inlays stay visible on the opposite shoulder, where the teal trail ends at the attacker’s feet. |
+| [Dissonance Break](../expansion-forty-five/dissonance-break.jpg) | — | 9.0 | Bright fork tines split against burgundy metal. The outgoing pink pulse terminates in a staggered bank of forks over the struck opponent, leaving the nearby fighters clear. |
+| [Briar Retribution](../expansion-forty-five/briar-retribution.jpg) | — | 9.0 | Green hooks interlock above the guard. Pale branching veins and the two woody stems keep the enlarged thicket readable against the green contact patch. |
+| [Antivenom Paradox](../expansion-forty-five/antivenom-paradox.jpg) | — | 9.1 | Four violet fangs curl around bright toxin channels. Hanging droplets bridge the gaps above the mottled ground mark, and the returning green line points to the captured dose. |
+| [Flashpoint Riposte](../expansion-forty-five/flashpoint-riposte.jpg) | — | 9.3 | A recessed dark lens sits between eight bevelled gold rays. The crowd view preserves the aperture and separates the sharp light trail from the circular mark at contact. |
+| [Divine Intercession](../expansion-forty-five/divine-intercession.jpg) | — | 9.4 | The paired gold wings rise from an open ward. Each feather retains a central shaft and stepped barbs as the wings spread around the target and the return line fades. |
+| [Stellar Return](../expansion-forty-five/stellar-return.jpg) | — | 9.1 | Pink orbit lines carry the faceted star between dark violet comet tips. The angled tail and offset satellites remain identifiable beyond the attacker in the crowded aftershock. |
+| [Jetstream Province](../expansion-forty-five/jetstream-province.jpg) | — | 9.1 | The intake narrows while the taller exhaust opens outward. Moving cyan stream markers run up the stepped metal deck between them. The far rim and the caster’s feet remain visible. |
+| [Resonant Amphitheater](../expansion-forty-five/resonant-amphitheater.jpg) | — | 9.2 | Three sets of flared organ pipes stand on the previewed circles. The copper echo brightens the outer chamber while the dark center and gaps between the pipes remain readable. |
+| [Primeval Reclamation](../expansion-forty-five/primeval-reclamation.jpg) | — | 9.1 | A fern and a broad-leaf crown grow on opposite sides of a mossy slope. Thick roots cross the cracked soil and green veins gather underfoot without hiding the fighters. |
+| [Blight Territory](../expansion-forty-five/blight-territory.jpg) | — | 9.2 | Two colonies show plum and ochre caps at staggered heights. Smaller spore bodies mark the center before the yellow and magenta bloom spreads between the colonies. |
+| [Solar Meridian](../expansion-forty-five/solar-meridian.jpg) | — | 9.2 | The brass sun wheels flank a paired gold line. Its bearing changes between the raised and sustained frames, with the caster and the sector markings still visible through the pulse. |
+| [Consecrated Ground](../expansion-forty-five/consecrated-ground.jpg) | — | 9.0 | Ivory lancet frames enclose differently tinted panels above shallow basins. The white pulse crosses the quatrefoil floor lines and leaves the open center easy to navigate. |
+| [Celestial Fracture](../expansion-forty-five/celestial-fracture.jpg) | — | 9.1 | Pale mineral faces and tilted brass orbits outline two broken meteor cores. A jagged violet seam runs between them and stays visible in the gaps between the six opponents. |
+| [Atmospheric Ascension](../expansion-forty-five/atmospheric-ascension.jpg) | — | 9.2 | Three mint updrafts diminish along the cast direction. The curling blades leave the blue contact pools visible between the caster and the downwind targets. |
+| [Harmonic Amplification](../expansion-forty-five/harmonic-amplification.jpg) | — | 9.0 | Two steel hammer heads mark the fork above its bronze resonator. The side view separates the two tine lanes and shows the gap that enemies can stand in. |
+| [Symbiotic Bloom](../expansion-forty-five/symbiotic-bloom.jpg) | — | 9.3 | Three coral flowers open over separate pollen circles. Gold kernels lift inside the cups while the green inherited field spreads beneath them. |
+| [Mutagenic Confluence](../expansion-forty-five/mutagenic-confluence.jpg) | — | 9.1 | Purple seed cases stand between the green ribs of three unequal pods. The lower rupture fields stay visible around their bases as the response reaches the outer colonies. |
+| [Photonic Transmutation](../expansion-forty-five/photonic-transmutation.jpg) | — | 9.1 | Three blue lenses stand on bronze carriages along a single sightline. The side view exposes the narrow beam and the open space on either side of it. |
+| [Sacred Concordance](../expansion-forty-five/sacred-concordance.jpg) | — | 9.2 | Four feet carry two open gold arches over the ward. Its suspended violet votive, segmented perimeter and unobstructed center distinguish the sheltered area. |
+| [Stellar Synthesis](../expansion-forty-five/stellar-synthesis.jpg) | — | 9.2 | Four armillaries rise over separate orange pools. The pale moons separate from the amber cores while the orbital frames leave room to see nearby targets. |
 
 ## vfx-shots
 

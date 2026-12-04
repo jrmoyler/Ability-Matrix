@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/counter/dissonance-break",
+  "family": "counter",
+  "name": "Dissonance Break",
+  "element": "sound",
+  "range": 24,
+  "cost": 12,
+  "cooldown": 1.9,
+  "anticipation": 0.1,
+  "recovery": 0.65,
+  "castAnim": "cast1",
+  "perfect": 0.12,
+  "partial": 0.2,
+  "reduction": 0.5,
+  "damage": 0.75,
+  "detail": "A tuning fork cancels a pulse and extends its source’s mechanic recovery by 0.65 s.",
+  "disrupt": 0.65
+}

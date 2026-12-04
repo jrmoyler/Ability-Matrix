@@ -1,3 +1,5 @@
+import { buildNetworkSculpture, sculptMaterial } from './WeaveSculptures.js';
+import { WAVE_STYLE } from './weave-wave.js';
 import { Group, Mesh, Points } from 'three';
 import { carvedWeaveMesh, weaveMetalwork } from './WeaveMetalwork.js';
 import { LAYER } from '../../../core/Layers.js';
@@ -99,7 +101,7 @@ const CUE_LIFE = { 'anchor-break': 0.5, 'anchor-expire': 0.45, 'weave-burst': 0.
 export const weaveMaterial = (uid) => THEMES[uid]?.[0];
 
 /** Lit material for any weave uid, including the two untabled ones. */
-const solidMaterial = (uid) => weaveMaterial(uid) ?? (uid?.endsWith('cryostasis-mesh') ? 'weaveHoarfrost' : 'fire');
+const solidMaterial = (v,uid) => sculptMaterial(v,uid) ?? weaveMaterial(uid) ?? (uid?.endsWith('cryostasis-mesh') ? 'weaveHoarfrost' : 'fire');
 
 /** Wrap a pooled geometry/material in a VFX-layer mesh that casts no shadow. */
 function vfxMesh(v, geometry, material, parent) {
@@ -172,6 +174,7 @@ export function buildWeaveAnchorSurface(v, g, uid) {
  * bodies the presentation sculpts itself (fire and frost).
  */
 export function buildWeaveAnchor(v, g, data) {
+  if (buildNetworkSculpture(v,g,data.uid)) return true;
   const theme = THEMES[data.uid];
   if (!theme) return false;
   const [color, frame, pillars, form] = theme;
@@ -272,7 +275,7 @@ export function buildWeaveLink(v, g, data) {
   const shape = data.shape;
   if (!shape) return false;
   const uid = data.uid ?? 'mechanics/weave/infernal-circuit';
-  const material = solidMaterial(uid);
+  const material = solidMaterial(v,uid);
   const dx = shape.bx - shape.ax, dz = shape.bz - shape.az;
   const len = Math.hypot(dx, dz);
   if (len < 1e-6) return false;
@@ -293,7 +296,8 @@ export function buildWeaveLink(v, g, data) {
 
   // Strands: storm zig-zags between rails, earth steps, the rest undulate.
   const count = mode === 'storm' ? 12 : mode === 'earth' ? 8 : 10;
-  const amplitude = shape.r * (mode === 'wind' ? 0.55 : 0.4);
+  const widthRatio = { sound:.49, nature:.62, poison:.47, light:.16, holy:.29, cosmic:.57, gravity:.69, shadow:.32 };
+  const amplitude = shape.r * (widthRatio[mode] ?? (mode === 'wind' ? 0.55 : 0.4));
   const wave = (t) => (mode === 'storm' ? (Math.round(t * count) % 2 ? 1 : -1) * amplitude
     : mode === 'earth' ? ((Math.round(t * count) % 3) - 1) * amplitude * 0.6
     : Math.sin(t * TAU * (mode === 'crystal' ? 3 : 2)) * amplitude);
@@ -301,7 +305,8 @@ export function buildWeaveLink(v, g, data) {
   for (let i = 0; i < count; i++) {
     const t0 = i / count, t1 = (i + 1) / count;
     const strand = mode === 'earth' ? 'gold' : material;
-    segment(point(t0, wave(t0), strandY), point(t1, wave(t1), strandY), strand, mode === 'earth' ? shape.r * .82 : Math.min(0.35, shape.r * 0.4));
+    const level = t => strandY + (mode === 'sound' ? .32*Math.sin(t*TAU*2) : 0);
+    segment(point(t0, wave(t0), level(t0)), point(t1, wave(t1), level(t1)), strand, mode === 'earth' ? shape.r * .82 : Math.min(0.35, shape.r * 0.4));
   }
 
   // Markers slide anchor to anchor on combat ticks (held still in reduced motion).
@@ -345,6 +350,13 @@ export function buildWeaveLink(v, g, data) {
   sparks.rotation.y = yaw;
   attachWeaveFx(sparks, v, { kind: 'linkMotes', style: mode, link: data, root: g });
 
+  if (mode === 'poison' || mode === 'gravity') {
+    const mark = new Group();
+    g.add(mark);
+    mark.name = 'weave-field-marker';
+    v.mesh(mode === 'poison' ? 'shard' : 'sphere',material,mark,0,.64,0,.19,.3,.19);
+    v.ring(mark,'bronze',.29,.59).rotation.x=.4;
+  }
   armWeaveExit(v, g, 'link');
   return true;
 }
@@ -378,7 +390,7 @@ function energise(v, mesh, style, kind) {
 
 /** Draw a cue at the actual triggered targets / area rather than a generic burst. */
 export function buildWeaveCue(v, g, data, kind) {
-  const material = solidMaterial(data.uid);
+  const material = solidMaterial(v,data.uid);
   const style = weaveStyle(data.uid ?? '');
   const origin = data.position ?? [0, 0, 0];
   const local = (p) => [p[0] - origin[0], 0.12, p[2] - origin[2]];
@@ -408,6 +420,32 @@ export function buildWeaveCue(v, g, data, kind) {
     }
     v.ring(g, material, 0.65, 0.12);
     shockwave(v, g, style, kind, 1.3);
+    return true;
+  }
+  if (WAVE_STYLE[data.uid]) {
+    const r = data.radius ?? 0.7;
+    for (const point of data.rays ?? []) {
+      const end = local(point);
+      beam([end[0],1.6,end[2]],[0,.85,0],.45);
+    }
+    // Each contact borrows a detail from its own anchor rather than replaying its full sculpture.
+    if (style === 'cosmic' || style === 'light') {
+      beam([0,style === 'cosmic' ? 3.8 : 2.2,0],[0,.06,0],.6);
+      for (let i=0;i<5;i++) {
+        const a=i*TAU/5;
+        beam([0,.09,0],[r*Math.sin(a),.13,r*Math.cos(a)],.24);
+      }
+    } else if (style === 'sound' || style === 'holy') {
+      for (let i=0;i<3;i++) energise(v,v.ring(g,material,r*(1-i*.17),.14+i*.37),style,kind);
+    } else {
+      for (let i=0;i<4;i++) {
+        const a=i*TAU/4;
+        const shard=v.mesh('shard',material,g,Math.sin(a)*r*.48,.35,Math.cos(a)*r*.48,.12,.46,.12);
+        shard.rotation.z=Math.sin(a)*.52;
+        energise(v,shard,style,kind);
+      }
+    }
+    shockwave(v,g,style,kind,r,0,0,style==='gravity'||style==='shadow');
     return true;
   }
   if (data.weaveEffect === 'kindle' || data.weaveEffect === 'rime') {

@@ -4,6 +4,7 @@
 // --resume reuses successful matching samples. Omit it after changing a move.
 // Optional PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE select locally installed tools.
 // Each process owns its Vite server; separate workers may write distinct UIDs.
+import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
 import {createServer, preview} from '../packs/sandbox/node_modules/vite/dist/node/index.js';
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -77,18 +78,7 @@ async function openPage() {
       ]
     });
   page = await browser.newPage({viewport: {width: 480, height: 300}});
-  if (dist) {
-    // Keep boot and sampling within the same shadow budget on software GPUs.
-    // Do not modify the build: this response belongs to the review browser.
-    await page.route('**/assets/index-*.js', async (route) => {
-      const response = await route.fetch();
-      const code = await response.text();
-      await route.fulfill({
-        response,
-        body: code.replace('sun.shadow.mapSize.set(4096,4096)', 'sun.shadow.mapSize.set(512,512)')
-      });
-    });
-  }
+  if (dist) await applyCaptureShadowBudget(page);
   errors = [];
   await page.exposeFunction('captureLayeredViewport', async () => {
     const pixels = await page.screenshot({type: 'png', timeout: 60000});

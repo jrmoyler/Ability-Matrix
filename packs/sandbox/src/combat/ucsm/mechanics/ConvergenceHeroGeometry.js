@@ -1,3 +1,5 @@
+import { WAVE_PALETTES, waveRibbons } from './ConvergenceWaveForms.js';
+import { CONVERGENCE_WAVE } from './ConvergenceWave.js';
 import {
   addMotes,
   bindVfx,
@@ -44,11 +46,13 @@ export const CONVERGENCE_HEROES = Object.freeze([
   'storm-catalyst',
   'hydrodynamic-synthesis',
   'elemental-lithification',
-  'prismatic-multiplication'
+  'prismatic-multiplication',
+  ...CONVERGENCE_WAVE.map(p=>p.uid.split('/').at(-1))
 ]);
 
 /** Core / edge colours of each hero (the live values are in CONVERGENCE_LOOK.palette). */
 export const CONVERGENCE_HERO_COLORS = Object.freeze({
+  ...Object.fromEntries(CONVERGENCE_WAVE.map(p=>[p.uid.split('/').at(-1),WAVE_PALETTES[p.element]])),
   'promethean-ignition': ['#ff842d', '#ff3d0c'],
   'absolute-crystallization': ['#3578a4', '#8ac8d9'],
   'storm-catalyst': ['#b6a3ff', '#f0e8ff'],
@@ -219,6 +223,7 @@ function prismatic(b) {
 }
 
 const AUTHORS = {
+  ...Object.fromEntries(CONVERGENCE_WAVE.map(p=>[p.uid.split('/').at(-1),b=>waveRibbons(p.element,b)])),
   'promethean-ignition': promethean,
   'absolute-crystallization': crystallization,
   'storm-catalyst': storm,
@@ -252,6 +257,7 @@ export function addConvergenceHero(v, group, uid) {
   const identity = CONVERGENCE_HEROES.indexOf(slug);
   const life = group.userData.convergenceLife ?? 1.8;
   const strength = (group.userData.convergenceStrength ?? 1) *
+    (CONVERGENCE_WAVE.some(p=>p.uid===uid)?0.48:1) *
     ({ 'absolute-crystallization': 0.28, 'hydrodynamic-synthesis': 0.57, 'prismatic-multiplication': 0.50 }[slug] ?? 1);
   const key = `convergenceHero:${slug}`;
   const material = `convergenceHeroMaterial:${slug}`;
@@ -263,7 +269,7 @@ export function addConvergenceHero(v, group, uid) {
   );
   poolGeometry(v, dots, () => createMoteGeometry(v.geo[key].getAttribute('position'), HERO_MOTES));
   poolMaterial(v, dotMat, () =>
-    createMoteMaterial({ clock: v.terrainTime, tint: core, tintB: edge, style: MOTE_STYLES[slug], paletteKey: slug })
+    createMoteMaterial({ clock: v.terrainTime, tint: core, tintB: edge, style: MOTE_STYLES[slug] ?? MOTE_STYLE.RISE, paletteKey: slug })
   );
   const hero = v.mesh(key, material, group);
   hero.name = key;

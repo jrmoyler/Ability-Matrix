@@ -1,3 +1,4 @@
+import { FIELD_PALETTES } from './WorldshapeExpansionArt.js';
 /**
  * WorldshapeLook — every presentation number of the Worldshape family.
  *
@@ -80,6 +81,8 @@ export const WORLDSHAPE_LOOK = {
   decalStrength: 0.8,
 
   /* --- Palettes: core → mid → edge → tail -------------------------------- */
+  ...Object.fromEntries(Object.entries(FIELD_PALETTES).flatMap(([terrain, stops]) =>
+    stops.map((color, i) => [terrain + 'ABCD'[i], color]))),
   scorchedA: '#fff0b8', scorchedB: '#ff762c', scorchedC: '#c2240a', scorchedD: '#1e0904',
   glacierA: '#ffffff', glacierB: '#b3e9ff', glacierC: '#4fa3d6', glacierD: '#0b2a45',
   stormgroundA: '#ffffff', stormgroundB: '#b3a7ff', stormgroundC: '#6a4bff', stormgroundD: '#160c3a',
@@ -95,7 +98,8 @@ export const WORLDSHAPE_TERRAINS = Object.freeze({
   stormground: 'stormground',
   'the-living-floodplain': 'floodplain',
   'the-glass-labyrinth': 'glass',
-  'continental-uprising': 'continental'
+  'continental-uprising': 'continental',
+  ...Object.fromEntries(Object.keys(FIELD_PALETTES).map(style => [style, style]))
 });
 
 /**

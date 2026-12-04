@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/sacred-concordance",
+  "name": "Sacred Concordance",
+  "family": "convergence",
+  "element": "holy",
+  "ingredientExample": "poison",
+  "pattern": "holy",
+  "anticipation": 0.64,
+  "damage": 0.38,
+  "detail": "Consecrate an archway. Allies sheltering below it gain a shield.",
+  "localShapes": [
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 0,
+      "r": 2.8
+    }
+  ],
+  "range": 18,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "castAnim": "cast2",
+  "life": 2,
+  "radius": 3.8,
+  "maxIngredients": 3
+}

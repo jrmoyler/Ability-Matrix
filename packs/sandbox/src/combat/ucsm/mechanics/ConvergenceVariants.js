@@ -1,5 +1,6 @@
+import { CONVERGENCE_WAVE, orientShape } from './ConvergenceWave.js';
 /**
- * The five authored Convergence moves.
+ * Convergence variants and their authoritative strike geometry.
  *
  * A convergence aims at a live elemental region, consumes up to
  * `maxIngredients` compatible ingredients that overlap its reaction disc
@@ -73,7 +74,8 @@ export const CONVERGENCE_VARIANTS = Object.freeze([
     radius: 3.8,
     cooldown: 5.5,
     ingredientExample: 'storm'
-  })
+  }),
+  ...CONVERGENCE_WAVE
 ]);
 
 const disk = (x, z, r) => ({ kind: 'disc', x, z, r });
@@ -85,6 +87,7 @@ const line = (x, z, dx, dz, n, r) => ({ kind: 'capsule', ax: x, az: z, bx: x + d
  * (presentation names each impact layer by its index).
  */
 export function convergenceStrikeShapes(p, c) {
+  if (p.localShapes) return p.localShapes.map(shape => orientShape(shape,c));
   const [x, , z] = c.position;
   const [dx, , dz] = c.direction;
   switch (p.pattern) {

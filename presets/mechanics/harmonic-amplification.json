@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/harmonic-amplification",
+  "name": "Harmonic Amplification",
+  "family": "convergence",
+  "element": "sound",
+  "ingredientExample": "earth",
+  "pattern": "sound",
+  "anticipation": 0.4,
+  "damage": 0.55,
+  "detail": "A tuning fork sounds the center and echoes along its two tines.",
+  "localShapes": [
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 0,
+      "r": 1.45
+    },
+    {
+      "kind": "capsule",
+      "ax": -1.2,
+      "az": 0,
+      "bx": -1.2,
+      "bz": 4,
+      "r": 0.57
+    },
+    {
+      "kind": "capsule",
+      "ax": 1.2,
+      "az": 0,
+      "bx": 1.2,
+      "bz": 4,
+      "r": 0.57
+    }
+  ],
+  "range": 18,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "castAnim": "cast2",
+  "life": 2,
+  "radius": 3.8,
+  "maxIngredients": 3
+}

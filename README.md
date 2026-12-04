@@ -1,6 +1,6 @@
 # Collective Ability Matrix
 
-**299 castable abilities** (294 abilities, 3 buffs, 2 summons) from 12 groups: the original 230, **sorted into 23 elements, ten each**, 49 Matrix Expansion casts (every element has at least two) and the 20 cinematic **VFX Shots** (WebGPU + TSL, sorted into the same elements on top of their ten), plus 11 character moves (walk, run and dash among them) and 7 archived effects, all in **one sandbox**: one scene, one character and one set of target dummies.
+**308 castable abilities** (303 abilities, 3 buffs, 2 summons) from 12 groups: the original 230, **sorted into 23 elements, ten each**, 58 Matrix Expansion casts (every element has at least two) and the 20 cinematic **VFX Shots** (WebGPU + TSL, sorted into the same elements on top of their ten), plus 11 character moves (walk, run and dash among them) and 7 archived effects, all in **one sandbox**: one scene, one character and one set of target dummies.
 
 Open the matrix, pick any ability, cast it, tune it, and copy its settings as a preset for your own Three.js games. Walk the caster around the arena while you do it.
 
@@ -40,7 +40,7 @@ An unstamped `sw.js` (a source checkout, `vite` dev) is a pass-through, so local
 | Ability Casting | vendored `casting` engine | 9 | The shark, wolf, dragon, gyroscope, amethyst, tome and reliquary rigs, with ragdolls |
 | VFX Shots | vendored `vfx-shots` engine, on the WebGPU layer | 10 | Timed cinematic shots (Prism Cathedral, Mercury Hydra, Solar Lotus …) with the cathedral, whale, djinn and wraith GLBs. See [The WebGPU layer](#the-webgpu-layer-vfx-shots) |
 | VFX Shots 2 | vendored `vfx-shots-2` engine, on the WebGPU layer | 10 | Ink Kraken, Event Horizon, Tempest Crown, Paper Dragon, Thousand Blades …, all procedural |
-| Matrix Expansion | sandbox engine (native) | 49 | Live: casts with their own combat rules (echoes, inherited marks, recorded paths, deployed sentries) through the expansion combat adapter, including one next-wave cast per element. See [Matrix Expansion](#matrix-expansion--49) |
+| Matrix Expansion | sandbox engine (native) | 58 | Live: casts with their own combat rules (echoes, inherited marks, recorded paths, deployed sentries) through the expansion combat adapter, including one next-wave cast per element. See [Matrix Expansion](#matrix-expansion--58) |
 
 ### How the source packs run inside it
 
@@ -168,6 +168,8 @@ Like the older Codex casts, each of the 80 also marks the bodies it fells and le
 
 To see the rigs without running the app: `node tools/rig-sheet.mjs sheet.png [id ...]` renders a contact sheet (each hero at rest and fully folded, with its piece) through Playwright.
 
+The [45-entry expansion review](docs/castables/handoff/expansion-forty-five/README.md) lists every addition with its gameplay evidence and individual score.
+
 ## Unified combat state
 
 Every cast in the sandbox, from every pack, reports into one combat state, `combat/ucsm` (the Unified Combat Spec's Universal Combat State Manager). Nothing vendored is edited: `PackAdapter` wraps the places casts already pass through (cast, update, the field's hit passes, `Dummy#kill`, a summon deploying, a buff switching on) and turns them into normalised events: `cast-start`, `hit`, `status`, `terrain-impact`.
@@ -176,8 +178,8 @@ Every cast in the sandbox, from every pack, reports into one combat state, `comb
 - **Reactions.** When an arriving element meets one already there (a status on the body it hits, a region under it, a region its footprint overlaps), the pair resolves in one of four tiers: the spec's **15 authored** pairs (Storm Conduction, Glacial Bloom, Wildfire …), **70 tag rules** (heat + air → Firestorm, electric + device → Overload …), **generic** stacking with no invented fusion, or a stated **incompatibility** (Lightning into Earth is Grounded). All 276 unordered pairs are covered. Order matters: an authored reaction lands harder when its driver arrives second.
 - **Bounds.** Chain depth (default 3), reactions per tick and per body, one reaction of a name per cast, diminishing returns on repeats and an intensity cap. A reaction's own product never sets the same reaction off again. Only the manager deals secondary damage, through an outbox the adapter applies once; VFX never do.
 - **In the sandbox.** A feed lists reactions as they land, chips above each body show its statuses, and a reaction rings the floor in both elements' colours. Toggles and the budget are in the editor under **Combat — unified state**. From the console: `matrix.combat.preview('water', 'storm')`, `matrix.combat.pairs()`, `matrix.combat.log()`.
-- **31 playable mechanic moves.** The five family representatives (Infernal Circuit, Aegis Exemplar, Shatterpoint Reversal, Continental Uprising and Storm Catalyst) and 26 more run through UCSM in the sandbox. Open **Combat mechanics**, select a move (buttons or Alt+Z/X/C/V/B) and click the arena. The opt-in incoming attack drill supports real counter/block/dodge practice. Each family's look is live in the editor (**Convergence**, **Counter**, **Stance**, **Weave** and **Worldshape** folders). See [mechanic contracts and controls](docs/foundational-mechanics.md) and [validation evidence](evidence/mechanics/VALIDATION.md).
-- **Unimplemented content stays locked.** `EXPANSION_REGISTRY` holds the full 161-entry design roster: 46 standard castables and 115 mechanic moves. A standard entry is selectable once its Matrix Expansion cast is live (37 are), a mechanic move once it is implemented (31 are); the other 93 stay `status: 'proposed', selectable: false`. New portable presets are in `presets/mechanics/`.
+- **67 playable mechanic moves.** The five family representatives (Infernal Circuit, Aegis Exemplar, Shatterpoint Reversal, Continental Uprising and Storm Catalyst) and 62 more run through UCSM in the sandbox. Open **Combat mechanics**, select a move (buttons or Alt+Z/X/C/V/B) and click the arena. The opt-in incoming attack drill supports real counter/block/dodge practice. Each family's look is live in the editor (**Convergence**, **Counter**, **Stance**, **Weave** and **Worldshape** folders). See [mechanic contracts and controls](docs/foundational-mechanics.md) and [validation evidence](evidence/mechanics/VALIDATION.md).
+- **Unimplemented content stays locked.** `EXPANSION_REGISTRY` holds the full 161-entry design roster: 46 standard castables and 115 mechanic moves. A standard entry is selectable once its Matrix Expansion cast is live (all 46 are). Of the 115 mechanic moves, 67 are live and 48 stay `status: 'proposed', selectable: false`. New portable presets are in `presets/mechanics/`.
 
 `tests/ucsm.test.mjs` pins the pair coverage, determinism, order sensitivity, exactly-once commits, the budgets, expiry, team policy and the registry; `tests/line-trail.test.mjs` pins the trail.
 
@@ -208,7 +210,7 @@ The sandbox exposes the same API by URL, JavaScript and postMessage.
 The original caster, the Mixamo wizard every source pack shipped, is back as a CPU opponent. Open **Arch-Wizard duel** (under Combat mechanics), choose a difficulty and what it may cast, and press **Start duel**, or **Watch (demo)** to have it work through its loadout on the dummies with no input from you.
 
 - **The wizard.** It uses the same files the old caster did: `models/Idle.fbx` (rig and idle), `models/diffuse.png` (skin) and the three gestures `cast1–3.fbx`, which bind by bone name with no retargeting. It is a `Dummy` built from that rig (`combat/duel/WizardBody.js`), so every cast in every pack reaches it through the usual `DummyField` contract. A health bar floats over its head, and both HP bars sit at the top of the screen.
-- **Its loadout.** Any castable from any pack, Matrix Expansion included, and any of the 31 implemented mechanic moves. The presets are *Random element*, *One element*, *Mirror my loadout* (your slot and recent picks) and *Custom* (a filterable list). A few casts cannot work from a second caster and are listed disabled, each with the reason: summons (they take over WASD and Space), self buffs, casts that move their caster (Blink Step, Voidstep Rift, Parallax Blink, Chrono Recall), casts that copy the caster's body (Hall of Echoes, Mirage Construct, Ashen Doppelgänger), the Ability Casting lance (it reads the player's hands every frame) and the drawn Fire Portal.
+- **Its loadout.** Any castable from any pack, Matrix Expansion included, and any of the 67 implemented mechanic moves. The presets are *Random element*, *One element*, *Mirror my loadout* (your slot and recent picks) and *Custom* (a filterable list). A few casts cannot work from a second caster and are listed disabled, each with the reason: summons (they take over WASD and Space), self buffs, casts that move their caster (Blink Step, Voidstep Rift, Parallax Blink, Chrono Recall), casts that copy the caster's body (Hall of Echoes, Mirage Construct, Ashen Doppelgänger), the Ability Casting lance (it reads the player's hands every frame) and the drawn Fire Portal.
 - **How it fights** (`combat/duel/DuelAI.js`). It keeps about 9 m away and strafes, flipping sides every few seconds. When a cast is off cooldown and its reach covers the distance, it plants, raises the gesture and puts an aim marker on the floor (the footprint of a zone cast, or the lane of a line cast, filling in until release). It then casts at where you are, or where you will be. It picks the least recently used cast in range, and may sidestep a cast that is coming down its line.
 
   | Difficulty | Cast every | Telegraph | Aim error | Dodge | HP |
@@ -605,7 +607,7 @@ Every castable has one element, set in `packs/sandbox/src/config/elements.js` an
 | Shear Force **new** | `codex/shearforce` | Elemental Codex | line | 2–18 |  |
 | Moment Swing **new** | `codex/moment` | Elemental Codex | line | 2–18 |  |
 | Press Lance **new** | `codex/presslance` | Elemental Codex | line | 2–18 |  |
-## Matrix Expansion · 49
+## Matrix Expansion · 58
 
 Native sandbox casts whose rules go past a single hit: an ash echo that follows your recent path, a thread that locks struck bodies in ice, a storm that attaches to one target, poison that evolves on its host, a sentry that reads enemy exposure and fires the counter-element. Each cast lives in `packs/sandbox/src/abilities/expansion-2026/<cast>/`, is built to the same contract as the originals (`packs/sandbox/SANDBOX_NATIVE_CONTRACT.md`) and binds the expansion combat adapter ([docs/expansion-combat-adapter.md](docs/expansion-combat-adapter.md)) for its hits, statuses and terrain. Promotion is per UID in `expansion-2026/status.js`: a `live` cast is installed in the sandbox and listed in the matrix, while a `candidate` stays hidden. Presets are in `presets/expansion/` (`node tools/extract-expansion.mjs` regenerates them).
 
@@ -667,6 +669,20 @@ One new cast per element, the registry's next standard entry for that element (`
 | Trajectory Hijack | `matrix-expansion/trajectory-hijack` | Motion | zone | 2–16 | 4.2 |
 | Signal Jack | `matrix-expansion/signal-jack` | Tech | zone | 2–16 | 4.5 |
 | Impact Dividend | `matrix-expansion/impact-dividend` | Force | zone | 2–16 | 3.2 |
+
+### The final nine standard castables
+
+| Castable | Element | Combat use |
+|---|---|---|
+| Lithic Momentum | Earth | A basalt wheel gathers mass with each metre. The rolling edge hits once per body. |
+| Diamond Remembrance | Crystal | The crystal records impacts inside its facets, then strikes the recorded locations again. |
+| Antiphase | Sound | Twin forks cancel up to two incoming drill or duel line attacks that enter their field. |
+| Daybreak Exposure | Light | A solar aperture resolves on the nearest enemy. A precisely centred exposure deals more damage. |
+| Absolution | Holy | The chalice converts up to three hostile ailments on each allied UCSM actor in its circle into shielding. |
+| Lagrange Trap | Gravity | Incoming drill or duel line attacks enter orbit, then return to the source position. |
+| Spatial Excision | Void | A rift severs incoming drill or duel lines. The seam cuts crossing enemies and blocks the duelling wizard. |
+| Paradox Audience | Illusion | Three masked witnesses trade places. Inside the ring, a mask draws the opposing wizard or drill attacker’s aim. |
+| Inertia Verdict | Force | Directional rails constrain the duelling wizard. Other enemies moving across the rails receive a single impulse. |
 
 ## Moves
 

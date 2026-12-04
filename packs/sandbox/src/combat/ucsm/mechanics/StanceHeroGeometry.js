@@ -1,3 +1,4 @@
+import { SOVEREIGN_ART, sculptMantle } from './SovereignArt.js';
 import { addStanceInsignia } from './StanceRelease.js';
 import { Group, RingGeometry } from 'three';
 import {
@@ -46,11 +47,13 @@ export const STANCE_HEROES = Object.freeze([
   'thundergod-conduction',
   'leviathans-mantle',
   'titan-of-the-deep-strata',
-  'aegis-exemplar'
+  'aegis-exemplar',
+  ...Object.values(SOVEREIGN_ART).map(spec => spec.slug)
 ]);
 
 /** Core / edge colours (live values live in STANCE_LOOK.palette). */
 export const STANCE_HERO_COLORS = Object.freeze({
+  ...Object.fromEntries(Object.values(SOVEREIGN_ART).map(spec => [spec.slug, spec.palette])),
   'crown-of-the-first-ember': ['#ff7730', '#ffd27a'],
   'the-pale-monarch': ['#397695', '#b7e6ed'],
   'thundergod-conduction': ['#b8a6ff', '#f1ebff'],
@@ -60,6 +63,7 @@ export const STANCE_HERO_COLORS = Object.freeze({
 });
 
 const MOTES = Object.freeze({
+  ...Object.fromEntries(Object.values(SOVEREIGN_ART).map(spec => [spec.slug, [MOTE_STYLE.RISE, GROUND_PATTERN[spec.ground]]])),
   'crown-of-the-first-ember': [MOTE_STYLE.RISE, GROUND_PATTERN.SCORCH],
   'the-pale-monarch': [MOTE_STYLE.FALL, GROUND_PATTERN.RIME],
   'thundergod-conduction': [MOTE_STYLE.ORBIT, GROUND_PATTERN.ARC],
@@ -186,6 +190,7 @@ function aegis(b) {
 }
 
 const AUTHORS = {
+  ...Object.fromEntries(Object.entries(SOVEREIGN_ART).map(([element, spec]) => [spec.slug, b => sculptMantle(b, element)])),
   'crown-of-the-first-ember': ember,
   'the-pale-monarch': paleMonarch,
   'thundergod-conduction': thundergod,

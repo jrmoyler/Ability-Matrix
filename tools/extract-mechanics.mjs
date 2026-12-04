@@ -1,5 +1,6 @@
 // Export only implemented mechanics for the matrix shell; the original catalog remains unchanged.
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { ELEMENT_GROUPS } from '../packs/sandbox/src/config/elements.js';
 import { MECHANIC_REGISTRY, MECHANIC_FAMILIES } from '../packs/sandbox/src/combat/ucsm/registry.js';
 import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
@@ -10,6 +11,13 @@ const accents = Object.fromEntries(ELEMENT_GROUPS.map(e => [e.id, e.accent]));
 const abilities = MECHANIC_REGISTRY.filter(e => e.selectable).map(e => {
   const p = presets.get(e.uid);
   if (!p || p.element !== e.element || p.family !== e.mechanic) throw new Error(`Invalid mechanic registration: ${e.uid}`);
+  const slug = p.uid.split('/').at(-1);
+  const file = MECHANIC_PRESETS[p.family].uid === p.uid ? p.family : slug;
+  const destination = new URL(`../presets/mechanics/${file}.json`, import.meta.url);
+  const portable = { schemaVersion: 1, ...p };
+  if (!existsSync(destination) || !isDeepStrictEqual(JSON.parse(readFileSync(destination)), portable)) {
+    writeFileSync(destination, JSON.stringify(portable, null, 2) + '\n');
+  }
   let hint = p.detail || MECHANIC_FAMILIES[p.family].rule;
   if (p.family === 'weave') hint = weaveHint(p.uid);
   if (p.family === 'worldshape') hint = worldshapeHint(p);

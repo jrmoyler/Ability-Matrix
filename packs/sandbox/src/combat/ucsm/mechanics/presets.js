@@ -1,3 +1,5 @@
+import { WORLDSHAPE_EXPANSION } from './WorldshapeExpansion.js';
+import { counterWave } from './CounterWave.js';
 import { STANCE_VARIANTS } from './stance-presets.js';
 import { WEAVE_VARIANTS } from './WeaveVariants.js';
 import { CONVERGENCE_VARIANTS } from './ConvergenceVariants.js';
@@ -91,9 +93,10 @@ export const COUNTER_VARIANTS = Object.freeze([
   counter('feedback-execution', 'Feedback Execution', 'storm', { detail: 'A perfect return strikes the attacker and arcs to nearby enemies.', damage: 0.7, splash: 3, splashDamage: 0.45, perfect: 0.1 }),
   counter('undertow-reversal', 'Undertow Reversal', 'water', { detail: 'A perfect return leaves a wide water imprint for a follow-up convergence.', damage: 0.6, footprint: 3, perfect: 0.17, cooldown: 1.8 }),
   counter('faultline-retort', 'Faultline Retort', 'earth', { detail: 'A perfect return hammers the attacker and shakes enemies within two metres.', damage: 1.1, splash: 2, splashDamage: 0.3, perfect: 0.1, recovery: 0.8 }),
-  counter('facet-reprisal', 'Facet Reprisal', 'crystal', { detail: 'A perfect return strikes the attacker and restores a layer of shield.', damage: 0.6, shield: 0.15, partial: 0.25, cooldown: 1.8 })
+  counter('facet-reprisal', 'Facet Reprisal', 'crystal', { detail: 'A perfect return strikes the attacker and restores a layer of shield.', damage: 0.6, shield: 0.15, partial: 0.25, cooldown: 1.8 }),
+  ...counterWave(counter)
 ]);
-export const MECHANIC_VARIANTS = Object.freeze(Object.fromEntries([CRYOSTASIS_MESH, ...COUNTER_VARIANTS, ...STANCE_VARIANTS, ...WEAVE_VARIANTS, ...CONVERGENCE_VARIANTS, ...WORLDSHAPE_VARIANTS].map((p) => [p.uid, p])));
+export const MECHANIC_VARIANTS = Object.freeze(Object.fromEntries([CRYOSTASIS_MESH, ...COUNTER_VARIANTS, ...STANCE_VARIANTS, ...WEAVE_VARIANTS, ...CONVERGENCE_VARIANTS, ...WORLDSHAPE_VARIANTS, ...WORLDSHAPE_EXPANSION].map((p) => [p.uid, p])));
 export const PLAYABLE_MECHANICS = Object.freeze([...Object.values(MECHANIC_PRESETS), ...Object.values(MECHANIC_VARIANTS)].map((p) => p.uid));
 export const MECHANIC_BUDGET = Object.freeze({
   maxCommands: 64,

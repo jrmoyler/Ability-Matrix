@@ -7,7 +7,7 @@ import { MechanicPresentation } from '../packs/sandbox/src/combat/ucsm/mechanics
 import { CONVERGENCE_VARIANTS, convergenceStrikeShapes } from '../packs/sandbox/src/combat/ucsm/mechanics/ConvergenceVariants.js';
 import { IMPLEMENTED_MECHANICS } from '../packs/sandbox/src/combat/ucsm/registry.js';
 
-const seedElements = { fire:'water', frost:'water', water:'fire', earth:'frost', crystal:'storm' };
+
 function setup(budget = {}) {
   const m = new CombatStateManager();
   m.upsertEntity({id:'caster', teamId:'player', position:[0,0,-5], health:10});
@@ -20,17 +20,17 @@ function seed(m, el) {
     position:[0,0,0], shape:{kind:'disc',x:0,z:0,r:2},durationTicks:100}); m.advance();
 }
 function run(p,budget) {
-  const {m,s}=setup(budget); seed(m,seedElements[p.element]);
+  const {m,s}=setup(budget); seed(m,p.ingredientExample);
   const id=[...m.regions.keys()][0];
   const r=s.command({family:'convergence',uid:p.uid,position:[0,0,0],direction:[0,0,1]});
   assert.equal(r.ok,true);
   for(let i=0;i<s.t(p.anticipation)+2;i++) m.advance();
   return {m,s,id};
 }
-test('five convergence variants are separately registered with distinct authored patterns',()=>{
-  assert.equal(CONVERGENCE_VARIANTS.length,5);
-  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.uid)).size,5);
-  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.pattern)).size,5);
+test('twelve convergence variants are separately registered with distinct authored patterns',()=>{
+  assert.equal(CONVERGENCE_VARIANTS.length,12);
+  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.uid)).size,12);
+  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.pattern)).size,12);
   for(const p of CONVERGENCE_VARIANTS) assert.ok(IMPLEMENTED_MECHANICS.some(x=>x.uid===p.uid && x.selectable));
 });
 for(const p of CONVERGENCE_VARIANTS) test(`${p.name}: consumes compatible ingredient and hits only hostile targets with owned events`,()=>{
@@ -46,7 +46,7 @@ for(const p of CONVERGENCE_VARIANTS) test(`${p.name}: consumes compatible ingred
 test('different strike geometries track direction and do not multiply hits at overlaps',()=>{
   const c={position:[0,0,0],direction:[1,0,0]};
   const signatures=CONVERGENCE_VARIANTS.map(p=>JSON.stringify(convergenceStrikeShapes(p,c)));
-  assert.equal(new Set(signatures).size,5);
+  assert.equal(new Set(signatures).size,12);
   const wave=convergenceStrikeShapes(CONVERGENCE_VARIANTS[2],c)[0];
   assert.ok(wave.bx>wave.ax && wave.bz===wave.az);
   for(const p of CONVERGENCE_VARIANTS) {
@@ -62,7 +62,7 @@ test('insufficient event budget rejects atomically without consuming ingredients
   assert.equal(m.recentEvents.filter(e=>e.abilityUid===p.uid && e.type==='terrain-impact').length,0);
   assert.equal(m.entities.get('enemy').health,10);
 });
-test('all five authored convergence rigs contain finite geometry and can be disposed',()=>{
+test('all authored convergence rigs contain finite geometry and can be disposed',()=>{
   const {s}=setup(), scene=new Scene(), v=new MechanicPresentation(scene,s), signatures=[];
   for(const p of CONVERGENCE_VARIANTS) {
     const rig=v.build('convergence',{uid:p.uid,position:[0,0,0],direction:[0,0,1]});
@@ -70,7 +70,7 @@ test('all five authored convergence rigs contain finite geometry and can be disp
     rig.traverse(n=>{if(n.isMesh){assert.ok(n.geometry.attributes.position.count>0); const color=n.material.color ?? n.material.uniforms?.tint?.value; assert.ok(color, p.name); meshes.push(`${n.geometry.type}:${color.getHexString()}`);}});
     assert.ok(meshes.length>=10,p.name); signatures.push(meshes.join(','));
   }
-  assert.equal(new Set(signatures).size,5);
+  assert.equal(new Set(signatures).size,12);
   v.dispose();
 });
 
@@ -303,4 +303,30 @@ test('each reaction has a pooled colored signature, a separate wind-up, and a re
     if (['water','earth','crystal'].includes(p.element)) assert.equal(charge.parent.rotation.y, 0, p.name);
   }
   presentation.dispose();
+});
+
+test('new convergence reactions inherit spatial ingredients and stop when interrupted', () => {
+  for (const element of ['wind','nature','cosmic']) {
+    const preset=CONVERGENCE_VARIANTS.find(p=>p.element===element);
+    const {m,s}=setup();
+    seed(m,preset.ingredientExample);
+    s.command({family:'convergence',uid:preset.uid,position:[0,0,0],direction:[1,0,0]});
+    for(let tick=0;tick<s.t(preset.anticipation+0.45);tick++) m.advance();
+    const secondary=m.recentEvents.filter(e=>e.abilityUid===preset.uid && e.depth===1 && e.element===preset.ingredientExample);
+    assert.equal(secondary.length,1,preset.name);
+    assert.equal(secondary[0].ownerId,'caster');
+    s.cancel('caster');
+    assert.equal(s.convergence.responses.size,0);
+    for(let i=0;i<25;i++) m.advance();
+    assert.ok(!m.recentEvents.some(e=>e.abilityUid===preset.uid && e.eventId.includes(':response:1:')));
+  }
+});
+
+test('sacred concordance limits shielding to living allies within its arch', () => {
+  const p=CONVERGENCE_VARIANTS.find(x=>x.element==='holy');
+  const {m}=run(p);
+  for(let tick=0;tick<20;tick++) m.advance();
+  assert.equal(m.entities.get('ally').shields,0.75);
+  assert.equal(m.entities.get('enemy').shields,0);
+  assert.equal(m.entities.get('caster').shields,0);
 });

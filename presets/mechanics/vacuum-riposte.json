@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/counter/vacuum-riposte",
+  "family": "counter",
+  "name": "Vacuum Riposte",
+  "element": "wind",
+  "range": 24,
+  "cost": 12,
+  "cooldown": 1.8,
+  "anticipation": 0.1,
+  "recovery": 0.65,
+  "castAnim": "cast1",
+  "perfect": 0.15,
+  "partial": 0.2,
+  "reduction": 0.5,
+  "damage": 1.15,
+  "detail": "Slip a melee strike at close range and drive a pressure blade back along its contact plane.",
+  "meleeReach": 5
+}
