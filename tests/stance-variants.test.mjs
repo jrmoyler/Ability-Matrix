@@ -4,6 +4,7 @@ import { Scene } from 'three';
 import { CombatStateManager } from '../packs/sandbox/src/combat/ucsm/CombatStateManager.js';
 import { MechanicSystems } from '../packs/sandbox/src/combat/ucsm/mechanics/MechanicSystems.js';
 import { MechanicPresentation } from '../packs/sandbox/src/combat/ucsm/mechanics/MechanicPresentation.js';
+import { MECHANIC_PRESETS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
 import { STANCE_VARIANTS } from '../packs/sandbox/src/combat/ucsm/mechanics/stance-presets.js';
 import { IMPLEMENTED_MECHANICS } from '../packs/sandbox/src/combat/ucsm/registry.js';
 
@@ -254,4 +255,83 @@ test('five stance rigs use distinct arrangements and release all shared resource
   }
   assert.equal(new Set(signatures).size,5);
   view.dispose(); assert.equal(scene.children.length,0);
+});
+
+test('all six forms keep their bank on a mismatched release and support an unqualified finisher', () => {
+  for (const form of [MECHANIC_PRESETS.stance, ...STANCE_VARIANTS]) {
+    const {m, s} = setup(form);
+    hit(m); ticks(m, 2);
+    const held = s.stance.active.get('caster');
+    const bank = held.bank;
+    assert.ok(bank > 0, form.name);
+    const other = STANCE_VARIANTS.find(p => p.uid !== form.uid);
+    s.command({family: 'stance', uid: other.uid, action: 'finish'});
+    m.advance();
+    assert.equal(s.results.at(-1).reason, 'different stance active', form.name);
+    assert.equal(s.stance.active.get('caster')?.bank, bank);
+    s.command({family: 'stance', action: 'finish'});
+    m.advance();
+    assert.equal(s.results.at(-1).ok, true);
+    assert.ok(m.recentEvents.some(e => e.castId === held.id + ':finish' && e.abilityUid === form.uid));
+  }
+});
+
+test('conduction chooses the nearest eligible body, including deterministic equal-distance ties', () => {
+  const form = STANCE_VARIANTS[2], {m} = setup(form);
+  m.upsertEntity({id: 'a-far', teamId: 'enemy', position: [5,0,0]});
+  m.upsertEntity({id: 'z-near', teamId: 'enemy', position: [2.5,0,0]});
+  m.upsertEntity({id: 'y-near', teamId: 'enemy', position: [1.5,0,0]});
+  for (let i = 0; i < 2; i++)
+    m.submit({type: 'hit', ownerId: 'caster', teamId: 'player', abilityUid: 'test/attack',
+      element: 'storm', targetIds: ['enemy'], tags: ['sandbox-kill']});
+  ticks(m, 3);
+  assert.deepEqual(m.recentEvents.find(e => e.tags.includes('stance-arc'))?.targetIds, ['y-near']);
+});
+
+test('the bank seals show completed quarters for all forms in reduced motion', () => {
+  for (const form of [MECHANIC_PRESETS.stance, ...STANCE_VARIANTS]) {
+    const {m, s} = setup(form), view = new MechanicPresentation(new Scene(), s);
+    view.reducedMotion = true;
+    const held = s.stance.active.get('caster');
+    for (const [charge, quarters] of [[0,0], [0.24,0], [0.25,1], [0.51,2], [1,4]]) {
+      held.bank = form.bankCap * charge;
+      view.update();
+      const arcs = view.items.get(held.id).g.getObjectByName('bank-quarters').children;
+      assert.equal(arcs.filter(a => a.visible).length, quarters, form.name);
+    }
+    view.dispose();
+  }
+});
+
+test('spellbook selection cannot discharge a different form, including the base spellbook entry', async () => {
+  const { register } = await import('node:module');
+  const cssLoader = "export function load(url, ctx, next) { return url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, ctx) }";
+  register('data:text/javascript,' + encodeURIComponent(cssLoader), import.meta.url);
+  const { MechanicHost } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicHost.js');
+  const form = STANCE_VARIANTS[0], {m, s} = setup(form);
+  const host = Object.assign(Object.create(MechanicHost.prototype), {
+    systems: s, adapter: {enabled: true},
+    app: {paused: false, _throwBody() {}, hud: {showToast() {}}}
+  });
+  for (const uid of [null, STANCE_VARIANTS[1].uid]) {
+    assert.equal(host.select('stance', uid).ok, false);
+    assert.equal(s.commands.length, 0);
+    assert.equal(s.stance.active.get('caster').uid, form.uid);
+  }
+  assert.equal(host.select('stance', form.uid).ok, true);
+  m.advance();
+  assert.equal(s.stance.active.has('caster'), false);
+});
+
+test('finisher feedback uses the authoritative bank fraction of the equipped form', () => {
+  for (const form of [MECHANIC_PRESETS.stance, ...STANCE_VARIANTS]) {
+    const {m, s} = setup(form);
+    hit(m, { damage: 0.4 }); ticks(m, 2);
+    const stored = s.stance.active.get('caster').bank;
+    assert.ok(stored > 0 && stored < form.bankCap, form.name);
+    assert.equal(s.stance.finish('caster'), true);
+    const cue = m.cues.findLast(c => c.phase === 'finisher');
+    assert.equal(cue.bankFraction, stored / form.bankCap);
+    assert.equal(cue.visualRadius, form.finisherRadius);
+  }
 });

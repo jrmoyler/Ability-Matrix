@@ -40,3 +40,34 @@ test('all convergence outlines are a visible overlay on raised terrain', () => {
     overlay.userData.dispose();
   }
 });
+
+test('all six armed convergence previews reflect ingredient lifetime at the aimed point', async () => {
+  const { Group, Scene, Vector3 } = await import('three');
+  const { CombatStateManager } = await import('../packs/sandbox/src/combat/ucsm/CombatStateManager.js');
+  const { MechanicSystems } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicSystems.js');
+  const { MECHANIC_PRESETS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  const manager = new CombatStateManager();
+  const host = { systems:new MechanicSystems(manager), adapter:{enabled:true},
+    app:{scene:new Scene(), character:{position:new Vector3()}, activeAim:{cancel(){}}, hud:{showToast(){}}},
+    presentation:{update(){}}, controls:{update(){}}, preview:new Group(), target:new Vector3(),
+    ray:{setFromCamera(){}, ray:{intersectPlane(_plane, target){return target.set(0,0,2);}}}
+  };
+  for (const p of [MECHANIC_PRESETS.convergence, ...CONVERGENCE_VARIANTS]) {
+    assert.ok(MechanicHost.prototype.select.call(host, 'convergence', p === MECHANIC_PRESETS.convergence ? null : p.uid));
+    manager.regions.set('seed',{id:'seed', shape:{kind:'disc',x:0,z:2,r:1}, element:p.ingredientExample ?? 'water', expiresTick:99});
+    MechanicHost.prototype.update.call(host);
+    assert.ok(host.convergencePreview.visible, p.name);
+    assert.equal(host.convergenceIngredientCount, 1, p.name);
+    const ring = host.convergencePreview.getObjectByName('ingredient-radius');
+    const readyOpacity = ring.material.opacity;
+    manager.regions.get('seed').expiresTick = manager.tick + host.systems.t(p.anticipation);
+    MechanicHost.prototype.update.call(host);
+    assert.equal(host.convergenceIngredientCount, 0, p.name);
+    assert.ok(ring.material.opacity < readyOpacity, p.name);
+  }
+  host.ray.ray.intersectPlane = () => null;
+  MechanicHost.prototype.update.call(host);
+  assert.equal(host.convergencePreview.visible, false);
+  assert.equal(host.convergenceIngredientCount, null);
+  host.convergencePreview.userData.dispose();
+});

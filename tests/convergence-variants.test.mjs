@@ -212,3 +212,95 @@ test('charge and hit boundary overlays remain readable over raised terrain at fu
     v.dispose(); assert.equal(disposed,v.resources.length);
   }
 });
+
+test('two casters resolving on the same tick cannot spend the same ingredient', async () => {
+  const { MECHANIC_PRESETS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  for (const p of [MECHANIC_PRESETS.convergence, ...CONVERGENCE_VARIANTS]) {
+    const { m, s } = setup();
+    seed(m, p.ingredientExample ?? 'water');
+    for (const ownerId of ['caster', 'ally']) {
+      assert.ok(s.command({family:'convergence', uid:p.uid, ownerId, position:[0,0,0]}).ok);
+    }
+    for (let tick = 0; tick <= s.t(p.anticipation); tick++) m.advance();
+    assert.deepEqual(s.results.map(r => r.ok), [true, false], p.name);
+    assert.match(s.results[1].reason, /compatible active region/);
+    assert.equal(s.actor('ally').energy, s.b.energy, p.name);
+    const impacts = m.recentEvents.filter(e => e.type === 'terrain-impact' && e.abilityUid === p.uid);
+    assert.equal(impacts.length, 1, p.name);
+    assert.equal(impacts[0].ownerId, 'caster');
+  }
+});
+
+test('cancelled convergence releases queued ingredients, and aim excludes expiring imprints', () => {
+  const p = CONVERGENCE_VARIANTS[0], { m, s } = setup();
+  seed(m, p.ingredientExample);
+  const c = {family:'convergence', uid:p.uid, ownerId:'caster', id:'claim', position:[0,0,0], direction:[0,0,1]};
+  const [ingredient] = s.convergence.ingredients(p, c.position);
+  assert.equal(s.convergence.ingredients(p, c.position, ingredient.expiresTick).length, 0);
+  assert.equal(s.convergence.activate(c), null);
+  assert.equal(s.convergence.ingredients(p, c.position).length, 0);
+  s.cancel('caster');
+  assert.deepEqual(s.convergence.ingredients(p, c.position), [ingredient]);
+});
+
+test('convergence exchanges its own ingredient slot on a full board', () => {
+  const p = CONVERGENCE_VARIANTS[0], { m, s } = setup();
+  m.budget.maxRegions = 2;
+  m.submit({type:'terrain-impact', ownerId:'caster', teamId:'player', abilityUid:'test/remote',
+    element:'storm', position:[20,0,0], shape:{kind:'disc',x:20,z:0,r:1}, durationTicks:20});
+  m.advance();
+  const [remoteId] = m.regions.keys();
+  seed(m, p.ingredientExample);
+  assert.equal(s.convergence.activate({family:'convergence', uid:p.uid, ownerId:'caster', id:'exchange',
+    position:[0,0,0], direction:[0,0,1]}), null);
+  m.advance();
+  assert.ok(m.regions.has(remoteId));
+  assert.equal(m.regions.size, 2);
+});
+
+test('aim expiry threshold matches command resolution on adjacent ticks', () => {
+  const p = CONVERGENCE_VARIANTS[0];
+  for (const remaining of [0, 1]) {
+    const { m, s } = setup();
+    seed(m, p.ingredientExample);
+    const resolveTick = m.tick + s.t(p.anticipation);
+    const [region] = m.regions.values();
+    region.expiresTick = resolveTick + remaining;
+    const eligible = s.convergence.ingredients(p, [0,0,0], resolveTick).length;
+    assert.ok(s.command({family:p.family, uid:p.uid, position:[0,0,0]}).ok);
+    while (m.tick <= resolveTick) m.advance();
+    assert.equal(s.results.at(-1).tick, resolveTick);
+    assert.equal(s.results.at(-1).ok, Boolean(eligible));
+    assert.equal(eligible, remaining);
+  }
+});
+
+test('each reaction has a pooled colored signature, a separate wind-up, and a reversible motion preference', async () => {
+  const { MECHANIC_PRESETS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  const { poseConvergence } = await import('../packs/sandbox/src/combat/ucsm/mechanics/ConvergenceArt.js');
+  const { s } = setup(), presentation = new MechanicPresentation(new Scene(),s);
+  for (const p of [MECHANIC_PRESETS.convergence, ...CONVERGENCE_VARIANTS]) {
+    const cast = {family:p.family, uid:p.uid, direction:[1,0,0]};
+    const first = presentation.build('convergence',cast), second = presentation.build('convergence',cast);
+    const signature = first.getObjectByName('reaction-form:'+p.element);
+    const duplicate = second.getObjectByName(signature.name);
+    assert.equal(signature.geometry, duplicate.geometry, p.name);
+    assert.equal(signature.material, duplicate.material, p.name);
+    const vertices = signature.geometry.getAttribute('position');
+    assert.ok(vertices.count > 100 && vertices.count < 2500, p.name);
+    assert.equal(vertices.count, signature.geometry.getAttribute('color').count, p.name);
+    assert.ok([...vertices.array].every(Number.isFinite));
+    const motion = node => [...node.position.toArray(), ...node.scale.toArray(), ...node.quaternion.toArray()];
+    const rest = motion(signature);
+    poseConvergence(first, 0.17, false);
+    assert.notDeepEqual(motion(signature), rest, p.name);
+    poseConvergence(first, 0.4, true);
+    assert.deepEqual(motion(signature), rest, p.name);
+    const windup = presentation.build('anticipation',cast);
+    const charge = windup.getObjectByName('reaction-charge:'+p.element);
+    assert.ok(charge && charge.geometry !== signature.geometry, p.name);
+    poseConvergence(windup, 0.3, false);
+    if (['water','earth','crystal'].includes(p.element)) assert.equal(charge.parent.rotation.y, 0, p.name);
+  }
+  presentation.dispose();
+});

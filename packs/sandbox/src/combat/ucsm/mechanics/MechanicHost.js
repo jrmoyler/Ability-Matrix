@@ -1,3 +1,4 @@
+import { MechanicSound } from './MechanicSound.js';
 import { createConvergenceTelegraph } from './ConvergenceTelegraph.js';
 import { Raycaster, Plane, Vector2, Vector3 } from 'three';
 import { MechanicSystems } from './MechanicSystems.js';
@@ -7,6 +8,7 @@ import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS } from './presets.js';
 import { shapeContains } from '../CombatStateManager.js';
 import { issueMechanicCast } from './MechanicCommand.js';
 import { attachMechanicFeedback } from './ConvergenceCounterStanceFeedback.js';
+import { WeavePlacementPreview } from './WeavePlacementPreview.js';
 import { weaveBeat } from './WeaveBeats.js';
 import { worldshapeBeat } from './WorldshapeBeats.js';
 
@@ -40,7 +42,9 @@ export class MechanicHost {
     this.preview = this.presentation.build('anticipation', { family: 'worldshape' });
     this.preview.name = 'MechanicAim';
     this.preview.visible = false;
-    this.app.scene.add(this.preview);
+    this.weavePreview = new WeavePlacementPreview();
+    this.app.scene.add(this.preview, this.weavePreview);
+    this.worldshapePreview = null;
     this.convergencePreview = null;
     this.convergencePreviewUid = null;
     this.onMove = (e) => {
@@ -62,16 +66,21 @@ export class MechanicHost {
       1 - ((clientY - rect.top) / rect.height) * 2
     );
     this.ray.setFromCamera(this.pointer, this.app.camera);
-    if (!this.ray.ray.intersectPlane(this.plane, this.target)) return false;
-    const c = this.app.character.position,
-      f = this.selected,
+    const selfCast = this.selected === 'stance' || this.selected === 'counter';
+    const c = this.app.character.position;
+    if (!this.ray.ray.intersectPlane(this.plane, this.target)) {
+      if (!selfCast) return false;
+      // Guards and forms stay on the actor even when the pointer crosses the horizon.
+      this.target.copy(c).add(this.ray.ray.direction);
+    }
+    const f = this.selected,
       p = MECHANIC_VARIANTS[this.selectedUid] ?? P[f];
     const direction = this.target.clone().sub(c).setY(0);
     const length = direction.length();
     if (length < 0.001) direction.set(0, 0, 1);
     else direction.normalize();
     const at = c.clone().addScaledVector(direction, Math.min(p.range, length));
-    return this.cast(f, ['stance', 'counter'].includes(f) ? [c.x, c.y, c.z] : [at.x, 0, at.z], [
+    return this.cast(f, selfCast ? [c.x, c.y, c.z] : [at.x, 0, at.z], [
       direction.x,
       0,
       direction.z
@@ -81,18 +90,35 @@ export class MechanicHost {
     if (!P[family]) return false;
     if (uid && MECHANIC_VARIANTS[uid]?.family !== family) return false;
     if (this.app.paused || !this.adapter.enabled) return false;
+    const held = family === 'stance' && this.systems.stance.active.get('caster');
+    if (held) {
+      if ((uid ?? P.stance.uid) !== held.uid) {
+        const reason = `Release ${this.systems.preset(held).name} before entering another stance.`;
+        this.app.hud.showToast(reason, 2200);
+        return { ok: false, reason };
+      }
+      return this.cast(family, null, [0, 0, 1], 'finish', held.uid);
+    }
     this.selectedUid = uid;
-    if (family === 'convergence' && uid && this.convergencePreviewUid !== uid) {
+    if (family === 'worldshape') {
+      const terrainUid = uid ?? P.worldshape.uid;
+      if (this.worldshapePreview?.userData.uid !== terrainUid) {
+        this.worldshapePreview?.removeFromParent();
+        this.worldshapePreview = this.presentation.build('terrain-aim', { family, uid: terrainUid });
+        this.worldshapePreview.userData.uid = terrainUid;
+        this.worldshapePreview.visible = false;
+        this.app.scene.add(this.worldshapePreview);
+      }
+    }
+    const convergenceUid = uid ?? P.convergence.uid;
+    if (family === 'convergence' && this.convergencePreviewUid !== convergenceUid) {
       if (this.convergencePreview) {
         this.app.scene.remove(this.convergencePreview);
         this.convergencePreview.userData.dispose();
       }
-      this.convergencePreview = createConvergenceTelegraph(MECHANIC_VARIANTS[uid]);
-      this.convergencePreviewUid = uid;
+      this.convergencePreview = createConvergenceTelegraph(MECHANIC_VARIANTS[uid] ?? P.convergence);
+      this.convergencePreviewUid = convergenceUid;
       this.app.scene.add(this.convergencePreview);
-    }
-    if (family === 'stance' && this.systems.stance.active.has('caster')) {
-      return this.cast(family, null, [0, 0, 1], 'finish', uid);
     }
     this.app.activeAim.cancel();
     this.selected = family;
@@ -198,48 +224,40 @@ export class MechanicHost {
     this.presentation.cue(c);
     weaveBeat(this.app, c);
     worldshapeBeat(this.app, c);
+    if (this.drill && c.family === 'counter' && c.ownerId === 'caster') {
+      const outcome = { reversal: 'Perfect guard · strike returned', partial: 'Partial guard · time the guard later for a reversal', whiff: 'Guard expired · wait for the incoming strike' }[c.phase];
+      if (outcome) this.app.hud.showToast(outcome, 1600);
+    }
     if (c.kind === 'mechanic' && c.phase === 'refused') this.app.hud.showToast(c.reason, 2000);
-    if (
-      !this.sound ||
-      c.kind !== 'mechanic' ||
-      !['anticipation', 'reversal', 'finisher', 'convergence', 'block', 'terrain-pulse'].includes(c.phase)
-    )
-      return;
+    if (!this.sound || this.audio?.state !== 'running' || c.kind !== 'mechanic') return;
     if (c.phase === 'terrain-pulse') {
       if (this.lastTerrainAudio !== undefined && c.tick - this.lastTerrainAudio < this.systems.m.ticksFor(0.25)) return;
       this.lastTerrainAudio = c.tick;
     }
+    this.synth?.play(c.phase, this.systems.preset(c));
+  }
+  setSound(enabled) {
     const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
+    this.sound = !!(Audio && enabled);
+    if (!this.sound) {
+      this.synth?.clear();
+      return;
+    }
+    // Unlock the context during the settings-button gesture on touch devices.
     this.audio ??= new Audio();
-    if (this.audio.state === 'suspended') void this.audio.resume();
-    const osc = this.audio.createOscillator(),
-      gain = this.audio.createGain(),
-      now = this.audio.currentTime;
-    const element = MECHANIC_VARIANTS[c.uid]?.element;
-    const freq = c.phase === 'terrain-pulse'
-      ? ({ fire: 105, frost: 480, storm: 215, water: 150, crystal: 620 }[element] ?? 180)
-      : ({ weave: 160, stance: 100, counter: 730, worldshape: 65, convergence: 330 }[c.family] ?? 220);
-    osc.type = c.family === 'worldshape' ? 'triangle' : 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.45, now + 0.25);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-    osc.connect(gain);
-    gain.connect(this.audio.destination);
-    osc.start(now);
-    osc.stop(now + 0.32);
-    osc.onended = () => {
-      osc.disconnect();
-      gain.disconnect();
-    };
+    this.synth ??= new MechanicSound(this.audio);
+    if (this.audio.state !== 'running') void this.audio.resume().catch(() => {});
   }
   update() {
     this.presentation.update();
-    this.controls.update();
-    const customPreview = this.selected === 'convergence' && this.selectedUid === this.convergencePreviewUid && this.convergencePreview;
-    this.preview.visible = !!this.selected && !customPreview;
+    this.convergenceIngredientCount = null;
+    this.terrainPlacementReason = null;
+    this.weavePlacement = null;
+    const customPreview = this.selected === 'convergence' && (this.selectedUid ?? P.convergence.uid) === this.convergencePreviewUid && this.convergencePreview;
+    const terrainPreview = this.selected === 'worldshape' && this.worldshapePreview;
+    if (this.weavePreview) this.weavePreview.visible = false;
+    this.preview.visible = !!this.selected && this.selected !== 'weave' && !customPreview && !terrainPreview;
+    if (this.worldshapePreview) this.worldshapePreview.visible = false;
     if (this.convergencePreview) this.convergencePreview.visible = !!customPreview;
     if (this.selected) {
       this.ray.setFromCamera(this.pointer, this.app.camera);
@@ -249,16 +267,47 @@ export class MechanicHost {
         const delta = this.target.clone().sub(origin).setY(0);
         delta.clampLength(0, p.range);
         this.preview.position.copy(origin).add(delta).setY(0.06);
+        if (terrainPreview) {
+          terrainPreview.visible = true;
+          terrainPreview.position.copy(this.preview.position);
+          terrainPreview.rotation.y = delta.lengthSq() < 1e-6 ? 0 : Math.atan2(delta.x, delta.z);
+          const yaw = terrainPreview.rotation.y;
+          const { reason } = this.systems.worldshape.placement({
+            family: 'worldshape', uid: p.uid, position: terrainPreview.position.toArray(),
+            direction: [Math.sin(yaw), 0, Math.cos(yaw)]
+          });
+          this.terrainPlacementReason = reason;
+          terrainPreview.userData.blocked.visible = !!reason;
+        }
+        if (this.selected === 'weave') {
+          const position = [this.preview.position.x, 0, this.preview.position.z];
+          const placement = this.systems.weave.placement({ family: 'weave', uid: p.uid, ownerId: 'caster', position });
+          this.weavePlacement = placement;
+          this.weavePreview.aim(position, p, placement);
+        }
         if (customPreview) {
           this.convergencePreview.position.copy(this.preview.position);
           this.convergencePreview.rotation.y = Math.atan2(delta.x, delta.z);
+          const resolveTick = this.systems.m.tick + this.systems.t(p.anticipation);
+          this.convergenceIngredientCount = this.systems.convergence.ingredients(p, this.preview.position.toArray(), resolveTick).length;
+          this.convergencePreview.userData.setIngredientCount(this.convergenceIngredientCount);
         }
         if (['stance', 'counter'].includes(this.selected)) this.preview.position.copy(origin);
         this.preview.scale.setScalar(p.radius ?? 0.7);
+      } else {
+        this.preview.visible = this.selected === 'stance' || this.selected === 'counter';
+        if (this.preview.visible) {
+          this.preview.position.copy(this.app.character.position);
+          this.preview.scale.setScalar(0.7);
+        }
+        if (customPreview) customPreview.visible = false;
       }
     }
+    this.controls.update();
   }
   clear() {
+    this.synth?.clear();
+    this.lastTerrainAudio = undefined;
     this.systems.reset();
     this.presentation.clear();
     this.threats = [];
@@ -267,13 +316,17 @@ export class MechanicHost {
     // PackAdapter returns immediately after disabling UCSM, so hide these
     // here rather than relying on another presentation update.
     this.preview.visible = false;
+    if (this.weavePreview) this.weavePreview.visible = false;
     if (this.convergencePreview) this.convergencePreview.visible = false;
+    if (this.worldshapePreview) this.worldshapePreview.visible = false;
   }
   dispose() {
     this.clear();
     this.controls.dispose();
     this.presentation.dispose();
+    this.weavePreview.dispose();
     this.app.scene.remove(this.preview);
+    this.worldshapePreview?.removeFromParent();
     if (this.convergencePreview) {
       this.app.scene.remove(this.convergencePreview);
       this.convergencePreview.userData.dispose();

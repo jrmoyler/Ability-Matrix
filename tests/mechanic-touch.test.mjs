@@ -29,4 +29,13 @@ test('mechanic touch aim uses the selected range and caster-centered self casts'
   host.selected='counter';
   MechanicHost.prototype.castAt.call(host, 180, 50);
   assert.deepEqual(cast[1], [1,0,2]);
+  host.ray.ray.intersectPlane = () => null;
+  host.ray.ray.direction = new Vector3(-0.6, 0.8, 0);
+  for (const family of ['counter', 'stance']) {
+    host.selected = family;
+    assert.ok(MechanicHost.prototype.castAt.call(host, 10, 0).ok);
+    assert.deepEqual(cast, [family, [1, 0, 2], [-1, 0, 0]]);
+  }
+  host.selected = 'convergence';
+  assert.equal(MechanicHost.prototype.castAt.call(host, 10, 0), false);
 });

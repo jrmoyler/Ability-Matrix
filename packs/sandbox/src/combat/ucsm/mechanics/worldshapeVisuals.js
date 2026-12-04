@@ -1,3 +1,5 @@
+import { addFormation, floodChannel } from './WorldshapeFormations.js';
+import { worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { Group, Mesh } from 'three';
 import { LAYER } from '../../../core/Layers.js';
 import { WORLDSHAPE_TERRAINS } from './WorldshapeLook.js';
@@ -27,6 +29,7 @@ import { createWorldshapeGround } from './WorldshapeHeroGeometry.js';
  * `WorldshapeBeats#worldshapeBeat`, played by the host that owns `app`.
  */
 const TAU = Math.PI * 2;
+const RISE_TIME = { continental:0.55, scorched:0.38, glacier:0.65, stormground:0.30, glass:0.44 };
 
 /** Tag a node for `animateWorldshape`, recording its authored rest pose. */
 function motion(node, type, phase = 0, extra = {}) {
@@ -34,118 +37,123 @@ function motion(node, type, phase = 0, extra = {}) {
   return node;
 }
 
-/** Render the same collision centres used by the worldshape simulation. */
-export function buildWorldshapeVariant(v, g, data, spec) {
-  if (!spec?.style) return false;
-  const { style, radius } = spec;
-  const at = (name, mat, x, y, z, sx, sy, sz) => v.mesh(name, mat, g, x, y, z, sx, sy, sz);
-  // Ring geometry has a 0.045 tube around its unit radius.
-  const ring = (mat, size, y) => v.ring(g, mat, Math.min(size, radius / 1.045), y);
-  const centers = data.ridges.map((r) => [r.x - data.position[0], r.z - data.position[2], r.r]);
-  if (style === 'scorched') {
-    at('terrainFloor', 'terrainFire', 0, 0.03, 0, radius * 0.97, 1, radius * 0.97);
-    ring('fire', radius * 0.96, 0.06);
-    ring('iron', radius * 0.76, 0.04);
-    for (const [x, z, r] of centers) {
-      at('ridge', 'rock', x, 0.8, z, r * 0.8, 0.67, r * 0.8);
-      motion(at('shard', 'terrainFire', x, 1.15, z, r * 0.35, 0.7, r * 0.35), 'flame', x + z);
+/** Unscaled ground plan, in cast-local coordinates (+Z is forward). */
+export function buildWorldshapeTelegraph(view, group, spec, aiming) {
+  const material = { fire: 'fire', frost: 'ice', storm: 'storm', water: 'water', crystal: 'ice', earth: 'bronze' }[spec.element];
+  view.ring(group, material, spec.radius, 0.06).name = 'field-boundary';
+  for (const [right, forward, radius] of worldshapeRidgeLayout(spec)) {
+    const ridge = view.ring(group, material, radius);
+    ridge.position.set(right, 0.07, forward);
+    ridge.name = 'ridge-footprint';
+  }
+  if (aiming) {
+    const blocked = new Group();
+    for (const side of [-1, 1]) {
+      const bar = view.mesh('box', 'fire', blocked, 0, 0.16, 0, 0.16, 0.08, 2.4);
+      bar.rotation.y = side * Math.PI / 4;
     }
-    for (let i = 0; i < 18; i++) {
-      const a = i * TAU / 18, d = radius * (0.35 + (i % 3) * 0.2);
-      const crack = at('box', i % 3 ? 'fire' : 'bronze', Math.sin(a) * d, 0.04, Math.cos(a) * d, 0.06, 0.035, 0.9);
-      crack.rotation.y = a + 0.4;
-    }
-    for (let i = 0; i < 14; i++) {
-      const a = i * TAU / 14, d = radius * (0.24 + (i % 4) * 0.15);
-      motion(at('shard', 'fire', Math.sin(a) * d, 0.3 + (i % 3) * 0.17, Math.cos(a) * d, 0.055, 0.13, 0.055), 'ember', i * 0.53);
-    }
-  } else if (style === 'glacier') {
-    // Match the cone used by the worldshape height query, so feet meet visible ice.
-    const ramp = v.geo.ramp.parameters;
-    const surface = at('ramp', 'terrainIce', 0, spec.height / 2, 0,
-      radius / ramp.radius, spec.height / ramp.height, radius / ramp.radius);
-    surface.name = 'glacier-surface';
-    ring('ice', radius * 0.98, 0.09);
-    ring('steel', radius * 0.65, 0.12);
-    for (const [x, z, r] of centers) {
-      motion(at('shard', 'terrainIce', x, 1.05, z, r, 1.25, r), 'crystal', x + z);
-      for (let k = 0; k < 4; k++) {
-        const a = k * TAU / 4;
-        const shard = at('shard', 'ice', x + Math.sin(a) * r * 0.45, 0.45, z + Math.cos(a) * r * 0.45, 0.18, 0.65, 0.18);
-        shard.rotation.z = Math.sin(a) * 0.35;
-        shard.rotation.x = Math.cos(a) * 0.35;
+    group.add(blocked);
+    group.userData.blocked = blocked;
+    blocked.visible = false;
+  }
+  if (spec.current) {
+    for (const forward of [-1.4, 0, 1.4]) {
+      for (const side of [-1, 1]) {
+        const arm = view.mesh('box', material, group, side * 0.2, 0.08, forward, 0.06, 0.05, 0.62);
+        arm.rotation.y = -side * Math.PI / 4;
       }
-    }
-    for (let i = 0; i < 8; i++) {
-      const a = i * TAU / 8, bar = at('box', 'ice', Math.sin(a) * 1.5, 0.08, Math.cos(a) * 1.5, 0.06, 0.05, 2.2);
-      bar.rotation.y = a;
-    }
-    for (let i = 0; i < 12; i++) {
-      const a = i * TAU / 12, d = radius * 0.76;
-      motion(at('shard', 'ice', Math.sin(a) * d, 0.25, Math.cos(a) * d, 0.06, 0.13, 0.06), 'glint', i * 0.7);
-    }
-  } else if (style === 'stormground') {
-    at('terrainFloor', 'terrainStorm', 0, 0.03, 0, radius * 0.97, 1, radius * 0.97);
-    ring('storm', radius * 0.95, 0.07);
-    for (const [x, z, r] of centers) {
-      at('base', 'iron', x, 0.1, z, r, 0.7, r);
-      at('shaft', 'steel', x, 1.1, z, 0.7, 2, 0.7);
-      motion(at('shard', 'terrainStorm', x, 2.2, z, 0.22, 0.65, 0.22), 'arc', x + z);
-      for (let k = 0; k < 3; k++) ring('storm', 0.3 + k * 0.17, 0.2 + k * 0.15).position.set(x, 0.2 + k * 0.15, z);
-    }
-    for (let i = 0; i < 12; i++) {
-      const a = i * TAU / 12, bolt = at('box', 'storm', Math.sin(a) * 2.1, 0.07, Math.cos(a) * 2.1, 0.08, 0.05, 2.3);
-      bolt.rotation.y = a;
-    }
-    for (let i = 0; i < 16; i++) {
-      const a = i * TAU / 16, d = radius * (i % 2 ? 0.42 : 0.68);
-      const spark = at('shard', 'storm', Math.sin(a) * d, 0.16, Math.cos(a) * d, 0.06, 0.24, 0.06);
-      spark.rotation.z = a;
-      motion(spark, 'arc', i * 0.57);
-    }
-  } else if (style === 'floodplain') {
-    at('terrainFloor', 'terrainWater', 0, 0.03, 0, radius * 0.98, 1, radius * 0.98);
-    for (let i = 0; i < 5; i++) ring(i % 2 ? 'steel' : 'water', radius * (0.25 + i * 0.17), 0.06 + i * 0.015);
-    for (let i = 0; i < 20; i++) {
-      const a = i * TAU / 20, d = radius * (0.35 + (i % 4) * 0.15);
-      const wave = at('shard', 'water', Math.sin(a) * d, 0.14 + (i % 2) * 0.1, Math.cos(a) * d, 0.12, 0.07, 0.45);
-      wave.rotation.y = a + Math.PI / 2;
-    }
-    // Pairs of chevrons flow in the actual force direction; their lanes stay inside the disc.
-    const [dx, , dz] = data.direction;
-    for (let lane = -2; lane <= 2; lane++) for (let i = 0; i < 3; i++) {
-      const side = lane * 0.65, span = Math.sqrt(Math.max(0, (radius - 0.45) ** 2 - side * side));
-      const marker = new Group();
-      marker.rotation.y = Math.atan2(dx, dz);
-      g.add(marker);
-      for (const sign of [-1, 1]) {
-        const arm = v.mesh('box', 'water', marker, sign * 0.16, 0.15, 0, 0.055, 0.035, 0.48);
-        arm.rotation.y = sign * 0.72;
-      }
-      const along = -span + (i + 0.5) * span * 2 / 3;
-      marker.position.set(dx * along + dz * side, 0, dz * along - dx * side);
-      motion(marker, 'current', (i + 0.5) / 3, { dx, dz, side, span });
-    }
-  } else if (style === 'glass') {
-    at('terrainFloor', 'terrainGlass', 0, 0.03, 0, radius * 0.97, 1, radius * 0.97);
-    ring('ice', radius * 0.96, 0.08);
-    ring('gold', radius * 0.74, 0.06);
-    for (const [x, z, r] of centers) {
-      motion(at('shard', 'terrainGlass', x, 1.2, z, r * 0.8, 1.6, r * 0.8), 'crystal', x - z);
-      for (let k = 0; k < 3; k++) {
-        const a = k * TAU / 3;
-        const shard = at('shard', 'storm', x + Math.sin(a) * r * 0.45, 0.65, z + Math.cos(a) * r * 0.45, 0.18, 0.9, 0.18);
-        shard.rotation.z = Math.sin(a) * 0.3;
-        shard.rotation.x = Math.cos(a) * 0.3;
-      }
-      ring('steel', r * 0.8, 0.12).position.set(x, 0.12, z);
-    }
-    for (let i = 0; i < 12; i++) {
-      const a = i * TAU / 12, d = radius * 0.78;
-      motion(at('shard', 'terrainGlass', Math.sin(a) * d, 0.22, Math.cos(a) * d, 0.07, 0.16, 0.07), 'glint', i * 0.8);
     }
   }
-  return true;
+}
+
+/** The collision forms carry the silhouette. The arena floor stays visible between them. */
+export function buildWorldshapeVariant(v, g, data, spec) {
+  const style = spec.style ?? 'continental', radius = spec.radius;
+  const [dx, , dz] = data.direction;
+  const ridges = data.ridges?.map(r => [r.x - data.position[0], r.z - data.position[2], r.r]) ??
+    worldshapeRidgeLayout(spec).map(([side, fore, r]) => [dz * side + dx * fore, -dx * side + dz * fore, r]);
+  if (spec.height) {
+    const ramp = v.geo.ramp.parameters;
+    const material = style === 'glacier' ? 'glacialGround' : 'continentalGround';
+    const surface = v.mesh('ramp', material, g, 0, spec.height / 2, 0,
+      radius / ramp.radius, spec.height / ramp.height, radius / ramp.radius);
+    surface.name = style === 'glacier' ? 'glacier-surface' : 'continental-surface';
+  }
+  ridges.forEach(([x, z, r], i) => {
+    const formation = addFormation(v, g, style, i, x, z, r);
+    formation.position.y = (spec.height ?? 0) * Math.max(0, 1 - Math.hypot(x, z) / radius);
+    motion(formation, 'uplift', i * 0.045, { style, yaw: formation.rotation.y });
+  });
+  if (style === 'stormground' && ridges.length === 2) {
+    // An intermittent fork crosses the ionized path between the fulgurites.
+    // The dark gap between strikes leaves the physical cover readable.
+    const [[ax, az], [bx, bz]] = ridges;
+    const path = new Group();
+    // Each stroke is a direction-aligned prism with its endpoints on the same
+    // electrical path, including the two secondary earthward streamers.
+    const stroke = (from, to, thickness) => {
+      const delta = to.clone().sub(from);
+      const mesh = v.mesh('box', 'storm', path, (from.x + to.x) / 2, (from.y + to.y) / 2,
+        (from.z + to.z) / 2, thickness, delta.length(), thickness);
+      mesh.quaternion.setFromUnitVectors(v.up, delta.normalize());
+    };
+    let last = v.vector(ax, 1.33, az);
+    for (let i = 1; i <= 13; i++) {
+      const t = i / 13, bend = Math.sin(Math.PI * t);
+      const jag = Math.sin(i * 5.21) * bend * 0.23;
+      const next = v.vector(ax + (bx - ax) * t + dx * jag,
+        1.33 - bend * 0.45 + jag * 0.75, az + (bz - az) * t + dz * jag);
+      stroke(last, next, 0.024);
+      if (i === 4 || i === 9) {
+        const sign = i === 4 ? 1 : -1;
+        const fork = next.clone().add(v.vector(dx * sign * 0.37, -0.22, dz * sign * 0.37));
+        const tip = fork.clone().add(v.vector(dz * 0.17 + dx * sign * 0.24, -0.39, -dx * 0.17 + dz * sign * 0.24));
+        stroke(next, fork, 0.016);
+        stroke(fork, tip, 0.009);
+      }
+      last = next;
+    }
+    path.userData.worldshapeMotion = { type: 'discharge' };
+    path.visible = false;
+    g.add(path);
+  }
+  if (style === 'floodplain') {
+    const water = addFormation(v, g, style, 0, 0, 0, radius);
+    water.rotation.y = Math.atan2(dx, dz);
+    // Flecks share the stream mesh's centerlines and turn with each bend.
+    // Stagger both speed and spacing so the water never reads like a conveyor.
+    for (let lane = -3; lane <= 3; lane++) for (let i = 0; i < 2; i++) {
+      const side = lane * 0.185, span = radius * Math.sqrt(0.83 ** 2 - side ** 2);
+      const marker = v.mesh('shard', 'terrainFoam', g, 0, 0.105, 0,
+        0.036 + 0.012 * (i + 1), 0.022, 0.09 + 0.046 * (1 + Math.sin(lane + i)));
+      const phase = ((lane + 3) * 0.173 + i * 0.49 + 0.12) % 1;
+      const speed = 0.11 + 0.04 * Math.cos(lane * 1.7);
+      const along = span * (2 * phase - 1), cross = radius * floodChannel(lane, phase);
+      marker.position.set(dx * along + dz * cross, 0.105, dz * along - dx * cross);
+      marker.rotation.y = Math.atan2(dx, dz);
+      motion(marker, 'current', phase, { dx, dz, lane, radius, span, speed });
+    }
+    return;
+  }
+  // Talus grounds each obstacle. Small, leaning fragments collect at the
+  // feet of the formations rather than orbiting in unrelated concentric rings.
+  const debris = { continental:'strata', scorched:'terrainFire', glacier:'terrainIce',
+    stormground:'terrainStorm', glass:'terrainGlass' }[style];
+  ridges.forEach(([x, z, r], index) => {
+    for (let k = 0; k < 8; k++) {
+      const a = k * 2.399 + index, d = r * (0.55 + 0.13 * (k % 3));
+      const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
+      const floor = (spec.height ?? 0) * Math.max(0, 1 - Math.hypot(px, pz) / radius);
+      const chip = v.mesh('shard', debris, g, px, floor + 0.10, pz,
+        0.09 + 0.055 * (k % 4), 0.06 + 0.05 * ((k + index) % 4), 0.11 + 0.06 * (k % 2));
+      chip.rotation.set(k * 0.31, a, Math.sin(a) * 0.56);
+      if (k % 3 === 0 && style !== 'continental') {
+        const spark = v.mesh('shard', style === 'scorched' ? 'fire' : debris, g, px, floor + 0.31, pz,
+          0.032, style === 'stormground' ? 0.21 : 0.07, 0.028);
+        motion(spark, style === 'scorched' ? 'ember' : style === 'stormground' ? 'arc' : 'glint', a);
+      }
+    }
+  });
 }
 
 /** Animation is a pure function of combat time; reduced motion holds the authored first pose. */
@@ -154,11 +162,23 @@ export function animateWorldshape(root, age, reducedMotion) {
   root.traverse((node) => {
     const m = node.userData.worldshapeMotion;
     if (!m) return;
-    if (m.type === 'current') {
-      const u = ((m.phase + age * 0.14) % 1 + 1) % 1;
-      const along = (u * 2 - 1) * m.span;
-      node.position.x = m.dx * along + m.dz * m.side;
-      node.position.z = m.dz * along - m.dx * m.side;
+    if (m.type === 'uplift') {
+      const t = Math.min(1, Math.max(0, (age - m.phase) / RISE_TIME[m.style]));
+      const settle = t * (2 - t);
+      // The foot remains planted and visible as soon as cover is active.
+      node.scale.y = 0.30 + 0.70 * settle;
+      node.rotation.y = m.yaw + (m.style === 'glass' ? 0.19 : m.style === 'glacier' ? 0.10 : 0) * (1 - settle);
+    } else if (m.type === 'discharge') {
+      const beat = age % 0.8;
+      node.visible = beat < 0.17 || (beat > 0.27 && beat < 0.33);
+    } else if (m.type === 'current') {
+      const u = ((m.phase + age * m.speed) % 1 + 1) % 1;
+      const along = (u * 2 - 1) * m.span, side = floodChannel(m.lane, u) * m.radius;
+      const tangent = (floodChannel(m.lane, Math.min(1, u + 0.01)) - floodChannel(m.lane, u)) * m.radius;
+      node.position.x = m.dx * along + m.dz * side;
+      node.position.z = m.dz * along - m.dx * side;
+      node.rotation.y = Math.atan2(m.dx, m.dz) + Math.atan2(tangent, 0.02 * m.span);
+      node.scale.y = m.baseScale * Math.min(1, (1 - Math.abs(u * 2 - 1)) * 9);
     } else if (m.type === 'ember') node.position.y = m.baseY + 0.35 * ((age * 0.7 + m.phase) % 1);
     else if (m.type === 'flame') node.scale.y = m.baseScale * (0.82 + 0.18 * Math.sin(age * 9 + m.phase));
     else if (m.type === 'arc') node.scale.y = m.baseScale * (0.35 + 0.65 * Math.abs(Math.sin(age * 13 + m.phase)));
@@ -207,11 +227,15 @@ export function buildWorldshapePulse(v, g, data, spec) {
   const r = spec?.radius ?? 4;
   const style = spec?.style;
   const material = { scorched: 'fire', glacier: 'ice', stormground: 'storm', floodplain: 'water', glass: 'terrainGlass' }[style] ?? 'gold';
-  v.ring(g, material, r * 0.9, 0.14);
   if (style === 'floodplain') {
-    // Water pulses as concentric swells rather than debris.
-    v.ring(g, material, r * 0.6, 0.12);
-    v.ring(g, material, r * 0.3, 0.1);
+    const [dx, , dz] = data.direction ?? [0, 0, 1];
+    for (let i = 0; i < 13; i++) {
+      const side = (i % 5 - 2) * 0.53, along = (i % 3 - 1) * 0.94 + Math.sin(i * 2.4) * 0.4;
+      const crest = v.mesh('shard', 'terrainFoam', g,
+        dx * along + dz * side, 0.12 + 0.06 * (i % 3), dz * along - dx * side,
+        0.07, 0.1 + (i % 3) * 0.04, 0.32);
+      crest.rotation.y = Math.atan2(dx, dz);
+    }
   } else {
     const count = style === 'stormground' ? 12 : 10;
     for (let i = 0; i < count; i++) {

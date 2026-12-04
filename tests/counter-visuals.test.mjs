@@ -74,3 +74,99 @@ test('effect pool remains capped and reduced motion leaves guard poses stable', 
   assert.equal(impact.visible, true); assert.equal(projectile.visible, false);
   v.dispose();
 });
+
+for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
+  test(`${preset.name}: moving guard, window timing and elevated return`, () => {
+    for (const outcome of ['perfect', 'partial', 'whiff']) {
+      const { m, s, v } = rig();
+      m.upsertEntity({ id: 'foe', teamId: 'enemy', position: [6, 3, 8], health: 10 });
+      assert.equal(s.command({ family: 'counter', uid: preset.uid }).ok, true);
+      for (let tick = 0; tick <= s.t(preset.anticipation); tick++) m.advance();
+      const window = s.counter.windows.get('caster');
+      assert.ok(window, 'guard opened');
+      m.setPosition('caster', 2, 1, 4);
+      if (outcome !== 'perfect') while (m.tick < window.perfectUntil) m.advance();
+      // A renderer may first see the guard after several simulation ticks.
+      v.update();
+      const guard = v.items.get(window.id).g;
+      const veil = guard.getObjectByName('counter-hero:' + preset.uid.split('/').at(-1));
+      assert.equal(veil.userData.vfx.strength > 1, outcome === 'perfect');
+      assert.ok(veil.userData.vfx.introFloor >= 0.8, 'veil visible when the guard opens');
+      assert.ok(guard.getObjectByName('counter-orbit').scale.x >= 0.9, 'guard silhouette visible immediately');
+      if (outcome === 'whiff') {
+        while (m.tick <= window.expiresTick) m.advance();
+      } else {
+        m.submit({ type: 'hit', ownerId: 'foe', teamId: 'enemy', abilityUid: 'linear/fire', element: 'fire',
+          position: [6, 3, 8], targetIds: ['caster'], damage: 0.4 });
+        m.advance();
+      }
+      const phase = outcome === 'perfect' ? 'reversal' : outcome;
+      const cue = m.cues.find(c => c.phase === phase);
+      assert.ok(cue, phase);
+      v.cue(cue);
+      v.update();
+      const item = v.items.get(v.effects.at(-1));
+      if (outcome === 'perfect') {
+        let projectile;
+        item.g.traverse(n => { if (n.userData.counterProjectile) projectile = n; });
+        assert.deepEqual(projectile.position.toArray(), [-4, -2 + 1.15, -4]);
+        m.advance();
+        v.update();
+        assert.equal(projectile.visible, false);
+        assert.equal(item.g.getObjectByName('counter-impact').visible, true);
+        const hit = m.effects.find(e => e.kind === 'damage' && e.targetId === 'foe');
+        assert.deepEqual(hit.from, [2, 4]);
+      } else {
+        assert.deepEqual(item.g.position.toArray(), [2, 1, 4]);
+        assert.equal(item.g.children.length, outcome === 'partial' ? 2 : 3);
+        v.reducedMotion = true;
+        v.update();
+        m.tick += 2;
+        v.update();
+        assert.deepEqual(item.g.scale.toArray(), [1, 1, 1]);
+        assert.deepEqual(item.g.position.toArray(), [2, 1, 4]);
+      }
+      v.dispose();
+    }
+  });
+}
+
+test('each counter returns along its own path and resolves into distinct moving geometry', () => {
+  const paths = new Set(), silhouettes = new Set();
+  for (const p of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
+    const { m, v } = rig();
+    v.cue({ kind: 'mechanic', phase: 'reversal', family: 'counter', uid: p.uid, id: p.uid, tick: 0,
+      from: [-4, 3, 0], position: [3, 1, 2] });
+    v.update();
+    const root = [...v.items.values()][0].g;
+    let projectile;
+    root.traverse(node => { if (node.userData.counterProjectile) projectile = node; });
+    const path = projectile.userData.counterProjectile.path.map(point => point.toArray());
+    assert.deepEqual(path[0], [-7, 3.15, -2]);
+    assert.deepEqual(path.at(-1), [0, 1.15, 0]);
+    assert.ok(path.flat().every(Number.isFinite));
+    paths.add(JSON.stringify(path));
+
+    const impact = root.getObjectByName('counter-impact');
+    const solids = [], moving = [];
+    impact.traverse(node => {
+      if (node.isMesh && node.material.isMeshStandardMaterial) solids.push([node.geometry.type, node.geometry.attributes.position.count]);
+      if (node.userData.counterImpactMotion) moving.push(node);
+    });
+    silhouettes.add(JSON.stringify(solids));
+    assert.ok(moving.length >= 5 && solids.length <= 20, p.name);
+    const pose = () => moving.map(node => [...node.position.toArray(), ...node.rotation.toArray().slice(0, 3)]);
+    m.tick = 1;
+    v.update();
+    const landed = pose();
+    m.tick += 5;
+    v.update();
+    assert.notDeepEqual(pose(), landed, p.name);
+    v.reducedMotion = true;
+    v.update();
+    assert.deepEqual(pose(), landed, 'static resolved pose');
+    v.dispose();
+  }
+  assert.equal(paths.size, 6);
+  assert.equal(silhouettes.size, 6);
+});

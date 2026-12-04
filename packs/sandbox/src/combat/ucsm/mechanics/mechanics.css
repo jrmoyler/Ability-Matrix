@@ -66,3 +66,37 @@
     width: 245px;
   }
 }
+
+.mechanic-controls select {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  color: inherit;
+  background: #1b293b;
+  border: 1px solid #435268;
+  border-radius: 4px;
+  font: inherit;
+}
+.mechanic-controls fieldset {
+  min-inline-size: 0;
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid #435268;
+  padding: 3px 0 0;
+}
+.mechanic-controls legend {
+  color: #efc77c;
+  padding-right: 8px;
+  font-weight: 650;
+}
+
+.mechanic-controls:not([open]) .mechanic-aim-status:not(:empty) {
+  display: block;
+  margin-top: 2px;
+  color: #efc77c;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mechanic-controls[open] .mechanic-aim-status {
+  display: none;
+}

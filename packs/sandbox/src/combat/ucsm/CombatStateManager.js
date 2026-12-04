@@ -440,6 +440,9 @@ export class CombatStateManager {
         // The reaction runs through what was already there: the standing water conducts, the brush burns.
         contacts.push({ kind: 'region', element: r.element, sourceEventId: r.sourceEventId, sourceUid: r.sourceUid, entityId: null, at: meetingPoint(r.shape, shape), radius: Math.max(1.2, Math.min(shapeRadius(r.shape), shapeRadius(shape))), area: r.shape });
       }
+      // The reaction contacts already retain their source footprints. Free consumed
+      // slots first so a full board never evicts unrelated terrain for this exchange.
+      for (const id of event.consumeRegions) this.regions.delete(id);
       this._addRegion(event, shape, event.durationTicks || this.ticksFor(this.budget.regionLife));
     }
     return contacts;

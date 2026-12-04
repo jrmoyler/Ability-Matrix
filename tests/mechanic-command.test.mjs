@@ -36,3 +36,19 @@ test('interactive selection is respected, and mismatched explicit UID is rejecte
   assert.equal(h.systems.commands[0].uid, CRYOSTASIS_MESH.uid);
   assert.equal(issueMechanicCast(h, 'counter', [0, 0, 0], [0, 0, 1], 'cast', CRYOSTASIS_MESH.uid).ok, false);
 });
+
+test('concurrent owners share the actor budget before the first tick', () => {
+  const h = host(), systems = h.systems;
+  systems.b.maxActors = 1;
+  systems.m.upsertEntity({ id: 'partner', teamId: 'player' });
+  assert.equal(systems.command({ family: 'counter' }).ok, true);
+  assert.equal(systems.command({ family: 'worldshape', ownerId: 'partner' }).reason, 'actor budget');
+  assert.equal(systems.actors.size, 1);
+  systems.m.advance();
+  for (let i = 0; i < systems.t(MECHANIC_PRESETS.counter.anticipation); i++) systems.m.advance();
+  assert.equal(systems.results.at(-1).ownerId, 'caster');
+  assert.equal(systems.results.at(-1).uid, MECHANIC_PRESETS.counter.uid);
+  systems.reset();
+  assert.equal(systems.results.length, 0);
+  assert.equal(systems.command({ family: 'worldshape', ownerId: 'partner' }).ok, true);
+});

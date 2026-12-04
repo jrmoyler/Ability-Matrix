@@ -267,7 +267,7 @@ function hookFor(v) {
     u.uLife.value = life;
     u.uIntro.value = rec.delay > 0 && (m.tick - rec.born) / m.budget.tickRate < rec.delay
       ? 0
-      : clamp01(age / Math.max(0.02, look.introTime));
+      : Math.max(rec.introFloor ?? 0, clamp01(age / Math.max(0.02, look.introTime)));
     // Timed layers exit on their own life; persistent ones on their rig's.
     if (life > 0) u.uOutro.value = rec.outro ? timedOutro(age, life, outroTime) : 0;
     else u.uOutro.value = rigExit(v, rigRoot(v, this), look.exitTime);

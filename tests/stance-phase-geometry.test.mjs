@@ -45,3 +45,37 @@ test('phase surfaces and motes reuse bounded resources, obey reduced motion and 
   let disposed=0;for(const r of v.resources)r.addEventListener('dispose',()=>disposed++);
   v.dispose();assert.equal(disposed,v.resources.length);assert.equal(scene.children.length,0);
 });
+
+test('each held crest becomes a bank-scaled radial release with deterministic motion and fixed targeting', () => {
+  const m = new CombatStateManager(), s = new MechanicSystems(m), view = new MechanicPresentation(new Scene(), s);
+  const outlines = new Set();
+  for (const form of [MECHANIC_PRESETS.stance, ...STANCE_VARIANTS]) {
+    m.tick = 0;
+    view.clear();
+    const data = { family:'stance', uid:form.uid, ownerId:'caster', position:[0,0,0], direction:[0,0,1] };
+    const rig = view.build('stance', data), crest = rig.getObjectByName('insignia-'+form.element);
+    const cue = { ...data, kind:'mechanic', phase:'finisher', visualRadius:form.finisherRadius, tick:0 };
+    view.cue({ ...cue, id:'empty', bankFraction:0 });
+    view.cue({ ...cue, id:'full', bankFraction:1 });
+    const empty = view.items.get('vfx:empty:finisher:0'), full = view.items.get('vfx:full:finisher:0');
+    const petal = full.g.getObjectByName('release-'+form.element+'-0');
+    assert.equal(petal.geometry, crest.geometry);
+    const geometry = petal.geometry, p = geometry.attributes.position;
+    outlines.add(createHash('sha256').update(new Uint8Array(p.array.buffer)).digest('hex'));
+    assert.equal(geometry.attributes.color.count, p.count);
+    for (let i=0; i<p.count; i++) assert.ok(Math.hypot(p.getX(i),p.getZ(i))<=1, form.name);
+    m.tick=6; view.update();
+    petal.updateMatrix();
+    const motion = petal.matrix.clone();
+    view.update(); petal.updateMatrix();
+    assert.ok(motion.equals(petal.matrix), form.name);
+    assert.ok(petal.scale.y>empty.g.getObjectByName(petal.name).scale.y*1.4, form.name);
+    assert.equal(full.g.scale.x, form.finisherRadius);
+    view.reducedMotion=true; view.update(); petal.updateMatrix(); motion.copy(petal.matrix);
+    m.tick=9; view.update(); petal.updateMatrix();
+    assert.ok(motion.equals(petal.matrix), form.name);
+    view.reducedMotion=false;
+  }
+  assert.equal(outlines.size,6);
+  view.dispose();
+});

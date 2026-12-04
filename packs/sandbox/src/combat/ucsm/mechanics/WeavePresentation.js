@@ -1,4 +1,5 @@
-import { Mesh, Points } from 'three';
+import { Group, Mesh, Points } from 'three';
+import { carvedWeaveMesh, weaveMetalwork } from './WeaveMetalwork.js';
 import { LAYER } from '../../../core/Layers.js';
 import {
   ensureWeaveSurface,
@@ -84,11 +85,11 @@ const TAU = Math.PI * 2;
 
 /** Base material, lit frame material, pillar count and silhouette per themed weave. */
 const THEMES = {
-  'mechanics/weave/neural-thunder-grid': ['storm', 'steel', 4, 'coil'],
+  'mechanics/weave/neural-thunder-grid': ['weaveWinding', 'weaveInsulator', 4, 'coil'],
   'mechanics/weave/hydrostatic-labyrinth': ['water', 'bronze', 3, 'water'],
   'mechanics/weave/tectonic-triangulation': ['rock', 'gold', 3, 'stone'],
-  'mechanics/weave/prismatic-cathedral': ['crystal', 'steel', 5, 'prism'],
-  'mechanics/weave/jetstream-loom': ['wind', 'bronze', 4, 'wind']
+  'mechanics/weave/prismatic-cathedral': ['weaveAmethyst', 'steel', 5, 'prism'],
+  'mechanics/weave/jetstream-loom': ['weaveVane', 'bronze', 4, 'wind']
 };
 
 /** Presentation lifetime of each cue, mirrored from `MechanicPresentation#cue`. */
@@ -98,7 +99,7 @@ const CUE_LIFE = { 'anchor-break': 0.5, 'anchor-expire': 0.45, 'weave-burst': 0.
 export const weaveMaterial = (uid) => THEMES[uid]?.[0];
 
 /** Lit material for any weave uid, including the two untabled ones. */
-const solidMaterial = (uid) => weaveMaterial(uid) ?? (uid?.endsWith('cryostasis-mesh') ? 'ice' : 'fire');
+const solidMaterial = (uid) => weaveMaterial(uid) ?? (uid?.endsWith('cryostasis-mesh') ? 'weaveHoarfrost' : 'fire');
 
 /** Wrap a pooled geometry/material in a VFX-layer mesh that casts no shadow. */
 function vfxMesh(v, geometry, material, parent) {
@@ -183,36 +184,62 @@ export function buildWeaveAnchor(v, g, data) {
   if (form === 'coil') {
     // Storm: a ceramic insulator stack threaded by counter-spinning coils.
     v.mesh(pylon, frame, g, 0, 0.1, 0, 1, 1, 1);
-    for (let i = 0; i < 5; i++) {
-      const coil = v.ring(g, color, 0.4 + i * 0.06, 0.4 + i * 0.3);
-      coil.rotation.z = 0.3;
-      coil.userData.weaveSpin = { axis: 'z', rate: (i % 2 ? -1 : 1) * 0.6, base: 0.3 };
+    for (let i = 0; i < 3; i++) {
+      const coil = v.ring(g, color, 0.43 - i * 0.055, 0.38 + i * 0.25);
+      coil.rotation.z = 0.18;
+      coil.userData.weaveSpin = { axis: 'z', rate: (i % 2 ? -1 : 1) * 0.4, base: 0.18 };
     }
-    v.mesh('sphere', color, g, 0, 1.92, 0, 0.2);
+    for (let i = 0; i < 2; i++) {
+      const angle = i * Math.PI + 0.35;
+      const horn = carvedWeaveMesh(v, style, 'bronze', g, 0, 0.83, 0);
+      horn.rotation.y = angle;
+      v.mesh('sphere', 'storm', g, 0.38 * Math.cos(angle), 2.11, -0.38 * Math.sin(angle), 0.095);
+    }
   } else if (form === 'water') {
     // Water: a teardrop reservoir cradled by tilted bronze hoops.
     v.mesh(pylon, color, g, 0, 0.05, 0, 1, 1, 1);
     for (let i = 0; i < 3; i++) {
-      const hoop = v.ring(g, frame, 0.65 - i * 0.1, 0.5 + i * 0.5);
-      hoop.rotation.z = (i - 1) * 0.5;
-      hoop.userData.weaveSpin = { axis: 'z', rate: i % 2 ? -0.45 : 0.45, base: hoop.rotation.z };
+      const angle = (i * TAU) / 3;
+      const spillway = carvedWeaveMesh(v, style, frame, g);
+      spillway.rotation.y = angle;
+      const droplet = v.mesh('sphere', 'water', g, .76 * Math.cos(angle), 1.42, -.76 * Math.sin(angle), .055, .11, .055);
+      droplet.userData.weaveSlide = { a: [droplet.position.x, 1.43, droplet.position.z],
+        b: [.62 * Math.cos(angle), .42, -.62 * Math.sin(angle)], phase: i / 3, speed: 1.4 };
     }
   } else if (form === 'stone') {
-    // Earth: a quarried pentagonal monolith banded in gold.
-    v.mesh(pylon, color, g, 0, 0.05, 0, 1, 1, 1);
-    for (let i = 0; i < 3; i++) v.ring(g, frame, 0.42 - i * 0.08, 0.35 + i * 0.5);
+    // Two fault faces tilt away from the seam. Displaced bedding planes
+    // expose their broken ends instead of wrapping the column in hoops.
+    const face = v.mesh(pylon, color, g, -0.18, 0.06, 0.03, 0.95, 1.18, 0.76);
+    face.rotation.z = 0.20;
+    const uplift = v.mesh(pylon, 'strata', g, 0.16, 0.16, -0.07, 0.86, 0.86, 1.02);
+    uplift.rotation.z = -0.34;
+    uplift.rotation.y = 0.64;
+    for (let i = 0; i < 3; i++) {
+      const bed = carvedWeaveMesh(v, style, i === 1 ? 'rock' : 'strata', g,
+        0.05 + i * 0.08, 0.31 + i * 0.36, -0.03, 1.25 - i * 0.13, 0.60, 1.55);
+      bed.rotation.z = 0.21 + i * 0.11;
+      bed.rotation.y = i * 0.48;
+    }
   } else if (form === 'prism') {
     // Crystal: a hexagonal bipyramid with a steel collar.
     v.mesh(pylon, color, g, 0, 0, 0, 1, 1, 1);
-    v.ring(g, frame, 0.58, 1.2);
+    for (let i = 0; i < 3; i++) {
+      const arch = carvedWeaveMesh(v, style, i === 0 ? 'bronze' : 'weaveAmethyst', g, 0, 0.12, 0, 1.15, 1.05, 1);
+      arch.rotation.y = i * Math.PI / 3 + 0.25;
+    }
   } else {
     // Wind: a slender mast carrying a four-bladed rotor.
     v.mesh(pylon, frame, g, 0, 0.05, 0, 1, 1, 1);
-    const hub = v.mesh('sphere', color, g, 0, 1.6, 0, 0.22);
-    hub.userData.weaveSpin = { axis: 'z', rate: 2.2, base: 0 };
+    const rotor = new Group();
+    rotor.position.set(0, 1.63, 0.15);
+    rotor.userData.weaveSpin = { axis: 'z', rate: 2.2, base: 0 };
+    g.add(rotor);
+    v.mesh('sphere', frame, rotor, 0, 0, 0, 0.16, 0.16, 0.22);
     for (let i = 0; i < 4; i++) {
-      const blade = v.mesh('shard', color, hub, Math.sin((i * TAU) / 4) * 1.3, Math.cos((i * TAU) / 4) * 1.3, 0, 0.28, 1.2, 0.14);
-      blade.rotation.z = (-i * TAU) / 4;
+      const blade = carvedWeaveMesh(v, style, color, rotor);
+      blade.rotation.z = (i * TAU) / 4;
+      blade.rotation.y = 0.26;
+      v.mesh('sphere', 'wind', blade, 0.25, 0.86, 0, 0.036, 0.048, 0.026);
     }
   }
 
@@ -227,8 +254,8 @@ export function buildWeaveAnchor(v, g, data) {
     foot.rotation.y = angle;
     v.mesh('sphere', color, g, Math.sin(angle) * 0.46, 0.41, Math.cos(angle) * 0.46, 0.055);
   }
-  const crown = v.ring(g, frame, form === 'stone' ? 0.32 : 0.45, 1.52);
-  if (form === 'prism' || form === 'wind') crown.userData.weaveSpin = { axis: 'z', rate: form === 'wind' ? 0.8 : -0.35, base: 0 };
+  if (['stone', 'coil', 'prism', 'wind'].includes(form)) return true;
+  v.ring(g, frame, 0.45, 1.52);
   return true;
 }
 
@@ -273,7 +300,8 @@ export function buildWeaveLink(v, g, data) {
   const strandY = mode === 'earth' ? 0.14 : mode === 'water' ? 0.43 : 0.58;
   for (let i = 0; i < count; i++) {
     const t0 = i / count, t1 = (i + 1) / count;
-    segment(point(t0, wave(t0), strandY), point(t1, wave(t1), strandY), material, Math.min(0.35, shape.r * 0.4));
+    const strand = mode === 'earth' ? 'gold' : material;
+    segment(point(t0, wave(t0), strandY), point(t1, wave(t1), strandY), strand, mode === 'earth' ? shape.r * .82 : Math.min(0.35, shape.r * 0.4));
   }
 
   // Markers slide anchor to anchor on combat ticks (held still in reduced motion).
@@ -382,6 +410,17 @@ export function buildWeaveCue(v, g, data, kind) {
     shockwave(v, g, style, kind, 1.3);
     return true;
   }
+  if (data.weaveEffect === 'kindle' || data.weaveEffect === 'rime') {
+    const frost = data.weaveEffect === 'rime';
+    for (let i = 0; i < 3; i++) {
+      const angle = i * TAU / 3;
+      const contact = v.mesh(weaveMetalwork(v, style), material, g, Math.sin(angle) * .19, .03,
+        Math.cos(angle) * .19, frost ? .46 : .55, frost ? .34 : .49, .5);
+      contact.rotation.y = angle;
+      energise(v, contact, style, kind);
+    }
+    return true;
+  }
   if (data.weaveEffect === 'chain' && data.arcTargets?.length) {
     // Zig-zag arcs from the struck enemy to each chained one, with a ground
     // flash under every endpoint.
@@ -437,7 +476,22 @@ export function buildWeaveCue(v, g, data, kind) {
     shockwave(v, g, style, kind, r);
     return true;
   }
-  if (data.weaveEffect === 'shatter' || data.weaveEffect === 'draft') {
+  if (data.weaveEffect === 'draft') {
+    const [dx, dz] = data.laneDirection ?? [0, 1];
+    const direction = Math.atan2(dx, dz);
+    for (let i = -1; i <= 1; i++) {
+      // Open-ended vanes run down the actual link, since the draft is a lane.
+      const vane = v.mesh(weaveMetalwork(v, 'wind'), material, g, 0, .25 + Math.abs(i) * .08, 0,
+        .32, .8 - Math.abs(i) * .12, .4);
+      vane.rotation.order = 'YXZ';
+      vane.rotation.set(Math.PI * .41, direction, i * .24, 'YXZ');
+      vane.position.x = Math.cos(direction) * i * .20;
+      vane.position.z = -Math.sin(direction) * i * .20;
+      energise(v, vane, style, kind);
+    }
+    return true;
+  }
+  if (data.weaveEffect === 'shatter') {
     const r = data.radius ?? 1;
     for (let i = 0; i < 10; i++) {
       const a = (i * TAU) / 10;

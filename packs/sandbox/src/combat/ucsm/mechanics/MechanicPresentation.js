@@ -1,5 +1,8 @@
-import { buildCounterGuard, buildCounterReversal, animateCounterVisual } from './CounterVisuals.js';
-import { drawConvergenceArt, drawConvergenceCharge } from './ConvergenceArt.js';
+import { poseStanceRelease } from './StanceRelease.js';
+import { carvedWeaveMesh } from './WeaveMetalwork.js';
+import { clearWeaveExits, updateWeaveExits } from './WeaveExit.js';
+import { buildCounterOutcome, buildCounterGuard, buildCounterReversal, animateCounterVisual } from './CounterVisuals.js';
+import { drawConvergenceArt, drawConvergenceCharge, poseConvergence } from './ConvergenceArt.js';
 import { addConvergenceHero } from './ConvergenceHeroGeometry.js';
 import { addWorldshapeHero } from './WorldshapeHeroGeometry.js';
 import { addStanceHero } from './StanceHeroGeometry.js';
@@ -24,7 +27,7 @@ import {
 import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS } from './presets.js';
 import { buildStanceRig, buildStancePhase, initStanceResources } from './stance-presentation.js';
 import { buildWeaveAnchor, buildWeaveAnchorSurface, buildWeaveLink, buildWeaveCue, weaveMaterial } from './WeavePresentation.js';
-import { buildWorldshapeVariant, buildWorldshapePulse, animateWorldshape } from './worldshapeVisuals.js';
+import { buildWorldshapeTelegraph, buildWorldshapeVariant, buildWorldshapePulse, animateWorldshape } from './worldshapeVisuals.js';
 const TAU = Math.PI * 2;
 const up = new Vector3(0, 1, 0);
 
@@ -76,6 +79,15 @@ export class MechanicPresentation {
     }
     material('crystal', 0xe1bfff, 0x844ed0, 0.25);
     material('wind', 0xb8fff1, 0x399b9c, 0.15);
+    // Body faces take scene light. Only the narrow energy rails and terminals
+    // use the pale shared element materials.
+    material('weaveGlacier', 0x286180, 0x082b42, 0.32);
+    material('weaveHoarfrost', 0x519ab6, 0x123448, 0.24);
+    material('weaveAmethyst', 0x71378e, 0x240b39, 0.31);
+    this.mat.weaveAmethyst.flatShading = true;
+    material('weaveVane', 0x257775, 0x052e28, 0.44);
+    material('weaveWinding', 0x78559e, 0x24143c, 0.63);
+    material('weaveInsulator', 0x384454, 0x060714, 0.30);
     // Terrain-only materials keep this layer independent of the established 230 castables.
     this.terrainTime = { value: 0 };
     for (const [name, color, glow, metal] of [
@@ -95,6 +107,23 @@ export class MechanicPresentation {
       };
       mat.customProgramCacheKey = () => `worldshape-detail-${name}-v1`;
     }
+    material('terrainFoam', 0x9bcbc4, 0x072421, 0.06);
+    for (const [name, color] of [['continentalGround', 0x625044], ['glacialGround', 0x386271]]) {
+      material(name, color, 0, 0.08);
+      const ground = this.mat[name];
+      ground.transparent = true;
+      ground.depthWrite = false;
+      ground.roughness = 0.78;
+      ground.onBeforeCompile = shader => {
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vGroundXZ;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundXZ = position.xz;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vGroundXZ;')
+          .replace('#include <color_fragment>', `#include <color_fragment>
+            float cut = sin(dot(vGroundXZ,vec2(4.0,2.0)) + sin(vGroundXZ.y * 2.4));
+            float perimeter = length(vGroundXZ) / ${P.worldshape.radius.toFixed(2)} + 0.07 * cut;
+            diffuseColor.a *= (0.45 + 0.12 * cut) * (1.0 - smoothstep(0.68, 1.0, perimeter));`);
+      };
+    }
     this.geo = {};
     const geo = (name, g) => {
       this.geo[name] = g;
@@ -106,7 +135,6 @@ export class MechanicPresentation {
     geo('shard', new OctahedronGeometry(1, 0));
     geo('box', new BoxGeometry(1, 1, 1));
     geo('sphere', new SphereGeometry(1, 16, 10));
-    geo('terrainFloor', new CylinderGeometry(1, 1, 0.06, 64));
     // Sculpted radial strata, bounded by the same 1.1m collision cylinder.
     const positions = [],
       indices = [],
@@ -194,17 +222,20 @@ export class MechanicPresentation {
       const p = this.s.preset(data);
       g.userData.stancePhase = kind;
       g.userData.stanceRadius = data.visualRadius ?? p.finisherRadius;
-      buildStancePhase(this, g, kind, p.element);
+      buildStancePhase(this, g, kind, p.element, data.bankFraction);
       addStancePhaseSurface(this, g, p.element, kind);
     } else if (kind === 'anchor' && buildWeaveAnchor(this, g, data)) {
       // Built by the variant-specific sculptor.
     } else if (kind === 'anchor' && frostWeave) {
       this.mesh('base', 'steel', g, 0, 0, 0, 0.8, 0.7, 0.8);
       this.ring(g, 'ice', 0.7, 0.15);
-      this.mesh('shard', 'ice', g, 0, 1.15, 0, 0.28, 1.05, 0.28);
+      for (let i = 0; i < 3; i++) {
+        const branch = carvedWeaveMesh(this, 'frost', i === 1 ? 'weaveHoarfrost' : 'weaveGlacier', g, 0, 0.24, 0, 1, 1 - i * 0.06, 1);
+        branch.rotation.y = i * Math.PI / 3;
+      }
       for (let i = 0; i < 6; i++) {
         const a = i * TAU / 6;
-        const shard = this.mesh('shard', 'ice', g, Math.sin(a) * 0.48, 0.65, Math.cos(a) * 0.48, 0.13, 0.55, 0.13);
+        const shard = this.mesh('shard', i % 2 ? 'weaveGlacier' : 'weaveHoarfrost', g, Math.sin(a) * 0.48, 0.65, Math.cos(a) * 0.48, 0.13, 0.55, 0.13);
         shard.rotation.z = Math.sin(a) * 0.45;
         shard.rotation.x = Math.cos(a) * 0.45;
         const brace = this.mesh('box', 'steel', g, Math.sin(a) * 0.55, 0.32, Math.cos(a) * 0.55, 0.07, 0.55, 0.07);
@@ -221,8 +252,8 @@ export class MechanicPresentation {
         joint.rotation.y = (i * TAU) / 3;
         joint.userData.hinge = i;
         g.add(joint);
-        this.mesh('box', 'iron', joint, 0.3, 1.1, 0, 0.15, 0.7, 0.18).rotation.z = -0.4;
-        this.mesh('shard', 'fire', joint, 0.35, 1.65, 0, 0.1, 0.36, 0.1);
+        carvedWeaveMesh(this, 'fire', 'bronze', joint);
+        this.mesh('shard', 'fire', joint, 0.53, 1.68, 0, 0.075, 0.30, 0.07);
       }
       this.mesh('shard', 'fire', g, 0, 1.2, 0, 0.22, 0.48, 0.22);
     } else if (kind === 'link' && buildWeaveLink(this, g, data)) {
@@ -234,13 +265,13 @@ export class MechanicPresentation {
         const a = (i * TAU) / 6,
           p = this.mesh(
             'shield',
-            i % 2 ? 'steel' : 'gold',
+            i % 2 ? 'steel' : 'stanceGlacialSteel',
             g,
             Math.sin(a) * 0.82,
-            1.25,
+            i % 2 ? 1.2 : 0.84,
             Math.cos(a) * 0.82,
-            0.8,
-            0.85,
+            0.66,
+            i % 2 ? 0.75 : 0.62,
             0.8
           );
         p.rotation.y = a;
@@ -251,6 +282,8 @@ export class MechanicPresentation {
       }
       this.ring(g, 'gold', 0.9, 0.12);
       this.ring(g, 'force', 0.48, 2.05);
+    } else if (data.family === 'counter' && ['partial', 'whiff'].includes(kind) && buildCounterOutcome(this, g, data, kind)) {
+      // Deflections and missed windows resolve at the defender.
     } else if (kind === 'counter' && buildCounterGuard(this, g, data.uid)) {
       // Element-specific guard rig.
     } else if (kind === 'reversal' && buildCounterReversal(this, g, data, MECHANIC_VARIANTS[data.uid])) {
@@ -272,42 +305,10 @@ export class MechanicPresentation {
         shard.rotation.z = -a;
       }
       this.mesh('shield', 'steel', g, 0, 1.3, 1.1, 0.65, 0.7, 0.5);
-    } else if (kind === 'worldshape' && buildWorldshapeVariant(this, g, data, MECHANIC_VARIANTS[data.uid])) {
-      // The authored variant rig is built by worldshapeVisuals.
+    } else if ((kind === 'terrain-aim' || kind === 'anticipation') && data.family === 'worldshape' && data.uid) {
+      buildWorldshapeTelegraph(this, g, MECHANIC_VARIANTS[data.uid] ?? P.worldshape, kind === 'terrain-aim');
     } else if (kind === 'worldshape') {
-      this.mesh('ramp', 'strata', g, 0, P.worldshape.height / 2, 0);
-      const [dx, , dz] = data.direction;
-      for (let i = 0; i < 3; i++) {
-        const n = (i - 1) * 2.6,
-          x = dz * n,
-          z = -dx * n;
-        const ridge = this.mesh('ridge', 'rock', g, x, 1.2, z);
-        ridge.rotation.y = i * 0.7;
-        for (let layer = 0; layer < 3; layer++)
-          this.mesh(
-            'ridge',
-            'strata',
-            g,
-            x,
-            0.35 + layer * 0.65,
-            z,
-            0.91 - layer * 0.12,
-            0.035,
-            0.91 - layer * 0.12
-          ).rotation.y = i * 0.7;
-        for (let k = 0; k < 3; k++)
-          this.mesh(
-            'shard',
-            'rock',
-            g,
-            x + Math.sin(k * 2.1) * 0.85,
-            0.25,
-            z + Math.cos(k * 2.1) * 0.85,
-            0.3,
-            0.4,
-            0.3
-          );
-      }
+      buildWorldshapeVariant(this, g, data, MECHANIC_VARIANTS[data.uid] ?? P.worldshape);
     } else if (kind === 'anticipation' && data.family === 'convergence' && data.uid && drawConvergenceCharge(this, g, data.uid)) {
       // Distinct pre-impact charge uses the variant's elemental material.
     } else if (kind === 'convergence' && data.uid && drawConvergenceArt(this, g, data.uid)) {
@@ -380,14 +381,14 @@ export class MechanicPresentation {
     }
     if (kind === 'anchor') buildWeaveAnchorSurface(this, g, data.uid);
     if (kind === 'convergence') addConvergenceHero(this, g, data.uid);
-    if (kind === 'worldshape') addWorldshapeHero(this, g, data.uid, (MECHANIC_VARIANTS[data.uid] ?? P.worldshape).radius);
+    if (kind === 'worldshape') addWorldshapeHero(this, g, data.uid, (MECHANIC_VARIANTS[data.uid] ?? P.worldshape).radius, data.direction);
     if (kind === 'stance') addStanceHero(this, g, data.uid);
     return g;
   }
   add(id, kind, data, life = null) {
     const g = this.build(kind, data);
     g.position.fromArray(data.position ?? [0, 0, 0]);
-    if ((kind === 'convergence' || (kind === 'anticipation' && data.family === 'convergence')) && data.direction)
+    if ((kind === 'convergence' || (kind === 'anticipation' && ['worldshape', 'convergence'].includes(data.family))) && data.direction)
       g.rotation.y = Math.atan2(data.direction[0], data.direction[2]);
     if (kind === 'link') g.position.set(0, 0, 0);
     this.scene.add(g);
@@ -404,6 +405,7 @@ export class MechanicPresentation {
       convergence: (MECHANIC_VARIANTS[c.uid] ?? P.convergence).life,
       block: 0.25,
       partial: 0.3,
+      whiff: 0.3,
       'anchor-break': 0.5,
       'anchor-expire': 0.45,
       'weave-burst': 0.6,
@@ -423,6 +425,7 @@ export class MechanicPresentation {
     }
   }
   update() {
+    updateWeaveExits(this);
     const s = this.s,
       wanted = new Set();
     this.terrainTime.value = this.reducedMotion ? 0 : s.m.seconds;
@@ -463,7 +466,7 @@ export class MechanicPresentation {
       if (i.life) scale *= Math.min(1, Math.max(0.01, (i.life - age) / 0.18));
       // Convergence damage lands immediately at the full footprint. Keep its
       // boundary at full world scale on the first frame; animate only detail.
-      if (i.kind === 'convergence') scale = 1;
+      if (i.kind === 'convergence' || (i.kind === 'anticipation' && i.data.family === 'worldshape')) scale = 1;
       if (this.reducedMotion && (i.kind === 'stance' || i.g.userData.stancePhase)) scale = 1;
       if (this.reducedMotion && i.data.family === 'convergence' && ['anticipation', 'convergence'].includes(i.kind)) scale = 1;
       if (this.reducedMotion && ['anchor', 'link', 'weave-burst', 'anchor-break', 'anchor-expire'].includes(i.kind)) scale = 1;
@@ -494,6 +497,10 @@ export class MechanicPresentation {
             n.rotation.z =
               (1 - scale) * 0.7 + (!this.reducedMotion ? 0.035 * Math.sin(age * 3 + n.userData.hinge) : 0);
         });
+      if (i.kind === 'stance') {
+        const charge = (i.data.bank ?? 0) / s.preset(i.data).bankCap;
+        i.g.getObjectByName('bank-quarters')?.children.forEach((arc, index) => { arc.visible = charge >= (index + 1) / 4; });
+      }
       if (i.kind === 'stance' && !this.reducedMotion) i.g.rotation.y += Math.sin(age * 1.5) * 0.08;
       if (i.kind === 'stance' && !this.reducedMotion)
         i.g.traverse((n) => { if (n.userData.orbit) n.rotation.z = n.userData.orbitBase + age * 0.5 * n.userData.orbit; });
@@ -513,26 +520,21 @@ export class MechanicPresentation {
       if (i.kind === 'convergence' || (i.kind === 'anticipation' && i.data.family === 'convergence')) {
         const direction = i.data.direction ?? [0, 0, 1];
         i.g.rotation.y = Math.atan2(direction[0], direction[2]);
-        if (!this.reducedMotion && (!i.data.uid || i.data.uid.endsWith('/storm-catalyst')) && i.kind === 'convergence') i.g.rotation.y += age * 1.8;
-        // The boundary flash marks the instantaneous hit, not a persistent
-        // damage zone. The central sculpture can continue its shorter decay.
-        i.g.traverse((n) => { if (n.userData.convergenceLayer === 'impact') n.visible = age < 0.5; });
-        if (this.reducedMotion) continue;
-        i.g.traverse((n) => {
-          if (n.userData.convergenceLayer === 'charge') n.rotation.y = age * 0.7;
-          if (n.userData.convergenceLayer === 'impact') n.scale.y = Math.min(1, Math.max(0.1, age / 0.2));
-          const motion = n.userData.convergenceMotion;
-          if (!motion) return;
-          const { kind, phase, scale, position } = motion;
-          if (kind === 'flame') n.scale.y = scale.y * (0.8 + 0.2 * Math.sin(age * 15 + phase));
-          else if (kind === 'crystal') n.scale.y = scale.y * Math.min(1, Math.max(0.02, (age - phase * 0.04) / 0.3));
-          else if (kind === 'droplet') n.position.y = position.y + 0.13 * Math.sin(age * 7 + phase * 0.8);
-          else if (kind === 'eruption') n.scale.y = scale.y * Math.min(1, Math.max(0.02, (age - phase * 0.12) / 0.28));
-          else if (kind === 'prism') n.scale.copy(scale).multiplyScalar(0.8 + 0.2 * Math.sin(age * 9 - phase));
-        });
+        poseConvergence(i.g, age, this.reducedMotion);
       }
-      if (i.kind === 'counter' || i.g.userData.counterReversal) animateCounterVisual(i.g, age, this.reducedMotion);
+      if (i.kind === 'counter' || i.g.userData.counterReversal) {
+        const perfectOpen = Number.isFinite(i.data.perfectUntil) ? wanted.has(id) && s.m.tick < i.data.perfectUntil : undefined;
+        animateCounterVisual(i.g, age, this.reducedMotion, perfectOpen);
+      }
+      if (i.data.family === 'counter' && ['partial', 'whiff'].includes(i.kind)) {
+        const progress = age / i.life;
+        i.g.scale.setScalar(this.reducedMotion ? 1 : 1 - progress * 0.32);
+        if (i.kind === 'whiff') i.g.position.y = i.data.position[1] - (this.reducedMotion ? 0 : progress * 0.25);
+      }
       if (i.kind === 'finisher') {
+        for (const child of i.g.children) {
+          if (child.userData.releasePetal) poseStanceRelease(child, age, this.reducedMotion);
+        }
         if (i.g.userData.stancePhase) i.g.scale.set(i.g.userData.stanceRadius, 1, i.g.userData.stanceRadius);
         else i.g.scale.setScalar(1 + age * 7);
       }
@@ -540,8 +542,9 @@ export class MechanicPresentation {
       else if (i.kind === 'reversal' && !i.g.userData.stancePhase) i.g.scale.setScalar(0.5 + age * 2);
       if (i.kind === 'worldshape') {
         const exit = i.exitStart === undefined ? 1 : Math.max(0, 1 - (s.m.tick - i.exitStart) / s.m.budget.tickRate / 0.3);
-        const enter = this.reducedMotion ? 1 : Math.min(1, age / 0.35);
-        i.g.scale.set(exit, enter * exit, exit);
+        // The terrain height and footprint are live from activation. Individual
+        // outcrops rise from their planted feet; walking surfaces keep full scale.
+        i.g.scale.set(exit, exit * exit, exit);
         animateWorldshape(i.g, age, this.reducedMotion);
       }
     }
@@ -549,6 +552,7 @@ export class MechanicPresentation {
   }
   clear() {
     for (const id of [...this.items.keys()]) this.remove(id);
+    clearWeaveExits(this);
     this.effects = [];
   }
   dispose() {

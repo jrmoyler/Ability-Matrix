@@ -10,6 +10,7 @@
   "anticipation": 0.5,
   "recovery": 0.5,
   "castAnim": "cast2",
+  "detail": "Charge a water imprint with storm. The 4 m circle gathers up to three compatible imprints and triggers their elemental reactions.",
   "life": 1.8,
   "radius": 4,
   "maxIngredients": 3

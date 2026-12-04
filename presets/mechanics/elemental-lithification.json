@@ -14,6 +14,7 @@
   "life": 1.8,
   "radius": 3.4,
   "maxIngredients": 3,
+  "detail": "Line enemies up across a frost imprint. Three basalt eruptions strike at the aim point and 2.5 m to either side along your aim.",
   "damage": 1,
   "ingredientExample": "frost"
 }

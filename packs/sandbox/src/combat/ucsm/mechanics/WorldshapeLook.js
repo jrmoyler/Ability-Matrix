@@ -21,26 +21,26 @@ export const WORLDSHAPE_LOOK = {
   /* --- Arrival, pulses and departure ------------------------------------ */
   riseTime: 0.55, // s the field takes to spread out from its centre
   chargeTime: 0.3, // s before each damage pulse the ground gathers light (the pulse telegraph)
-  chargeGlow: 1.1, // extra glow at the peak of a pulse charge
+  chargeGlow: 0.72, // extra glow at the peak of a pulse charge
   warnTime: 2.0, // s before expiry the field starts to gutter
   warnFlicker: 0.5, // 0..1 depth of that guttering
 
   /* --- Field lines (the hero surface) ----------------------------------- */
-  lineOpacity: 0.8,
-  lineGlow: 1.3,
+  lineOpacity: 0.52,
+  lineGlow: 0.9,
   lineFlow: 1.0, // × outward flow speed of the line pulses
   lineNoise: 0.5, // 0..1 noise breakup of the lines
 
   /* --- Ground treatment -------------------------------------------------- */
-  groundOpacity: 0.78,
-  groundGlow: 1.0,
+  groundOpacity: 0.47,
+  groundGlow: 0.74,
   groundScale: 1.0, // × feature size of cracks / caustics / facets
   groundFlow: 1.0, // × animation speed of the ground
-  groundEdge: 0.12, // fraction of the radius the field feathers over at its rim
+  groundEdge: 0.28, // fraction of the radius the field feathers over at its rim
 
   /* --- Boundary veil (the edge telegraph) -------------------------------- */
-  veilHeight: 1.3, // m
-  veilOpacity: 0.45,
+  veilHeight: 0.35, // m
+  veilOpacity: 0.10,
   veilGlow: 1.0,
   veilBands: 9, // vertical bands around the curtain
 
@@ -55,12 +55,12 @@ export const WORLDSHAPE_LOOK = {
   sprayHeight: 2.2, // m the spray falls from / rises to
 
   /* --- Pulse shockwave ---------------------------------------------------- */
-  shockWidth: 0.16, // 0..1 band width of the ring
+  shockWidth: 0.07, // 0..1 band width of the ring
   shockGlow: 1.6,
-  shockOpacity: 0.85,
+  shockOpacity: 0.6,
 
   /* --- Shimmer (screen-space distortion proxy) --------------------------- */
-  shimmerStrength: 0.45,
+  shimmerStrength: 0.2,
   shimmerScale: 1.6,
   shimmerSpeed: 0.9,
   shimmerHeight: 2.4, // m
@@ -70,11 +70,11 @@ export const WORLDSHAPE_LOOK = {
   // settings.global.cameraShake); flash strength is scaled by
   // settings.global.explosionIntensity. A beat at 0 does nothing.
   arriveShake: 0.16, // the field heaving up out of the floor
-  arriveFlash: 0.14,
+  arriveFlash: 0.08,
   pulseShake: 0.09, // every damage pulse
   pulseFlash: 0.1,
   expireShake: 0.05, // the field settling back
-  lightPunch: 6.0, // peak intensity of the light thrown on arrival / pulse
+  lightPunch: 3.6, // peak intensity of the light thrown on arrival / pulse
   lightReach: 9.0, // m (× settings.global.lightRadius)
   decalLife: 1.4, // s the pulse's ground mark lingers
   decalStrength: 0.8,

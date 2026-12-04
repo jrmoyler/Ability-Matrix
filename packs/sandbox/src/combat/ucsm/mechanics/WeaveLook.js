@@ -100,12 +100,12 @@ export const WEAVE_LOOK = {
 
   /* --- Palettes: core → mid → edge → tail ------------------------------ */
   fireA: '#fff1c2', fireB: '#ffa13a', fireC: '#ff4a12', fireD: '#5a0f04',
-  frostA: '#f3fdff', frostB: '#a5e8ff', frostC: '#3fa7e6', frostD: '#0c2f55',
-  stormA: '#ffffff', stormB: '#c9bcff', stormC: '#7a5cff', stormD: '#241255',
+  frostA: '#c5efff', frostB: '#65c5ed', frostC: '#237fb6', frostD: '#0c2f55',
+  stormA: '#eee4ff', stormB: '#ae88ed', stormC: '#6546ae', stormD: '#241255',
   waterA: '#e9fbff', waterB: '#5fdcff', waterC: '#1a8fd0', waterD: '#062a4a',
   earthA: '#ffe7b0', earthB: '#e0a45e', earthC: '#8f5a2a', earthD: '#2a1709',
-  crystalA: '#ffffff', crystalB: '#e6ccff', crystalC: '#a46cff', crystalD: '#2d0f5a',
-  windA: '#f5fffb', windB: '#baf5df', windC: '#5fd1b8', windD: '#0f3d3a'
+  crystalA: '#f6dfff', crystalB: '#bf83d9', crystalC: '#8746b8', crystalD: '#2d0f5a',
+  windA: '#ddfff0', windB: '#74c7ac', windC: '#338f83', windD: '#0f3d3a'
 };
 
 /** Style order is the `character` index every weave shader branches on. */

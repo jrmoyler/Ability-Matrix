@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Scene } from 'three';
+import { Scene, Vector3 } from 'three';
+import { MECHANIC_PRESETS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
 import { CombatStateManager } from '../packs/sandbox/src/combat/ucsm/CombatStateManager.js';
 import { MechanicSystems } from '../packs/sandbox/src/combat/ucsm/mechanics/MechanicSystems.js';
 import { MechanicPresentation } from '../packs/sandbox/src/combat/ucsm/mechanics/MechanicPresentation.js';
@@ -128,4 +129,63 @@ test('a budget-blocked worldshape pulse retries without presenting a phantom imp
   assert.ok(m.queue.some(e => e.type === 'hit' && e.abilityUid === p.uid), 'next available tick queues the actual pulse');
   assert.ok(m.cues.some(c => c.phase === 'terrain-pulse'));
   assert.ok(region.nextPulse > expectedTick);
+});
+
+test('all six terrain plans show the collision discs at cast heading during the full wind-up', () => {
+  for (const p of [MECHANIC_PRESETS.worldshape, ...WORLDSHAPE_VARIANTS]) {
+    const m = new CombatStateManager(), s = new MechanicSystems(m), scene = new Scene();
+    m.upsertEntity({ id: 'caster', position: [0, 0, -8] });
+    const view = new MechanicPresentation(scene, s);
+    const c = { family: 'worldshape', id: 'plan', uid: p.uid, ownerId: 'caster',
+      position: [1, 0, -1], direction: [0.6, 0, 0.8] };
+    const aim = view.build('terrain-aim', c);
+    assert.equal(aim.userData.blocked.visible, false);
+    assert.equal(aim.getObjectByName('field-boundary').scale.x, p.radius);
+    const plan = view.add('charge', 'anticipation', c, p.anticipation);
+    for (let i = 0; i < s.t(p.anticipation); i++) {
+      view.update();
+      assert.deepEqual(plan.g.scale.toArray(), [1, 1, 1], p.name);
+      m.advance();
+    }
+    assert.equal(s.worldshape.activate(c), null);
+    const ridges = s.worldshape.regions.get(c.id).ridges;
+    const rings = plan.g.children.filter(mesh => mesh.name === 'ridge-footprint');
+    assert.equal(rings.length, ridges.length, p.name);
+    rings.forEach((ring, i) => {
+      const center = ring.getWorldPosition(new Vector3());
+      assert.ok(Math.hypot(center.x - ridges[i].x, center.z - ridges[i].z) < 1e-8, p.name);
+      assert.equal(ring.scale.x, ridges[i].r);
+    });
+    assert.equal(s.worldshape.placement(c).reason, 'terrain overlap');
+    view.dispose();
+  }
+});
+
+test('flood current integrates only the submerged distance on entry, exit and through-crossings', () => {
+  const p = WORLDSHAPE_VARIANTS.find(x => x.style === 'floodplain');
+  const { s } = setup(p);
+  const reach = p.radius;
+  for (const [start, end, submerged] of [
+    [-2 * reach, 0, reach], [0, 2 * reach, reach], [-2 * reach, 2 * reach, 2 * reach],
+    [-2 * reach, -reach, 0], [0, 0, 0]
+  ]) {
+    const moved = s.worldshape.move([start, 0, 0], [end, 0, 0]);
+    assert.ok(Math.abs(moved[2] - submerged * p.current) < 1e-8);
+  }
+});
+
+test('a terrain pulse reaches ground behind its own cover while the same ridge still blocks a shot', () => {
+  for (const p of WORLDSHAPE_VARIANTS.filter(spec => spec.ridges.length)) {
+    const { m, s, region } = setup(p);
+    const ridge = region.ridges[0];
+    const scale = (p.radius - 0.15) / Math.hypot(ridge.x, ridge.z);
+    const pos = [ridge.x * scale, 0, ridge.z * scale];
+    m.setPosition('enemy', ...pos);
+    assert.equal(s.worldshape.blocked(region.position, pos), true, p.name);
+    m.setPosition('ally', ...pos);
+    const hp = m.entities.get('enemy').health;
+    ticks(m, s.t(p.pulse) + 1);
+    assert.ok(m.entities.get('enemy').health < hp, p.name);
+    assert.equal(m.entities.get('ally').health, 20, p.name);
+  }
 });

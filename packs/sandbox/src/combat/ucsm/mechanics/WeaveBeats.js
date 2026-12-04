@@ -87,6 +87,8 @@ function magnitudes(cue) {
       b.mark = 1.3;
       return true;
     case 'weave-burst':
+      // Frequent direct crossings get a local mesh response only.
+      if (cue.weaveEffect === 'kindle' || cue.weaveEffect === 'rime') return false;
       b.light = true;
       if (cue.weaveEffect === 'chain') {
         b.shake = c.chainShake;
