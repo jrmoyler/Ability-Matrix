@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/stellar-synthesis",
+  "name": "Stellar Synthesis",
+  "family": "convergence",
+  "element": "cosmic",
+  "ingredientExample": "time",
+  "pattern": "cosmic",
+  "anticipation": 0.52,
+  "damage": 0.72,
+  "detail": "Four stellar nodes hand off a captured element along a tilted orbit.",
+  "localShapes": [
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 0,
+      "r": 1.45
+    },
+    {
+      "kind": "disc",
+      "x": 2.25,
+      "z": 1.4,
+      "r": 1.1
+    },
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 3.1,
+      "r": 1.15
+    },
+    {
+      "kind": "disc",
+      "x": -2.25,
+      "z": 1.4,
+      "r": 1.1
+    }
+  ],
+  "range": 18,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "castAnim": "cast2",
+  "life": 2,
+  "radius": 3.8,
+  "maxIngredients": 3
+}

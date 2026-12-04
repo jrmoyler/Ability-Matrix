@@ -218,7 +218,13 @@ export class MechanicPresentation {
     const g = new Group();
     g.name = `mechanic:${kind}`;
     const frostWeave = data.uid === 'mechanics/weave/cryostasis-mesh';
-    if (data.family === 'stance' && ['anticipation', 'block', 'reversal', 'finisher'].includes(kind)) {
+    if (kind === 'sun-trail') {
+      const dx = data.end[0]-data.position[0], dz = data.end[2]-data.position[2];
+      const length = Math.hypot(dx,dz);
+      const trail = this.mesh('box','gold',g,dx/2,.12,dz/2,.055,.035,length);
+      trail.rotation.y = Math.atan2(dx,dz);
+      trail.castShadow = false;
+    } else if (data.family === 'stance' && ['anticipation', 'block', 'reversal', 'finisher'].includes(kind)) {
       const p = this.s.preset(data);
       g.userData.stancePhase = kind;
       g.userData.stanceRadius = data.visualRadius ?? p.finisherRadius;
@@ -409,6 +415,7 @@ export class MechanicPresentation {
       'anchor-break': 0.5,
       'anchor-expire': 0.45,
       'weave-burst': 0.6,
+      'sun-trail': 2.5,
       'terrain-pulse': 0.35
     };
     if (!(c.phase in durations)) return;
@@ -438,6 +445,7 @@ export class MechanicPresentation {
       if (!item) item = this.add(id, kind, data);
       item.data = data;
       if (kind === 'worldshape') item.g.position.fromArray(data.position);
+      if (kind === 'link' && data.fieldPoint) item.g.getObjectByName('weave-field-marker')?.position.fromArray(data.fieldPoint);
       return item;
     };
     for (const a of s.weave.anchors.values()) sync(a.id, 'anchor', a);
@@ -498,6 +506,10 @@ export class MechanicPresentation {
               (1 - scale) * 0.7 + (!this.reducedMotion ? 0.035 * Math.sin(age * 3 + n.userData.hinge) : 0);
         });
       if (i.kind === 'stance') {
+        if (i.data.facetStage) {
+          const blade = i.g.getObjectByName('insignia-crystal');
+          if (blade) blade.scale.y = 1.24 + .15 * i.data.facetStage;
+        }
         const charge = (i.data.bank ?? 0) / s.preset(i.data).bankCap;
         i.g.getObjectByName('bank-quarters')?.children.forEach((arc, index) => { arc.visible = charge >= (index + 1) / 4; });
       }

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/counter/stellar-return",
+  "family": "counter",
+  "name": "Stellar Return",
+  "element": "cosmic",
+  "range": 24,
+  "cost": 12,
+  "cooldown": 2.1,
+  "anticipation": 0.1,
+  "recovery": 0.65,
+  "castAnim": "cast1",
+  "perfect": 0.13,
+  "partial": 0.2,
+  "reduction": 0.5,
+  "damage": 0.5,
+  "detail": "Compress an incoming ranged hit into a star. The return banks up to 1.2 extra damage.",
+  "store": 0.7,
+  "rangedThreshold": 3
+}

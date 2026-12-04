@@ -31,7 +31,7 @@ test('each stance has element-specific finite geometry for anticipation, block, 
       assert.ok(shapes.length>=7,p.uid);
       signatures.push(JSON.stringify(shapes));
     }
-    assert.equal(new Set(signatures).size,6,phase);
+    assert.equal(new Set(signatures).size,1 + STANCE_VARIANTS.length,phase);
   }
   view.dispose();
 });

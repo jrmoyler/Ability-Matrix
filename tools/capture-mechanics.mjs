@@ -1,41 +1,63 @@
 // From the repository root after npm ci at root and in packs/sandbox:
 //   node tools/capture-mechanics.mjs [output-directory] [family-or-slug ...] [--crowd]
+// --dist serves the built sandbox (CAPTURE_DIST_DIR can override packs/sandbox/dist).
 // --crowd repeats each command with six rigged practice targets and an opposing
 // orbit, writing a separate -crowd image so the primary review stays intact.
 // Install Playwright and Chromium. PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE
 // optionally select a local installation. Keep one software renderer active.
-import { createServer } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
+import { createServer, preview } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { stageWeaveCrowd } from './weave-crowd-fixture.mjs';
 import { resolve, join } from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const args = process.argv.slice(2);
 const crowded = args.includes('--crowd');
-const [directory = 'evidence/mechanics/quality-review', ...filter] = args.filter((arg) => arg !== '--crowd');
-const moves = JSON.parse(readFileSync('presets/mechanics/catalog.json')).abilities
-  .filter((row) => !filter.length || filter.includes(row.family) || filter.includes(row.id));
-if (!moves.length) throw Error('No registered mechanic matched the filter');
+const dist = args.includes('--dist');
+const [directory = 'evidence/mechanics/quality-review', ...filter] = args.filter((arg) => !arg.startsWith('--'));
+const catalog = JSON.parse(readFileSync('presets/mechanics/catalog.json')).abilities;
+const moves = catalog.filter((row) => !filter.length || filter.includes(row.family) || filter.includes(row.id));
+const unknown = filter.filter((key) => !moves.some((row) => row.id === key || row.family === key));
+if (unknown.length || !moves.length) throw Error('Unknown mechanic or family: ' + unknown.join(', '));
 mkdirSync(directory, { recursive: true });
-const server = await createServer({
+// Family reviewers can use independent Vite workers without racing the dependency cache.
+const cacheDir = mkdtempSync(join(tmpdir(), 'matrix-mechanics-vite-'));
+const server = dist ? await preview({
+  root: resolve('packs/sandbox'), logLevel: 'error',
+  build: {outDir: process.env.CAPTURE_DIST_DIR || 'dist'},
+  preview: {host: '127.0.0.1', port: 0}
+}) : await createServer({
+  cacheDir,
+  plugins: [{
+    name: 'capture-shadow-budget',
+    transform(code, id) {
+      if (id.endsWith('/world/Environment.js')) return code.replace('mapSize.set(4096, 4096)', 'mapSize.set(512, 512)');
+    }
+  }],
   root: resolve('packs/sandbox'), logLevel: 'error',
   server: { host: '127.0.0.1', port: 0, hmr: false, watch: { ignored: ['**/*'] } }
 });
 let browser;
 try {
-  await server.listen();
+  if (!dist) await server.listen();
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
   const page = await browser.newPage({ viewport: { width: 832, height: 520 } });
+  if (dist) await applyCaptureShadowBudget(page);
+  // This fixture executes in the sandbox and uses its registered opponents and live combat manager.
+  await page.addInitScript({ content: 'window.stageWeaveCrowd = ' + stageWeaveCrowd.toString() });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto(server.resolvedUrls.local[0] + '?hud=0', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.matrix?.selectMechanic && window.app?.duel, null, { timeout: 180000 });
+  await page.waitForFunction(() => window.matrix?.selectMechanic && window.app?.duel, null, { timeout: 120000 });
   await page.evaluate(async (crowded) => {
     app.stop();
-    const { settings } = await import('/src/config/settings.js');
+    const { settings } = app._vendorHost;
     settings.camera.distance = crowded ? 10.5 : 8;
     settings.camera.zoomDamping = 1e-9;
     settings.dummies.enabled = crowded;
@@ -127,7 +149,10 @@ try {
   // Render the actual Web Audio graph offline. This verifies signal, headroom
   // and distinct material cues without enabling sound during visual capture.
   await page.evaluate(async (moves) => {
-    const { MechanicSound } = await import('/src/combat/ucsm/mechanics/MechanicSound.js');
+    const host = app.combat.mechanics;
+    host.setSound(true);
+    const MechanicSound = host.synth.constructor;
+    host.setSound(false);
     const phase = { weave: 'anchor', stance: 'finisher', counter: 'reversal', worldshape: 'worldshape', convergence: 'convergence' };
     const signatures = new Set();
     for (const move of moves) {
@@ -176,19 +201,20 @@ try {
           const [anchor] = m.anchors.values();
           const [x, , z] = anchor.position;
           const start = m.tick;
-          if (p.behavior === 'shatter') {
+          const staged = stageWeaveCrowd(p, uid, x, z);
+          if (!staged && p.behavior === 'shatter') {
             front.dummy.place(x + 0.4, z, 0);
             captureSteps(1);
             m.submit({ type: 'terrain-impact', ownerId: app.combat._dummyId(front.dummy), teamId: 'targets',
               abilityUid: 'practice/anchor-breaker', element: 'earth', position: [x, 0, z],
               shape: { kind: 'disc', x, z, r: 0.5 }, intensity: 2 });
-          } else {
+          } else if (!staged) {
             // Place a live opponent across the lane; swept intersection, chain,
             // quake and enclosed triangle resolution run through ordinary UCSM ticks.
             front.dummy.place(0, p.behavior === 'flood' ? -3.65 : -2.9, 0);
             adjacent.dummy.place(0.4, -1.5, 0);
           }
-          for (let i = 0; i < 45; i++) {
+          for (let i = 0; i < 60; i++) {
             captureSteps(1);
             const hit = m.recentEvents.some((e) => e.abilityUid === uid && e.type === 'hit' && e.tick >= start);
             const burst = [...h.presentation.items.values()].some((item) => item.kind === 'weave-burst' && item.data.weaveEffect === p.behavior);
@@ -206,7 +232,9 @@ try {
       if (family === 'convergence') {
         await page.evaluate(({ uid, element }) => {
           const manager = app.combat.manager;
-          const ingredient = { fire: 'water', frost: 'water', storm: 'water', water: 'fire', earth: 'frost', crystal: 'storm' }[element];
+          const preset = app.combat.mechanics.systems.preset({ uid, family: 'convergence' });
+          const ingredient = preset.ingredientExample ?? (element === 'storm' ? 'water' : undefined);
+          if (!ingredient) throw Error('Missing compatible ingredient example for ' + uid);
           manager.submit({ eventId: 'sample:' + uid, type: 'terrain-impact', ownerId: 'caster', teamId: 'player',
             abilityUid: 'practice/ingredient', element: ingredient, position: [1, 0, -3], shape: { kind: 'disc', x: 1, z: -3, r: 1 } });
           captureSteps(2);
@@ -241,8 +269,13 @@ try {
       } else {
         await frame(id, family);
       }
+      if (family === 'worldshape' && !crowded) {
+        // A delayed view exposes revolving light, moving air and formation-specific motion.
+        await page.evaluate(() => captureSteps(33));
+        await frame(id, family, 'sustained');
+      }
       if (family === 'counter' || family === 'stance') {
-        await page.evaluate(({ family, crowded }) => {
+        await page.evaluate(({ uid, family, crowded }) => {
           const s = app.combat.mechanics.systems, m = s.m;
           // In the crowd the counter returns to a rendered, registered arena opponent.
           // Solo captures seed a practice owner at a matched point.
@@ -255,18 +288,23 @@ try {
           }
           const held = s.stance.active.get('caster'), preset = held && s.preset(held);
           if (family === 'stance') m.entities.get('caster').shields = 50;
+          const slug = uid.split('/').at(-1);
+          const threat = slug === 'vacuum-riposte' ? 'melee' : slug === 'stellar-return' ? 'projectile' : 'pulse';
+          // Keep the root bed alive during the bank readout. A fire drill
+          // triggers its burn reaction and can interrupt the practice actor.
+          const element = slug === 'antivenom-paradox' ? 'poison' : slug === 'the-elderwild-avatar' ? 'nature' : 'fire';
           const count = family === 'stance' ? 3 : 1;
           for (let i = 0; i < count; i++) {
             m.submit({ type: 'hit', ownerId: attacker, teamId: 'targets', targetIds: ['caster'],
               damage: preset ? Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02) : 0.4,
-              abilityUid: 'practice/strike', element: 'fire' });
+              abilityUid: 'practice/strike', element, tags: [threat], sourcePosition: m.entities.get(attacker).position });
             captureSteps(3);
           }
           if (held) {
             captureSteps(40);
             if (held.bank < preset.bankCap - 0.001) throw Error('Incomplete stance bank ' + held.bank);
           }
-        }, { family, crowded });
+        }, { uid, family, crowded });
         if (family === 'stance') {
           await frame(id, 'stance', 'charged');
           await page.evaluate((uid) => { matrix.selectMechanic(uid); captureSteps(6); }, uid);
@@ -290,20 +328,35 @@ try {
   if (!await selector.count()) {
     throw Error('Missing mobile family picker: ' + await page.locator('.mechanic-controls').innerHTML());
   }
-  for (const [family, count] of Object.entries({ weave: 7, stance: 6, counter: 6, worldshape: 6, convergence: 6 })) {
+  const counts = new Map();
+  for (const {family} of catalog) counts.set(family, (counts.get(family) ?? 0) + 1);
+  for (const [family, count] of counts) {
     await selector.selectOption(family);
     const sections = page.locator('.mechanic-controls fieldset:visible');
-    if (await sections.count() !== 1 || await sections.locator('button').count() !== count)
-      throw Error('Wrong visible moves for ' + family);
+    const visible = await sections.count(), buttons = await sections.locator('button').count();
+    if (visible !== 1 || buttons !== count)
+      throw Error(`Family ${family} rendered ${visible} sections and ${buttons} buttons; expected one section and ${count} buttons.`);
+    // The expanded lists exceed the phone-height panel. Check that normal
+    // scrolling exposes the first and final controls to an actual tap.
+    const choices = sections.locator('button');
+    for (const button of [choices.first(), choices.last()]) {
+      await button.scrollIntoViewIfNeeded();
+      const tappable = await button.evaluate((element) => {
+        const r = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      });
+      if (!tappable) throw Error('Mechanic control is occluded: ' + await button.textContent());
+    }
     const bounds = await page.locator('.mechanic-controls').boundingBox();
     if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > 391 || bounds.y + bounds.height > 845)
       throw Error('Mobile controls outside viewport: ' + JSON.stringify(bounds));
   }
   await selector.selectOption('');
   await page.locator('.mechanic-controls summary').click();
-  console.log('390x844: all 31 move buttons reachable through the five family filters.');
+  console.log(`390x844: all ${catalog.length} move buttons reachable through the ${counts.size} family filters.`);
   if (errors.length) throw Error(errors.join('\n'));
 } finally {
   await browser?.close();
-  await server.close();
+  await (dist ? new Promise((resolve) => server.httpServer.close(resolve)) : server.close());
+  rmSync(cacheDir, { recursive: true, force: true });
 }

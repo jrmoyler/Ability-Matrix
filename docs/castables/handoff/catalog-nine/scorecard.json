@@ -2112,72 +2112,6 @@
     "sha256": "c0206b1dc7141f984c23bca9c83e0b865d51968b2f45ed4b34070e09c765d874"
   },
   {
-    "uid": "linear/beam",
-    "label": "Nova Beam",
-    "pack": "linear",
-    "kind": "ability",
-    "score": 9.1,
-    "note": "The small charge in the fighter’s palm opens into a luminous helix. Its individual turns can be followed inside the pressure shell and through the narrowing tail.",
-    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
-    "row": 4,
-    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
-  },
-  {
-    "uid": "linear/glacier",
-    "label": "Glacial Crown",
-    "pack": "linear",
-    "kind": "ability",
-    "score": 9.4,
-    "note": "A pale front runs around the target before spear-like crystals grow along its circumference. The lower center stays open between the tallest points, framing the fallen bodies.",
-    "evidence": "docs/castables/handoff/standard-review/linear-02.jpg",
-    "row": 1,
-    "sha256": "1bfe3ab9849011a23e0d598b8dcd3ac715e3bff5e117123203bf4eb2d1f895a3"
-  },
-  {
-    "uid": "linear/ice",
-    "label": "Frost Lance",
-    "pack": "linear",
-    "kind": "ability",
-    "score": 9.3,
-    "note": "Separate refracting spikes rise in succession along the lane. The highest cluster is at the far end, and the chipped base stays readable against the floor.",
-    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
-    "row": 1,
-    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
-  },
-  {
-    "uid": "linear/meteor",
-    "label": "Cinder Fall",
-    "pack": "linear",
-    "kind": "ability",
-    "score": 9.3,
-    "note": "The flaming rock retains a dark, broken core in flight. A shallow copper pressure front opens over it at impact, and the branching fissures outlast the glow.",
-    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
-    "row": 3,
-    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
-  },
-  {
-    "uid": "linear/snare",
-    "label": "Voltaic Snare",
-    "pack": "linear",
-    "kind": "ability",
-    "score": 9.3,
-    "note": "Purple braided arcs repeatedly gather over the same point. The inscribed floor circle and its bright rim stay visible behind the fallen targets.",
-    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
-    "row": 5,
-    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
-  },
-  {
-    "uid": "linear/thunder",
-    "label": "Storm Lance",
-    "pack": "linear",
-    "kind": "ability",
-    "score": 9.0,
-    "note": "A bright ionized rim frames the first strike and contracts into a blue knot over the target. The brief fade leaves little trace by the final sample.",
-    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
-    "row": 2,
-    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
-  },
-  {
     "uid": "linear-ext/aether",
     "label": "Tidewrought Ring",
     "pack": "linear-ext",
@@ -2398,6 +2332,72 @@
     "sha256": "1d9a273271d9b04449390eb831de7d879551a81ec6329893f40503e4936cc92d"
   },
   {
+    "uid": "linear/beam",
+    "label": "Nova Beam",
+    "pack": "linear",
+    "kind": "ability",
+    "score": 9.1,
+    "note": "The small charge in the fighter’s palm opens into a luminous helix. Its individual turns can be followed inside the pressure shell and through the narrowing tail.",
+    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
+    "row": 4,
+    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
+  },
+  {
+    "uid": "linear/glacier",
+    "label": "Glacial Crown",
+    "pack": "linear",
+    "kind": "ability",
+    "score": 9.4,
+    "note": "A pale front runs around the target before spear-like crystals grow along its circumference. The lower center stays open between the tallest points, framing the fallen bodies.",
+    "evidence": "docs/castables/handoff/standard-review/linear-02.jpg",
+    "row": 1,
+    "sha256": "1bfe3ab9849011a23e0d598b8dcd3ac715e3bff5e117123203bf4eb2d1f895a3"
+  },
+  {
+    "uid": "linear/ice",
+    "label": "Frost Lance",
+    "pack": "linear",
+    "kind": "ability",
+    "score": 9.3,
+    "note": "Separate refracting spikes rise in succession along the lane. The highest cluster is at the far end, and the chipped base stays readable against the floor.",
+    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
+    "row": 1,
+    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
+  },
+  {
+    "uid": "linear/meteor",
+    "label": "Cinder Fall",
+    "pack": "linear",
+    "kind": "ability",
+    "score": 9.3,
+    "note": "The flaming rock retains a dark, broken core in flight. A shallow copper pressure front opens over it at impact, and the branching fissures outlast the glow.",
+    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
+    "row": 3,
+    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
+  },
+  {
+    "uid": "linear/snare",
+    "label": "Voltaic Snare",
+    "pack": "linear",
+    "kind": "ability",
+    "score": 9.3,
+    "note": "Purple braided arcs repeatedly gather over the same point. The inscribed floor circle and its bright rim stay visible behind the fallen targets.",
+    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
+    "row": 5,
+    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
+  },
+  {
+    "uid": "linear/thunder",
+    "label": "Storm Lance",
+    "pack": "linear",
+    "kind": "ability",
+    "score": 9.0,
+    "note": "A bright ionized rim frames the first strike and contracts into a blue knot over the target. The brief fade leaves little trace by the final sample.",
+    "evidence": "docs/castables/handoff/standard-review/linear-01.jpg",
+    "row": 2,
+    "sha256": "4cc724e53b3c3dd0484e087a8b1cd89116947a994d1968ac4000e378a0ef8516"
+  },
+  {
     "uid": "matrix-expansion/absolute-zero-thread",
     "label": "Absolute Zero Thread",
     "pack": "matrix-expansion",
@@ -2409,6 +2409,17 @@
     "sha256": "f16f61c3d9a288c9d4289183c4d0ab308bcabd1f69c27ee12e5c6f6c38437071"
   },
   {
+    "uid": "matrix-expansion/absolution",
+    "label": "Absolution",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.3,
+    "note": "The bronze chalice has luminous gold handles, etched bands and a curling white plume that changes silhouette above the flower-shaped sanctuary.",
+    "evidence": "docs/castables/handoff/standard-review/new-absolution.jpg",
+    "row": 1,
+    "sha256": "66a6cb113b6334e95b830a0de0ed7d5fa6e673e360c8fd80de52f25d77d36c84"
+  },
+  {
     "uid": "matrix-expansion/adaptive-fabricator",
     "label": "Adaptive Fabricator",
     "pack": "matrix-expansion",
@@ -2418,6 +2429,17 @@
     "evidence": "docs/castables/handoff/standard-review/matrix-expansion-05.jpg",
     "row": 3,
     "sha256": "1d363d769b90d9b5bfb9d2c0b9bb8caa134b6a5487a906426f1ded8aea5e0e20"
+  },
+  {
+    "uid": "matrix-expansion/antiphase",
+    "label": "Antiphase",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.0,
+    "note": "Two ribbed jade forks frame an opposing pair of pale waves. The waveform traced on the ground follows the vibrating tines.",
+    "evidence": "docs/castables/handoff/standard-review/new-antiphase.jpg",
+    "row": 1,
+    "sha256": "ab3fc89175d4a1b1a91f76f2c5cec25cba66d4f921e6b6fb98d87faf65995ed3"
   },
   {
     "uid": "matrix-expansion/ashen-doppelganger",
@@ -2484,6 +2506,28 @@
     "evidence": "docs/castables/handoff/standard-review/matrix-expansion-09.jpg",
     "row": 2,
     "sha256": "e5394e1a451b9fe812a39812e81ef2fc943b88522b36fe989c0c2d05b54eaa3c"
+  },
+  {
+    "uid": "matrix-expansion/daybreak-exposure",
+    "label": "Daybreak Exposure",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.2,
+    "note": "A dark opening becomes visible between the two ranks of gold rays as six shutters turn. The small light at its center holds focus as the surrounding sundial fades.",
+    "evidence": "docs/castables/handoff/standard-review/new-daybreakExposure.jpg",
+    "row": 1,
+    "sha256": "0b2fc4e2ae6d23c986fda942d4223986ad674f2438abf6f0b56364c97187327f"
+  },
+  {
+    "uid": "matrix-expansion/diamond-remembrance",
+    "label": "Diamond Remembrance",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.2,
+    "note": "Blue striations separate the orbiting facets from the hovering pale crystal. The footprint echoes the triangular facets as they open and draw inward.",
+    "evidence": "docs/castables/handoff/standard-review/new-diamondRemembrance.jpg",
+    "row": 1,
+    "sha256": "de93c9e0d918f151b94a5df3d33233867457ea44dcd9a995ebaad5204c72213d"
   },
   {
     "uid": "matrix-expansion/equivalence-engine",
@@ -2607,6 +2651,39 @@
     "sha256": "e5394e1a451b9fe812a39812e81ef2fc943b88522b36fe989c0c2d05b54eaa3c"
   },
   {
+    "uid": "matrix-expansion/inertia-verdict",
+    "label": "Inertia Verdict",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.0,
+    "note": "Paired rows of bronze jaws close at different angles over exposed crossbars. The dark forward rails and floor chevrons keep the axis readable between the teeth.",
+    "evidence": "docs/castables/handoff/standard-review/new-inertiaVerdict.jpg",
+    "row": 1,
+    "sha256": "e76a0e7a173aaab566c8c171728930650546b3a73c717542f0b8d4cce4a99940"
+  },
+  {
+    "uid": "matrix-expansion/lagrange-trap",
+    "label": "Lagrange Trap",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.1,
+    "note": "The dark and violet gyroscope rotates around a distinct central mass, with three pale satellites exchanging height above crossed orbital traces.",
+    "evidence": "docs/castables/handoff/standard-review/new-lagrangeTrap.jpg",
+    "row": 1,
+    "sha256": "f94f7d37eb9d7a3049dc33e57ce8295c661220289213d7e32a87fa5585e959e4"
+  },
+  {
+    "uid": "matrix-expansion/lithic-momentum",
+    "label": "Lithic Momentum",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.1,
+    "note": "The wheel approaches edge-on above paired tread marks, slews broadside to reveal a layered axle and broken basalt plates, then settles into its track.",
+    "evidence": "docs/castables/handoff/standard-review/new-lithicMomentum.jpg",
+    "row": 1,
+    "sha256": "d21956ef4a5d24e4e10ad717b38b53a190f47301d42435b08466c46e20492bb6"
+  },
+  {
     "uid": "matrix-expansion/martyrs-accord",
     "label": "Martyr's Accord",
     "pack": "matrix-expansion",
@@ -2671,6 +2748,17 @@
     "evidence": "docs/castables/handoff/standard-review/matrix-expansion-02.jpg",
     "row": 4,
     "sha256": "ba3de30234dcd187b0fcc9a62c1fab36996eb1263f6f2fb47682a3b9b1c4ee3a"
+  },
+  {
+    "uid": "matrix-expansion/paradox-audience",
+    "label": "Paradox Audience",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.2,
+    "note": "The three crowned witnesses turn between frontal and profile views. Angled brows, projecting nose bridges and thin eye slits remain visible over three linked marks.",
+    "evidence": "docs/castables/handoff/standard-review/new-paradoxAudience.jpg",
+    "row": 1,
+    "sha256": "17c729dfdbfc12b6bd60ca4f79cd7e8907ce5284e01f62d1ae0f47286ad320da"
   },
   {
     "uid": "matrix-expansion/photon-doppel",
@@ -2770,6 +2858,17 @@
     "evidence": "docs/castables/handoff/standard-review/matrix-expansion-07.jpg",
     "row": 1,
     "sha256": "ccf2715f1ec92e9946ea00e4e4ad9342345e8893c21397f4fd756cdd17ced4ff"
+  },
+  {
+    "uid": "matrix-expansion/spatial-excision",
+    "label": "Spatial Excision",
+    "pack": "matrix-expansion",
+    "kind": "ability",
+    "score": 9.0,
+    "note": "A pair of dark torn panels opens around two wavering lilac edges. Loose splinters change height on both sides of the narrow floor seam.",
+    "evidence": "docs/castables/handoff/standard-review/new-spatialExcision.jpg",
+    "row": 1,
+    "sha256": "32973d001ef8141113b79571a263cce79ee585cc8257d9c8cc9779e40fd02b29"
   },
   {
     "uid": "matrix-expansion/spellwrights-gambit",
@@ -3079,6 +3178,16 @@
     "sha256": "7fc858b79d567707c1565caf158f43a026e19d4524a5a276c2eaf3e1207b1837"
   },
   {
+    "uid": "mechanics/convergence/atmospheric-ascension",
+    "label": "Atmospheric Ascension",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Three mint updrafts diminish along the cast direction. The curling blades leave the blue contact pools visible between the caster and the downwind targets.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/atmospheric-ascension.jpg",
+    "sha256": "678fafafec6a6a8dbafae91eea449419ee4e8086c1afe631114d5612a0762149"
+  },
+  {
     "uid": "mechanics/convergence/elemental-lithification",
     "label": "Elemental Lithification",
     "pack": "mechanics",
@@ -3089,6 +3198,16 @@
     "sha256": "9408713b52df5a2e0bd22f8c9abc4e264cb5816e9d6cad311e23bfbfd1208bae"
   },
   {
+    "uid": "mechanics/convergence/harmonic-amplification",
+    "label": "Harmonic Amplification",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.0,
+    "note": "Two steel hammer heads mark the fork above its bronze resonator. The side view separates the two tine lanes and shows the gap that enemies can stand in.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/harmonic-amplification.jpg",
+    "sha256": "8b97e78b0fee501705334af5511153f7da2a3bac5c9a72261ce2d59d2263a241"
+  },
+  {
     "uid": "mechanics/convergence/hydrodynamic-synthesis",
     "label": "Hydrodynamic Synthesis",
     "pack": "mechanics",
@@ -3097,6 +3216,26 @@
     "note": "A high rear crest overtakes the lower leading current. Pale foam makes the direction clear in the wide shot.",
     "evidence": "docs/castables/handoff/mechanics-review/hydrodynamic-synthesis.jpg",
     "sha256": "a497d52150a897143dbfb664adc0882a09a627925ff02c8ba29955469d5eeed7"
+  },
+  {
+    "uid": "mechanics/convergence/mutagenic-confluence",
+    "label": "Mutagenic Confluence",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Purple seed cases stand between the green ribs of three unequal pods. The lower rupture fields stay visible around their bases as the response reaches the outer colonies.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/mutagenic-confluence.jpg",
+    "sha256": "07b60acbd7dc38e82078688b21d4498cb2ec08857c36c54dbf85cb7ec4fcbd4e"
+  },
+  {
+    "uid": "mechanics/convergence/photonic-transmutation",
+    "label": "Photonic Transmutation",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Three blue lenses stand on bronze carriages along a single sightline. The side view exposes the narrow beam and the open space on either side of it.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/photonic-transmutation.jpg",
+    "sha256": "5f4fa219daa8846369d3231e51aba9603121289e17df82528197b88091937ed4"
   },
   {
     "uid": "mechanics/convergence/prismatic-multiplication",
@@ -3119,6 +3258,26 @@
     "sha256": "14f99cabbf3b880f3069d7add845f79235dd36e1a8d06700a13acfdd04005175"
   },
   {
+    "uid": "mechanics/convergence/sacred-concordance",
+    "label": "Sacred Concordance",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Four feet carry two open gold arches over the ward. Its suspended violet votive, segmented perimeter and unobstructed center distinguish the sheltered area.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/sacred-concordance.jpg",
+    "sha256": "7fad7b8b949a37f526c658060457fd9ed19a9ae27641d87df793de074b09dd27"
+  },
+  {
+    "uid": "mechanics/convergence/stellar-synthesis",
+    "label": "Stellar Synthesis",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Four armillaries rise over separate orange pools. The pale moons separate from the amber cores while the orbital frames leave room to see nearby targets.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/stellar-synthesis.jpg",
+    "sha256": "773bb67db65873d8e237cb2e1c2adedb39c79377e2261204d1ccd5f2df5a2f11"
+  },
+  {
     "uid": "mechanics/convergence/storm-catalyst",
     "label": "Storm Catalyst",
     "pack": "mechanics",
@@ -3129,6 +3288,26 @@
     "sha256": "0796f493b6b0cfa114f12d35efbc76ed5d3c1a12ca5da9bce9a738d00474aee1"
   },
   {
+    "uid": "mechanics/convergence/symbiotic-bloom",
+    "label": "Symbiotic Bloom",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Three coral flowers open over separate pollen circles. Gold kernels lift inside the cups while the green inherited field spreads beneath them.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/symbiotic-bloom.jpg",
+    "sha256": "53a2095788e40c55d5ffaec0b49c58cf6cb334fa1bdf53eb2f66ace20fd0c1d8"
+  },
+  {
+    "uid": "mechanics/counter/antivenom-paradox",
+    "label": "Antivenom Paradox",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Four violet fangs curl around bright toxin channels. Hanging droplets bridge the gaps above the mottled ground mark, and the returning green line points to the captured dose.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/antivenom-paradox.jpg",
+    "sha256": "a6d7bcf924d77a6e0fa913777d6077b038362f303257a2027dbe7edb5d9051e3"
+  },
+  {
     "uid": "mechanics/counter/backdraft-reprisal",
     "label": "Backdraft Reprisal",
     "pack": "mechanics",
@@ -3137,6 +3316,36 @@
     "note": "The compact fire guard unwinds toward the attacker. A bright returning crest makes the endpoint readable across the crowd.",
     "evidence": "docs/castables/handoff/mechanics-review/backdraft-reprisal.jpg",
     "sha256": "9fe706b5a8293e59949e064aa1b0bcd46aa73d09af3123dfd7f8c857ba1e8e31"
+  },
+  {
+    "uid": "mechanics/counter/briar-retribution",
+    "label": "Briar Retribution",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.0,
+    "note": "Green hooks interlock above the guard. Pale branching veins and the two woody stems keep the enlarged thicket readable against the green contact patch.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/briar-retribution.jpg",
+    "sha256": "68345ef01dea1f9fa0f07667c2228366a260deb5d3a08524123f8bcb7bb91966"
+  },
+  {
+    "uid": "mechanics/counter/dissonance-break",
+    "label": "Dissonance Break",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.0,
+    "note": "Bright fork tines split against burgundy metal. The outgoing pink pulse terminates in a staggered bank of forks over the struck opponent, leaving the nearby fighters clear.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/dissonance-break.jpg",
+    "sha256": "3e63f2307d98d76216f55f4a1d261d6142e5ce864ebcf174afb15c955bc7a3e0"
+  },
+  {
+    "uid": "mechanics/counter/divine-intercession",
+    "label": "Divine Intercession",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.4,
+    "note": "The paired gold wings rise from an open ward. Each feather retains a central shaft and stepped barbs as the wings spread around the target and the return line fades.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/divine-intercession.jpg",
+    "sha256": "f56aee7a6bffc2b03f23f809d3aaa3d7d129c9bd0d0fcf72ec8fa976c36e7c42"
   },
   {
     "uid": "mechanics/counter/facet-reprisal",
@@ -3169,6 +3378,16 @@
     "sha256": "db938d288d391aee3d4ac236cb1adcc4f90e804b01c7f656b512a62e9e5993c9"
   },
   {
+    "uid": "mechanics/counter/flashpoint-riposte",
+    "label": "Flashpoint Riposte",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "A recessed dark lens sits between eight bevelled gold rays. The crowd view preserves the aperture and separates the sharp light trail from the circular mark at contact.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/flashpoint-riposte.jpg",
+    "sha256": "1c8e1c50da43acd72b4b38621c66bfbee49037fd1da416cb6448b4e283c9d6e9"
+  },
+  {
     "uid": "mechanics/counter/shatterpoint-reversal",
     "label": "Shatterpoint Reversal",
     "pack": "mechanics",
@@ -3179,6 +3398,16 @@
     "sha256": "48830845ef1739faea352718ea9ac8230d73687d23faac572a6ffad7c400fa0f"
   },
   {
+    "uid": "mechanics/counter/stellar-return",
+    "label": "Stellar Return",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Pink orbit lines carry the faceted star between dark violet comet tips. The angled tail and offset satellites remain identifiable beyond the attacker in the crowded aftershock.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/stellar-return.jpg",
+    "sha256": "8695cbc6ea4e4aa5e7656a3633ecae55b492d5e5907f6d1ae9986123c2cf65e7"
+  },
+  {
     "uid": "mechanics/counter/undertow-reversal",
     "label": "Undertow Reversal",
     "pack": "mechanics",
@@ -3187,6 +3416,16 @@
     "note": "From behind the caster, the return terminates in a tilted breaker with a foam rim and translucent face.",
     "evidence": "docs/castables/handoff/mechanics-review/undertow-reversal.jpg",
     "sha256": "940feb704a7da3a1697e664899e23b0bfb7832f4ca8b501089d753ddd5ead779"
+  },
+  {
+    "uid": "mechanics/counter/vacuum-riposte",
+    "label": "Vacuum Riposte",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Five curved pressure blades open around a clear centre. The pale inlays stay visible on the opposite shoulder, where the teal trail ends at the attacker’s feet.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/vacuum-riposte.jpg",
+    "sha256": "f70f48771f21fd4a84dd519c75180876910537aa67950b9d361ef9c576cbb4e8"
   },
   {
     "uid": "mechanics/stance/aegis-exemplar",
@@ -3209,6 +3448,16 @@
     "sha256": "01dc0458f72a3d800d5df3bab1d98daa2142929cb060694b09f9d9fc4d91e3a3"
   },
   {
+    "uid": "mechanics/stance/diamond-sovereign",
+    "label": "Diamond Sovereign",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Blue-violet facets flank the caster and lengthen on block. Six paired crystal blades open above a lavender disc, leaving the caster and nearby knocked-down targets visible.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/diamond-sovereign.jpg",
+    "sha256": "37fd913c32702b1657def2f4aef2c30a22cd760cf4e4e09d1d94794716a138de"
+  },
+  {
     "uid": "mechanics/stance/leviathans-mantle",
     "label": "Leviathan's Mantle",
     "pack": "mechanics",
@@ -3217,6 +3466,56 @@
     "note": "Four breakers with pale tips separate as the bank opens, while darker water preserves the curls in the wide frame.",
     "evidence": "docs/castables/handoff/mechanics-review/leviathans-mantle.jpg",
     "sha256": "5ab61835ff9229dbde635895826c80e3529d251c13f70ebc938cdb16dccf93be"
+  },
+  {
+    "uid": "mechanics/stance/maestro-of-ruin",
+    "label": "Maestro of Ruin",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Two graduated ranks of violet pipes bracket the shoulders. Paired tuning forks rise from five positions around the finisher, with the floor ripples visible between them.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/maestro-of-ruin.jpg",
+    "sha256": "d4b2f58acff741be9f021338ccf58c551a49897b5ea5c678ac40d788765c7bcb"
+  },
+  {
+    "uid": "mechanics/stance/seraphic-judgment",
+    "label": "Seraphic Judgment",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Overlapping feathers and a narrow halo remain distinct over the shoulders after the shading pass. Four fans open at the rim and leave the center clear on release.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/seraphic-judgment.jpg",
+    "sha256": "56e14625cf6d30de8e000a521aa280fad8de7194e576395e34509a8c4f36d777"
+  },
+  {
+    "uid": "mechanics/stance/skybreaker-form",
+    "label": "Skybreaker Form",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Swept teal vanes give the shoulders a horizontal span. Four curved banks of vanes twist into a pale cyclone around the open center, and the struck front target lifts inside its rim.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/skybreaker-form.jpg",
+    "sha256": "87c8a864e8cb4fd54c277a05d99ca480b4d7b494dcb37578d0e07fa6b59b3dab"
+  },
+  {
+    "uid": "mechanics/stance/solar-ascendant",
+    "label": "Solar Ascendant",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "A thin solar disc rises behind a fan of gold blades. Seven sweeping sabres describe the release over a branching gold field, with open gaps around the caster.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/solar-ascendant.jpg",
+    "sha256": "961bc2fb81392767ab2448e3abaea318f08241a668f5b71d68439413bf4824f1"
+  },
+  {
+    "uid": "mechanics/stance/the-elderwild-avatar",
+    "label": "The Elderwild Avatar",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The worn branches open above the shoulders. Forked trunks rise out of the cracked green bed at release, and raised veins separate the leaves from the dark bark.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/the-elderwild-avatar.jpg",
+    "sha256": "8a8c52a0540fdf1bf09ba989611db28466d61415e69adb831d6fc45e12e26dc7"
   },
   {
     "uid": "mechanics/stance/the-pale-monarch",
@@ -3249,6 +3548,26 @@
     "sha256": "ed6788859645ab6e362efc4ec4ed2c18881e90cf95135d6b49d4094a394f0434"
   },
   {
+    "uid": "mechanics/stance/venom-regent",
+    "label": "Venom Regent",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Emerald glands frame the dark jaws. On release the recurved ivory fangs turn inward above a violet disc, giving the teeth a clear silhouette against the bodies in the ring.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/venom-regent.jpg",
+    "sha256": "2f59f247c04a029ff7a38e5bcd85062c6783a3f00a639eee94cab62ab117eee4"
+  },
+  {
+    "uid": "mechanics/weave/constellation-engine",
+    "label": "Constellation Engine",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Tilted brass orreries and suspended stars distinguish the anchors. The crowd view clearly separates the vertical violet strike at the triangle center from the three perimeter stars.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/constellation-engine.jpg",
+    "sha256": "3cee1c34aacd97777beafbdb2c03e36d2fd2a0170dc1dec1e32e4b5038af3e4a"
+  },
+  {
     "uid": "mechanics/weave/cryostasis-mesh",
     "label": "Cryostasis Mesh",
     "pack": "mechanics",
@@ -3257,6 +3576,26 @@
     "note": "The dark gaps between the ice forks preserve each anchor silhouette. The chill response reads more subtly at the wider distance.",
     "evidence": "docs/castables/handoff/mechanics-review/cryostasis-mesh.jpg",
     "sha256": "d195165cc251edc0638205f6bf95d1a38173e68e53642c6a0d8c7d4ffa10e2d5"
+  },
+  {
+    "uid": "mechanics/weave/harmonic-interference",
+    "label": "Harmonic Interference",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Blue-steel tuning forks, brass channels and suspended strikers read from the first placement. In the six-target scene a pale standing wave links the forks and three bright junction rings mark the closed resonance.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/harmonic-interference.jpg",
+    "sha256": "7b4cc529af7d7f624a770d8d214385b48bfee381a846867ced278b6e25c8eac5"
+  },
+  {
+    "uid": "mechanics/weave/helios-array",
+    "label": "Helios Array",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Gold mirror petals cup a white sun in each collector. From the wide camera, three amber rays converge at the occupied crossing, visibly distinct from the outline of the triangle.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/helios-array.jpg",
+    "sha256": "7806e706c3b2877bca70ef4c4fb9fd3b6ae98fdb1c4ae8150ecd2cc31c54c2c4"
   },
   {
     "uid": "mechanics/weave/hydrostatic-labyrinth",
@@ -3289,6 +3628,16 @@
     "sha256": "b967fec50127a23a1140677890981d6744194e81aca66d64f454e2816a249398"
   },
   {
+    "uid": "mechanics/weave/lagrangian-architecture",
+    "label": "Lagrangian Architecture",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Opposed blue yokes frame black and white masses. The wide contact view shows a blue-white diversion arc on the protected span, visually distinct from the thin orbit paths.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/lagrangian-architecture.jpg",
+    "sha256": "0216205a95069c3f9b1dfb4786b1d3554a83198308ea6200a85584526fd4fd1f"
+  },
+  {
     "uid": "mechanics/weave/neural-thunder-grid",
     "label": "Neural Thunder Grid",
     "pack": "mechanics",
@@ -3297,6 +3646,26 @@
     "note": "Coils stand apart from their dark mounts. A separate bright chain marks which opponents the linked terminals reached.",
     "evidence": "docs/castables/handoff/mechanics-review/neural-thunder-grid.jpg",
     "sha256": "702852e9b7578a2b9addfe33703dc50365e500176320897b56048c9f05e40a13"
+  },
+  {
+    "uid": "mechanics/weave/penumbra-web",
+    "label": "Penumbra Web",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Open crescent blades frame the landing points. The crowd contact frame shows a violet streak joining the former position to the occupied far gate, with the third gate readable behind them.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/penumbra-web.jpg",
+    "sha256": "d25e68d0755408ca173cc34dabb0e6084ce9e9e3500a571b0fdc57c18026ea74"
+  },
+  {
+    "uid": "mechanics/weave/plague-circuit",
+    "label": "Plague Circuit",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The three exposed yellow-green glass vessels keep their silhouettes against the crowd. Separate yellow packets travel along the conduits and the contaminated crossing flashes the same color as the liquid.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/plague-circuit.jpg",
+    "sha256": "336a2552b2bb4745b7048dc53f7dac57c3ca410e074a5408540b03764816db61"
   },
   {
     "uid": "mechanics/weave/prismatic-cathedral",
@@ -3309,6 +3678,16 @@
     "sha256": "580cc620dc6de6f68ddb269cacaf081b8ee8bbf91791ff475b29f6cc9ed2bcdd"
   },
   {
+    "uid": "mechanics/weave/sanctum-concord",
+    "label": "Sanctum Concord",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Winged ivory shrines frame the lane with gold halos. On hostile contact the crossing flashes gold around the protected character while opponents outside the consecrated path stay readable.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/sanctum-concord.jpg",
+    "sha256": "b3006395cc5ef269ed4e5eb8de81a3005a31a9612a225b8ab27a6b011dfd1910"
+  },
+  {
     "uid": "mechanics/weave/tectonic-triangulation",
     "label": "Tectonic Triangulation",
     "pack": "mechanics",
@@ -3317,6 +3696,46 @@
     "note": "The staggered strata retain depth in the reverse view, and a localized ground break marks contact along the network.",
     "evidence": "docs/castables/handoff/mechanics-review/tectonic-triangulation.jpg",
     "sha256": "9a98fcc105a11e514bed8220cd957caabd0aa97d34d9159c68624c55023f6584"
+  },
+  {
+    "uid": "mechanics/weave/worldroot-network",
+    "label": "Worldroot Network",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Folded foliage and branching trunks distinguish individual trees at crowd distance. Dark green conduits stay close to the ground and a green root spiral wraps the opponent where it crosses the linked roots.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/worldroot-network.jpg",
+    "sha256": "b1af0e1ae465ab12064b5f3e5391f53c55efc82d9937589c91631f5f733f28a9"
+  },
+  {
+    "uid": "mechanics/worldshape/blight-territory",
+    "label": "Blight Territory",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Two colonies show plum and ochre caps at staggered heights. Smaller spore bodies mark the center before the yellow and magenta bloom spreads between the colonies.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/blight-territory.jpg",
+    "sha256": "f66ebf0a6b152ceac44163c9eec8437dcceb27b1b3e83a51be5b7b0b6ff26e93"
+  },
+  {
+    "uid": "mechanics/worldshape/celestial-fracture",
+    "label": "Celestial Fracture",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Pale mineral faces and tilted brass orbits outline two broken meteor cores. A jagged violet seam runs between them and stays visible in the gaps between the six opponents.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/celestial-fracture.jpg",
+    "sha256": "311fbd672700b514d4495147e5d4ec34020e2a673879c4e585c21059088a61cc"
+  },
+  {
+    "uid": "mechanics/worldshape/consecrated-ground",
+    "label": "Consecrated Ground",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.0,
+    "note": "Ivory lancet frames enclose differently tinted panels above shallow basins. The white pulse crosses the quatrefoil floor lines and leaves the open center easy to navigate.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/consecrated-ground.jpg",
+    "sha256": "f3dc883a17a72095ab4c9435262c1c6d540723c5ce848e1f11b62e3a7910cd74"
   },
   {
     "uid": "mechanics/worldshape/continental-uprising",
@@ -3337,6 +3756,46 @@
     "note": "Overlapping ice plates distinguish the ridge crests from the low ramp, though the smaller fragments merge in the wide view.",
     "evidence": "docs/castables/handoff/mechanics-review/glaciers-dominion.jpg",
     "sha256": "852f473dd811408f45fc5866075ec1785698f17911195776dcc2d08dae81f42d"
+  },
+  {
+    "uid": "mechanics/worldshape/jetstream-province",
+    "label": "Jetstream Province",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The intake narrows while the taller exhaust opens outward. Moving cyan stream markers run up the stepped metal deck between them. The far rim and the caster’s feet remain visible.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/jetstream-province.jpg",
+    "sha256": "b2fe3f616acfa9decfbcea6a4550b5992d1d9aadb36d7d4bfa388c7791a2ebc0"
+  },
+  {
+    "uid": "mechanics/worldshape/primeval-reclamation",
+    "label": "Primeval Reclamation",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "A fern and a broad-leaf crown grow on opposite sides of a mossy slope. Thick roots cross the cracked soil and green veins gather underfoot without hiding the fighters.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/primeval-reclamation.jpg",
+    "sha256": "ef05973ea58f17ae000371bc1a49745a190784e8177640f7b9f5694747ff044f"
+  },
+  {
+    "uid": "mechanics/worldshape/resonant-amphitheater",
+    "label": "Resonant Amphitheater",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Three sets of flared organ pipes stand on the previewed circles. The copper echo brightens the outer chamber while the dark center and gaps between the pipes remain readable.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/resonant-amphitheater.jpg",
+    "sha256": "650683a1ab428aee5566a99b6322e4c0a68fec3d0e937262420058c3ccb55410"
+  },
+  {
+    "uid": "mechanics/worldshape/solar-meridian",
+    "label": "Solar Meridian",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "The brass sun wheels flank a paired gold line. Its bearing changes between the raised and sustained frames, with the caster and the sector markings still visible through the pulse.",
+    "evidence": "docs/castables/handoff/expansion-forty-five/solar-meridian.jpg",
+    "sha256": "8fc1c966772ab5d74d05b73cbddeff4054d19e92e7067cce309412888061c8b4"
   },
   {
     "uid": "mechanics/worldshape/stormground",
@@ -3377,116 +3836,6 @@
     "note": "The two basalt cover masses retain their outlines among the branching fissures; the thinner ground markings recede against the dark floor.",
     "evidence": "docs/castables/handoff/mechanics-review/the-scorched-kingdom.jpg",
     "sha256": "cd65523e0535bbd399ca397eb6e9d3c1d70870b673e5cb511834162fe3e1bd2e"
-  },
-  {
-    "uid": "vfx-shots/aurora",
-    "label": "Aurora Leviathan",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.3,
-    "note": "A translucent whale breaches from the gold circle, folding back through its own trail. Vertical curtains and a fan of teal and magenta light mark its return.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
-    "row": 5,
-    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
-  },
-  {
-    "uid": "vfx-shots/banshee",
-    "label": "Banshee Requiem",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.3,
-    "note": "A bright aqua circle gathers spectral figures; dark violet ribbons sweep past them before the central spirit rises. Small blue flames mark their positions after the lift.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
-    "row": 5,
-    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
-  },
-  {
-    "uid": "vfx-shots/chrono",
-    "label": "Chrono Fracture",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.5,
-    "note": "Three fine gold dials fold over a levitating cyan figure. The lifted clockwork floor drops away as an hourglass takes over the center.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
-    "row": 4,
-    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
-  },
-  {
-    "uid": "vfx-shots/cryo",
-    "label": "Cryo Dendrite Nova",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.6,
-    "note": "Six frosted branches expand beneath a clear blue dome, then the shell bursts outward. Ground crystals remain sharp through the cloud of flying fragments.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
-    "row": 2,
-    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
-  },
-  {
-    "uid": "vfx-shots/djinn",
-    "label": "Sand Djinn",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.4,
-    "note": "A sand funnel grows into a muscular figure with raised fists. Its slam ejects dark stone and leaves a horizontal bank of dust over glowing cracks.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
-    "row": 1,
-    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
-  },
-  {
-    "uid": "vfx-shots/mercury",
-    "label": "Mercury Hydra",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.3,
-    "note": "Three reflective necks rear from a single puddle, collapse in a crown of droplets, and settle into a thin silver pool. Highlights separate the liquid from the night floor.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
-    "row": 2,
-    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
-  },
-  {
-    "uid": "vfx-shots/orbital",
-    "label": "Orbital Lance",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.5,
-    "note": "A thin red targeting line becomes a thick white strike. The expanding blue front gives way to an orange crater and a mushroom-shaped column of cooling smoke.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
-    "row": 4,
-    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
-  },
-  {
-    "uid": "vfx-shots/prism",
-    "label": "Prism Cathedral",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.6,
-    "note": "A falling white shaft raises an arched rose window above the gilded floor dial and its rainbow rays. The intact violet and cyan panes are recognizable in the shards that fly past the targets.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
-    "row": 1,
-    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
-  },
-  {
-    "uid": "vfx-shots/solar",
-    "label": "Solar Lotus",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.5,
-    "note": "Bright outer petals open first; darker, veined inner petals cradle the sun as rays spread across the ground. The flower darkens around a small surviving core.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
-    "row": 3,
-    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
-  },
-  {
-    "uid": "vfx-shots/spore",
-    "label": "Abyssal Spore Bloom",
-    "pack": "vfx-shots",
-    "kind": "ability",
-    "score": 9.1,
-    "note": "A translucent cap opens over the targets while cyan and purple tendrils run along the ground. Curled clouds differentiate the final spread, although they crowd the near edge.",
-    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
-    "row": 3,
-    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
   },
   {
     "uid": "vfx-shots-2/blades",
@@ -3597,5 +3946,115 @@
     "evidence": "docs/castables/handoff/standard-review/vfx-shots-2-01.jpg",
     "row": 3,
     "sha256": "98c7509ceef797ab168bca547bc0c619124c1dc4e1ac4c3898c930b9869b2396"
+  },
+  {
+    "uid": "vfx-shots/aurora",
+    "label": "Aurora Leviathan",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.3,
+    "note": "A translucent whale breaches from the gold circle, folding back through its own trail. Vertical curtains and a fan of teal and magenta light mark its return.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
+    "row": 5,
+    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
+  },
+  {
+    "uid": "vfx-shots/banshee",
+    "label": "Banshee Requiem",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.3,
+    "note": "A bright aqua circle gathers spectral figures; dark violet ribbons sweep past them before the central spirit rises. Small blue flames mark their positions after the lift.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
+    "row": 5,
+    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
+  },
+  {
+    "uid": "vfx-shots/chrono",
+    "label": "Chrono Fracture",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.5,
+    "note": "Three fine gold dials fold over a levitating cyan figure. The lifted clockwork floor drops away as an hourglass takes over the center.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
+    "row": 4,
+    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
+  },
+  {
+    "uid": "vfx-shots/cryo",
+    "label": "Cryo Dendrite Nova",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.6,
+    "note": "Six frosted branches expand beneath a clear blue dome, then the shell bursts outward. Ground crystals remain sharp through the cloud of flying fragments.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
+    "row": 2,
+    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
+  },
+  {
+    "uid": "vfx-shots/djinn",
+    "label": "Sand Djinn",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.4,
+    "note": "A sand funnel grows into a muscular figure with raised fists. Its slam ejects dark stone and leaves a horizontal bank of dust over glowing cracks.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
+    "row": 1,
+    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
+  },
+  {
+    "uid": "vfx-shots/mercury",
+    "label": "Mercury Hydra",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.3,
+    "note": "Three reflective necks rear from a single puddle, collapse in a crown of droplets, and settle into a thin silver pool. Highlights separate the liquid from the night floor.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
+    "row": 2,
+    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
+  },
+  {
+    "uid": "vfx-shots/orbital",
+    "label": "Orbital Lance",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.5,
+    "note": "A thin red targeting line becomes a thick white strike. The expanding blue front gives way to an orange crater and a mushroom-shaped column of cooling smoke.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
+    "row": 4,
+    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
+  },
+  {
+    "uid": "vfx-shots/prism",
+    "label": "Prism Cathedral",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.6,
+    "note": "A falling white shaft raises an arched rose window above the gilded floor dial and its rainbow rays. The intact violet and cyan panes are recognizable in the shards that fly past the targets.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
+    "row": 1,
+    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
+  },
+  {
+    "uid": "vfx-shots/solar",
+    "label": "Solar Lotus",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.5,
+    "note": "Bright outer petals open first; darker, veined inner petals cradle the sun as rays spread across the ground. The flower darkens around a small surviving core.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-01.jpg",
+    "row": 3,
+    "sha256": "0f87d88d52c753796a8f94aafb3e08247587848430c5cd57789107dada1ae2ea"
+  },
+  {
+    "uid": "vfx-shots/spore",
+    "label": "Abyssal Spore Bloom",
+    "pack": "vfx-shots",
+    "kind": "ability",
+    "score": 9.1,
+    "note": "A translucent cap opens over the targets while cyan and purple tendrils run along the ground. Curled clouds differentiate the final spread, although they crowd the near edge.",
+    "evidence": "docs/castables/handoff/standard-review/vfx-shots-02.jpg",
+    "row": 3,
+    "sha256": "634c59a42096d7b88386e651ba50a8b68944f4c654582ceb903cb69ca74f77d6"
   }
 ]

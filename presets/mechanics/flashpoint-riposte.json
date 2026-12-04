@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/counter/flashpoint-riposte",
+  "family": "counter",
+  "name": "Flashpoint Riposte",
+  "element": "light",
+  "range": 24,
+  "cost": 12,
+  "cooldown": 1.55,
+  "anticipation": 0.1,
+  "recovery": 0.65,
+  "castAnim": "cast1",
+  "perfect": 0.1,
+  "partial": 0.2,
+  "reduction": 0.5,
+  "damage": 0.75,
+  "detail": "A pinhole lens marks the attacker. Your team’s next hit while it is illuminated deals 35% more damage.",
+  "expose": 1.35
+}

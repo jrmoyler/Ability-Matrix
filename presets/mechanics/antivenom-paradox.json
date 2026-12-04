@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/counter/antivenom-paradox",
+  "family": "counter",
+  "name": "Antivenom Paradox",
+  "element": "poison",
+  "range": 24,
+  "cost": 12,
+  "cooldown": 2,
+  "anticipation": 0.1,
+  "recovery": 0.65,
+  "castAnim": "cast1",
+  "perfect": 0.13,
+  "partial": 0.24,
+  "reduction": 0.5,
+  "damage": 0.55,
+  "detail": "Isolate a poison hit, shed your poison and return a dose proportional to the toxin’s intensity.",
+  "antidote": 0.32
+}

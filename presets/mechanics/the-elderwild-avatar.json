@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/the-elderwild-avatar",
+  "family": "stance",
+  "name": "The Elderwild Avatar",
+  "element": "nature",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 0.84,
+  "reduction": 0.42,
+  "finisherRadius": 5.3,
+  "damage": 0.84,
+  "passive": "regrowth",
+  "detail": "A block plants a 2.2 m living root bed that lasts two seconds. Bark can sprout once every 1.5 s."
+}

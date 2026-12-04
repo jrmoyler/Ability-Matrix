@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/photonic-transmutation",
+  "name": "Photonic Transmutation",
+  "family": "convergence",
+  "element": "light",
+  "ingredientExample": "illusion",
+  "pattern": "light",
+  "anticipation": 0.46,
+  "damage": 1.15,
+  "detail": "Focus a narrow beam through three lenses. Its light exposes targets along the sightline.",
+  "localShapes": [
+    {
+      "kind": "capsule",
+      "ax": 0,
+      "az": -1.4,
+      "bx": 0,
+      "bz": 6,
+      "r": 0.62
+    }
+  ],
+  "range": 18,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "castAnim": "cast2",
+  "life": 2,
+  "radius": 3.8,
+  "maxIngredients": 3
+}

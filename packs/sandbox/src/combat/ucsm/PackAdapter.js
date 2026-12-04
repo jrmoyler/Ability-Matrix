@@ -341,6 +341,14 @@ export class PackAdapter {
   }
 
   _applyEffect(effect) {
+    if (effect.kind === 'weave-step') {
+      if (effect.targetId === CASTER) this.app.character.position.fromArray(effect.position);
+      else {
+        const dummy = this._byId.get(effect.targetId);
+        if (dummy?.alive) dummy.position.fromArray(effect.position);
+      }
+      return;
+    }
     if (effect.kind === 'damage') {
       const dummy = this._byId.get(effect.targetId);
       if (dummy && effect.health <= 0 && dummy.alive) {

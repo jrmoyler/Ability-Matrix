@@ -143,6 +143,20 @@ export class ExpansionCombatAdapter {
         if (!terrain) return failure('terrain query unavailable');
         return { ok: true, blocked: terrain.blocked(from, to) };
       },
+      /** Convert live hostile exposure on allied actors into a bounded shield. */
+      absolve(actorId, center, radius, limit, shieldPerAilment) {
+        const m = adapter.manager, caster = owner(), actor = m.entities.get(actorId);
+        if (uid !== 'matrix-expansion/absolution' || adapter.disposed || !adapter.enabled() || !caster?.alive ||
+            !actor?.alive || !adapter.isTargetable(actorId) || actor.teamId !== caster.teamId || !finitePoint(center) ||
+            !Number.isInteger(limit) || limit < 1 || limit > 4 || !Number.isFinite(shieldPerAilment) || shieldPerAilment < 0 || shieldPerAilment > 0.65 ||
+            !Number.isFinite(radius) || radius < 0 || radius > 6 ||
+            Math.hypot(center[0] - actor.position[0], center[2] - actor.position[2]) > radius)
+          return failure('invalid absolution target');
+        const ailments = actor.statuses.filter((s) => s.teamId !== caster.teamId && s.expiresTick > m.tick).slice(0, limit);
+        actor.statuses = actor.statuses.filter((s) => !ailments.includes(s));
+        actor.shields += Math.min(Math.max(0, 3 - actor.shields), shieldPerAilment * ailments.length);
+        return { ok: true, removed: ailments.length };
+      },
       queryProjectiles() { return failure('projectile query unsupported'); },
       emit(event) {
         const m = adapter.manager, caster = owner();

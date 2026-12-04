@@ -23,8 +23,8 @@ function setup(p) {
 const hit = (m, extra={}) => m.submit({type:'hit',ownerId:'enemy',teamId:'enemy',abilityUid:'enemy/test',element:'force',targetIds:['caster'],damage:0.8, ...extra});
 const cast = (m, n=1) => { for(let i=0;i<n;i++) m.submit({type:'cast-start',ownerId:'caster',teamId:'player',abilityUid:'test/standard',element:'arcane'}); };
 
-test('five authored forms are selectable and restore movement on finish, interruption and death', () => {
-  assert.equal(STANCE_VARIANTS.length,5);
+test('authored forms are selectable and restore movement on finish, interruption and death', () => {
+  assert.equal(STANCE_VARIANTS.length,12);
   for(const p of STANCE_VARIANTS) {
     assert.ok(IMPLEMENTED_MECHANICS.some((entry) => entry.uid===p.uid && entry.selectable));
     const {m,s}=setup(p);
@@ -243,7 +243,7 @@ test('deferred budget is shared across owners and cancellation releases capacity
   assert.equal(s.stance.deferredCount(),1);
 });
 
-test('five stance rigs use distinct arrangements and release all shared resources', () => {
+test('stance rigs use distinct arrangements and release all shared resources', () => {
   const m=new CombatStateManager(), s=new MechanicSystems(m), scene=new Scene(), view=new MechanicPresentation(scene,s);
   const signatures=[];
   for(const p of STANCE_VARIANTS) {
@@ -253,11 +253,11 @@ test('five stance rigs use distinct arrangements and release all shared resource
     assert.ok(parts.length>=12,p.uid);
     signatures.push(JSON.stringify(parts));
   }
-  assert.equal(new Set(signatures).size,5);
+  assert.equal(new Set(signatures).size,STANCE_VARIANTS.length);
   view.dispose(); assert.equal(scene.children.length,0);
 });
 
-test('all six forms keep their bank on a mismatched release and support an unqualified finisher', () => {
+test('all forms keep their bank on a mismatched release and support an unqualified finisher', () => {
   for (const form of [MECHANIC_PRESETS.stance, ...STANCE_VARIANTS]) {
     const {m, s} = setup(form);
     hit(m); ticks(m, 2);

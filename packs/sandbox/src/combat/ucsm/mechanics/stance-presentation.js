@@ -1,3 +1,4 @@
+import { SOVEREIGN_ART } from './SovereignArt.js';
 import { addStanceRelease } from './StanceRelease.js';
 import {
   AdditiveBlending,
@@ -158,10 +159,11 @@ export function buildStanceEditor(gui, Editor, c = STANCE_LOOK) {
 /* ------------------------------------------------------------------------ */
 
 const TAU = Math.PI * 2;
-const ELEMENTS = ['fire', 'frost', 'storm', 'water', 'earth', 'force'];
-const ELEMENT_MATERIAL = { fire: 'stanceFire', frost: 'stanceFrost', storm: 'stanceStorm', water: 'stanceWater', earth: 'stanceEarth', force: 'stanceForce' };
-const ELEMENT_FORM = { fire: 'stanceFlameSheet', frost: 'stanceCrystal', storm: 'stanceBolt', water: 'stanceWaterSheet', earth: 'stanceRock', force: 'shield' };
+const ELEMENTS = ['fire', 'frost', 'storm', 'water', 'earth', 'force', ...Object.keys(SOVEREIGN_ART)];
+const ELEMENT_MATERIAL = { ...Object.fromEntries(Object.keys(SOVEREIGN_ART).map(el => [el, 'stance:'+el])), fire: 'stanceFire', frost: 'stanceFrost', storm: 'stanceStorm', water: 'stanceWater', earth: 'stanceEarth', force: 'stanceForce' };
+const ELEMENT_FORM = { crystal:'stanceCrystal', wind:'stanceNacrePlate', sound:'stanceSpike', nature:'stanceBasaltPlate', poison:'stanceNacrePlate', light:'stanceSpike', holy:'stanceNacrePlate', fire: 'stanceFlameSheet', frost: 'stanceCrystal', storm: 'stanceBolt', water: 'stanceWaterSheet', earth: 'stanceRock', force: 'shield' };
 const ELEMENT_GROUND = {
+  ...Object.fromEntries(Object.entries(SOVEREIGN_ART).map(([el,spec]) => [el, GROUND_PATTERN[spec.ground]])),
   fire: GROUND_PATTERN.SCORCH,
   frost: GROUND_PATTERN.RIME,
   storm: GROUND_PATTERN.ARC,
@@ -172,7 +174,7 @@ const ELEMENT_GROUND = {
 /** Weight of each beat's shake / flash / light, relative to the finisher. */
 const BEAT_WEIGHT = { block: 0.3, reversal: 0.6, finisher: 1 };
 /** Boundary ring colours: crisp and flat, because it is a gameplay readout. */
-const BOUNDARY = { fire: 0xff8a2f, frost: 0x8deaff, storm: 0xcbb4ff, water: 0x37c9ed, earth: 0xc99154, force: 0x95e9fa };
+const BOUNDARY = { ...Object.fromEntries(Object.entries(SOVEREIGN_ART).map(([el,spec]) => [el,spec.palette[0]])), fire: 0xff8a2f, frost: 0x8deaff, storm: 0xcbb4ff, water: 0x37c9ed, earth: 0xc99154, force: 0x95e9fa };
 
 /**
  * Two individually sculpted sheets: a curling flame and a flowing water
@@ -430,7 +432,7 @@ export function buildStanceRig(view, g, element) {
       greave.rotation.y = side * 0.35;
       mesh('stanceRock', 'stanceBasalt', g, side * 0.5, 0.18, -0.18, 0.33, 0.22, 0.26);
     }
-  } else return false;
+  } else if (!SOVEREIGN_ART[element]) return false;
 
   // Accent forms circling the feet, in the element's surface shader.
   const material = ELEMENT_MATERIAL[element];

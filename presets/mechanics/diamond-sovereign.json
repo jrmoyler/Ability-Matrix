@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/diamond-sovereign",
+  "family": "stance",
+  "name": "Diamond Sovereign",
+  "element": "crystal",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 0.8,
+  "reduction": 0.48,
+  "finisherRadius": 4.8,
+  "damage": 0.95,
+  "passive": "facet",
+  "detail": "Blocks unfold three blade facets. Every second block adds 0.35 shield, up to one shield."
+}

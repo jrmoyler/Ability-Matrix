@@ -21,6 +21,21 @@ export function closestOnSegment(a, b, p) {
 }
 
 /**
+ * Stop a swept front at the first possible player contact. A ward behind
+ * that point cannot intercept a hit, even when one frame crosses both.
+ */
+export function beforeBody(ax, az, bx, bz, body, radius) {
+  const dx = bx - ax, dz = bz - az;
+  const x = ax - body.x, z = az - body.z;
+  const c = x * x + z * z - radius * radius;
+  if (c <= 0) return 0;
+  const lengthSq = dx * dx + dz * dz, dot = dx * x + dz * z;
+  const discriminant = dot * dot - lengthSq * c;
+  if (lengthSq === 0 || dot >= 0 || discriminant < 0) return 1;
+  return Math.min(1, (-dot - Math.sqrt(discriminant)) / lengthSq);
+}
+
+/**
  * Does a cast touch a body this frame?
  *
  * @param {object} cast

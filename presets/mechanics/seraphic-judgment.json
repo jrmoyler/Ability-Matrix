@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/seraphic-judgment",
+  "family": "stance",
+  "name": "Seraphic Judgment",
+  "element": "holy",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 0.93,
+  "reduction": 0.45,
+  "finisherRadius": 5.1,
+  "damage": 1,
+  "passive": "intercession",
+  "detail": "A block wards the most injured visible ally within six metres with 75% of the blocked damage, up to one shield."
+}

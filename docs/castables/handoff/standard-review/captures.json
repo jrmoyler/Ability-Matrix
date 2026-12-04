@@ -3653,5 +3653,122 @@
       24,
       48
     ]
+  },
+  {
+    "uid": "matrix-expansion/lithic-momentum",
+    "label": "Lithic Momentum",
+    "ok": true,
+    "sheet": "new-lithicMomentum.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/diamond-remembrance",
+    "label": "Diamond Remembrance",
+    "ok": true,
+    "sheet": "new-diamondRemembrance.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/antiphase",
+    "label": "Antiphase",
+    "ok": true,
+    "sheet": "new-antiphase.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/daybreak-exposure",
+    "label": "Daybreak Exposure",
+    "ok": true,
+    "sheet": "new-daybreakExposure.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/absolution",
+    "label": "Absolution",
+    "ok": true,
+    "sheet": "new-absolution.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/lagrange-trap",
+    "label": "Lagrange Trap",
+    "ok": true,
+    "sheet": "new-lagrangeTrap.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/spatial-excision",
+    "label": "Spatial Excision",
+    "ok": true,
+    "sheet": "new-spatialExcision.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/paradox-audience",
+    "label": "Paradox Audience",
+    "ok": true,
+    "sheet": "new-paradoxAudience.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
+  },
+  {
+    "uid": "matrix-expansion/inertia-verdict",
+    "label": "Inertia Verdict",
+    "ok": true,
+    "sheet": "new-inertiaVerdict.jpg",
+    "row": 1,
+    "frames": [
+      8,
+      22,
+      42,
+      75
+    ]
   }
 ]

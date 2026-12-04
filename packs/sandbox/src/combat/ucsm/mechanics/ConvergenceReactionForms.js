@@ -1,3 +1,4 @@
+import { WAVE_FORMS, WAVE_PALETTES } from './ConvergenceWaveForms.js';
 import {
   BufferGeometry,
   Color,
@@ -226,6 +227,7 @@ function crystal(sweep) {
 }
 
 const FORMS = {
+  ...Object.fromEntries(Object.entries(WAVE_FORMS).map(([key,fn])=>[key,[fn,0.42,0.29]])),
   fire: [fire, 0.26, 0.31],
   frost: [frost, 0.29, 0.21],
   storm: [storm, 0.34, 0.24],
@@ -258,7 +260,7 @@ export function addReactionForm(v, root, p) {
 // Anticipation describes how the reaction will move within the ingredient
 // circle. Directional marks remain locked to aim throughout the charge.
 export function addReactionCharge(v, root, p) {
-  const colors = {
+  const colors = WAVE_PALETTES[p.element] ?? {
     fire: ['#903b27', '#ffc77e'],
     frost: ['#326286', '#b8eaf6'],
     storm: ['#635596', '#c8c2f1'],
@@ -271,7 +273,13 @@ export function addReactionCharge(v, root, p) {
     reactionGeometry((sweep) => {
       const stroke = (count, path, width = 0.055) =>
         sweep(count, 4, path, (t) => [width * (0.2 + 0.8 * Math.sin(Math.PI * t)), 0.018], colors);
-      if (p.element === 'fire') {
+      if (WAVE_FORMS[p.element]) {
+        let index=0;
+        WAVE_FORMS[p.element]((n,sides,path)=>{
+          if(index++%3) return;
+          stroke(20,t=>{const q=path(t);q.y=0.1+0.04*q.y;return q},0.065);
+        });
+      } else if (p.element === 'fire') {
         for (let i = 0; i < 5; i++)
           stroke(20, (t) => polar((i * TAU) / 5 + t * 1.75, 2.75 - 2.25 * t, 0.1 + t * 0.45));
       } else if (p.element === 'frost') {

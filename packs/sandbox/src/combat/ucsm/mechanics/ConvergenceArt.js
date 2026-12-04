@@ -1,3 +1,4 @@
+import { WAVE_FORMS, WAVE_PALETTES } from './ConvergenceWaveForms.js';
 import {
   CatmullRomCurve3,
   DoubleSide,
@@ -38,7 +39,7 @@ import { addReactionForm, addReactionCharge, addFaultOutcrop } from './Convergen
 import { LAYER } from '../../../core/Layers.js';
 
 /**
- * CONVERGENCE — the presentation of the six convergence moves.
+ * CONVERGENCE — the presentation of the convergence moves.
  *
  * A convergence is two beats on the presentation's clock: the **charge**
  * (`anticipation` cue, the move's real anticipation time) and the **impact**
@@ -171,7 +172,7 @@ const TAU = Math.PI * 2;
 const UP = new Vector3(0, 1, 0);
 const _dir = new Vector3();
 
-/** The five authored variants plus the canonical Storm Catalyst preset. */
+/** The authored variants plus the canonical Storm Catalyst preset. */
 function profileOf(uid) {
   if (!uid) return null;
   return CONVERGENCE_VARIANTS.find((entry) => entry.uid === uid)
@@ -185,6 +186,8 @@ function localShapes(p) {
 }
 
 const GROUND = {
+  wind:GROUND_PATTERN.RIPPLE, sound:GROUND_PATTERN.ARC, nature:GROUND_PATTERN.RIME, poison:GROUND_PATTERN.SCORCH,
+  light:GROUND_PATTERN.FACET, holy:GROUND_PATTERN.WARD, cosmic:GROUND_PATTERN.FRACTURE,
   fire: GROUND_PATTERN.SCORCH,
   frost: GROUND_PATTERN.RIME,
   water: GROUND_PATTERN.RIPPLE,
@@ -194,7 +197,7 @@ const GROUND = {
 };
 
 /** Overlay colours for the elements the presentation has no overlay for. */
-const EXTRA_OVERLAY = { storm: '#c9b8ff' };
+const EXTRA_OVERLAY = { storm: '#c9b8ff', ...Object.fromEntries(Object.entries(WAVE_PALETTES).map(([element,pair])=>[element,pair[1]])) };
 
 /* ------------------------------------------------------------------------ */
 /* Authored solid forms (pooled, built once per presentation)               */
@@ -462,6 +465,61 @@ function sculptStorm(v, g) {
   }
 }
 
+// The moving piece is distinct from the pooled field. Its clock matches the
+// order and timing of the secondary strikes in ConvergenceWave.
+function sculptWaveInstruments(v, group, preset) {
+  const mesh = (shape, material, x, y, z, sx, sy = sx, sz = sx) =>
+    v.mesh(shape, material, group, x, y, z, sx, sy, sz);
+  const moving = (node, kind, beat) => animate(node, kind, beat);
+  if (preset.element === 'light') {
+    for (const [i,z] of [-0.3,2.2,4.9].entries()) {
+      mesh('base','bronze',0,0.13,z,0.64,1.15,0.62);
+      mesh('shaft','steel',0,0.38,z,0.6,0.68,0.6);
+      const lens = mesh('sphere','ice',0,1.12,z,0.36,0.52,0.075);
+      lens.rotation.y = -0.29 + i*0.17;
+    }
+    // A small bright core travels down the optical axis.
+    moving(mesh('shard','gold',0,1.14,-1.15,0.09,0.09,0.38),'wave-photon',0);
+  } else if (preset.element === 'sound') {
+    for (const [i,side] of [-1,1].entries()) {
+      const hammer = moving(mesh('shaft','bronze',side*0.92,1.0,1.22,0.55,1.45,0.55),'wave-hammer',i);
+      hammer.rotation.z = -side*0.37;
+      moving(mesh('sphere','steel',side*1.17,1.58,1.22,0.27,0.32,0.27),'wave-hammer',i);
+      const bell=mesh('ring','bronze',side*1.16,0.64,0.76,0.39);
+      bell.rotation.x=Math.PI/2;
+    }
+  } else if (preset.element === 'holy') {
+    for(const side of [-1,1]) for(const z of [-0.7,0.7]) {
+      mesh('base','iron',side*2,0.11,z,0.44,0.9,0.52);
+      mesh('shaft','bronze',side*2,0.32,z,0.87,0.48,0.87);
+    }
+    const center=mesh('shard','storm',0,2.46,0,0.17,0.38,0.17);
+    moving(center,'wave-votive',0);
+  } else {
+    preset.localShapes.forEach((area,i)=>{
+      const { x,z,r }=area;
+      if (preset.element==='nature') {
+        const seed=mesh('sphere','gold',x,0.88*r,z,0.23*r,0.33*r,0.23*r);
+        moving(seed,'wave-kernel',i);
+      } else if (preset.element==='poison') {
+        for(let j=0;j<3;j++) {
+          const angle=j*TAU/3+i;
+          moving(mesh('sphere','weaveAmethyst',x+0.42*r*Math.sin(angle),1.12*r,z+0.42*r*Math.cos(angle),
+            0.16*r,0.25*r,0.16*r),'wave-spore',i+j*0.17);
+        }
+      } else if (preset.element==='cosmic') {
+        const moon=mesh('sphere','ice',x,1.0,z,0.12*r);
+        moon.userData.orbitRadius=0.59*r;
+        moving(moon,'wave-moon',i);
+      } else if (preset.element==='wind') {
+        const cap=mesh('ring','weaveVane',x,0.33,z,0.43*r,0.43*r,0.43*r);
+        cap.rotation.x=Math.PI/2;
+        moving(cap,'wave-votive',i);
+      }
+    });
+  }
+}
+
 const SCULPTORS = {
   'promethean-ignition': sculptPromethean,
   'absolute-crystallization': sculptCrystallization,
@@ -554,7 +612,7 @@ export function drawConvergenceArt(v, g, uid) {
   if (!p) return false;
   const slug = uid.split('/').at(-1);
   const sculpt = SCULPTORS[slug];
-  if (!sculpt) return false;
+  if (!sculpt && !WAVE_FORMS[p.element]) return false;
   const life = p.life ?? 1.8;
   g.userData.convergenceLife = life;
   g.userData.convergenceStrength = 1;
@@ -563,7 +621,8 @@ export function drawConvergenceArt(v, g, uid) {
   armBeat(g, 'convergence', slug, 1);
 
   // 1. Solid sculpture. Everything built so far is solid and sinks out.
-  sculpt(v, g);
+  sculpt?.(v, g);
+  if (p.localShapes) sculptWaveInstruments(v,g,p);
   const signature = addReactionForm(v, g, p);
   animate(signature, p.element === 'crystal' ? 'crystal-beams' : p.element, 0);
   for (const n of g.children) if (n.isMesh) bindSolidExit(v, n, 'convergence', life);
@@ -669,6 +728,52 @@ export function poseConvergence(rig, age, reduced) {
     node.scale.copy(scale);
     if (reduced) return;
     switch (kind) {
+      case 'wave-photon':
+        node.position.z += (age*0.94 % 1)*7;
+        break;
+      case 'wave-hammer': {
+        const strike=Math.max(0,1-Math.abs(age-(phase+1)*0.30)/0.15);
+        node.position.x += (phase ? 1 : -1)*0.28*strike;
+        node.position.y += 0.07*strike;
+        break;
+      }
+      case 'wave-votive':
+        node.position.y += 0.16*Math.sin(age*4+phase);
+        break;
+      case 'wave-kernel':
+      case 'wave-spore': {
+        const t=clamp((age-0.39*(phase+1))/0.56);
+        node.position.y += (kind==='wave-spore'?1.18:0.63)*Math.sin(Math.PI*t);
+        node.scale.multiplyScalar(1+0.35*Math.sin(Math.PI*t));
+        break;
+      }
+      case 'wave-moon': {
+        const angle=phase+age*3.8;
+        const r=node.userData.orbitRadius;
+        node.position.x+=r*Math.cos(angle);
+        node.position.z+=r*Math.sin(angle)*0.62;
+        node.position.y+=r*Math.sin(angle)*0.44;
+        break;
+      }
+      case 'wind':
+        node.scale.y *= 0.55+0.45*clamp(age/0.4)+0.035*Math.sin(age*6);
+        break;
+      case 'sound':
+        node.scale.y *= 1+0.19*Math.sin(age*21)*Math.exp(-1.3*age);
+        break;
+      case 'nature':
+      case 'poison':
+        node.scale.y *= 0.25+0.75*clamp(age/(kind==='nature'?0.46:0.32))+0.045*Math.sin(age*7);
+        break;
+      case 'light':
+        node.scale.x *= 0.6+0.4*clamp(age/0.28);
+        break;
+      case 'holy':
+        node.scale.y *= 0.5+0.5*clamp(age/0.37);
+        break;
+      case 'cosmic':
+        node.position.y += 0.21*Math.sin(age*3);
+        break;
       case 'flame':
         node.scale.y *= 0.84 + 0.18*Math.sin(age*11+phase);
         node.rotation.z += 0.12*Math.sin(age*8+phase);

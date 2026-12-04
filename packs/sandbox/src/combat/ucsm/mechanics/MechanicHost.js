@@ -1,3 +1,4 @@
+import { illusionTarget, interceptLine } from '../../../abilities/expansion-2026/final-standard/fields.js';
 import { MechanicSound } from './MechanicSound.js';
 import { createConvergenceTelegraph } from './ConvergenceTelegraph.js';
 import { Raycaster, Plane, Vector2, Vector3 } from 'three';
@@ -155,11 +156,12 @@ export class MechanicHost {
       if (source) {
         const anchor = [...m.anchors.values()].sort((a, b) => a.id.localeCompare(b.id))[0];
         const attackAnchor = anchor && this.threatSequence % 2 === 1;
+        const target = illusionTarget(this.app.abilities?.ctx, {x:caster.position[0],z:caster.position[2]});
         const t = {
           id: `drill:${this.threatSequence++}`,
           ownerId: source.id,
           position: [...source.position],
-          end: [...(attackAnchor ? anchor.position : caster.position)],
+          end: this.systems.worldshape.refractProjectile(source.position, attackAnchor ? [...anchor.position] : [target.x, 0, target.z]),
           targetAnchorId: attackAnchor ? anchor.id : null,
           start: m.tick,
           impact: m.tick + m.ticksFor(1.2)
@@ -176,6 +178,13 @@ export class MechanicHost {
     }
     this.threats = this.threats.filter((t) => {
       const u = Math.min(1, (m.tick - t.start) / Math.max(1, t.impact - t.start));
+      const px = t.position[0]+(t.end[0]-t.position[0])*u;
+      const pz = t.position[2]+(t.end[2]-t.position[2])*u;
+      if (interceptLine(this.app.abilities?.ctx,t.frontX ?? t.position[0],t.frontZ ?? t.position[2],px,pz,t.position[0],t.position[2])) {
+        this.presentation.remove(t.id);
+        return false;
+      }
+      t.frontX=px;t.frontZ=pz;
       const item = this.presentation.items.get(t.id);
       if (item)
         item.g.position.set(

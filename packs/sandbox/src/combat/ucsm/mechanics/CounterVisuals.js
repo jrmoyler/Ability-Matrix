@@ -1,3 +1,4 @@
+import { buildWaveGuard, counterPalettes, counterStyles } from './CounterWaveArt.js';
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, MeshStandardMaterial, Shape, Vector2, Vector3 } from 'three';
 import { buildCounterImpact, poseCounterImpact, returnPath } from './CounterReturns.js';
 import { createCounterHeroGeometry, COUNTER_HERO_SLUGS } from './CounterHeroGeometry.js';
@@ -76,6 +77,7 @@ import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from './presets.js';
 /* ------------------------------------------------------------------------ */
 
 const PALETTE = {
+  ...counterPalettes,
   'backdraft-reprisal': { core: '#ff8a3a', edge: '#ffd27a' },
   'feedback-execution': { core: '#7756dd', edge: '#e1cfff' },
   'undertow-reversal': { core: '#3cc4f0', edge: '#bff1ff' },
@@ -178,6 +180,7 @@ const TRAIL_SEGMENTS = 8;
 
 /** Solid material, floor mark and mote behaviour of each counter. */
 const STYLE = {
+  ...counterStyles,
   'backdraft-reprisal': { solid: 'fire', ground: GROUND_PATTERN.SCORCH, motes: MOTE_STYLE.RISE },
   'feedback-execution': { solid: 'storm', ground: GROUND_PATTERN.ARC, motes: MOTE_STYLE.ORBIT },
   'undertow-reversal': { solid: 'water', ground: GROUND_PATTERN.RIPPLE, motes: MOTE_STYLE.ORBIT },
@@ -319,6 +322,7 @@ const mark = (node, type, phase = 0) => {
 
 /** Element-specific orbiting pieces. All on the presentation's shared pools. */
 function guardPieces(v, g, orbit, slug) {
+  if (buildWaveGuard(v, orbit, slug, mark)) return;
   if (slug === 'backdraft-reprisal') {
     for (let i = 0; i < 11; i++) {
       const a = (i / 10 - 0.5) * Math.PI;

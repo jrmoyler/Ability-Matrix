@@ -79,7 +79,7 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
   test(`${preset.name}: moving guard, window timing and elevated return`, () => {
     for (const outcome of ['perfect', 'partial', 'whiff']) {
       const { m, s, v } = rig();
-      m.upsertEntity({ id: 'foe', teamId: 'enemy', position: [6, 3, 8], health: 10 });
+      m.upsertEntity({ id: 'foe', teamId: 'enemy', position: [6, 3, 7], health: 10 });
       assert.equal(s.command({ family: 'counter', uid: preset.uid }).ok, true);
       for (let tick = 0; tick <= s.t(preset.anticipation); tick++) m.advance();
       const window = s.counter.windows.get('caster');
@@ -96,8 +96,8 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
       if (outcome === 'whiff') {
         while (m.tick <= window.expiresTick) m.advance();
       } else {
-        m.submit({ type: 'hit', ownerId: 'foe', teamId: 'enemy', abilityUid: 'linear/fire', element: 'fire',
-          position: [6, 3, 8], targetIds: ['caster'], damage: 0.4 });
+        m.submit({ type: 'hit', ownerId: 'foe', teamId: 'enemy', abilityUid: 'practice/strike', element: preset.antidote ? 'poison' : 'fire',
+          position: [6, 3, 7], targetIds: ['caster'], damage: 0.4 });
         m.advance();
       }
       const phase = outcome === 'perfect' ? 'reversal' : outcome;
@@ -109,7 +109,7 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
       if (outcome === 'perfect') {
         let projectile;
         item.g.traverse(n => { if (n.userData.counterProjectile) projectile = n; });
-        assert.deepEqual(projectile.position.toArray(), [-4, -2 + 1.15, -4]);
+        assert.deepEqual(projectile.position.toArray(), [-4, -2 + 1.15, -3]);
         m.advance();
         v.update();
         assert.equal(projectile.visible, false);
@@ -167,6 +167,6 @@ test('each counter returns along its own path and resolves into distinct moving 
     assert.deepEqual(pose(), landed, 'static resolved pose');
     v.dispose();
   }
-  assert.equal(paths.size, 6);
-  assert.equal(silhouettes.size, 6);
+  assert.equal(paths.size, COUNTER_VARIANTS.length + 1);
+  assert.equal(silhouettes.size, COUNTER_VARIANTS.length + 1);
 });

@@ -1,9 +1,11 @@
+import { SOVEREIGN_ART } from './SovereignArt.js';
 import { BufferGeometry, CatmullRomCurve3, Color, DoubleSide, Float32BufferAttribute, MeshStandardMaterial, Vector3 } from 'three';
 import { bindSolidExit, poolGeometry, poolMaterial } from './ConvergenceCounterStanceVfx.js';
 
 // A section is [tangent, height, radial offset, half-width, half-depth].
 // Horizontal coordinates are fractions of the actual hit radius; Y is in metres.
 const releases = {
+  ...SOVEREIGN_ART,
   force: {
     count: 6, metal: 0.65, rough: 0.32, colors: ['#2f4757', '#cfad67', '#98dbee'],
     shape(add) {
@@ -81,8 +83,8 @@ const releases = {
 function buildPetal(spec, element) {
   const positions = [], colors = [], index = [];
   const palette = spec.colors.map(c => new Color(c));
-  const flowing = element === 'water' || element === 'fire';
-  const segments = { water: 16, fire: 10, frost: 6, force: 8, earth: 8, storm: 6 }[element];
+  const flowing = ['water','fire','nature','poison','holy'].includes(element);
+  const segments = { water: 16, fire: 10, frost: 6, force: 8, earth: 8, storm: 6 }[element] ?? 8;
   spec.shape((sections, tone) => {
     const base = positions.length / 3;
     let samples = sections;
@@ -123,6 +125,11 @@ function buildPetal(spec, element) {
 // Object-space motifs stay registered to each separate crest. The shared
 // view clock freezes during pause/reduced motion along with the rest of the rig.
 const engravings = {
+  ...Object.fromEntries(Object.entries(SOVEREIGN_ART).map(([element, spec]) => [element, `
+    float seam = stroke(${spec.engraving});
+    diffuseColor.rgb *= .82 + .18 * seam;
+    glow += diffuseColor.rgb * (.12 + .5 * seam);
+  `])),
   force: `
     float chevron = rel.y * 4.5 + abs(rel.x) * 1.6;
     float borders = stroke(chevron) * smoothstep(.08,.56,abs(rel.x));
@@ -208,7 +215,14 @@ export function addStanceInsignia(view, group, element) {
     frost: [0.52, 1.13, 1.32, 0.54, 0.44],
     storm: [0.59, 0.95, 1.18, 0.46, 0.43],
     water: [0.46, 1.02, 1.32, 0.63, 0.67],
-    earth: [0.43, 0.90, 1.55, 0.59, 0.61]
+    earth: [0.43, 0.90, 1.55, 0.59, 0.61],
+    crystal: [.45,1.02,2.6,1.24,.28],
+    wind: [.56,1.33,2.9,1.05,.87],
+    sound: [.49,1.18,2.22,.96,.24],
+    nature: [.42,1.2,2.72,1.05,.52],
+    poison: [.53,1.12,2.9,.94,.73],
+    light: [.43,.74,2.52,1.13,.51],
+    holy: [.46,1.25,3.04,1.19,.7]
   };
   const [width, height, scaleX, scaleY, cant] = settings[element];
   for (const side of [-1, 1]) {
@@ -245,4 +259,7 @@ export function poseStanceRelease(mesh, age, reducedMotion) {
   if (element === 'force') mesh.rotation.z = (index%2 ? 1 : -1)*(0.38*(1-rise));
   if (element === 'storm') mesh.scale.y *= reducedMotion ? 1 : 1+0.06*Math.sin(age*48+index);
   if (element === 'frost') mesh.scale.y *= 1-0.17*follow;
+  if (element === 'wind' || element === 'light') mesh.rotation.y += (rise-.4)*.54 + follow*.12;
+  if (element === 'nature' || element === 'holy') mesh.rotation.z = (index%2 ? -1:1) * .25 * (1-rise);
+  if (element === 'sound') mesh.scale.y *= reducedMotion ? 1 : 1+.05*Math.sin(age*29+index);
 }

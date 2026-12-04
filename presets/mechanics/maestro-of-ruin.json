@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/maestro-of-ruin",
+  "family": "stance",
+  "name": "Maestro of Ruin",
+  "element": "sound",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 1.08,
+  "reduction": 0.25,
+  "finisherRadius": 4.9,
+  "damage": 1,
+  "passive": "cadence",
+  "detail": "Land three distinct casts 0.3–1.25 s apart to bank 0.85 power."
+}

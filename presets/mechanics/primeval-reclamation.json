@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/worldshape/primeval-reclamation",
+  "style": "primeval-reclamation",
+  "family": "worldshape",
+  "name": "Primeval Reclamation",
+  "element": "nature",
+  "cost": 25,
+  "cooldown": 14,
+  "range": 18,
+  "life": 10,
+  "anticipation": 0.65,
+  "recovery": 0.55,
+  "castAnim": "cast3",
+  "radius": 4.35,
+  "height": 0.64,
+  "damage": 0.18,
+  "ridges": [
+    [
+      -2.45,
+      -0.6,
+      0.78
+    ],
+    [
+      2.2,
+      1,
+      0.88
+    ]
+  ],
+  "pulse": 1.15,
+  "detail": "A living terrace entangles invaders. Water doubles its reach to the rim; fire suppresses the vines."
+}

@@ -99,6 +99,14 @@ export const WEAVE_LOOK = {
   decalStrength: 0.9, // intensity of that mark
 
   /* --- Palettes: core → mid → edge → tail ------------------------------ */
+  soundA: '#eefffe', soundB: '#90e0db', soundC: '#638e99', soundD: '#263643',
+  natureA: '#e8ffb9', natureB: '#9bc978', natureC: '#427842', natureD: '#183b28',
+  poisonA: '#fff3bc', poisonB: '#c9d451', poisonC: '#949035', poisonD: '#354422',
+  lightA: '#fff7d5', lightB: '#ffb846', lightC: '#bb751c', lightD: '#6b4916',
+  holyA: '#fffff1', holyB: '#f9e0a5', holyC: '#af9168', holyD: '#585047',
+  cosmicA: '#ffebfa', cosmicB: '#e5a4cc', cosmicC: '#915b9a', cosmicD: '#322b57',
+  gravityA: '#e2e3ff', gravityB: '#9cacee', gravityC: '#565f99', gravityD: '#2e344d',
+  shadowA: '#e6d6ff', shadowB: '#bd8add', shadowC: '#705190', shadowD: '#29263d',
   fireA: '#fff1c2', fireB: '#ffa13a', fireC: '#ff4a12', fireD: '#5a0f04',
   frostA: '#c5efff', frostB: '#65c5ed', frostC: '#237fb6', frostD: '#0c2f55',
   stormA: '#eee4ff', stormB: '#ae88ed', stormC: '#6546ae', stormD: '#241255',
@@ -109,7 +117,7 @@ export const WEAVE_LOOK = {
 };
 
 /** Style order is the `character` index every weave shader branches on. */
-export const WEAVE_STYLES = Object.freeze(['fire', 'frost', 'storm', 'water', 'earth', 'crystal', 'wind']);
+export const WEAVE_STYLES = Object.freeze(['fire', 'frost', 'storm', 'water', 'earth', 'crystal', 'wind', 'sound', 'nature', 'poison', 'light', 'holy', 'cosmic', 'gravity', 'shadow']);
 
 /**
  * One top-level folder in the house style: glyph + label, a sub-folder per

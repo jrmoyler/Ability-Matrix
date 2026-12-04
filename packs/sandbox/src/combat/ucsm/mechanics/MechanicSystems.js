@@ -1,3 +1,8 @@
+import { stepConvergence } from './ConvergenceWave.js';
+import { updateWeaveNetworks, interceptWeavePaths } from './WeaveNetwork.js';
+import { onSovereignBlock, onSovereignContact, stepSovereignForm } from './SovereignPassives.js';
+import { alliedWindow, attachCounterMark, counterDamage, eligibleThreat, resolveCounterMarks, rewardCounter } from './CounterWave.js';
+import { expandedWorldshapes, expansionTerrainPulse, chamberEcho } from './WorldshapeExpansion.js';
 import { submergedDistance, worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { convergenceStrikeShapes } from './ConvergenceVariants.js';
 import { shapeContains, shapesOverlap } from '../CombatStateManager.js';
@@ -50,6 +55,7 @@ export class WeavingManager {
     return null;
   }
   beforeEvent(e) {
+    interceptWeavePaths(this.s, this.links, e);
     for (const link of this.links)
       for (const reservation of link.reservations)
         if (reservation.eventId === e.eventId) reservation.processed = true;
@@ -124,6 +130,7 @@ export class WeavingManager {
         const link = { id: `${a.id}:${b.id}`, ownerId: a.ownerId, uid: a.uid, shape,
           anchorIds: [a.id, b.id], castIds: [c.id, `${c.id}:chain`, `${c.id}:quake`], reservations: [] };
         this.links.push(link);
+        if (profile.wave) continue;
         const eligible = (id) => !this.hitCooldowns.has(weaveCooldownKey(a.ownerId, id));
         const ids = s.targets(c, shape, true, { eligible });
         if (ids.length && s.emit(c, { type: 'hit', targetIds: ids, shape, damage: profile.damage })) {
@@ -159,6 +166,7 @@ export class WeavingManager {
         if (s.m.tick % s.t(profile.pulse) === 0)
           s.emit(c, { type: 'terrain-impact', shape, durationTicks: s.t(profile.pulse) });
       }
+    updateWeaveNetworks(s, all, this.links);
     // A complete, unobstructed triangle periodically floods its interior.
     const owners = new Set(all.filter((a) => s.preset(a).behavior === 'flood').map((a) => a.ownerId));
     for (const owner of owners) {
@@ -202,6 +210,12 @@ export class StanceManager {
     });
     this.s.cue('stance', c);
     return null;
+  }
+  airStepHeight(ownerId) {
+    const active = this.active.get(ownerId);
+    if (!active?.airStepUntil) return 0;
+    const remaining = Math.max(0, active.airStepUntil - this.s.m.tick);
+    return remaining ? 0.88 * Math.sin(Math.PI * remaining / this.s.t(0.75)) : 0;
   }
   /** Shared with the pending-cast budget: no actor can grow retry storage unboundedly. */
   deferredCount() {
@@ -263,7 +277,12 @@ export class StanceManager {
       }
     }
     if (e.type === 'hit') {
-      if (a && e.mechanic === 'standard') e.intensity = Math.min(s.m.budget.maxIntensity, e.intensity * 1.25);
+      if (e.abilityUid === 'mechanics/stance/skybreaker-form' && e.mechanic === 'stance')
+        e.hitForce = e.tags.includes('cyclone-juggle') ? { impulse:2.4,lift:8,spin:1.2 } : { impulse:7,lift:6,spin:2.5 };
+      if (a && e.mechanic === 'standard') {
+        e.intensity = Math.min(s.m.budget.maxIntensity, e.intensity * 1.25);
+        onSovereignContact(s, a, e);
+      }
       if (a && e.mechanic === 'standard' && s.preset(a).passive === 'chain' && e.targetIds.length &&
           (e.tags.includes('sandbox-kill') || e.tags.includes('sandbox-freeze'))) {
         a.hits++;
@@ -296,6 +315,7 @@ export class StanceManager {
           e.damageByTarget = { ...e.damageByTarget, [id]: incoming - amount };
           s.cue('block', stanceCast(guard, guard.id, s.m.entities.get(id).position));
           const source = s.m.entities.get(e.ownerId), target = s.m.entities.get(id);
+          onSovereignBlock(s, guard, amount, target);
           if (p.passive === 'retaliate' && source?.alive && s.m.tick >= guard.nextRetaliation &&
               dist(source.position, target.position) <= 8 && !s.worldshape.blocked(target.position, source.position)) {
             const c = stanceCast(guard, `${guard.id}:retort:${e.eventId}`, target.position);
@@ -354,7 +374,10 @@ export class StanceManager {
       const state = s.actor(id);
       state.energy = Math.max(0, state.energy - s.preset(a).drain / s.m.budget.tickRate);
       if (!s.alive(id) || a.expiresTick <= s.m.tick || state.energy <= 0) this.active.delete(id);
-      else this.flush(a, s.b.commandsPerTick);
+      else {
+        stepSovereignForm(s, a, s.m.entities.get(id));
+        this.flush(a, s.b.commandsPerTick);
+      }
     }
   }
 }
@@ -379,17 +402,18 @@ export class CounterManager {
     if (e.type !== 'hit' || e.tags.includes('uncounterable') || e.tags.includes('counter-return')) return;
     const s = this.s;
     e.targetIds = e.targetIds.filter((id) => {
-      const w = this.windows.get(id),
-        target = s.m.entities.get(id),
+      const target = s.m.entities.get(id),
+        w = this.windows.get(id) ?? alliedWindow(s, this.windows, target),
         source = s.m.entities.get(e.ownerId);
       if (
         !w ||
         !source ||
         source.teamId === target?.teamId ||
-        dist(source.position, target.position) > s.preset(w).range
+        dist(source.position, target.position) > s.preset(w).range ||
+        !eligibleThreat(s.preset(w), target, source, e)
       )
         return true;
-      this.windows.delete(id);
+      this.windows.delete(w.ownerId);
       const p = s.preset(w);
       if (s.m.tick >= w.perfectUntil) {
         e.damageByTarget = {
@@ -402,22 +426,24 @@ export class CounterManager {
       }
       const c = { ...w, id: `${w.id}:return`, position: [...source.position] };
       const splashShape = p.splash ? disc(c.position, p.splash) : null;
-      const nearby = splashShape ? s.targets(c, splashShape).filter((other) => other !== source.id) : [];
+      const nearby = splashShape ? s.targets(c, splashShape).filter(other => other !== source.id) : [];
       const required = 1 + (nearby.length ? 1 : 0) + (p.footprint ? 1 : 0);
       if (s.used + required > s.b.eventsPerTick || s.m.queue.length + required > s.m.budget.maxQueue) {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
-      if (!s.emit(c, { type: 'hit', targetIds: [source.id], tags: ['counter-return'], sourcePosition: target.position, damage: p.damage })) {
+      if (!s.emit(c, { type: 'hit', targetIds: [source.id], tags: ['counter-return'], sourcePosition: target.position, damage: counterDamage(p, target, e) })) {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
       if (nearby.length) s.emit({ ...c, id: `${c.id}:splash` }, { type: 'hit', targetIds: nearby, shape: splashShape, tags: ['counter-return'], damage: p.splashDamage });
       if (p.footprint) s.emit({ ...c, id: `${c.id}:footprint` }, { type: 'terrain-impact', shape: disc(c.position, p.footprint), durationTicks: s.t(2) });
+      rewardCounter(p, target, source, s);
       if (p.shield) target.shields = Math.max(target.shields, Math.min(1, target.shields + p.shield));
       s.cue('reversal', { ...c, from: [...target.position] });
       return false;
     });
+    resolveCounterMarks(s, e);
   }
   update() {
     for (const [id, w] of this.windows)
@@ -460,7 +486,7 @@ export class WorldshapeManager {
     const s = this.s, p = s.preset(c);
     const { reason, ridges } = this.placement(c);
     if (reason) return reason;
-    const r = { ...c, ridges, expiresTick: s.m.tick + s.t(p.life), nextPulse: s.m.tick + s.t(p.pulse ?? p.life) };
+    const r = { ...c, ridges, formedTick: s.m.tick, expiresTick: s.m.tick + s.t(p.life), nextPulse: s.m.tick + s.t(p.pulse ?? p.life) };
     if (!s.emit(c, { type: 'terrain-impact', shape: disc(c.position, p.radius), durationTicks: s.t(p.life) })) return 'event budget';
     this.regions.set(r.id, r);
     s.cue('worldshape', r);
@@ -486,6 +512,21 @@ export class WorldshapeManager {
       const movingOut = ax * (b[0] - a[0]) + az * (b[2] - a[2]) >= 0 && endSq > startSq;
       return !(inside && movingOut);
     }));
+  }
+  // Resolve a drill projectile against the fracture it actually crosses.
+  // Refraction changes its endpoint, so both the visible flight and the impact miss.
+  refractProjectile(from, to) {
+    const dx = to[0] - from[0], dz = to[2] - from[2], length = Math.hypot(dx, dz);
+    if (!length) return to;
+    for (const r of this.regions.values()) {
+      const spec = this.s.preset(r);
+      if (spec.element !== 'cosmic') continue;
+      const inside = submergedDistance(from, to[0], to[2], r.position, spec.radius);
+      if (inside <= 0) continue;
+      const bend = Math.min(2.3, inside * .65);
+      return [to[0] + dz / length * bend, to[1], to[2] - dx / length * bend];
+    }
+    return to;
   }
   /** Teleports may cross cover, but may not finish embedded in it. */
   resolveAbilityMovement(from, to, radius = 0.4) {
@@ -543,7 +584,10 @@ export class WorldshapeManager {
           // impact must not advertise damage that could not be queued.
           // A field pulse rises from the local ground under each actor.
           // Its ridges screen line attacks, including shots fired across it.
-          if (this.s.area(c, disc(r.position, p.radius), p.damage, { groundPulse: true })) {
+          const accepted = expandedWorldshapes.has(p.style)
+            ? expansionTerrainPulse(this.s, r, p, c)
+            : this.s.area(c, disc(r.position, p.radius), p.damage, { groundPulse: true });
+          if (accepted) {
             this.s.cue('terrain-pulse', c);
             r.nextPulse = this.s.m.tick + this.s.t(p.pulse);
           }
@@ -555,6 +599,11 @@ export class WorldshapeManager {
 export class ConvergenceManager {
   constructor(s) {
     this.s = s;
+    this.responses = new Map();
+  }
+  update() {
+    for (const [id, cast] of this.responses)
+      if (!stepConvergence(this.s,cast,this.s.m.tick)) this.responses.delete(id);
   }
   ingredients(p, position, tick = this.s.m.tick) {
     const manager = this.s.m;
@@ -594,6 +643,9 @@ export class ConvergenceManager {
     )
       return 'event budget';
     strikes.forEach((strike, i) => s.emit({ ...c, id: `${c.id}:strike:${i}` }, { type: 'hit', castId: c.id, targetIds: strike.targetIds, damage: p.damage, shape: strike.shape }));
+    if (p.localShapes && p.element !== 'light') this.responses.set(c.ownerId,{
+      command:c, preset:p, ingredient:ingredients[0].element, started:s.m.tick, next:0, shapes:convergenceStrikeShapes(p,c)
+    });
     s.cue('convergence', {
       ...c,
       ingredients: ingredients.map((r) => ({ id: r.id, element: r.element, ownerId: r.ownerId }))
@@ -721,6 +773,7 @@ export class MechanicSystems {
   }
   beforeTick() {
     this.used = 0;
+    this.convergence.update();
     this.worldshape.update();
     this.stance.update();
     this.counter.update();
@@ -788,6 +841,7 @@ export class MechanicSystems {
     }
     this.weave.beforeEvent(e);
     this.counter.intercept(e);
+    chamberEcho(this, e);
     this.stance.modify(e);
     // Aim each crossing mark at a surviving contact after counter filtering.
     // This hook runs only for ingested hits; a broken edge cannot flash later.
@@ -801,6 +855,7 @@ export class MechanicSystems {
     }
   }
   afterEvent(e) {
+    attachCounterMark(this, e);
     // Damage commits before this hook. End a defeated owner's mechanics now,
     // including events already extracted for the rest of this same tick.
     if (e.type === 'hit') for (const id of e.targetIds)
@@ -820,6 +875,7 @@ export class MechanicSystems {
     return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed : 1) * (inDraft ? 1.35 : 1);
   }
   cancel(id) {
+    this.convergence.responses.delete(id);
     this.commands = this.commands.filter((c) => c.ownerId !== id);
     // A queued finisher or convergence can be interrupted before any of its
     // events commits. Drop its transient cue as well, so the renderer does
@@ -849,6 +905,7 @@ export class MechanicSystems {
     for (const id of this.actors.keys()) this.cancel(id);
     this.commands = [];
     this.pending = [];
+    this.convergence.responses.clear();
     this.actors.clear();
     this.results.length = 0;
     this.weave.links = [];
