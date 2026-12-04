@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/undertow-reversal",
+  "cast": {
+    "trigger": {
+      "tick": 1748,
+      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 1752"
+    },
+    "payoff": {
+      "tick": 1753,
+      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; live water imprint rg:mc:1744:7:return:footprint:terrain-impact; guard consumed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2049,
+      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 2053"
+    },
+    "payoff": {
+      "tick": 2055,
+      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; live water imprint rg:mc:2045:8:return:footprint:terrain-impact; guard consumed"
+    }
+  }
+}

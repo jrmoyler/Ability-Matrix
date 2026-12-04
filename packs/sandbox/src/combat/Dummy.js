@@ -1921,7 +1921,7 @@ export class Dummy {
    * @param {number} dt simulation delta — the corpse freezes with the sandbox
    * @param {import('three').Vector3|null} watch where to look, while it still can
    */
-  update(dt, watch = null) {
+  update(dt, watch = null, terrain = null) {
     if (this.state === 'gone') return;
     this._clock += dt;
     // Frozen: the statue standing in for it is drawn by whoever froze it, and
@@ -1961,7 +1961,7 @@ export class Dummy {
 
     // Down: the solver owns the bones, and the clock only decides when the body
     // stops being scenery. Two solvers, if it came apart.
-    for (const part of this.parts) part.ragdoll?.update(dt);
+    for (const part of this.parts) part.ragdoll?.update(dt, terrain);
     // And two solvers that know nothing of each other, so the torso would fall
     // straight through the legs it was cut off. This is the only thing that
     // puts the halves in each other's way, and it runs here rather than inside

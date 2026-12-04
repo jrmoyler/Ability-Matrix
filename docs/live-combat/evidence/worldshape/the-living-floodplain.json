@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/worldshape/the-living-floodplain",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Cast",
+        {
+          "arena": [
+            0,
+            -2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 203,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 249,
+        "energy": 86.46666666666663,
+        "cooldowns": {
+          "worldshape": 625
+        },
+        "recoveryUntil": 241,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.525,
+              0,
+              -0.645
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              2.671,
+              0,
+              -2.24
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              -9.2
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.5,
+              0,
+              -9.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:205:1:terrain-impact"
+        ],
+        "terrain": [
+          "mc:205:1"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 434,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 483,
+        "energy": 86.99999999999996,
+        "cooldowns": {
+          "worldshape": 857
+        },
+        "recoveryUntil": 473,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.42,
+              0,
+              -0.721
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.94,
+              0,
+              -3.357
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              -9.2
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.5,
+              0,
+              -9.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:437:2:terrain-impact"
+        ],
+        "terrain": [
+          "mc:437:2"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 218,
+      "description": "The Living Floodplain legal build site at 2.519, 0, -1.911; 78.2 energy remaining"
+    },
+    "payoff": {
+      "tick": 243,
+      "description": "WASD drove the player 0.552 m through the field; measured 0.145 m extra downstream displacement beyond the locomotion input; elevation 0 m"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 450,
+      "description": "The Living Floodplain legal build site at 1, 0, -3; 78.2 energy remaining"
+    },
+    "payoff": {
+      "tick": 477,
+      "description": "WASD drove the player 0.554 m through the field; measured 0.145 m extra downstream displacement beyond the locomotion input; elevation 0 m"
+    }
+  }
+}

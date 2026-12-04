@@ -174,3 +174,15 @@ test('each counter returns along its own path and resolves into distinct moving 
   assert.equal(paths.size, COUNTER_VARIANTS.length + 1);
   assert.equal(silhouettes.size, COUNTER_VARIANTS.length + 1);
 });
+
+test('an interrupted charge loses its anticipation ring without clearing unrelated casts',()=>{
+  const {v}=rig();
+  const cue={kind:'mechanic',family:'worldshape',uid:MECHANIC_PRESETS.worldshape.uid,
+    ownerId:'foe',position:[2,0,-4],direction:[0,0,1],tick:1};
+  v.cue({...cue,id:'interrupted',phase:'anticipation'});
+  v.cue({...cue,id:'other',phase:'anticipation'});
+  v.cue({...cue,id:'interrupted',phase:'refused',reason:'Interrupted by Feedback Execution'});
+  assert.deepEqual([...v.items.values()].map(i=>i.data.id),['other']);
+  assert.equal(v.effects.length,1);
+  v.dispose();
+});

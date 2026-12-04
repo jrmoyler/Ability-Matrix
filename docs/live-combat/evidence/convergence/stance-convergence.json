@@ -1,0 +1,261 @@
+{
+  "id": "stance-convergence",
+  "names": [
+    "Aegis Exemplar",
+    "Cybernetic Integration"
+  ],
+  "setup": "Standard visible practice bodies; simulation clock fixed at 30 Hz.",
+  "scenarios": [
+    {
+      "kind": "contested",
+      "input": [
+        "mechanics/stance/aegis-exemplar → Arm → arena (0, -2)",
+        "mechanics/convergence/cybernetic-integration → Arm → arena (1, -3)"
+      ],
+      "expected": "Fusion before the ingredient is available must refuse and refund.",
+      "observed": {
+        "id": "mc:586:6",
+        "ownerId": "caster",
+        "family": "convergence",
+        "uid": "mechanics/convergence/cybernetic-integration",
+        "tick": 601,
+        "ok": false,
+        "reason": "needs a compatible active region"
+      },
+      "frames": [
+        "stance-convergence-contested-trigger.jpg",
+        "stance-convergence-contested-payoff.jpg"
+      ],
+      "before": {
+        "tick": 584,
+        "energy": 88.33333333333321,
+        "held": "mechanics/stance/aegis-exemplar",
+        "anchors": [],
+        "results": [
+          {
+            "id": "mc:546:5",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 561,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [],
+        "impacts": [],
+        "reactions": []
+      },
+      "chargeLedger": {
+        "tick": 593,
+        "energy": 65.83333333333317,
+        "held": "mechanics/stance/aegis-exemplar",
+        "anchors": [],
+        "results": [
+          {
+            "id": "mc:546:5",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 561,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [],
+        "impacts": [],
+        "reactions": []
+      },
+      "after": {
+        "tick": 605,
+        "energy": 84.83333333333312,
+        "held": "mechanics/stance/aegis-exemplar",
+        "anchors": [],
+        "results": [
+          {
+            "id": "mc:546:5",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 561,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:586:6",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/cybernetic-integration",
+            "tick": 601,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          }
+        ],
+        "regions": [],
+        "impacts": [],
+        "reactions": []
+      }
+    },
+    {
+      "kind": "successful",
+      "input": [
+        "Arena Combat mechanics → Aegis Exemplar again to release the held finisher",
+        "mechanics/convergence/cybernetic-integration → Arm → arena (1, -3)"
+      ],
+      "expected": "releasing Aegis leaves its force footprint. The fusion consumes the live compatible imprint and resolves a typed reaction.",
+      "observed": {
+        "impact": {
+          "id": "mc:640:8:terrain-impact",
+          "consumed": [
+            "rg:mc:546:5:finish:terrain-impact"
+          ]
+        },
+        "reaction": {
+          "sources": [
+            "mc:546:5:finish:terrain-impact",
+            "mc:640:8:terrain-impact"
+          ],
+          "kind": "Autonomous Bastion",
+          "elements": [
+            "force",
+            "tech"
+          ]
+        }
+      },
+      "frames": [
+        "stance-convergence-successful-trigger.jpg",
+        "stance-convergence-successful-payoff.jpg"
+      ],
+      "before": {
+        "tick": 638,
+        "energy": 84.533333333333,
+        "held": null,
+        "anchors": [],
+        "results": [
+          {
+            "id": "mc:546:5",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 561,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:586:6",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/cybernetic-integration",
+            "tick": 601,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          },
+          {
+            "id": "mc:625:7",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 625,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [
+          {
+            "id": "rg:mc:546:5:finish:terrain-impact",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "element": "force",
+            "expiry": 715
+          }
+        ],
+        "impacts": [],
+        "reactions": []
+      },
+      "after": {
+        "tick": 664,
+        "energy": 70.46666666666631,
+        "held": null,
+        "anchors": [],
+        "results": [
+          {
+            "id": "mc:546:5",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 561,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:586:6",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/cybernetic-integration",
+            "tick": 601,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          },
+          {
+            "id": "mc:625:7",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 625,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:640:8",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/cybernetic-integration",
+            "tick": 655,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [
+          {
+            "id": "rg:mc:640:8:terrain-impact",
+            "uid": "mechanics/convergence/cybernetic-integration",
+            "element": "tech",
+            "expiry": 745
+          },
+          {
+            "id": "rg:ev:656:17",
+            "uid": "reaction/force|tech",
+            "element": "force",
+            "expiry": 776
+          },
+          {
+            "id": "rg:mc:640:8:response:0:spawn",
+            "uid": "mechanics/convergence/cybernetic-integration",
+            "element": "tech",
+            "expiry": 701
+          }
+        ],
+        "impacts": [
+          {
+            "id": "mc:640:8:terrain-impact",
+            "consumed": [
+              "rg:mc:546:5:finish:terrain-impact"
+            ]
+          }
+        ],
+        "reactions": [
+          {
+            "sources": [
+              "mc:546:5:finish:terrain-impact",
+              "mc:640:8:terrain-impact"
+            ],
+            "kind": "Autonomous Bastion",
+            "elements": [
+              "force",
+              "tech"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

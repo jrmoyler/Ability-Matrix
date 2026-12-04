@@ -164,3 +164,21 @@ test('round: HP, grace, reduction, the lethal blow ends it and nothing lands aft
   assert.equal(snap.player.hp, 30);
   assert.equal(snap.wizard.hitsTaken, 3);
 });
+
+test('starting a duel warms native CPU pools and shared vendor abilities with callable builders', async () => {
+  const {Duel}=await import('../packs/sandbox/src/combat/duel/Duel.js');
+  const warmed=[],built=[];
+  const opponent={
+    stop(){},_setStatus(){},_ensureWizard:async()=>({}),difficulty:DIFFICULTIES.adept,
+    _resolve:async()=>[
+      {uid:'codex/solarlash',native:true,nativeId:'solarlash'},
+      {uid:'linear/meteor',vendorId:'meteor',runtime:{prewarm:id=>built.push(id)}}
+    ],
+    app:{_prepare(key,build){warmed.push(key);build();},dummies:{addBody(){}}},
+    cpu:{prewarm:id=>built.push(id)},cpuCtx:{},_standWizard(){},_emit(){},
+    state(){return this.mode;}
+  };
+  assert.equal(await Duel.prototype._begin.call(opponent,'duel',{}),'duel');
+  assert.deepEqual(built,['solarlash','meteor']);
+  assert.deepEqual(warmed,['duel:codex/solarlash','linear/meteor']);
+});

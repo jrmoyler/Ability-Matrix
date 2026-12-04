@@ -1,23 +1,269 @@
 {
   "uid": "mechanics/counter/backdraft-reprisal",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/backdraft-reprisal"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 202,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 292,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 264
+        },
+        "recoveryUntil": 233,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              0.9,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/backdraft-reprisal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "before": {
+        "tick": 477,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 532,
+        "energy": 93.33333333333331,
+        "cooldowns": {
+          "counter": 565
+        },
+        "recoveryUntil": 534,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              0.9,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:511:2:return:footprint:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 203,
-      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 206"
+      "tick": 214,
+      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 217"
     },
     "payoff": {
-      "tick": 208,
-      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; live fire imprint rg:mc:199:1:return:footprint:terrain-impact; guard consumed"
+      "tick": 219,
+      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:210:1:return:footprint:terrain-impact; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 504,
-      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 507"
+      "tick": 515,
+      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 518"
     },
     "payoff": {
-      "tick": 510,
-      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; live fire imprint rg:mc:500:2:return:footprint:terrain-impact; guard consumed"
+      "tick": 521,
+      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:511:2:return:footprint:terrain-impact; guard consumed"
     }
   }
 }

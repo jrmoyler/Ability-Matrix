@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/weave/penumbra-web",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/penumbra-web"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 7979,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 8057,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 8663
+        },
+        "recoveryUntil": 8060,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.516,
+              0,
+              -3.134
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.727,
+              0,
+              -2.33
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.727,
+              0,
+              -3.58
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:7987:85",
+          "mc:8010:86",
+          "mc:8033:87"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/penumbra-web"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 8242,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 8347,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 8939
+        },
+        "recoveryUntil": 8336,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -1.5,
+              0,
+              -2.8
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:8245:88",
+          "mc:8277:89",
+          "mc:8309:90"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 8024,
+      "description": "2 placed anchors form 1 live links; first link mc:7987:85:mc:8010:86"
+    },
+    "payoff": {
+      "tick": 8048,
+      "description": "Caster moved from lane midpoint to 0.516, 0, -3.134 with active concealment."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 8291,
+      "description": "2 placed anchors form 1 live links; first link mc:8245:88:mc:8277:89"
+    },
+    "payoff": {
+      "tick": 8324,
+      "description": "Caster moved from lane midpoint to -1.5, 0, -2.8 with active concealment."
+    }
+  }
+}

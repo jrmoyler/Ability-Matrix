@@ -182,3 +182,46 @@ test('a conducted arc interrupts a charging target without removing other actors
  assert.equal(s.results.find(c=>c.id===command.id)?.reason,'Interrupted by Neural Thunder Grid');
  assert.equal(s.weave.anchors.size,2);
 });
+
+test('tectonic ground follows its actual triangle and lowers as the first anchor expires', () => {
+ const {m,s,place,p} = setup('quake');
+ place('a',[0,0,0]); place('b',[6,0,0]); m.advance();
+ assert.equal(s.worldshape.heightAt([2,0,2]),0);
+ place('c',[0,0,6]);
+ for(let i=0;i<=s.t(p.anticipation);i++)m.advance();
+ const apex=s.worldshape.heightAt([2,0,2]);
+ assert.ok(apex>.6);
+ assert.equal(s.worldshape.heightAt([4,0,4]),0);
+ assert.equal(s.worldshape.move([2,0,1],[2,0,2])[1],apex);
+ const firstExpiry=s.weave.anchors.get('a').expiresTick;
+ while(m.tick<firstExpiry-2)m.advance();
+ assert.ok(s.worldshape.heightAt([2,0,2])<apex);
+ while(m.tick<=firstExpiry)m.advance();
+ assert.equal(s.worldshape.heightAt([2,0,2]),0);
+});
+
+for (const behavior of ['shatter','flood']) test(behavior+' redirects an incoming projectile onto a different live body', async () => {
+ const {crossedWeave}=await import('../packs/sandbox/src/combat/ucsm/mechanics/WeaveTransit.js');
+ const {m,s,place}=setup(behavior);
+ place('a',[-2,0,0]);place('b',[2,0,0]);m.advance();
+ const from=[-2,0,-1], intended=[4,0,2];
+ m.setPosition('enemy',...from);m.setPosition('caster',...intended);
+ const path=crossedWeave(s.weave.links,from,intended);
+ assert.ok(path && Math.hypot(path.endpoint[0]-intended[0],path.endpoint[2]-intended[2])>1);
+ m.setPosition('ally',...path.endpoint);
+ m.submit({type:'hit',abilityUid:'drill/projectile',ownerId:'enemy',teamId:'enemy',targetIds:['caster'],position:intended,
+  sourcePosition:from,tags:['projectile'],damage:.2,element:'force'});
+ m.advance();
+ assert.equal(m.entities.get('caster').health,10);
+ assert.equal(m.entities.get('ally').health,9.8);
+ assert.equal(m.recentEvents.at(-1).weaveRoutes[0].recipient,'ally');
+});
+
+test('flood contact carries the actual enemy body and reports its displacement for rendering', () => {
+ const {m,place}=setup('flood');
+ m.setPosition('enemy',3,0,2);
+ place('a',[1,0,0]);place('b',[7,0,0]);place('c',[4,0,6]);m.advance();
+ const moved=m.effects.find(e=>e.kind==='weave-step'&&e.targetId==='enemy');
+ assert.ok(moved?.position[0]>3);
+ assert.deepEqual(m.entities.get('enemy').position,moved.position);
+});

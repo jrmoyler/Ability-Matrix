@@ -1,0 +1,318 @@
+{
+  "id": "worldshape-convergence-field-first",
+  "moves": [
+    "mechanics/worldshape/the-living-floodplain",
+    "mechanics/convergence/storm-catalyst"
+  ],
+  "inputs": [
+    "Raise Floodplain",
+    "Storm into water",
+    "Immediate repeat on spent imprint"
+  ],
+  "expected": "Dry charge refuses. A charged water imprint is consumed exactly once. Shared recovery and cooldown apply.",
+  "log": [
+    {
+      "phase": "water-ready",
+      "file": "worldshape-convergence-field-first-water-ready.jpg",
+      "tick": 237,
+      "energy": 85.39999999999996,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:197:1",
+          "expires": 518,
+          "ridges": []
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "element": "water",
+          "expires": 518
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:197:1",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:197:1:cast-start",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": []
+    },
+    {
+      "phase": "charged",
+      "file": "worldshape-convergence-field-first-charged.jpg",
+      "tick": 262,
+      "energy": 72.0666666666666,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:197:1",
+          "expires": 518,
+          "ridges": []
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:239:2:terrain-impact",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "element": "storm",
+          "expires": 344
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:197:1",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/convergence/storm-catalyst",
+          "id": "mc:239:2",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:197:1:cast-start",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:239:2:cast-start",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:pulse:254:hit",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "mc:239:2:terrain-impact",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "terrain-impact",
+          "consumed": [
+            "rg:mc:197:1:terrain-impact"
+          ]
+        },
+        {
+          "id": "ev:255:6",
+          "uid": "reaction/water|storm",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "ev:255:7",
+          "uid": "reaction/water|storm",
+          "type": "hit",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Storm Conduction",
+          "sources": [
+            "mc:197:1:terrain-impact",
+            "mc:239:2:terrain-impact"
+          ],
+          "participants": [
+            "dummy:0",
+            "dummy:1"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "shocked"
+            },
+            {
+              "entityId": "dummy:1",
+              "added": "shocked"
+            }
+          ]
+        },
+        {
+          "kind": "Storm Conduction",
+          "sources": [
+            "ev:255:6",
+            "mc:197:1:pulse:254:hit"
+          ],
+          "participants": [
+            "dummy:0"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "shocked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "repeat-denied",
+      "file": "worldshape-convergence-field-first-repeat-denied.jpg",
+      "tick": 276,
+      "energy": 75.79999999999993,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:197:1",
+          "expires": 518,
+          "ridges": []
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:239:2:terrain-impact",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "element": "storm",
+          "expires": 344
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:197:1",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/convergence/storm-catalyst",
+          "id": "mc:239:2",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/convergence/storm-catalyst",
+          "id": "mc:264:3",
+          "ok": false,
+          "reason": "recovering"
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:197:1:cast-start",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:239:2:cast-start",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:pulse:254:hit",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "mc:239:2:terrain-impact",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "terrain-impact",
+          "consumed": [
+            "rg:mc:197:1:terrain-impact"
+          ]
+        },
+        {
+          "id": "ev:255:6",
+          "uid": "reaction/water|storm",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "ev:255:7",
+          "uid": "reaction/water|storm",
+          "type": "hit",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Storm Conduction",
+          "sources": [
+            "mc:197:1:terrain-impact",
+            "mc:239:2:terrain-impact"
+          ],
+          "participants": [
+            "dummy:0",
+            "dummy:1"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "shocked"
+            },
+            {
+              "entityId": "dummy:1",
+              "added": "shocked"
+            }
+          ]
+        },
+        {
+          "kind": "Storm Conduction",
+          "sources": [
+            "ev:255:6",
+            "mc:197:1:pulse:254:hit"
+          ],
+          "participants": [
+            "dummy:0"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "shocked"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

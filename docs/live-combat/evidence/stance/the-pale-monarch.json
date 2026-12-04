@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/the-pale-monarch",
+  "cast": {
+    "trigger": {
+      "tick": 1447,
+      "description": "The Pale Monarch held; bank 0.653 from absorbed damage; caster health 0.347, sovereignty 88.33"
+    },
+    "payoff": {
+      "tick": 1464,
+      "description": "The Pale Monarch released; dummy:0 health + shield 0.650 → 0.000; bank 0.653 and held form consumed. Signature observations: retort=hit dummy:0 0.35"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1750,
+      "description": "The Pale Monarch held; bank 0.150 from absorbed damage; caster health 0.850, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1766,
+      "description": "The Pale Monarch released; dummy:0 health + shield 1.000 → 0.000; bank 0.150 and held form consumed. Signature observations: crystalline ammo=1; released shard at dummy:0 for 0.35"
+    }
+  }
+}

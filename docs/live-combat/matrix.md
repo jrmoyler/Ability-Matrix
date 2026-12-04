@@ -14,3 +14,21 @@ Each row identifies the sole implementation owner and the behavior under test. T
 | Counters × Worldshaping | Counters | Undertow Reversal and Continental Uprising. Check the shared recovery window, attacker damage and ridge survival in both orders. | `node tools/live-combat.mjs counter pairs` |
 | Counters × Convergence | Counters | Undertow Reversal and Promethean Ignition. Attempt a dry charge, return the water hit and consume its imprint. | `node tools/live-combat.mjs counter pairs` |
 | Worldshaping × Convergence | Worldshaping | The Living Floodplain and Storm Catalyst. Attempt dry charge, successful consumption and rapid reuse in both opening orders. | `node tools/live-combat.mjs worldshape pairs` |
+
+
+## Observed outcomes
+
+The traces identify each move, input sequence and simulation tick. Open the JPEG named in a trace for the corresponding gameplay frame.
+
+| Pair | Successful and contested observations | Trace |
+| --- | --- | --- |
+| Covenant × Stances | The 0.2 incoming hit cost 0.0371 HP on the consecrated lane and 0.07 after shrine destruction. Reversing the setup order while Aegis remained held produced 0.0371 again. | [Sanctum and Aegis](evidence/weave/weave-stance.json) |
+| Covenant × Counters | A late guard on the lane passed 0.053 damage. Breaking the shrine raised that to 0.1. In reverse order the counter expired and only the lane reduced the hit, to 0.106. | [Sanctum and Shatterpoint](evidence/weave/weave-counter.json) |
+| Covenant × Worldshaping | A ridge between anchor sites refused placement through it. After terrain expiry the link formed. | [Ridge first](evidence/worldshape/worldshape-weave-wall-first.json) |
+| Covenant × Convergence | The incomplete circuit did not supply fire. Closing the lane let fusion consume the linked anchors’ actual imprint. The trace names the consumed region and typed reaction. | [Infernal Circuit and Hydrodynamic Synthesis](evidence/convergence/weave-convergence.json) |
+| Stances × Counters | The timely guard dropped attacker HP from 1 to 0.15 without filling the stance bank. The mistimed guard left the caster at 0.895 HP and banked 0.195. | [Aegis and Backdraft](evidence/stance/aegis-backdraft.json) |
+| Stances × Worldshaping | The rapid second placement was rejected. Releasing the stance consumed the form while leaving the same three-ridge field in both opening orders. | [Stance first](evidence/stance/aegis-ridge-stance-first.json) · [Ridge first](evidence/stance/aegis-ridge-terrain-first.json) |
+| Stances × Convergence | Charging against a held Aegis was refused. Its release produced the force imprint consumed by Cybernetic Integration. | [Aegis and Cybernetic Integration](evidence/convergence/stance-convergence.json) |
+| Counters × Worldshaping | An overlapping input was refused during recovery. The timed return then damaged the attacker, with the prior ridge still present. Both orders were played. | [Counter first](evidence/counter/counter-terrain-counter-first.json) · [Terrain first](evidence/counter/counter-terrain-terrain-first.json) |
+| Counters × Convergence | The dry charge was refused. Undertow reduced attacker HP to 0.4 and supplied water. Ignition consumed the named imprint and took the attacker to zero. | [Undertow and Ignition](evidence/counter/counter-convergence.json) |
+| Worldshaping × Convergence | Dry ground refused the charge. Storm Catalyst consumed the region supplied by Floodplain once. The rapid repeat was refused. | [Field first](evidence/worldshape/worldshape-convergence-field-first.json) · [Charge first](evidence/worldshape/worldshape-convergence-charge-first.json) |

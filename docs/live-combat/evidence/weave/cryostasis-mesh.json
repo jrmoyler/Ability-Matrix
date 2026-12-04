@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 754,
+        "tick": 740,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 844,
-        "energy": 96.13333333333331,
+        "tick": 836,
+        "energy": 100,
         "cooldowns": {
-          "weave": 1480
+          "weave": 1454
         },
-        "recoveryUntil": 847,
+        "recoveryUntil": 821,
         "bodies": [
           {
             "id": "caster",
@@ -82,22 +82,12 @@
           },
           {
             "id": "dummy:0",
-            "health": 0.35,
-            "shield": 0,
+            "health": 1,
+            "shield": 0.19999999999999996,
             "at": [
-              1.597,
+              1.596,
               0,
-              -2.421
-            ]
-          },
-          {
-            "id": "dummy:1",
-            "health": 0.35,
-            "shield": 0,
-            "at": [
-              1.597,
-              0,
-              -3.671
+              -2.422
             ]
           },
           {
@@ -112,14 +102,14 @@
           }
         ],
         "anchors": [
-          "mc:774:7",
-          "mc:797:8",
-          "mc:820:9"
+          "mc:748:7",
+          "mc:771:8",
+          "mc:794:9"
         ],
         "regions": [
-          "rg:mc:774:7:mc:797:8:837:terrain-impact",
-          "rg:mc:774:7:mc:820:9:837:terrain-impact",
-          "rg:mc:797:8:mc:820:9:837:terrain-impact"
+          "rg:mc:748:7:mc:771:8:810:terrain-impact",
+          "rg:mc:748:7:mc:794:9:810:terrain-impact",
+          "rg:mc:771:8:mc:794:9:810:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -153,7 +143,7 @@
         }
       ],
       "before": {
-        "tick": 1029,
+        "tick": 1021,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -207,12 +197,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1134,
-        "energy": 96.93333333333324,
+        "tick": 1132,
+        "energy": 98.53333333333323,
         "cooldowns": {
-          "weave": 1756
+          "weave": 1748
         },
-        "recoveryUntil": 1123,
+        "recoveryUntil": 1115,
         "bodies": [
           {
             "id": "caster",
@@ -226,8 +216,8 @@
           },
           {
             "id": "dummy:0",
-            "health": 0.35,
-            "shield": 0,
+            "health": 1,
+            "shield": 0.19999999999999996,
             "at": [
               -0.05,
               0,
@@ -256,12 +246,14 @@
           }
         ],
         "anchors": [
-          "mc:1032:10",
-          "mc:1064:11",
-          "mc:1096:12"
+          "mc:1024:10",
+          "mc:1056:11",
+          "mc:1088:12"
         ],
         "regions": [
-          "rg:mc:1032:10:mc:1064:11:1107:terrain-impact"
+          "rg:mc:1024:10:mc:1056:11:1107:terrain-impact",
+          "rg:mc:1024:10:mc:1088:12:1107:terrain-impact",
+          "rg:mc:1056:11:mc:1088:12:1107:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -272,22 +264,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 811,
-      "description": "2 placed anchors form 1 live links; first link mc:774:7:mc:797:8"
+      "tick": 785,
+      "description": "2 placed anchors form 1 live links; first link mc:748:7:mc:771:8"
     },
     "payoff": {
-      "tick": 835,
-      "description": "mc:774:7:mc:820:9:834 hit dummy:1: vitality 1 → 0.35; exposure chilled; 3 links remain."
+      "tick": 836,
+      "description": "Armored target dummy:0 slowed to ×0.65 on tick 835, then froze at ×0 with brittle exposure and 1.2 remaining vitality."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1078,
-      "description": "2 placed anchors form 1 live links; first link mc:1032:10:mc:1064:11"
+      "tick": 1070,
+      "description": "2 placed anchors form 1 live links; first link mc:1024:10:mc:1056:11"
     },
     "payoff": {
-      "tick": 1111,
-      "description": "mc:1064:11:mc:1096:12:1110 hit dummy:1: vitality 1 → 0.35; exposure chilled; 3 links remain."
+      "tick": 1130,
+      "description": "Armored target dummy:0 slowed to ×0.65 on tick 1129, then froze at ×0 with brittle exposure and 1.2 remaining vitality."
     }
   }
 }

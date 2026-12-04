@@ -253,7 +253,11 @@ export function prepareCounterPractice(s, p, source, defender, eventId) {
   if (p.uid === 'mechanics/counter/feedback-execution') {
     // A real, costed hostile wind-up is capable of finishing when the
     // player misses. A perfect return interrupts only this attacker's charge.
-    s.command({ family: 'worldshape', ownerId: source.id, position: [...source.position] });
+    for(const [dx,dz] of [[4,0],[-4,0],[0,-4],[0,4]]){
+      const position=[source.position[0]+dx,0,source.position[2]+dz];
+      const cast={family:'worldshape',ownerId:source.id,position,direction:[dx/4,0,dz/4]};
+      if (!s.worldshape.placement(cast).reason){s.command(cast);break;}
+    }
   }
   if (p.counterEffect === 'void') {
     const at = defender.position;

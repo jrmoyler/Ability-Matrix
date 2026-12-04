@@ -259,6 +259,23 @@ export class MechanicAutoCast {
     const slug = fullUid.split('/').at(-1);
     const m = s.m;
     const caster = m.entities.get('caster');
+    if (['ember','tide','cadence','venom','horizon','chain'].includes(preset.passive)) {
+      // Free-practice combo: animate three standard strikes. The held stance
+      // consumes the ordinary cast and contact stream, just as it does when
+      // the player supplies standard abilities during a manual activation.
+      const foes = [...m.entities.values()].filter(e => e.alive && e.teamId !== caster.teamId &&
+        !s.worldshape.blocked(caster.position,e.position) && Math.hypot(e.position[0]-c.x,e.position[2]-c.z)<=preset.range);
+      for (let i=0;i<3 && live();i++) {
+        const target=foes[i%Math.max(1,foes.length)] ?? m.entities.get(attacker);
+        const strike={ownerId:'caster',teamId:caster.teamId,element:preset.element,
+          abilityUid:'sandbox/practice-combo',castId:held.id+':practice:'+i,position:[...caster.position]};
+        this.app._throwBody?.(Math.atan2(target.position[0]-c.x,target.position[2]-c.z),'cast'+(i+1));
+        m.submit({...strike,type:'cast-start'});
+        if (target.alive) m.submit({...strike,type:'hit',targetIds:[target.id],damage:0.04,tags:['practice-strike']});
+        await this._seconds(.38);
+      }
+      if (!live()) return {ok:false,reason:'superseded'};
+    }
     if (interactive) {
       for (let i = 0; i < 3 && live(); i++) {
         if (!m.entities.get(attacker)?.alive) attacker = this._attacker({ maxDistance });
@@ -290,7 +307,7 @@ export class MechanicAutoCast {
         damage: Math.min(safeBlow, preset.bankCap / preset.reduction / 3 + 0.02),
         abilityUid: 'sandbox/strike',
         element: STANCE_BLOW[slug] ?? 'fire',
-        tags: ['pulse'],
+        tags: [preset.passive === 'retaliate' ? 'projectile' : 'pulse'],
         sourcePosition: m.entities.get(attacker).position
       });
       await this._seconds(0.12);

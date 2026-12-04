@@ -1,0 +1,158 @@
+{
+  "setup": "Identical queued guard, hostile hit and actor positions. Each revision uses its own actual fixed-tick UCSM. Actor health starts at 20.",
+  "base": {
+    "backdraft": {
+      "primaryHP": 19.15,
+      "rearHP": 20,
+      "frontHP": 20,
+      "fireFootprint": {
+        "kind": "disc",
+        "x": 4,
+        "z": 0,
+        "r": 1.8
+      }
+    },
+    "shatterpoint": {
+      "defenderAfterFollowThrough": 19.6,
+      "attackerAfterFracture": 19,
+      "defenderAfterNextAttack": 19.200000000000003
+    },
+    "feedback": {
+      "attacker": {
+        "id": "mc:4:1",
+        "ownerId": "foe",
+        "family": "worldshape",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "tick": 25,
+        "ok": true,
+        "reason": null
+      },
+      "independent": {
+        "id": "mc:4:2",
+        "ownerId": "other",
+        "family": "worldshape",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "tick": 25,
+        "ok": true,
+        "reason": null
+      },
+      "terrainOwners": [
+        "foe",
+        "other"
+      ]
+    },
+    "undertow": {
+      "start": [
+        4,
+        0,
+        0
+      ],
+      "end": [
+        4,
+        0,
+        0
+      ],
+      "attackerHP": 19.4,
+      "waterFootprint": {
+        "kind": "disc",
+        "x": 4,
+        "z": 0,
+        "r": 3
+      }
+    },
+    "faultline": {
+      "atContact": {
+        "height": 0,
+        "blocksWalk": false,
+        "blocksSight": false
+      },
+      "afterExpiry": {
+        "height": 0,
+        "blocksWalk": false,
+        "blocksSight": false
+      }
+    },
+    "facet": {
+      "originalShooterHP": 19.4,
+      "firstContactHP": 20,
+      "defenderShield": 0.15
+    }
+  },
+  "candidate": {
+    "backdraft": {
+      "primaryHP": 19.15,
+      "rearHP": 19.15,
+      "frontHP": 20,
+      "fireFootprint": {
+        "kind": "disc",
+        "x": 5.8,
+        "z": 0,
+        "r": 1.8
+      }
+    },
+    "shatterpoint": {
+      "defenderAfterFollowThrough": 20,
+      "attackerAfterFracture": 19,
+      "defenderAfterNextAttack": 19.6
+    },
+    "feedback": {
+      "attacker": {
+        "id": "mc:4:1",
+        "ownerId": "foe",
+        "family": "worldshape",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "tick": 5,
+        "ok": false,
+        "reason": "Interrupted by Feedback Execution"
+      },
+      "independent": {
+        "id": "mc:4:2",
+        "ownerId": "other",
+        "family": "worldshape",
+        "uid": "mechanics/worldshape/continental-uprising",
+        "tick": 25,
+        "ok": true,
+        "reason": null
+      },
+      "terrainOwners": [
+        "other"
+      ]
+    },
+    "undertow": {
+      "start": [
+        4,
+        0,
+        0
+      ],
+      "end": [
+        4,
+        0,
+        1.25
+      ],
+      "attackerHP": 19.4,
+      "waterFootprint": {
+        "kind": "disc",
+        "x": 4,
+        "z": 1.25,
+        "r": 3
+      }
+    },
+    "faultline": {
+      "atContact": {
+        "height": 0.65,
+        "blocksWalk": true,
+        "blocksSight": true
+      },
+      "afterExpiry": {
+        "height": 0,
+        "blocksWalk": false,
+        "blocksSight": false
+      }
+    },
+    "facet": {
+      "originalShooterHP": 20,
+      "firstContactHP": 19.4,
+      "defenderShield": 0.15
+    }
+  }
+}

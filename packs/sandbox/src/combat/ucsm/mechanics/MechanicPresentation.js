@@ -221,7 +221,23 @@ export class MechanicPresentation {
     const g = new Group();
     g.name = `mechanic:${kind}`;
     const frostWeave = data.uid === 'mechanics/weave/cryostasis-mesh';
-    if(kind==='counter-ridge'){
+    if (kind === 'tectonic-field') {
+      const points = data.vertices;
+      const center = [points.reduce((n,p)=>n+p[0]/3,0),1,points.reduce((n,p)=>n+p[2]/3,0)];
+      const vertices = [];
+      for (let i=0;i<3;i++) {
+        const a=points[i], b=points[(i+1)%3];
+        const up=(b[2]-a[2])*(center[0]-a[0])-(b[0]-a[0])*(center[2]-a[2]);
+        vertices.push(...a,...(up>0?b:center),...(up>0?center:b));
+      }
+      const geometry=new BufferGeometry();
+      geometry.setAttribute('position',new Float32BufferAttribute(vertices,3));
+      geometry.computeVertexNormals();
+      const bedrock=new Mesh(geometry,this.mat.strata);
+      bedrock.receiveShadow=true;
+      g.add(bedrock);
+      g.userData.tectonicGeometry=geometry;
+    } else if(kind==='counter-ridge'){
       const r=data.shape.r;
       this.mesh('ridge','strata',g,0,P.worldshape.height*.5,0,r,P.worldshape.height/2.4,r);
       g.rotation.y=Math.atan2(data.direction[0],data.direction[2]);
@@ -430,6 +446,14 @@ export class MechanicPresentation {
   }
   cue(c) {
     if (c.kind !== 'mechanic') return;
+    if (c.phase === 'refused') {
+      for (const [id,item] of this.items) {
+        if (item.kind !== 'anticipation' || item.data.id !== c.id) continue;
+        this.remove(id);
+        this.effects = this.effects.filter(effect => effect !== id);
+      }
+      return;
+    }
     const durations = {
       anticipation: (MECHANIC_VARIANTS[c.uid] ?? P[c.family])?.anticipation ?? 0.4,
       reversal: 0.7,
@@ -459,6 +483,7 @@ export class MechanicPresentation {
         double.traverse(part => { if (part.skeleton) skeletons.add(part.skeleton); });
         for (const skeleton of skeletons) skeleton.dispose();
       }
+      i.g.userData.tectonicGeometry?.dispose();
       this.scene.remove(i.g);
       this.items.delete(id);
     }
@@ -482,6 +507,10 @@ export class MechanicPresentation {
     };
     for (const a of s.weave.anchors.values()) sync(a.id, 'anchor', a);
     for (const a of s.weave.links) sync(a.id, 'link', a);
+    for (const field of s.weave.tectonicFields()) {
+      const item=sync(field.id,'tectonic-field',field);
+      item.g.children[0].scale.y=field.lift;
+    }
     for (const a of s.stance.active.values()) sync(a.id, 'stance', a);
     for (const field of s.m.regions.values()) {
       if(field.tag!=='ember-footprint' && field.tag!=='titan-uplift') continue;
@@ -525,7 +554,7 @@ export class MechanicPresentation {
       if (this.reducedMotion && i.data.family === 'convergence' && ['anticipation', 'convergence'].includes(i.kind)) scale = 1;
       if (this.reducedMotion && ['anchor', 'link', 'weave-burst', 'anchor-break', 'anchor-expire'].includes(i.kind)) scale = 1;
       if (i.kind === 'terrain-pulse' && (this.reducedMotion || i.data.domainBeat)) scale = 1;
-      i.g.scale.setScalar(i.kind === 'link' || i.kind === 'weave-burst' ? 1 : scale);
+      i.g.scale.setScalar(i.kind === 'link' || i.kind === 'weave-burst' || i.kind === 'tectonic-field' ? 1 : scale);
       if (['stance', 'counter'].includes(i.kind)) {
         const e = s.m.entities.get(i.data.ownerId);
         if (e) i.g.position.fromArray(e.position);

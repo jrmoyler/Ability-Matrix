@@ -1,23 +1,267 @@
 {
   "uid": "mechanics/counter/feedback-execution",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/feedback-execution"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 285,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 248
+        },
+        "recoveryUntil": 226,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.30000000000000004,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.55,
+            "shield": 0,
+            "at": [
+              1.3,
+              0,
+              -2.6
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/feedback-execution"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "before": {
+        "tick": 470,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 525,
+        "energy": 93.33333333333331,
+        "cooldowns": {
+          "counter": 549
+        },
+        "recoveryUntil": 527,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.30000000000000004,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.55,
+            "shield": 0,
+            "at": [
+              1.3,
+              0,
+              -2.6
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 1233,
-      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 1235"
+      "tick": 207,
+      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 209"
     },
     "payoff": {
-      "tick": 1238,
-      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; dummy:1 splash vitality 1 → 0.55; guard consumed"
+      "tick": 212,
+      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:207:2; dummy:1 splash vitality 1 → 0.55; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1534,
-      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 1536"
+      "tick": 508,
+      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 510"
     },
     "payoff": {
-      "tick": 1540,
-      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; dummy:1 splash vitality 1 → 0.55; guard consumed"
+      "tick": 514,
+      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:509:4; dummy:1 splash vitality 1 → 0.55; guard consumed"
     }
   }
 }

@@ -1,0 +1,267 @@
+{
+  "id": "weave-convergence",
+  "names": [
+    "Infernal Circuit",
+    "Hydrodynamic Synthesis"
+  ],
+  "setup": "Standard visible practice bodies; simulation clock fixed at 30 Hz.",
+  "scenarios": [
+    {
+      "kind": "contested",
+      "input": [
+        "mechanics/weave/infernal-circuit → Arm → arena (-1, -3)",
+        "mechanics/convergence/hydrodynamic-synthesis → Arm → arena (1, -3)"
+      ],
+      "expected": "Fusion before the ingredient is available must refuse and refund.",
+      "observed": {
+        "id": "mc:237:2",
+        "ownerId": "caster",
+        "family": "convergence",
+        "uid": "mechanics/convergence/hydrodynamic-synthesis",
+        "tick": 252,
+        "ok": false,
+        "reason": "needs a compatible active region"
+      },
+      "frames": [
+        "weave-convergence-contested-trigger.jpg",
+        "weave-convergence-contested-payoff.jpg"
+      ],
+      "before": {
+        "tick": 235,
+        "energy": 99.86666666666663,
+        "held": null,
+        "anchors": [
+          "mc:197:1"
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "weave",
+            "uid": "mechanics/weave/infernal-circuit",
+            "tick": 209,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [],
+        "impacts": [],
+        "reactions": []
+      },
+      "chargeLedger": {
+        "tick": 244,
+        "energy": 81.6,
+        "held": null,
+        "anchors": [
+          "mc:197:1"
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "weave",
+            "uid": "mechanics/weave/infernal-circuit",
+            "tick": 209,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [],
+        "impacts": [],
+        "reactions": []
+      },
+      "after": {
+        "tick": 256,
+        "energy": 100,
+        "held": null,
+        "anchors": [
+          "mc:197:1"
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "weave",
+            "uid": "mechanics/weave/infernal-circuit",
+            "tick": 209,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:237:2",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/hydrodynamic-synthesis",
+            "tick": 252,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          }
+        ],
+        "regions": [],
+        "impacts": [],
+        "reactions": []
+      }
+    },
+    {
+      "kind": "successful",
+      "input": [
+        "mechanics/weave/infernal-circuit → Arm → arena (2, -3)",
+        "mechanics/convergence/hydrodynamic-synthesis → Arm → arena (1, -3)"
+      ],
+      "expected": "second anchor completes a fire lane. The fusion consumes the live compatible imprint and resolves a typed reaction.",
+      "observed": {
+        "impact": {
+          "id": "mc:335:4:terrain-impact",
+          "consumed": [
+            "rg:mc:197:1:mc:278:3:342:terrain-impact"
+          ]
+        },
+        "reaction": {
+          "sources": [
+            "mc:197:1:mc:278:3:342:terrain-impact",
+            "mc:335:4:terrain-impact"
+          ],
+          "kind": "Vapor Dominion",
+          "elements": [
+            "fire",
+            "water"
+          ]
+        }
+      },
+      "frames": [
+        "weave-convergence-successful-trigger.jpg",
+        "weave-convergence-successful-payoff.jpg"
+      ],
+      "before": {
+        "tick": 333,
+        "energy": 100,
+        "held": null,
+        "anchors": [
+          "mc:197:1",
+          "mc:278:3"
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "weave",
+            "uid": "mechanics/weave/infernal-circuit",
+            "tick": 209,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:237:2",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/hydrodynamic-synthesis",
+            "tick": 252,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          },
+          {
+            "id": "mc:278:3",
+            "ownerId": "caster",
+            "family": "weave",
+            "uid": "mechanics/weave/infernal-circuit",
+            "tick": 290,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [
+          {
+            "id": "rg:mc:197:1:mc:278:3:324:terrain-impact",
+            "uid": "mechanics/weave/infernal-circuit",
+            "element": "fire",
+            "expiry": 342
+          }
+        ],
+        "impacts": [],
+        "reactions": []
+      },
+      "after": {
+        "tick": 359,
+        "energy": 86.13333333333331,
+        "held": null,
+        "anchors": [
+          "mc:197:1",
+          "mc:278:3"
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "weave",
+            "uid": "mechanics/weave/infernal-circuit",
+            "tick": 209,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:237:2",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/hydrodynamic-synthesis",
+            "tick": 252,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          },
+          {
+            "id": "mc:278:3",
+            "ownerId": "caster",
+            "family": "weave",
+            "uid": "mechanics/weave/infernal-circuit",
+            "tick": 290,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:335:4",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/hydrodynamic-synthesis",
+            "tick": 350,
+            "ok": true,
+            "reason": null
+          }
+        ],
+        "regions": [
+          {
+            "id": "rg:mc:335:4:terrain-impact",
+            "uid": "mechanics/convergence/hydrodynamic-synthesis",
+            "element": "water",
+            "expiry": 440
+          },
+          {
+            "id": "rg:ev:351:10",
+            "uid": "reaction/fire|water",
+            "element": "water",
+            "expiry": 471
+          }
+        ],
+        "impacts": [
+          {
+            "id": "mc:335:4:terrain-impact",
+            "consumed": [
+              "rg:mc:197:1:mc:278:3:342:terrain-impact"
+            ]
+          }
+        ],
+        "reactions": [
+          {
+            "sources": [
+              "mc:197:1:mc:278:3:342:terrain-impact",
+              "mc:335:4:terrain-impact"
+            ],
+            "kind": "Vapor Dominion",
+            "elements": [
+              "fire",
+              "water"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "pair": "Resonant Counters × Worldshaping",
+  "moves": [
+    "mechanics/counter/undertow-reversal",
+    "mechanics/worldshape/continental-uprising"
+  ],
+  "order": [
+    "mechanics/counter/undertow-reversal",
+    "mechanics/worldshape/continental-uprising"
+  ],
+  "terrainPoint": [
+    4,
+    -1
+  ],
+  "expected": "Shared recovery rejects the overlapping second command. After recovery, open terrain and a timed counter coexist. The return damages the attacker and leaves the existing ridge active.",
+  "inputs": [
+    "Arm first move and click",
+    "Arm second move and click immediately",
+    "Wait out recovery",
+    "Raise missing ridge then Arm counter on the drill telegraph"
+  ],
+  "log": [
+    {
+      "image": "counter-terrain-counter-first-recovery.jpg",
+      "hud": "counter-terrain-counter-first-recovery-hud.jpg",
+      "tick": 552,
+      "energy": 94.13333333333331,
+      "actors": [
+        {
+          "id": "caster",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:0",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:1",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:2",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        }
+      ],
+      "regions": [],
+      "terrain": [],
+      "results": [
+        {
+          "id": "mc:528:4",
+          "uid": "mechanics/counter/undertow-reversal",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:531:5",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "ok": false,
+          "reason": "recovering"
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:528:4:cast-start",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "cast-start",
+          "cast": "mc:528:4",
+          "targets": [],
+          "spent": []
+        }
+      ]
+    },
+    {
+      "image": "counter-terrain-counter-first-return.jpg",
+      "tick": 718,
+      "energy": 87.79999999999991,
+      "actors": [
+        {
+          "id": "caster",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:0",
+          "hp": 0.4,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:1",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:2",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        }
+      ],
+      "regions": [
+        {
+          "id": "rg:mc:624:6:terrain-impact",
+          "source": "mechanics/worldshape/continental-uprising",
+          "element": "earth",
+          "expires": 945
+        },
+        {
+          "id": "rg:mc:703:7:return:footprint:terrain-impact",
+          "source": "mechanics/counter/undertow-reversal",
+          "element": "water",
+          "expires": 769
+        },
+        {
+          "id": "rg:ev:710:16",
+          "source": "reaction/earth|water",
+          "element": "earth",
+          "expires": 830
+        },
+        {
+          "id": "rg:ev:710:17",
+          "source": "reaction/earth|water",
+          "element": "earth",
+          "expires": 830
+        }
+      ],
+      "terrain": [
+        {
+          "id": "mc:624:6",
+          "uid": "mechanics/worldshape/continental-uprising"
+        }
+      ],
+      "results": [
+        {
+          "id": "mc:528:4",
+          "uid": "mechanics/counter/undertow-reversal",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:531:5",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "ok": false,
+          "reason": "recovering"
+        },
+        {
+          "id": "mc:624:6",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:703:7",
+          "uid": "mechanics/counter/undertow-reversal",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:528:4:cast-start",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "cast-start",
+          "cast": "mc:528:4",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:624:6:cast-start",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "cast-start",
+          "cast": "mc:624:6",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:624:6:terrain-impact",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "terrain-impact",
+          "cast": "mc:624:6",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:703:7:cast-start",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "cast-start",
+          "cast": "mc:703:7",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "drill:1",
+          "uid": "practice/telegraphed-strike",
+          "type": "hit",
+          "cast": null,
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:703:7:return:hit",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "hit",
+          "cast": "mc:703:7:return",
+          "targets": [
+            "dummy:0"
+          ],
+          "spent": []
+        },
+        {
+          "id": "mc:703:7:return:footprint:terrain-impact",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "terrain-impact",
+          "cast": "mc:703:7:return:footprint",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "ev:710:16",
+          "uid": "reaction/earth|water",
+          "type": "terrain-impact",
+          "cast": null,
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "ev:710:17",
+          "uid": "reaction/earth|water",
+          "type": "terrain-impact",
+          "cast": null,
+          "targets": [],
+          "spent": []
+        }
+      ]
+    }
+  ]
+}

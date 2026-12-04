@@ -1,0 +1,311 @@
+{
+  "pair": "Resonant Counters × Convergence Casting",
+  "moves": [
+    "mechanics/counter/undertow-reversal",
+    "mechanics/convergence/promethean-ignition"
+  ],
+  "expected": "Ignition refuses a dry charge. A timed water return leaves an imprint. Ignition consumes it once and injures a target.",
+  "inputs": [
+    "Arm Ignition on bare ground",
+    "Arm Undertow and click on the opt-in attack drill telegraph",
+    "After recovery Arm Ignition at the attacker"
+  ],
+  "log": [
+    {
+      "image": "counter-convergence-bare.jpg",
+      "hud": "counter-convergence-bare-hud.jpg",
+      "tick": 944,
+      "energy": 100,
+      "actors": [
+        {
+          "id": "caster",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:0",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:1",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:2",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        }
+      ],
+      "regions": [],
+      "terrain": [],
+      "results": [
+        {
+          "id": "mc:905:8",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "ok": false,
+          "reason": "needs a compatible active region"
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:905:8:cast-start",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "type": "cast-start",
+          "cast": "mc:905:8",
+          "targets": [],
+          "spent": []
+        }
+      ]
+    },
+    {
+      "image": "counter-convergence-imprint.jpg",
+      "tick": 992,
+      "energy": 91.73333333333332,
+      "actors": [
+        {
+          "id": "caster",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:0",
+          "hp": 0.4,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:1",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:2",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        }
+      ],
+      "regions": [
+        {
+          "id": "rg:mc:977:9:return:footprint:terrain-impact",
+          "source": "mechanics/counter/undertow-reversal",
+          "element": "water",
+          "expires": 1043
+        }
+      ],
+      "terrain": [],
+      "results": [
+        {
+          "id": "mc:905:8",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "ok": false,
+          "reason": "needs a compatible active region"
+        },
+        {
+          "id": "mc:977:9",
+          "uid": "mechanics/counter/undertow-reversal",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:905:8:cast-start",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "type": "cast-start",
+          "cast": "mc:905:8",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:977:9:cast-start",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "cast-start",
+          "cast": "mc:977:9",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "drill:2",
+          "uid": "practice/telegraphed-strike",
+          "type": "hit",
+          "cast": null,
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:977:9:return:hit",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "hit",
+          "cast": "mc:977:9:return",
+          "targets": [
+            "dummy:0"
+          ],
+          "spent": []
+        },
+        {
+          "id": "mc:977:9:return:footprint:terrain-impact",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "terrain-impact",
+          "cast": "mc:977:9:return:footprint",
+          "targets": [],
+          "spent": []
+        }
+      ]
+    },
+    {
+      "image": "counter-convergence-nova.jpg",
+      "tick": 1029,
+      "energy": 81.59999999999995,
+      "actors": [
+        {
+          "id": "caster",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:0",
+          "hp": 0,
+          "shield": 0,
+          "alive": false
+        },
+        {
+          "id": "dummy:1",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        },
+        {
+          "id": "dummy:2",
+          "hp": 1,
+          "shield": 0,
+          "alive": true
+        }
+      ],
+      "regions": [
+        {
+          "id": "rg:mc:1009:10:terrain-impact",
+          "source": "mechanics/convergence/promethean-ignition",
+          "element": "fire",
+          "expires": 1114
+        },
+        {
+          "id": "rg:ev:1025:26",
+          "source": "reaction/fire|water",
+          "element": "water",
+          "expires": 1145
+        }
+      ],
+      "terrain": [],
+      "results": [
+        {
+          "id": "mc:905:8",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "ok": false,
+          "reason": "needs a compatible active region"
+        },
+        {
+          "id": "mc:977:9",
+          "uid": "mechanics/counter/undertow-reversal",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:1009:10",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:905:8:cast-start",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "type": "cast-start",
+          "cast": "mc:905:8",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:977:9:cast-start",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "cast-start",
+          "cast": "mc:977:9",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "drill:2",
+          "uid": "practice/telegraphed-strike",
+          "type": "hit",
+          "cast": null,
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:977:9:return:hit",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "hit",
+          "cast": "mc:977:9:return",
+          "targets": [
+            "dummy:0"
+          ],
+          "spent": []
+        },
+        {
+          "id": "mc:977:9:return:footprint:terrain-impact",
+          "uid": "mechanics/counter/undertow-reversal",
+          "type": "terrain-impact",
+          "cast": "mc:977:9:return:footprint",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:1009:10:cast-start",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "type": "cast-start",
+          "cast": "mc:1009:10",
+          "targets": [],
+          "spent": []
+        },
+        {
+          "id": "mc:1009:10:terrain-impact",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "type": "terrain-impact",
+          "cast": "mc:1009:10",
+          "targets": [],
+          "spent": [
+            "rg:mc:977:9:return:footprint:terrain-impact"
+          ]
+        },
+        {
+          "id": "mc:1009:10:strike:0:hit",
+          "uid": "mechanics/convergence/promethean-ignition",
+          "type": "hit",
+          "cast": "mc:1009:10",
+          "targets": [
+            "dummy:0"
+          ],
+          "spent": []
+        },
+        {
+          "id": "ev:1025:26",
+          "uid": "reaction/fire|water",
+          "type": "terrain-impact",
+          "cast": null,
+          "targets": [],
+          "spent": []
+        }
+      ]
+    }
+  ]
+}

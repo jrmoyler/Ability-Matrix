@@ -91,22 +91,25 @@ export async function pairs(d) {
     await d.advance(20);
     if (weave) await play(row.source, 2, -3, 52);
     else {
-      await arm(d, row.source);
-      steps.push('Arm held Aegis to release its finisher');
+      const panel = d.frame.locator('details.mechanic-controls');
+      if (!(await panel.evaluate((el) => el.open))) await panel.locator('summary').press('Enter');
+      await panel.locator('button[data-mechanic="stance"]').press('Enter');
+      await panel.locator('summary').press('Enter');
+      steps.push('Arena Combat mechanics → Aegis Exemplar again to release the held finisher');
       await d.advance(13);
     }
     if (weave) {
       // The charge commits 15 ticks later. Aim mid-pulse so the next imprint
       // has actually entered the manager before the convergence commits.
-      const {tick,period} = await d.frame.evaluate(uid=>{
-        const h=app.combat.mechanics;
-        return {tick:h.systems.m.tick,period:h.systems.t(h.auto.presetOf(uid).pulse)};
-      },row.source);
-      await d.advance((Math.floor(period / 2) - tick % period + period) % period);
+      const { tick, period } = await d.frame.evaluate((uid) => {
+        const h = app.combat.mechanics;
+        return { tick: h.systems.m.tick, period: h.systems.t(h.auto.presetOf(uid).pulse) };
+      }, row.source);
+      await d.advance((Math.floor(period / 2) - (tick % period) + period) % period);
     }
     const primed = await inspect(d, row);
     const ingredients = primed.regions.filter((r) => r.element === row.element && r.uid === row.source);
-    assert.ok(ingredients.length, 'live ingredient from named source');
+    assert.ok(ingredients.length, 'live ingredient from named source ' + JSON.stringify(primed));
     const successBefore = await capture(d, row.id, 'successful-trigger');
     await arm(d, row.fusion);
     await d.aim(1, -3);

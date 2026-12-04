@@ -279,8 +279,8 @@ export class Duel {
     if (mode === 'watch') settings.dummies.enabled = true;
 
     for (const entry of this.entries) {
-      if (entry.native) this.app._prepare?.(() => this.cpu.prewarm(entry.nativeId));
-      else if (entry.runtime) this.app._prepare?.(() => entry.runtime.prewarm(entry.vendorId));
+      if (entry.native) this.app._prepare?.('duel:' + entry.uid, () => this.cpu.prewarm(entry.nativeId));
+      else if (entry.runtime) this.app._prepare?.(entry.uid, () => entry.runtime.prewarm(entry.vendorId));
     }
 
     this.mode = mode;

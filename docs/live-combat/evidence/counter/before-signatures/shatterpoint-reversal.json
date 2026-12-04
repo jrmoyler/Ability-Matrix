@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/shatterpoint-reversal",
+  "cast": {
+    "trigger": {
+      "tick": 712,
+      "description": "Shatterpoint Reversal guard opened; caster health 1; perfect window ends at tick 715"
+    },
+    "payoff": {
+      "tick": 717,
+      "description": "dummy:0 vitality 1 → 0; returned 1 frost damage; guard consumed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1013,
+      "description": "Shatterpoint Reversal guard opened; caster health 1; perfect window ends at tick 1016"
+    },
+    "payoff": {
+      "tick": 1019,
+      "description": "dummy:0 vitality 1 → 0; returned 1 frost damage; guard consumed"
+    }
+  }
+}

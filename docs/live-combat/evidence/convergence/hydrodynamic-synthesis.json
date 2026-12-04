@@ -1,0 +1,291 @@
+{
+  "uid": "mechanics/convergence/hydrodynamic-synthesis",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/hydrodynamic-synthesis"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 679,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 709,
+        "energy": 86.39999999999998,
+        "cooldowns": {
+          "convergence": 849
+        },
+        "recoveryUntil": 714,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.2,
+            "shield": 0,
+            "at": [
+              2.485,
+              0,
+              -2.022
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.2,
+            "shield": 0,
+            "at": [
+              4.876,
+              0,
+              -3.769
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              1.279,
+              0,
+              -3.516
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:684:4:terrain-impact",
+          "rg:ev:700:15"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/hydrodynamic-synthesis"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-scorched-kingdom"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "select": "mechanics/convergence/hydrodynamic-synthesis"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 894,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 965,
+        "energy": 71.79999999999994,
+        "cooldowns": {
+          "worldshape": 1321,
+          "convergence": 1106
+        },
+        "recoveryUntil": 971,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.2,
+            "shield": 0,
+            "at": [
+              0.937,
+              0,
+              -3.063
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.2,
+            "shield": 0,
+            "at": [
+              1.949,
+              0,
+              -5.846
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 9.78,
+            "shield": 0,
+            "at": [
+              -0.897,
+              0,
+              -3.632
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:941:6:terrain-impact",
+          "rg:ev:957:22"
+        ],
+        "terrain": [
+          "mc:901:5"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 692,
+      "description": "fire ingredient rg:autocast:mechanics/convergence/hydrodynamic-synthesis:2 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 708,
+      "description": "Vapor Dominion consumed rg:autocast:mechanics/convergence/hydrodynamic-synthesis:2; wave struck dummy:0, dummy:1 once each for 0.8; off-shape witness dummy:2 had zero hits"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 949,
+      "description": "fire ingredient rg:mc:901:5:terrain-impact from mechanics/worldshape/the-scorched-kingdom in charge radius"
+    },
+    "payoff": {
+      "tick": 965,
+      "description": "Vapor Dominion consumed rg:mc:901:5:terrain-impact; wave struck dummy:0, dummy:1 once each for 0.8; off-shape witness dummy:2 had zero hits"
+    }
+  }
+}

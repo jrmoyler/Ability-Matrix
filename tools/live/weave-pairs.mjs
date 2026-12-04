@@ -1,3 +1,4 @@
+import {renderHudFrame} from './stance-hud.mjs';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -108,11 +109,7 @@ async function hostile(d, anchor) {
   await d.advance(1);
 }
 async function snap(d, stem) {
-  const image = await d.frame.evaluate(() => review.snapshot());
-  await writeFile(
-    join(d.out, stem + '.jpg'),
-    Buffer.from(image.split(',')[1], 'base64'),
-  );
+  await writeFile(join(d.out,stem+'.jpg'), Buffer.from(await renderHudFrame(d),'base64'));
   return {frame: stem + '.jpg', ...(await state(d))};
 }
 export async function pairs(d) {
@@ -146,7 +143,9 @@ export async function pairs(d) {
       pre,
       post,
     });
+    const beforeBreak = await snap(d, id + '-intact-shrine');
     await hostile(d, true);
+    const afterBreak = await snap(d, id + '-shrine-broken');
     if (kind === 'counter') {
       await d.advance(45);
       await guard(d, kind);
@@ -167,7 +166,7 @@ export async function pairs(d) {
       ],
       expected: 0.2 * mult,
       observed: broken.hp - solo.hp,
-      pre: broken,
+      beforeBreak, afterBreak, pre: broken,
       post: solo,
     });
     await d.reset(weave, 'pair');

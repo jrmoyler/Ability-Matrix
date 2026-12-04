@@ -235,7 +235,12 @@ export class MechanicControls {
       else if (h.selected === 'weave' && h.weavePlacement)
         summary = `${move.name} · ${h.weavePlacement.links.length ? 'link anchors' : 'place anchor'}`;
       else summary = move.name;
-    } else if (held) summary = stanceLabel;
+    } else if (held) {
+      summary = stanceLabel;
+      if (held.crystalAmmo?.length) summary += ' · '+held.crystalAmmo.length+' crystalline rounds';
+      if (form.passive === 'chain') summary += ' · click a charged foe near another marked target';
+      if (form.passive === 'tide') summary += ' · click open ground to liquid-dodge';
+    }
     if (this.aimStatus.textContent !== summary) this.aimStatus.textContent = summary;
   }
   dispose() {

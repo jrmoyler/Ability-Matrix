@@ -1,0 +1,355 @@
+{
+  "id": "aegis-backdraft",
+  "moves": [
+    "mechanics/stance/aegis-exemplar",
+    "mechanics/counter/backdraft-reprisal"
+  ],
+  "input": [
+    "Arm Aegis, click arena",
+    "Enable incoming drill",
+    "Arm Backdraft just before first impact",
+    "Arm Backdraft early on second attack"
+  ],
+  "expected": "Perfect return damages the attacker and leaves the bank unchanged. When the next guard expires, impact reaches Aegis and increases its bank.",
+  "log": [
+    {
+      "label": "guard",
+      "image": "aegis-backdraft-guard.jpg",
+      "observed": {
+        "tick": 270,
+        "bank": 0,
+        "guard": "mechanics/counter/backdraft-reprisal",
+        "terrain": [],
+        "health": {
+          "caster": 1,
+          "dummy:0": 1,
+          "dummy:1": 1,
+          "dummy:2": 1
+        },
+        "threats": [
+          {
+            "impact": 271,
+            "id": "drill:0"
+          }
+        ],
+        "energy": 70.49999999999972,
+        "events": [
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:197:1",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          }
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 212,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:266:2",
+            "ownerId": "caster",
+            "family": "counter",
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "tick": 269,
+            "ok": true,
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "perfect",
+      "image": "aegis-backdraft-perfect.jpg",
+      "observed": {
+        "tick": 279,
+        "bank": 0,
+        "guard": null,
+        "terrain": [],
+        "health": {
+          "caster": 1,
+          "dummy:0": 0.15000000000000002,
+          "dummy:1": 1,
+          "dummy:2": 1
+        },
+        "threats": [],
+        "energy": 68.99999999999967,
+        "events": [
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:197:1",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "practice/telegraphed-strike",
+            "cast": null,
+            "type": "hit",
+            "targets": [],
+            "damage": 0.3
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2:return",
+            "type": "hit",
+            "targets": [
+              "dummy:0"
+            ],
+            "damage": 0.85
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2:return:footprint",
+            "type": "terrain-impact",
+            "targets": [],
+            "damage": null
+          }
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 212,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:266:2",
+            "ownerId": "caster",
+            "family": "counter",
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "tick": 269,
+            "ok": true,
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "early-guard-expired",
+      "image": "aegis-backdraft-early-guard-expired.jpg",
+      "observed": {
+        "tick": 351,
+        "bank": 0,
+        "guard": null,
+        "terrain": [],
+        "health": {
+          "caster": 1,
+          "dummy:0": 0.15000000000000002,
+          "dummy:1": 1,
+          "dummy:2": 1
+        },
+        "threats": [
+          {
+            "impact": 361,
+            "id": "drill:1"
+          }
+        ],
+        "energy": 44.99999999999964,
+        "events": [
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:197:1",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "practice/telegraphed-strike",
+            "cast": null,
+            "type": "hit",
+            "targets": [],
+            "damage": 0.3
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2:return",
+            "type": "hit",
+            "targets": [
+              "dummy:0"
+            ],
+            "damage": 0.85
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2:return:footprint",
+            "type": "terrain-impact",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:335:3",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          }
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 212,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:266:2",
+            "ownerId": "caster",
+            "family": "counter",
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "tick": 269,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:335:3",
+            "ownerId": "caster",
+            "family": "counter",
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "tick": 338,
+            "ok": true,
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "unanswered-impact",
+      "image": "aegis-backdraft-unanswered-impact.jpg",
+      "observed": {
+        "tick": 383,
+        "bank": 0.195,
+        "guard": null,
+        "terrain": [],
+        "health": {
+          "caster": 0.895,
+          "dummy:0": 0.15000000000000002,
+          "dummy:1": 1,
+          "dummy:2": 1
+        },
+        "threats": [],
+        "energy": 39.66666666666638,
+        "events": [
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:197:1",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "practice/telegraphed-strike",
+            "cast": null,
+            "type": "hit",
+            "targets": [],
+            "damage": 0.3
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2:return",
+            "type": "hit",
+            "targets": [
+              "dummy:0"
+            ],
+            "damage": 0.85
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:266:2:return:footprint",
+            "type": "terrain-impact",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "cast": "mc:335:3",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "practice/telegraphed-strike",
+            "cast": null,
+            "type": "hit",
+            "targets": [
+              "caster"
+            ],
+            "damage": 0.3,
+            "byTarget": {
+              "caster": 0.10499999999999998
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "mc:197:1",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 212,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:266:2",
+            "ownerId": "caster",
+            "family": "counter",
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "tick": 269,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:335:3",
+            "ownerId": "caster",
+            "family": "counter",
+            "uid": "mechanics/counter/backdraft-reprisal",
+            "tick": 338,
+            "ok": true,
+            "reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

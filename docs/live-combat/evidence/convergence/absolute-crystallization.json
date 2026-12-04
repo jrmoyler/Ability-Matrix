@@ -1,23 +1,271 @@
 {
   "uid": "mechanics/convergence/absolute-crystallization",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/absolute-crystallization"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 665,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 707,
+        "energy": 86.39999999999998,
+        "cooldowns": {
+          "convergence": 892
+        },
+        "recoveryUntil": 712,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.3,
+            "shield": 0,
+            "at": [
+              4.812,
+              0,
+              -3.849
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.561,
+              0,
+              -4.769
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:682:4:terrain-impact",
+          "rg:ev:698:18"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/absolute-crystallization"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/absolute-crystallization"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 892,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 963,
+        "energy": 71.79999999999994,
+        "cooldowns": {
+          "worldshape": 1319,
+          "convergence": 1149
+        },
+        "recoveryUntil": 969,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.3,
+            "shield": 0,
+            "at": [
+              1.949,
+              0,
+              -5.846
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.399,
+              0,
+              -5.939
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:939:6:terrain-impact",
+          "rg:ev:955:26"
+        ],
+        "terrain": [
+          "mc:899:5"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 693,
+      "tick": 690,
       "description": "water ingredient rg:autocast:mechanics/convergence/absolute-crystallization:2 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 709,
-      "description": "Glacial Bloom consumed rg:autocast:mechanics/convergence/absolute-crystallization:2; 0.7 shaped hit to dummy:0"
+      "tick": 706,
+      "description": "Glacial Bloom consumed rg:autocast:mechanics/convergence/absolute-crystallization:2; crown struck dummy:0, dummy:1 once each for 0.7; off-shape witness dummy:2 had zero hits"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 946,
-      "description": "water ingredient rg:mc:900:5:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+      "tick": 947,
+      "description": "water ingredient rg:mc:899:5:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
     },
     "payoff": {
-      "tick": 962,
-      "description": "Glacial Bloom consumed rg:mc:900:5:terrain-impact; 0.7 shaped hit to dummy:0"
+      "tick": 963,
+      "description": "Glacial Bloom consumed rg:mc:899:5:terrain-impact; crown struck dummy:0, dummy:1 once each for 0.7; off-shape witness dummy:2 had zero hits"
     }
   }
 }

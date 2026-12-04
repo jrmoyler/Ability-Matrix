@@ -12,7 +12,7 @@ const catalog = JSON.parse(await readFile(resolve(root, 'presets/mechanics/catal
 const [family, ...filters] = process.argv.slice(2);
 const moves = catalog.filter(m => m.family === family && (!filters.length || filters.includes(m.id))).map(m=>m.uid);
 const retention = filters.find(key => ['retention-base','retention-fixed'].includes(key));
-if (!moves.length && !filters.includes('pairs') && !retention) throw Error('Expected family, optional move slugs or pairs');
+if (!moves.length && !filters.includes('pairs') && !retention && !filters.includes('duel')) throw Error('Expected family, optional move slugs or pairs');
 const out = resolve(root, process.env.MECHANICS_EVIDENCE_DIR || 'docs/live-combat/evidence', family);
 await mkdir(out,{recursive:true});
 const mime = {
@@ -56,10 +56,14 @@ let browser;
 try {
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--renderer-process-limit=2', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.75, serviceWorkers: 'block' });
   const errors = [];
+  page.on('crash', () => {
+    console.error('Chromium renderer crashed');
+    void browser.close();
+  });
   page.on('pageerror', (e) => {
     errors.push(e.message);
     console.error(e.stack);
@@ -78,7 +82,8 @@ try {
     url.searchParams.set('warm', '0');
     history.replaceState(null, '', url);
   });
-  await page.goto('http://127.0.0.1:' + server.address().port + '/#mechanics_worldshape_continental-uprising', {
+  const location = filters.includes('duel') ? '/?duel=1&cpu=codex/solarlash&difficulty=apprentice&encounter=aegis-backdraft' : '/#mechanics_worldshape_continental-uprising';
+  await page.goto('http://127.0.0.1:' + server.address().port + location, {
     waitUntil: 'domcontentloaded'
   });
   const frame = await page
@@ -95,6 +100,9 @@ try {
     console.error('Sandbox startup', frame.url(), await frame.locator('body').innerText({ timeout: 5000 }));
     throw error;
   }
+  if (filters.includes('duel')) {
+    await (await import('./live/duel.mjs')).run(page, frame, out);
+  } else {
   await frame.evaluate(async () => {
     const { installArena } = await import('/tools/review-fixtures/arena.mjs');
     window.review = installArena(app, true);
@@ -109,7 +117,7 @@ try {
   let inputs=[];
   const ledger = () => frame.evaluate(()=>{
     const s=app.combat.mechanics.systems, m=s.m;
-    const actor=s.actor('caster');
+    const actor=s.actors.get('caster') ?? {energy:s.b.energy,cooldowns:{},recoveryUntil:0};
     return {
       tick:m.tick, energy:actor.energy, cooldowns:{...actor.cooldowns},
       recoveryUntil:actor.recoveryUntil,
@@ -123,7 +131,14 @@ try {
     page, frame, out,
     select: uid => { inputs.push({select:uid}); return page.locator('#list [data-uid="'+uid+'"]').click(); },
     clickCast: () => { inputs.push('Cast'); return page.locator('#castBtn').click(); },
-    clickArm: () => { inputs.push('Arm'); return page.locator('#armBtn').click(); },
+    clickArm: async () => {
+      inputs.push('Arm');
+      const {uid,count} = await page.evaluate(()=>({uid:current.uid,count:replies.length}));
+      await page.locator('#armBtn').click();
+      if(uid.startsWith('mechanics/')) {
+        await page.waitForFunction(({uid,count})=>replies.slice(count).some(r=>r.matrix==='mechanicSelected' && r.uid===uid),{uid,count},{timeout:8000,polling:20});
+      }
+    },
     aim: async (x,z) => {
       inputs.push({arena:[x,z]});
       const position=await frame.evaluate(([x,z])=>review.aim(x,z),[x,z]);
@@ -137,15 +152,28 @@ try {
   if (filters.includes('pairs')) await (await import('./live/'+family+'-pairs.mjs')).pairs(d);
   const familyModule=await import('./live/'+family+'.mjs');
   const failures=[];
+  let watchdog;
+  function deadline(uid,mode) {
+    clearTimeout(watchdog);
+    watchdog=setTimeout(()=>{
+      console.error('Renderer failed to finish',uid,mode,'within 120 seconds');
+      process.exitCode=1;
+      void browser.close();
+    },120000);
+    watchdog.unref();
+  }
   for (const uid of moves) {
     const slug=uid.split('/').at(-1);
+    console.log('checking',uid);
     const frames = {}, routes={};
     for (const mode of ['cast','arm']) {
       try {
+        deadline(uid,mode);
         inputs=[];
         await d.reset(uid,mode);
         const before=await ledger();
         await d.select(uid);
+        if (familyModule.prepare) await familyModule.prepare(d,uid,mode);
         await page.evaluate(()=>{replies.length=0;});
         if(mode==='cast') await d.clickCast();
         else {
@@ -174,7 +202,7 @@ try {
       } catch(error) {
         failures.push({uid,mode,error:error.message});
         console.error('FAILED',uid,mode,error.message);
-      }
+      } finally { clearTimeout(watchdog); }
     }
     if(!frames.cast || !frames.arm) continue;
     const sheet = await page.evaluate(
@@ -225,6 +253,7 @@ try {
     console.log('verified', uid);
   }
   if (failures.length) throw Error(JSON.stringify(failures));
+  }
   if (errors.length) throw Error(errors.join('\n'));
 } finally {
   await browser?.close();

@@ -1,0 +1,292 @@
+{
+  "uid": "mechanics/convergence/elemental-lithification",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/elemental-lithification"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1150,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1198,
+        "energy": 87.99999999999997,
+        "cooldowns": {
+          "convergence": 1347
+        },
+        "recoveryUntil": 1202,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9,
+            "shield": 0,
+            "at": [
+              2.488,
+              0,
+              -2.017
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9,
+            "shield": 0,
+            "at": [
+              4.486,
+              0,
+              -3.454
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              1.285,
+              0,
+              -3.514
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1167:7:terrain-impact",
+          "rg:ev:1188:28"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/elemental-lithification"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/glaciers-dominion"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "select": "mechanics/convergence/elemental-lithification"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1383,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1460,
+        "energy": 73.39999999999993,
+        "cooldowns": {
+          "worldshape": 1810,
+          "convergence": 1610
+        },
+        "recoveryUntil": 1465,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9,
+            "shield": 0,
+            "at": [
+              0.937,
+              0,
+              -3.063
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9,
+            "shield": 0,
+            "at": [
+              1.791,
+              0,
+              -5.372
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 9.88,
+            "shield": 0,
+            "at": [
+              -0.897,
+              0,
+              -3.632
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1430:9:terrain-impact",
+          "rg:ev:1451:35",
+          "rg:ev:1454:37"
+        ],
+        "terrain": [
+          "mc:1390:8"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1177,
+      "description": "frost ingredient rg:autocast:mechanics/convergence/elemental-lithification:3 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 1196,
+      "description": "Permafrost consumed rg:autocast:mechanics/convergence/elemental-lithification:3; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1440,
+      "description": "frost ingredient rg:mc:1390:8:terrain-impact from mechanics/worldshape/glaciers-dominion in charge radius"
+    },
+    "payoff": {
+      "tick": 1459,
+      "description": "Permafrost consumed rg:mc:1390:8:terrain-impact; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
+    }
+  }
+}

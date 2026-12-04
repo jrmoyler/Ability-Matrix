@@ -125,7 +125,13 @@ export async function exercise(d,uid) {
   const slug=uid.split('/').at(-1);
   const walking=['continental-uprising','the-glass-labyrinth','glaciers-dominion','the-living-floodplain','jetstream-province'];
   if(!walking.includes(slug)) return;
-  await d.advance(32);
+  let formed=false;
+  for(let attempt=0;attempt<35;attempt++) {
+    await d.advance(4);
+    formed=await d.frame.evaluate(id=>[...app.combat.mechanics.systems.worldshape.regions.values()].some(r=>r.uid===id),uid);
+    if(formed)break;
+  }
+  if(!formed) throw Error('No live terrain after the input for '+uid);
   await d.frame.evaluate(()=>window.focus());
   // Actual arena click gives the child frame keyboard focus. The mechanic's
   // one-shot aim is consumed by this point.

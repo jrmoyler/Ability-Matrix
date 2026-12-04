@@ -1,0 +1,40 @@
+{
+  "moves": [
+    "mechanics/worldshape/continental-uprising",
+    "mechanics/counter/backdraft-reprisal"
+  ],
+  "inputs": [
+    "Arm Continental Uprising and click clear ground",
+    "Cast Backdraft Reprisal in the same encounter"
+  ],
+  "expected": "Starting a guard preserves the existing ridge until its own expiry.",
+  "log": [
+    {
+      "label": "placed",
+      "file": "retention-fixed-placed.jpg",
+      "tick": 231,
+      "regions": [
+        {
+          "id": "mc:206:1",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "expires": 527
+        }
+      ],
+      "guard": []
+    },
+    {
+      "label": "guard",
+      "file": "retention-fixed-guard.jpg",
+      "tick": 237,
+      "regions": [
+        {
+          "id": "mc:206:1",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "expires": 527
+        }
+      ],
+      "guard": [],
+      "counterCooldown": 289
+    }
+  ]
+}

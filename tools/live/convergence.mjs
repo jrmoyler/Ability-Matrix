@@ -225,15 +225,45 @@ export function observe(ctx) {
   if (!hits.length) return phase;
   const struck = hits.flatMap((e) => e.targetIds).join(', ');
   if (['nature', 'cosmic', 'wind'].includes(p.element)) {
-    const echo = m.recentEvents.find(
-      (e) => e.type === 'terrain-impact' && e.abilityUid === p.uid && e.depth === 1 && e.element === element
+    const echoes = m.recentEvents.filter(
+      (e) =>
+        e.type === 'terrain-impact' &&
+        e.abilityUid === p.uid &&
+        e.eventId.startsWith(impact.castId + ':response:') &&
+        e.depth === 1 &&
+        e.element === element
     );
-    if (echo) phase.payoff = summary + '; ' + struck + ' hit, ' + element + ' relayed by ' + echo.eventId;
+    if (echoes.length === p.localShapes.length) {
+      const path = echoes.map((e) => e.position.map((n) => Number(n.toFixed(2))).join(',')).join(' → ');
+      phase.payoff =
+        summary +
+        '; ' +
+        struck +
+        ' hit; ' +
+        element +
+        ' traveled through ' +
+        echoes.length +
+        ' registered shapes: ' +
+        path;
+    }
   } else if (['sound', 'poison'].includes(p.element)) {
-    const echo = m.recentEvents.find(
-      (e) => e.type === 'hit' && e.abilityUid === p.uid && e.castId.includes(':response:') && e.targetIds.length
+    const echoes = m.recentEvents.filter(
+      (e) =>
+        e.type === 'hit' &&
+        e.abilityUid === p.uid &&
+        e.castId.startsWith(impact.castId + ':response:') &&
+        e.targetIds.length
     );
-    if (echo) phase.payoff = summary + '; secondary strike ' + echo.damage + ' to ' + echo.targetIds.join(', ');
+    if (echoes.length === p.localShapes.length) {
+      phase.payoff =
+        summary +
+        '; ' +
+        echoes.length +
+        ' follow-up strikes of ' +
+        echoes[0].damage +
+        ' across ' +
+        echoes.map((e) => e.targetIds.join(',')).join(' → ');
+    }
   } else {
     const witnesses = state.witnesses;
     if (

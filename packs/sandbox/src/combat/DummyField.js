@@ -321,7 +321,7 @@ export class DummyField {
    * @param {import('three').Vector3} anchor the caster: the centre of the ring,
    *   and what a standing body turns to watch
    */
-  update(dt, anchor) {
+  update(dt, anchor, terrain = null) {
     const config = settings.dummies;
     this.group.visible = config.enabled;
     if (!config.enabled) return;
@@ -333,7 +333,7 @@ export class DummyField {
     const own = this.ownSlots;
     own.forEach((slot, index) => {
       const dummy = slot.dummy;
-      dummy.update(dt, anchor);
+      dummy.update(dt, anchor, terrain);
 
       if (!dummy.finished) return;
       slot.wait += dt;

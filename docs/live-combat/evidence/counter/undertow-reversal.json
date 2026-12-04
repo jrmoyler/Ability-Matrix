@@ -1,23 +1,269 @@
 {
   "uid": "mechanics/counter/undertow-reversal",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/undertow-reversal"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 710,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 800,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 772
+        },
+        "recoveryUntil": 741,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.4,
+            "shield": 0,
+            "at": [
+              1.771,
+              0,
+              -2.231
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/undertow-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "before": {
+        "tick": 985,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1040,
+        "energy": 93.33333333333331,
+        "cooldowns": {
+          "counter": 1073
+        },
+        "recoveryUntil": 1042,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.4,
+            "shield": 0,
+            "at": [
+              1.673,
+              0,
+              -2.253
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1019:6:return:footprint:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 1748,
-      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 1752"
+      "tick": 722,
+      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 726"
     },
     "payoff": {
-      "tick": 1753,
-      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; live water imprint rg:mc:1744:7:return:footprint:terrain-impact; guard consumed"
+      "tick": 727,
+      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.25 m sideways; live water imprint rg:mc:718:5:return:footprint:terrain-impact; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 2049,
-      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 2053"
+      "tick": 1023,
+      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 1027"
     },
     "payoff": {
-      "tick": 2055,
-      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; live water imprint rg:mc:2045:8:return:footprint:terrain-impact; guard consumed"
+      "tick": 1029,
+      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.15 m sideways; live water imprint rg:mc:1019:6:return:footprint:terrain-impact; guard consumed"
     }
   }
 }

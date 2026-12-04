@@ -1,23 +1,247 @@
 {
   "uid": "mechanics/counter/shatterpoint-reversal",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/shatterpoint-reversal"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 717,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 801,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 758
+        },
+        "recoveryUntil": 742,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/shatterpoint-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "before": {
+        "tick": 986,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1041,
+        "energy": 93.33333333333331,
+        "cooldowns": {
+          "counter": 1059
+        },
+        "recoveryUntil": 1043,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 712,
-      "description": "Shatterpoint Reversal guard opened; caster health 1; perfect window ends at tick 715"
+      "tick": 723,
+      "description": "Shatterpoint Reversal guard opened; caster health 1; perfect window ends at tick 726"
     },
     "payoff": {
-      "tick": 717,
-      "description": "dummy:0 vitality 1 → 0; returned 1 frost damage; guard consumed"
+      "tick": 728,
+      "description": "dummy:0 vitality 1 → 0; returned 1 frost damage; frozen limb prevented one melee follow-through; riposte fractured the restraint; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1013,
-      "description": "Shatterpoint Reversal guard opened; caster health 1; perfect window ends at tick 1016"
+      "tick": 1024,
+      "description": "Shatterpoint Reversal guard opened; caster health 1; perfect window ends at tick 1027"
     },
     "payoff": {
-      "tick": 1019,
-      "description": "dummy:0 vitality 1 → 0; returned 1 frost damage; guard consumed"
+      "tick": 1030,
+      "description": "dummy:0 vitality 1 → 0; returned 1 frost damage; frozen limb prevented one melee follow-through; riposte fractured the restraint; guard consumed"
     }
   }
 }

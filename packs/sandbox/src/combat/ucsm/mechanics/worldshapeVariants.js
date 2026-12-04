@@ -23,6 +23,9 @@
  *    cast direction.
  *  - `style` — which rig `worldshapeVisuals` sculpts.
  */
+// Existing floodplain foam elevation in arena metres, shared with the solver.
+export const FLOOD_SURFACE_HEIGHT = 0.105;
+
 const variant = (slug, name, element, settings) => Object.freeze({
   uid: `mechanics/worldshape/${slug}`,
   family: 'worldshape',

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/faultline-retort",
+  "cast": {
+    "trigger": {
+      "tick": 2269,
+      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 2271"
+    },
+    "payoff": {
+      "tick": 2274,
+      "description": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; dummy:1 splash vitality 1 → 0.7; guard consumed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2570,
+      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 2572"
+    },
+    "payoff": {
+      "tick": 2576,
+      "description": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; dummy:1 splash vitality 1 → 0.7; guard consumed"
+    }
+  }
+}

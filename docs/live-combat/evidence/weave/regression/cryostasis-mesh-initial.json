@@ -1,0 +1,293 @@
+{
+  "uid": "mechanics/weave/cryostasis-mesh",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/cryostasis-mesh"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 754,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 844,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 1480
+        },
+        "recoveryUntil": 847,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              1.597,
+              0,
+              -2.421
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              1.597,
+              0,
+              -3.671
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:774:7",
+          "mc:797:8",
+          "mc:820:9"
+        ],
+        "regions": [
+          "rg:mc:774:7:mc:797:8:837:terrain-impact",
+          "rg:mc:774:7:mc:820:9:837:terrain-impact",
+          "rg:mc:797:8:mc:820:9:837:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/cryostasis-mesh"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1029,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1134,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 1756
+        },
+        "recoveryUntil": 1123,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1032:10",
+          "mc:1064:11",
+          "mc:1096:12"
+        ],
+        "regions": [
+          "rg:mc:1032:10:mc:1064:11:1107:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 811,
+      "description": "2 placed anchors form 1 live links; first link mc:774:7:mc:797:8"
+    },
+    "payoff": {
+      "tick": 835,
+      "description": "mc:774:7:mc:820:9:834 hit dummy:1: vitality 1 → 0.35; exposure chilled; 3 links remain."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1078,
+      "description": "2 placed anchors form 1 live links; first link mc:1032:10:mc:1064:11"
+    },
+    "payoff": {
+      "tick": 1111,
+      "description": "mc:1064:11:mc:1096:12:1110 hit dummy:1: vitality 1 → 0.35; exposure chilled; 3 links remain."
+    }
+  }
+}

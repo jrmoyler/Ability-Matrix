@@ -48,6 +48,7 @@ export function installArena(app, live = false) {
   }
   return {
     async reset(uid, mode) {
+      if (ctx) fixture?.dispose?.(ctx);
       ctx = null;
       h.auto.cancel();
       matrix.clear();
@@ -85,7 +86,7 @@ export function installArena(app, live = false) {
     },
     async advance(count) {
       for (let i = 0; i < count; i++) await step();
-      return { done: !!phases.payoff, release: !!ctx.state.release, tick: m.tick };
+      return { done: !!phases?.payoff, release: !!ctx?.state.release, tick: m.tick };
     },
     consumeRelease() {
       ctx.state.release = false;

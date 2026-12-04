@@ -28,7 +28,7 @@ for family in weave stance counter worldshape convergence; do
 done
 ```
 
-To replay a single move, append its public slug, for example `node tools/live-combat.mjs counter facet-reprisal`. Set `MECHANICS_EVIDENCE_DIR` to a temporary directory for verification without replacing reviewed files. Each successful two-route trace has a matching four-panel JPEG. Read the tick and outcome in each JSON alongside the image. A missing sheet or a missing passing review keeps the gate open.
+To replay a single move, append its public slug, for example `node tools/live-combat.mjs counter facet-reprisal`. Set `MECHANICS_EVIDENCE_DIR` to a temporary directory for verification without replacing reviewed files. For a clean, isolated replay of one family, run `node tools/live-suite.mjs weave`. It records the checked-out commit and writes new evidence to a temporary directory. Audit all five existing family directories with `node tools/audit-live-routes.mjs`. Each successful two-route trace has a matching four-panel JPEG. Read the tick and outcome in each JSON alongside the image. A missing sheet or a missing passing review keeps the gate open.
 
 ```sh
 python -m http.server 8193 --bind 127.0.0.1 --directory site
@@ -40,4 +40,4 @@ node tools/live-benchmark.mjs http://127.0.0.1:8194 http://127.0.0.1:8193 /tmp/f
 
 ## Measurement conditions
 
-Route captures fix the simulation at 30 Hz, place three visible training opponents, reset encounter vitals and replace the recipe's frame waits. The driver clicks the spellbook, Cast, Arm and the arena. Family fixtures can stage incoming threats, movement and target formations. Read each fixture beside its traces to distinguish player actions from the opponent's scenario inputs. The capture renderer draws the trigger and payoff frames on demand with reduced shadows. The separate frame-time benchmark uses native animation frames and the production renderer. Mobile coverage uses emulated touch.
+Route captures fix the simulation at 30 Hz, place three visible training opponents, reset encounter vitals and replace the recipe's frame waits. The driver clicks the spellbook, Cast, Arm and the arena. Family fixtures can stage incoming threats, movement and target formations. Read each fixture beside its traces to distinguish player actions from the opponent's scenario inputs. The capture renderer draws the trigger and payoff frames on demand with reduced shadows and a 0.75 device pixel ratio. The separate frame-time benchmark uses native animation frames and the production renderer. Mobile coverage uses emulated touch.

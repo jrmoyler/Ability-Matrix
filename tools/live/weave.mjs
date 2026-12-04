@@ -30,6 +30,7 @@ function shot(ctx, source, to, damage, extra = {}) {
 }
 export function stage(ctx) {
   const {m, s, p, state, app} = ctx;
+  state.prePositions=Object.fromEntries([...m.entities.values()].map(e=>[e.id,[...e.position]]));
   state.previousEvents = new Set(m.recentEvents);
   state.preRouteEvents ??= new Set(m.recentEvents);
   state.before = Object.fromEntries(
@@ -60,6 +61,7 @@ export function stage(ctx) {
     if (p.uid.endsWith('/cryostasis-mesh')) m.entities.get(first).shields += 1.5;
     state.arena = {
       mid,
+      center,
       first,
       second,
       tick: m.tick,
@@ -70,16 +72,31 @@ export function stage(ctx) {
       ['draft', 'shadow-step', 'root-conduit', 'sanctuary'].includes(p.behavior)
     )
       app.character.position.set(...mid);
+    if (['shatter','flood'].includes(p.behavior)) {
+      const [x0,,z0]=positions[0], [x1,,z1]=positions[1], length=Math.hypot(x1-x0,z1-z0);
+      const tx=(x1-x0)/length,tz=(z1-z0)/length;
+      const point=(along,across)=>[mid[0]+along*tx-across*tz,0,mid[2]+along*tz+across*tx];
+      const shooter=point(-2,-1), target=point(4,2);
+      state.arena.shooter=moveDummy(ctx,2,shooter);
+      state.arena.aim=target;
+      app.character.position.set(...target);
+    }
     if (p.behavior === 'chain') {
       // An actual hostile command in its windup is the interruption target.
       const pending=s.command({family:'worldshape',ownerId:second,position:[at[0]+3,0,at[2]-1.25]});
       state.arena.charge=pending.id;
     }
+    if (p.behavior === 'quake') app.character.position.set(...center);
     if (p.behavior === 'root-conduit') shot(ctx, second, 'caster', 0.25);
     return;
   }
   if (state.struck || m.tick - state.arena.tick < 4) return;
   const a = state.arena;
+  if (['shatter','flood'].includes(p.behavior) && !state.transitFired) {
+    shot(ctx,a.shooter,'caster',.2);
+    state.transitFired=true;
+    return;
+  }
   if (p.behavior === 'shatter') {
     const at = nodes[0].position;
     m.submit({
@@ -105,8 +122,41 @@ export function stage(ctx) {
 }
 
 export function observe(ctx) {
-  const {p, m, s, state} = ctx;
-  if (p.windup) return final.observe(ctx);
+  const {p, m, s, state, app} = ctx;
+  if (p.windup) {
+    const phases = final.observe(ctx);
+    state.contact ??= {};
+    const caster=m.entities.get('caster');
+    for(const e of m.recentEvents) {
+      if(state.previousEvents.has(e) || e.type!=='hit') continue;
+      if(e.abilityUid===p.uid && e.tags.includes('circuit-contact')) {
+        for(const id of e.targetIds) {
+          const body=m.entities.get(id);
+          if(body && state.before[id]>vit(body)) {
+            state.contact.damage={id,source:e.castId,before:state.before[id],after:vit(body)};
+          }
+        }
+      }
+      if(e.abilityUid==='practice/circuit-probe') {
+        state.contact.probe={incoming:e.damage,retained:e.targetIds.includes('caster'),
+          before:state.before.caster,after:vit(caster)};
+      }
+    }
+    if(!phases.payoff) return phases;
+    const {damage,probe}=state.contact;
+    if(['compiled-rune','distributed-volley','compression','transfusion'].includes(p.behavior)){
+      if(!damage) { delete phases.payoff; return phases; }
+      phases.payoff+='; committed '+damage.source+' reduced '+damage.id+' vitality '+fmt(damage.before)+' → '+fmt(damage.after)+'.';
+    }
+    if(p.behavior==='null-seam' || p.behavior==='compression') {
+      const nullified=p.behavior==='null-seam';
+      if(!probe || (nullified ? probe.retained || probe.before!==probe.after : !probe.retained || probe.after>=probe.before)){
+        delete phases.payoff; return phases;
+      }
+      phases.payoff+=' Incoming '+fmt(probe.incoming)+'; caster vitality '+fmt(probe.before)+' → '+fmt(probe.after)+'.';
+    }
+    return phases;
+  }
   const anchors = owns(p.uid, m.anchors.values());
   const links = owns(p.uid, s.weave.links);
   const result = {};
@@ -120,6 +170,20 @@ export function observe(ctx) {
   const a = state.arena;
   if (!a) return result;
   const caster = m.entities.get('caster');
+  if (['shatter','flood'].includes(p.behavior)) {
+    const shot=m.recentEvents.findLast(e=>!state.preRouteEvents.has(e) && e.abilityUid==='drill/weave-contact' && e.weaveRoutes?.length);
+    const route=shot?.weaveRoutes.find(r=>r.uid===p.uid && r.target==='caster' && r.recipient!=='caster');
+    if(route && caster.health===a.oldHealth){
+      state.transit='Projectile crossed ['+route.kink.map(fmt)+'] toward ['+a.aim.map(fmt)+'], bent to ['+route.endpoint.map(fmt)+']; caster retained '+fmt(caster.health)+' HP.';
+    }
+  }
+  if (p.behavior === 'quake') {
+    const ground=s.worldshape.heightAt(a.center);
+    if (ground>.6 && Math.abs(app.character.position.y-ground)<.025) {
+      result.payoff='Closed triangle lifts the caster and walkable ground to '+fmt(ground)+' m at '+a.center.map(fmt).join(', ')+'. Outside remains '+fmt(s.worldshape.heightAt([10,0,10]))+' m.';
+    }
+    return result;
+  }
   if (p.uid.endsWith('/cryostasis-mesh')) {
     const target=m.entities.get(a.first);
     const cold=target.statuses.find(s=>s.tag==='chilled');
@@ -208,7 +272,7 @@ export function observe(ctx) {
       e.targetIds.some((id) => state.before[id] > vit(m.entities.get(id))),
   );
   if (hit) {
-    if (p.behavior==='shatter' && (links.length!==1 || m.anchors.has(a.nodes[0]))) return result;
+    if (p.behavior==='shatter' && (links.length!==1 || m.anchors.has(a.nodes[0]) || !state.transit)) return result;
     if (p.behavior==='chain') {
       const interruption=s.results.find(r=>r.id===a.charge && r.reason==='Interrupted by Neural Thunder Grid');
       if (!interruption) return result;
@@ -233,5 +297,12 @@ export function observe(ctx) {
       links.length +
       ' links remain.';
   }
+  if(p.behavior==='flood' && result.payoff) {
+    const prior=state.prePositions[a.first], after=m.entities.get(a.first).position;
+    if(prior && Math.hypot(prior[0]-after[0],prior[2]-after[2])>.05) state.floodProof=result.payoff+' Current carried '+a.first+' from ['+prior.map(fmt)+'] to ['+after.map(fmt)+'].';
+    delete result.payoff;
+  }
+  if(p.behavior==='flood' && state.floodProof && state.transit) result.payoff=state.floodProof+' '+state.transit;
+  if(p.behavior==='shatter' && result.payoff) result.payoff+=' '+state.transit;
   return result;
 }

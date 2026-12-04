@@ -13,7 +13,7 @@ async function record(d,id,phase) {
   const data=await d.frame.evaluate(()=>{
     const s=app.combat.mechanics.systems,m=s.m;
     return {tick:m.tick,energy:s.actor('caster').energy,
-      anchors:[...m.anchors.values()].map(a=>({id:a.id,at:a.position})), links:s.weave.links.map(l=>l.anchorIds),
+      anchors:[...m.anchors.values()].map(a=>({id:a.id,at:a.position,expires:a.expiresTick})), links:s.weave.links.map(l=>l.anchorIds),
       fields:[...s.worldshape.regions.values()].map(f=>({uid:f.uid,id:f.id,expires:f.expiresTick,ridges:f.ridges})),
       imprints:[...m.regions.values()].map(r=>({id:r.id,uid:r.sourceUid,element:r.element,expires:r.expiresTick})),
       results:s.results.slice(-10).map(({uid,id,ok,reason})=>({uid,id,ok,reason})),
@@ -22,7 +22,23 @@ async function record(d,id,phase) {
   });
   const file=id+'-'+phase+'.jpg';
   const image=await d.frame.evaluate(()=>review.snapshot());
-  await writeFile(join(d.out,file),Buffer.from(image.split(',')[1],'base64'));
+  const panel=d.frame.locator('details.mechanic-controls');
+  const opened=await panel.evaluate(el=>el.open);
+  if(!opened)await panel.locator('summary').click();
+  const status=panel.locator('p[aria-live="polite"]');
+  data.visibleStatus=await status.textContent();
+  const hud=await status.screenshot();
+  if(!opened)await panel.locator('summary').click();
+  const result=await d.page.evaluate(async ([view,strip])=>{
+    const [scene,status]=await Promise.all([view,strip].map(async src=>{
+      const img=new Image();img.src=src;await img.decode();return img;
+    }));
+    const c=document.createElement('canvas');c.width=scene.width;c.height=scene.height+status.height+12;
+    const g=c.getContext('2d');g.fillStyle='#10171d';g.fillRect(0,0,c.width,c.height);
+    g.drawImage(scene,0,0);g.drawImage(status,12,scene.height+6);
+    return c.toDataURL('image/jpeg',.88).split(',')[1];
+  },[image,'data:image/png;base64,'+hud.toString('base64')]);
+  await writeFile(join(d.out,file),Buffer.from(result,'base64'));
   return {phase,file,...data};
 }
 
@@ -30,9 +46,12 @@ async function floodAndStorm(d,reverse) {
   const id='worldshape-convergence-'+(reverse?'charge-first':'field-first'),log=[];
   await d.reset(flood,'pair');
   if(reverse) {
-    await armAt(d,storm,1,-3);
+    await d.select(storm);await d.clickArm();await d.advance(2);await d.aim(1,-3);await d.advance(5);
+    log.push(await record(d,id,'dry-charge'));
+    await d.advance(16);
     log.push(await record(d,id,'dry-ground'));
     assert.ok(log.at(-1).results.some(r=>r.uid===storm && !r.ok && /compatible/.test(r.reason)));
+    await d.advance(18);
   }
   await armAt(d,flood,1,-3);
   log.push(await record(d,id,'water-ready'));
@@ -80,20 +99,34 @@ async function weaveAndWall(d,reverse) {
   }
   while(await d.frame.evaluate(()=>app.combat.mechanics.systems.worldshape.regions.size)) await d.advance(6);
   if(!reverse) await armAt(d,fire,x+dx,z+dz,16);
-  log.push(await record(d,id,'lane-restored'));
-  assert.equal(log.at(-1).links.length,1);
+  log.push(await record(d,id,reverse?'after-ridge-expiry':'lane-restored'));
+  const last=log.at(-1);
+  const eligible=last.anchors.filter(a=>a.expires>last.tick);
+  assert.equal(last.fields.length,0);
+  assert.equal(last.links.length,eligible.length===2?1:0);
+  if(!reverse)assert.equal(last.links.length,1);
+  else assert.ok(log[0].anchors.some(a=>a.expires<=last.tick) || last.links.length===1);
   return {id,moves:[wall,fire],site,inputs:reverse?['Place two anchors','Raise ridge across link','Wait for expiry']:['Raise ridge','Place first anchor','Try opposite anchor through ridge','Wait for expiry and retry'],
-    expected:'An existing pair loses its link while the ridge blocks line of sight and reconnects on expiry. The same ridge refuses the second anchor if built first.',log};
+    expected:'An existing pair loses its link while the ridge blocks line of sight and reconnects on expiry only if both anchors still exist. An expired anchor cannot leave a phantom link. The same ridge refuses the second anchor if built first.',log};
 }
 // Use ordinary standard casts to create the substrate or catalyst. Trace the
 // resolution participants and world deltas as well as the named reaction.
 async function materialInteraction(d, world, standard, reaction, index) {
   const id='material-'+world.split('/').at(-1)+'-'+index;
   await d.reset(world,'pair');
-  await armAt(d,world,1,-3);
+  const at=await d.frame.evaluate(uid=>{
+    const s=app.combat.mechanics.systems;
+    return [[1,-3],[-3,-2],[2,-5],[-3,-4],[0,-6.8]].find(([x,z])=>{
+      const len=Math.hypot(x,z),cmd={uid,family:'worldshape',ownerId:'caster',position:[x,0,z],direction:[x/len,0,z/len]};
+      const pos=review.aim(x,z),bounds=app.canvas.getBoundingClientRect();
+      return !s.worldshape.placement(cmd).reason && pos.x>10 && pos.x<bounds.width-10 && pos.y>10 && pos.y<bounds.height-10;
+    });
+  },world);
+  assert.ok(at,'legal visible ground');
+  await armAt(d,world,...at);
   const terrain=await record(d,id,'terrain');
   assert.ok(terrain.fields.some(r=>r.uid===world));
-  await d.select(standard); await d.clickArm(); await d.advance(3); await d.aim(1,-3);
+  await d.select(standard); await d.clickArm(); await d.advance(3); await d.aim(...at);
   let result;
   for(let i=0;i<40;i++){
     await d.advance(3);

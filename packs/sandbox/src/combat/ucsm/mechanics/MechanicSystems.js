@@ -1,6 +1,7 @@
 import { prepareFinale, commitFinaleContact, breakConvergenceRelay, isDeployedConstruct } from './ConvergenceFinale.js';
 import { royalFinish } from './SovereignActions.js';
 import { applyAdaptiveModule, advanceHeartbeats, finalReward } from './CounterFinale.js';
+import { crossedWeave } from './WeaveTransit.js';
 import { prepareFinalWeaveHit, finishFinalWeaveHit } from './WeaveFinal.js';
 import { stepConvergence } from './ConvergenceWave.js';
 import { updateWeaveNetworks, interceptWeavePaths } from './WeaveNetwork.js';
@@ -8,7 +9,7 @@ import { onSovereignBlock, onSovereignContact, stepSovereignForm } from './Sover
 import { alliedWindow, attachCounterMark, counterDamage, eligibleThreat, reflectedContact, resolveCounterMarks, rewardCounter } from './CounterWave.js';
 import { domainHeight, crossedDuskGate, domainSuppressesAnchor, platformAt } from './WorldDomains.js';
 import { expandedWorldshapes, expansionTerrainPulse, chamberEcho } from './WorldshapeExpansion.js';
-import { submergedDistance, worldshapeRidgeLayout } from './worldshapeVariants.js';
+import { FLOOD_SURFACE_HEIGHT, submergedDistance, worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { convergenceStrikeShapes } from './ConvergenceVariants.js';
 import { shapeContains, shapesOverlap } from '../CombatStateManager.js';
 import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS, MECHANIC_BUDGET } from './presets.js';
@@ -60,6 +61,28 @@ export class WeavingManager {
     return null;
   }
   beforeEvent(e) {
+    if (e.type === 'hit' && e.tags.includes('projectile') && !e.tags.includes('uncounterable')) {
+      const m = this.s.m;
+      const origin = e.sourcePosition ?? m.entities.get(e.ownerId)?.position;
+      if (origin) {
+        const redirected = [];
+        for (const id of e.targetIds) {
+          const target = m.entities.get(id);
+          const path = target && crossedWeave(this.links, origin, target.position);
+          if (!path) { redirected.push(id); continue; }
+          const radius = e.shape?.r ?? .9;
+          const contact = sorted(m.entities).filter(body => body.alive && body.teamId !== e.teamId &&
+            dist(path.endpoint,body.position)<=radius && !this.s.worldshape.blocked(path.kink,body.position))
+            .sort((a,b)=>dist(path.endpoint,a.position)-dist(path.endpoint,b.position))[0];
+          if (contact) redirected.push(contact.id);
+          e.weaveRoutes ??= [];
+          e.weaveRoutes.push({...path, target:id, recipient:contact?.id ?? null});
+          this.s.cue('weave-burst',{id:e.eventId+':bend:'+id,family:'weave',uid:path.uid,
+            ownerId:path.ownerId,position:path.kink,projectilePath:[origin,path.kink,path.endpoint]});
+        }
+        e.targetIds = [...new Set(redirected)];
+      }
+    }
     interceptWeavePaths(this.s, this.links, e);
     for (const link of this.links)
       for (const reservation of link.reservations)
@@ -72,6 +95,27 @@ export class WeavingManager {
         a.health -= Math.min(2, Math.max(0, e.intensity));
         if (a.health <= 0) this.breakAnchor(a);
       }
+    }
+  }
+  *tectonicFields() {
+    if (this.links.length < 3 || !this.links.some(link => link.uid === 'mechanics/weave/tectonic-triangulation')) return;
+    const byOwner = new Map();
+    for (const link of this.links) {
+      if (link.uid !== 'mechanics/weave/tectonic-triangulation') continue;
+      const group = byOwner.get(link.ownerId) ?? [];
+      group.push(link);
+      byOwner.set(link.ownerId, group);
+    }
+    for (const [ownerId, links] of byOwner) {
+      if (links.length !== 3) continue;
+      const nodes = [...new Set(links.flatMap(link => link.anchorIds))].map(id => this.anchors.get(id));
+      if (nodes.length !== 3 || nodes.some(node => !node)) continue;
+      const profile = this.s.preset(nodes[0]);
+      const tick = this.s.m.tick;
+      const formed = Math.max(...nodes.map(node => node.expiresTick)) - this.s.t(profile.life);
+      const end = Math.min(...nodes.map(node => node.expiresTick));
+      const lift = P.worldshape.height * Math.max(0,Math.min(1,(tick-formed)/this.s.t(profile.anticipation),(end-tick)/this.s.t(profile.recovery)));
+      yield {id:'tectonic:'+nodes.map(node=>node.id).join('/'),ownerId,vertices:nodes.map(node=>node.position),lift};
     }
   }
   afterHit(event) {
@@ -91,6 +135,19 @@ export class WeavingManager {
         const remaining = cold.meshExpires - s.m.tick;
         s.m._addStatus(body, 'frozen', event, remaining).meshExpires = cold.meshExpires;
         s.m._addStatus(body, 'brittle', event, remaining);
+      }
+    } else if (event.abilityUid === 'mechanics/weave/hydrostatic-labyrinth' && event.castId?.includes(':flood:')) {
+      const lane=this.links.find(l=>l.ownerId===event.ownerId && l.uid===event.abilityUid);
+      if (!lane) return;
+      const {ax,az,bx,bz,r}=lane.shape, length=Math.hypot(bx-ax,bz-az);
+      if (!length) return;
+      for (const id of event.targetIds) {
+        const body=s.m.entities.get(id);
+        if (!body?.alive) continue;
+        const from=body.position, to=[from[0]+r*(bx-ax)/length,from[1],from[2]+r*(bz-az)/length];
+        if (s.worldshape.movementBlocked(from,to,.4)) continue;
+        s.m.setPosition(id,...to);
+        s.m.effects.push({kind:'weave-step',targetId:id,position:to});
       }
     } else if (event.abilityUid === 'mechanics/weave/neural-thunder-grid' && event.castId?.endsWith(':chain')) {
       const interrupted = s.pending.filter(cast => event.targetIds.includes(cast.ownerId));
@@ -302,7 +359,7 @@ export class StanceManager {
       intensity: 1 + a.bank
     });
     this.active.delete(ownerId);
-    s.cue('finisher', { ...c, visualRadius: release.radius, bankFraction: a.bank / p.bankCap, runes:a.runes, replayCount:release.extra.length });
+    s.cue('finisher', { ...c, visualRadius: release.radius, bankFraction: a.bank / p.bankCap, runes:a.runes, replayCount:release.extra.filter(item=>item.event.tags?.includes('bounded-replay')).length });
     return true;
   }
   modify(e) {
@@ -701,6 +758,17 @@ export class WorldshapeManager {
     out[1] = this.heightAt(out);
     return out;
   }
+  /** Fraction of a joint's diameter under a live Floodplain's waterline. */
+  buoyancyAt(x, y, z, radius) {
+    if (y - radius >= FLOOD_SURFACE_HEIGHT) return 0;
+    for (const region of this.regions.values()) {
+      const spec = this.s.preset(region);
+      if (spec.style !== 'floodplain') continue;
+      if ((x - region.position[0]) ** 2 + (z - region.position[2]) ** 2 > spec.radius ** 2) continue;
+      return Math.min(1, (FLOOD_SURFACE_HEIGHT - y + radius) / (2 * radius));
+    }
+    return 0;
+  }
   /** Ice changes steering and braking only while the mover is on its shelf. */
   tractionAt(position) {
     for (const region of this.regions.values()) {
@@ -711,6 +779,14 @@ export class WorldshapeManager {
   }
   heightAt(p) {
     let h = 0;
+    for (const field of this.s.weave.tectonicFields()) {
+      const [a,b,c] = field.vertices;
+      const det = (b[2]-c[2])*(a[0]-c[0]) + (c[0]-b[0])*(a[2]-c[2]);
+      if (Math.abs(det)<.001) continue;
+      const u = ((b[2]-c[2])*(p[0]-c[0])+(c[0]-b[0])*(p[2]-c[2]))/det;
+      const v = ((c[2]-a[2])*(p[0]-c[0])+(a[0]-c[0])*(p[2]-c[2]))/det;
+      h = Math.max(h, 3*Math.min(u,v,1-u-v)*field.lift);
+    }
     for (const field of this.s.m.regions.values()) {
       if (field.tag !== 'titan-uplift' || field.expiresTick <= this.s.m.tick) continue;
       const distance = Math.hypot(p[0]-field.shape.x,p[2]-field.shape.z);

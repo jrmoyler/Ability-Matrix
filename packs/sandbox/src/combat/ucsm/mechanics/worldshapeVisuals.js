@@ -2,7 +2,7 @@ import { animateDomainNode, addDomainContact } from './WorldDomainArt.js';
 import { FIELD_PALETTES, ensureTerrainPaint, buildExpandedTerrain } from './WorldshapeExpansionArt.js';
 import { addStormgroundDischarge } from './StormgroundDischarge.js';
 import { addFormation, floodChannel } from './WorldshapeFormations.js';
-import { worldshapeRidgeLayout } from './worldshapeVariants.js';
+import { FLOOD_SURFACE_HEIGHT, worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { Group, Mesh } from 'three';
 import { LAYER } from '../../../core/Layers.js';
 import { WORLDSHAPE_TERRAINS } from './WorldshapeLook.js';
@@ -106,12 +106,12 @@ export function buildWorldshapeVariant(v, g, data, spec) {
     // Stagger both speed and spacing so the water never reads like a conveyor.
     for (let lane = -3; lane <= 3; lane++) for (let i = 0; i < 2; i++) {
       const side = lane * 0.185, span = radius * Math.sqrt(0.83 ** 2 - side ** 2);
-      const marker = v.mesh('shard', 'terrainFoam', g, 0, 0.105, 0,
+      const marker = v.mesh('shard', 'terrainFoam', g, 0, FLOOD_SURFACE_HEIGHT, 0,
         0.036 + 0.012 * (i + 1), 0.022, 0.09 + 0.046 * (1 + Math.sin(lane + i)));
       const phase = ((lane + 3) * 0.173 + i * 0.49 + 0.12) % 1;
       const speed = 0.11 + 0.04 * Math.cos(lane * 1.7);
       const along = span * (2 * phase - 1), cross = radius * floodChannel(lane, phase);
-      marker.position.set(dx * along + dz * cross, 0.105, dz * along - dx * cross);
+      marker.position.set(dx * along + dz * cross, FLOOD_SURFACE_HEIGHT, dz * along - dx * cross);
       marker.rotation.y = Math.atan2(dx, dz);
       motion(marker, 'current', phase, { dx, dz, lane, radius, span, speed });
     }
