@@ -476,8 +476,9 @@ window.addEventListener('message', (e) => {
   if (d.matrix === 'ready') {
     ready = true; $('loading').hidden = true;
     const queue = pending; pending = []; queue.forEach(send);
-  } else if (d.matrix === 'cast' && current) {
-    markTried(current);
+  } else if (d.matrix === 'cast' && d.fired) {
+    const cast = catalog?.abilities.find((entry) => entry.uid === d.uid);
+    if (cast) markTried(cast);
   } else if (d.matrix === 'preset') {
     $('presetText').value = JSON.stringify(d.preset, null, 2);
   } else if (d.matrix === 'applied') {
@@ -520,13 +521,13 @@ function select(a, { cast = false, scroll = false } = {}) {
 
   const live = a.status === 'live';
   $('castBtn').disabled = !live;
-  $('autoBtn').disabled = !live || a.kind === 'mechanic';
+  $('autoBtn').disabled = !live || a.kind !== 'ability';
   $('presetBtn').disabled = !live || a.kind === 'mechanic';
   $('armBtn').disabled = !(live && (a.kind === 'ability' || a.kind === 'mechanic'));
   if (a.kind === 'mechanic' && $('preset').classList.contains('open')) {
     $('preset').classList.remove('open'); $('presetBtn').classList.remove('on');
   }
-  if (a.kind === 'mechanic' && autoOn) { autoOn = false; $('autoBtn').classList.remove('on'); send({ matrix: 'stop' }); }
+  if ($('autoBtn').disabled && autoOn) { autoOn = false; $('autoBtn').classList.remove('on'); send({ matrix: 'stop' }); }
   $('castBtn').textContent = a.kind === 'mechanic' ? 'Aim mechanic' : a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : 'Cast';
   renderMoves(a.pack);
   if (a.status === 'archived') { toast('Archived in the source repo \u2014 not wired into its live app'); return; }
@@ -547,7 +548,7 @@ function select(a, { cast = false, scroll = false } = {}) {
 function castCurrent() {
   const a = current; if (!a) return;
   if (a.kind === 'mechanic') { send({ matrix: 'selectMechanic', uid: a.uid }); toast('Aim inside the stage and click to use this mechanic'); }
-  else if (a.kind === 'buff') { send({ matrix: 'runAction', packId: a.pack, action: a.action || a.id }); markTried(a); }
+  else if (a.kind === 'buff') { send({ matrix: 'runAction', packId: a.pack, action: a.action || a.id }); }
   else if (a.kind === 'move') {
     if (a.move) send({ matrix: 'move', name: a.move });
     else if (a.action) send({ matrix: 'action', action: a.action });
@@ -564,8 +565,7 @@ function renderMoves(pack) {
     const m = catalog.abilities.find((x) => x.uid === b.dataset.move);
     boot();
     if (m.kind === 'buff') send({ matrix: 'runAction', packId: m.pack, action: m.action || m.id });
-    else send({ matrix: 'move', name: m.move });
-    markTried(m);
+    else { send({ matrix: 'move', name: m.move }); markTried(m); }
   }));
 }
 
@@ -577,7 +577,7 @@ $('autoBtn').onclick = () => {
   if (autoOn && current?.kind === 'ability') send({ matrix: 'auto', uid: current.uid, seconds: 5 });
   else send({ matrix: 'stop' });
 };
-$('clearBtn').onclick = () => send({ matrix: 'clear' });
+$('clearBtn').onclick = () => { autoOn = false; $('autoBtn').classList.remove('on'); send({ matrix: 'clear' }); };
 $('dummyBtn').onclick = () => send({ matrix: 'action', action: 'resetDummies' });
 $('pauseBtn').onclick = () => { paused = !paused; $('pauseBtn').classList.toggle('on', paused); send({ matrix: 'action', action: 'togglePause' }); };
 $('editorBtn').onclick = () => send({ matrix: 'action', action: 'toggleEditor' });
