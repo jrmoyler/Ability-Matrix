@@ -1,9 +1,8 @@
-import { MECHANIC_PRESETS as P, CRYOSTASIS_MESH, COUNTER_VARIANTS } from './presets.js';
+import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS, CRYOSTASIS_MESH, COUNTER_VARIANTS } from './presets.js';
 import { STANCE_VARIANTS } from './stance-presets.js';
 import { WEAVE_VARIANTS, weaveHint } from './WeaveVariants.js';
 import { CONVERGENCE_VARIANTS } from './ConvergenceVariants.js';
-import { WORLDSHAPE_EXPANSION } from './WorldshapeExpansion.js';
-import { WORLDSHAPE_VARIANTS, worldshapeHint } from './worldshapeVariants.js';
+import { worldshapeHint } from './worldshapeVariants.js';
 import './mechanics.css';
 import { MECHANIC_FAMILIES } from '../registry.js';
 const families = Object.keys(P);
@@ -86,7 +85,7 @@ export class MechanicControls {
       b.addEventListener('click', () => host.select('convergence', p.uid));
       this.root.append(b); return b;
     });
-    this.worldshapeButtons = [...WORLDSHAPE_VARIANTS, ...WORLDSHAPE_EXPANSION].map((preset) => {
+    this.worldshapeButtons = Object.values(MECHANIC_VARIANTS).filter(p => p.family === 'worldshape').map((preset) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = preset.name;
@@ -123,6 +122,7 @@ export class MechanicControls {
     clear.textContent = 'Clear my active mechanics';
     clear.title = 'Remove active anchors and other mechanics before selecting a different weave.';
     clear.addEventListener('click', () => {
+      host.auto.cancel();
       host.systems.cancel('caster');
       host.selected = null;
       host.selectedUid = null;
@@ -218,7 +218,7 @@ export class MechanicControls {
       aimHint = `${guard.detail} Guard opens in ${milliseconds(s.t(guard.anticipation))} ms · Reflect for ${milliseconds(perfectTicks)} ms, then reduce damage by ${Math.round((1 - guard.reduction) * 100)}% for ${milliseconds(partialTicks)} ms.`;
     }
     if (h.selected === 'worldshape') {
-      const terrain = WORLDSHAPE_VARIANTS.find(p => p.uid === h.selectedUid) ?? P.worldshape;
+      const terrain = MECHANIC_VARIANTS[h.selectedUid] ?? P.worldshape;
       aimHint = h.terrainPlacementReason ? `Placement blocked · ${h.terrainPlacementReason}` : worldshapeHint(terrain);
     }
     if (this.hint.textContent !== aimHint) this.hint.textContent = aimHint;

@@ -1,3 +1,7 @@
+import { stageConvergencePractice } from './ConvergencePractice.js';
+import { hasRoyalAction } from './SovereignActions.js';
+import { stageCircuitPractice, advanceClockRider } from './WeaveFinal.js';
+import { stageWorldPractice } from './WorldDomainPractice.js';
 import { Vector3 } from 'three';
 import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from './presets.js';
 
@@ -56,7 +60,10 @@ export class MechanicAutoCast {
 
   /** Stop any recipe in flight. */
   cancel() {
+    this.practiceScene?.dispose();
+    this.practiceScene = null;
     this._session = null;
+    this._retireAttacker();
   }
 
   /**
@@ -66,8 +73,6 @@ export class MechanicAutoCast {
   async cast(uid) {
     const preset = this.presetOf(uid);
     if (!preset) throw new Error(`Unknown mechanic ${uid}`);
-    const session = (this._session = Symbol(uid));
-    const live = () => this._session === session;
     const app = this.app;
 
     // "No matter what": wake the sandbox and the combat layer if they are off.
@@ -78,6 +83,8 @@ export class MechanicAutoCast {
     // A held stance of another kind, or a half-built weave, would refuse or
     // join this one: start every mechanic from clean.
     this.host.clear();
+    const session = (this._session = Symbol(uid));
+    const live = () => this._session === session;
     this._refresh();
     this.host.selected = null;
     this.host.selectedUid = null;
@@ -94,9 +101,12 @@ export class MechanicAutoCast {
       stance: () => this._stance(family, variant, uid, live)
     }[family];
     if (!recipe) return { ok: false, uid, reason: `no recipe for ${family}` };
-    const result = await recipe();
-    if (live()) this._session = null;
-    return { uid, ...result };
+    try {
+      const result = await recipe();
+      return live() ? { uid, ...result } : { uid, ok: false, reason: 'superseded' };
+    } finally {
+      if (live()) this.cancel();
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -106,13 +116,30 @@ export class MechanicAutoCast {
   async _weave(family, uid, live) {
     // A triangle ahead: left, right, then the far point closes it.
     const points = [[-1.5, -2.8], [1.4, -3], [0, -5.2]];
-    for (const [x, z] of points) {
+    const p = MECHANIC_VARIANTS[uid];
+    for (const [i, [x, z]] of points.entries()) {
       if (!live()) return { ok: false, reason: 'superseded' };
       const result = await this._command(family, uid, this.ahead(x, z));
       if (!result.ok) return result;
-      await this._seconds(0.32);
+      await this._seconds(p?.windup && i === 2 ? 0.05 : 0.32);
     }
-    return { ok: true };
+    if (p?.windup && live()) {
+      const anchors = [...this.systems.m.anchors.values()].filter((a) => a.uid === uid && a.ownerId === 'caster');
+      if (stageCircuitPractice(this.app, anchors, p)) this._practice = true;
+      if (p.behavior === 'delayed-coordinate') {
+        await this._seconds(0.2);
+        if (!live()) return { ok:false, reason:'superseded' };
+        advanceClockRider(this.app, anchors);
+      }
+      // Count an actual resolution from this fresh graph. Moving a staged
+      // opponent or waiting out the wind-up alone does not prove a payoff.
+      for (let i=0; i<7 && live(); i++) {
+        await this._seconds((p.windup + .35) / 4);
+        if (anchors.some(a => Number.isFinite(a.lastCircuitPayoff))) return {ok:true};
+      }
+      if (live()) return {ok:false,reason:'circuit did not resolve'};
+    }
+    return live() ? { ok: true } : { ok: false, reason: 'superseded' };
   }
 
   async _worldshape(family, uid, live) {
@@ -122,7 +149,18 @@ export class MechanicAutoCast {
     for (const [x, z] of candidates) {
       if (!live()) return { ok: false, reason: 'superseded' };
       last = await this._command(family, uid, this.ahead(x, z));
-      if (last.ok) return last;
+      if (last.ok) {
+        const p = MECHANIC_VARIANTS[uid];
+        if (p?.domain && live()) {
+          const r = [...this.systems.worldshape.regions.values()].find(r => r.uid === uid && r.ownerId === 'caster');
+          if (r) {
+            this.practiceScene = stageWorldPractice(this,r,p);
+            await this._seconds(p.pulse*2+.16);
+            if (live()) this._retireAttacker();
+          }
+        }
+        return live() ? last : {ok:false,reason:'superseded'};
+      }
     }
     return last;
   }
@@ -141,9 +179,15 @@ export class MechanicAutoCast {
       position: at,
       shape: { kind: 'disc', x: at[0], z: at[2], r: 1 }
     });
+    if (preset.beats) this.practiceScene = stageConvergencePractice(this.host,preset,at,this._serial);
     await this._frames(3);
     if (!live()) return { ok: false, reason: 'superseded' };
-    return this._command(family, uid, at);
+    const result = await this._command(family, uid, at);
+    if (result.ok && preset.beats && live()) {
+      const lastBeat = preset.beats.at(-1).time;
+      await this._seconds(lastBeat + 0.24);
+    }
+    return result;
   }
 
   async _counter(family, uid, fullUid, live) {
@@ -155,21 +199,28 @@ export class MechanicAutoCast {
     for (let i = 0; i < 60 && live() && !manager.counterWindows?.has('caster'); i++) await this._frames(1);
     if (!live()) return { ok: false, reason: 'superseded' };
     const slug = fullUid.split('/').at(-1);
-    const attacker = this._attacker();
+    if (!manager.counterWindows?.has('caster')) return { ok: false, reason: 'guard did not open' };
+    const preset = this.presetOf(fullUid);
+    const attacker = this._attacker({ maxDistance: preset.meleeReach ?? 9 });
+    const practiceHit = preset.practiceHit ?? { element: preset.antidote ? 'poison' : 'fire', damage: 0.4, tags: [COUNTER_THREAT[slug] ?? 'pulse'] };
+    this.host.prepareCounterThreat(preset, manager.entities.get(attacker), manager.entities.get('caster'), issued.id);
     this.systems.m.submit({
       type: 'hit',
       ownerId: attacker,
       teamId: 'targets',
       targetIds: ['caster'],
-      damage: 0.4,
       abilityUid: 'sandbox/strike',
-      element: 'fire',
-      tags: [COUNTER_THREAT[slug] ?? 'pulse'],
+      ...practiceHit,
       sourcePosition: this.systems.m.entities.get(attacker).position
     });
+    const reply = () => manager.recentEvents.some(e => e.castId === issued.id + ':return' && e.type === 'hit' && e.targetIds.includes(attacker));
+    for (let i = 0; i < 60 && live() && !reply(); i++) await this._frames(1);
+    if (!live()) return { ok: false, reason: 'superseded' };
+    const returned = reply();
     await this._seconds(2.4);
+    if (!live()) return { ok: false, reason: 'superseded' };
     this._retireAttacker();
-    return { ok: true };
+    return returned ? { ok: true } : { ok: false, reason: 'strike did not reverse' };
   }
 
   async _stance(family, uid, fullUid, live) {
@@ -184,10 +235,31 @@ export class MechanicAutoCast {
 
     // Bank the form: three blows it can absorb.
     const preset = s.preset(held);
-    const attacker = this._attacker();
+    const interactive = hasRoyalAction(preset);
+    const maxDistance = interactive ? preset.finisherRadius - .4 : 9;
+    let attacker = this._attacker({ maxDistance });
     const slug = fullUid.split('/').at(-1);
     const m = s.m;
     const caster = m.entities.get('caster');
+    if (interactive) {
+      for (let i = 0; i < 3 && live(); i++) {
+        if (!m.entities.get(attacker)?.alive) attacker = this._attacker({ maxDistance });
+        const aim = [...m.entities.get(attacker).position];
+        const dx = aim[0]-caster.position[0], dz = aim[2]-caster.position[2];
+        const length = Math.hypot(dx,dz) || 1;
+        // Ground clicks select short and long grammar. Include the target's
+        // actual position for the timed replay and precise vitality hit.
+        if (i === 1 && preset.passive !== 'replay') {
+          const reach = preset.passive === 'ricochet' ? -2 : length > 3.35 ? 2.7 : 4.3;
+          aim[0] = caster.position[0]+reach*dx/length;
+          aim[2] = caster.position[2]+reach*dz/length;
+        }
+        this.host.royalStrike(aim);
+        await this._seconds(.38);
+      }
+      if (!live()) return { ok:false,reason:'superseded' };
+    }
+    if (interactive) attacker = this._attacker({ maxDistance });
     if (caster) caster.shields = Math.max(caster.shields ?? 0, 50);
     for (let i = 0; i < 3 && live(); i++) {
       m.submit({
@@ -211,13 +283,16 @@ export class MechanicAutoCast {
     }
     if (!live()) return { ok: false, reason: 'superseded' };
     await this._seconds(0.35);
+    if (!live()) return { ok: false, reason: 'superseded' };
     const current = s.stance.active.get('caster');
-    let finished = { ok: true };
-    if (current) {
+    let finished = { ok: false, reason: 'stance ended before release' };
+    if (current?.uid === held.uid) {
       this._refresh();
-      finished = this.host.cast(family, null, [0, 0, 1], 'finish', current.uid) ?? { ok: false };
+      const command = this.host.cast(family, null, [0, 0, 1], 'finish', current.uid);
+      finished = command?.ok ? await this._settle(command.id, 'finisher refused') : command ?? finished;
     }
     await this._seconds(1.2);
+    if (!live()) return { ok: false, reason: 'superseded' };
     this._retireAttacker();
     return { ok: !!finished.ok, reason: finished.reason };
   }
@@ -291,19 +366,21 @@ export class MechanicAutoCast {
    * there is one (so the counter's return lands on a body), else a practice
    * attacker placed where one would stand.
    */
-  _attacker() {
+  _attacker({ maxDistance = 9, minimumHealth = 0 } = {}) {
     const m = this.systems.m;
     const adapter = this.app.combat;
     const c = this.app.character.position;
     let best = null;
     let bestD = Infinity;
-    for (const slot of this.app.dummies?.ownSlots ?? []) {
+    const visibleSlots = this.app.dummies?.group?.visible === false ? [] : this.app.dummies?.ownSlots ?? [];
+    for (const slot of visibleSlots) {
       const dummy = slot.dummy;
       if (!dummy?.root?.visible) continue;
       const id = adapter._dummyId?.(dummy);
-      if (!id || !m.entities.get(id)?.alive) continue;
+      const actor = m.entities.get(id);
+      if (!actor?.alive || actor.health <= minimumHealth) continue;
       const d = Math.hypot(dummy.position.x - c.x, dummy.position.z - c.z);
-      if (d < bestD && d < 9) {
+      if (d < bestD && d <= maxDistance) {
         best = id;
         bestD = d;
       }

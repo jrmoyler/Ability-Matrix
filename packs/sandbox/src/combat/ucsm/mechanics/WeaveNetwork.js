@@ -1,3 +1,4 @@
+import { stepFinalWeave } from './WeaveFinal.js';
 import { shapeContains, shapesOverlap } from '../CombatStateManager.js';
 
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
@@ -146,6 +147,7 @@ export function updateWeaveNetworks(s, anchors, links) {
   }
   for (const link of links) byOwner.get(link.ownerId)?.links.push(link);
   for (const network of byOwner.values()) {
+    if (network.profile.windup) { stepFinalWeave(s, network); continue; }
     if (!network.links.length) continue;
     const { anchor, profile } = network;
     const age = s.m.tick - (anchor.expiresTick - s.t(profile.life));

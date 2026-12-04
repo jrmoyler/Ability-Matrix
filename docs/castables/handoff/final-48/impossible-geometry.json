@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/weave/impossible-geometry",
+  "cast": {
+    "trigger": {
+      "tick": 838,
+      "description": "Three linked anchors acquire dummy:0 at [1.6, 0.0, -2.4]"
+    },
+    "payoff": {
+      "tick": 860,
+      "description": "dummy:0 aimed down the false corridor at [2.9, 0.0, -4.3]"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1130,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 1152,
+      "description": "dummy:0 aimed down the false corridor at [0.0, 0.0, -5.2]"
+    }
+  }
+}

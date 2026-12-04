@@ -1,9 +1,11 @@
+import { FINALE_FORMS, FINALE_PALETTES } from './ConvergenceFinaleForms.js';
 import { Vector3 } from 'three';
 
 const tau = Math.PI * 2;
 const v = (x, y, z) => new Vector3(x, y, z);
 const arc = (a, r, y, x = 0, z = 0) => v(x + Math.sin(a) * r, y, z + Math.cos(a) * r);
 const colors = {
+  ...FINALE_PALETTES,
   wind: ['#26777d', '#c8ffed'],
   sound: ['#633a29', '#ffcf83'],
   nature: ['#235746', '#ffb492'],
@@ -204,7 +206,7 @@ function cosmic(sweep) {
       );
   }
 }
-export const WAVE_FORMS = { wind, sound, nature, poison, light, holy, cosmic };
+export const WAVE_FORMS = { ...FINALE_FORMS, wind, sound, nature, poison, light, holy, cosmic };
 
 // Ionic filaments travel inside the opaque object, illuminating cut edges.
 // Sample only four primary strokes to keep the animated surface inexpensive.

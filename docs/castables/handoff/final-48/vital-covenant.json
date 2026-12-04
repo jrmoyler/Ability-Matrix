@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/vital-covenant",
+  "cast": {
+    "trigger": {
+      "tick": 1159,
+      "description": "holy imprint in range of Vital Covenant during charge"
+    },
+    "payoff": {
+      "tick": 1187,
+      "description": "Sacrificial Sanctuary · vitality deposited and recovered 0.09 after draining a target · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1402,
+      "description": "holy imprint in range of Vital Covenant during charge"
+    },
+    "payoff": {
+      "tick": 1430,
+      "description": "Sacrificial Sanctuary · vitality deposited and recovered 0.09 after draining a target · owner caster"
+    }
+  }
+}

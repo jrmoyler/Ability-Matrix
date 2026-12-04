@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/nanoforge-territory",
+  "cast": {
+    "trigger": {
+      "tick": 2891,
+      "description": "Nanoforge Territory terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 2950,
+      "description": "reacquired target · reinforced shot · dummy:0 · 0.32 damage"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 3155,
+      "description": "Nanoforge Territory terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 3214,
+      "description": "reacquired target · reinforced shot · dummy:0 · 0.32 damage"
+    }
+  }
+}

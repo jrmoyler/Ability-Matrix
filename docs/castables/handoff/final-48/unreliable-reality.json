@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/unreliable-reality",
+  "cast": {
+    "trigger": {
+      "tick": 1304,
+      "description": "Unreliable Reality terrain plan locked · 0 solid placements"
+    },
+    "payoff": {
+      "tick": 1344,
+      "description": "walk-through mirage deceived target · dummy:0 · 0.13 damage"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1580,
+      "description": "Unreliable Reality terrain plan locked · 0 solid placements"
+    },
+    "payoff": {
+      "tick": 1620,
+      "description": "walk-through mirage deceived target · dummy:0 · 0.13 damage"
+    }
+  }
+}

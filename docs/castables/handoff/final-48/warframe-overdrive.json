@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/warframe-overdrive",
+  "cast": {
+    "trigger": {
+      "tick": 3728,
+      "description": "Warframe Overdrive · servo-rail · 2 attack input(s)"
+    },
+    "payoff": {
+      "tick": 3778,
+      "description": "Released tech · 3.01 damage · 5.2 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 4041,
+      "description": "Warframe Overdrive · servo-rail · 2 attack input(s)"
+    },
+    "payoff": {
+      "tick": 4081,
+      "description": "Released tech · 2.47 damage · 5.2 m · 73% bank"
+    }
+  }
+}

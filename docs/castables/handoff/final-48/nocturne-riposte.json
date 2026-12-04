@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/nocturne-riposte",
+  "cast": {
+    "trigger": {
+      "tick": 694,
+      "description": "Nocturne Riposte opened its perfect guard on caster at tick 694."
+    },
+    "payoff": {
+      "tick": 699,
+      "description": "dummy:0 received 0.86 shadow damage; defender stepped 3.56 m behind the attacker."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 964,
+      "description": "Nocturne Riposte opened its perfect guard on caster at tick 964."
+    },
+    "payoff": {
+      "tick": 969,
+      "description": "dummy:0 received 0.86 shadow damage; defender stepped 3.56 m behind the attacker."
+    }
+  }
+}

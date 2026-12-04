@@ -346,7 +346,8 @@ export class CombatStateManager {
       const e = this.entities.get(id);
       if (!e?.alive || e.teamId === event.teamId) continue;
       const amount = event.damageByTarget?.[id] ?? event.damage;
-      const shield = Math.min(e.shields, amount);
+      const phased = event.mechanic === 'stance' && event.abilityUid === 'mechanics/stance/the-unwritten-form' && event.tags.includes('phase-cut');
+      const shield = phased ? 0 : Math.min(e.shields, amount);
       e.shields -= shield; e.health = Math.max(0, e.health - (amount - shield));
       if (e.health === 0) e.alive = false;
       const source = event.sourcePosition ?? event.position;

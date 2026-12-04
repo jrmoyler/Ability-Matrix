@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/vector-fusion",
+  "name": "Vector Fusion",
+  "family": "convergence",
+  "pattern": "motion",
+  "element": "motion",
+  "ingredientExample": "time",
+  "detail": "Impart velocity to the captured spell. It travels along an aimed switchback, striking only when its moving front reaches an enemy.",
+  "anticipation": 0.41,
+  "damage": 0.59,
+  "localShapes": [
+    {
+      "kind": "capsule",
+      "ax": 0,
+      "az": -1.3,
+      "bx": 0,
+      "bz": 1.65,
+      "r": 1.02
+    },
+    {
+      "kind": "capsule",
+      "ax": 0,
+      "az": 1.65,
+      "bx": 2.15,
+      "bz": 3.25,
+      "r": 0.84
+    },
+    {
+      "kind": "capsule",
+      "ax": 2.15,
+      "az": 3.25,
+      "bx": 1.2,
+      "bz": 5.45,
+      "r": 0.72
+    }
+  ],
+  "beats": [
+    {
+      "time": 0.25,
+      "shape": 0,
+      "action": "echo",
+      "power": 0.35
+    },
+    {
+      "time": 0.5,
+      "shape": 1,
+      "action": "echo",
+      "power": 0.52
+    },
+    {
+      "time": 0.75,
+      "shape": 2,
+      "action": "echo",
+      "power": 0.76
+    }
+  ],
+  "life": 2.15,
+  "range": 18,
+  "radius": 3.8,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "maxIngredients": 3,
+  "castAnim": "cast2"
+}

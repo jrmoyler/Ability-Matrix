@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/vital-covenant",
+  "name": "Vital Covenant",
+  "family": "convergence",
+  "pattern": "blood",
+  "element": "blood",
+  "ingredientExample": "holy",
+  "detail": "Invest up to 18% of your vitality without falling below 20%. An enemy hit at the heart recovers the deposit in two installments.",
+  "anticipation": 0.5,
+  "damage": 0.61,
+  "localShapes": [
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 0,
+      "r": 2.05
+    },
+    {
+      "kind": "disc",
+      "x": -1.95,
+      "z": 1.5,
+      "r": 1.45
+    },
+    {
+      "kind": "disc",
+      "x": 1.95,
+      "z": 1.5,
+      "r": 1.45
+    }
+  ],
+  "beats": [
+    {
+      "time": 0.35,
+      "shape": 0,
+      "action": "draw",
+      "power": 0.46
+    },
+    {
+      "time": 0.69,
+      "shape": 1,
+      "action": "heal",
+      "power": 0.55
+    },
+    {
+      "time": 0.91,
+      "shape": 2,
+      "action": "heal",
+      "power": 0.55
+    }
+  ],
+  "life": 2.15,
+  "range": 18,
+  "radius": 3.8,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "maxIngredients": 3,
+  "castAnim": "cast2"
+}

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/universal-spellforge",
+  "cast": {
+    "trigger": {
+      "tick": 1642,
+      "description": "crystal imprint in range of Universal Spellforge during charge"
+    },
+    "payoff": {
+      "tick": 1668,
+      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1897,
+      "description": "crystal imprint in range of Universal Spellforge during charge"
+    },
+    "payoff": {
+      "tick": 1923,
+      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/archmage-unbound",
+  "cast": {
+    "trigger": {
+      "tick": 1942,
+      "description": "Archmage Unbound · ward · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 2004,
+      "description": "Released holy · 3.12 damage · 6.6 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2252,
+      "description": "Archmage Unbound · ward · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 2301,
+      "description": "Released holy · 2.21 damage · 6.6 m · 54% bank"
+    }
+  }
+}

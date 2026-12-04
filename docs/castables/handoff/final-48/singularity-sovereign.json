@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/singularity-sovereign",
+  "cast": {
+    "trigger": {
+      "tick": 224,
+      "description": "Singularity Sovereign · heavy-impact · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 286,
+      "description": "Released gravity · 3.08 damage · 4.7 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 534,
+      "description": "Singularity Sovereign · heavy-impact · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 589,
+      "description": "Released gravity · 2.99 damage · 4.7 m · 96% bank"
+    }
+  }
+}

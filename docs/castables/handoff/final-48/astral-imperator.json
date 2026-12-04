@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/astral-imperator",
+  "cast": {
+    "trigger": {
+      "tick": 223,
+      "description": "Astral Imperator · orbit-120 · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 279,
+      "description": "Released cosmic · 2.95 damage · 5.3 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 527,
+      "description": "Astral Imperator · orbit-120 · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 576,
+      "description": "Released cosmic · 2.15 damage · 5.3 m · 60% bank"
+    }
+  }
+}

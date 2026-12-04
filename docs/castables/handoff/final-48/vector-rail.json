@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/weave/vector-rail",
+  "cast": {
+    "trigger": {
+      "tick": 261,
+      "description": "Three linked anchors acquire dummy:0 at [0.6, 0.0, -2.5]"
+    },
+    "payoff": {
+      "tick": 284,
+      "description": "dummy:0 traversed the rail 1.45 m"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 555,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 578,
+      "description": "dummy:0 traversed the rail 1.45 m"
+    }
+  }
+}

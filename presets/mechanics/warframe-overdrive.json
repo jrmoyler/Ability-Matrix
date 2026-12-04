@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/warframe-overdrive",
+  "family": "stance",
+  "name": "Warframe Overdrive",
+  "element": "tech",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 0.94,
+  "reduction": 0.39,
+  "finisherRadius": 5.2,
+  "damage": 1.01,
+  "passive": "servos",
+  "detail": "Click near to deploy piston arms for a forward crushing thrust. Click far for braced rail arms, a backward thrust and a precision shot."
+}

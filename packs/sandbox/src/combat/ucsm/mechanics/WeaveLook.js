@@ -99,6 +99,14 @@ export const WEAVE_LOOK = {
   decalStrength: 0.9, // intensity of that mark
 
   /* --- Palettes: core → mid → edge → tail ------------------------------ */
+  voidA: '#edebfa', voidB: '#a48cc1', voidC: '#514156', voidD: '#27232d',
+  bloodA: '#fff0d3', bloodB: '#ec7968', bloodC: '#97393f', bloodD: '#4a1c27',
+  arcaneA: '#ffefdf', arcaneB: '#cf94ef', arcaneC: '#77558e', arcaneD: '#492d5c',
+  illusionA: '#e7fffd', illusionB: '#90d1c2', illusionC: '#447c86', illusionD: '#294853',
+  timeA: '#fff9d1', timeB: '#efcf75', timeC: '#ad8454', timeD: '#51442f',
+  motionA: '#f6ffdb', motionB: '#c0db69', motionC: '#838f42', motionD: '#384727',
+  techA: '#dcf4fd', techB: '#83c0d5', techC: '#52798d', techD: '#304053',
+  forceA: '#fff0cd', forceB: '#eea967', forceC: '#a66344', forceD: '#513c36',
   soundA: '#eefffe', soundB: '#90e0db', soundC: '#638e99', soundD: '#263643',
   natureA: '#e8ffb9', natureB: '#9bc978', natureC: '#427842', natureD: '#183b28',
   poisonA: '#fff3bc', poisonB: '#c9d451', poisonC: '#949035', poisonD: '#354422',
@@ -117,7 +125,7 @@ export const WEAVE_LOOK = {
 };
 
 /** Style order is the `character` index every weave shader branches on. */
-export const WEAVE_STYLES = Object.freeze(['fire', 'frost', 'storm', 'water', 'earth', 'crystal', 'wind', 'sound', 'nature', 'poison', 'light', 'holy', 'cosmic', 'gravity', 'shadow']);
+export const WEAVE_STYLES = Object.freeze(['fire', 'frost', 'storm', 'water', 'earth', 'crystal', 'wind', 'sound', 'nature', 'poison', 'light', 'holy', 'cosmic', 'gravity', 'shadow', 'void', 'blood', 'arcane', 'illusion', 'time', 'motion', 'tech', 'force']);
 
 /**
  * One top-level folder in the house style: glyph + label, a sub-folder per

@@ -2,7 +2,7 @@
 
 Coverage follows the live base, expansion and mechanic catalogs on this branch. Each name links to the reviewed gameplay sequence. The row number locates that cast on its sheet.
 
-The [45-entry expansion review](../expansion-forty-five/README.md) covers this wave in detail.
+The [45-entry expansion review](../expansion-forty-five/README.md) covers the preceding wave. The [final 48 mechanic reviews](../final-48/README.md) link the Cast and manual Arm gameplay for each new move.
 
 ## Results
 
@@ -18,17 +18,17 @@ The [45-entry expansion review](../expansion-forty-five/README.md) covers this w
 | [linear-extended](#linear-extended) | 10 | 10 | 9.0 | 9.5 |
 | [matrix-expansion](#matrix-expansion) | 58 | 58 | 9.0 | 9.3 |
 | [matrix-new](#matrix-new) | 12 | 12 | 9.0 | 9.4 |
-| [mechanics](#mechanics) | 67 | 67 | 9.0 | 9.7 |
+| [mechanics](#mechanics) | 115 | 115 | 9.0 | 9.7 |
 | [vfx-shots](#vfx-shots) | 10 | 10 | 9.1 | 9.6 |
 | [vfx-shots-2](#vfx-shots-2) | 10 | 10 | 9.1 | 9.6 |
 
-**375 of 375** met the visual review threshold. The lowest individual judgment was 9.0/10.
+**423 of 423** met the visual review threshold. The lowest individual judgment was 9.0/10.
 
 ## Review conditions
 
-The desktop review considers silhouette, motion, material, impact and target readability. Standard castable sheets show three target dummies from an 8 m camera, with 480 × 300 source frames, fixed 30 Hz simulation and 512 px shadows. The VFX Shots sheets include the browser’s composited effect layer. Scores are editorial judgments. The standard capture tool exercises aim and cast, buff activation or summon deployment in the sandbox. The mechanic sheets include solo and crowded views. Thirty mechanic sheets carry forward from PR #28 and Stormground was recaptured. A physical-phone performance grade requires hardware measurements.
+The desktop review considers silhouette, motion, material, impact and target readability. Standard castable sheets show three target dummies from an 8 m camera, with 480 × 300 source frames, fixed 30 Hz simulation and 512 px shadows. The VFX Shots sheets include the browser’s composited effect layer. Scores are editorial judgments. The standard capture tool exercises aim and cast, buff activation or summon deployment in the sandbox. The earlier mechanic sheets include solo and crowded views. Each final-wave sheet records a trigger and payoff for both Cast and manual Arm. Thirty mechanic sheets carry forward from PR #28 and Stormground was recaptured. A physical-phone performance grade requires hardware measurements.
 
-Catalog accounting includes 308 live castables and 67 mechanics. The base catalog separately lists seven archived entries and eleven movement or pack controls. These have no castable grade.
+Catalog accounting includes 308 live castables and 115 mechanics. The base catalog separately lists seven archived entries and eleven movement or pack controls. These have no castable grade.
 
 The [machine-readable scorecard](scorecard.json) includes each UID and the SHA-256 of its reviewed sheet.
 
@@ -453,6 +453,54 @@ Profile a crowded fight on the Galaxy A15 and measure frame times during overlap
 | [Photonic Transmutation](../expansion-forty-five/photonic-transmutation.jpg) | — | 9.1 | Three blue lenses stand on bronze carriages along a single sightline. The side view exposes the narrow beam and the open space on either side of it. |
 | [Sacred Concordance](../expansion-forty-five/sacred-concordance.jpg) | — | 9.2 | Four feet carry two open gold arches over the ward. Its suspended violet votive, segmented perimeter and unobstructed center distinguish the sheltered area. |
 | [Stellar Synthesis](../expansion-forty-five/stellar-synthesis.jpg) | — | 9.2 | Four armillaries rise over separate orange pools. The pale moons separate from the amber cores while the orbital frames leave room to see nearby targets. |
+| [Nullspace Topology](../final-48/nullspace-topology.jpg) | — | 9.1 | A solid incoming tracer crosses the three dark and gold pylons. Two angled halves and detached shards remain at the seam after impact. The trace confirms 0.40 incoming damage prevented on both routes. |
+| [Hemodynamic Conduit](../final-48/hemodynamic-conduit.jpg) | — | 9.2 | Red chambers focus on the crossing foe. A string of blood droplets rises visibly toward the caster at contact. Both routes deal 0.56 damage, recover 0.08 health and return surplus energy. |
+| [Runic Compiler](../final-48/runic-compiler.jpg) | — | 9.3 | Three engraved supports compile different attacks. Cast produces a branched bolt above the target for 0.68 storm damage. The manual order instead raises a gold clock face and deals 0.61 time damage. |
+| [Impossible Geometry](../final-48/impossible-geometry.jpg) | — | 9.1 | Three asymmetric turquoise frames form a plausible corridor around the caster. A tall pale doorway appears at the false destination, where the enemy’s recorded aim lands in both runs. |
+| [Chronometric Lattice](../final-48/chronometric-lattice.jpg) | — | 9.2 | Three brass clockwork posts acquire the crossing. A large open dial marks the stored point. The opponent visibly reappears within its rim after a measured 1.10 m rewind in both routes. |
+| [Vector Rail](../final-48/vector-rail.jpg) | — | 9.1 | Tilted yellow-green supports frame the runner at acquisition. Bright parallel rails and a flared terminal mark the exit when the opponent completes 1.45 m of travel on each route. |
+| [Distributed Combat Network](../final-48/distributed-combat-network.jpg) | — | 9.2 | The three blue sensor heads share one crossing target. High return arcs from the spaced transmitters converge at that target, with all three contributing to the 1.35 damage result. |
+| [Kinetic Truss](../final-48/kinetic-truss.jpg) | — | 9.1 | Three copper braces frame the incoming load. The lit horizontal bar and overhead return arcs connect them when the network sends the stored 0.22 force back to the source. |
+| [Astral Imperator](../final-48/astral-imperator.jpg) | — | 9.1 | Attack input rotates the gold stars inside violet shoulder mounts. Seven mounts open around the caster on release. The wide manual view contains the full perimeter, while the stronger Cast fills the foreground. |
+| [Singularity Sovereign](../final-48/singularity-sovereign.jpg) | — | 9.2 | Violet claws close around dark masses on the caster’s shoulders. The heavy stroke opens four black cores around the gravity field. The wider release frame shows the rings, displaced opponent and caster together. |
+| [King of the Last Night](../final-48/king-of-the-last-night.jpg) | — | 9.3 | A violet double holds a distinct fighting pose beside the evading caster and strikes from the earlier position. The wider release view shows recurved black blades around the ring and the fighter visible between them. |
+| [The Unwritten Form](../final-48/the-unwritten-form.jpg) | — | 9.1 | Pale, torn-looking plates sit apart above dark sockets during the phase cut. They separate across a segmented rim on release, with a clear sightline to the target through the center. |
+| [Crimson Archon](../final-48/crimson-archon.jpg) | — | 9.3 | Two red, vein-lined lancets flank the caster during the precision sabre stroke. The release opens a ring of blood-colored plates around a branching floor mark, with the central fighter readable through the gaps. |
+| [Archmage Unbound](../final-48/archmage-unbound.jpg) | — | 9.2 | Gold spines and lilac pages unfold beside the caster on the ward input. The composed sequence releases a 6.6 m holy finisher, with separated open books and illuminated loose leaves marking the area. |
+| [The Thousand-Faced Sovereign](../final-48/the-thousand-faced-sovereign.jpg) | — | 9.2 | A pale fighter double absorbs the incoming hit beside the gold fighter. The split masks rotate out over the rose-colored finisher circle. The doubles clear before the next encounter. |
+| [Eternal Second](../final-48/eternal-second.jpg) | — | 9.3 | Gold hourglasses flank the fighter as the attack records its first hit. On release, clocks mark the prior hit sites as two recorded strikes replay. The immediately preceding illusion encounter leaves the arena clear. |
+| [Vector Ascendant](../final-48/vector-ascendant.jpg) | — | 9.2 | The crossing teal vanes turn sharply during the second, reverse-direction stroke. Three swept blades mark the 5 m release, which reaches full bank and 2.97 damage on both routes. |
+| [Warframe Overdrive](../final-48/warframe-overdrive.jpg) | — | 9.1 | The ribbed shoulder assembly changes to a projecting rail during the long input. The opened tech panels surround a cross-shaped release at the floor, leaving the caster and affected opponent visible. |
+| [Mass Reversal](../final-48/mass-reversal.jpg) | — | 9.0 | A compact violet collar catches the blow at the caster, then drops its bright core over a broad ground-contact ring at the attacker. Both returns apply heavy status and 0.78 damage. |
+| [Nocturne Riposte](../final-48/nocturne-riposte.jpg) | — | 9.1 | The split dark mask and silver quills open around the caster on guard, then fan outward at the attacker. The defender steps 3.56 m behind the source on each reversal. |
+| [Null Verdict](../final-48/null-verdict.jpg) | — | 9.2 | The mint inlays on the four dark cutting faces remain legible as the angular guard closes on the hostile source. A single touching hostile construct is removed in both routes. |
+| [Heartbeat Reversal](../final-48/heartbeat-reversal.jpg) | — | 9.2 | Paired blood-red valves open from the caster toward the attacker over a pulsing floor mark. Both routes suppress 0.41 m of the first attempted step and schedule the next movement beat. |
+| [Sigil Interception](../final-48/sigil-interception.jpg) | — | 9.1 | Five gold rune dies around a hollow center open into a return seal over the attacker. The matched storm return deals 0.54 damage, exactly 60% of the incoming spell. |
+| [False Opening](../final-48/false-opening.jpg) | — | 9.2 | Two upright stacks of pink mirror shards frame the opening. At the reversal the target and defender have traded places, and the separated mirror halves clearly bracket the new occupant. |
+| [Causality Riposte](../final-48/causality-riposte.jpg) | — | 9.2 | Unequal gold clock hands open around a cyan pivot. After the perfect guard the caster returns 0.85 m to its earlier position, with the standing attacker framed by the released dial. |
+| [Trajectory Reversal](../final-48/trajectory-reversal.jpg) | — | 9.1 | Green railheads point across the original rush. Their diagonal fan terminates at the attacker’s new position after a measured 1.65 m sideways diversion in each route. |
+| [Adaptive Countermeasure](../final-48/adaptive-countermeasure.jpg) | — | 9.1 | The bronze sensor unfolds into separated right-angle brackets. In the payoff a sampled module accompanies the caster’s guard while the return hits its source. Both traces record the fire-matched module. |
+| [Newtonian Judgment](../final-48/newtonian-judgment.jpg) | — | 9.2 | Gold load arms pivot out from the catcher toward the source. The returning impulse moves the opponent 1.44 m away while the defender remains clear of the opened cradle. |
+| [The Inverted Expanse](../final-48/the-inverted-expanse.jpg) | — | 9.2 | The spiral floor diagram becomes two elevated stones around the dark vortex. Curved lines from the center pick out the affected opponent, whose position shifts 1.25 m on both routes. |
+| [The Endless Dusk](../final-48/the-endless-dusk.jpg) | — | 9.3 | Paired ring diagrams locate the two gates before dark crescent openings rise. Purple arcs trace the caster’s 3.7 m traversal between them, with both origin and destination visible. |
+| [The Hollow Frontier](../final-48/the-hollow-frontier.jpg) | — | 9.0 | Parallel floor cuts identify the placement. Two broken, tiered teal pylons rise on either side of a jagged seam, which ruptures when the field consumes the hostile imprint and strikes the target. |
+| [The Crimson Biome](../final-48/the-crimson-biome.jpg) | — | 9.2 | Fine crossing veins mark the plan before two red crystal growths rise outside the fighting lane. A bright arc links the bleeding target to the caster as the field deals 0.17 damage and restores vitality. |
+| [Leyline Dominion](../final-48/leyline-dominion.jpg) | — | 9.2 | The conductor diagram marks three sockets and intersecting lanes. Separate arcs rise from the brass-and-purple pylons to the target standing at the junction, where the conducted spell deals 0.34 damage. |
+| [Unreliable Reality](../final-48/unreliable-reality.jpg) | — | 9.1 | A nested triangle becomes hollow cyan mirage gates around the target. The opponent remains visible through the active frame. The terrain plan contains zero solid placements, and the targeted illusion deals 0.13 damage. |
+| [Epoch Overlap](../final-48/epoch-overlap.jpg) | — | 9.2 | A looping floor timeline rises between two brass-framed hourglasses. The previously traversable floor returns and its recorded position takes a 0.40 damage strike. The target remains visible inside the central time ring. |
+| [Kinetic Landscape](../final-48/kinetic-landscape.jpg) | — | 9.0 | Parallel forward chevrons mark the accelerator before two orange slatted housings rise. The shuttle and contact arcs show where the runway carries its occupant 1.35 m. |
+| [Nanoforge Territory](../final-48/nanoforge-territory.jpg) | — | 9.1 | The circuit pattern resolves into a pale modular deck between two squat sensor towers. Twin targeting lines meet on the reacquired opponent, whose reinforced hit deals 0.32 damage in both routes. |
+| [Bastion Geometry](../final-48/bastion-geometry.jpg) | — | 9.1 | The three planned positions resolve into a ribbed bridge and two crowned fortifications. The caster stands behind the violet shield while the forward shock connects with the target for 0.24 damage in both routes. |
+| [Singularity Infusion](../final-48/singularity-infusion.jpg) | — | 9.2 | A central mark contracts under the target. The traveling black core rises clear of the slanted gold bands and the surrounding enemies, while the trace records the water moving into the contracting well. |
+| [Umbra Convergence](../final-48/umbra-convergence.jpg) | — | 9.2 | A faint branched imprint becomes hooked violet vanes with open gaps between the ribs. The captured illusion emerges on the right wing and hits a target inside it on both routes. |
+| [Annihilation Interface](../final-48/annihilation-interface.jpg) | — | 9.2 | Teal cutting surfaces rise in opposing directions over the arcane imprint. The hostile construct loses 42 ticks in Cast and 57 in manual Arm at their intersection, while the outer ends of the blades remain visible. |
+| [Vital Covenant](../final-48/vital-covenant.jpg) | — | 9.2 | A heart with distinct outer vessels rises above the holy imprint and paired valves. The gold return pulse breaks away from the red vessel wall as a successful drain restores 0.09 health on each route. |
+| [Universal Spellforge](../final-48/universal-spellforge.jpg) | — | 9.1 | The segmented gold diagram rises into a metal forge with a narrow cutting edge between the opened jaws. The crystal signature compiles into a damaging blade in both encounters. |
+| [Phantasmal Synthesis](../final-48/phantasmal-synthesis.jpg) | — | 9.2 | Three pale stage marks become separate gold-and-violet masked figures. Their spacing makes the two copied attacks readable, and each resolves in its own chamber at 35% power. |
+| [Chrono Convergence](../final-48/chrono-convergence.jpg) | — | 9.3 | A flat motion dial rotates upright into a large open clock face. Its two hands, weighted rim and the opponent inside remain individually visible as both recorded replay hits land. |
+| [Vector Fusion](../final-48/vector-fusion.jpg) | — | 9.1 | Turquoise gates turn away from the initial casting line, and a bright moving front joins them at the bend. The manual angle shows the switchback clearly as separate targets take the inherited time effect. |
+| [Cybernetic Integration](../final-48/cybernetic-integration.jpg) | — | 9.1 | The marked sockets become three freestanding devices. Tall forked rails on the hub contrast with the blue globe on the side relay, which discharges the captured force into its target. |
+| [Kinetic Convergence](../final-48/kinetic-convergence.jpg) | — | 9.2 | Three raised piston heads and gold impact bands follow the cast axis. Successive contacts move the target down that line, with the staggered mechanisms visible from both camera angles. |
 
 ## vfx-shots
 

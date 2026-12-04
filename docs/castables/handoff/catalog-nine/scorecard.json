@@ -3178,6 +3178,16 @@
     "sha256": "7fc858b79d567707c1565caf158f43a026e19d4524a5a276c2eaf3e1207b1837"
   },
   {
+    "uid": "mechanics/convergence/annihilation-interface",
+    "label": "Annihilation Interface",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Teal cutting surfaces rise in opposing directions over the arcane imprint. The hostile construct loses 42 ticks in Cast and 57 in manual Arm at their intersection, while the outer ends of the blades remain visible.",
+    "evidence": "docs/castables/handoff/final-48/annihilation-interface.jpg",
+    "sha256": "8d888d83f0c99bb5729683247c68e2fa8cadd10d90627dcc938cc1c0060fa14a"
+  },
+  {
     "uid": "mechanics/convergence/atmospheric-ascension",
     "label": "Atmospheric Ascension",
     "pack": "mechanics",
@@ -3186,6 +3196,26 @@
     "note": "Three mint updrafts diminish along the cast direction. The curling blades leave the blue contact pools visible between the caster and the downwind targets.",
     "evidence": "docs/castables/handoff/expansion-forty-five/atmospheric-ascension.jpg",
     "sha256": "678fafafec6a6a8dbafae91eea449419ee4e8086c1afe631114d5612a0762149"
+  },
+  {
+    "uid": "mechanics/convergence/chrono-convergence",
+    "label": "Chrono Convergence",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "A flat motion dial rotates upright into a large open clock face. Its two hands, weighted rim and the opponent inside remain individually visible as both recorded replay hits land.",
+    "evidence": "docs/castables/handoff/final-48/chrono-convergence.jpg",
+    "sha256": "1db5464b335c306c4e55e3cc7940994d9725e49a1700b37d3df93daf3dc90fad"
+  },
+  {
+    "uid": "mechanics/convergence/cybernetic-integration",
+    "label": "Cybernetic Integration",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The marked sockets become three freestanding devices. Tall forked rails on the hub contrast with the blue globe on the side relay, which discharges the captured force into its target.",
+    "evidence": "docs/castables/handoff/final-48/cybernetic-integration.jpg",
+    "sha256": "eda1fa33761edbe5adbbe855f71c8e0625e396538f97534fe74215b28d46cc5f"
   },
   {
     "uid": "mechanics/convergence/elemental-lithification",
@@ -3218,6 +3248,16 @@
     "sha256": "a497d52150a897143dbfb664adc0882a09a627925ff02c8ba29955469d5eeed7"
   },
   {
+    "uid": "mechanics/convergence/kinetic-convergence",
+    "label": "Kinetic Convergence",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Three raised piston heads and gold impact bands follow the cast axis. Successive contacts move the target down that line, with the staggered mechanisms visible from both camera angles.",
+    "evidence": "docs/castables/handoff/final-48/kinetic-convergence.jpg",
+    "sha256": "2275e2ed77e5f31f3fe60ea47f0ba0df999a431c0d199d2d6e9a1c01419bc63b"
+  },
+  {
     "uid": "mechanics/convergence/mutagenic-confluence",
     "label": "Mutagenic Confluence",
     "pack": "mechanics",
@@ -3226,6 +3266,16 @@
     "note": "Purple seed cases stand between the green ribs of three unequal pods. The lower rupture fields stay visible around their bases as the response reaches the outer colonies.",
     "evidence": "docs/castables/handoff/expansion-forty-five/mutagenic-confluence.jpg",
     "sha256": "07b60acbd7dc38e82078688b21d4498cb2ec08857c36c54dbf85cb7ec4fcbd4e"
+  },
+  {
+    "uid": "mechanics/convergence/phantasmal-synthesis",
+    "label": "Phantasmal Synthesis",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Three pale stage marks become separate gold-and-violet masked figures. Their spacing makes the two copied attacks readable, and each resolves in its own chamber at 35% power.",
+    "evidence": "docs/castables/handoff/final-48/phantasmal-synthesis.jpg",
+    "sha256": "5b02fb1115745cb2450bed16de91f36c4597bc6b892a7728c98d944e8f5e7478"
   },
   {
     "uid": "mechanics/convergence/photonic-transmutation",
@@ -3268,6 +3318,16 @@
     "sha256": "7fad7b8b949a37f526c658060457fd9ed19a9ae27641d87df793de074b09dd27"
   },
   {
+    "uid": "mechanics/convergence/singularity-infusion",
+    "label": "Singularity Infusion",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "A central mark contracts under the target. The traveling black core rises clear of the slanted gold bands and the surrounding enemies, while the trace records the water moving into the contracting well.",
+    "evidence": "docs/castables/handoff/final-48/singularity-infusion.jpg",
+    "sha256": "b5c3d5e831d4e8cee15a20427db91079de079911a4bc1d2c6b1da8384931e24b"
+  },
+  {
     "uid": "mechanics/convergence/stellar-synthesis",
     "label": "Stellar Synthesis",
     "pack": "mechanics",
@@ -3296,6 +3356,56 @@
     "note": "Three coral flowers open over separate pollen circles. Gold kernels lift inside the cups while the green inherited field spreads beneath them.",
     "evidence": "docs/castables/handoff/expansion-forty-five/symbiotic-bloom.jpg",
     "sha256": "53a2095788e40c55d5ffaec0b49c58cf6cb334fa1bdf53eb2f66ace20fd0c1d8"
+  },
+  {
+    "uid": "mechanics/convergence/umbra-convergence",
+    "label": "Umbra Convergence",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "A faint branched imprint becomes hooked violet vanes with open gaps between the ribs. The captured illusion emerges on the right wing and hits a target inside it on both routes.",
+    "evidence": "docs/castables/handoff/final-48/umbra-convergence.jpg",
+    "sha256": "8dc1bd88e64a7b737b9b98f1c81067553dc4aca1717915c1d29f0cfc133e2e25"
+  },
+  {
+    "uid": "mechanics/convergence/universal-spellforge",
+    "label": "Universal Spellforge",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The segmented gold diagram rises into a metal forge with a narrow cutting edge between the opened jaws. The crystal signature compiles into a damaging blade in both encounters.",
+    "evidence": "docs/castables/handoff/final-48/universal-spellforge.jpg",
+    "sha256": "72a53e71b52f5bf6652c539704e03f1723c3027c307f300c072a1fee45d0b108"
+  },
+  {
+    "uid": "mechanics/convergence/vector-fusion",
+    "label": "Vector Fusion",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Turquoise gates turn away from the initial casting line, and a bright moving front joins them at the bend. The manual angle shows the switchback clearly as separate targets take the inherited time effect.",
+    "evidence": "docs/castables/handoff/final-48/vector-fusion.jpg",
+    "sha256": "9be84b4701c43d99fc771065a89f8de674e4d17e5c4ce60a4e21e7e5cf9019b4"
+  },
+  {
+    "uid": "mechanics/convergence/vital-covenant",
+    "label": "Vital Covenant",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "A heart with distinct outer vessels rises above the holy imprint and paired valves. The gold return pulse breaks away from the red vessel wall as a successful drain restores 0.09 health on each route.",
+    "evidence": "docs/castables/handoff/final-48/vital-covenant.jpg",
+    "sha256": "e742bc896256f34403e336dd347fdd36c801fd9d0703b6f6ac7c5b19235736d6"
+  },
+  {
+    "uid": "mechanics/counter/adaptive-countermeasure",
+    "label": "Adaptive Countermeasure",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The bronze sensor unfolds into separated right-angle brackets. In the payoff a sampled module accompanies the caster’s guard while the return hits its source. Both traces record the fire-matched module.",
+    "evidence": "docs/castables/handoff/final-48/adaptive-countermeasure.jpg",
+    "sha256": "d7d5a0a10de9ac3654335e9b297b0b6f06e11fb2e15fcbee4ee06954d3fac638"
   },
   {
     "uid": "mechanics/counter/antivenom-paradox",
@@ -3328,6 +3438,16 @@
     "sha256": "68345ef01dea1f9fa0f07667c2228366a260deb5d3a08524123f8bcb7bb91966"
   },
   {
+    "uid": "mechanics/counter/causality-riposte",
+    "label": "Causality Riposte",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Unequal gold clock hands open around a cyan pivot. After the perfect guard the caster returns 0.85 m to its earlier position, with the standing attacker framed by the released dial.",
+    "evidence": "docs/castables/handoff/final-48/causality-riposte.jpg",
+    "sha256": "a9b312c18e8708be67cdda4c551b2c2b68d992efc11fcb375e7adf2e99691172"
+  },
+  {
     "uid": "mechanics/counter/dissonance-break",
     "label": "Dissonance Break",
     "pack": "mechanics",
@@ -3356,6 +3476,16 @@
     "note": "Facets around the target rotate out of the purple guard’s silhouette. The bright return line identifies the recipient.",
     "evidence": "docs/castables/handoff/mechanics-review/facet-reprisal.jpg",
     "sha256": "f00aba5ba3d966e284d747255839a56f680dad24257c60574fdc7db138e95aa5"
+  },
+  {
+    "uid": "mechanics/counter/false-opening",
+    "label": "False Opening",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Two upright stacks of pink mirror shards frame the opening. At the reversal the target and defender have traded places, and the separated mirror halves clearly bracket the new occupant.",
+    "evidence": "docs/castables/handoff/final-48/false-opening.jpg",
+    "sha256": "8a02db5e17947e6ae452a5669b3b0d560360ef15ee3f90df146987a2b0b7b8ed"
   },
   {
     "uid": "mechanics/counter/faultline-retort",
@@ -3388,6 +3518,56 @@
     "sha256": "1c8e1c50da43acd72b4b38621c66bfbee49037fd1da416cb6448b4e283c9d6e9"
   },
   {
+    "uid": "mechanics/counter/heartbeat-reversal",
+    "label": "Heartbeat Reversal",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Paired blood-red valves open from the caster toward the attacker over a pulsing floor mark. Both routes suppress 0.41 m of the first attempted step and schedule the next movement beat.",
+    "evidence": "docs/castables/handoff/final-48/heartbeat-reversal.jpg",
+    "sha256": "e5d965ae9c8a6e7842ef8f1f09e350767dc4396ccdedd8c8be3b976736f090d1"
+  },
+  {
+    "uid": "mechanics/counter/mass-reversal",
+    "label": "Mass Reversal",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.0,
+    "note": "A compact violet collar catches the blow at the caster, then drops its bright core over a broad ground-contact ring at the attacker. Both returns apply heavy status and 0.78 damage.",
+    "evidence": "docs/castables/handoff/final-48/mass-reversal.jpg",
+    "sha256": "e5ccee09c97251db68299609be8ae571cf3022e707238bb14faa6a18d19b1842"
+  },
+  {
+    "uid": "mechanics/counter/newtonian-judgment",
+    "label": "Newtonian Judgment",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Gold load arms pivot out from the catcher toward the source. The returning impulse moves the opponent 1.44 m away while the defender remains clear of the opened cradle.",
+    "evidence": "docs/castables/handoff/final-48/newtonian-judgment.jpg",
+    "sha256": "c8793b19d4413ccebeb843e981cb9f30012c171d8c0da3abc156558e366634b1"
+  },
+  {
+    "uid": "mechanics/counter/nocturne-riposte",
+    "label": "Nocturne Riposte",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The split dark mask and silver quills open around the caster on guard, then fan outward at the attacker. The defender steps 3.56 m behind the source on each reversal.",
+    "evidence": "docs/castables/handoff/final-48/nocturne-riposte.jpg",
+    "sha256": "e03f01ebf3a90f22b076bcdf7367aee66f185f94e1abce1d24ccc01998e18e5e"
+  },
+  {
+    "uid": "mechanics/counter/null-verdict",
+    "label": "Null Verdict",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "The mint inlays on the four dark cutting faces remain legible as the angular guard closes on the hostile source. A single touching hostile construct is removed in both routes.",
+    "evidence": "docs/castables/handoff/final-48/null-verdict.jpg",
+    "sha256": "fe50495d36886996ca430d654ed412e9d4cc28b71710012f33ba95bad64ccc83"
+  },
+  {
     "uid": "mechanics/counter/shatterpoint-reversal",
     "label": "Shatterpoint Reversal",
     "pack": "mechanics",
@@ -3398,6 +3578,16 @@
     "sha256": "48830845ef1739faea352718ea9ac8230d73687d23faac572a6ffad7c400fa0f"
   },
   {
+    "uid": "mechanics/counter/sigil-interception",
+    "label": "Sigil Interception",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Five gold rune dies around a hollow center open into a return seal over the attacker. The matched storm return deals 0.54 damage, exactly 60% of the incoming spell.",
+    "evidence": "docs/castables/handoff/final-48/sigil-interception.jpg",
+    "sha256": "e2e66476e9d21cbf9bb6c472db900079390505c7d815eca05f84ba2743df9662"
+  },
+  {
     "uid": "mechanics/counter/stellar-return",
     "label": "Stellar Return",
     "pack": "mechanics",
@@ -3406,6 +3596,16 @@
     "note": "Pink orbit lines carry the faceted star between dark violet comet tips. The angled tail and offset satellites remain identifiable beyond the attacker in the crowded aftershock.",
     "evidence": "docs/castables/handoff/expansion-forty-five/stellar-return.jpg",
     "sha256": "8695cbc6ea4e4aa5e7656a3633ecae55b492d5e5907f6d1ae9986123c2cf65e7"
+  },
+  {
+    "uid": "mechanics/counter/trajectory-reversal",
+    "label": "Trajectory Reversal",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Green railheads point across the original rush. Their diagonal fan terminates at the attacker’s new position after a measured 1.65 m sideways diversion in each route.",
+    "evidence": "docs/castables/handoff/final-48/trajectory-reversal.jpg",
+    "sha256": "a154b8f235700fe8e6c1ebbbf22ecb0e24f024ca9d53a64f72d8dba857d3c154"
   },
   {
     "uid": "mechanics/counter/undertow-reversal",
@@ -3438,6 +3638,36 @@
     "sha256": "6d406e7108956e5958a0b590852630da7cae391b2c1bbce09dcc77e7a9629fed"
   },
   {
+    "uid": "mechanics/stance/archmage-unbound",
+    "label": "Archmage Unbound",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Gold spines and lilac pages unfold beside the caster on the ward input. The composed sequence releases a 6.6 m holy finisher, with separated open books and illuminated loose leaves marking the area.",
+    "evidence": "docs/castables/handoff/final-48/archmage-unbound.jpg",
+    "sha256": "2d0190b7321041470885df5dd85fa4e5bbef469f4269da194bfe3dc97033b0b5"
+  },
+  {
+    "uid": "mechanics/stance/astral-imperator",
+    "label": "Astral Imperator",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Attack input rotates the gold stars inside violet shoulder mounts. Seven mounts open around the caster on release. The wide manual view contains the full perimeter, while the stronger Cast fills the foreground.",
+    "evidence": "docs/castables/handoff/final-48/astral-imperator.jpg",
+    "sha256": "8980ea53059331f9991da6ba17f56c94d7fabf3860ad58d0f71f0c04d98ea2c0"
+  },
+  {
+    "uid": "mechanics/stance/crimson-archon",
+    "label": "Crimson Archon",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Two red, vein-lined lancets flank the caster during the precision sabre stroke. The release opens a ring of blood-colored plates around a branching floor mark, with the central fighter readable through the gaps.",
+    "evidence": "docs/castables/handoff/final-48/crimson-archon.jpg",
+    "sha256": "fc22d9fcfdb27c32c595b370c4629bb2af23306c25a54c4a0d4ae23b65f74a69"
+  },
+  {
     "uid": "mechanics/stance/crown-of-the-first-ember",
     "label": "Crown of the First Ember",
     "pack": "mechanics",
@@ -3456,6 +3686,26 @@
     "note": "Blue-violet facets flank the caster and lengthen on block. Six paired crystal blades open above a lavender disc, leaving the caster and nearby knocked-down targets visible.",
     "evidence": "docs/castables/handoff/expansion-forty-five/diamond-sovereign.jpg",
     "sha256": "37fd913c32702b1657def2f4aef2c30a22cd760cf4e4e09d1d94794716a138de"
+  },
+  {
+    "uid": "mechanics/stance/eternal-second",
+    "label": "Eternal Second",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Gold hourglasses flank the fighter as the attack records its first hit. On release, clocks mark the prior hit sites as two recorded strikes replay. The immediately preceding illusion encounter leaves the arena clear.",
+    "evidence": "docs/castables/handoff/final-48/eternal-second.jpg",
+    "sha256": "236d86ba575732e186d7e31f7f12d49b961f686f08511e7f55058f391de2f0c5"
+  },
+  {
+    "uid": "mechanics/stance/king-of-the-last-night",
+    "label": "King of the Last Night",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "A violet double holds a distinct fighting pose beside the evading caster and strikes from the earlier position. The wider release view shows recurved black blades around the ring and the fighter visible between them.",
+    "evidence": "docs/castables/handoff/final-48/king-of-the-last-night.jpg",
+    "sha256": "3a4f49beb9107e07ebc8228ff37bf903c72b5b82479497e7fbe5c5437f390e69"
   },
   {
     "uid": "mechanics/stance/leviathans-mantle",
@@ -3486,6 +3736,16 @@
     "note": "Overlapping feathers and a narrow halo remain distinct over the shoulders after the shading pass. Four fans open at the rim and leave the center clear on release.",
     "evidence": "docs/castables/handoff/expansion-forty-five/seraphic-judgment.jpg",
     "sha256": "56e14625cf6d30de8e000a521aa280fad8de7194e576395e34509a8c4f36d777"
+  },
+  {
+    "uid": "mechanics/stance/singularity-sovereign",
+    "label": "Singularity Sovereign",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Violet claws close around dark masses on the caster’s shoulders. The heavy stroke opens four black cores around the gravity field. The wider release frame shows the rings, displaced opponent and caster together.",
+    "evidence": "docs/castables/handoff/final-48/singularity-sovereign.jpg",
+    "sha256": "162d4371af4f0f0392eef3f5f27da6faeeeb996eaf8e02b6c72097f99cfa53c1"
   },
   {
     "uid": "mechanics/stance/skybreaker-form",
@@ -3528,6 +3788,26 @@
     "sha256": "8f627ac72edbcc94dac6bd9692d0fba056a4279f91a67a764085497ca5863e42"
   },
   {
+    "uid": "mechanics/stance/the-thousand-faced-sovereign",
+    "label": "The Thousand-Faced Sovereign",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "A pale fighter double absorbs the incoming hit beside the gold fighter. The split masks rotate out over the rose-colored finisher circle. The doubles clear before the next encounter.",
+    "evidence": "docs/castables/handoff/final-48/the-thousand-faced-sovereign.jpg",
+    "sha256": "0015c4d4b475562a6039f260ecf9ed2d5d3089b746eb197f9d065898e9c2ef83"
+  },
+  {
+    "uid": "mechanics/stance/the-unwritten-form",
+    "label": "The Unwritten Form",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Pale, torn-looking plates sit apart above dark sockets during the phase cut. They separate across a segmented rim on release, with a clear sightline to the target through the center.",
+    "evidence": "docs/castables/handoff/final-48/the-unwritten-form.jpg",
+    "sha256": "fce860b24a071774533e33b66658b3062c9a336ebe3821196609201ce7e13413"
+  },
+  {
     "uid": "mechanics/stance/thundergod-conduction",
     "label": "Thundergod Conduction",
     "pack": "mechanics",
@@ -3548,6 +3828,16 @@
     "sha256": "ed6788859645ab6e362efc4ec4ed2c18881e90cf95135d6b49d4094a394f0434"
   },
   {
+    "uid": "mechanics/stance/vector-ascendant",
+    "label": "Vector Ascendant",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "The crossing teal vanes turn sharply during the second, reverse-direction stroke. Three swept blades mark the 5 m release, which reaches full bank and 2.97 damage on both routes.",
+    "evidence": "docs/castables/handoff/final-48/vector-ascendant.jpg",
+    "sha256": "087a4248da530937267fa83b9edaeb17ad62e361c2d760b89728fde86ba2b723"
+  },
+  {
     "uid": "mechanics/stance/venom-regent",
     "label": "Venom Regent",
     "pack": "mechanics",
@@ -3556,6 +3846,26 @@
     "note": "Emerald glands frame the dark jaws. On release the recurved ivory fangs turn inward above a violet disc, giving the teeth a clear silhouette against the bodies in the ring.",
     "evidence": "docs/castables/handoff/expansion-forty-five/venom-regent.jpg",
     "sha256": "2f59f247c04a029ff7a38e5bcd85062c6783a3f00a639eee94cab62ab117eee4"
+  },
+  {
+    "uid": "mechanics/stance/warframe-overdrive",
+    "label": "Warframe Overdrive",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The ribbed shoulder assembly changes to a projecting rail during the long input. The opened tech panels surround a cross-shaped release at the floor, leaving the caster and affected opponent visible.",
+    "evidence": "docs/castables/handoff/final-48/warframe-overdrive.jpg",
+    "sha256": "0c2c86ba602cd8d3d01feb3c8463f2fd704c7d4af72c3824ddb31bfbac59f447"
+  },
+  {
+    "uid": "mechanics/weave/chronometric-lattice",
+    "label": "Chronometric Lattice",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Three brass clockwork posts acquire the crossing. A large open dial marks the stored point. The opponent visibly reappears within its rim after a measured 1.10 m rewind in both routes.",
+    "evidence": "docs/castables/handoff/final-48/chronometric-lattice.jpg",
+    "sha256": "fecf31b0291caa485f778856147bc28e5bf906aad39776cbcf2edd53284c1f4e"
   },
   {
     "uid": "mechanics/weave/constellation-engine",
@@ -3578,6 +3888,16 @@
     "sha256": "d195165cc251edc0638205f6bf95d1a38173e68e53642c6a0d8c7d4ffa10e2d5"
   },
   {
+    "uid": "mechanics/weave/distributed-combat-network",
+    "label": "Distributed Combat Network",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "The three blue sensor heads share one crossing target. High return arcs from the spaced transmitters converge at that target, with all three contributing to the 1.35 damage result.",
+    "evidence": "docs/castables/handoff/final-48/distributed-combat-network.jpg",
+    "sha256": "42b79ee3ed0e733d96d71eb802061737e02f31ec1e89ebd54c5b7878d36699cb"
+  },
+  {
     "uid": "mechanics/weave/harmonic-interference",
     "label": "Harmonic Interference",
     "pack": "mechanics",
@@ -3598,6 +3918,16 @@
     "sha256": "7806e706c3b2877bca70ef4c4fb9fd3b6ae98fdb1c4ae8150ecd2cc31c54c2c4"
   },
   {
+    "uid": "mechanics/weave/hemodynamic-conduit",
+    "label": "Hemodynamic Conduit",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Red chambers focus on the crossing foe. A string of blood droplets rises visibly toward the caster at contact. Both routes deal 0.56 damage, recover 0.08 health and return surplus energy.",
+    "evidence": "docs/castables/handoff/final-48/hemodynamic-conduit.jpg",
+    "sha256": "783779ea99c338b8aadc7c99035b57b73bf6f5b30b030b2344ffc3b43829153e"
+  },
+  {
     "uid": "mechanics/weave/hydrostatic-labyrinth",
     "label": "Hydrostatic Labyrinth",
     "pack": "mechanics",
@@ -3606,6 +3936,16 @@
     "note": "Open spillway mouths and the connected water surface communicate retention and flooding at different points in the cast.",
     "evidence": "docs/castables/handoff/mechanics-review/hydrostatic-labyrinth.jpg",
     "sha256": "03fa18b05b15515791ca99dab24e14fdf849a8ba613c770a7b81265a0bd67eb0"
+  },
+  {
+    "uid": "mechanics/weave/impossible-geometry",
+    "label": "Impossible Geometry",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Three asymmetric turquoise frames form a plausible corridor around the caster. A tall pale doorway appears at the false destination, where the enemy’s recorded aim lands in both runs.",
+    "evidence": "docs/castables/handoff/final-48/impossible-geometry.jpg",
+    "sha256": "81d196109d563cbcc9f3e9e59f69751fa6895bd3c58b2c0756845b90859d6c86"
   },
   {
     "uid": "mechanics/weave/infernal-circuit",
@@ -3628,6 +3968,16 @@
     "sha256": "b967fec50127a23a1140677890981d6744194e81aca66d64f454e2816a249398"
   },
   {
+    "uid": "mechanics/weave/kinetic-truss",
+    "label": "Kinetic Truss",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Three copper braces frame the incoming load. The lit horizontal bar and overhead return arcs connect them when the network sends the stored 0.22 force back to the source.",
+    "evidence": "docs/castables/handoff/final-48/kinetic-truss.jpg",
+    "sha256": "9465b3e3447d4dedbd4450638d8d92d8867eba172b51d998934183d0292650d9"
+  },
+  {
     "uid": "mechanics/weave/lagrangian-architecture",
     "label": "Lagrangian Architecture",
     "pack": "mechanics",
@@ -3646,6 +3996,16 @@
     "note": "Coils stand apart from their dark mounts. A separate bright chain marks which opponents the linked terminals reached.",
     "evidence": "docs/castables/handoff/mechanics-review/neural-thunder-grid.jpg",
     "sha256": "702852e9b7578a2b9addfe33703dc50365e500176320897b56048c9f05e40a13"
+  },
+  {
+    "uid": "mechanics/weave/nullspace-topology",
+    "label": "Nullspace Topology",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "A solid incoming tracer crosses the three dark and gold pylons. Two angled halves and detached shards remain at the seam after impact. The trace confirms 0.40 incoming damage prevented on both routes.",
+    "evidence": "docs/castables/handoff/final-48/nullspace-topology.jpg",
+    "sha256": "749b8453b77af858e6c04e4e774adebb1425d810f644f10429ee9e44efe00f2c"
   },
   {
     "uid": "mechanics/weave/penumbra-web",
@@ -3678,6 +4038,16 @@
     "sha256": "580cc620dc6de6f68ddb269cacaf081b8ee8bbf91791ff475b29f6cc9ed2bcdd"
   },
   {
+    "uid": "mechanics/weave/runic-compiler",
+    "label": "Runic Compiler",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Three engraved supports compile different attacks. Cast produces a branched bolt above the target for 0.68 storm damage. The manual order instead raises a gold clock face and deals 0.61 time damage.",
+    "evidence": "docs/castables/handoff/final-48/runic-compiler.jpg",
+    "sha256": "a9f6ec6e54e8bfa272f43d305c3cdd851c4c3f626c0289add7c92865ef9702aa"
+  },
+  {
     "uid": "mechanics/weave/sanctum-concord",
     "label": "Sanctum Concord",
     "pack": "mechanics",
@@ -3698,6 +4068,16 @@
     "sha256": "9a98fcc105a11e514bed8220cd957caabd0aa97d34d9159c68624c55023f6584"
   },
   {
+    "uid": "mechanics/weave/vector-rail",
+    "label": "Vector Rail",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "Tilted yellow-green supports frame the runner at acquisition. Bright parallel rails and a flared terminal mark the exit when the opponent completes 1.45 m of travel on each route.",
+    "evidence": "docs/castables/handoff/final-48/vector-rail.jpg",
+    "sha256": "9349636358a4def6836dfb91855970bae7a3dadcb4d26187882d011ef1c49b29"
+  },
+  {
     "uid": "mechanics/weave/worldroot-network",
     "label": "Worldroot Network",
     "pack": "mechanics",
@@ -3706,6 +4086,16 @@
     "note": "Folded foliage and branching trunks distinguish individual trees at crowd distance. Dark green conduits stay close to the ground and a green root spiral wraps the opponent where it crosses the linked roots.",
     "evidence": "docs/castables/handoff/expansion-forty-five/worldroot-network.jpg",
     "sha256": "b1af0e1ae465ab12064b5f3e5391f53c55efc82d9937589c91631f5f733f28a9"
+  },
+  {
+    "uid": "mechanics/worldshape/bastion-geometry",
+    "label": "Bastion Geometry",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The three planned positions resolve into a ribbed bridge and two crowned fortifications. The caster stands behind the violet shield while the forward shock connects with the target for 0.24 damage in both routes.",
+    "evidence": "docs/castables/handoff/final-48/bastion-geometry.jpg",
+    "sha256": "e19d0081323c64d1b8cfccc4766873409431c9ab1f6fdd35316f1ce5b58da861"
   },
   {
     "uid": "mechanics/worldshape/blight-territory",
@@ -3748,6 +4138,16 @@
     "sha256": "4e1d186beecfc672f2ff24f6236969895f534c4f1e8a7474beecdbf430ecc691"
   },
   {
+    "uid": "mechanics/worldshape/epoch-overlap",
+    "label": "Epoch Overlap",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "A looping floor timeline rises between two brass-framed hourglasses. The previously traversable floor returns and its recorded position takes a 0.40 damage strike. The target remains visible inside the central time ring.",
+    "evidence": "docs/castables/handoff/final-48/epoch-overlap.jpg",
+    "sha256": "a0e46800d61049e8b027fb9bbf2643a166fb0d4153e0374569796d54cf4c46e5"
+  },
+  {
     "uid": "mechanics/worldshape/glaciers-dominion",
     "label": "Glacier's Dominion",
     "pack": "mechanics",
@@ -3766,6 +4166,36 @@
     "note": "The intake narrows while the taller exhaust opens outward. Moving cyan stream markers run up the stepped metal deck between them. The far rim and the caster’s feet remain visible.",
     "evidence": "docs/castables/handoff/expansion-forty-five/jetstream-province.jpg",
     "sha256": "b2fe3f616acfa9decfbcea6a4550b5992d1d9aadb36d7d4bfa388c7791a2ebc0"
+  },
+  {
+    "uid": "mechanics/worldshape/kinetic-landscape",
+    "label": "Kinetic Landscape",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.0,
+    "note": "Parallel forward chevrons mark the accelerator before two orange slatted housings rise. The shuttle and contact arcs show where the runway carries its occupant 1.35 m.",
+    "evidence": "docs/castables/handoff/final-48/kinetic-landscape.jpg",
+    "sha256": "5ee91cd2d6a263a5e693fbb132771bc08634d44c8e14bfa2422a5d8240edfe68"
+  },
+  {
+    "uid": "mechanics/worldshape/leyline-dominion",
+    "label": "Leyline Dominion",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "The conductor diagram marks three sockets and intersecting lanes. Separate arcs rise from the brass-and-purple pylons to the target standing at the junction, where the conducted spell deals 0.34 damage.",
+    "evidence": "docs/castables/handoff/final-48/leyline-dominion.jpg",
+    "sha256": "48f113553ac2916fb0265e08be7105950ce1397962c6c1adeb3bed3c9657e9b1"
+  },
+  {
+    "uid": "mechanics/worldshape/nanoforge-territory",
+    "label": "Nanoforge Territory",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "The circuit pattern resolves into a pale modular deck between two squat sensor towers. Twin targeting lines meet on the reacquired opponent, whose reinforced hit deals 0.32 damage in both routes.",
+    "evidence": "docs/castables/handoff/final-48/nanoforge-territory.jpg",
+    "sha256": "c172b3e486e8f2fb711f31a6f71b73cc5fd542ed8118befa76901688e81d9ae3"
   },
   {
     "uid": "mechanics/worldshape/primeval-reclamation",
@@ -3808,6 +4238,26 @@
     "sha256": "969c049c102f895d2f44dcd3d8517a01d41c39e14e514c80f0912cd58586d88f"
   },
   {
+    "uid": "mechanics/worldshape/the-crimson-biome",
+    "label": "The Crimson Biome",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "Fine crossing veins mark the plan before two red crystal growths rise outside the fighting lane. A bright arc links the bleeding target to the caster as the field deals 0.17 damage and restores vitality.",
+    "evidence": "docs/castables/handoff/final-48/the-crimson-biome.jpg",
+    "sha256": "482a54a45c39e5e910a6000854c866c26d9232cb91d71b6071ea2881a5fd97e3"
+  },
+  {
+    "uid": "mechanics/worldshape/the-endless-dusk",
+    "label": "The Endless Dusk",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.3,
+    "note": "Paired ring diagrams locate the two gates before dark crescent openings rise. Purple arcs trace the caster’s 3.7 m traversal between them, with both origin and destination visible.",
+    "evidence": "docs/castables/handoff/final-48/the-endless-dusk.jpg",
+    "sha256": "7ef5f35bd54ddd45e415cdda0d3c4688e28500cb7f3f21b3e5b664b34e3f4e6f"
+  },
+  {
     "uid": "mechanics/worldshape/the-glass-labyrinth",
     "label": "The Glass Labyrinth",
     "pack": "mechanics",
@@ -3816,6 +4266,26 @@
     "note": "Reflections on sharp upper facets distinguish the cover clusters from the low violet floor cracks.",
     "evidence": "docs/castables/handoff/mechanics-review/the-glass-labyrinth.jpg",
     "sha256": "7cbe2922e62564a58d66eadfb1f8c92873a2af5367d1ec4da5b5cf3e4e46d211"
+  },
+  {
+    "uid": "mechanics/worldshape/the-hollow-frontier",
+    "label": "The Hollow Frontier",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.0,
+    "note": "Parallel floor cuts identify the placement. Two broken, tiered teal pylons rise on either side of a jagged seam, which ruptures when the field consumes the hostile imprint and strikes the target.",
+    "evidence": "docs/castables/handoff/final-48/the-hollow-frontier.jpg",
+    "sha256": "17b452667ffc3f9f096afe29c97b3688e146d4b34683cac7306b840c8ca5df59"
+  },
+  {
+    "uid": "mechanics/worldshape/the-inverted-expanse",
+    "label": "The Inverted Expanse",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.2,
+    "note": "The spiral floor diagram becomes two elevated stones around the dark vortex. Curved lines from the center pick out the affected opponent, whose position shifts 1.25 m on both routes.",
+    "evidence": "docs/castables/handoff/final-48/the-inverted-expanse.jpg",
+    "sha256": "79b59a6c0e66d11322bb3125c42886fcee9c253e137c9f64dfee9febbd6369dd"
   },
   {
     "uid": "mechanics/worldshape/the-living-floodplain",
@@ -3836,6 +4306,16 @@
     "note": "The two basalt cover masses retain their outlines among the branching fissures; the thinner ground markings recede against the dark floor.",
     "evidence": "docs/castables/handoff/mechanics-review/the-scorched-kingdom.jpg",
     "sha256": "cd65523e0535bbd399ca397eb6e9d3c1d70870b673e5cb511834162fe3e1bd2e"
+  },
+  {
+    "uid": "mechanics/worldshape/unreliable-reality",
+    "label": "Unreliable Reality",
+    "pack": "mechanics",
+    "kind": "mechanic",
+    "score": 9.1,
+    "note": "A nested triangle becomes hollow cyan mirage gates around the target. The opponent remains visible through the active frame. The terrain plan contains zero solid placements, and the targeted illusion deals 0.13 damage.",
+    "evidence": "docs/castables/handoff/final-48/unreliable-reality.jpg",
+    "sha256": "39ec266e5fbae7e1ee4d732252c4867f312145ea104c4378edf84d124ae98065"
   },
   {
     "uid": "vfx-shots-2/blades",

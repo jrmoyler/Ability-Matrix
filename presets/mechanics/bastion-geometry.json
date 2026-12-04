@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "family": "worldshape",
+  "uid": "mechanics/worldshape/bastion-geometry",
+  "name": "Bastion Geometry",
+  "style": "bastion-geometry",
+  "element": "force",
+  "domain": true,
+  "range": 18,
+  "life": 10,
+  "cost": 25,
+  "cooldown": 14,
+  "radius": 4.35,
+  "anticipation": 0.65,
+  "recovery": 0.55,
+  "castAnim": "cast3",
+  "height": 0,
+  "pulse": 1.05,
+  "damage": 0.24,
+  "ridges": [
+    [
+      -2.35,
+      0,
+      0.85
+    ],
+    [
+      2.35,
+      0,
+      0.85
+    ],
+    [
+      2.12,
+      2.65,
+      0.62
+    ]
+  ],
+  "detail": "Three buttresses provide cover around a walkable bridge with sloping approaches. The rear half of the bastion shields allies, while the forward half sends a shock through opponents."
+}

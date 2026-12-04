@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/kinetic-convergence",
+  "cast": {
+    "trigger": {
+      "tick": 4034,
+      "description": "tech imprint in range of Kinetic Convergence during charge"
+    },
+    "payoff": {
+      "tick": 4053,
+      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 4283,
+      "description": "tech imprint in range of Kinetic Convergence during charge"
+    },
+    "payoff": {
+      "tick": 4302,
+      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster"
+    }
+  }
+}

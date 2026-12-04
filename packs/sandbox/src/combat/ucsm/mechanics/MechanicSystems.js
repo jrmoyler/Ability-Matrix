@@ -1,7 +1,12 @@
+import { prepareFinale, breakConvergenceRelay, isDeployedConstruct } from './ConvergenceFinale.js';
+import { royalFinish } from './SovereignActions.js';
+import { applyAdaptiveModule, advanceHeartbeats, finalReward } from './CounterFinale.js';
+import { prepareFinalWeaveHit, finishFinalWeaveHit } from './WeaveFinal.js';
 import { stepConvergence } from './ConvergenceWave.js';
 import { updateWeaveNetworks, interceptWeavePaths } from './WeaveNetwork.js';
 import { onSovereignBlock, onSovereignContact, stepSovereignForm } from './SovereignPassives.js';
 import { alliedWindow, attachCounterMark, counterDamage, eligibleThreat, resolveCounterMarks, rewardCounter } from './CounterWave.js';
+import { domainHeight, crossedDuskGate, domainSuppressesAnchor, platformAt } from './WorldDomains.js';
 import { expandedWorldshapes, expansionTerrainPulse, chamberEcho } from './WorldshapeExpansion.js';
 import { submergedDistance, worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { convergenceStrikeShapes } from './ConvergenceVariants.js';
@@ -65,40 +70,41 @@ export class WeavingManager {
       if (e.teamId === owner?.teamId) continue;
       if ((e.shape && shapeContains(e.shape, a.position[0], a.position[2])) || e.targetIds.includes(a.id)) {
         a.health -= Math.min(2, Math.max(0, e.intensity));
-        if (a.health <= 0) {
-          this.anchors.delete(a.id);
-          // Links are rebuilt at tick start; invalidate affected ones now, not
-          // on the next tick. Pending events from those links must not land
-          // after the hostile strike that destroyed an endpoint.
-          const broken = this.links.filter((link) => link.anchorIds.includes(a.id));
-          this.links = this.links.filter((link) => !link.anchorIds.includes(a.id));
-          for (const link of broken)
-            for (const r of link.reservations)
-              if (!r.processed)
-                for (const target of r.targets) {
-                  const key = weaveCooldownKey(a.ownerId, target);
-                  if (this.hitCooldowns.get(key) === r.until) this.hitCooldowns.delete(key);
-                }
-          const casts = new Set(broken.flatMap((link) => link.castIds));
-          const floodCast = this.floodCasts.get(a.ownerId);
-          if (floodCast) {
-            casts.add(floodCast);
-            this.floodCasts.delete(a.ownerId);
-            this.floodCooldowns.delete(a.ownerId);
-          }
-          if (casts.size) {
-            this.s.m.cancelEvents((event) => event.ownerId === a.ownerId && casts.has(event.castId));
-            this.s.m.cues = this.s.m.cues.filter((cue) => !(cue.kind === 'mechanic' && cue.ownerId === a.ownerId && casts.has(cue.id)));
-          }
-          this.s.cue('anchor-break', a);
-          const p = this.s.preset(a);
-          if (p.behavior === 'shatter' && this.s.alive(a.ownerId)) {
-            const c = { ...a, id: `${a.id}:shatter:${this.s.m.tick}` };
-            this.s.area(c, disc(a.position, p.shatterRadius), p.shatterDamage);
-            this.s.cue('weave-burst', { ...c, weaveEffect: 'shatter', radius: p.shatterRadius });
-          }
-        }
+        if (a.health <= 0) this.breakAnchor(a);
       }
+    }
+  }
+  breakAnchor(a, { shatter = true } = {}) {
+    this.anchors.delete(a.id);
+    // Links are rebuilt at tick start; invalidate affected ones now, not
+    // on the next tick. Pending events from those links must not land
+    // after the hostile strike that destroyed an endpoint.
+    const broken = this.links.filter((link) => link.anchorIds.includes(a.id));
+    this.links = this.links.filter((link) => !link.anchorIds.includes(a.id));
+    for (const link of broken)
+      for (const r of link.reservations)
+        if (!r.processed)
+          for (const target of r.targets) {
+            const key = weaveCooldownKey(a.ownerId, target);
+            if (this.hitCooldowns.get(key) === r.until) this.hitCooldowns.delete(key);
+          }
+    const casts = new Set(broken.flatMap((link) => link.castIds));
+    const floodCast = this.floodCasts.get(a.ownerId);
+    if (floodCast) {
+      casts.add(floodCast);
+      this.floodCasts.delete(a.ownerId);
+      this.floodCooldowns.delete(a.ownerId);
+    }
+    if (casts.size) {
+      this.s.m.cancelEvents((event) => event.ownerId === a.ownerId && casts.has(event.castId));
+      this.s.m.cues = this.s.m.cues.filter((cue) => !(cue.kind === 'mechanic' && cue.ownerId === a.ownerId && casts.has(cue.id)));
+    }
+    this.s.cue('anchor-break', a);
+    const p = this.s.preset(a);
+    if (shatter && p.behavior === 'shatter' && this.s.alive(a.ownerId)) {
+      const c = { ...a, id: `${a.id}:shatter:${this.s.m.tick}` };
+      this.s.area(c, disc(a.position, p.shatterRadius), p.shatterDamage);
+      this.s.cue('weave-burst', { ...c, weaveEffect: 'shatter', radius: p.shatterRadius });
     }
   }
   update() {
@@ -112,7 +118,7 @@ export class WeavingManager {
     this.floodCasts.clear();
     for (const [owner, until] of this.floodCooldowns) if (until <= s.m.tick) this.floodCooldowns.delete(owner);
     for (const [id, until] of this.hitCooldowns) if (until <= s.m.tick) this.hitCooldowns.delete(id);
-    const all = sorted(this.anchors);
+    const all = sorted(this.anchors).filter(anchor => !domainSuppressesAnchor(s, anchor));
     for (let i = 0; i < all.length; i++)
       for (let j = i + 1; j < all.length; j++) {
         const a = all[i],
@@ -246,21 +252,23 @@ export class StanceManager {
     const s = this.s,
       e = s.m.entities.get(ownerId);
     const p = s.preset(a), c = stanceCast(a, `${a.id}:finish`, e.position);
-    const shape = disc(c.position, p.finisherRadius), ids = s.targets(c, shape);
+    const release = royalFinish(s, a, e);
+    const shape = disc(c.position, release.radius), ids = s.targets(c, shape);
     // Reserve both events before committing: a finisher must never lose its
     // damage or terrain while still consuming the active form.
-    if (!s.canEmit(1 + Number(ids.length > 0))) {
+    if (!s.canEmit(1 + Number(ids.length > 0) + release.extra.length)) {
       this.lastFinishFailure = 'event budget';
       return false;
     }
-    if (ids.length) s.emit(c, { type: 'hit', targetIds: ids, shape, damage: p.damage + a.bank });
+    for (const {cast, event} of release.extra) s.emit(cast, event);
+    if (ids.length) s.emit(c, { type: 'hit', targetIds: ids, shape, element:release.element, damage: p.damage + a.bank + release.bonus });
     s.emit(c, {
       type: 'terrain-impact',
       shape,
       intensity: 1 + a.bank
     });
     this.active.delete(ownerId);
-    s.cue('finisher', { ...c, visualRadius: p.finisherRadius, bankFraction: a.bank / p.bankCap });
+    s.cue('finisher', { ...c, visualRadius: release.radius, bankFraction: a.bank / p.bankCap, runes:a.runes, replayCount:release.extra.length });
     return true;
   }
   modify(e) {
@@ -315,7 +323,7 @@ export class StanceManager {
           e.damageByTarget = { ...e.damageByTarget, [id]: incoming - amount };
           s.cue('block', stanceCast(guard, guard.id, s.m.entities.get(id).position));
           const source = s.m.entities.get(e.ownerId), target = s.m.entities.get(id);
-          onSovereignBlock(s, guard, amount, target);
+          onSovereignBlock(s, guard, amount, target, e);
           if (p.passive === 'retaliate' && source?.alive && s.m.tick >= guard.nextRetaliation &&
               dist(source.position, target.position) <= 8 && !s.worldshape.blocked(target.position, source.position)) {
             const c = stanceCast(guard, `${guard.id}:retort:${e.eventId}`, target.position);
@@ -386,6 +394,8 @@ export class CounterManager {
   constructor(s) {
     this.s = s;
     this.windows = s.m.counterWindows;
+    this.adaptations = new Map();
+    this.heartbeats = new Map();
   }
   activate(c) {
     const s = this.s,
@@ -407,7 +417,7 @@ export class CounterManager {
         source = s.m.entities.get(e.ownerId);
       if (
         !w ||
-        !source ||
+        !source?.alive || !target?.alive ||
         source.teamId === target?.teamId ||
         dist(source.position, target.position) > s.preset(w).range ||
         !eligibleThreat(s.preset(w), target, source, e)
@@ -427,12 +437,16 @@ export class CounterManager {
       const c = { ...w, id: `${w.id}:return`, position: [...source.position] };
       const splashShape = p.splash ? disc(c.position, p.splash) : null;
       const nearby = splashShape ? s.targets(c, splashShape).filter(other => other !== source.id) : [];
-      const required = 1 + (nearby.length ? 1 : 0) + (p.footprint ? 1 : 0);
-      if (s.used + required > s.b.eventsPerTick || s.m.queue.length + required > s.m.budget.maxQueue) {
+      const damage = counterDamage(p, target, e);
+      const required = 1 + Number(!!nearby.length) + Number(!!p.footprint);
+      if (!s.canEmit(required)) {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
-      if (!s.emit(c, { type: 'hit', targetIds: [source.id], tags: ['counter-return'], sourcePosition: target.position, damage: counterDamage(p, target, e) })) {
+      const outcome = finalReward(p, target, source, e, s, w.direction);
+      if (outcome) c.position = [...source.position];
+      if (!s.emit(c, { type: 'hit', targetIds: [source.id], tags: ['counter-return'], sourcePosition: target.position,
+        element: p.counterEffect === 'arcane' ? e.element : p.element, damage })) {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
@@ -440,12 +454,16 @@ export class CounterManager {
       if (p.footprint) s.emit({ ...c, id: `${c.id}:footprint` }, { type: 'terrain-impact', shape: disc(c.position, p.footprint), durationTicks: s.t(2) });
       rewardCounter(p, target, source, s);
       if (p.shield) target.shields = Math.max(target.shields, Math.min(1, target.shields + p.shield));
-      s.cue('reversal', { ...c, from: [...target.position] });
+      s.cue('reversal', { ...c, from: [...target.position], ...(outcome ? { counterOutcome: outcome } : {}) });
       return false;
     });
     resolveCounterMarks(s, e);
+    applyAdaptiveModule(s, e);
   }
   update() {
+    advanceHeartbeats(this.s);
+    for (const [id, sample] of this.adaptations)
+      if (sample.until <= this.s.m.tick || !this.s.alive(id)) this.adaptations.delete(id);
     for (const [id, w] of this.windows)
       if (!this.s.alive(id) || w.expiresTick <= this.s.m.tick) {
         this.windows.delete(id);
@@ -538,7 +556,7 @@ export class WorldshapeManager {
     }
     return occupied(from) && !this.movementBlocked(from, to, radius) ? [...to] : [...from];
   }
-  move(from, to, radius = 0.4) {
+  move(from, to, radius = 0.4, previousTick = this.s.m.tick - 1) {
     // Swept segments prevent high-speed dashes tunnelling through cover.
     const out = [...to];
     if (this.movementBlocked(from, to, radius)) {
@@ -553,6 +571,22 @@ export class WorldshapeManager {
     const endpointX = out[0], endpointZ = out[2];
     for (const r of this.regions.values()) {
       const p = this.s.preset(r);
+      if (p.style === 'the-endless-dusk') {
+        const destination = crossedDuskGate(r, from, out);
+        if (destination && !this.movementBlocked(destination,destination,radius)) {
+          out.splice(0,3,...destination);
+          this.s.cue('terrain-pulse',{...r,domainBeat:'traverse',domainTargets:[],domainFocus:[[...from],destination]});
+        }
+      }
+      if (p.style === 'kinetic-landscape') {
+        const rate = this.s.m.budget.tickRate, age = (this.s.m.tick-r.formedTick)/rate;
+        const previousAge = Math.max(0,(previousTick-r.formedTick)/rate);
+        if (previousAge < age && domainHeight(r,p,from,previousAge)>0) {
+          const travel = platformAt(age)-platformAt(previousAge);
+          const carried = [out[0]+r.direction[0]*travel,out[1],out[2]+r.direction[2]*travel];
+          if (!this.movementBlocked(out,carried,radius)) out.splice(0,3,...carried);
+        }
+      }
       if (!p.current) continue;
       const drift = submergedDistance(from, endpointX, endpointZ, r.position, p.radius) * p.current;
       if (!drift) continue;
@@ -566,6 +600,7 @@ export class WorldshapeManager {
     let h = 0;
     for (const r of this.regions.values()) {
       const spec = this.s.preset(r);
+      if (spec.domain) h = Math.max(h, domainHeight(r, spec, p, (this.s.m.tick-r.formedTick)/this.s.m.budget.tickRate));
       h = Math.max(h, spec.height * Math.max(0, 1 - dist(p, r.position) / spec.radius));
     }
     return h;
@@ -613,6 +648,7 @@ export class ConvergenceManager {
     const claimed = new Set(manager.queue.flatMap(event => event.consumeRegions));
     return sorted(manager.regions)
       .filter(r => r.expiresTick > tick && !claimed.has(r.id) && r.element !== p.element &&
+        !(p.element === 'void' && isDeployedConstruct(r)) &&
         shapesOverlap(shape, r.shape) && resolvePair(r.element, p.element).tier <= TIER.RULE)
       .slice(0, p.maxIngredients);
   }
@@ -644,7 +680,8 @@ export class ConvergenceManager {
       return 'event budget';
     strikes.forEach((strike, i) => s.emit({ ...c, id: `${c.id}:strike:${i}` }, { type: 'hit', castId: c.id, targetIds: strike.targetIds, damage: p.damage, shape: strike.shape }));
     if (p.localShapes && p.element !== 'light') this.responses.set(c.ownerId,{
-      command:c, preset:p, ingredient:ingredients[0].element, started:s.m.tick, next:0, shapes:convergenceStrikeShapes(p,c)
+      command:c, preset:p, ingredient:ingredients[0].element, started:s.m.tick, next:0,
+      ...prepareFinale(s,c,ingredients,seen), shapes:convergenceStrikeShapes(p,c)
     });
     s.cue('convergence', {
       ...c,
@@ -840,6 +877,8 @@ export class MechanicSystems {
       return;
     }
     this.weave.beforeEvent(e);
+    breakConvergenceRelay(this,e);
+    prepareFinalWeaveHit(this, e);
     this.counter.intercept(e);
     chamberEcho(this, e);
     this.stance.modify(e);
@@ -855,6 +894,11 @@ export class MechanicSystems {
     }
   }
   afterEvent(e) {
+    finishFinalWeaveHit(this, e);
+    if (e.abilityUid === 'mechanics/stance/eternal-second' && e.tags.includes('bounded-replay') && e.targetIds.length) {
+      this.cue('reversal', { family:'stance', uid:e.abilityUid, ownerId:e.ownerId, id:e.castId,
+        direction:[0,0,1], position:e.position, action:'bounded-replay', recordIndex:Number(e.castId.split(':').at(-1)) });
+    }
     attachCounterMark(this, e);
     // Damage commits before this hook. End a defeated owner's mechanics now,
     // including events already extracted for the rest of this same tick.
@@ -872,7 +916,7 @@ export class MechanicSystems {
       const p = MECHANIC_VARIANTS[l.uid];
       return p?.behavior === 'draft' && owner?.teamId === entity.teamId && shapeContains(l.shape, entity.position[0], entity.position[2]);
     });
-    return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed : 1) * (inDraft ? 1.35 : 1);
+    return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed * (this.stance.active.get(id).heavy ? .53 : 1) : 1) * (inDraft ? 1.35 : 1);
   }
   cancel(id) {
     this.convergence.responses.delete(id);
@@ -889,6 +933,9 @@ export class MechanicSystems {
     this.pending = this.pending.filter((c) => c.ownerId !== id);
     this.stance.active.delete(id);
     this.counter.windows.delete(id);
+    this.counter.adaptations.delete(id);
+    this.counter.heartbeats.delete(id);
+    for (const [target, pulse] of this.counter.heartbeats) if (pulse.ownerId === id) this.counter.heartbeats.delete(target);
     for (const [key, a] of this.weave.anchors) if (a.ownerId === id) this.weave.anchors.delete(key);
     this.weave.links = this.weave.links.filter((link) => link.ownerId !== id);
     for (const key of this.weave.hitCooldowns.keys())

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/counter/sigil-interception",
+  "family": "counter",
+  "name": "Sigil Interception",
+  "element": "arcane",
+  "range": 24,
+  "cost": 12,
+  "cooldown": 1.5,
+  "anticipation": 0.1,
+  "recovery": 0.65,
+  "castAnim": "cast1",
+  "perfect": 0.14,
+  "partial": 0.2,
+  "reduction": 0.5,
+  "damage": 0.8,
+  "detail": "Pattern-match an incoming spell. Return its element at 60% of the incoming damage, capped at 1.2.",
+  "counterEffect": "arcane",
+  "practiceHit": {
+    "element": "storm",
+    "damage": 0.9,
+    "tags": [
+      "spell"
+    ]
+  }
+}

@@ -187,10 +187,10 @@ test('Shatterpoint: perfect, partial, whiff, uncounterable, exactly-once and no 
 
 function counterThreat(m, p, extra = {}) {
   if (p.meleeReach) m.setPosition('enemy', 3, 0, 0);
-  incoming(m, { element: p.antidote ? 'poison' : 'fire', ...extra });
+  incoming(m, { element: p.practiceHit?.element ?? (p.antidote ? 'poison' : 'fire'), tags: p.practiceHit?.tags ?? [], ...extra });
 }
 
-test('all additional counter moves guard, return their own elemental hit, and remain hostile-only', () => {
+test('all additional counter moves guard, return their authored element, and remain hostile-only', () => {
   for (const p of COUNTER_VARIANTS) {
     const { m, s } = arena();
     m.upsertEntity({ id: 'enemy2', teamId: 'enemy', position: [8, 0, 1], health: 10 });
@@ -202,7 +202,8 @@ test('all additional counter moves guard, return their own elemental hit, and re
     m.advance();
     assert.ok(m.entities.get('enemy').health < 10, p.name);
     assert.equal(m.entities.get('ally').health, 10, p.name);
-    assert.ok(m.recentEvents.some((e) => e.abilityUid === p.uid && e.element === p.element && e.tags.includes('counter-return')), p.name);
+    const element = p.counterEffect === 'arcane' ? p.practiceHit.element : p.element;
+    assert.ok(m.recentEvents.some((e) => e.abilityUid === p.uid && e.element === element && e.tags.includes('counter-return')), p.name);
     if (p.splash) assert.ok(m.entities.get('enemy2').health < 10, p.name);
     if (p.footprint) assert.ok([...m.regions.values()].some((r) => r.element === p.element), p.name);
     if (p.shield) assert.equal(m.entities.get('caster').shields, p.shield, p.name);

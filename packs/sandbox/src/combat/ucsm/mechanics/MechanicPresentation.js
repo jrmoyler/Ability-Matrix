@@ -1,3 +1,5 @@
+import { buildAdaptiveModule } from './CounterFinaleArt.js';
+import { addRoyalDouble, addRoyalImpact, addRoyalTools, poseRoyalTools } from './SovereignActionArt.js';
 import { poseStanceRelease } from './StanceRelease.js';
 import { carvedWeaveMesh } from './WeaveMetalwork.js';
 import { clearWeaveExits, updateWeaveExits } from './WeaveExit.js';
@@ -230,6 +232,8 @@ export class MechanicPresentation {
       g.userData.stanceRadius = data.visualRadius ?? p.finisherRadius;
       buildStancePhase(this, g, kind, p.element, data.bankFraction);
       addStancePhaseSurface(this, g, p.element, kind);
+      if (data.double) addRoyalDouble(this, g, p.element);
+      addRoyalImpact(this, g, data, p.element);
     } else if (kind === 'anchor' && buildWeaveAnchor(this, g, data)) {
       // Built by the variant-specific sculptor.
     } else if (kind === 'anchor' && frostWeave) {
@@ -290,6 +294,8 @@ export class MechanicPresentation {
       this.ring(g, 'force', 0.48, 2.05);
     } else if (data.family === 'counter' && ['partial', 'whiff'].includes(kind) && buildCounterOutcome(this, g, data, kind)) {
       // Deflections and missed windows resolve at the defender.
+    } else if (kind === 'adaptive-module') {
+      buildAdaptiveModule(this, g, data.element);
     } else if (kind === 'counter' && buildCounterGuard(this, g, data.uid)) {
       // Element-specific guard rig.
     } else if (kind === 'reversal' && buildCounterReversal(this, g, data, MECHANIC_VARIANTS[data.uid])) {
@@ -388,7 +394,10 @@ export class MechanicPresentation {
     if (kind === 'anchor') buildWeaveAnchorSurface(this, g, data.uid);
     if (kind === 'convergence') addConvergenceHero(this, g, data.uid);
     if (kind === 'worldshape') addWorldshapeHero(this, g, data.uid, (MECHANIC_VARIANTS[data.uid] ?? P.worldshape).radius, data.direction);
-    if (kind === 'stance') addStanceHero(this, g, data.uid);
+    if (kind === 'stance') {
+      addStanceHero(this, g, data.uid);
+      addRoyalTools(this, g, this.s.preset({ ...data, family: 'stance' }).element);
+    }
     return g;
   }
   add(id, kind, data, life = null) {
@@ -427,6 +436,12 @@ export class MechanicPresentation {
   remove(id) {
     const i = this.items.get(id);
     if (i) {
+      const double = i.g.getObjectByName('sovereign-double');
+      if (double) {
+        const skeletons = new Set();
+        double.traverse(part => { if (part.skeleton) skeletons.add(part.skeleton); });
+        for (const skeleton of skeletons) skeleton.dispose();
+      }
       this.scene.remove(i.g);
       this.items.delete(id);
     }
@@ -452,6 +467,14 @@ export class MechanicPresentation {
     for (const a of s.weave.links) sync(a.id, 'link', a);
     for (const a of s.stance.active.values()) sync(a.id, 'stance', a);
     for (const a of s.counter.windows.values()) sync(a.id, 'counter', a);
+    for (const [owner, module] of s.counter.adaptations) {
+      const point = s.m.entities.get(owner)?.position;
+      if (!point) continue;
+      const item = sync(`counter-module:${owner}:${module.element}`, 'adaptive-module', module);
+      const phase = this.reducedMotion ? 0 : s.m.seconds * 2;
+      item.g.position.set(point[0]+.63, point[1]+1.65+.09*Math.sin(phase), point[2]+.19);
+      item.g.rotation.y = .35*Math.cos(phase);
+    }
     for (const a of s.worldshape.regions.values()) sync(a.id, 'worldshape', a);
     for (const [id, i] of this.items) {
       const age = (s.m.tick - i.start) / s.m.budget.tickRate;
@@ -478,7 +501,7 @@ export class MechanicPresentation {
       if (this.reducedMotion && (i.kind === 'stance' || i.g.userData.stancePhase)) scale = 1;
       if (this.reducedMotion && i.data.family === 'convergence' && ['anticipation', 'convergence'].includes(i.kind)) scale = 1;
       if (this.reducedMotion && ['anchor', 'link', 'weave-burst', 'anchor-break', 'anchor-expire'].includes(i.kind)) scale = 1;
-      if (this.reducedMotion && i.kind === 'terrain-pulse') scale = 1;
+      if (i.kind === 'terrain-pulse' && (this.reducedMotion || i.data.domainBeat)) scale = 1;
       i.g.scale.setScalar(i.kind === 'link' || i.kind === 'weave-burst' ? 1 : scale);
       if (['stance', 'counter'].includes(i.kind)) {
         const e = s.m.entities.get(i.data.ownerId);
@@ -506,6 +529,7 @@ export class MechanicPresentation {
               (1 - scale) * 0.7 + (!this.reducedMotion ? 0.035 * Math.sin(age * 3 + n.userData.hinge) : 0);
         });
       if (i.kind === 'stance') {
+        poseRoyalTools(i.g, i.data, this.reducedMotion ? 0 : age);
         if (i.data.facetStage) {
           const blade = i.g.getObjectByName('insignia-crystal');
           if (blade) blade.scale.y = 1.24 + .15 * i.data.facetStage;

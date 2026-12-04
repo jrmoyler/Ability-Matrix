@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/trajectory-reversal",
+  "cast": {
+    "trigger": {
+      "tick": 3556,
+      "description": "Trajectory Reversal opened its perfect guard on caster at tick 3556."
+    },
+    "payoff": {
+      "tick": 3561,
+      "description": "dummy:0 received 0.84 motion damage; rush diverted 1.65 m sideways."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 3826,
+      "description": "Trajectory Reversal opened its perfect guard on caster at tick 3826."
+    },
+    "payoff": {
+      "tick": 3831,
+      "description": "dummy:0 received 0.84 motion damage; rush diverted 1.65 m sideways."
+    }
+  }
+}

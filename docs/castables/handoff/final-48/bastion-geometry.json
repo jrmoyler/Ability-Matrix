@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/bastion-geometry",
+  "cast": {
+    "trigger": {
+      "tick": 232,
+      "description": "Bastion Geometry terrain plan locked · 3 solid placements"
+    },
+    "payoff": {
+      "tick": 275,
+      "description": "caster shielded behind bridge · forward shock · dummy:0 · 0.24 damage"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 511,
+      "description": "Bastion Geometry terrain plan locked · 3 solid placements"
+    },
+    "payoff": {
+      "tick": 554,
+      "description": "caster shielded behind bridge · forward shock · dummy:0 · 0.24 damage"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "family": "worldshape",
+  "uid": "mechanics/worldshape/the-endless-dusk",
+  "name": "The Endless Dusk",
+  "style": "the-endless-dusk",
+  "element": "shadow",
+  "domain": true,
+  "range": 18,
+  "life": 10,
+  "cost": 25,
+  "cooldown": 14,
+  "radius": 4.35,
+  "anticipation": 0.65,
+  "recovery": 0.55,
+  "castAnim": "cast3",
+  "height": 0,
+  "pulse": 0.95,
+  "damage": 0.15,
+  "ridges": [
+    [
+      -2.65,
+      1.45,
+      0.68
+    ],
+    [
+      2.7,
+      -1.5,
+      0.63
+    ]
+  ],
+  "detail": "Step into either dark pool to emerge at the other. The eclipse extinguishes illumination. Allies inside take half damage from strikes originating outside the dusk."
+}

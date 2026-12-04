@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/chrono-convergence",
+  "name": "Chrono Convergence",
+  "family": "convergence",
+  "pattern": "time",
+  "element": "time",
+  "ingredientExample": "motion",
+  "detail": "The pendulum records enemies inside its face on impact. Two ticks replay the strike on recorded enemies who stay inside.",
+  "anticipation": 0.53,
+  "damage": 0.62,
+  "localShapes": [
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 0,
+      "r": 2.75
+    }
+  ],
+  "beats": [
+    {
+      "time": 0.52,
+      "shape": 0,
+      "action": "recall",
+      "power": 0.44
+    },
+    {
+      "time": 1.19,
+      "shape": 0,
+      "action": "recall",
+      "power": 0.76
+    }
+  ],
+  "life": 2.15,
+  "range": 18,
+  "radius": 3.8,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "maxIngredients": 3,
+  "castAnim": "cast2"
+}

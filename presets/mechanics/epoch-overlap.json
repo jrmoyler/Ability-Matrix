@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "family": "worldshape",
+  "uid": "mechanics/worldshape/epoch-overlap",
+  "name": "Epoch Overlap",
+  "style": "epoch-overlap",
+  "element": "time",
+  "domain": true,
+  "range": 18,
+  "life": 10,
+  "cost": 25,
+  "cooldown": 14,
+  "radius": 4.35,
+  "anticipation": 0.65,
+  "recovery": 0.55,
+  "castAnim": "cast3",
+  "height": 0,
+  "pulse": 0.85,
+  "damage": 0.4,
+  "ridges": [
+    [
+      -2.65,
+      -0.75,
+      0.66
+    ],
+    [
+      2.55,
+      0.85,
+      0.65
+    ]
+  ],
+  "detail": "Chronometers raise a causeway, then restore the originally open ground on alternating beats. A recorded position detonates one beat later, allowing its occupant to step clear."
+}

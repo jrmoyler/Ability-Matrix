@@ -1,3 +1,4 @@
+import { circuitAim } from '../ucsm/mechanics/WeaveFinal.js';
 import { Color, MathUtils, Quaternion, Vector3 } from 'three';
 
 import { constrainEnemyStep, crossesExcision, interceptLine, illusionTarget } from '../../abilities/expansion-2026/final-standard/fields.js';
@@ -541,7 +542,7 @@ export class Duel {
     const app = this.app;
     if (this.mode === 'duel') {
       const p = app.character.position;
-      const decoy = illusionTarget(app.abilities.ctx,p);
+      const decoy = circuitAim(app.combat?.mechanics?.systems, illusionTarget(app.abilities.ctx,p),this.wizard && app.combat?._dummyId?.(this.wizard));
       if (decoy !== p) return {x:decoy.x,z:decoy.z,velocity:{x:0,z:0}};
       const last = (this._lastPlayer ??= p.clone());
       const velocity = { x: (p.x - last.x) * 30, z: (p.z - last.z) * 30 };

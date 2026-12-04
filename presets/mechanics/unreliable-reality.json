@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "family": "worldshape",
+  "uid": "mechanics/worldshape/unreliable-reality",
+  "name": "Unreliable Reality",
+  "style": "unreliable-reality",
+  "element": "illusion",
+  "domain": true,
+  "range": 18,
+  "life": 10,
+  "cost": 25,
+  "cooldown": 14,
+  "radius": 4.35,
+  "anticipation": 0.65,
+  "recovery": 0.55,
+  "castAnim": "cast3",
+  "height": 0,
+  "pulse": 0.95,
+  "damage": 0.13,
+  "ridges": [],
+  "detail": "Walk through the phantom arches. Left and right mirages trade places each pulse, deceiving opponents on the illuminated side and weakening their outgoing hits.",
+  "apparitions": [
+    [
+      -2.4,
+      0,
+      0.81
+    ],
+    [
+      2.4,
+      0,
+      0.81
+    ]
+  ]
+}

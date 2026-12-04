@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/phantasmal-synthesis",
+  "cast": {
+    "trigger": {
+      "tick": 2133,
+      "description": "shadow imprint in range of Phantasmal Synthesis during charge"
+    },
+    "payoff": {
+      "tick": 2165,
+      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2370,
+      "description": "shadow imprint in range of Phantasmal Synthesis during charge"
+    },
+    "payoff": {
+      "tick": 2402,
+      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster"
+    }
+  }
+}

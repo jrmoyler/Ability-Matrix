@@ -1,3 +1,5 @@
+import { CONVERGENCE_FINALE, stepFinale } from './ConvergenceFinale.js';
+
 /** The shape order also defines the path of a travelling secondary reaction. */
 const disc = (x, z, r) => ({ kind: 'disc', x, z, r });
 const rail = (ax, az, bx, bz, r) => ({ kind: 'capsule', ax, az, bx, bz, r });
@@ -67,7 +69,7 @@ const entries = [
   ],
 ];
 
-export const CONVERGENCE_WAVE = entries.map(
+export const CONVERGENCE_WAVE = [...entries.map(
   ([name, element, ingredientExample, anticipation, damage, detail, localShapes]) =>
     Object.freeze({
       uid: 'mechanics/convergence/' + name.toLowerCase().replaceAll(' ', '-'),
@@ -89,7 +91,7 @@ export const CONVERGENCE_WAVE = entries.map(
       radius: 3.8,
       maxIngredients: 3,
     }),
-);
+), ...CONVERGENCE_FINALE];
 
 export function orientShape(shape, { position: [x, , z], direction: [dx, , dz] }) {
   const project = (u, v) => [x + u * dz + v * dx, z - u * dx + v * dz];
@@ -103,6 +105,7 @@ export function stepConvergence(s, cast, tick) {
   const { command: c, preset: p, shapes, ingredient, started } = cast;
   const age = tick - started;
   if (age >= s.t(p.life) || !s.alive(c.ownerId)) return false;
+  if (p.beats) return stepFinale(s, cast, age);
   const index = cast.next;
   const interval = p.element === 'sound' ? 0.3 : 0.39;
   if (age < s.t(interval * (index + 1))) return true;

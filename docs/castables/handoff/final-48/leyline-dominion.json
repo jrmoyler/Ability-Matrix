@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/leyline-dominion",
+  "cast": {
+    "trigger": {
+      "tick": 811,
+      "description": "Leyline Dominion terrain plan locked · 3 solid placements"
+    },
+    "payoff": {
+      "tick": 823,
+      "description": "spell relayed down leyline · dummy:0 · 0.34 damage"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1081,
+      "description": "Leyline Dominion terrain plan locked · 3 solid placements"
+    },
+    "payoff": {
+      "tick": 1093,
+      "description": "spell relayed down leyline · dummy:0 · 0.34 damage"
+    }
+  }
+}

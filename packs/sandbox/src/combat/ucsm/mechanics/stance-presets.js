@@ -78,5 +78,45 @@ export const STANCE_VARIANTS = Object.freeze([
   stance('seraphic-judgment', 'Seraphic Judgment', 'holy', {
     speed: 0.93, reduction: 0.45, finisherRadius: 5.1, damage: 1,
     passive: 'intercession', detail: 'A block wards the most injured visible ally within six metres with 75% of the blocked damage, up to one shield.'
+  }),
+  stance('astral-imperator', 'Astral Imperator', 'cosmic', {
+    speed: 1.06, reduction: .32, finisherRadius: 5.3, damage: .95,
+    passive: 'orrery', detail: 'Click near to rotate the three orbiting bodies forward, or far to reverse their order. The leading body changes strike radius and weight.'
+  }),
+  stance('singularity-sovereign', 'Singularity Sovereign', 'gravity', {
+    speed: .72, reduction: .51, finisherRadius: 4.7, damage: 1.08,
+    passive: 'mass', detail: 'Click to shift mass. Heavy mode crushes a wide area and braces against damage. Light mode sidesteps and restores running speed.'
+  }),
+  stance('king-of-the-last-night', 'King of the Last Night', 'shadow', {
+    speed: 1.17, reduction: .28, finisherRadius: 4.4, damage: .92,
+    passive: 'umbral', detail: 'Click to evade sideways. Your shadow stays behind and slashes the targeted lane a quarter-second later.'
+  }),
+  stance('the-unwritten-form', 'The Unwritten Form', 'void', {
+    speed: 1.04, reduction: .36, finisherRadius: 4.9, damage: 1.03,
+    passive: 'phase', detail: 'Click to phase a cut through shields. Three phased cuts build instability; the fourth strike vents it and obeys shields.'
+  }),
+  stance('crimson-archon', 'Crimson Archon', 'blood', {
+    speed: .97, reduction: .38, finisherRadius: 4.3, damage: 1.04,
+    passive: 'sanguine', detail: 'Click near to forge a blood sabre or far to forge a lance. Forging spends vitality on armor. Aim within 0.58 m of an enemy to reclaim 65% of the cost.'
+  }),
+  stance('archmage-unbound', 'Archmage Unbound', 'arcane', {
+    speed: 1.03, reduction: .29, finisherRadius: 5.6, damage: .88,
+    passive: 'rune', detail: 'Click near for a ward rune and far for a bolt rune. Release weaves the last three runes into a spell. Wards widen it, bolts strengthen it, and the last rune selects its element.'
+  }),
+  stance('the-thousand-faced-sovereign', 'The Thousand-Faced Sovereign', 'illusion', {
+    speed: 1.21, reduction: .19, finisherRadius: 4.6, damage: .93,
+    passive: 'double', detail: 'Click to sidestep behind a double. Your next incoming standard hit in the following 1.4 seconds strikes the false body instead.'
+  }),
+  stance('eternal-second', 'Eternal Second', 'time', {
+    speed: 1.09, reduction: .34, finisherRadius: 4.8, damage: .94,
+    passive: 'replay', detail: 'Click for rapid strikes at 0.18-second intervals. Release replays your last two confirmed impact sites. Enemies can escape by moving.'
+  }),
+  stance('vector-ascendant', 'Vector Ascendant', 'motion', {
+    speed: 1.28, reduction: .23, finisherRadius: 5.0, damage: .97,
+    passive: 'ricochet', detail: 'Click to dash through an attack line. Chain dashes within 1.6 seconds, reverse direction for a rebound, and convert distance into damage and banked power.'
+  }),
+  stance('warframe-overdrive', 'Warframe Overdrive', 'tech', {
+    speed: .94, reduction: .39, finisherRadius: 5.2, damage: 1.01,
+    passive: 'servos', detail: 'Click near to deploy piston arms for a forward crushing thrust. Click far for braced rail arms, a backward thrust and a precision shot.'
   })
 ]);

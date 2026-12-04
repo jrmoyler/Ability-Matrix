@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/king-of-the-last-night",
+  "cast": {
+    "trigger": {
+      "tick": 795,
+      "description": "King of the Last Night · echo-strike · 2 attack input(s)"
+    },
+    "payoff": {
+      "tick": 850,
+      "description": "Released shadow · 2.92 damage · 4.4 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1099,
+      "description": "King of the Last Night · echo-strike · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 1141,
+      "description": "Released shadow · 1.97 damage · 4.4 m · 53% bank"
+    }
+  }
+}

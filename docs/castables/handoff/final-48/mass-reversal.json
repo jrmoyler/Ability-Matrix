@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/mass-reversal",
+  "cast": {
+    "trigger": {
+      "tick": 213,
+      "description": "Mass Reversal opened its perfect guard on caster at tick 213."
+    },
+    "payoff": {
+      "tick": 218,
+      "description": "dummy:0 received 0.78 gravity damage; downward slam, heavy status and 2 m impact radius."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 483,
+      "description": "Mass Reversal opened its perfect guard on caster at tick 483."
+    },
+    "payoff": {
+      "tick": 488,
+      "description": "dummy:0 received 0.78 gravity damage; downward slam, heavy status and 2 m impact radius."
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { buildCircuitBeat } from './WeaveFinalArt.js';
 import { buildNetworkSculpture, sculptMaterial } from './WeaveSculptures.js';
 import { WAVE_STYLE } from './weave-wave.js';
 import { Group, Mesh, Points } from 'three';
@@ -296,7 +297,7 @@ export function buildWeaveLink(v, g, data) {
 
   // Strands: storm zig-zags between rails, earth steps, the rest undulate.
   const count = mode === 'storm' ? 12 : mode === 'earth' ? 8 : 10;
-  const widthRatio = { sound:.49, nature:.62, poison:.47, light:.16, holy:.29, cosmic:.57, gravity:.69, shadow:.32 };
+  const widthRatio = { void:.19, blood:.53, arcane:.46, illusion:.39, time:.66, motion:.24, tech:.17, force:.72, sound:.49, nature:.62, poison:.47, light:.16, holy:.29, cosmic:.57, gravity:.69, shadow:.32 };
   const amplitude = shape.r * (widthRatio[mode] ?? (mode === 'wind' ? 0.55 : 0.4));
   const wave = (t) => (mode === 'storm' ? (Math.round(t * count) % 2 ? 1 : -1) * amplitude
     : mode === 'earth' ? ((Math.round(t * count) % 3) - 1) * amplitude * 0.6
@@ -420,6 +421,11 @@ export function buildWeaveCue(v, g, data, kind) {
     }
     v.ring(g, material, 0.65, 0.12);
     shockwave(v, g, style, kind, 1.3);
+    return true;
+  }
+  if (data.circuitPhase) {
+    buildCircuitBeat(v,g,data,material,beam,(mesh) => energise(v,mesh,style,kind));
+    shockwave(v,g,style,kind,data.circuitPhase === 'trigger' ? .56 : 1.15,0,0,data.circuitPhase === 'trigger');
     return true;
   }
   if (WAVE_STYLE[data.uid]) {

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/weave/runic-compiler",
+  "cast": {
+    "trigger": {
+      "tick": 267,
+      "description": "Three linked anchors acquire dummy:0 at [0.6, 0.0, -2.5]"
+    },
+    "payoff": {
+      "tick": 281,
+      "description": "The placement order compiled storm, dealing 0.68 to dummy:0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 555,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 569,
+      "description": "The placement order compiled time, dealing 0.61 to dummy:0"
+    }
+  }
+}

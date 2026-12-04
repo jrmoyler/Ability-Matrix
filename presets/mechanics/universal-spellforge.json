@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/universal-spellforge",
+  "name": "Universal Spellforge",
+  "family": "convergence",
+  "pattern": "arcane",
+  "element": "arcane",
+  "ingredientExample": "crystal",
+  "detail": "Compile each distinct ingredient into a typed spell signature. The output blade releases those elements at diminishing power.",
+  "anticipation": 0.66,
+  "damage": 0.75,
+  "localShapes": [
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 0,
+      "r": 1.95
+    },
+    {
+      "kind": "capsule",
+      "ax": 0,
+      "az": 0,
+      "bx": 0,
+      "bz": 4.9,
+      "r": 0.86
+    }
+  ],
+  "beats": [
+    {
+      "time": 0.52,
+      "shape": 1,
+      "action": "compile",
+      "power": 0.69
+    },
+    {
+      "time": 0.82,
+      "shape": 1,
+      "action": "compile",
+      "power": 0.42
+    },
+    {
+      "time": 1.13,
+      "shape": 1,
+      "action": "compile",
+      "power": 0.24
+    }
+  ],
+  "life": 2.15,
+  "range": 18,
+  "radius": 3.8,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "maxIngredients": 3,
+  "castAnim": "cast2"
+}

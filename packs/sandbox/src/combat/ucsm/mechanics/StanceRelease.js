@@ -224,7 +224,7 @@ export function addStanceInsignia(view, group, element) {
     light: [.43,.74,2.52,1.13,.51],
     holy: [.46,1.25,3.04,1.19,.7]
   };
-  const [width, height, scaleX, scaleY, cant] = settings[element];
+  const [width, height, scaleX, scaleY, cant] = settings[element] ?? releases[element].fit;
   for (const side of [-1, 1]) {
     const crest = view.mesh(geometry, material, group, side*width, height, -0.33, side*scaleX, scaleY, 0.64);
     crest.name = 'insignia-'+element;

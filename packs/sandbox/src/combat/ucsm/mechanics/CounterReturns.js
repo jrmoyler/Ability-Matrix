@@ -1,3 +1,4 @@
+import { finalCounterArt } from './CounterFinaleArt.js';
 import { buildWaveImpact } from './CounterWaveArt.js';
 import { Group, Vector3 } from 'three';
 
@@ -144,7 +145,8 @@ export function returnPath(slug, start, end, segments) {
   for (let i = 1; i < segments; i++) {
     const t = i / segments, envelope = Math.sin(Math.PI * t);
     let side = 0, lift = 0;
-    switch (slug) {
+    if (finalCounterArt[slug]) [side, lift] = finalCounterArt[slug].travel(t, envelope);
+    else switch (slug) {
       case 'vacuum-riposte': side = Math.sin(t*turn)*envelope*0.62; lift = Math.cos(t*turn)*envelope*0.4; break;
       case 'dissonance-break': side = Math.sin(t*turn*2)*0.46; lift = envelope*0.2; break;
       case 'briar-retribution': side = Math.sin(t*turn*1.5)*0.33; lift = -envelope*0.78; break;

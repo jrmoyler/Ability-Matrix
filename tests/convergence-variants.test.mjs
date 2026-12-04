@@ -27,10 +27,10 @@ function run(p,budget) {
   for(let i=0;i<s.t(p.anticipation)+2;i++) m.advance();
   return {m,s,id};
 }
-test('twelve convergence variants are separately registered with distinct authored patterns',()=>{
-  assert.equal(CONVERGENCE_VARIANTS.length,12);
-  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.uid)).size,12);
-  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.pattern)).size,12);
+test('twenty-two convergence variants are separately registered with distinct authored patterns',()=>{
+  assert.equal(CONVERGENCE_VARIANTS.length,22);
+  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.uid)).size,22);
+  assert.equal(new Set(CONVERGENCE_VARIANTS.map(p=>p.pattern)).size,22);
   for(const p of CONVERGENCE_VARIANTS) assert.ok(IMPLEMENTED_MECHANICS.some(x=>x.uid===p.uid && x.selectable));
 });
 for(const p of CONVERGENCE_VARIANTS) test(`${p.name}: consumes compatible ingredient and hits only hostile targets with owned events`,()=>{
@@ -46,7 +46,7 @@ for(const p of CONVERGENCE_VARIANTS) test(`${p.name}: consumes compatible ingred
 test('different strike geometries track direction and do not multiply hits at overlaps',()=>{
   const c={position:[0,0,0],direction:[1,0,0]};
   const signatures=CONVERGENCE_VARIANTS.map(p=>JSON.stringify(convergenceStrikeShapes(p,c)));
-  assert.equal(new Set(signatures).size,12);
+  assert.equal(new Set(signatures).size,22);
   const wave=convergenceStrikeShapes(CONVERGENCE_VARIANTS[2],c)[0];
   assert.ok(wave.bx>wave.ax && wave.bz===wave.az);
   for(const p of CONVERGENCE_VARIANTS) {
@@ -70,7 +70,7 @@ test('all authored convergence rigs contain finite geometry and can be disposed'
     rig.traverse(n=>{if(n.isMesh){assert.ok(n.geometry.attributes.position.count>0); const color=n.material.color ?? n.material.uniforms?.tint?.value; assert.ok(color, p.name); meshes.push(`${n.geometry.type}:${color.getHexString()}`);}});
     assert.ok(meshes.length>=10,p.name); signatures.push(meshes.join(','));
   }
-  assert.equal(new Set(signatures).size,12);
+  assert.equal(new Set(signatures).size,22);
   v.dispose();
 });
 

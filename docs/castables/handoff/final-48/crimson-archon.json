@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/crimson-archon",
+  "cast": {
+    "trigger": {
+      "tick": 1378,
+      "description": "Crimson Archon · blood-sabre · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 1440,
+      "description": "Released blood · 3.04 damage · 4.3 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1688,
+      "description": "Crimson Archon · blood-sabre · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 1743,
+      "description": "Released blood · 2.46 damage · 4.3 m · 71% bank"
+    }
+  }
+}

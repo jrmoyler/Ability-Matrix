@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/umbra-convergence",
+  "cast": {
+    "trigger": {
+      "tick": 220,
+      "description": "illusion imprint in range of Umbra Convergence during charge"
+    },
+    "payoff": {
+      "tick": 248,
+      "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 451,
+      "description": "illusion imprint in range of Umbra Convergence during charge"
+    },
+    "payoff": {
+      "tick": 479,
+      "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster"
+    }
+  }
+}

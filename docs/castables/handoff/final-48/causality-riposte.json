@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/causality-riposte",
+  "cast": {
+    "trigger": {
+      "tick": 3075,
+      "description": "Causality Riposte opened its perfect guard on caster at tick 3075."
+    },
+    "payoff": {
+      "tick": 3080,
+      "description": "dummy:0 received 0.78 time damage; defender rewound 0.85 m."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 3345,
+      "description": "Causality Riposte opened its perfect guard on caster at tick 3345."
+    },
+    "payoff": {
+      "tick": 3350,
+      "description": "dummy:0 received 0.78 time damage; defender rewound 0.85 m."
+    }
+  }
+}

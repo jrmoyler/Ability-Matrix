@@ -1,4 +1,5 @@
 // Production Bible 352–358. Shape dimensions are shared by the combat and art.
+import { WORLD_DOMAINS, domainPulse, domainGuard, conductSpell } from './WorldDomains.js';
 import { shapesOverlap } from '../CombatStateManager.js';
 
 const region = (slug, name, element, dimensions) =>
@@ -90,12 +91,13 @@ export const WORLDSHAPE_EXPANSION = Object.freeze([
   }),
 ]);
 
-export const expandedWorldshapes = new Set(WORLDSHAPE_EXPANSION.map((p) => p.style));
+export const expandedWorldshapes = new Set([...WORLDSHAPE_EXPANSION, ...WORLD_DOMAINS].map((p) => p.style));
 export function solarBearing(region, tick, tickRate) {
   return Math.atan2(region.direction[0], region.direction[2]) + ((tick - region.formedTick) / tickRate) * 0.78;
 }
 
 export function expansionTerrainPulse(s, region, spec, command) {
+  if (spec.domain) return domainPulse(s, region, spec, command);
   const { position, ownerId } = region,
     m = s.m;
   const allies = m.entities.get(ownerId)?.teamId;
@@ -184,6 +186,8 @@ export function expansionTerrainPulse(s, region, spec, command) {
 /** Interior baffles damp incoming sound. At the outer shell the same wave
  * returns to its hostile source once, irrespective of the number of listeners. */
 export function chamberEcho(s, event) {
+  conductSpell(s, event);
+  domainGuard(s, event);
   if (
     event.type !== 'hit' ||
     event.element !== 'sound' ||

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/heartbeat-reversal",
+  "cast": {
+    "trigger": {
+      "tick": 1644,
+      "description": "Heartbeat Reversal opened its perfect guard on caster at tick 1644."
+    },
+    "payoff": {
+      "tick": 1649,
+      "description": "dummy:0 received 0.7 blood damage; 0.41 m of movement suppressed on the first heartbeat; second pulse scheduled."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1914,
+      "description": "Heartbeat Reversal opened its perfect guard on caster at tick 1914."
+    },
+    "payoff": {
+      "tick": 1919,
+      "description": "dummy:0 received 0.7 blood damage; 0.41 m of movement suppressed on the first heartbeat; second pulse scheduled."
+    }
+  }
+}

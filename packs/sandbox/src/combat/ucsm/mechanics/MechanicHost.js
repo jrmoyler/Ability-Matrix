@@ -1,3 +1,6 @@
+import { royalStrike, hasRoyalAction } from './SovereignActions.js';
+import { prepareCounterPractice } from './CounterFinale.js';
+import { circuitAim } from './WeaveFinal.js';
 import { illusionTarget, interceptLine } from '../../../abilities/expansion-2026/final-standard/fields.js';
 import { MechanicSound } from './MechanicSound.js';
 import { createConvergenceTelegraph } from './ConvergenceTelegraph.js';
@@ -23,6 +26,7 @@ export class MechanicHost {
     this.presentation = new MechanicPresentation(this.app.scene, this.systems);
     // Convergence, counter and stance beats shake, flash and punch the light through the ability context.
     attachMechanicFeedback(this.presentation, this.app.abilities?.ctx);
+    this.presentation.character = this.app.character;
     this.selected = null;
     this.selectedUid = null;
     this.drill = false;
@@ -38,7 +42,7 @@ export class MechanicHost {
     this.pointer = new Vector2();
     this.target = new Vector3();
     this.onPointer = (e) => {
-      if (!this.selected || e.button !== 0) return;
+      if ((!this.selected && !this.royalHeld()) || e.button !== 0) return;
       e.stopImmediatePropagation();
       e.preventDefault();
       this.castAt(e.clientX, e.clientY);
@@ -61,15 +65,33 @@ export class MechanicHost {
     this.app.canvas.addEventListener('pointermove', this.onMove);
     this.app.canvas.addEventListener('pointerdown', this.onPointer, true);
   }
+  royalHeld() {
+    const held = this.systems.stance.active.get('caster');
+    return held && !this.app.activeAim?.isArmed && hasRoyalAction(this.systems.preset(held));
+  }
+  royalStrike(at) {
+    if (this.app.paused || !this.adapter.enabled) return false;
+    const held = this.systems.stance.active.get('caster');
+    if (!royalStrike(this.systems,held,at)) return false;
+    const origin = this.app.character.position;
+    const yaw = Math.atan2(at[0]-origin.x,at[2]-origin.z);
+    origin.fromArray(this.systems.m.entities.get('caster').position);
+    this.app._throwBody(yaw, held.strokes % 2 ? 'cast1' : 'cast2');
+    return true;
+  }
   /** Shared arena aiming for mouse clicks and touch cast gestures. */
   castAt(clientX, clientY) {
-    if (!this.selected || !this.adapter.enabled || this.app.paused) return false;
+    if ((!this.selected && !this.royalHeld()) || !this.adapter.enabled || this.app.paused) return false;
     const rect = this.app.canvas.getBoundingClientRect();
     this.pointer.set(
       ((clientX - rect.left) / rect.width) * 2 - 1,
       1 - ((clientY - rect.top) / rect.height) * 2
     );
     this.ray.setFromCamera(this.pointer, this.app.camera);
+    if (!this.selected) {
+      if (!this.ray.ray.intersectPlane(this.plane, this.target)) return false;
+      return this.royalStrike(this.target.toArray());
+    }
     const selfCast = this.selected === 'stance' || this.selected === 'counter';
     const c = this.app.character.position;
     if (!this.ray.ray.intersectPlane(this.plane, this.target)) {
@@ -94,6 +116,7 @@ export class MechanicHost {
     if (!P[family]) return false;
     if (uid && MECHANIC_VARIANTS[uid]?.family !== family) return false;
     if (this.app.paused || !this.adapter.enabled) return false;
+    this.auto?.cancel();
     const held = family === 'stance' && this.systems.stance.active.get('caster');
     if (held) {
       if ((uid ?? P.stance.uid) !== held.uid) {
@@ -104,6 +127,7 @@ export class MechanicHost {
       return this.cast(family, null, [0, 0, 1], 'finish', held.uid);
     }
     this.selectedUid = uid;
+    this.drillCounterUid = family === 'counter' ? uid : null;
     if (family === 'worldshape') {
       const terrainUid = uid ?? P.worldshape.uid;
       if (this.worldshapePreview?.userData.uid !== terrainUid) {
@@ -132,9 +156,18 @@ export class MechanicHost {
   cast(family, position, direction = [0, 0, 1], action = 'cast', uid) {
     return issueMechanicCast(this, family, position, direction, action, uid);
   }
+  prepareCounterThreat(preset, source, defender, eventId) {
+    prepareCounterPractice(this.systems, preset, source, defender, eventId);
+    // Auto Cast stages this between fixed ticks; the pack synchronizes the
+    // rendered player into UCSM before the queued practice strike is consumed.
+    if (preset.counterEffect === 'time') this.app.character.position.fromArray(defender.position);
+  }
   // Called immediately before movement, keeping shared settings unmodified.
   movement(from, to) {
-    return this.systems.worldshape.move(from, to);
+    const tick = this.systems.m.tick;
+    const previousTick = Math.min(tick,this.previousMovementTick ?? tick);
+    this.previousMovementTick = tick;
+    return this.systems.worldshape.move(from,to,.4,previousTick);
   }
   beforeStep() {
     const m = this.systems.m;
@@ -159,13 +192,14 @@ export class MechanicHost {
       if (source) {
         const anchor = [...m.anchors.values()].sort((a, b) => a.id.localeCompare(b.id))[0];
         const attackAnchor = anchor && this.threatSequence % 2 === 1;
-        const target = illusionTarget(this.app.abilities?.ctx, {x:caster.position[0],z:caster.position[2]});
+        const target = circuitAim(this.systems, illusionTarget(this.app.abilities?.ctx, {x:caster.position[0],z:caster.position[2]}),source.id);
         const t = {
           id: `drill:${this.threatSequence++}`,
           ownerId: source.id,
           position: [...source.position],
           end: this.systems.worldshape.refractProjectile(source.position, attackAnchor ? [...anchor.position] : [target.x, 0, target.z]),
           targetAnchorId: attackAnchor ? anchor.id : null,
+          counterUid: this.drillCounterUid,
           start: m.tick,
           impact: m.tick + m.ticksFor(1.2)
         };
@@ -174,7 +208,8 @@ export class MechanicHost {
         this.app.hud.showToast(
           t.targetAnchorId
             ? 'Incoming · your anchor is under attack'
-            : 'Incoming · guard as the ember reaches you',
+            : MECHANIC_VARIANTS[t.counterUid]?.practiceHit?.tags.includes('rush') ? 'Incoming rush · guard at contact'
+            : 'Incoming · guard as the strike reaches you',
           1200
         );
       }
@@ -215,7 +250,9 @@ export class MechanicHost {
         });
         return false;
       }
-      if (shapeContains(shape, target.position[0], target.position[2]))
+      if (shapeContains(shape, target.position[0], target.position[2])) {
+        const preset = MECHANIC_VARIANTS[t.counterUid];
+        if (preset?.counterEffect) this.prepareCounterThreat(preset, m.entities.get(t.ownerId), target, t.id);
         m.submit({
           eventId: t.id,
           type: 'hit',
@@ -227,8 +264,10 @@ export class MechanicHost {
           position: t.position,
           shape,
           damage: 0.3,
-          tags: ['projectile']
+          tags: ['projectile'],
+          ...preset?.practiceHit
         });
+      }
       return false;
     });
   }
@@ -261,6 +300,7 @@ export class MechanicHost {
     if (this.audio.state !== 'running') void this.audio.resume().catch(() => {});
   }
   update() {
+    this.auto?.practiceScene?.update();
     this.presentation.update();
     this.convergenceIngredientCount = null;
     this.terrainPlacementReason = null;
@@ -318,11 +358,13 @@ export class MechanicHost {
     this.controls.update();
   }
   clear() {
+    this.auto?.cancel();
     this.synth?.clear();
     this.lastTerrainAudio = undefined;
     this.systems.reset();
     this.presentation.clear();
     this.threats = [];
+    this.drillCounterUid = null;
     this.selected = null;
     this.selectedUid = null;
     // PackAdapter returns immediately after disabling UCSM, so hide these
@@ -333,7 +375,6 @@ export class MechanicHost {
     if (this.worldshapePreview) this.worldshapePreview.visible = false;
   }
   dispose() {
-    this.auto.cancel();
     this.clear();
     this.controls.dispose();
     this.presentation.dispose();

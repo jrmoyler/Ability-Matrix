@@ -1,3 +1,4 @@
+import { animateDomainNode, addDomainContact } from './WorldDomainArt.js';
 import { FIELD_PALETTES, ensureTerrainPaint, buildExpandedTerrain } from './WorldshapeExpansionArt.js';
 import { addStormgroundDischarge } from './StormgroundDischarge.js';
 import { addFormation, floodChannel } from './WorldshapeFormations.js';
@@ -6,7 +7,7 @@ import { Group, Mesh } from 'three';
 import { LAYER } from '../../../core/Layers.js';
 import { WORLDSHAPE_TERRAINS } from './WorldshapeLook.js';
 import { attachWorldshapeFx, createWorldshapeShockMaterial } from './WorldshapeShaders.js';
-import { createWorldshapeGround } from './WorldshapeHeroGeometry.js';
+import { createWorldshapeGround, createWorldshapeHero } from './WorldshapeHeroGeometry.js';
 
 /**
  * worldshapeVisuals — the solid rigs of the five authored terrains, their
@@ -43,6 +44,12 @@ function motion(node, type, phase = 0, extra = {}) {
 export function buildWorldshapeTelegraph(view, group, spec, aiming) {
   const material = FIELD_PALETTES[spec.style] ? ensureTerrainPaint(view,spec.style) : { fire: 'fire', frost: 'ice', storm: 'storm', water: 'water', crystal: 'ice', earth: 'bronze' }[spec.element];
   view.ring(group, material, spec.radius, 0.06).name = 'field-boundary';
+  if (spec.domain) {
+    const key = 'worldshapeHero:'+spec.style;
+    if (!view.geo[key]) {view.geo[key]=createWorldshapeHero(spec.style);view.resources.push(view.geo[key]);}
+    const path = view.mesh(key,material,group,0,.095,0,spec.radius,1,spec.radius);
+    path.name='domain-plan:'+spec.style;
+  }
   for (const [right, forward, radius] of worldshapeRidgeLayout(spec)) {
     const ridge = view.ring(group, material, radius);
     ridge.position.set(right, 0.07, forward);
@@ -134,6 +141,7 @@ export function buildWorldshapeVariant(v, g, data, spec) {
 /** Animation is a pure function of combat time; reduced motion holds the authored first pose. */
 export function animateWorldshape(root, age, reducedMotion) {
   root.traverse((node) => {
+    animateDomainNode(node,age);
     const m = node.userData.worldshapeMotion;
     if (!m) return;
     if (m.type === 'spillway') {
@@ -216,7 +224,19 @@ export function buildWorldshapePulse(v, g, data, spec) {
   const r = spec?.radius ?? 4;
   const style = spec?.style;
   const material = FIELD_PALETTES[style] ? ensureTerrainPaint(v,style) : { scorched: 'fire', glacier: 'ice', stormground: 'storm', floodplain: 'water', glass: 'terrainGlass' }[style] ?? 'gold';
-  if (style === 'floodplain') {
+  if (spec?.domain) {
+    addDomainContact(v,g,data,spec,material);
+    for (const point of data.domainFocus ?? []) {
+      const x = point[0]-data.position[0], z=point[2]-data.position[2];
+      const halo = v.ring(g,material,.54,.15);
+      halo.position.set(x,.15,z);
+      for(let k=0;k<6;k++){
+        const a=k*TAU/6;
+        const spike = v.mesh('shard',material,g,x+.40*Math.cos(a),.39,z+.40*Math.sin(a),.06,.38,.06);
+        spike.rotation.z=.45*Math.cos(a);spike.rotation.x=.45*Math.sin(a);
+      }
+    }
+  } else if (style === 'floodplain') {
     const [dx, , dz] = data.direction ?? [0, 0, 1];
     for (let i = 0; i < 13; i++) {
       const side = (i % 5 - 2) * 0.53, along = (i % 3 - 1) * 0.94 + Math.sin(i * 2.4) * 0.4;

@@ -248,9 +248,9 @@ test('the expansion registry separates selectable and proposed entries', () => {
   assert.equal(PROPOSED_STANDARD.length, 46);
   assert.equal(PROPOSED_MECHANICS.length + IMPLEMENTED_MECHANICS.length, 115);
   assert.equal(PROPOSED.length, PROPOSED_STANDARD.filter((p) => !p.selectable).length + PROPOSED_MECHANICS.length);
-  assert.equal(IMPLEMENTED_MECHANICS.length, 67);
+  assert.equal(IMPLEMENTED_MECHANICS.length, 115);
   assert.equal(PROPOSED_STANDARD.filter(p => !p.selectable).length, 0);
-  assert.equal(PROPOSED_MECHANICS.length, 48);
+  assert.equal(PROPOSED_MECHANICS.length, 0);
   assert.equal(new Set(IMPLEMENTED_MECHANICS.map(p => p.mechanic)).size, 5);
   const uids = new Set(EXPANSION_REGISTRY.map((p) => p.uid));
   assert.equal(uids.size, 161);

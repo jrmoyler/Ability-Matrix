@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/chrono-convergence",
+  "cast": {
+    "trigger": {
+      "tick": 2608,
+      "description": "motion imprint in range of Chrono Convergence during charge"
+    },
+    "payoff": {
+      "tick": 2652,
+      "description": "Paradox Velocity · recorded targets struck by both delayed replays · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2857,
+      "description": "motion imprint in range of Chrono Convergence during charge"
+    },
+    "payoff": {
+      "tick": 2901,
+      "description": "Paradox Velocity · recorded targets struck by both delayed replays · owner caster"
+    }
+  }
+}

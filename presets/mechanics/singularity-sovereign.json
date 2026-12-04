@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/singularity-sovereign",
+  "family": "stance",
+  "name": "Singularity Sovereign",
+  "element": "gravity",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 0.72,
+  "reduction": 0.51,
+  "finisherRadius": 4.7,
+  "damage": 1.08,
+  "passive": "mass",
+  "detail": "Click to shift mass. Heavy mode crushes a wide area and braces against damage. Light mode sidesteps and restores running speed."
+}
