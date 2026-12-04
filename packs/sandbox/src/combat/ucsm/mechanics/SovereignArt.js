@@ -1,9 +1,11 @@
+import { ROYAL_REGALIA, royalMantle } from './SovereignRegalia.js';
 // Relief crests are sampled in the (tangent, height, radius) frame of one
 // release petal. Their shoulder-sized counterparts use the very same mesh.
 const profile = (slug, colors, palette, count, metal, rough, shape, engraving, ground) =>
   ({slug, colors, palette, count, metal, rough, shape, engraving, ground});
 
 export const SOVEREIGN_ART = {
+  ...ROYAL_REGALIA,
   crystal: profile('diamond-sovereign', ['#25294e','#89c4ed','#f1bfff'], ['#789aff','#e6f8ff'], 6, .65,.19, add => {
     for (const side of [-1,1])
       add([[0,.08,.48,.04,.024],[side*.047,.36,.52,.052,.033],[side*.077,.79,.61,.058,.026],[side*.036,1.23,.68,.002,.002]],1);
@@ -75,6 +77,7 @@ const TAU = Math.PI*2;
 // Hand-authored worn outlines. Mantles sit behind the shoulder line so the
 // caster's head remains a clean read in both orbit directions.
 export function sculptMantle(b, el) {
+  if (ROYAL_REGALIA[el]) return royalMantle(b, ROYAL_REGALIA[el]);
   const feather = (side,x,y,z,w,h,sweep) => b.facet(side*x,y,z,w,h,.06,side*sweep,side*.3);
   for (const side of [-1,1]) {
     if(el==='crystal') {

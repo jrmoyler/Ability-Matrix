@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/the-endless-dusk",
+  "cast": {
+    "trigger": {
+      "tick": 754,
+      "description": "The Endless Dusk terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 766,
+      "description": "caster traversed linked dusk pools · 3.7 m"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1027,
+      "description": "The Endless Dusk terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 1039,
+      "description": "caster traversed linked dusk pools · 3.7 m"
+    }
+  }
+}

@@ -297,6 +297,26 @@ export class PackAdapter {
       m.upsertEntity({ id, teamId: d.ucsmTeam ?? TARGETS, position: [d.position.x, 0, d.position.z], alive: d.alive });
     }
 
+    // Rebuilding the practice formation disposes the old bodies. Release
+    // their combat IDs before targeting, badges or delayed impacts can read them.
+    if (this._byId.size > app.dummies.slots.length) {
+      const present = new Set(app.dummies.slots.map(slot => slot.dummy));
+      for (const [id, dummy] of this._byId) {
+        if (present.has(dummy)) continue;
+        this._byId.delete(id);
+        this._ids.delete(dummy);
+        this._dummyGenerations?.delete(dummy);
+        delete dummy.__ucsmAdapter;
+        m.entities.delete(id);
+        m.history.delete(id);
+        m.cancelEvents(event => event.ownerId === id);
+        if (this.mechanics.systems?.actors?.has(id)) {
+          this.mechanics.systems.cancel(id);
+          this.mechanics.systems.actors.delete(id);
+        }
+      }
+    }
+
     // Landings and endings.
     for (const ability of this._tracked) {
       const meta = this._meta.get(ability);
@@ -341,11 +361,19 @@ export class PackAdapter {
   }
 
   _applyEffect(effect) {
-    if (effect.kind === 'weave-step') {
+    if (['weave-step', 'terrain-step', 'convergence-step'].includes(effect.kind)) {
       if (effect.targetId === CASTER) this.app.character.position.fromArray(effect.position);
       else {
         const dummy = this._byId.get(effect.targetId);
-        if (dummy?.alive) dummy.position.fromArray(effect.position);
+        if (dummy?.alive) {
+          // Move the runner’s patrol with a committed displacement. Its next
+          // strafe update would otherwise snap it back to the old path.
+          if (dummy.archetype === 'runner' && dummy._home && !effect.preserveHome) {
+            dummy._home.x += effect.position[0] - dummy.position.x;
+            dummy._home.z += effect.position[2] - dummy.position.z;
+          }
+          dummy.position.fromArray(effect.position);
+        }
       }
       return;
     }

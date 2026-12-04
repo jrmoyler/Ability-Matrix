@@ -79,6 +79,13 @@ test('host clears combat health and statuses when a living dummy is reset', asyn
  const entity=manager.entities.get('dummy:0');entity.health=.4;entity.statuses.push({tag:'burn'});entity.pendingKill=true;
  generation++;host.update(0);
  assert.equal(entity.health,entity.maxHealth);assert.deepEqual(entity.statuses,[]);assert.equal(entity.pendingKill,false);
+ const replacement={alive:true,position:new Vector3(1,0,6)};
+ dummies.slots[0].dummy=replacement;
+ host.update(0);
+ assert.equal(manager.entities.has('dummy:0'),false);
+ assert.equal(host._byId.has('dummy:0'),false);
+ assert.equal(dummy.__ucsmAdapter,undefined);
+ assert.equal(host._byId.get('dummy:1'),replacement);
 });
 
 test('live Nightshade mark releases when the pooled target is replaced', async()=>{

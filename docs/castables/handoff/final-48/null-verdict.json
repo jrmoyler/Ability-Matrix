@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/null-verdict",
+  "cast": {
+    "trigger": {
+      "tick": 1175,
+      "description": "Null Verdict opened its perfect guard on caster at tick 1175."
+    },
+    "payoff": {
+      "tick": 1180,
+      "description": "dummy:0 received 0.75 void damage; one touching hostile construct dispelled."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1445,
+      "description": "Null Verdict opened its perfect guard on caster at tick 1445."
+    },
+    "payoff": {
+      "tick": 1450,
+      "description": "dummy:0 received 0.75 void damage; one touching hostile construct dispelled."
+    }
+  }
+}

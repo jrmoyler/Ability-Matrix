@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/epoch-overlap",
+  "cast": {
+    "trigger": {
+      "tick": 1827,
+      "description": "Epoch Overlap terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 1890,
+      "description": "earlier floor restored · recorded position struck · dummy:0 · 0.40 damage"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2097,
+      "description": "Epoch Overlap terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 2160,
+      "description": "earlier floor restored · recorded position struck · dummy:0 · 0.40 damage"
+    }
+  }
+}

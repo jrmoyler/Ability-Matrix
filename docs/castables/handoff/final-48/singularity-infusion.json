@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/singularity-infusion",
+  "cast": {
+    "trigger": {
+      "tick": 208,
+      "description": "water imprint in range of Singularity Infusion during charge"
+    },
+    "payoff": {
+      "tick": 232,
+      "description": "Undertow · moving well carried water into the contracting ring · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 457,
+      "description": "water imprint in range of Singularity Infusion during charge"
+    },
+    "payoff": {
+      "tick": 481,
+      "description": "Undertow · moving well carried water into the contracting ring · owner caster"
+    }
+  }
+}

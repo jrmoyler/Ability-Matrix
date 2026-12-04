@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/kinetic-landscape",
+  "cast": {
+    "trigger": {
+      "tick": 2362,
+      "description": "Kinetic Landscape terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 2400,
+      "description": "dummy:0 displaced 1.35 m by motion"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2632,
+      "description": "Kinetic Landscape terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 2670,
+      "description": "dummy:0 displaced 1.35 m by motion"
+    }
+  }
+}

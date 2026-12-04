@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/the-crimson-biome",
+  "cast": {
+    "trigger": {
+      "tick": 210,
+      "description": "The Crimson Biome terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 279,
+      "description": "bleeding target fed caster transfusion · dummy:0 · 0.17 damage"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 486,
+      "description": "The Crimson Biome terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 555,
+      "description": "bleeding target fed caster transfusion · dummy:0 · 0.17 damage"
+    }
+  }
+}

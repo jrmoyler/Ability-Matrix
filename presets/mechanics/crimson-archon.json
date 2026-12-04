@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/crimson-archon",
+  "family": "stance",
+  "name": "Crimson Archon",
+  "element": "blood",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 0.97,
+  "reduction": 0.38,
+  "finisherRadius": 4.3,
+  "damage": 1.04,
+  "passive": "sanguine",
+  "detail": "Click near to forge a blood sabre or far to forge a lance. Forging spends vitality on armor. Aim within 0.58 m of an enemy to reclaim 65% of the cost."
+}

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/weave/chronometric-lattice",
+  "cast": {
+    "trigger": {
+      "tick": 261,
+      "description": "Three linked anchors acquire dummy:0 at [0.6, 0.0, -2.5]"
+    },
+    "payoff": {
+      "tick": 295,
+      "description": "dummy:0 rewound 1.10 m"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 573,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 607,
+      "description": "dummy:0 rewound 1.10 m"
+    }
+  }
+}

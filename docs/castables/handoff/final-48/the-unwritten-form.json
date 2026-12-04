@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/the-unwritten-form",
+  "cast": {
+    "trigger": {
+      "tick": 1365,
+      "description": "The Unwritten Form · phase-cut · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 1427,
+      "description": "Released void · 3.03 damage · 4.9 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1675,
+      "description": "The Unwritten Form · phase-cut · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 1730,
+      "description": "Released void · 2.38 damage · 4.9 m · 68% bank"
+    }
+  }
+}

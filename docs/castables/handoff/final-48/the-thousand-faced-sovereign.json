@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/the-thousand-faced-sovereign",
+  "cast": {
+    "trigger": {
+      "tick": 267,
+      "description": "The Thousand-Faced Sovereign · decoy-struck · 3 attack input(s)"
+    },
+    "payoff": {
+      "tick": 291,
+      "description": "Released illusion · 2.93 damage · 4.6 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 539,
+      "description": "The Thousand-Faced Sovereign · decoy-struck · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 590,
+      "description": "Released illusion · 1.64 damage · 4.6 m · 36% bank"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { buildFinalCore, finalCounterArt } from './CounterFinaleArt.js';
 import {
   CatmullRomCurve3,
   Color,
@@ -106,6 +107,7 @@ function comet() {
 }
 
 const moves = {
+  ...finalCounterArt,
   'vacuum-riposte': {
     shape: sickle,
     core: '#206378',
@@ -187,7 +189,8 @@ export const counterStyles = Object.fromEntries(
 
 // Guard centreline describes the open space a player sees through. Impact
 // uses the same profile expanded and pitched toward the struck body.
-function pose(slug, i, n) {
+function pose(slug, i, n, impact = false) {
+  if (finalCounterArt[slug]) return finalCounterArt[slug].pose(i, n, impact);
   const t = i / Math.max(1, n - 1),
     a = (TAU * i) / n,
     side = i % 2 ? 1 : -1,
@@ -272,7 +275,7 @@ function engravedMetal(slug, m) {
         `
       #include <color_fragment>
       vec3 p = vCounterCut;
-      float groove = abs(${engravings[slug]});
+      float groove = abs(${m.engraving ?? engravings[slug]});
       float rim = 1.0-smoothstep(0.014,0.028+fwidth(groove),groove);
       float recess = 1.0-smoothstep(0.026,0.07+fwidth(groove),groove);
       diffuseColor.rgb *= 0.64+0.22*sin(4.0*p.y+1.6*p.x)+0.16*cos(3.0*p.x-1.2*p.y);
@@ -289,6 +292,7 @@ function addInterior(v, root, slug, metal, inlay, impact) {
   origin.position.set(0, impact ? 1.28 : 1.04, impact ? 0 : 0.98);
   origin.scale.setScalar(impact ? 1.42 : 1);
   root.add(origin);
+  buildFinalCore(v, origin, slug, metal, inlay, impact);
   function filament(name, points, r, material) {
     const geometry = poolGeometry(
       v,
@@ -387,7 +391,7 @@ function pieces(v, root, slug, mark, impact) {
     g.translate(0, 0, -0.07);
     const positions = g.getAttribute('position');
     for (let i = 0; i < positions.count; i++) {
-      positions.setZ(i, positions.getZ(i) + relief[slug](positions.getX(i), positions.getY(i)));
+      positions.setZ(i, positions.getZ(i) + (m.relief ?? relief[slug])(positions.getX(i), positions.getY(i)));
     }
     g.computeVertexNormals();
     return g;
@@ -406,7 +410,7 @@ function pieces(v, root, slug, mark, impact) {
       })
   );
   for (let i = 0; i < m.count; i++) {
-    const [x, y, roll, k] = pose(slug, i, m.count),
+    const [x, y, roll, k] = pose(slug, i, m.count, impact),
       phase = i / m.count;
     const plate = v.mesh(
       geometry,
@@ -422,7 +426,9 @@ function pieces(v, root, slug, mark, impact) {
     plate.rotation.set(impact ? 0.13 : 0.04, Math.sin(i) * 0.21, roll);
     const ridge = v.mesh(geometry, edge, plate, 0.01, 0.005, -0.012, 0.32, 0.78, 1.24);
     if (impact) {
-      mark(plate, { spread: 0.18 + phase * 0.29, rise: 0.45 + phase * 0.2, roll: Math.sin(i + 1) * 0.38 });
+      const slam = slug === 'mass-reversal';
+      mark(plate, { spread: slam ? .70 : 0.18 + phase * 0.29,
+        rise: slam ? -.65 - phase*.55 : 0.45 + phase * 0.2, roll: Math.sin(i + 1) * 0.38 });
       mark(ridge, { pitch: phase * 0.26, rise: 0.06 });
     } else {
       mark(plate, 'facet', i);

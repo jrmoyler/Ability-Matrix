@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/astral-imperator",
+  "family": "stance",
+  "name": "Astral Imperator",
+  "element": "cosmic",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 1.06,
+  "reduction": 0.32,
+  "finisherRadius": 5.3,
+  "damage": 0.95,
+  "passive": "orrery",
+  "detail": "Click near to rotate the three orbiting bodies forward, or far to reverse their order. The leading body changes strike radius and weight."
+}

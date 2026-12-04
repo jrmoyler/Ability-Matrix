@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/cybernetic-integration",
+  "cast": {
+    "trigger": {
+      "tick": 678,
+      "description": "force imprint in range of Cybernetic Integration during charge"
+    },
+    "payoff": {
+      "tick": 701,
+      "description": "Autonomous Bastion · live deployed relay discharged the bound force into a target · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 915,
+      "description": "force imprint in range of Cybernetic Integration during charge"
+    },
+    "payoff": {
+      "tick": 938,
+      "description": "Autonomous Bastion · live deployed relay discharged the bound force into a target · owner caster"
+    }
+  }
+}

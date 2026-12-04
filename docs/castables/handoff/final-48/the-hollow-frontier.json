@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/the-hollow-frontier",
+  "cast": {
+    "trigger": {
+      "tick": 1238,
+      "description": "The Hollow Frontier terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 1282,
+      "description": "hostile imprint dissolved · rupture · dummy:0 · 0.19 damage"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1520,
+      "description": "The Hollow Frontier terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 1564,
+      "description": "hostile imprint dissolved · rupture · dummy:0 · 0.19 damage"
+    }
+  }
+}

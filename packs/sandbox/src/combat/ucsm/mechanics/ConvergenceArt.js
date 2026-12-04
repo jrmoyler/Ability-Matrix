@@ -1,3 +1,4 @@
+import { gravityTravel } from './ConvergenceFinale.js';
 import { WAVE_FORMS, WAVE_PALETTES } from './ConvergenceWaveForms.js';
 import {
   CatmullRomCurve3,
@@ -186,6 +187,9 @@ function localShapes(p) {
 }
 
 const GROUND = {
+  gravity: GROUND_PATTERN.RIPPLE, shadow: GROUND_PATTERN.RIME, void: GROUND_PATTERN.FRACTURE,
+  blood: GROUND_PATTERN.RIPPLE, arcane: GROUND_PATTERN.WARD, illusion: GROUND_PATTERN.FACET,
+  time: GROUND_PATTERN.WARD, motion: GROUND_PATTERN.ARC, tech: GROUND_PATTERN.ARC, force: GROUND_PATTERN.FRACTURE,
   wind:GROUND_PATTERN.RIPPLE, sound:GROUND_PATTERN.ARC, nature:GROUND_PATTERN.RIME, poison:GROUND_PATTERN.SCORCH,
   light:GROUND_PATTERN.FACET, holy:GROUND_PATTERN.WARD, cosmic:GROUND_PATTERN.FRACTURE,
   fire: GROUND_PATTERN.SCORCH,
@@ -471,6 +475,56 @@ function sculptWaveInstruments(v, group, preset) {
   const mesh = (shape, material, x, y, z, sx, sy = sx, sz = sx) =>
     v.mesh(shape, material, group, x, y, z, sx, sy, sz);
   const moving = (node, kind, beat) => animate(node, kind, beat);
+  if (preset.beats) {
+    const part=(geometry,material,x,y,z,sx,sy,sz,kind,phase=0)=>{
+      const node=mesh(geometry,material,x,y,z,sx,sy,sz);
+      return moving(node,kind,phase);
+    };
+    switch (preset.element) {
+      case 'gravity':
+        part('sphere','iron',0,2.03,0,0.52,0.5,0.51,'moving-core');
+        break;
+      case 'shadow':
+        for (const side of [-1,1]) part('shard','weaveAmethyst',side*1.25,1.44,1.39,0.14,0.37,0.11,'shadow-eye');
+        break;
+      case 'void':
+        for (const side of [-1,1]) {
+          const jaw=part('shard','steel',side*1.1,1.42,0,0.58,0.95,0.09,'closing-jaw',side);
+          jaw.rotation.z=-side*0.62;
+        }
+        break;
+      case 'blood':
+        for(const side of [-1,1]) part('sphere','fire',side*1.91,0.67,1.38,0.13,0.16,0.13,'return-pulse',side);
+        break;
+      case 'arcane': {
+        const head=part('box','bronze',0.14,2.85,-0.1,0.63,0.32,0.39,'stamp');
+        head.rotation.z=0.22;
+        part('shaft','steel',0.16,3.21,-0.1,0.6,0.85,0.59,'stamp');
+        break;
+      }
+      case 'illusion':
+        for(const [x,z,k,phase] of [[0,0,1,0],[-2.15,1.25,0.68,0.37],[1.65,2.1,0.81,0.79]])
+          for(const side of [-1,1]) part('shard','ice',x+side*k*0.37,0.3+k*1.55,z+0.42,k*0.14,k*0.07,k*0.10,'mask-eye',phase);
+        break;
+      case 'time':
+        part('sphere','bronze',0,0.48,0.29,0.23,0.27,0.09,'clock-bob');
+        break;
+      case 'motion': {
+        const tracer=part('shard','ice',0,0.88,-1.3,0.21,0.13,0.5,'moving-front');
+        tracer.userData.rails=preset.localShapes;
+        break;
+      }
+      case 'tech':
+        for(const [x,z,t] of [[0,0,0.22],[-2.25,-0.8,0.49],[2.25,0.8,0.79]])
+          part('sphere','force',x,1.57,z,0.17,0.18,0.17,'mask-eye',t);
+        break;
+      case 'force':
+        for(const [z,k,t] of [[0,1,0.33],[2.25,0.76,0.64],[4.55,1.18,0.97]])
+          part('box','bronze',0,k*1.50,z,0.8*k,0.49*k,0.64*k,'hammer-drop',t);
+        break;
+    }
+    return;
+  }
   if (preset.element === 'light') {
     for (const [i,z] of [-0.3,2.2,4.9].entries()) {
       mesh('base','bronze',0,0.13,z,0.64,1.15,0.62);
@@ -724,10 +778,81 @@ export function poseConvergence(rig, age, reduced) {
     const { kind, phase, scale, position } = motion;
     motion.rotation ??= node.rotation.clone(); // authors tilt the solid after tagging it
     node.rotation.copy(motion.rotation);
+    if (kind === 'shadow') node.visible = reduced || age > 0.52;
     node.position.copy(position);
     node.scale.copy(scale);
     if (reduced) return;
     switch (kind) {
+      case 'moving-core':
+        node.position.z += gravityTravel(age);
+        node.scale.multiplyScalar(1+0.10*Math.sin(age*10));
+        break;
+      case 'shadow-eye':
+        node.scale.multiplyScalar(Math.max(0.01,clamp((age-0.52)/0.23)));
+        break;
+      case 'closing-jaw':
+        node.position.x -= phase*0.83*Math.exp(-((age-0.56)**2)/0.026);
+        break;
+      case 'return-pulse': {
+        const t=clamp((age-(phase<0?0.37:0.61))/0.34);
+        node.position.multiplyScalar(1-t);
+        node.position.y+=1.48*t+0.64*Math.sin(t*Math.PI);
+        break;
+      }
+      case 'stamp':
+        node.position.y -= 0.95*Math.exp(-((age-0.50)**2)/0.022);
+        break;
+      case 'mask-eye':
+        node.scale.multiplyScalar(0.66+1.35*Math.exp(-((age-phase)**2)/0.023));
+        break;
+      case 'clock-bob':
+        node.position.x+=0.82*Math.sin(age*4.8);
+        node.position.y+=0.24*Math.sin(age*4.8)**2;
+        break;
+      case 'moving-front': {
+        const rails=node.userData.rails, k=Math.min(2.999,age/0.25);
+        const section=rails[Math.floor(k)], t=k%1;
+        node.position.x=section.ax+(section.bx-section.ax)*t;
+        node.position.z=section.az+(section.bz-section.az)*t;
+        node.rotation.y=Math.atan2(section.bx-section.ax,section.bz-section.az);
+        break;
+      }
+      case 'hammer-drop':
+        node.position.y -= 0.85*Math.exp(-((age-phase)**2)/0.015);
+        break;
+      case 'gravity':
+        node.position.z += gravityTravel(age);
+        node.rotation.y += 1.18*age;
+        node.scale.y *= 0.85 + 0.20*Math.cos(age*7);
+        break;
+      case 'shadow':
+        node.visible = age > 0.52;
+        node.scale.y *= 0.24+0.76*clamp((age-0.52)/0.22);
+        break;
+      case 'void':
+        node.scale.x *= 0.62 + 0.38*clamp(age/0.26) + 0.10*Math.sin(age*9);
+        break;
+      case 'blood':
+        node.scale.multiplyScalar(1+0.12*Math.sin(age*12)*Math.exp(-age*0.8));
+        break;
+      case 'arcane':
+      case 'motion':
+        node.scale.z *= 0.52 + 0.48*clamp(age/0.38);
+        break;
+      case 'illusion':
+        node.position.y += 0.19*Math.sin(age*5);
+        node.rotation.y += 0.05*Math.sin(age*6);
+        break;
+      case 'time':
+        node.position.y += 0.06*Math.cos(age*7);
+        node.rotation.z += 0.09*Math.sin(age*7);
+        break;
+      case 'tech':
+        node.scale.y *= 0.4+0.6*clamp(age/0.25)+0.02*Math.sin(age*17);
+        break;
+      case 'force':
+        node.scale.y *= 1-0.18*Math.abs(Math.sin(age*10));
+        break;
       case 'wave-photon':
         node.position.z += (age*0.94 % 1)*7;
         break;

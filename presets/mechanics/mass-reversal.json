@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/counter/mass-reversal",
+  "family": "counter",
+  "name": "Mass Reversal",
+  "element": "gravity",
+  "range": 24,
+  "cost": 12,
+  "cooldown": 2.1,
+  "anticipation": 0.1,
+  "recovery": 0.65,
+  "castAnim": "cast1",
+  "perfect": 0.16,
+  "partial": 0.2,
+  "reduction": 0.5,
+  "damage": 0.78,
+  "detail": "Drive forward momentum into a downward mass slam. The source becomes heavy and the landing shocks nearby enemies.",
+  "counterEffect": "gravity",
+  "practiceHit": {
+    "element": "fire",
+    "damage": 0.8,
+    "tags": [
+      "projectile"
+    ]
+  },
+  "splash": 2,
+  "splashDamage": 0.42
+}

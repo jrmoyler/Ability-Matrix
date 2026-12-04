@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/weave/kinetic-truss",
+  "cast": {
+    "trigger": {
+      "tick": 839,
+      "description": "Three linked anchors acquire dummy:0 at [1.6, 0.0, -2.4]"
+    },
+    "payoff": {
+      "tick": 863,
+      "description": "0.22 force absorbed across three braces and returned to dummy:0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1137,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 1161,
+      "description": "0.22 force absorbed across three braces and returned to dummy:0"
+    }
+  }
+}

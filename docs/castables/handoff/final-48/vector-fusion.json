@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/vector-fusion",
+  "cast": {
+    "trigger": {
+      "tick": 3111,
+      "description": "time imprint in range of Vector Fusion during charge"
+    },
+    "payoff": {
+      "tick": 3130,
+      "description": "Paradox Velocity · swept front hit separate targets while traversing its aimed switchback · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 3342,
+      "description": "time imprint in range of Vector Fusion during charge"
+    },
+    "payoff": {
+      "tick": 3361,
+      "description": "Paradox Velocity · swept front hit separate targets while traversing its aimed switchback · owner caster"
+    }
+  }
+}

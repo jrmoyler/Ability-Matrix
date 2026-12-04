@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/umbra-convergence",
+  "name": "Umbra Convergence",
+  "family": "convergence",
+  "pattern": "shadow",
+  "element": "shadow",
+  "ingredientExample": "illusion",
+  "detail": "Hide the captured imprint behind the left wing. The right wing emerges after a delay and releases the element on contact.",
+  "anticipation": 0.47,
+  "damage": 0.65,
+  "localShapes": [
+    {
+      "kind": "capsule",
+      "ax": -2.4,
+      "az": 1.9,
+      "bx": 0,
+      "bz": 0,
+      "r": 0.96
+    },
+    {
+      "kind": "capsule",
+      "ax": 0,
+      "az": 0,
+      "bx": 2.2,
+      "bz": 2.8,
+      "r": 1.02
+    }
+  ],
+  "beats": [
+    {
+      "time": 0.69,
+      "shape": 1,
+      "action": "emerge",
+      "power": 0.56
+    }
+  ],
+  "life": 2.15,
+  "range": 18,
+  "radius": 3.8,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "maxIngredients": 3,
+  "castAnim": "cast2"
+}

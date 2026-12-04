@@ -1,3 +1,4 @@
+import { WORLD_DOMAINS } from './WorldDomains.js';
 import { WORLDSHAPE_EXPANSION } from './WorldshapeExpansion.js';
 import { counterWave } from './CounterWave.js';
 import { STANCE_VARIANTS } from './stance-presets.js';
@@ -96,7 +97,7 @@ export const COUNTER_VARIANTS = Object.freeze([
   counter('facet-reprisal', 'Facet Reprisal', 'crystal', { detail: 'A perfect return strikes the attacker and restores a layer of shield.', damage: 0.6, shield: 0.15, partial: 0.25, cooldown: 1.8 }),
   ...counterWave(counter)
 ]);
-export const MECHANIC_VARIANTS = Object.freeze(Object.fromEntries([CRYOSTASIS_MESH, ...COUNTER_VARIANTS, ...STANCE_VARIANTS, ...WEAVE_VARIANTS, ...CONVERGENCE_VARIANTS, ...WORLDSHAPE_VARIANTS, ...WORLDSHAPE_EXPANSION].map((p) => [p.uid, p])));
+export const MECHANIC_VARIANTS = Object.freeze(Object.fromEntries([CRYOSTASIS_MESH, ...COUNTER_VARIANTS, ...STANCE_VARIANTS, ...WEAVE_VARIANTS, ...CONVERGENCE_VARIANTS, ...WORLDSHAPE_VARIANTS, ...WORLDSHAPE_EXPANSION, ...WORLD_DOMAINS].map((p) => [p.uid, p])));
 export const PLAYABLE_MECHANICS = Object.freeze([...Object.values(MECHANIC_PRESETS), ...Object.values(MECHANIC_VARIANTS)].map((p) => p.uid));
 export const MECHANIC_BUDGET = Object.freeze({
   maxCommands: 64,

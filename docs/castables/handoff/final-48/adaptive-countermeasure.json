@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/adaptive-countermeasure",
+  "cast": {
+    "trigger": {
+      "tick": 4037,
+      "description": "Adaptive Countermeasure opened its perfect guard on caster at tick 4037."
+    },
+    "payoff": {
+      "tick": 4042,
+      "description": "dummy:0 received 0.63 tech damage; fire-matched interception module deployed on caster."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 4307,
+      "description": "Adaptive Countermeasure opened its perfect guard on caster at tick 4307."
+    },
+    "payoff": {
+      "tick": 4312,
+      "description": "dummy:0 received 0.63 tech damage; fire-matched interception module deployed on caster."
+    }
+  }
+}

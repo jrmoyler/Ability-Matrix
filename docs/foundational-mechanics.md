@@ -12,11 +12,11 @@ Production Bible v1.0** (24 October 2026) was recovered and read: dossiers 277
 short family UIDs are preserved; the Bible's longer family slugs are design labels,
 not replacement identifiers.
 
-This change implements five reusable managers and five representative moves. The
-46 standard additions and the other 110 mechanic moves remain proposed and
-unselectable. The 230 existing castables retain their UIDs, presets, geometry and
-vendored source. New mechanics have a separate control panel and preset namespace;
-they are not falsely added to the existing catalog's ten-per-element count.
+The original foundation introduced the five managers and the five representative
+moves below. The live spellbook now includes all 46 planned standard castables
+and all 115 mechanics. Each mechanic has a portable preset in `presets/mechanics/`.
+The [final 48 mechanic reviews](castables/handoff/final-48/README.md) document
+the trigger and payoff through Cast and manual Arm for the last wave.
 
 ## Play
 

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/false-opening",
+  "cast": {
+    "trigger": {
+      "tick": 2606,
+      "description": "False Opening opened its perfect guard on caster at tick 2606."
+    },
+    "payoff": {
+      "tick": 2611,
+      "description": "dummy:0 received 0.68 illusion damage; defender and attacker exchanged positions."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2876,
+      "description": "False Opening opened its perfect guard on caster at tick 2876."
+    },
+    "payoff": {
+      "tick": 2881,
+      "description": "dummy:0 received 0.68 illusion damage; defender and attacker exchanged positions."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/the-unwritten-form",
+  "family": "stance",
+  "name": "The Unwritten Form",
+  "element": "void",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 1.04,
+  "reduction": 0.36,
+  "finisherRadius": 4.9,
+  "damage": 1.03,
+  "passive": "phase",
+  "detail": "Click to phase a cut through shields. Three phased cuts build instability; the fourth strike vents it and obeys shields."
+}

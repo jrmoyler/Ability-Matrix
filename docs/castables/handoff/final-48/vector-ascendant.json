@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/vector-ascendant",
+  "cast": {
+    "trigger": {
+      "tick": 3145,
+      "description": "Vector Ascendant · vector-rebound · 2 attack input(s)"
+    },
+    "payoff": {
+      "tick": 3195,
+      "description": "Released motion · 2.97 damage · 5 m · 100% bank"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 3458,
+      "description": "Vector Ascendant · vector-rebound · 2 attack input(s)"
+    },
+    "payoff": {
+      "tick": 3492,
+      "description": "Released motion · 2.97 damage · 5 m · 100% bank"
+    }
+  }
+}

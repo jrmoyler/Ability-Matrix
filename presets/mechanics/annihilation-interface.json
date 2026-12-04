@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/convergence/annihilation-interface",
+  "name": "Annihilation Interface",
+  "family": "convergence",
+  "pattern": "void",
+  "element": "void",
+  "ingredientExample": "arcane",
+  "detail": "Close opposing blades across a rune. Their intersection fragments one hostile deployed construct, shortening its remaining life.",
+  "anticipation": 0.57,
+  "damage": 0.64,
+  "localShapes": [
+    {
+      "kind": "capsule",
+      "ax": -2.4,
+      "az": -1.6,
+      "bx": 2.4,
+      "bz": 1.6,
+      "r": 1.05
+    },
+    {
+      "kind": "capsule",
+      "ax": 2.4,
+      "az": -1.6,
+      "bx": -2.4,
+      "bz": 1.6,
+      "r": 1.05
+    },
+    {
+      "kind": "disc",
+      "x": 0,
+      "z": 0,
+      "r": 1.1
+    }
+  ],
+  "beats": [
+    {
+      "time": 0.56,
+      "shape": 2,
+      "action": "breach",
+      "power": 0.68
+    }
+  ],
+  "life": 2.15,
+  "range": 18,
+  "radius": 3.8,
+  "cost": 21,
+  "cooldown": 7,
+  "recovery": 0.55,
+  "maxIngredients": 3,
+  "castAnim": "cast2"
+}

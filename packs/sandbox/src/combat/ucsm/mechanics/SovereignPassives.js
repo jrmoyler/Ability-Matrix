@@ -1,3 +1,4 @@
+import { royalDefense, stepRoyalEcho } from './SovereignActions.js';
 // Each form keeps its small counters on the active stance. Ending the form
 // discards all accumulated progress, including a partly completed cadence.
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
@@ -5,7 +6,8 @@ function storePower(active, amount, preset) {
   active.bank = Math.min(preset.bankCap, active.bank + amount);
 }
 
-export function onSovereignBlock(systems, active, blocked, defender) {
+export function onSovereignBlock(systems, active, blocked, defender, event) {
+  royalDefense(systems, active, event, defender, blocked);
   const preset = systems.preset(active);
   if (preset.passive === 'regrowth' && systems.m.tick >= (active.nextRootTick ?? 0)) {
     const c = { ...active, id: active.id + ':root:' + systems.m.tick, position: [...defender.position] };
@@ -107,6 +109,7 @@ function crossTrails(first, second) {
 
 export function stepSovereignForm(systems, active, owner) {
   const preset = systems.preset(active);
+  if (active.echo) stepRoyalEcho(systems, active);
   if (preset.passive !== 'slipstream') return;
   const last = active.trailPosition ?? owner.position;
   const step = distance(owner.position, last);

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "uid": "mechanics/stance/the-thousand-faced-sovereign",
+  "family": "stance",
+  "name": "The Thousand-Faced Sovereign",
+  "element": "illusion",
+  "range": 18,
+  "cost": 14,
+  "cooldown": 18,
+  "anticipation": 0.5,
+  "recovery": 0.5,
+  "castAnim": "cast3",
+  "life": 15,
+  "drain": 5,
+  "bankCap": 2,
+  "speed": 1.21,
+  "reduction": 0.19,
+  "finisherRadius": 4.6,
+  "damage": 0.93,
+  "passive": "double",
+  "detail": "Click to sidestep behind a double. Your next incoming standard hit in the following 1.4 seconds strikes the false body instead."
+}

@@ -24,7 +24,7 @@ const hit = (m, extra={}) => m.submit({type:'hit',ownerId:'enemy',teamId:'enemy'
 const cast = (m, n=1) => { for(let i=0;i<n;i++) m.submit({type:'cast-start',ownerId:'caster',teamId:'player',abilityUid:'test/standard',element:'arcane'}); };
 
 test('authored forms are selectable and restore movement on finish, interruption and death', () => {
-  assert.equal(STANCE_VARIANTS.length,12);
+  assert.equal(STANCE_VARIANTS.length,22);
   for(const p of STANCE_VARIANTS) {
     assert.ok(IMPLEMENTED_MECHANICS.some((entry) => entry.uid===p.uid && entry.selectable));
     const {m,s}=setup(p);

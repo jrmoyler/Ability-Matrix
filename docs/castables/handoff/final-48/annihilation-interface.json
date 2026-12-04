@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/annihilation-interface",
+  "cast": {
+    "trigger": {
+      "tick": 217,
+      "description": "arcane imprint in range of Annihilation Interface during charge"
+    },
+    "payoff": {
+      "tick": 242,
+      "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 42 ticks · owner caster"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 448,
+      "description": "arcane imprint in range of Annihilation Interface during charge"
+    },
+    "payoff": {
+      "tick": 473,
+      "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 57 ticks · owner caster"
+    }
+  }
+}

@@ -161,7 +161,7 @@ export function buildStanceEditor(gui, Editor, c = STANCE_LOOK) {
 const TAU = Math.PI * 2;
 const ELEMENTS = ['fire', 'frost', 'storm', 'water', 'earth', 'force', ...Object.keys(SOVEREIGN_ART)];
 const ELEMENT_MATERIAL = { ...Object.fromEntries(Object.keys(SOVEREIGN_ART).map(el => [el, 'stance:'+el])), fire: 'stanceFire', frost: 'stanceFrost', storm: 'stanceStorm', water: 'stanceWater', earth: 'stanceEarth', force: 'stanceForce' };
-const ELEMENT_FORM = { crystal:'stanceCrystal', wind:'stanceNacrePlate', sound:'stanceSpike', nature:'stanceBasaltPlate', poison:'stanceNacrePlate', light:'stanceSpike', holy:'stanceNacrePlate', fire: 'stanceFlameSheet', frost: 'stanceCrystal', storm: 'stanceBolt', water: 'stanceWaterSheet', earth: 'stanceRock', force: 'shield' };
+const ELEMENT_FORM = { ...Object.fromEntries(Object.entries(SOVEREIGN_ART).map(([el, spec]) => [el, spec.accent])), crystal:'stanceCrystal', wind:'stanceNacrePlate', sound:'stanceSpike', nature:'stanceBasaltPlate', poison:'stanceNacrePlate', light:'stanceSpike', holy:'stanceNacrePlate', fire: 'stanceFlameSheet', frost: 'stanceCrystal', storm: 'stanceBolt', water: 'stanceWaterSheet', earth: 'stanceRock', force: 'shield' };
 const ELEMENT_GROUND = {
   ...Object.fromEntries(Object.entries(SOVEREIGN_ART).map(([el,spec]) => [el, GROUND_PATTERN[spec.ground]])),
   fire: GROUND_PATTERN.SCORCH,

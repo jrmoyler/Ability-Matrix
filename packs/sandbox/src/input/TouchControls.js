@@ -109,7 +109,7 @@ export class TouchControls {
 
   async _castAt(clientX, clientY) {
     const mechanics = this.app.combat?.mechanics;
-    if (this.app.combat?.enabled && mechanics?.selected) {
+    if (this.app.combat?.enabled && (mechanics?.selected || mechanics?.royalHeld?.())) {
       mechanics.castAt(clientX, clientY);
       return;
     }

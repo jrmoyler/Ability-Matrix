@@ -1,3 +1,4 @@
+import { FINAL_WEAVES } from './WeaveFinal.js';
 // Production Bible dossiers 284–291. All distances are in metres, timings in seconds.
 export const WEAVE_WAVE = Object.freeze([
   [
@@ -63,7 +64,8 @@ export const WEAVE_WAVE = Object.freeze([
     'shadow-step',
     'Step onto your shadow lane to slip unseen to the farther anchor. Leave the lane before entering again.',
     { width: 0.58, damage: 0 }
-  ]
+  ],
+  ...FINAL_WEAVES
 ]);
 
 export const WAVE_STYLE = Object.freeze(

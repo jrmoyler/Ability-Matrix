@@ -1,3 +1,4 @@
+import { CIRCUIT_PROFILES, buildCircuitSculpture } from './WeaveFinalArt.js';
 import { buildWorldroot, carveEnamel } from './WeaveCarving.js';
 import { ExtrudeGeometry, Group, MeshStandardMaterial, Shape } from 'three';
 import { WEAVE_LOOK } from './WeaveLook.js';
@@ -5,6 +6,7 @@ import { WAVE_STYLE } from './weave-wave.js';
 
 const TAU = Math.PI * 2;
 const contours = {
+  ...CIRCUIT_PROFILES,
   sound: [
     [-0.13, 0],
     [-0.18, 0.56],
@@ -206,6 +208,7 @@ export function buildNetworkSculpture(v, g, uid) {
   const frame = new Group();
   frame.rotation.y = 0.37;
   g.add(frame);
+  if (buildCircuitSculpture(style, {v, frame, plate, gem, hoop, key, rail})) return true;
   if (style === 'sound') {
     // Two staggered tuning forks with a freely suspended mallet between the tines.
     plate(frame, -0.13, 0.15, 0, 1, 1.12, 1.3);

@@ -97,7 +97,7 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
         while (m.tick <= window.expiresTick) m.advance();
       } else {
         m.submit({ type: 'hit', ownerId: 'foe', teamId: 'enemy', abilityUid: 'practice/strike', element: preset.antidote ? 'poison' : 'fire',
-          position: [6, 3, 7], targetIds: ['caster'], damage: 0.4 });
+          position: [6, 3, 7], targetIds: ['caster'], damage: 0.4, ...preset.practiceHit });
         m.advance();
       }
       const phase = outcome === 'perfect' ? 'reversal' : outcome;
@@ -109,13 +109,17 @@ for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
       if (outcome === 'perfect') {
         let projectile;
         item.g.traverse(n => { if (n.userData.counterProjectile) projectile = n; });
-        assert.deepEqual(projectile.position.toArray(), [-4, -2 + 1.15, -3]);
+        // Spatial counters can relocate either party at the guard contact.
+        const [x,y,z] = m.entities.get('caster').position;
+        const [ex,ey,ez] = m.entities.get('foe').position;
+        assert.deepEqual(item.g.position.toArray(), [ex,ey,ez]);
+        assert.deepEqual(projectile.position.toArray(), [x-ex, y-ey+1.15, z-ez]);
         m.advance();
         v.update();
         assert.equal(projectile.visible, false);
         assert.equal(item.g.getObjectByName('counter-impact').visible, true);
         const hit = m.effects.find(e => e.kind === 'damage' && e.targetId === 'foe');
-        assert.deepEqual(hit.from, [2, 4]);
+        assert.deepEqual(hit.from, [x, z]);
       } else {
         assert.deepEqual(item.g.position.toArray(), [2, 1, 4]);
         assert.equal(item.g.children.length, outcome === 'partial' ? 2 : 3);

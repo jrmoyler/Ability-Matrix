@@ -17,7 +17,7 @@ const setup = (behavior) => {
  return {m,s,p,place};
 };
 test('all weave variants are selectable and unique', () => {
- assert.equal(WEAVE_VARIANTS.length,13);
+ assert.equal(WEAVE_VARIANTS.length,21);
  for (const p of WEAVE_VARIANTS) assert.ok(IMPLEMENTED_MECHANICS.some(x => x.uid === p.uid && x.selectable));
 });
 test('weave hints describe each variant and the player-only draft effect', () => {

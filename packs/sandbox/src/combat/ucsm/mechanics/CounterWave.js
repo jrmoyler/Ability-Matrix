@@ -1,3 +1,4 @@
+import { finalCounters, finalReturnDamage } from './CounterFinale.js';
 export function counterWave(counter) {
   return [
     counter('vacuum-riposte', 'Vacuum Riposte', 'wind', {
@@ -49,13 +50,16 @@ export function counterWave(counter) {
       store: 0.7,
       rangedThreshold: 3,
       cooldown: 2.1
-    })
+    }),
+    ...finalCounters(counter)
   ];
 }
 
 const distance = (a, b) => Math.hypot(a.position[0] - b.position[0], a.position[2] - b.position[2]);
 
 export function eligibleThreat(p, defender, source, hit) {
+  if (p.counterEffect === 'motion') return hit.tags.includes('rush') || hit.tags.includes('melee') || hit.element === 'motion';
+  if (p.counterEffect === 'arcane') return !hit.tags.includes('melee');
   if (p.meleeReach) return !hit.tags.includes('projectile') && distance(defender, source) <= p.meleeReach;
   if (p.antidote) return hit.element === 'poison';
   if (p.store)
@@ -77,7 +81,7 @@ export function counterDamage(p, target, event) {
   if (p.store) return p.damage + Math.min(1.2, (event.damageByTarget?.[target.id] ?? event.damage ?? 0) * p.store);
   if (p.antidote)
     return p.damage + p.antidote * Math.min(3, event.intensityByTarget?.[target.id] ?? event.intensity);
-  return p.damage;
+  return finalReturnDamage(p, target, event);
 }
 
 export function rewardCounter(p, defender, source, systems) {

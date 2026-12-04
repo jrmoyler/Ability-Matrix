@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/eternal-second",
+  "cast": {
+    "trigger": {
+      "tick": 814,
+      "description": "Eternal Second · record-strike · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 876,
+      "description": "Released time · 2.94 damage · 4.8 m · 100% bank · 2 recorded strikes replayed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1118,
+      "description": "Eternal Second · record-strike · 1 attack input(s)"
+    },
+    "payoff": {
+      "tick": 1173,
+      "description": "Released time · 2.21 damage · 4.8 m · 64% bank · 2 recorded strikes replayed"
+    }
+  }
+}

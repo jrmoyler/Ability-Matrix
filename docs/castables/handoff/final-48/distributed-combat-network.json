@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/weave/distributed-combat-network",
+  "cast": {
+    "trigger": {
+      "tick": 262,
+      "description": "Three linked anchors acquire dummy:0 at [0.6, 0.0, -2.5]"
+    },
+    "payoff": {
+      "tick": 283,
+      "description": "3 linked transmitters focused dummy:0 for 1.35"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 556,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 577,
+      "description": "3 linked transmitters focused dummy:0 for 1.35"
+    }
+  }
+}

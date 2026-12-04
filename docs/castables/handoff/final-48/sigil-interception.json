@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/sigil-interception",
+  "cast": {
+    "trigger": {
+      "tick": 2125,
+      "description": "Sigil Interception opened its perfect guard on caster at tick 2125."
+    },
+    "payoff": {
+      "tick": 2130,
+      "description": "dummy:0 received 0.54 storm damage; matched storm return for 0.54 damage."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2395,
+      "description": "Sigil Interception opened its perfect guard on caster at tick 2395."
+    },
+    "payoff": {
+      "tick": 2400,
+      "description": "dummy:0 received 0.54 storm damage; matched storm return for 0.54 damage."
+    }
+  }
+}

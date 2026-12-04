@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/weave/nullspace-topology",
+  "cast": {
+    "trigger": {
+      "tick": 276,
+      "description": "Three linked anchors acquire dummy:0 at [1.6, 0.0, -2.4]"
+    },
+    "payoff": {
+      "tick": 292,
+      "description": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 562,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 578,
+      "description": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented"
+    }
+  }
+}

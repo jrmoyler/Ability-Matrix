@@ -18,6 +18,7 @@ import {
   Vector3,
   Euler,
 } from 'three';
+import { DOMAIN_PALETTES, sculptDomain, domainLines, addDomainDeck } from './WorldDomainArt.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const TAU = 2 * Math.PI;
@@ -29,6 +30,7 @@ export const FIELD_PALETTES = {
   'solar-meridian': ['#ffffd8', '#ffce69', '#d18431', '#523124'],
   'consecrated-ground': ['#ffffff', '#dfdbc0', '#759ea7', '#31474c'],
   'celestial-fracture': ['#e8f0ff', '#c6a0ff', '#6264ad', '#211f49'],
+  ...DOMAIN_PALETTES,
 };
 
 const rock = '#454155',
@@ -104,7 +106,9 @@ function sculpture(style, variation) {
     add(g, c);
   }
 
-  if (style === 'jetstream-province') {
+  if (DOMAIN_PALETTES[style]) {
+    sculptDomain(style, variation, {add,pipe,lathe,hoop,blade});
+  } else if (style === 'jetstream-province') {
     lathe(
       [
         [0.64, 0],
@@ -668,6 +672,11 @@ export function buildExpandedTerrain(v, g, data, spec, ridges) {
       }
     }
   }
+  if (spec.domain) addDomainDeck(v,g,data,spec,accent);
+  if (spec.apparitions) {
+    const [dx,,dz] = data.direction;
+    ridges = spec.apparitions.map(([side,fore,r]) => [dz*side+dx*fore,-dx*side+dz*fore,r]);
+  }
   ridges.forEach(([x, z, r], i) => {
     const key = 'expedition:' + spec.style + ':' + i;
     if (!v.geo[key]) {
@@ -739,6 +748,7 @@ export function buildExpandedTerrain(v, g, data, spec, ridges) {
 }
 
 export function fieldLines(slug, ribbon) {
+  if (domainLines(slug,ribbon)) return true;
   // Wind corridors, interference wavefronts, tributary roots, mycelial
   // spokes, dial graduations, quatrefoil paving and a jagged sky-fault.
   const sample = (count, fn) => Array.from({ length: count }, (_, i) => fn(i / (count - 1)));

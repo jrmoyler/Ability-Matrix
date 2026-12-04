@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/newtonian-judgment",
+  "cast": {
+    "trigger": {
+      "tick": 4518,
+      "description": "Newtonian Judgment opened its perfect guard on caster at tick 4518."
+    },
+    "payoff": {
+      "tick": 4523,
+      "description": "dummy:0 received 0.8 force damage; 1.44 m of opposing impulse."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 4788,
+      "description": "Newtonian Judgment opened its perfect guard on caster at tick 4788."
+    },
+    "payoff": {
+      "tick": 4793,
+      "description": "dummy:0 received 0.8 force damage; 1.44 m of opposing impulse."
+    }
+  }
+}

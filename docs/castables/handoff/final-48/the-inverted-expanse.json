@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/worldshape/the-inverted-expanse",
+  "cast": {
+    "trigger": {
+      "tick": 216,
+      "description": "The Inverted Expanse terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 257,
+      "description": "dummy:0 displaced 1.25 m by gravity"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 492,
+      "description": "The Inverted Expanse terrain plan locked · 2 solid placements"
+    },
+    "payoff": {
+      "tick": 533,
+      "description": "dummy:0 displaced 1.25 m by gravity"
+    }
+  }
+}
