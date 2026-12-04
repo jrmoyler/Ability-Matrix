@@ -308,6 +308,7 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
     </div>
     <div class="viewbar">
       <span class="count" id="count"></span>
+      <label><input type="checkbox" id="selectOnly"> Select without casting</label>
       <div class="chips">
         <button class="chip" id="groupElement" aria-pressed="true">By element</button>
         <button class="chip quiet" id="groupPack" aria-pressed="false">By pack</button>
@@ -496,7 +497,7 @@ window.addEventListener('message', (e) => {
 function markTried(a) { tried.add(a.uid); store.set('tried', [...tried]); document.querySelectorAll(`[data-uid="${CSS.escape(a.uid)}"] .dot`).forEach((n) => n.classList.add('done')); updateTally(); }
 
 /* ---------- selection ---------- */
-function select(a, { cast = false, scroll = false } = {}) {
+function select(a, { cast = false, scroll = false, browse = false } = {}) {
   current = a;
   $('presetHelp').textContent = 'The live settings for this ability, including anything you changed in the VFX editor.';
   document.documentElement.style.setProperty('--a', a.accent || 'var(--accent)');
@@ -539,7 +540,7 @@ function select(a, { cast = false, scroll = false } = {}) {
 
   const first = !livePack;
   boot(first && (a.kind === 'ability' || a.kind === 'summon') ? `&ability=${encodeURIComponent(a.uid)}${cast ? '&cast=1' : ''}` : '');
-  if (!first || (a.kind !== 'ability' && a.kind !== 'summon')) {
+  if (!browse && (!first || (a.kind !== 'ability' && a.kind !== 'summon'))) {
     if (a.kind === 'mechanic') send(cast ? { matrix: 'castMechanic', uid: a.uid } : { matrix: 'selectMechanic', uid: a.uid });
     else if (a.kind === 'ability' || a.kind === 'summon') send(cast ? { matrix: 'cast', uid: a.uid } : { matrix: 'select', uid: a.uid });
     else if (cast) castCurrent();
@@ -693,7 +694,8 @@ function render() {
   }
   list.querySelectorAll('[data-uid]').forEach((n) => n.addEventListener('click', () => {
     const a = catalog.abilities.find((x) => x.uid === n.dataset.uid);
-    select(a, { cast: castable(a) || a.kind === 'move' || a.kind === 'mechanic' });
+    const browse = $('selectOnly').checked;
+    select(a, { browse, cast: !browse && (castable(a) || a.kind === 'move' || a.kind === 'mechanic') });
   }));
   if (current) document.querySelectorAll(`[data-uid="${CSS.escape(current.uid)}"]`).forEach((n) => n.classList.add('sel'));
 }

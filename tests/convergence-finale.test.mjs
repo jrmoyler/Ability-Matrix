@@ -224,3 +224,27 @@ test('gallery Cast stages and retires a complete rehearsal in an empty arena for
     );
   }
 });
+
+for (const [element, action, at] of [['blood','draw',0.35],['force','push',0.33]]) {
+  test('a perfect reversal prevents the ' + action + ' contact effect', () => {
+    const { s, m, run, responses } = encounter(element);
+    m.setPosition('left', -14, 0, 0);
+    m.setPosition('right', 14, 0, 0);
+    run(at - 1 / m.budget.tickRate);
+    const defender = m.entities.get('center');
+    const before = [...defender.position];
+    const paid = m.entities.get('caster').health;
+    s.counter.activate({ id:'block', family:'counter', ownerId:'center', position:before, direction:[0,0,-1] });
+    run(0.12);
+    const contact = responses().find(e => e.tags.includes(action));
+    assert.ok(contact);
+    assert.deepEqual(contact.targetIds, []);
+    assert.deepEqual(defender.position, before);
+    const afterCounter = m.entities.get('caster').health;
+    assert.ok(afterCounter < paid);
+    if (action === 'draw') {
+      run(0.9);
+      assert.equal(m.entities.get('caster').health, afterCounter);
+    }
+  });
+}

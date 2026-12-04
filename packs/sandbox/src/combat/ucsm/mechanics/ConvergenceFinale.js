@@ -223,6 +223,7 @@ export function stepFinale(s, cast, age) {
   const { command, preset, shapes, ingredient } = cast;
   if (preset.element === 'motion') return sampleTrajectory(s, cast, age);
   const stage = preset.beats[cast.next];
+  if (!stage) return false;
   if (age < s.t(stage.time)) return true;
   const shape = { ...shapes[stage.shape] };
   if (preset.element === 'gravity') {
@@ -282,16 +283,21 @@ export function stepFinale(s, cast, age) {
         tags: [signature?.name ?? stage.action]
       });
     }
-    if (
-      targetIds.length &&
-      s.emit(c, { ...base, type: 'hit', targetIds, damage, element, tags: [stage.action] })
-    ) {
-      if (stage.action === 'draw') cast.drewBlood = true;
-      if (stage.action === 'push') redirect(s, c, targetIds, stage.power * 1.8);
-    }
+    if (targetIds.length) s.emit(c, { ...base, type: 'hit', targetIds, damage, element, tags: [stage.action] });
   }
   cast.next++;
-  return cast.next < preset.beats.length;
+  // Keep the last push's direction available through event ingestion this tick.
+  return cast.next < preset.beats.length || stage.action === 'push';
+}
+
+/** Perfect counter filtering and damage resolution precede contact-only effects. */
+export function commitFinaleContact(s, event) {
+  if (event.type !== 'hit' || event.mechanic !== 'convergence' || event.depth !== 1 || !event.targetIds.length) return;
+  const cast = s.convergence.responses.get(event.ownerId);
+  if (!cast || cast.command.id !== event.castId) return;
+  if (cast.preset.element === 'blood' && event.tags.includes('draw')) cast.drewBlood = true;
+  if (cast.preset.element === 'force' && event.tags.includes('push'))
+    redirect(s, cast.command, event.targetIds.filter(id => s.alive(id)), event.damage * 1.8);
 }
 
 /** A hostile contact with a deployed relay interrupts its bound payload. */

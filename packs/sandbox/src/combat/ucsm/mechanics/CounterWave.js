@@ -156,3 +156,12 @@ export function alliedWindow(systems, windows, target) {
       return w;
   }
 }
+
+// Use the selected guard's authored threat in both practice controls. Keep
+// ordinary drill projectiles at their existing strength and cadence.
+export function counterPracticeHit(preset, drill = false) {
+  if (preset?.practiceHit) return preset.practiceHit;
+  const damage = drill ? 0.3 : 0.4;
+  const tag = preset?.meleeReach ? 'melee' : (drill || preset?.store) ? 'projectile' : 'pulse';
+  return { element: preset?.antidote ? 'poison' : 'fire', damage, tags: [tag] };
+}

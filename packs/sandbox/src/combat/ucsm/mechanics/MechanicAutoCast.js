@@ -1,3 +1,4 @@
+import { counterPracticeHit } from './CounterWave.js';
 import { stageConvergencePractice } from './ConvergencePractice.js';
 import { hasRoyalAction } from './SovereignActions.js';
 import { stageCircuitPractice, advanceClockRider } from './WeaveFinal.js';
@@ -32,8 +33,6 @@ import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from './presets.js';
 
 const ATTACKER = 'practice-attacker';
 
-/** The kind of attack each counter answers (default: a pulse). */
-const COUNTER_THREAT = { 'vacuum-riposte': 'melee', 'stellar-return': 'projectile' };
 /** The element a stance's practice blows carry (default: fire). */
 const STANCE_BLOW = { 'antivenom-paradox': 'poison', 'the-elderwild-avatar': 'nature' };
 
@@ -80,12 +79,11 @@ export class MechanicAutoCast {
     if (!this.host.adapter.enabled) this.host.adapter.enabled = true;
     app.activeAim?.cancel?.();
 
-    // A held stance of another kind, or a half-built weave, would refuse or
-    // join this one: start every mechanic from clean.
-    this.host.clear();
+    // A new recipe supersedes its own staged drill. Encounter-owned regions,
+    // imprints, guards and links keep their ordinary lifetime.
+    this.cancel();
     const session = (this._session = Symbol(uid));
     const live = () => this._session === session;
-    this._refresh();
     this.host.selected = null;
     this.host.selectedUid = null;
     await this._frames(2);
@@ -166,7 +164,9 @@ export class MechanicAutoCast {
   }
 
   async _convergence(family, uid, preset, live) {
-    const at = this.ahead(1, -3);
+    // The sacred arch also shields its caster. Put its ordinary rehearsal
+    // within the 2.8 m shelter when no other ally is present.
+    const at = preset.element === 'holy' ? this.ahead(0, -1.8) : this.ahead(1, -3);
     const ingredient = preset.ingredientExample ?? 'water';
     // The imprint a previous cast of the right element would have left there.
     this.systems.m.submit({
@@ -198,11 +198,10 @@ export class MechanicAutoCast {
     // Strike as the guard opens, the moment it was made for.
     for (let i = 0; i < 60 && live() && !manager.counterWindows?.has('caster'); i++) await this._frames(1);
     if (!live()) return { ok: false, reason: 'superseded' };
-    const slug = fullUid.split('/').at(-1);
     if (!manager.counterWindows?.has('caster')) return { ok: false, reason: 'guard did not open' };
     const preset = this.presetOf(fullUid);
     const attacker = this._attacker({ maxDistance: preset.meleeReach ?? 9 });
-    const practiceHit = preset.practiceHit ?? { element: preset.antidote ? 'poison' : 'fire', damage: 0.4, tags: [COUNTER_THREAT[slug] ?? 'pulse'] };
+    const practiceHit = counterPracticeHit(preset);
     this.host.prepareCounterThreat(preset, manager.entities.get(attacker), manager.entities.get('caster'), issued.id);
     this.systems.m.submit({
       type: 'hit',
@@ -236,7 +235,7 @@ export class MechanicAutoCast {
     // Bank the form: three blows it can absorb.
     const preset = s.preset(held);
     const interactive = hasRoyalAction(preset);
-    const maxDistance = interactive ? preset.finisherRadius - .4 : 9;
+    const maxDistance = preset.finisherRadius - .4;
     let attacker = this._attacker({ maxDistance });
     const slug = fullUid.split('/').at(-1);
     const m = s.m;
@@ -260,14 +259,16 @@ export class MechanicAutoCast {
       if (!live()) return { ok:false,reason:'superseded' };
     }
     if (interactive) attacker = this._attacker({ maxDistance });
-    if (caster) caster.shields = Math.max(caster.shields ?? 0, 50);
     for (let i = 0; i < 3 && live(); i++) {
+      // Practice blows can demonstrate mitigation without lending armor to
+      // the next encounter or exhausting a low-health player's last vitality.
+      const safeBlow = Math.max(0, caster.health - 0.05) / (3 - i);
       m.submit({
         type: 'hit',
         ownerId: attacker,
         teamId: 'targets',
         targetIds: ['caster'],
-        damage: preset ? Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02) : 0.4,
+        damage: Math.min(safeBlow, preset.bankCap / preset.reduction / 3 + 0.02),
         abilityUid: 'sandbox/strike',
         element: STANCE_BLOW[slug] ?? 'fire',
         tags: ['pulse'],
@@ -275,19 +276,14 @@ export class MechanicAutoCast {
       });
       await this._seconds(0.12);
     }
-    // Let the bank fill, then release the finisher.
-    for (let i = 0; i < 120 && live(); i++) {
-      const now = s.stance.active.get('caster');
-      if (!now || now.bank >= preset.bankCap - 0.001) break;
-      await this._frames(1);
-    }
+    // The three practice hits have settled; a low-health actor may bank less.
     if (!live()) return { ok: false, reason: 'superseded' };
     await this._seconds(0.35);
     if (!live()) return { ok: false, reason: 'superseded' };
     const current = s.stance.active.get('caster');
     let finished = { ok: false, reason: 'stance ended before release' };
     if (current?.uid === held.uid) {
-      this._refresh();
+      this._attacker({ maxDistance });
       const command = this.host.cast(family, null, [0, 0, 1], 'finish', current.uid);
       finished = command?.ok ? await this._settle(command.id, 'finisher refused') : command ?? finished;
     }
@@ -318,23 +314,21 @@ export class MechanicAutoCast {
    * sandbox casts on demand, and the practice blows that stage a counter or a
    * stance must never leave the caster too hurt (or dead) to cast the next one.
    */
-  _refresh() {
+  _refresh(family) {
     const s = this.systems;
     const body = s.m.entities.get('caster');
     if (body) {
       if (!body.alive) s.m.setAlive('caster', true);
-      body.pendingKill = false;
-      body.health = body.maxHealth;
     }
     const actor = s.actor('caster');
     actor.energy = s.b.energy;
-    actor.cooldowns = {};
+    delete actor.cooldowns[family];
     actor.recoveryUntil = 0;
   }
 
   /** Issue a command toward `position` (the body turns onto it). */
   _issue(family, uid, position) {
-    this._refresh();
+    this._refresh(family);
     const c = this.app.character.position;
     const dx = position[0] - c.x;
     const dz = position[2] - c.z;

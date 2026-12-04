@@ -52,3 +52,27 @@ test('concurrent owners share the actor budget before the first tick', () => {
   assert.equal(systems.results.length, 0);
   assert.equal(systems.command({ family: 'worldshape', ownerId: 'partner' }).ok, true);
 });
+
+test('a one-click counter preserves unrelated live terrain and cooldowns', async () => {
+  const { MechanicAutoCast } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
+  const { Vector3 } = await import('three');
+  const h = host(), s = h.systems, m = s.m;
+  h.app.character = { position: new Vector3(), facing: 0 };
+  h.app.combat = { manager: m, mechanics: h };
+  h.clear = () => s.reset();
+  h.cast = (family, position, direction, action, uid) => s.command({family,position,direction,action,uid});
+  h.prepareCounterThreat = () => {};
+  const auto = new MechanicAutoCast(h);
+  auto.ahead = (x,z) => [x,0,z];
+  auto._frames = async count => { for (let i=0;i<count;i++) m.advance(); };
+  auto._seconds = t => auto._frames(s.t(t));
+  const terrain = s.command({family:'worldshape',position:[2,0,-3]});
+  await auto._frames(s.t(1));
+  assert.ok(s.results.find(r=>r.id===terrain.id)?.ok);
+  const region = [...s.worldshape.regions.keys()][0];
+  const cooldown = s.actor('caster').cooldowns.worldshape;
+  m.upsertEntity({id:'opponent',teamId:'targets',position:[0,0,-2],health:10});
+  assert.ok((await auto.cast(MECHANIC_PRESETS.counter.uid)).ok);
+  assert.ok(s.worldshape.regions.has(region));
+  assert.equal(s.actor('caster').cooldowns.worldshape,cooldown);
+});

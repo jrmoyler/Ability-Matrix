@@ -1,4 +1,4 @@
-import { prepareFinale, breakConvergenceRelay, isDeployedConstruct } from './ConvergenceFinale.js';
+import { prepareFinale, commitFinaleContact, breakConvergenceRelay, isDeployedConstruct } from './ConvergenceFinale.js';
 import { royalFinish } from './SovereignActions.js';
 import { applyAdaptiveModule, advanceHeartbeats, finalReward } from './CounterFinale.js';
 import { prepareFinalWeaveHit, finishFinalWeaveHit } from './WeaveFinal.js';
@@ -894,6 +894,7 @@ export class MechanicSystems {
     }
   }
   afterEvent(e) {
+    commitFinaleContact(this, e);
     finishFinalWeaveHit(this, e);
     if (e.abilityUid === 'mechanics/stance/eternal-second' && e.tags.includes('bounded-replay') && e.targetIds.length) {
       this.cue('reversal', { family:'stance', uid:e.abilityUid, ownerId:e.ownerId, id:e.castId,

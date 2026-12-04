@@ -1,3 +1,4 @@
+import { counterPracticeHit } from './CounterWave.js';
 import { royalStrike, hasRoyalAction } from './SovereignActions.js';
 import { prepareCounterPractice } from './CounterFinale.js';
 import { circuitAim } from './WeaveFinal.js';
@@ -259,13 +260,10 @@ export class MechanicHost {
           ownerId: t.ownerId,
           teamId: 'targets',
           abilityUid: 'practice/telegraphed-strike',
-          element: 'fire',
           targetIds: ['caster'],
           position: t.position,
           shape,
-          damage: 0.3,
-          tags: ['projectile'],
-          ...preset?.practiceHit
+          ...counterPracticeHit(preset, true)
         });
       }
       return false;

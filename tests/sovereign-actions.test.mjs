@@ -243,6 +243,8 @@ test('one-click finishes each form after its normal target falls or moves out of
     );
     assert.ok(impact?.targetIds.length, p.name);
     assert.equal(s.stance.active.size, 0);
+    // A practice blow cannot grant armor that absorbs subsequent real combat.
+    assert.ok(owner.shields <= 0.6, p.name + ' retained practice armor: ' + owner.shields);
     if (m.entities.has('practice-attacker')) assert.equal(m.entities.get('practice-attacker').alive, false);
   }
 });

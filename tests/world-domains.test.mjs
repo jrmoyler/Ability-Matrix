@@ -167,6 +167,19 @@ test('spell impacts entering a leyline travel to its other arm exactly once per 
   assert.equal(safe.health, 8);
 });
 
+test('interleaved standard casts conduct once each across launch and delayed impact', () => {
+  const { m, p, actor } = field('arcane');
+  actor('foe', 0, 1);
+  for (const [type, castId] of [['cast-start', 'first'], ['cast-start', 'second'], ['terrain-impact', 'first']]) {
+    m.submit({ type, castId, ownerId: 'caster', teamId: 'players', abilityUid: 'practice/charge',
+      element: 'crystal', position: [0, 0, 1], shape: { kind: 'disc', x: 0, z: 1, r: 1 } });
+    m.advance();
+    m.advance();
+  }
+  const hits = m.recentEvents.filter(e => e.abilityUid === p.uid && e.tags.includes('conducted-spell'));
+  assert.equal(hits.length, 2, 'delayed impact must not conduct the first cast twice');
+});
+
 test('phantom gates can be crossed and deception alternates opposite halves', () => {
   const { s, p, actor, pulse } = field('illusion');
   const a = actor('left', -2.4, 0),

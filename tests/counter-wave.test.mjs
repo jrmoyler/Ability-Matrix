@@ -111,3 +111,18 @@ test('stellar return clamps compressed energy and declines close melee', () => {
   assert.equal(entity('caster').health, 19);
   assert.equal(entity('foe').health, 18.3);
 });
+
+test('both player practice controls supply a reversible hit for every counter', async () => {
+  const { counterPracticeHit } = await import('../packs/sandbox/src/combat/ucsm/mechanics/CounterWave.js');
+  const { MECHANIC_PRESETS, COUNTER_VARIANTS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  for (const preset of [MECHANIC_PRESETS.counter, ...COUNTER_VARIANTS]) {
+    for (const drill of [true, false]) {
+      const { m, s, hit, entity } = arena(preset.uid.split('/').at(-1));
+      hit(counterPracticeHit(preset, drill));
+      m.advance();
+      assert.equal(s.counter.windows.size, 0, preset.name);
+      assert.equal(entity('caster').health, 20, preset.name);
+      assert.ok(entity('foe').health < 20, preset.name);
+    }
+  }
+});
