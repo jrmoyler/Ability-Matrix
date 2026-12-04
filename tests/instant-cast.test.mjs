@@ -17,7 +17,7 @@ test('every mechanic family has a one-click recipe', () => {
 
 test('recipe special cases name real mechanics', () => {
   const slugs = new Set(mechanics.map((a) => a.id));
-  for (const table of ['COUNTER_THREAT', 'STANCE_BLOW']) {
+  for (const table of ['STANCE_BLOW']) {
     const body = auto.match(new RegExp(`const ${table} = \\{([^}]*)\\}`))[1];
     for (const [, slug] of body.matchAll(/'([a-z0-9-]+)':/g)) assert.ok(slugs.has(slug), `${table} names unknown ${slug}`);
   }

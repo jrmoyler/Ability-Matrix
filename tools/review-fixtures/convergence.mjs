@@ -1,7 +1,7 @@
 // Stage normal arena dummies and a real element imprint. Move the secondary
 // targets into the aimed footprint before impact, then observe committed UCSM
 // state and rendered geometry without modifying the resolving cast.
-export function stage({ app, h, m, p, mode, state, items }) {
+export function stage({ app, h, m, p, mode, state, items }, seedIngredient = true) {
   const first = !state.convergenceStaged;
   if (first) {
     state.convergenceStaged = true;
@@ -23,7 +23,7 @@ export function stage({ app, h, m, p, mode, state, items }) {
       }
     }
     slots[0].dummy.place(at[0] + 0.18, at[2], 0);
-    if (mode === 'arm')
+    if (mode === 'arm' && seedIngredient)
       m.submit({
         eventId: 'review:seed:' + p.uid + ':' + m.tick,
         type: 'terrain-impact',

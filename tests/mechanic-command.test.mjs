@@ -76,3 +76,18 @@ test('a one-click counter preserves unrelated live terrain and cooldowns', async
   assert.ok(s.worldshape.regions.has(region));
   assert.equal(s.actor('caster').cooldowns.worldshape,cooldown);
 });
+
+test('duel Cast leaves death, energy, recovery and cooldown under combat control', async () => {
+  const { MechanicAutoCast } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
+  const h = host(), actor = h.systems.actor('caster');
+  h.app.duel = { mode: 'duel' };
+  actor.energy = 2;
+  actor.cooldowns.counter = 73;
+  actor.recoveryUntil = 52;
+  h.systems.m.setAlive('caster',false);
+  new MechanicAutoCast(h)._refresh('counter');
+  assert.equal(actor.energy,2);
+  assert.equal(actor.cooldowns.counter,73);
+  assert.equal(actor.recoveryUntil,52);
+  assert.equal(h.systems.m.entities.get('caster').alive,false);
+});

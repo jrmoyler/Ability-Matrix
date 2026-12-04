@@ -310,11 +310,12 @@ export class MechanicAutoCast {
   }
 
   /**
-   * Full energy, no cooldown, no recovery, and standing at full health: the
+   * The free sandbox refills energy and clears the selected family cooldown. The
    * sandbox casts on demand, and the practice blows that stage a counter or a
    * stance must never leave the caster too hurt (or dead) to cast the next one.
    */
   _refresh(family) {
+    if (this.app.duel?.mode === 'duel') return;
     const s = this.systems;
     const body = s.m.entities.get('caster');
     if (body) {

@@ -1,6 +1,6 @@
 // Deterministic replay of normal sandbox frames. The game clock and render
 // cadence are separated so the browser can save the precise contact frame.
-export function installArena(app) {
+export function installArena(app, live = false) {
   const h = app.combat.mechanics,
     s = h.systems,
     m = s.m;
@@ -56,6 +56,16 @@ export function installArena(app) {
       matrix.clear();
       app.character.position.set(0, 0, 0);
       app.dummies.reset();
+      if (live) {
+        // Clear removes effects; a fresh route also needs pristine body vitals.
+        for (const body of m.entities.values()) {
+          if (body.id !== 'caster' && !body.id.startsWith('dummy')) continue;
+          body.shields = 0;
+          body.health = body.maxHealth;
+          body.pendingKill = false;
+          m.setAlive(body.id, true);
+        }
+      }
       const positions = [
         [0.55, -2.5],
         [3.6, -5.4],
@@ -65,7 +75,7 @@ export function installArena(app) {
       for (let i = 0; i < 5; i++) await step();
       const p = h.auto.presetOf(uid);
       if (!p) throw Error('Unregistered ' + uid);
-      fixture = await import('/tools/review-fixtures/' + p.family + '.mjs');
+      fixture = mode === 'pair' ? {observe: () => ({})} : await import((live ? '/tools/live/' : '/tools/review-fixtures/') + p.family + '.mjs');
       phases = {};
       ctx = { app, h, s, m, p, mode, started: app.elapsed, elapsed: 0, tick: m.tick, state: {}, items: [] };
     },
@@ -81,6 +91,7 @@ export function installArena(app) {
       const r = app.canvas.getBoundingClientRect();
       return { x: ((point.x + 1) * r.width) / 2, y: ((1 - point.y) * r.height) / 2 };
     },
+    snapshot() { shadow(app.scene); post(); return app.canvas.toDataURL('image/jpeg', 0.86); },
     phases: () => phases,
     diagnostic: () => ({
       kinds: ctx.items.map((i) => i.kind),

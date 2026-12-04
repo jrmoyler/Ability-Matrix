@@ -248,3 +248,20 @@ for (const [element, action, at] of [['blood','draw',0.35],['force','push',0.33]
     }
   });
 }
+
+test('Sacred Concordance one-click shelters the caster inside the shield arch', async () => {
+  const { MechanicAutoCast } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
+  const m = new CombatStateManager(), s = new MechanicSystems(m);
+  m.upsertEntity({ id: 'caster', teamId: 'player', position: [0,0,0], health: 5 });
+  const host = {
+    systems: s, adapter: { enabled: true }, app: { character: { position: { x: 0,y: 0,z: 0 } } },
+    cast: (family, position, direction, action, uid) => s.command({family,position,direction,action,uid})
+  };
+  const auto = new MechanicAutoCast(host);
+  auto.ahead = (x,z) => [x,0,z];
+  auto._frames = async count => { for (let i=0;i<count;i++) m.advance(); };
+  const result = await auto.cast('mechanics/convergence/sacred-concordance');
+  assert.ok(result.ok);
+  await auto._frames(s.t(1));
+  assert.equal(m.entities.get('caster').shields,0.75);
+});
