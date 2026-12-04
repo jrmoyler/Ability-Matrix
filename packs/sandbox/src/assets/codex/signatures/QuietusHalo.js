@@ -1,9 +1,9 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RigBuilder } from '../RigKit.js';
-import { createQuietusHaloHeroGeometry } from '../QuietusHaloGeometry.js';
+import { createQuietusHaloHeroGeometry as createShutter } from '../QuietusHaloGeometry.js';
 
-export function createQuietusHaloIris() {
-  const shutter = createQuietusHaloHeroGeometry();
+export function createQuietusHaloHeroGeometry() {
+  const shutter = createShutter();
   const b = new RigBuilder('quietus.eyelids');
   // Above the flat shutter, six curved eyelids turn down toward its pupil.
   // Their open spaces expose the targets even when the shutter closes.

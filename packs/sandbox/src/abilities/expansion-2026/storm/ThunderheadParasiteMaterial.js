@@ -189,7 +189,11 @@ const CLOUD_FRAGMENT = /* glsl */ `
     // variation keeps a trace of the parasite visible between strike flashes.
     float lower = (1.0 - smoothstep(0.12, 0.57, vHeight)) * max(0.0, -N.y);
     float charge = 0.72 + 0.28 * sin(uTime * 3.4 + 1.7 * vLocal.x + vLocal.z);
-    color += uColorLit * lower * charge * (0.09 + 0.11 * open) * uLining * uGlobalGlow;
+    // Cool scattered light also wraps around the viewer-facing side of each
+    // billow. This separates overlapping lobes along the dark horizon.
+    float scatter = (0.14 + 0.36 * wrap + 0.24 * ndv) * (0.32 + 0.68 * open);
+    color += uColorLit * scatter * uSkyFill;
+    color += uColorLit * lower * charge * (0.13 + 0.2 * open) * uLining * uGlobalGlow;
 
 
     // Sheet lightning: lit from inside, so it falls off with distance from a

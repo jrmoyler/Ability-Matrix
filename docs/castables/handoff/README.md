@@ -1,6 +1,6 @@
 # Handoff: continuing the castable upgrades
 
-Review branch for PR #26, following the ten-cast pass in PR #25.
+The [catalog-wide review](catalog-nine/README.md) lists the current individual scores and gameplay evidence for all live castables and mechanics. Earlier passes are recorded below.
 
 ## Done
 - PR #21: 23 next-wave castables (one per element), a shared Codex rig pass over the 81 generated casts, 26 casts upgraded, the Arch-Wizard duel, the quality standard, reference storyboards and the capture tool.
@@ -43,7 +43,7 @@ The remaining 18 casts from Whisper Well through Keystone Drop passed individual
 
 ## Playable mechanics review
 
-All 31 implemented moves passed a second desktop review at an 8 m solo camera and a 10.5 m camera with six opponents. Scores ranged from 8.9 to 9.7/10. The [per-move scorecard and gameplay sheets](mechanics-review/README.md) cover aiming, combat outcomes and corrective visual passes for all five families.
+All 31 implemented moves passed a second desktop review at an 8 m solo camera and a 10.5 m camera with six opponents. After the Stormground follow-up, scores range from 9.0 to 9.7/10. The [per-move scorecard and gameplay sheets](mechanics-review/README.md) cover aiming, combat outcomes and corrective visual passes for all five families.
 
 ## How the work was run
 - **Briefs** are in `briefs/`: `upgrade.md` for upgrading existing casts, `rig-upgrade.md` for the Codex template casts, `new-cast.md` for building a new one, `codex-system.md` for the shared rig.

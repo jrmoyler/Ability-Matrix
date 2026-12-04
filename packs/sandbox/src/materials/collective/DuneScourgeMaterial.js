@@ -218,7 +218,7 @@ const WAVE_FRAGMENT = /* glsl */ `
     // The hollow under the lip: on the front face, below the lip, and darkest
     // where the surface faces down or away from the sun.
     float hollow = step(0.0, vS) * smoothstep(0.04, 0.3, vS) * (1.0 - smoothstep(0.75, 1.0, vS));
-    hollow *= 0.55 + 0.45 * smoothstep(0.3, -0.5, N.y);
+    hollow *= 0.55 + 0.45 * (1.0 - smoothstep(-0.5, 0.3, N.y));
     color = mix(color, uColorUnder * (0.5 + 0.5 * lambert), clamp(hollow * uUnder, 0.0, 1.0));
 
     // Contact: the sand darkens to the deep stop where it meets the floor and
@@ -234,6 +234,12 @@ const WAVE_FRAGMENT = /* glsl */ `
     float streak = pow(snoise01(sp), 5.0) * 2.5;
     streak *= 1.0 - smoothstep(-0.05, 0.12, vS);
     color += uColorStreak * streak * uStreak * uShaderIntensity * (0.35 + 0.65 * lambert);
+
+    // Raked layers across the cut face, distinct from the loose wind streaks.
+    // Carry the layers laterally so the bank reads as a curling mass of sand.
+    float strata = sin(vWorld.y * 14.0 + across * 0.7 + mottle * 3.2);
+    float cutFace = (1.0 - abs(N.y)) * smoothstep(0.12, 0.55, vHeightFrac);
+    color = mix(color, uColorDeep, 0.48 * cutFace * smoothstep(-0.1, 0.75, strata));
 
     // Backlit spray along the crest line.
     float crest = exp(-abs(vS) * 14.0) * clamp(vHeightFrac, 0.0, 1.0);

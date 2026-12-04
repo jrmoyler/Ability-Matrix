@@ -15,6 +15,14 @@ export function hostBursts(pack, bursts) {
   if (pack === 'linear') {
     const spawn = bursts.spawn.bind(bursts);
     bursts.spawn = (mode, position, options = {}) => {
+      // Nova Beam emits AIR (2) at the muzzle and on its looping helix.
+      // A thin, short-lived rim keeps the hand and central filament visible.
+      if (mode === 2) return spawn(mode, position, {
+        ...options,
+        endRadius: (options.endRadius ?? 3) * 0.74,
+        opacity: (options.opacity ?? 1) * 0.27,
+        fresnel: (options.fresnel ?? 2) * 1.45
+      });
       // Linear BurstMode uses FIRE = 0 and STORM = 5.
       const fire = mode === 0;
       const storm = mode === 5;

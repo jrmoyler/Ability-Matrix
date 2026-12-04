@@ -1,3 +1,5 @@
+import { patchOnBeforeCompile } from '../../../utils/shaderPatch.js';
+
 // Each scale is in the sculpture's authored coordinates. Patterning follows
 // the animated part rather than the screen or the floor.
 const profiles = {
@@ -46,12 +48,9 @@ export function installSurfaceFinish(material, id) {
   const profile = profiles[id];
   if (!profile) return;
   const [finish, frequency] = profile;
-  const previous = material.onBeforeCompile;
-  const cacheKey = material.customProgramCacheKey();
   const mineral = finish === 'strata';
   const rough = mineral ? 0.86 : finish === 'optical' ? 0.22 : 0.37;
-  material.onBeforeCompile = function(shader, renderer) {
-    previous.call(this, shader, renderer);
+  patchOnBeforeCompile(material, (shader) => {
     shader.vertexShader = 'varying vec3 finishPosition;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\nfinishPosition = position;'
     );
@@ -69,6 +68,5 @@ export function installSurfaceFinish(material, id) {
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         roughnessFactor = clamp(mix(roughnessFactor, ${rough.toFixed(2)}, 0.47) + 0.24 * finishEngraving - 0.07 * finishPatina, 0.13, 0.97);
       `);
-  };
-  material.customProgramCacheKey = () => cacheKey + ':surface:' + finish + ':' + frequency;
+  }, 'surface-' + finish + '-' + frequency);
 }

@@ -1134,7 +1134,7 @@ export function createHollowVolleyLipMaterial() {
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vLipLocal = position;');
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>\n${LIP_FRAGMENT_PARS}`)
-        .replace('#include <color_fragment>', `#include <color_fragment>\n  diffuseColor.rgb = uColorStone * (0.7 + 0.5 * (snoise(vLipLocal * 7.0) * 0.5 + 0.5));`)
+        .replace('#include <color_fragment>', `#include <color_fragment>\n  diffuseColor.rgb = mix(uColorStone, uColorSeam, 0.16 + 0.13 * smoothstep(0.03, 0.17, vLipLocal.y)) * (0.7 + 0.5 * (snoise(vLipLocal * 7.0) * 0.5 + 0.5));`)
         .replace(
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
@@ -1270,7 +1270,7 @@ const WELL_FRAGMENT = /* glsl */ `
     vec3 col = uColorDeep;
     col = mix(col, uColorArm * uGlow * (0.6 + 0.8 * uHeat), arm * (0.35 + 0.65 * smoothstep(0.2, 0.7, r)));
     float band = smoothstep(0.7, 0.9, r) * (1.0 - smoothstep(0.9, 1.0, r));
-    col += uColorRim * band * uGlow * 0.12 * uHeat * (0.5 + 0.5 * n);
+    col += uColorRim * band * uGlow * (0.15 + 0.18 * uHeat) * (0.5 + 0.5 * n);
     col *= 1.0 - 0.6 * hole * (1.0 - arm);
     float alpha = uOpacity * (1.0 - smoothstep(0.9, 1.0, r)) * clamp(0.85 + hole + arm * 0.3, 0.0, 1.0);
     gl_FragColor = vec4(col, alpha);

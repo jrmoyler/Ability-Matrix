@@ -35,6 +35,8 @@ test('hosted bursts reuse a single outward surface and swapped frame textures ke
   const largeImpact = runtime.ctx.bursts.spawn(0, new Vector3(), { endRadius: 4, opacity: 1 });
   assert.ok(largeImpact.endRadius < 3);
   assert.ok(largeImpact.opacity < 0.4);
+  const airPulse = runtime.ctx.bursts.spawn(2, new Vector3(), { endRadius: 2, opacity: 0.8, fresnel: 2 });
+  assert.ok(airPulse.endRadius < 2 && airPulse.opacity < 0.3 && airPulse.fresnel > 2);
   runtime.update(1 / 30);
   runtime.update(1 / 30);
   assert.equal(own.texture.value, texture);
@@ -73,4 +75,13 @@ test('presentation tuning follows live dials without accumulating on pooled mate
   assert.equal(dust.uniforms.uOpacity.value, 0);
   assert.equal(wake.uniforms.uOpacity.value, 0);
   assert.equal(serpent.trailMaterial.uniforms.uOpacity.value, 0);
+});
+
+test('Djinn debris spin accepts both recorded rotations and native Three Euler angles', async () => {
+  const { Euler, Quaternion: Original } = await import('three');
+  const { Quaternion } = await import('../packs/sandbox/src/sandbox/shots/djinnRotations.js');
+  const angles = new Euler(0.7, -0.4, 1.3, 'XYZ');
+  const spin = new Original().setFromEuler(angles);
+  assert.deepEqual(new Quaternion().setFromEuler({ x: 0.7, y: -0.4, z: 1.3, order: 'XYZ' }).toArray(), spin.toArray());
+  assert.deepEqual(new Quaternion().setFromEuler(angles).toArray(), spin.toArray());
 });

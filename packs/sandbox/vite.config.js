@@ -1,7 +1,17 @@
 import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   base: './',
+  plugins: [{
+    name: 'hosted-djinn-rotation',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (source === 'three' && importer?.endsWith('/vendor/vfx-shots/abilities/shots/DjinnAbility.js')) {
+        return fileURLToPath(new URL('./src/sandbox/shots/djinnRotations.js', import.meta.url));
+      }
+    }
+  }],
   server: {
     host: '127.0.0.1',
     port: 5173,

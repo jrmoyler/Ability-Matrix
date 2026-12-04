@@ -1,6 +1,6 @@
 # Playable mechanics review
 
-All 31 moves received a second desktop gameplay review. The first pass averaged 8.8/10. After the Stormground follow-up, the revised moves average 9.3, with individual scores from 9.0 to 9.7. These are reviewer judgments of silhouette, motion, material, contact timing and readability in a crowd. The prior scores are from the 8 m solo review.
+All 31 moves received a second desktop gameplay review. The first pass averaged 8.8/10. After the Stormground follow-up, the revised moves average 9.3, with individual scores from 9.0 to 9.7. These are reviewer judgments of silhouette, motion, material, contact timing and readability in a crowd. For Stormground, the previous score comes from the second pass. All other previous scores come from the 8 m solo review.
 
 The first two panels in each linked sheet compare builds at the same 8 m camera. Stormground compares the merged second pass with the revised discharge. The other 30 sheets carry forward their matched gameplay frames from the second pass. The wide panels use a 10.5 m opposite-shoulder orbit with six rigged opponents in the arena. Placement previews, charges, returns and releases use the move’s actual simulation state. Selected hits and imprints are staged through UCSM to make the comparisons repeatable.
 
@@ -72,7 +72,7 @@ Each move has its own wind-up before the ingredient resolves. Impact and late de
 
 ## Verification
 
-All 1,047 tests passed. The production build staged 432 files. A separate browser cast and rendered Continental Uprising in that staged build with zero page, console or HTTP errors. The 390 × 844 viewport check verified access to every move through the five family filters. Hardware frame times and human playtest scores remain unmeasured.
+The second-pass build passed 1,047 tests and staged 432 production files. A separate browser cast and rendered Continental Uprising in that staged build with zero page, console or HTTP errors. The 390 × 844 viewport check verified access to every move through the five family filters. The follow-up passed 164 mechanic-related tests, including all 23 Worldshaping tests. The Stormground tests cover pooled channel reuse, pulse visibility and reduced motion. The new 8 m and 10.5 m captures both completed the same 390 × 844 viewport check. Hardware frame times and human playtest scores remain unmeasured.
 
 Sound is opt-in. Offline Web Audio rendering produced 31 distinct signals for the primary family actions, with individual sample peaks from 0.051 to 0.090. This checks that the cues produce signal and have headroom. It does not measure perceived loudness on a particular speaker.
 
