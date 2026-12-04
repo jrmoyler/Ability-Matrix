@@ -80,3 +80,29 @@ test('cast acknowledgements report the actual summon and buff outcome', async ()
     assert.deepEqual(messages.at(-1), { matrix: 'cast', uid: 'linear-ext/boost', fired: outcome, pack: 'sandbox' });
   }
 });
+
+test('a canceled auto cast cannot fire or schedule itself again after a pending selection', async () => {
+  globalThis.location.search = '';
+  const messages = [];
+  globalThis.window = { parent: { postMessage: (msg) => messages.push(msg) }, addEventListener() {} };
+  let finishSelection;
+  const uid = 'handcast/drone';
+  const app = {
+    slot: { uid, id: 'drone', runtime: { isSummon: () => true } },
+    select: () => new Promise((resolve) => { finishSelection = resolve; }),
+    parse: () => ({ native: true, id: 'drone' }),
+    arm: () => { assert.fail('Canceled cast fired'); }
+  };
+  const bridge = installMatrixBridge(app);
+  const oldTimeout = globalThis.setTimeout;
+  try {
+    globalThis.setTimeout = () => { assert.fail('Canceled auto loop scheduled a timer'); };
+    bridge.auto(uid);
+    bridge.stopAuto();
+    finishSelection();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepEqual(messages.map((msg) => msg.matrix), ['ready']);
+  } finally {
+    globalThis.setTimeout = oldTimeout;
+  }
+});

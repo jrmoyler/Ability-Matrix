@@ -149,6 +149,7 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     aim.point(new Vector2(point.x, point.y));
     await frame();
     await frame();
+    if (!current()) return false;
     aim.point(new Vector2(point.x, point.y));
     await frame();
     if (!current()) return false;

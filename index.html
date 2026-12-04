@@ -479,9 +479,9 @@ window.addEventListener('message', (e) => {
   } else if (d.matrix === 'cast' && d.fired) {
     const cast = catalog?.abilities.find((entry) => entry.uid === d.uid);
     if (cast) markTried(cast);
-  } else if (d.matrix === 'preset') {
+  } else if (d.matrix === 'preset' && d.uid === current?.uid) {
     $('presetText').value = JSON.stringify(d.preset, null, 2);
-  } else if (d.matrix === 'applied') {
+  } else if (d.matrix === 'applied' && d.uid === current?.uid) {
     toast(d.ok ? 'Preset applied \u2014 cast to see it' : 'That JSON has no settings for this ability');
     if (d.ok) send({ matrix: 'getPreset', uid: current.uid });
   } else if (d.matrix === 'error') {
