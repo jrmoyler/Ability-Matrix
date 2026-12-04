@@ -11,7 +11,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(await readFile(resolve(root, 'presets/mechanics/catalog.json'))).abilities;
 const [family, ...filters] = process.argv.slice(2);
 const moves = catalog.filter(m => m.family === family && (!filters.length || filters.includes(m.id))).map(m=>m.uid);
-if (!moves.length && !filters.includes('pairs')) throw Error('Expected family, optional move slugs or pairs');
+const retention = filters.find(key => ['retention-base','retention-fixed'].includes(key));
+if (!moves.length && !filters.includes('pairs') && !retention) throw Error('Expected family, optional move slugs or pairs');
 const out = resolve(root, process.env.MECHANICS_EVIDENCE_DIR || 'docs/live-combat/evidence', family);
 await mkdir(out,{recursive:true});
 const mime = {
@@ -132,6 +133,7 @@ try {
     reset: (uid,mode) => frame.evaluate(args=>review.reset(...args),[uid,mode]),
     phases: () => frame.evaluate(()=>review.phases())
   };
+  if (retention) await (await import('./live/retention.mjs')).run(d,retention);
   if (filters.includes('pairs')) await (await import('./live/'+family+'-pairs.mjs')).pairs(d);
   const familyModule=await import('./live/'+family+'.mjs');
   const failures=[];
@@ -156,6 +158,7 @@ try {
             }
           } else await d.aim(1,-3);
         }
+        if (familyModule.exercise) await familyModule.exercise(d,uid,mode);
         let ok=false;
         for(let i=0;i<100;i++) {
           const status=await d.advance(6);

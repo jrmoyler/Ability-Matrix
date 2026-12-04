@@ -1,0 +1,263 @@
+{
+  "uid": "mechanics/weave/hydrostatic-labyrinth",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/hydrostatic-labyrinth"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1866,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1944,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 2550
+        },
+        "recoveryUntil": 1947,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              2.04,
+              0,
+              -4.297
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1874:19",
+          "mc:1897:20",
+          "mc:1920:21"
+        ],
+        "regions": [
+          "rg:mc:1874:19:mc:1897:20:1920:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/hydrostatic-labyrinth"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 2129,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2234,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 2826
+        },
+        "recoveryUntil": 2223,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:2132:22",
+          "mc:2164:23",
+          "mc:2196:24"
+        ],
+        "regions": [
+          "rg:mc:2132:22:mc:2164:23:2232:terrain-impact",
+          "rg:mc:2132:22:mc:2196:24:2232:terrain-impact",
+          "rg:mc:2164:23:mc:2196:24:2232:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1911,
+      "description": "2 placed anchors form 1 live links; first link mc:1874:19:mc:1897:20"
+    },
+    "payoff": {
+      "tick": 1935,
+      "description": "mc:1874:19:flood:1934 hit dummy:0: vitality 1 → 0; exposure wet; 3 links remain."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2178,
+      "description": "2 placed anchors form 1 live links; first link mc:2132:22:mc:2164:23"
+    },
+    "payoff": {
+      "tick": 2211,
+      "description": "mc:2132:22:flood:2210 hit dummy:0: vitality 1 → 0; exposure wet; 3 links remain."
+    }
+  }
+}

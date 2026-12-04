@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/vital-covenant",
+  "cast": {
+    "trigger": {
+      "tick": 12326,
+      "description": "holy ingredient rg:autocast:mechanics/convergence/vital-covenant:17 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 12355,
+      "description": "Sacrificial Sanctuary · vitality deposited and recovered 0.09 after draining a target · owner caster; consumed rg:autocast:mechanics/convergence/vital-covenant:17"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 12609,
+      "description": "holy ingredient rg:mc:12563:45:terrain-impact from mechanics/worldshape/consecrated-ground in charge radius"
+    },
+    "payoff": {
+      "tick": 12638,
+      "description": "Sacrificial Sanctuary · vitality deposited and recovered 0.09 after draining a target · owner caster; consumed rg:mc:12563:45:terrain-impact"
+    }
+  }
+}

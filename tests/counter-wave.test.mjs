@@ -150,3 +150,59 @@ test('Undertow diverts a rush perpendicular to contact; an ordinary shot still l
     assert.ok([...m.regions.values()].some(r=>r.element==='water'));
   }
 });
+
+test('Facet returns along the original projectile line and strikes a new first contact',()=>{
+  const {m,entity}=arena('facet-reprisal');
+  m.upsertEntity({id:'interposer',teamId:'red',position:[2,0,0],health:20});
+  m.setPosition('foe',4,0,2);
+  m.submit({type:'hit',ownerId:'foe',teamId:'red',targetIds:['caster'],sourcePosition:[4,0,0],
+    element:'fire',tags:['projectile'],damage:1,abilityUid:'practice/projectile'});
+  m.advance(); m.advance();
+  assert.equal(entity('foe').health,20);
+  assert.equal(entity('interposer').health,19.4);
+  assert.equal(entity('caster').shields,.15);
+});
+
+test('Backdraft burns through the rear lane, resolving the primary source only once',()=>{
+  const {m,hit,entity}=arena('backdraft-reprisal');
+  m.upsertEntity({id:'rear',teamId:'red',position:[5.6,0,0],health:20});
+  m.upsertEntity({id:'front',teamId:'red',position:[3.0,0,0],health:20});
+  hit({tags:['melee']});m.advance();
+  assert.equal(entity('foe').health,19.15);
+  assert.equal(entity('rear').health,19.15);
+  assert.equal(entity('front').health,20);
+  const footprint=[...m.regions.values()].find(r=>r.element==='fire');
+  assert.ok(footprint.shape.x>entity('foe').position[0]);
+});
+
+test('Shatterpoint freezes the attacking limb until its return fractures the grip',()=>{
+  const {m,s,entity}=arena('shatterpoint-reversal');
+  for(const id of ['first','follow-through']){
+    m.submit({eventId:id,type:'hit',ownerId:'foe',teamId:'red',abilityUid:'practice/punch',targetIds:['caster'],tags:['melee'],damage:.4,element:'fire'});
+  }
+  m.advance();m.advance();
+  assert.equal(entity('caster').health,20);
+  assert.equal(entity('foe').health,19);
+  assert.equal(s.counter.frostGrips.size,0);
+  const grip=m.cues.find(c=>c.phase==='reversal')?.counterOutcome;
+  assert.ok(grip.fractured);
+  assert.equal(grip.prevented,1);
+  m.submit({type:'hit',ownerId:'foe',teamId:'red',abilityUid:'practice/punch',targetIds:['caster'],tags:['melee'],damage:.4,element:'fire'});
+  m.advance();
+  assert.equal(entity('caster').health,19.6);
+});
+
+test('a heavy Faultline contact briefly raises collision-tested ground, and cleanup restores the path',()=>{
+  const {m,s,hit}=arena('faultline-retort');
+  hit({tags:['heavy','melee']});
+  const ridge=[...s.counter.ridges.values()][0];
+  assert.ok(ridge);
+  const at=ridge.position, from=[at[0],0,at[2]-2],to=[at[0],0,at[2]+2];
+  assert.ok(s.worldshape.heightAt(at)>0);
+  assert.ok(s.worldshape.movementBlocked(from,to));
+  assert.ok(s.worldshape.blocked(from,to));
+  for(let i=0;i<30;i++)m.advance();
+  assert.equal(s.counter.ridges.size,0);
+  assert.equal(s.worldshape.blocked(from,to),false);
+  assert.equal(s.worldshape.heightAt(at),0);
+});

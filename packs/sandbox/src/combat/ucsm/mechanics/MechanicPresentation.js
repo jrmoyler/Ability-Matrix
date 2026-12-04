@@ -132,6 +132,7 @@ export class MechanicPresentation {
       this.resources.push(g);
     };
     geo('shaft', new CylinderGeometry(0.13, 0.22, 1, 8));
+    geo('titanRamp', new CylinderGeometry(0,1,1,48));
     geo('base', new CylinderGeometry(0.65, 0.8, 0.22, 8));
     geo('ring', new TorusGeometry(1, 0.045, 6, 48));
     geo('shard', new OctahedronGeometry(1, 0));
@@ -220,7 +221,11 @@ export class MechanicPresentation {
     const g = new Group();
     g.name = `mechanic:${kind}`;
     const frostWeave = data.uid === 'mechanics/weave/cryostasis-mesh';
-    if (kind === 'sun-trail') {
+    if(kind==='counter-ridge'){
+      const r=data.shape.r;
+      this.mesh('ridge','strata',g,0,P.worldshape.height*.5,0,r,P.worldshape.height/2.4,r);
+      g.rotation.y=Math.atan2(data.direction[0],data.direction[2]);
+    } else if (kind === 'sun-trail') {
       const dx = data.end[0]-data.position[0], dz = data.end[2]-data.position[2];
       const length = Math.hypot(dx,dz);
       const trail = this.mesh('box','gold',g,dx/2,.12,dz/2,.055,.035,length);
@@ -319,6 +324,18 @@ export class MechanicPresentation {
       this.mesh('shield', 'steel', g, 0, 1.3, 1.1, 0.65, 0.7, 0.5);
     } else if ((kind === 'terrain-aim' || kind === 'anticipation') && data.family === 'worldshape' && data.uid) {
       buildWorldshapeTelegraph(this, g, MECHANIC_VARIANTS[data.uid] ?? P.worldshape, kind === 'terrain-aim');
+    } else if (kind === 'titan-uplift') {
+      const height=P.worldshape.height, radius=data.shape.r;
+      this.mesh('titanRamp','strata',g,0,height/2,0,radius,height,radius);
+      for(let layer=1;layer<4;layer++) this.ring(g,'rock',radius*layer/4,height*(1-layer/4)+.01);
+    } else if (kind === 'ember-footprint') {
+      this.ring(g,'terrainFire',data.shape.r,.035);
+      this.ring(g,'fire',data.shape.r*.72,.045);
+      for(let i=0;i<8;i++){
+        const angle=i*TAU/8;
+        const ember=this.mesh('shard','fire',g,data.shape.r*.86*Math.sin(angle),.07,data.shape.r*.86*Math.cos(angle),.04,.05,.20);
+        ember.rotation.y=angle;
+      }
     } else if (kind === 'worldshape') {
       buildWorldshapeVariant(this, g, data, MECHANIC_VARIANTS[data.uid] ?? P.worldshape);
     } else if (kind === 'anticipation' && data.family === 'convergence' && data.uid && drawConvergenceCharge(this, g, data.uid)) {
@@ -466,6 +483,11 @@ export class MechanicPresentation {
     for (const a of s.weave.anchors.values()) sync(a.id, 'anchor', a);
     for (const a of s.weave.links) sync(a.id, 'link', a);
     for (const a of s.stance.active.values()) sync(a.id, 'stance', a);
+    for (const field of s.m.regions.values()) {
+      if(field.tag!=='ember-footprint' && field.tag!=='titan-uplift') continue;
+      const pos=[field.shape.x,0,field.shape.z];
+      sync(field.id,field.tag,{...field,position:pos}).g.position.fromArray(pos);
+    }
     for (const a of s.counter.windows.values()) sync(a.id, 'counter', a);
     for (const [owner, module] of s.counter.adaptations) {
       const point = s.m.entities.get(owner)?.position;
@@ -476,6 +498,7 @@ export class MechanicPresentation {
       item.g.rotation.y = .35*Math.cos(phase);
     }
     for (const a of s.worldshape.regions.values()) sync(a.id, 'worldshape', a);
+    for(const ridge of s.counter.ridges.values())sync('ridge:'+ridge.id,'counter-ridge',ridge).g.position.fromArray(ridge.position);
     for (const [id, i] of this.items) {
       const age = (s.m.tick - i.start) / s.m.budget.tickRate;
       if (i.life !== null) {

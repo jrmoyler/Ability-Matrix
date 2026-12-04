@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/phantasmal-synthesis",
+  "cast": {
+    "trigger": {
+      "tick": 13380,
+      "description": "shadow ingredient rg:autocast:mechanics/convergence/phantasmal-synthesis:19 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 13413,
+      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:autocast:mechanics/convergence/phantasmal-synthesis:19"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 13657,
+      "description": "shadow ingredient rg:mc:13611:51:terrain-impact from mechanics/worldshape/the-endless-dusk in charge radius"
+    },
+    "payoff": {
+      "tick": 13690,
+      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:mc:13611:51:terrain-impact"
+    }
+  }
+}

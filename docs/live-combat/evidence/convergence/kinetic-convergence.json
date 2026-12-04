@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/kinetic-convergence",
+  "cast": {
+    "trigger": {
+      "tick": 15383,
+      "description": "tech ingredient rg:autocast:mechanics/convergence/kinetic-convergence:23 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 15403,
+      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:autocast:mechanics/convergence/kinetic-convergence:23"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 15672,
+      "description": "tech ingredient rg:mc:15625:61:terrain-impact from mechanics/worldshape/nanoforge-territory in charge radius"
+    },
+    "payoff": {
+      "tick": 15692,
+      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:mc:15625:61:terrain-impact"
+    }
+  }
+}

@@ -179,6 +179,13 @@ export class CombatStateManager {
     return entity;
   }
 
+  /** Explicit arena Clear also withdraws imprints which could feed the next cast. */
+  clearTerrainEffects() {
+    this.regions.clear();
+    this.cancelEvents(event => event.type === 'terrain-impact');
+    this.cues = this.cues.filter(cue => cue.kind !== 'region');
+  }
+
   setPosition(id, x, y, z) {
     const e = this.entities.get(id);
     if (e) e.position = [snap(x), snap(y), snap(z)];

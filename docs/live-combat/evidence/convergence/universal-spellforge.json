@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/universal-spellforge",
+  "cast": {
+    "trigger": {
+      "tick": 12849,
+      "description": "crystal ingredient rg:autocast:mechanics/convergence/universal-spellforge:18 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 12876,
+      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:autocast:mechanics/convergence/universal-spellforge:18"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 13144,
+      "description": "crystal ingredient rg:mc:13096:48:terrain-impact from mechanics/worldshape/the-glass-labyrinth in charge radius"
+    },
+    "payoff": {
+      "tick": 13171,
+      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:mc:13096:48:terrain-impact"
+    }
+  }
+}

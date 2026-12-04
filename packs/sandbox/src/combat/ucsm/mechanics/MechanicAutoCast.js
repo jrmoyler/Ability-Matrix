@@ -1,4 +1,4 @@
-import { counterPracticeHit } from './CounterWave.js';
+import { counterPracticeHit, submitCounterPracticeStrike } from './CounterWave.js';
 import { stageConvergencePractice } from './ConvergencePractice.js';
 import { hasRoyalAction } from './SovereignActions.js';
 import { stageCircuitPractice, advanceClockRider } from './WeaveFinal.js';
@@ -107,6 +107,10 @@ export class MechanicAutoCast {
     }
   }
 
+  get inDuel() {
+    return this.app.duel?.mode === 'duel';
+  }
+
   /* ------------------------------------------------------------------ */
   /* recipes                                                             */
   /* ------------------------------------------------------------------ */
@@ -119,9 +123,15 @@ export class MechanicAutoCast {
       if (!live()) return { ok: false, reason: 'superseded' };
       const result = await this._command(family, uid, this.ahead(x, z));
       if (!result.ok) return result;
-      await this._seconds(p?.windup && i === 2 ? 0.05 : 0.32);
+      if (this.inDuel && i < points.length - 1) {
+        const actor = this.systems.actor('caster');
+        const ready = Math.max(actor.recoveryUntil, actor.cooldowns.weave);
+        while (live() && this.systems.m.tick < ready) await this._frames(1);
+      } else {
+        await this._seconds(p?.windup && i === 2 ? 0.05 : 0.32);
+      }
     }
-    if (p?.windup && live()) {
+    if (p?.windup && live() && !this.inDuel) {
       const anchors = [...this.systems.m.anchors.values()].filter((a) => a.uid === uid && a.ownerId === 'caster');
       if (stageCircuitPractice(this.app, anchors, p)) this._practice = true;
       if (p.behavior === 'delayed-coordinate') {
@@ -149,7 +159,7 @@ export class MechanicAutoCast {
       last = await this._command(family, uid, this.ahead(x, z));
       if (last.ok) {
         const p = MECHANIC_VARIANTS[uid];
-        if (p?.domain && live()) {
+        if (p?.domain && live() && !this.inDuel) {
           const r = [...this.systems.worldshape.regions.values()].find(r => r.uid === uid && r.ownerId === 'caster');
           if (r) {
             this.practiceScene = stageWorldPractice(this,r,p);
@@ -167,6 +177,7 @@ export class MechanicAutoCast {
     // The sacred arch also shields its caster. Put its ordinary rehearsal
     // within the 2.8 m shelter when no other ally is present.
     const at = preset.element === 'holy' ? this.ahead(0, -1.8) : this.ahead(1, -3);
+    if (this.inDuel) return this._command(family, uid, at);
     const ingredient = preset.ingredientExample ?? 'water';
     // The imprint a previous cast of the right element would have left there.
     this.systems.m.submit({
@@ -194,6 +205,7 @@ export class MechanicAutoCast {
     const c = this.app.character.position;
     const issued = this._issue(family, uid, [c.x, c.y, c.z]);
     if (!issued.ok) return issued;
+    if (this.inDuel) return this._settle(issued.id);
     const manager = this.app.combat.manager;
     // Strike as the guard opens, the moment it was made for.
     for (let i = 0; i < 60 && live() && !manager.counterWindows?.has('caster'); i++) await this._frames(1);
@@ -203,7 +215,7 @@ export class MechanicAutoCast {
     const attacker = this._attacker({ maxDistance: preset.meleeReach ?? 9 });
     const practiceHit = counterPracticeHit(preset);
     this.host.prepareCounterThreat(preset, manager.entities.get(attacker), manager.entities.get('caster'), issued.id);
-    this.systems.m.submit({
+    submitCounterPracticeStrike(this.systems.m,preset,{
       type: 'hit',
       ownerId: attacker,
       teamId: 'targets',
@@ -224,6 +236,13 @@ export class MechanicAutoCast {
 
   async _stance(family, uid, fullUid, live) {
     const c = this.app.character.position;
+    if (this.inDuel) {
+      const held = this.systems.stance.active.get('caster');
+      if (!held) return this._command(family, uid, [c.x, c.y, c.z]);
+      if (held.uid !== fullUid) return {ok:false, reason:'release the active stance first'};
+      const release = this.host.cast(family, null, [0,0,1], 'finish', held.uid);
+      return release?.ok ? this._settle(release.id) : release;
+    }
     const issued = this._issue(family, uid, [c.x, c.y, c.z]);
     if (!issued.ok) return issued;
     const s = this.systems;
@@ -315,7 +334,7 @@ export class MechanicAutoCast {
    * stance must never leave the caster too hurt (or dead) to cast the next one.
    */
   _refresh(family) {
-    if (this.app.duel?.mode === 'duel') return;
+    if (this.inDuel) return;
     const s = this.systems;
     const body = s.m.entities.get('caster');
     if (body) {

@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/weave/sanctum-concord",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/sanctum-concord"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 6314,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 6392,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 6998
+        },
+        "recoveryUntil": 6395,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.894,
+            "shield": 0,
+            "at": [
+              2.526,
+              0,
+              -2.332
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.725,
+              0,
+              -2.332
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.725,
+              0,
+              -3.582
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:6322:67",
+          "mc:6345:68",
+          "mc:6368:69"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/sanctum-concord"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 6577,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 6682,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 7274
+        },
+        "recoveryUntil": 6671,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.894,
+            "shield": 0,
+            "at": [
+              0.75,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:6580:70",
+          "mc:6612:71",
+          "mc:6644:72"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 6359,
+      "description": "2 placed anchors form 1 live links; first link mc:6322:67:mc:6345:68"
+    },
+    "payoff": {
+      "tick": 6387,
+      "description": "Consecrated lane reduced incoming 0.2 to 0.106; HP 1 → 0.894."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 6626,
+      "description": "2 placed anchors form 1 live links; first link mc:6580:70:mc:6612:71"
+    },
+    "payoff": {
+      "tick": 6663,
+      "description": "Consecrated lane reduced incoming 0.2 to 0.106; HP 1 → 0.894."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/promethean-ignition",
+  "cast": {
+    "trigger": {
+      "tick": 214,
+      "description": "water ingredient rg:autocast:mechanics/convergence/promethean-ignition:1 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 230,
+      "description": "Vapor Dominion consumed rg:autocast:mechanics/convergence/promethean-ignition:1; 1.1 shaped hit to dummy:0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 467,
+      "description": "water ingredient rg:mc:421:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+    },
+    "payoff": {
+      "tick": 483,
+      "description": "Vapor Dominion consumed rg:mc:421:2:terrain-impact; 1.1 shaped hit to dummy:0, dummy:1"
+    }
+  }
+}

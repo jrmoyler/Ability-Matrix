@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/weave/worldroot-network",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/worldroot-network"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 4643,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 4733,
+        "energy": 99.3333333333333,
+        "cooldowns": {
+          "weave": 5327
+        },
+        "recoveryUntil": 4724,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.87,
+            "shield": 0,
+            "at": [
+              2.513,
+              0,
+              -2.34
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.39999999999999997,
+            "shield": 0,
+            "at": [
+              1.713,
+              0,
+              -2.34
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.7,
+            "shield": 0,
+            "at": [
+              1.713,
+              0,
+              -3.59
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:4651:49",
+          "mc:4674:50",
+          "mc:4697:51"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/worldroot-network"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 4918,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 5023,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 5615
+        },
+        "recoveryUntil": 5012,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.87,
+            "shield": 0,
+            "at": [
+              0.75,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.39999999999999997,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.7,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:4921:52",
+          "mc:4953:53",
+          "mc:4985:54"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 4688,
+      "description": "2 placed anchors form 1 live links; first link mc:4651:49:mc:4674:50"
+    },
+    "payoff": {
+      "tick": 4730,
+      "description": "Injured caster recovered 0.75 → 0.87 on the connected root."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 4967,
+      "description": "2 placed anchors form 1 live links; first link mc:4921:52:mc:4953:53"
+    },
+    "payoff": {
+      "tick": 5009,
+      "description": "Injured caster recovered 0.75 → 0.87 on the connected root."
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { counterPracticeHit } from './CounterWave.js';
+import { counterPracticeHit, submitCounterPracticeStrike } from './CounterWave.js';
 import { royalStrike, hasRoyalAction } from './SovereignActions.js';
 import { prepareCounterPractice } from './CounterFinale.js';
 import { circuitAim } from './WeaveFinal.js';
@@ -128,7 +128,7 @@ export class MechanicHost {
       return this.cast(family, null, [0, 0, 1], 'finish', held.uid);
     }
     this.selectedUid = uid;
-    this.drillCounterUid = family === 'counter' ? uid : null;
+    this.drillCounterUid = family === 'counter' ? (uid ?? P.counter.uid) : null;
     if (family === 'worldshape') {
       const terrainUid = uid ?? P.worldshape.uid;
       if (this.worldshapePreview?.userData.uid !== terrainUid) {
@@ -252,14 +252,15 @@ export class MechanicHost {
         return false;
       }
       if (shapeContains(shape, target.position[0], target.position[2])) {
-        const preset = MECHANIC_VARIANTS[t.counterUid];
+        const preset = MECHANIC_VARIANTS[t.counterUid] ?? (t.counterUid===P.counter.uid ? P.counter : null);
         if (preset) this.prepareCounterThreat(preset, m.entities.get(t.ownerId), target, t.id);
-        m.submit({
+        submitCounterPracticeStrike(m,preset,{
           eventId: t.id,
           type: 'hit',
           ownerId: t.ownerId,
           teamId: 'targets',
           abilityUid: 'practice/telegraphed-strike',
+          sourcePosition: t.position,
           targetIds: ['caster'],
           position: t.position,
           shape,

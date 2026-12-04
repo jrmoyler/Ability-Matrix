@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/feedback-execution",
+  "cast": {
+    "trigger": {
+      "tick": 1233,
+      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 1235"
+    },
+    "payoff": {
+      "tick": 1238,
+      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; dummy:1 splash vitality 1 → 0.55; guard consumed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1534,
+      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 1536"
+    },
+    "payoff": {
+      "tick": 1540,
+      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; dummy:1 splash vitality 1 → 0.55; guard consumed"
+    }
+  }
+}

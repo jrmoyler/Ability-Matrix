@@ -15,6 +15,9 @@ function entities(m) {
 export function stage(ctx) {
   const {app,m,mode,p,state}=ctx;
   state.before=entities(m);
+  state.bodyPosition=app.character.position.toArray();
+  state.speed=app.locomotion.velocity.length();
+  state.clock=app.elapsed;
   if (!state.ready) {
     // No caster may place a ridge through an occupied body.
     app.dummies.ownSlots.forEach(({dummy},i)=>dummy.place((i-1)*3.5,-9.2,0));
@@ -62,15 +65,32 @@ export function observe(ctx) {
     return out;
   }
   if (m.tick<r.formedTick+6) return out;
-  if(p.element==='earth') {
-    const solid=r.ridges[1],from=[solid.x,0,solid.z-1.8],to=[solid.x,0,solid.z+1.8];
-    const height=s.worldshape.heightAt(r.position);
-    if(s.worldshape.blocked(from,to) && s.worldshape.movementBlocked(from,to,.35) && height>0)
-      out.payoff=r.ridges.length+' physical ridges block traversal and line of sight; center ramp '+round(height)+' m';
-  } else if(p.current) {
-    const [x,,z]=r.position,[dx,,dz]=r.direction, from=[x,0,z],to=[x+.35*dz,0,z-.35*dx];
-    const adjusted=s.worldshape.move(from,to);
-    if(dist(adjusted,to)>.08) out.payoff='Normal movement resolver, 0.35 m cross-current step displaced '+round(dist(adjusted,to))+' m downstream; floor '+round(adjusted[1])+' m';
+  const dt=app.elapsed-state.clock;
+  const from=state.bodyPosition,to=app.character.position.toArray(),v=app.locomotion.velocity;
+  const intended=[from[0]+v.x*dt,0,from[2]+v.z*dt];
+  const delta=dist(from,to), speed=v.length();
+  if (delta>.005 && dist(from,r.position)<p.radius) state.walked=(state.walked||0)+delta;
+  if(p.element==='earth'||p.element==='crystal'){
+    const blocked=s.worldshape.movementBlocked(from,intended,.4);
+    if(blocked && speed>.5 && dist(to,intended)>.009 && state.walked>.03){
+      state.coverContact={at:to.map(round),attempt:intended.map(round),walked:round(state.walked)};
+    }
+    if(state.coverContact) out.payoff='Arena movement: walked '+state.coverContact.walked+' m within the field before the ridge stopped the body at '+state.coverContact.at.join(', ')+' (requested '+state.coverContact.attempt.join(', ')+'); '+r.ridges.length+' standing colliders';
+  } else if(p.current){
+    const residual=[to[0]-intended[0],to[2]-intended[2]];
+    const downstream=residual[0]*r.direction[0]+residual[1]*r.direction[2];
+    const requested=dist(from,intended);
+    if(requested>.005 && downstream>0 && Math.abs(downstream-p.current*requested)<.002){
+      state.currentTravel=(state.currentTravel||0)+downstream;
+      if(state.currentTravel>.12)
+        out.payoff='WASD drove the player '+round(state.walked)+' m through the field; measured '+round(state.currentTravel)+' m extra downstream displacement beyond the locomotion input; elevation '+round(to[1])+' m';
+    }
+  } else if(p.element==='frost'){
+    const braking=(state.speed-speed)/dt;
+    if(!app.locomotion.moving && state.speed>.65 && speed>.1 && braking>0 && dist(from,r.position)<p.radius){
+      const dry=app._vendorHost.settings.move.deceleration;
+      if(Math.abs(braking-dry*.5)<.1) out.payoff='After movement key release on the shelf: player speed '+round(state.speed)+' → '+round(speed)+' m/s. Braking '+round(braking)+' m/s²; ordinary ground '+dry+' m/s²; '+r.ridges.length+' cover ridges';
+    }
   } else if(p.element==='holy' && state.shield) out.payoff=state.shield;
   else if(state.hit && m.tick>=state.contactTick+2) out.payoff=p.name+' '+state.hit+' · field persists through tick '+r.expiresTick;
   return out;
@@ -97,5 +117,37 @@ export async function manual(d,uid) {
     if(!info)break;
     await d.page.keyboard.down(info);
     try {await d.advance(2);} finally {await d.page.keyboard.up(info);}
+  }
+}
+
+// Both manual and one-click routes receive identical keyboard follow-through.
+export async function exercise(d,uid) {
+  const slug=uid.split('/').at(-1);
+  const walking=['continental-uprising','the-glass-labyrinth','glaciers-dominion','the-living-floodplain','jetstream-province'];
+  if(!walking.includes(slug)) return;
+  await d.advance(32);
+  await d.frame.evaluate(()=>window.focus());
+  // Actual arena click gives the child frame keyboard focus. The mechanic's
+  // one-shot aim is consumed by this point.
+  await d.aim(0,-2);
+  await d.advance(2);
+  for(let n=0;n<35;n++){
+    const aim=await d.frame.evaluate(slug=>{
+      const s=app.combat.mechanics.systems,r=[...s.worldshape.regions.values()].at(-1);
+      if(!r)return null;
+      const cover=slug==='the-glass-labyrinth'||slug==='continental-uprising';
+      const body=app.character.position;
+      const target=cover?[...r.ridges].sort((a,b)=>Math.hypot(body.x-a.x,body.z-a.z)-Math.hypot(body.x-b.x,body.z-b.z))[0]:{x:r.position[0],z:r.position[2]};
+      const cam=app.camera.getWorldDirection(body.clone());cam.y=0;cam.normalize();
+      const x=target.x-body.x,z=target.z-body.z;
+      const forward=x*cam.x+z*cam.z,side=x*(-cam.z)+z*cam.x;
+      return Math.abs(forward)>Math.abs(side)?(forward>0?'w':'s'):(side>0?'d':'a');
+    },slug);
+    if(!aim)break;
+    await d.page.keyboard.down(aim);
+    let status;
+    try{status=await d.advance(3);}finally{await d.page.keyboard.up(aim);}
+    if(slug==='glaciers-dominion' && n>=3) status=await d.advance(2);
+    if(status.done)break;
   }
 }

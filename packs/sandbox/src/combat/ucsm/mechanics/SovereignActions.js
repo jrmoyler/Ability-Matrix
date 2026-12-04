@@ -20,7 +20,34 @@ function step(ctx, side, forward) {
   return dist(owner.position, origin);
 }
 
+function conductionTarget(systems, owner, aim) {
+  const marked = [...systems.m.entities.values()].filter(e => e.alive && e.teamId !== owner.teamId &&
+    e.statuses.some(status => status.tag === 'charged' && status.expiresTick > systems.m.tick));
+  const target = marked.filter(e => dist(e.position,aim) <= 1.3)
+    .sort((a,b) => dist(a.position,aim)-dist(b.position,aim) || a.id.localeCompare(b.id))[0];
+  if (!target || !marked.some(e=>e!==target && dist(e.position,owner.position)<=3 &&
+    dist(e.position,target.position)<=4)) return null;
+  return systems.worldshape.blocked(owner.position,target.position) ? null : target;
+}
+
 const actions = {
+  chain({ owner, origin, target, systems, flash }) {
+    const length=dist(origin,target.position);
+    if (length <= .8) return;
+    const travel=(length-.8)/length;
+    const end=[origin[0]+(target.position[0]-origin[0])*travel,origin[1],origin[2]+(target.position[2]-origin[2])*travel];
+    owner.position=systems.worldshape.move(origin,end);
+    flash('conduction-dash',owner.position);
+  },
+  tide(input) {
+    const {active,origin,owner,systems,cast,flash}=input;
+    if (!step(input,0,Math.min(3.35,dist(origin,input.aim)))) return;
+    active.dodgeFrom=origin;
+    active.dodgeTo=[...owner.position];
+    const shape=lane(origin,owner.position,.55);
+    systems.emit(cast,{type:'terrain-impact',shape,tags:['tidal-wake']});
+    flash('liquid-dodge',owner.position);
+  },
   orrery({ active, close, strike, aim }) {
     const order = (active.orbits ??= [0, 1, 2]);
     if (close) order.push(order.shift());
@@ -116,6 +143,8 @@ export function royalStrike(systems, active, at) {
     action = actions[preset.passive],
     owner = systems.m.entities.get(active.ownerId);
   if (!action || !owner?.alive || systems.m.tick < (active.nextStroke ?? 0) || !systems.canEmit()) return false;
+  const target = preset.passive === 'chain' ? conductionTarget(systems, owner, at) : null;
+  if (preset.passive === 'chain' && !target) return false;
   const origin = [...owner.position],
     distance = dist(origin, at),
     direction =
@@ -145,7 +174,7 @@ export function royalStrike(systems, active, at) {
     flash(tag, aim);
     return ids;
   };
-  action({ systems, active, preset, owner, origin, direction, aim, close: distance <= 3.35, cast, flash, strike });
+  action({ systems, active, preset, owner, origin, direction, aim, target, close: distance <= 3.35, cast, flash, strike });
   return true;
 }
 
@@ -178,6 +207,14 @@ export function stepRoyalEcho(systems, active) {
 export function royalFinish(systems, active, owner) {
   const preset = systems.preset(active),
     result = { bonus: 0, extra: [], radius: preset.finisherRadius, element: preset.element };
+  if (preset.passive === 'tide' && active.dodgeFrom) {
+    // Carry the finisher along the last player-made wake. A target inside the
+    // ordinary release radius still takes the original radial hit exactly once.
+    const cast={...active,id:active.id+':serpent',position:[...active.dodgeFrom]};
+    const shape=lane(active.dodgeFrom,owner.position,.55);
+    const ids=systems.targets(cast,shape).filter(id=>dist(systems.m.entities.get(id).position,owner.position)>result.radius);
+    if (ids.length) result.extra.push({cast,event:{type:'hit',targetIds:ids,shape,damage:preset.damage+active.bank,tags:['tidal-serpent']}});
+  }
   if (preset.passive === 'rune' && active.runes?.length) {
     const bolts = active.runes.filter((r) => r === 'bolt').length;
     result.radius += (active.runes.length - bolts) * 0.5;

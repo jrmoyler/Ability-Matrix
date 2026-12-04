@@ -1,0 +1,277 @@
+{
+  "uid": "mechanics/weave/plague-circuit",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/plague-circuit"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 5208,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 5280,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 5886
+        },
+        "recoveryUntil": 5283,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.44999999999999996,
+            "shield": 0,
+            "at": [
+              1.598,
+              0,
+              -2.361
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.44999999999999996,
+            "shield": 0,
+            "at": [
+              1.598,
+              0,
+              -3.611
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:5210:55",
+          "mc:5233:56",
+          "mc:5256:57"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/plague-circuit"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 5465,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 5570,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 6162
+        },
+        "recoveryUntil": 5559,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.44999999999999996,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:5468:58",
+          "mc:5500:59",
+          "mc:5532:60"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 5247,
+      "description": "2 placed anchors form 1 live links; first link mc:5210:55:mc:5233:56"
+    },
+    "payoff": {
+      "tick": 5271,
+      "description": "mc:5210:55:network:5270:mc:5210:55:mc:5233:56 hit dummy:0: vitality 1 → 0.45; exposure poisoned; 3 links remain."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 5514,
+      "description": "2 placed anchors form 1 live links; first link mc:5468:58:mc:5500:59"
+    },
+    "payoff": {
+      "tick": 5547,
+      "description": "mc:5468:58:network:5546:mc:5500:59:mc:5532:60 hit dummy:1: vitality 1 → 0.45; exposure poisoned; 3 links remain."
+    }
+  }
+}

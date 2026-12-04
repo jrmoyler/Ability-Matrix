@@ -622,6 +622,7 @@ export class App {
 
   clearEffects() {
     this.combat?.mechanics.clear();
+    this.combat?.manager.clearTerrainEffects();
     this.aim.cancel();
     this.abilities.clear();
     for (const runtime of this.runtimes.values()) runtime.clear();
@@ -819,6 +820,7 @@ export class App {
     const moveFrom = this.character.position.toArray();
     this.locomotion.update(dt, {
       speedMultiplier: this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') : 1,
+      traction: this.combat?.enabled ? this.combat.mechanics.systems.worldshape.tractionAt(moveFrom) : 1,
       aiming: aim.isArmed,
       locked: this._summonOut(),
       abilities: this.abilities.active

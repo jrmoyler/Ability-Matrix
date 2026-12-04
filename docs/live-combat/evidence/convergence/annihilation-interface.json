@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/annihilation-interface",
+  "cast": {
+    "trigger": {
+      "tick": 11818,
+      "description": "arcane ingredient rg:autocast:mechanics/convergence/annihilation-interface:16 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 11844,
+      "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 42 ticks · owner caster; consumed rg:autocast:mechanics/convergence/annihilation-interface:16"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 12089,
+      "description": "arcane ingredient rg:mc:12042:42:terrain-impact from mechanics/worldshape/leyline-dominion in charge radius"
+    },
+    "payoff": {
+      "tick": 12115,
+      "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 37 ticks · owner caster; consumed rg:mc:12042:42:terrain-impact"
+    }
+  }
+}

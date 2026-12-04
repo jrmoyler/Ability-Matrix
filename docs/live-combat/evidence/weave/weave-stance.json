@@ -1,0 +1,409 @@
+{
+  "moves": [
+    "mechanics/weave/sanctum-concord",
+    "mechanics/stance/aegis-exemplar"
+  ],
+  "setup": "Three visible practice dummies. Player inputs place both shrines and activate the guard. Player places shrines on opposite sides of their own position. The probe submits labeled hostile shots against caster or shrine. No mechanic event or payoff is injected.",
+  "cases": [
+    {
+      "kind": "successful",
+      "inputOrder": [
+        "Arm Sanctum Concord",
+        "Place two shrines",
+        "Stand on link",
+        "Arm mechanics/stance/aegis-exemplar",
+        "Take a hostile projectile"
+      ],
+      "expected": 0.0371,
+      "observed": 0.03710000000000002,
+      "pre": {
+        "frame": "weave-stance-successful-trigger.jpg",
+        "tick": 290,
+        "hp": 1,
+        "shields": 0,
+        "bank": 0,
+        "guard": null,
+        "energy": 88.79999999999988,
+        "anchors": [
+          {
+            "id": "mc:198:1",
+            "hp": 2
+          },
+          {
+            "id": "mc:230:2",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:198:1:mc:230:2"
+        ],
+        "events": [
+          {
+            "id": "mc:8:0:cast-start",
+            "uid": "mechanics/worldshape/continental-uprising",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:198:1:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:230:2:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:266:3:cast-start",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          }
+        ]
+      },
+      "post": {
+        "frame": "weave-stance-successful-payoff.jpg",
+        "tick": 291,
+        "hp": 0.9629,
+        "shields": 0,
+        "bank": 0.0689,
+        "guard": null,
+        "energy": 88.63333333333321,
+        "anchors": [
+          {
+            "id": "mc:198:1",
+            "hp": 2
+          },
+          {
+            "id": "mc:230:2",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:198:1:mc:230:2"
+        ],
+        "events": [
+          {
+            "id": "mc:8:0:cast-start",
+            "uid": "mechanics/worldshape/continental-uprising",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:198:1:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:230:2:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:266:3:cast-start",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:290:4",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.03710000000000001
+            },
+            "targets": [
+              "caster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "contested",
+      "inputOrder": [
+        "In the same encounter break a shrine",
+        "Take the next projectile"
+      ],
+      "expected": 0.06999999999999999,
+      "observed": 0.06999999999999995,
+      "pre": {
+        "frame": "weave-stance-contested-trigger.jpg",
+        "tick": 292,
+        "hp": 0.9629,
+        "shields": 0,
+        "bank": 0.0689,
+        "guard": null,
+        "energy": 88.46666666666654,
+        "anchors": [
+          {
+            "id": "mc:230:2",
+            "hp": 2
+          }
+        ],
+        "links": [],
+        "events": [
+          {
+            "id": "mc:198:1:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:230:2:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:266:3:cast-start",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:290:4",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.03710000000000001
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "ev:291:5",
+            "uid": "practice/weave-breaker",
+            "type": "terrain-impact",
+            "damage": null,
+            "targets": []
+          }
+        ]
+      },
+      "post": {
+        "frame": "weave-stance-contested-payoff.jpg",
+        "tick": 293,
+        "hp": 0.8929,
+        "shields": 0,
+        "bank": 0.19890000000000002,
+        "guard": null,
+        "energy": 88.29999999999987,
+        "anchors": [
+          {
+            "id": "mc:230:2",
+            "hp": 2
+          }
+        ],
+        "links": [],
+        "events": [
+          {
+            "id": "mc:230:2:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:266:3:cast-start",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:290:4",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.03710000000000001
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "ev:291:5",
+            "uid": "practice/weave-breaker",
+            "type": "terrain-impact",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:292:6",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.07
+            },
+            "targets": [
+              "caster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reverse",
+      "inputOrder": [
+        "Activate guard, then build both shrines and stand on the lane",
+        "Take projectile"
+      ],
+      "expected": 0.0371,
+      "observed": 0.03710000000000002,
+      "pre": {
+        "frame": "weave-stance-reverse-trigger.jpg",
+        "tick": 608,
+        "hp": 1,
+        "shields": 0,
+        "bank": 0,
+        "guard": null,
+        "energy": 53.33333333333302,
+        "anchors": [
+          {
+            "id": "mc:542:5",
+            "hp": 2
+          },
+          {
+            "id": "mc:574:6",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:542:5:mc:574:6"
+        ],
+        "events": [
+          {
+            "id": "ev:291:5",
+            "uid": "practice/weave-breaker",
+            "type": "terrain-impact",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:292:6",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.07
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "mc:480:4:cast-start",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:542:5:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:574:6:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          }
+        ]
+      },
+      "post": {
+        "frame": "weave-stance-reverse-payoff.jpg",
+        "tick": 609,
+        "hp": 0.9629,
+        "shields": 0,
+        "bank": 0.0689,
+        "guard": null,
+        "energy": 53.16666666666636,
+        "anchors": [
+          {
+            "id": "mc:542:5",
+            "hp": 2
+          },
+          {
+            "id": "mc:574:6",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:542:5:mc:574:6"
+        ],
+        "events": [
+          {
+            "id": "ev:292:6",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.07
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "mc:480:4:cast-start",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:542:5:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:574:6:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:608:10",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.03710000000000001
+            },
+            "targets": [
+              "caster"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

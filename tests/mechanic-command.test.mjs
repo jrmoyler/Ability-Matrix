@@ -91,3 +91,40 @@ test('duel Cast leaves death, energy, recovery and cooldown under combat control
   assert.equal(actor.recoveryUntil,52);
   assert.equal(h.systems.m.entities.get('caster').alive,false);
 });
+
+test('duel one-click fusion requires a real ingredient and a guard needs a real attack', async () => {
+  const {MechanicAutoCast} = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
+  const {Vector3} = await import('three');
+  const h=host(), s=h.systems, m=s.m;
+  h.app.duel={mode:'duel'};
+  h.app.character={position:new Vector3(),facing:0};
+  h.app.combat={manager:m,mechanics:h};
+  h.cast=(family,position,direction,action,uid)=>s.command({family,position,direction,action,uid});
+  const auto=new MechanicAutoCast(h);
+  auto.ahead=(x,z)=>[x,0,z];
+  auto._frames=async n=>{for(let i=0;i<n;i++)m.advance();};
+  const dry=await auto.cast(MECHANIC_PRESETS.convergence.uid);
+  assert.equal(dry.ok,false);
+  assert.match(dry.reason,/compatible/);
+  await auto._frames(s.t(3));
+  const guard=await auto.cast(MECHANIC_PRESETS.counter.uid);
+  assert.ok(guard.ok,guard.reason);
+  assert.ok(s.counter.windows.has('caster'));
+  await auto._frames(s.t(1));
+  assert.equal(s.counter.windows.size,0);
+  assert.equal(m.entities.has('practice-attacker'),false);
+  assert.equal(m.recentEvents.some(e=>e.abilityUid==='sandbox/strike'),false);
+});
+
+test('arena Clear removes a practice ingredient and a queued secondary footprint', () => {
+  const {systems:s}=host(), m=s.m;
+  const imprint={type:'terrain-impact',ownerId:'caster',teamId:'player',abilityUid:'sandbox/imprint',element:'water',position:[0,0,0],shape:{kind:'disc',x:0,z:0,r:1}};
+  m.submit({...imprint,eventId:'first'});
+  m.advance();
+  assert.ok(m.regions.size);
+  m.submit({...imprint,eventId:'delayed'});
+  m.clearTerrainEffects();
+  m.advance();
+  assert.equal(m.regions.size,0);
+  assert.ok(m.entities.get('caster').alive);
+});

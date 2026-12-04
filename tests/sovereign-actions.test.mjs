@@ -264,3 +264,23 @@ test('the false body and its outgoing strike remain individually owned and clear
   assert.equal(scene.children.length, 0);
   view.dispose();
 });
+
+test('Conduction dash requires two live charged foes and respects intervening terrain', () => {
+  const g=arena('storm'), other=g.m.upsertEntity({id:'second',teamId:'foes',position:[3,0,2.8]});
+  const tap=()=>royalStrike(g.s,g.a,other.position);
+  assert.equal(tap(),false);
+  for(const foe of [g.target,other]) foe.statuses.push({tag:'charged',expiresTick:g.m.tick+60});
+  const blocked=g.s.worldshape.blocked.bind(g.s.worldshape);
+  g.s.worldshape.blocked=()=>true;
+  assert.equal(tap(),false);
+  g.s.worldshape.blocked=blocked;
+  assert.equal(tap(),true);
+  assert.ok(g.owner.position[0]>2 && g.owner.position[2]>2);
+});
+test('a liquid dodge moves the caster and leaves a committed water wake', () => {
+  const g=arena('water');
+  g.click([2,0,1]);
+  assert.deepEqual(g.a.dodgeFrom,[0,0,0]);
+  assert.ok(g.owner.position[0]>1.9);
+  assert.ok([...g.m.regions.values()].some(r=>r.tag==='tidal-wake' && r.element==='water'));
+});

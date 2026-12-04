@@ -153,3 +153,32 @@ test('distinct anchor arrangements use finite real geometry and release resource
  for (const p of WEAVE_VARIANTS) { const g=v.build('anchor',{uid:p.uid}); const records=[]; g.traverse(n => {if(n.isMesh) records.push([n.geometry.type,n.position.toArray(),n.scale.toArray()]);}); assert.ok(records.length >= 9,p.name); signatures.push(JSON.stringify(records)); }
  assert.equal(new Set(signatures).size,WEAVE_VARIANTS.length); v.dispose();
 });
+
+test('a repeated mesh contact freezes the chilled body only until its exposure expires', () => {
+ const {m,s} = setup('chain');
+ const uid = 'mechanics/weave/cryostasis-mesh';
+ // Place through the same activation path using the frost preset.
+ for (const [id,x] of [['a',1],['b',9]]) assert.equal(s.weave.activate({id,uid,family:'weave',ownerId:'caster',position:[x,0,0]}),null);
+ m.advance();
+ assert.equal(s.speed('enemy'),.65);
+ const enemy = m.entities.get('enemy');
+ for(let i=0;i<s.t(1);i++)m.advance();
+ assert.equal(s.speed('enemy'),0);
+ const frost = enemy.statuses.find(status=>status.tag==='frozen');
+ assert.equal(enemy.statuses.find(status=>status.tag==='brittle').expiresTick,frost.expiresTick);
+ m.setPosition('enemy',5,0,7);
+ while(m.tick<=frost.expiresTick)m.advance();
+ assert.equal(s.speed('enemy'),1);
+});
+
+test('a conducted arc interrupts a charging target without removing other actors or charging twice', () => {
+ const {m,s,place} = setup('chain');
+ const command=s.command({family:'worldshape',ownerId:'other',position:[6,0,4]});
+ m.advance();
+ assert.ok(s.pending.some(c=>c.id===command.id));
+ place('a',[1,0,0]); place('b',[9,0,0]);
+ m.advance();
+ assert.equal(s.pending.some(c=>c.id===command.id),false);
+ assert.equal(s.results.find(c=>c.id===command.id)?.reason,'Interrupted by Neural Thunder Grid');
+ assert.equal(s.weave.anchors.size,2);
+});

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/chrono-convergence",
+  "cast": {
+    "trigger": {
+      "tick": 13901,
+      "description": "motion ingredient rg:autocast:mechanics/convergence/chrono-convergence:20 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 13946,
+      "description": "Paradox Velocity · recorded targets struck by both delayed replays · owner caster; consumed rg:autocast:mechanics/convergence/chrono-convergence:20"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 14190,
+      "description": "motion ingredient rg:mc:14144:54:terrain-impact from mechanics/worldshape/kinetic-landscape in charge radius"
+    },
+    "payoff": {
+      "tick": 14235,
+      "description": "Paradox Velocity · recorded targets struck by both delayed replays · owner caster; consumed rg:mc:14144:54:terrain-impact"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/stance/crown-of-the-first-ember",
+  "cast": {
+    "trigger": {
+      "tick": 213,
+      "description": "Crown of the First Ember held; bank 0.063 from absorbed damage; caster health 0.747, sovereignty 89.83"
+    },
+    "payoff": {
+      "tick": 237,
+      "description": "Crown of the First Ember released; dummy:0 health + shield 1.000 → 0.000; bank 0.217 and held form consumed. Signature observations: no separate passive observed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 519,
+      "description": "Crown of the First Ember held; bank 0.060 from absorbed damage; caster health 0.760, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 529,
+      "description": "Crown of the First Ember released; dummy:0 health + shield 1.000 → 0.000; bank 0.060 and held form consumed. Signature observations: no separate passive observed"
+    }
+  }
+}

@@ -189,3 +189,12 @@ test('a terrain pulse reaches ground behind its own cover while the same ridge s
     assert.equal(m.entities.get('ally').health, 20, p.name);
   }
 });
+
+test("Glacier's Dominion changes traction only inside the live shelf", () => {
+  const glacier = WORLDSHAPE_VARIANTS.find(p => p.style === 'glacier');
+  const { m, s } = setup(glacier);
+  assert.equal(s.worldshape.tractionAt([0,0,0]), 0.5);
+  assert.equal(s.worldshape.tractionAt([glacier.radius+0.01,0,0]), 1);
+  ticks(m, s.t(glacier.life)+1);
+  assert.equal(s.worldshape.tractionAt([0,0,0]), 1);
+});

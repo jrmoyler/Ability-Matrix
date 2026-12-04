@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/absolute-crystallization",
+  "cast": {
+    "trigger": {
+      "tick": 693,
+      "description": "water ingredient rg:autocast:mechanics/convergence/absolute-crystallization:2 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 709,
+      "description": "Glacial Bloom consumed rg:autocast:mechanics/convergence/absolute-crystallization:2; 0.7 shaped hit to dummy:0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 946,
+      "description": "water ingredient rg:mc:900:5:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+    },
+    "payoff": {
+      "tick": 962,
+      "description": "Glacial Bloom consumed rg:mc:900:5:terrain-impact; 0.7 shaped hit to dummy:0"
+    }
+  }
+}

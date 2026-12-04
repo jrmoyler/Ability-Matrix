@@ -162,7 +162,38 @@ export function alliedWindow(systems, windows, target) {
 export function counterPracticeHit(preset, drill = false) {
   if (preset?.practiceHit) return preset.practiceHit;
   const damage = drill ? 0.3 : 0.4;
+  if (preset?.uid === 'mechanics/counter/faultline-retort') return {element:'earth',damage,tags:['heavy','melee']};
+  if (preset?.uid === 'mechanics/counter/shatterpoint-reversal') return {element:'fire',damage,tags:['melee']};
   if (preset?.uid === 'mechanics/counter/undertow-reversal') return {element:'motion', damage, tags:['rush']};
+  if (preset?.uid === 'mechanics/counter/facet-reprisal') return {element:'fire', damage, tags:['projectile']};
   const tag = preset?.meleeReach ? 'melee' : (drill || preset?.store) ? 'projectile' : 'pulse';
   return { element: preset?.antidote ? 'poison' : 'fire', damage, tags: [tag] };
+}
+
+// A crystal corner reflector returns a projectile along its incident line.
+// Resolve its first live contact along that line, including actors which have
+// moved between release and impact. The defender and allies cannot be struck.
+export function reflectedContact(s, defender, source, hit, range) {
+  const from=defender.position, origin=hit.sourcePosition ?? source.position;
+  const dx=origin[0]-from[0], dz=origin[2]-from[2], length=Math.hypot(dx,dz);
+  if(length<.001) return source;
+  const x=dx/length,z=dz/length;
+  let closest, near=Infinity;
+  for(const actor of s.m.entities.values()){
+    if(!actor.alive || actor.teamId===defender.teamId) continue;
+    const ax=actor.position[0]-from[0], az=actor.position[2]-from[2], depth=ax*x+az*z;
+    if(depth<0 || depth>range || depth>=near || Math.abs(ax*z-az*x)>.4) continue;
+    if(s.worldshape.blocked(from,actor.position))continue;
+    closest=actor; near=depth;
+  }
+  return closest;
+}
+
+// A two-contact drill exposes whether freezing the attacking limb actually
+// stops its follow-through. Both contacts pass through normal hit filtering.
+export function submitCounterPracticeStrike(manager,preset,event){
+  manager.submit(event);
+  if(preset?.uid === 'mechanics/counter/shatterpoint-reversal'){
+    manager.submit({...event,eventId:(event.eventId??'practice:'+manager.tick)+':follow-through'});
+  }
 }

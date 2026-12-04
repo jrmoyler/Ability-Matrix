@@ -30,6 +30,8 @@ function shot(ctx, source, to, damage, extra = {}) {
 }
 export function stage(ctx) {
   const {m, s, p, state, app} = ctx;
+  state.previousEvents = new Set(m.recentEvents);
+  state.preRouteEvents ??= new Set(m.recentEvents);
   state.before = Object.fromEntries(
     [...m.entities.values()].map((e) => [e.id, vit(e)]),
   );
@@ -53,6 +55,9 @@ export function stage(ctx) {
       }[p.behavior] ?? mid;
     const first = moveDummy(ctx, 0, at);
     const second = moveDummy(ctx, 1, [at[0], 0, at[2] - 1.25]);
+    // Give the frost target enough ordinary shield to survive two independent
+    // lane contacts. Its normal damage, chill, freeze and expiry still run.
+    if (p.uid.endsWith('/cryostasis-mesh')) m.entities.get(first).shields += 1.5;
     state.arena = {
       mid,
       first,
@@ -65,6 +70,11 @@ export function stage(ctx) {
       ['draft', 'shadow-step', 'root-conduit', 'sanctuary'].includes(p.behavior)
     )
       app.character.position.set(...mid);
+    if (p.behavior === 'chain') {
+      // An actual hostile command in its windup is the interruption target.
+      const pending=s.command({family:'worldshape',ownerId:second,position:[at[0]+3,0,at[2]-1.25]});
+      state.arena.charge=pending.id;
+    }
     if (p.behavior === 'root-conduit') shot(ctx, second, 'caster', 0.25);
     return;
   }
@@ -110,6 +120,16 @@ export function observe(ctx) {
   const a = state.arena;
   if (!a) return result;
   const caster = m.entities.get('caster');
+  if (p.uid.endsWith('/cryostasis-mesh')) {
+    const target=m.entities.get(a.first);
+    const cold=target.statuses.find(s=>s.tag==='chilled');
+    if (cold && cold.stacks===1) state.firstChill={tick:m.tick,speed:s.speed(target.id)};
+    if (state.firstChill && target.statuses.some(s=>s.tag==='brittle') && s.speed(target.id)===0) {
+      result.payoff='Armored target '+target.id+' slowed to ×'+state.firstChill.speed+' on tick '+state.firstChill.tick+
+        ', then froze at ×0 with brittle exposure and '+fmt(vit(target))+' remaining vitality.';
+    }
+    return result;
+  }
   if (p.behavior === 'draft' && s.speed('caster') >= p.draftSpeed)
     result.payoff =
       'Caster on the wind lane has measured movement multiplier ' +
@@ -134,7 +154,7 @@ export function observe(ctx) {
       ' on the connected root.';
   if (['equilibrium', 'sanctuary'].includes(p.behavior)) {
     const hit = m.recentEvents.findLast(
-      (e) => e.abilityUid === 'drill/weave-contact',
+      (e) => !state.preRouteEvents.has(e) && e.abilityUid === 'drill/weave-contact',
     );
     if (hit && state.struck) {
       if (
@@ -180,12 +200,19 @@ export function observe(ctx) {
   }[p.behavior];
   const hit = m.recentEvents.findLast(
     (e) =>
+      !state.previousEvents.has(e) &&
       e.type === 'hit' &&
       e.abilityUid === p.uid &&
+      a.nodes.some(id=>e.castId?.startsWith(id+':')) &&
       (!suffix || e.castId?.includes(suffix)) &&
       e.targetIds.some((id) => state.before[id] > vit(m.entities.get(id))),
   );
   if (hit) {
+    if (p.behavior==='shatter' && (links.length!==1 || m.anchors.has(a.nodes[0]))) return result;
+    if (p.behavior==='chain') {
+      const interruption=s.results.find(r=>r.id===a.charge && r.reason==='Interrupted by Neural Thunder Grid');
+      if (!interruption) return result;
+    }
     const id = hit.targetIds.find(
       (id) => state.before[id] > vit(m.entities.get(id)),
     );
@@ -197,7 +224,7 @@ export function observe(ctx) {
       fmt(state.before[id]) +
       ' → ' +
       fmt(vit(m.entities.get(id))) +
-      '; exposure ' +
+      (p.behavior==='chain'?' with interrupted windup '+a.charge:'') + '; exposure ' +
       m.entities
         .get(id)
         .statuses.map((s) => s.tag)

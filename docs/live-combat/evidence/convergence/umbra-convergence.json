@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/convergence/umbra-convergence",
+  "cast": {
+    "trigger": {
+      "tick": 11313,
+      "description": "illusion ingredient rg:autocast:mechanics/convergence/umbra-convergence:15 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 11342,
+      "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster; consumed rg:autocast:mechanics/convergence/umbra-convergence:15"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 11584,
+      "description": "illusion ingredient rg:mc:11539:39:terrain-impact from mechanics/worldshape/unreliable-reality in charge radius"
+    },
+    "payoff": {
+      "tick": 11613,
+      "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster; consumed rg:mc:11539:39:terrain-impact"
+    }
+  }
+}

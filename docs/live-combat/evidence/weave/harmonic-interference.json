@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/weave/harmonic-interference",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/harmonic-interference"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 4084,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 4168,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 4774
+        },
+        "recoveryUntil": 4171,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              0.416,
+              0,
+              -3.149
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              0.416,
+              0,
+              -4.399
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:4098:43",
+          "mc:4121:44",
+          "mc:4144:45"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/harmonic-interference"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 4353,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 4458,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 5050
+        },
+        "recoveryUntil": 4447,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              -1.5,
+              0,
+              -2.8
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.15000000000000002,
+            "shield": 0,
+            "at": [
+              -1.5,
+              0,
+              -4.05
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:4356:46",
+          "mc:4388:47",
+          "mc:4420:48"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 4135,
+      "description": "2 placed anchors form 1 live links; first link mc:4098:43:mc:4121:44"
+    },
+    "payoff": {
+      "tick": 4168,
+      "description": "mc:4098:43:network:4167:mc:4098:43 hit dummy:0: vitality 1 → 0.15; exposure resonating; 3 links remain."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 4402,
+      "description": "2 placed anchors form 1 live links; first link mc:4356:46:mc:4388:47"
+    },
+    "payoff": {
+      "tick": 4435,
+      "description": "mc:4356:46:network:4434:mc:4356:46 hit dummy:0: vitality 1 → 0.15; exposure resonating; 3 links remain."
+    }
+  }
+}

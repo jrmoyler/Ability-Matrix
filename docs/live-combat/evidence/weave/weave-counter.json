@@ -1,0 +1,427 @@
+{
+  "moves": [
+    "mechanics/weave/sanctum-concord",
+    "mechanics/counter/shatterpoint-reversal"
+  ],
+  "setup": "Three visible practice dummies. Player inputs place both shrines and activate the guard. Player places shrines on opposite sides of their own position. The probe submits labeled hostile shots against caster or shrine. No mechanic event or payoff is injected.",
+  "cases": [
+    {
+      "kind": "successful",
+      "inputOrder": [
+        "Arm Sanctum Concord",
+        "Place two shrines",
+        "Stand on link",
+        "Arm mechanics/counter/shatterpoint-reversal",
+        "Take a hostile projectile in the partial window"
+      ],
+      "expected": 0.053000000000000005,
+      "observed": 0.05300000000000005,
+      "pre": {
+        "frame": "weave-counter-successful-trigger.jpg",
+        "tick": 871,
+        "hp": 1,
+        "shields": 0,
+        "bank": null,
+        "guard": "mechanics/counter/shatterpoint-reversal",
+        "energy": 87.73333333333326,
+        "anchors": [
+          {
+            "id": "mc:796:7",
+            "hp": 2
+          },
+          {
+            "id": "mc:828:8",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:796:7:mc:828:8"
+        ],
+        "events": [
+          {
+            "id": "mc:574:6:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:608:10",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.03710000000000001
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "mc:796:7:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:828:8:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:864:9:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          }
+        ]
+      },
+      "post": {
+        "frame": "weave-counter-successful-payoff.jpg",
+        "tick": 872,
+        "hp": 0.947,
+        "shields": 0,
+        "bank": null,
+        "guard": null,
+        "energy": 87.99999999999993,
+        "anchors": [
+          {
+            "id": "mc:796:7",
+            "hp": 2
+          },
+          {
+            "id": "mc:828:8",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:796:7:mc:828:8"
+        ],
+        "events": [
+          {
+            "id": "ev:608:10",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.03710000000000001
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "mc:796:7:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:828:8:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:864:9:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:871:14",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.053000000000000005
+            },
+            "targets": [
+              "caster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "contested",
+      "inputOrder": [
+        "In the same encounter break a shrine",
+        "Rearm counter after recovery",
+        "Take the next projectile"
+      ],
+      "expected": 0.1,
+      "observed": 0.09999999999999998,
+      "pre": {
+        "frame": "weave-counter-contested-trigger.jpg",
+        "tick": 927,
+        "hp": 0.947,
+        "shields": 0,
+        "bank": null,
+        "guard": "mechanics/counter/shatterpoint-reversal",
+        "energy": 89.6,
+        "anchors": [
+          {
+            "id": "mc:828:8",
+            "hp": 2
+          }
+        ],
+        "links": [],
+        "events": [
+          {
+            "id": "mc:828:8:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:864:9:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:871:14",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.053000000000000005
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "ev:872:15",
+            "uid": "practice/weave-breaker",
+            "type": "terrain-impact",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:920:10:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          }
+        ]
+      },
+      "post": {
+        "frame": "weave-counter-contested-payoff.jpg",
+        "tick": 928,
+        "hp": 0.847,
+        "shields": 0,
+        "bank": null,
+        "guard": null,
+        "energy": 89.86666666666666,
+        "anchors": [
+          {
+            "id": "mc:828:8",
+            "hp": 2
+          }
+        ],
+        "links": [],
+        "events": [
+          {
+            "id": "mc:864:9:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:871:14",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.053000000000000005
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "ev:872:15",
+            "uid": "practice/weave-breaker",
+            "type": "terrain-impact",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:920:10:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:927:17",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.1
+            },
+            "targets": [
+              "caster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reverse",
+      "inputOrder": [
+        "Activate guard, then build both shrines and stand on the lane",
+        "Take projectile"
+      ],
+      "expected": 0.10600000000000001,
+      "observed": 0.10599999999999998,
+      "pre": {
+        "frame": "weave-counter-reverse-trigger.jpg",
+        "tick": 1226,
+        "hp": 1,
+        "shields": 0,
+        "bank": null,
+        "guard": null,
+        "energy": 97.33333333333323,
+        "anchors": [
+          {
+            "id": "mc:1160:12",
+            "hp": 2
+          },
+          {
+            "id": "mc:1192:13",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:1160:12:mc:1192:13"
+        ],
+        "events": [
+          {
+            "id": "mc:920:10:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:927:17",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.1
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "mc:1115:11:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:1160:12:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:1192:13:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          }
+        ]
+      },
+      "post": {
+        "frame": "weave-counter-reverse-payoff.jpg",
+        "tick": 1227,
+        "hp": 0.894,
+        "shields": 0,
+        "bank": null,
+        "guard": null,
+        "energy": 97.5999999999999,
+        "anchors": [
+          {
+            "id": "mc:1160:12",
+            "hp": 2
+          },
+          {
+            "id": "mc:1192:13",
+            "hp": 2
+          }
+        ],
+        "links": [
+          "mc:1160:12:mc:1192:13"
+        ],
+        "events": [
+          {
+            "id": "ev:927:17",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.1
+            },
+            "targets": [
+              "caster"
+            ]
+          },
+          {
+            "id": "mc:1115:11:cast-start",
+            "uid": "mechanics/counter/shatterpoint-reversal",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:1160:12:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "mc:1192:13:cast-start",
+            "uid": "mechanics/weave/sanctum-concord",
+            "type": "cast-start",
+            "damage": null,
+            "targets": []
+          },
+          {
+            "id": "ev:1226:21",
+            "uid": "practice/weave-projectile",
+            "type": "hit",
+            "damage": 0.2,
+            "perTarget": {
+              "caster": 0.10600000000000001
+            },
+            "targets": [
+              "caster"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

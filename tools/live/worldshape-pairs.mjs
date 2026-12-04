@@ -18,7 +18,7 @@ async function record(d,id,phase) {
       imprints:[...m.regions.values()].map(r=>({id:r.id,uid:r.sourceUid,element:r.element,expires:r.expiresTick})),
       results:s.results.slice(-10).map(({uid,id,ok,reason})=>({uid,id,ok,reason})),
       events:m.recentEvents.slice(-40).map(e=>({id:e.eventId,uid:e.abilityUid,type:e.type,consumed:e.consumeRegions})),
-      reactionLog:m.log.slice(-8).map(row=>({kind:row.kind,sources:row.sourceEventIds}))};
+      reactionLog:m.log.slice(-8).map(row=>({kind:row.kind,sources:row.sourceEventIds,participants:row.participantIds,terrain:row.worldDeltas,status:row.statusDeltas}))};
   });
   const file=id+'-'+phase+'.jpg';
   const image=await d.frame.evaluate(()=>review.snapshot());
@@ -85,9 +85,39 @@ async function weaveAndWall(d,reverse) {
   return {id,moves:[wall,fire],site,inputs:reverse?['Place two anchors','Raise ridge across link','Wait for expiry']:['Raise ridge','Place first anchor','Try opposite anchor through ridge','Wait for expiry and retry'],
     expected:'An existing pair loses its link while the ridge blocks line of sight and reconnects on expiry. The same ridge refuses the second anchor if built first.',log};
 }
+// Use ordinary standard casts to create the substrate or catalyst. Trace the
+// resolution participants and world deltas as well as the named reaction.
+async function materialInteraction(d, world, standard, reaction, index) {
+  const id='material-'+world.split('/').at(-1)+'-'+index;
+  await d.reset(world,'pair');
+  await armAt(d,world,1,-3);
+  const terrain=await record(d,id,'terrain');
+  assert.ok(terrain.fields.some(r=>r.uid===world));
+  await d.select(standard); await d.clickArm(); await d.advance(3); await d.aim(1,-3);
+  let result;
+  for(let i=0;i<40;i++){
+    await d.advance(3);
+    result=await d.frame.evaluate(name=>app.combat.manager.log.findLast(row=>row.kind===name),reaction);
+    if(result) break;
+  }
+  assert.ok(result,world+' + '+standard+' should resolve '+reaction);
+  const impact=await record(d,id,'reaction');
+  assert.ok(result.worldDeltas.length || result.statusDeltas.length || result.participantIds.length,'committed reaction outcome');
+  await writeFile(join(d.out,id+'.json'),JSON.stringify({id,world,standard,reaction,result,log:[terrain,impact]},null,2)+'\n');
+}
+
 export async function pairs(d){
   for(const run of [()=>floodAndStorm(d,false),()=>floodAndStorm(d,true),()=>weaveAndWall(d,false),()=>weaveAndWall(d,true)]){
     const row=await run(); await writeFile(join(d.out,row.id+'.json'),JSON.stringify(row,null,2)+'\n');
     console.log('verified',row.id);
+  }
+  const materials = [
+    ['the-scorched-kingdom','codex/pollen','Wildfire'],
+    ['the-scorched-kingdom','codex/downburst','Firestorm'],
+    ['stormground','codex/maelstrom','Storm Conduction'],
+    ['the-glass-labyrinth','codex/aureole','Prism Cathedral']
+  ];
+  for(const [i,[slug,spell,reaction]] of materials.entries()) {
+    await materialInteraction(d,'mechanics/worldshape/'+slug,spell,reaction,i);
   }
 }

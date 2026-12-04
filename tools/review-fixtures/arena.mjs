@@ -58,8 +58,12 @@ export function installArena(app, live = false) {
       app.dummies.reset();
       if (live) {
         // Clear removes effects; a fresh route also needs pristine body vitals.
+        // Observers must never match a previous route's event or reaction.
+        m.recentEvents.length = 0;
+        m.log.length = 0;
         for (const body of m.entities.values()) {
           if (body.id !== 'caster' && !body.id.startsWith('dummy')) continue;
+          body.statuses.length = 0;
           body.shields = 0;
           body.health = body.maxHealth;
           body.pendingKill = false;
