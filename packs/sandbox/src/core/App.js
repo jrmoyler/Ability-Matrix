@@ -92,6 +92,18 @@ export class App {
      * spending one slot never locks the other out.
      */
     this.cooldowns = new Map();
+    /**
+     * Sandbox rule: every cast fires the moment it is asked for. Cooldowns are
+     * still tracked (the HUD sweeps them) but never hold a cast back. Turn off
+     * to play with the authored cooldowns.
+     */
+    this.freeCast = new URLSearchParams(location.search).get('cooldowns') !== '1';
+    /** uids whose first instance has been built and drawn once. */
+    this._warmed = new Set();
+    /** Background warm-up state (see `warmEverything`). */
+    this.warmup = { done: 0, total: 0, running: false, finished: false };
+    /** Real time (ms) of the last player cast; the warm-up keeps out of its way. */
+    this._lastCastAt = 0;
     /** uid → native group pack, so a native id can be addressed by uid. */
     this.nativePack = new Map();
     for (const group of NATIVE_GROUPS) for (const id of group.ids) this.nativePack.set(id, group.pack);
@@ -363,10 +375,10 @@ export class App {
   }
 
   /** Load (once) the engine of a source pack. */
-  loadRuntime(pack) {
+  loadRuntime(pack, { quiet = false } = {}) {
     if (this.runtimes.has(pack)) return Promise.resolve(this.runtimes.get(pack));
     if (this._runtimeLoads.has(pack)) return this._runtimeLoads.get(pack);
-    const loadingNotice = this.hud.showToast(`Loading ${VENDOR_PACKS[pack]?.title ?? pack}…`, 4000);
+    const loadingNotice = quiet ? null : this.hud.showToast(`Loading ${VENDOR_PACKS[pack]?.title ?? pack}…`, 4000);
     const job = loadVendorRuntime(pack, this._vendorHost).then((runtime) => {
       this.runtimes.set(pack, runtime);
       this.combat?._wrapRuntime(runtime);
@@ -380,7 +392,7 @@ export class App {
       return runtime;
     }).finally(() => {
       this._runtimeLoads.delete(pack);
-      this.hud.dismissToast(loadingNotice);
+      if (loadingNotice != null) this.hud.dismissToast(loadingNotice);
     });
     this._runtimeLoads.set(pack, job);
     return job;
@@ -400,6 +412,17 @@ export class App {
    * in the right aim indicator.
    */
   async select(uid, options = {}) {
+    // Background warm-up yields to a selection the player is waiting on.
+    this._selecting = (this._selecting ?? 0) + 1;
+    try {
+      return await this._select(uid, options);
+    } finally {
+      this._selecting -= 1;
+      this._lastCastAt = performance.now();
+    }
+  }
+
+  async _select(uid, options = {}) {
     if (this.combat) { this.combat.mechanics.selected = null; this.combat.mechanics.selectedUid = null; }
     const ref = this.parse(uid);
     const selection = this.pendingSelection = Symbol();
@@ -411,7 +434,7 @@ export class App {
       this.abilities.select(ref.id);
       this.aim.setElement(ref.id);
       this.hud.setElement(ref.id, options);
-      if (options.prepare !== false) this._prepare(() => this.abilities.prewarm(ref.id));
+      if (options.prepare !== false) this._prepare(uid, () => this.abilities.prewarm(ref.id));
     } else {
       if (!VENDOR_PACKS[ref.pack]) throw new Error(`Unknown pack ${ref.pack}`);
       const runtime = await this.loadRuntime(ref.pack);
@@ -419,7 +442,7 @@ export class App {
       if (!runtime.ids.includes(ref.id)) throw new Error(`Unknown ability ${uid}`);
       this.slot = { ...ref, runtime };
       runtime.select(ref.id);
-      if (options.prepare !== false) this._prepare(() => runtime.prewarm(ref.id));
+      if (options.prepare !== false) this._prepare(uid, () => runtime.prewarm(ref.id));
     }
 
     if (previous !== this.activeAim) {
@@ -443,9 +466,84 @@ export class App {
     return runtime ? { uid, pack: ref.pack, id: ref.id, ...runtime.meta(ref.id) } : { uid, pack: ref.pack, id: ref.id };
   }
 
-  _prepare(build) {
+  /**
+   * Build an ability's first instance and draw it once, so its first cast does
+   * not compile shaders mid-frame. Done once per uid: a second selection of the
+   * same ability used to pay for a whole extra pipeline frame again.
+   */
+  _prepare(uid, build) {
+    this._warmed ??= new Set();
+    if (this._warmed.has(uid)) return;
+    this._warmed.add(uid);
     const ability = build();
     if (ability?.group) this._warmDraw([ability.group]);
+  }
+
+  /**
+   * Load every engine and warm every ability in the background, one at a time,
+   * so that no cast ever waits on a download, a geometry build or a shader
+   * compile. Each step is one extra pipeline draw at most, scheduled into idle
+   * time and held off while something is being cast, so it never competes with
+   * a cast in flight.
+   *
+   * `?warm=0` turns it off; devices reporting 2 GB of memory or less load the
+   * engines but skip drawing every ability.
+   */
+  async warmEverything() {
+    if (this.warmup.running || this.warmup.finished) return this.warmup;
+    if (new URLSearchParams(location.search).get('warm') === '0') return this.warmup;
+    this.warmup.running = true;
+    const lowMemory = (navigator.deviceMemory ?? 8) <= 2;
+    const idle = () => new Promise((resolve) => {
+      const go = () => (window.requestIdleCallback ? requestIdleCallback(() => resolve(), { timeout: 250 }) : setTimeout(resolve, 16));
+      // Keep out of a cast's way: wait until nothing has been cast for a moment.
+      const check = () => (performance.now() - this._lastCastAt < 900 || this.isBusy() ? setTimeout(check, 200) : go());
+      check();
+    });
+    const packs = Object.keys(VENDOR_PACKS);
+    this.warmup.total = this.uids.length + packs.length;
+    // Natives first: they are already loaded and the most common picks.
+    const warmOne = async (uid) => {
+      if (this._warmed.has(uid)) return;
+      await idle();
+      const ref = this.parse(uid);
+      try {
+        if (ref.native) {
+          if (this.abilities.elements.includes(ref.id)) this._prepare(uid, () => this.abilities.prewarm(ref.id));
+          else this._warmed.add(uid);
+        } else {
+          const runtime = this.runtimes.get(ref.pack);
+          if (runtime) this._prepare(uid, () => runtime.prewarm(ref.id));
+        }
+      } catch (error) {
+        console.warn(`[warm] ${uid}`, error);
+      }
+      this.warmup.done += 1;
+    };
+    const draw = lowMemory ? async () => {} : warmOne;
+    for (const uid of this.uids) await draw(uid);
+    for (const pack of packs) {
+      await idle();
+      try {
+        const runtime = await this.loadRuntime(pack, { quiet: true });
+        this.warmup.total += runtime.ids.length;
+        for (const id of runtime.ids) await draw(`${pack}/${id}`);
+      } catch (error) {
+        console.warn(`[warm] ${pack}`, error);
+      }
+      this.warmup.done += 1;
+    }
+    this.warmup.running = false;
+    this.warmup.finished = true;
+    return this.warmup;
+  }
+
+  /** Whether a cast is still playing out (the warm-up waits for quiet). */
+  isBusy() {
+    if (this._selecting > 0) return true;
+    if (this.abilities.active.length) return true;
+    for (const runtime of this.runtimes.values()) if (runtime.active.length) return true;
+    return false;
   }
 
   /** Select an ability and arm it, unless it is still cooling down. */
@@ -454,7 +552,8 @@ export class App {
     if (!uid) return false;
     if (uid !== this.slot?.uid) await this.select(uid);
     if (uid !== this.slot?.uid) return false;
-    if ((this.cooldowns.get(uid) ?? 0) > 0) {
+    if (this.freeCast) this.cooldowns.set(uid, 0);
+    else if ((this.cooldowns.get(uid) ?? 0) > 0) {
       this.hud.showToast('Not ready');
       return false;
     }
@@ -515,7 +614,8 @@ export class App {
 
   /** Snap onto the shot and throw the body into it, with the ability's own gesture. */
   _throwBody(facing, castAnim) {
-    this.character.setFacing(facing);
+    this._lastCastAt = performance.now();
+    this.character.faceQuickly(facing);
     if (castAnim) this.character.playCast(castAnim);
     this.character.castLunge();
   }

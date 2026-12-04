@@ -12,6 +12,7 @@ import { attachMechanicFeedback } from './ConvergenceCounterStanceFeedback.js';
 import { WeavePlacementPreview } from './WeavePlacementPreview.js';
 import { weaveBeat } from './WeaveBeats.js';
 import { worldshapeBeat } from './WorldshapeBeats.js';
+import { MechanicAutoCast } from './MechanicAutoCast.js';
 
 /** Sandbox glue. All gameplay runs in UCSM; this owns input, audio and scene lifetime. */
 export class MechanicHost {
@@ -30,6 +31,8 @@ export class MechanicHost {
     this.threats = [];
     this.threatSequence = 0;
     this.controls = new MechanicControls(this);
+    /** One-click casting with the mechanic's terrain and conditions staged. */
+    this.auto = new MechanicAutoCast(this);
     this.ray = new Raycaster();
     this.plane = new Plane(new Vector3(0, 1, 0), 0);
     this.pointer = new Vector2();
@@ -330,6 +333,7 @@ export class MechanicHost {
     if (this.worldshapePreview) this.worldshapePreview.visible = false;
   }
   dispose() {
+    this.auto.cancel();
     this.clear();
     this.controls.dispose();
     this.presentation.dispose();

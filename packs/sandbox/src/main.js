@@ -49,6 +49,9 @@ async function boot() {
     app.duel = new Duel(app);
     app.duelPanel = new DuelPanel(app, app.duel);
     installDuelBridge(app, app.duel);
+    // Compile and load everything in idle time so the first Cast never waits.
+    window.matrix.warmup = () => ({ ...app.warmup });
+    app.warmEverything();
   } catch (error) {
     console.error('[boot] failed to start', error);
     new LoadingScreen().fail(

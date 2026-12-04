@@ -121,12 +121,43 @@ export function installMatrixBridge(app, packId = 'sandbox') {
   function selectMechanic(uid) {
     cancelInitial();
     stopAuto();
+    if (app.combat && !app.combat.enabled) app.combat.enabled = true;
+    if (app.paused) app.input.emit('action', 'togglePause');
     return armMechanic(app, uid);
+  }
+
+  /**
+   * Perform a mechanic outright, with the terrain and conditions it needs
+   * staged around the caster (combat/ucsm/mechanics/MechanicAutoCast.js).
+   */
+  async function castMechanic(uid) {
+    cancelInitial();
+    stopAuto();
+    if (!app.combat?.mechanics?.auto) throw new Error('Combat mechanics are not available');
+    const result = await app.combat.mechanics.auto.cast(uid);
+    if (result.ok) castCount += 1;
+    if (result.reason !== 'superseded') post({ matrix: 'cast', uid, fired: result.ok, mechanic: true, reason: result.reason, count: castCount });
+    return result;
+  }
+
+  /**
+   * Point the armed aim and fire it on this very frame: resolve the aim from the
+   * pointer now (every engine's aim does that in `update`), rather than waiting
+   * for the next frames to do it. Returns false when an aim needs real frames
+   * (a drawn or snapped aim), and the caller falls back to stepping it.
+   */
+  function fireNow(aim, config, fraction) {
+    aim.setOrigin?.(app.character.position);
+    const point = aimPoint(config, aim, fraction);
+    aim.point(new Vector2(point.x, point.y));
+    aim.update?.(0);
+    return aim.confirm();
   }
 
   async function cast(uid, options = {}) {
     cancelInitial();
     const request = castRequest = Symbol();
+    app.combat?.mechanics?.auto?.cancel();
     await app.select(uid);
     const current = () => request === castRequest && app.slot.uid === uid;
     if (!current()) return false;
@@ -138,11 +169,19 @@ export function installMatrixBridge(app, packId = 'sandbox') {
       return fired;
     }
     if (app.paused) app.input.emit('action', 'togglePause');
-    for (let i = 0; i < 600 && current() && (app.cooldowns.get(uid) ?? 0) > 0; i++) await wait(50);
+    // The sandbox casts on demand: a cooldown never holds a cast back.
+    if (app.freeCast) app.cooldowns.set(uid, 0);
+    else for (let i = 0; i < 600 && current() && (app.cooldowns.get(uid) ?? 0) > 0; i++) await wait(50);
     if (!current()) return false;
     const config = (runtime ? runtime.settings : settings)[slot.id] ?? {};
     if (!app.activeAim.isArmed && !(await app.arm(uid))) return false;
     const aim = app.activeAim;
+    if (fireNow(aim, config, options.fraction ?? 0.7)) {
+      castCount += 1;
+      post({ matrix: 'cast', uid, fired: true, count: castCount });
+      return true;
+    }
+    if (!aim.isArmed && !(await app.arm(uid))) return false;
     await frame();
     if (!current()) return false;
     const point = aimPoint(config, aim, options.fraction ?? 0.7);
@@ -161,6 +200,7 @@ export function installMatrixBridge(app, packId = 'sandbox') {
 
   function stopAuto() {
     cancelInitial();
+    app.combat?.mechanics?.auto?.cancel();
     clearTimeout(autoTimer);
     autoTimer = null;
     autoSession = null;
@@ -221,6 +261,7 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     list: () => ({ abilities: app.uids }),
     select,
     selectMechanic,
+    castMechanic,
     arm,
     cast,
     auto,
@@ -267,6 +308,9 @@ export function installMatrixBridge(app, packId = 'sandbox') {
           break;
         case 'selectMechanic':
           post({ matrix: 'mechanicSelected', uid, meta: selectMechanic(uid) });
+          break;
+        case 'castMechanic':
+          await castMechanic(uid);
           break;
         case 'arm':
           await arm(uid);

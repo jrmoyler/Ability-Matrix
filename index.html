@@ -478,6 +478,8 @@ window.addEventListener('message', (e) => {
   if (d.matrix === 'ready') {
     ready = true; $('loading').hidden = true;
     const queue = pending; pending = []; queue.forEach(send);
+  } else if (d.matrix === 'cast' && d.mechanic && !d.fired && d.reason) {
+    toast(`Mechanic did not take: ${d.reason}`);
   } else if (d.matrix === 'cast' && d.fired) {
     const cast = catalog?.abilities.find((entry) => entry.uid === d.uid);
     if (cast) markTried(cast);
@@ -530,7 +532,7 @@ function select(a, { cast = false, scroll = false } = {}) {
     $('preset').classList.remove('open'); $('presetBtn').classList.remove('on');
   }
   if ($('autoBtn').disabled && autoOn) { autoOn = false; $('autoBtn').classList.remove('on'); send({ matrix: 'stop' }); }
-  $('castBtn').textContent = a.kind === 'mechanic' ? 'Aim mechanic' : a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : 'Cast';
+  $('castBtn').textContent = a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : 'Cast';
   renderMoves(a.pack);
   if (a.status === 'archived') { toast('Archived in the source repo \u2014 not wired into its live app'); return; }
   if (a.status === 'pack-only') { toast(a.hint); return; }
@@ -538,7 +540,7 @@ function select(a, { cast = false, scroll = false } = {}) {
   const first = !livePack;
   boot(first && (a.kind === 'ability' || a.kind === 'summon') ? `&ability=${encodeURIComponent(a.uid)}${cast ? '&cast=1' : ''}` : '');
   if (!first || (a.kind !== 'ability' && a.kind !== 'summon')) {
-    if (a.kind === 'mechanic') { send({ matrix: 'selectMechanic', uid: a.uid }); toast('Aim inside the stage and click to use this mechanic'); }
+    if (a.kind === 'mechanic') send(cast ? { matrix: 'castMechanic', uid: a.uid } : { matrix: 'selectMechanic', uid: a.uid });
     else if (a.kind === 'ability' || a.kind === 'summon') send(cast ? { matrix: 'cast', uid: a.uid } : { matrix: 'select', uid: a.uid });
     else if (cast) castCurrent();
   }
@@ -549,7 +551,7 @@ function select(a, { cast = false, scroll = false } = {}) {
 
 function castCurrent() {
   const a = current; if (!a) return;
-  if (a.kind === 'mechanic') { send({ matrix: 'selectMechanic', uid: a.uid }); toast('Aim inside the stage and click to use this mechanic'); }
+  if (a.kind === 'mechanic') send({ matrix: 'castMechanic', uid: a.uid });
   else if (a.kind === 'buff') { send({ matrix: 'runAction', packId: a.pack, action: a.action || a.id }); }
   else if (a.kind === 'move') {
     if (a.move) send({ matrix: 'move', name: a.move });
@@ -691,7 +693,7 @@ function render() {
   }
   list.querySelectorAll('[data-uid]').forEach((n) => n.addEventListener('click', () => {
     const a = catalog.abilities.find((x) => x.uid === n.dataset.uid);
-    select(a, { cast: castable(a) || a.kind === 'move' });
+    select(a, { cast: castable(a) || a.kind === 'move' || a.kind === 'mechanic' });
   }));
   if (current) document.querySelectorAll(`[data-uid="${CSS.escape(current.uid)}"]`).forEach((n) => n.classList.add('sel'));
 }
