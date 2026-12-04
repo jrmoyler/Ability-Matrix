@@ -141,6 +141,7 @@ The caster walks, runs and dashes around the arena:
 - **W A S D** (or the arrows) walk relative to the camera, **Shift** runs, **Space** dashes the way you are moving (or facing).
 - **Cast on the move.** The aim arrow and the zone circle ride with the caster. While an ability is armed, the body keeps facing the aim and strafes, at `aimSpeed` of its pace.
 - **A rigged PBR caster.** The caster is the Vanguard soldier (`packs/sandbox/public/models/Soldier.glb`), a skinned glTF with its own PBR materials and its own Idle, Walk and Run clips. `SandboxCharacter` blends Idle, Walk and Run by speed and scrubs Walk and Run by the gait phase, so the feet match the ground speed. The three cast gestures (`cast1–3.fbx`) were authored on a different Mixamo rig, so they are retargeted onto the soldier's skeleton once at load. Each clip is split at the hips: a cast always drives the upper body, and drives the legs only while the caster is standing, so casting on the move keeps the legs walking. A rig with no Walk clip falls back to the old procedural gait.
+- **A connected body.** The hips turn toward the way you travel and the spine turns back toward the aim, so strafing reads as a run rather than a slide; only a real retreat while aiming walks backwards. The body leans into acceleration and banks through turns, Walk and Run share one footfall phase so speeding up never changes step, a cast turns the body with a quick whip rather than a snap, and gestures hand off with an eased crossfade. The tuning is `BODY_FEEL` in `SandboxCharacter.js`.
 - The caster walks round the dummies rather than through them, and stays inside `arenaRadius`. The dummies re-form round wherever you stand.
 - Steering stands down while a summon is out, and while Blink Step, Voidstep Rift, Parallax Blink or Chrono Recall is moving the body.
 - Every value (speeds, dash, every gait angle) is in `settings.move` and the editor's **Movement** folder, and ships in each group's `_shared.json`. The bridge takes `move('dash')`.
@@ -200,8 +201,10 @@ Each preset is the ability's complete settings block:
 
 The sandbox exposes the same API by URL, JavaScript and postMessage.
 
-- **URL:** `?ability=<uid>` selects it, `&cast=1` casts it on load, `&auto=<s>` recasts on a loop, and `&hud=0` runs it embedded.
-- **JS:** `window.matrix.list()`, `select(uid)`, `arm(uid)`, `cast(uid)`, `auto(uid, s)`, `clear()`, `runAction(pack, action)`, `move(name)`, `preset(uid)`, `applyPreset(uid, json)`, `resetPreset(uid)`.
+- **URL:** `?ability=<uid>` selects it, `&cast=1` casts it on load, `&auto=<s>` recasts on a loop, and `&hud=0` runs it embedded. `&cooldowns=1` brings cooldowns back, and `&warm=0` turns off the background warm-up.
+- **Casting never waits.** The sandbox ignores cooldowns, and `cast(uid)` aims and fires on the frame it is called. After boot it loads every engine and draws every ability once during idle time, so first casts do not stop to download or compile shaders. It pauses while anything is being selected or cast. `matrix.warmup()` reports its progress.
+- **Mechanics in one click.** `castMechanic(uid)` performs a mechanic from start to finish, with what it needs set up around the caster (`combat/ucsm/mechanics/MechanicAutoCast.js`). A weave lays out its three anchors. A worldshape finds clear ground. A convergence gets the imprint of its ingredient element on the floor. A counter or stance is struck by a practice attacker (or the nearest target), so it opens, banks and releases its finisher. The matrix's **Cast** button uses it; **Arm** still lets you aim a mechanic by hand.
+- **JS:** `window.matrix.list()`, `select(uid)`, `arm(uid)`, `cast(uid)`, `castMechanic(uid)`, `selectMechanic(uid)`, `auto(uid, s)`, `clear()`, `runAction(pack, action)`, `move(name)`, `preset(uid)`, `applyPreset(uid, json)`, `resetPreset(uid)`.
 - **postMessage:** `{ matrix: 'cast', uid: 'casting/dragon' }`.
 - **Duel and targets:** `window.matrix.duel` and `window.matrix.targets`, below.
 
