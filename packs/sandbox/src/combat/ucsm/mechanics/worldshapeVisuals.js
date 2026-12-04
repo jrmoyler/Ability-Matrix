@@ -1,3 +1,4 @@
+import { addStormgroundDischarge } from './StormgroundDischarge.js';
 import { addFormation, floodChannel } from './WorldshapeFormations.js';
 import { worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { Group, Mesh } from 'three';
@@ -84,39 +85,8 @@ export function buildWorldshapeVariant(v, g, data, spec) {
     formation.position.y = (spec.height ?? 0) * Math.max(0, 1 - Math.hypot(x, z) / radius);
     motion(formation, 'uplift', i * 0.045, { style, yaw: formation.rotation.y });
   });
-  if (style === 'stormground' && ridges.length === 2) {
-    // An intermittent fork crosses the ionized path between the fulgurites.
-    // The dark gap between strikes leaves the physical cover readable.
-    const [[ax, az], [bx, bz]] = ridges;
-    const path = new Group();
-    // Each stroke is a direction-aligned prism with its endpoints on the same
-    // electrical path, including the two secondary earthward streamers.
-    const stroke = (from, to, thickness) => {
-      const delta = to.clone().sub(from);
-      const mesh = v.mesh('box', 'storm', path, (from.x + to.x) / 2, (from.y + to.y) / 2,
-        (from.z + to.z) / 2, thickness, delta.length(), thickness);
-      mesh.quaternion.setFromUnitVectors(v.up, delta.normalize());
-    };
-    let last = v.vector(ax, 1.33, az);
-    for (let i = 1; i <= 13; i++) {
-      const t = i / 13, bend = Math.sin(Math.PI * t);
-      const jag = Math.sin(i * 5.21) * bend * 0.23;
-      const next = v.vector(ax + (bx - ax) * t + dx * jag,
-        1.33 - bend * 0.45 + jag * 0.75, az + (bz - az) * t + dz * jag);
-      stroke(last, next, 0.024);
-      if (i === 4 || i === 9) {
-        const sign = i === 4 ? 1 : -1;
-        const fork = next.clone().add(v.vector(dx * sign * 0.37, -0.22, dz * sign * 0.37));
-        const tip = fork.clone().add(v.vector(dz * 0.17 + dx * sign * 0.24, -0.39, -dx * 0.17 + dz * sign * 0.24));
-        stroke(next, fork, 0.016);
-        stroke(fork, tip, 0.009);
-      }
-      last = next;
-    }
-    path.userData.worldshapeMotion = { type: 'discharge' };
-    path.visible = false;
-    g.add(path);
-  }
+  if (style === 'stormground' && ridges.length === 2)
+    addStormgroundDischarge(v, g, ridges);
   if (style === 'floodplain') {
     const water = addFormation(v, g, style, 0, 0, 0, radius);
     water.rotation.y = Math.atan2(dx, dz);

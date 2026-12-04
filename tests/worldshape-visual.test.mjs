@@ -201,3 +201,27 @@ test('animated foam follows its raised stream channel in the actual force direct
   }
   view.dispose();
 });
+
+test('Stormground draws its pulsing leaders as one pooled channel beside both cover spires', () => {
+  const preset = WORLDSHAPE_VARIANTS.find(v => v.style === 'stormground');
+  const { view, region } = setup(preset);
+  const root = view.build('worldshape', region);
+  const channel = root.getObjectByName('stormground-discharge');
+  const next = view.build('worldshape', region).getObjectByName(channel.name);
+  assert.equal(next.geometry, channel.geometry);
+  assert.equal(next.material, channel.material);
+  assert.ok(channel.geometry.index.count > channel.geometry.attributes.position.count);
+  const travel = channel.geometry.attributes.dischargePosition.array;
+  assert.equal(Math.min(...travel), 0);
+  assert.equal(Math.max(...travel), 1);
+  const shader = { uniforms: {}, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <color_fragment>' };
+  channel.material.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.dischargeClock, view.terrainTime);
+  animateWorldshape(root, 0.1, false);
+  assert.equal(channel.visible, true);
+  animateWorldshape(root, 0.5, false);
+  assert.equal(channel.visible, false);
+  animateWorldshape(root, 0.9, true);
+  assert.equal(channel.visible, false);
+  view.dispose();
+});

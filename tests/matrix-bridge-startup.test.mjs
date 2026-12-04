@@ -56,3 +56,27 @@ test('a newer bridge action cancels the deferred URL action, while an untouched 
     globalThis.clearTimeout = originalClearTimeout;
   }
 });
+
+test('cast acknowledgements report the actual summon and buff outcome', async () => {
+  globalThis.location.search = '';
+  const messages = [];
+  let listener;
+  globalThis.window = {
+    parent: { postMessage: (message) => messages.push(message) },
+    addEventListener: (_, callback) => { listener = callback; }
+  };
+  let allowed = false;
+  const uid = 'handcast/drone';
+  const app = {
+    slot: { uid, id: 'drone', runtime: { isSummon: () => true } },
+    select: async () => {}, arm: async () => allowed, runAction: async () => allowed
+  };
+  const bridge = installMatrixBridge(app);
+  for (const outcome of [false, true]) {
+    allowed = outcome;
+    assert.equal(await bridge.cast(uid), outcome);
+    assert.equal(messages.at(-1).fired, outcome);
+    await listener({ data: { matrix: 'runAction', packId: 'linear-ext', action: 'boost' } });
+    assert.deepEqual(messages.at(-1), { matrix: 'cast', uid: 'linear-ext/boost', fired: outcome, pack: 'sandbox' });
+  }
+});
