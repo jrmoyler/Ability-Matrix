@@ -1,4 +1,7 @@
 import {
+  CatmullRomCurve3,
+  TubeGeometry,
+  Vector3,
   AdditiveBlending,
   DoubleSide,
   Mesh,
@@ -91,6 +94,22 @@ export const force = [
       }
       const throat = hoop(carriage, hot, 0, 0.12, 1.34, 0.41, 0.09);
       throat.scale.x = 1.42;
+      const springs = many(2, (i) => {
+        const side = i ? 1 : -1,
+          points = many(73, (k) => {
+            const q = k / 72,
+              a = q * TAU * 6;
+            return new Vector3(0.19 * Math.cos(a), 0.19 * Math.sin(a), q);
+          });
+        const cylinder = new Mesh(
+          new TubeGeometry(new CatmullRomCurve3(points), 72, 0.052, 6, false),
+          copper
+        );
+        g.add(cylinder);
+        cylinder.position.set(side * 0.75, 0.78, -1.03);
+        box(g, steel, side * 0.75, 0.72, -1.05, 0.49, 0.67, 0.21);
+        return cylinder;
+      });
       const membrane = new ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -113,14 +132,17 @@ export const force = [
       shell.scale.y = 0.54;
       shell.layers.set(LAYER.VFX);
       breaths[0].add(shell);
-      return { g, carriage, wheels, breaths };
+      return { g, carriage, wheels, breaths, springs };
     },
-    update({ g, carriage, wheels, breaths }, t, reach, strike) {
+    update({ g, carriage, wheels, breaths, springs }, t, reach, strike) {
       reveal(g, t, 0.89);
       const charge = ease(phase(t, 0.06, 0.41)),
         kick = ease(phase(t, 0.41, 0.49)),
         settle = ease(phase(t, 0.49, 0.84));
       carriage.position.z = -0.52 + 0.87 * charge - 1.18 * kick + 0.68 * settle;
+      springs.forEach((spring) => {
+        spring.scale.z = Math.max(0.15, carriage.position.z + 1.03);
+      });
       wheels.forEach((wheel, i) => {
         wheel.rotation.z = (i ? 1 : -1) * (charge * 2.9 - kick * 4.6 + settle);
       });
@@ -197,11 +219,19 @@ export const force = [
             0.033
           );
         });
-        return { root, dish, wave, focus, rays };
+        const anvil = node(root);
+        for (let j = 0; j < 3; j++) {
+          const leg = node(anvil);
+          leg.rotation.y = (j * TAU) / 3;
+          rod(leg, steel, [0, 0.08, 0.84], [0, 0.11, 0.36], 0.105);
+          rod(leg, light, [0, 0.11, 0.36], [0, 0.21, 0.18], 0.074);
+        }
+        const stab = disc(anvil, light, 0, 0.8, 0, 0.055, 0.145, 1.36, 5);
+        return { root, dish, wave, focus, rays, stab };
       });
     },
     update(dishes, t, reach, strike) {
-      dishes.forEach(({ root, wave, focus, rays }, i) => {
+      dishes.forEach(({ root, wave, focus, rays, stab }, i) => {
         const start = 0.03 + i * 0.205,
           local = phase(t, start, start + 0.46),
           pulse = ease(phase(local, 0.17, 0.58));
@@ -216,6 +246,10 @@ export const force = [
         wave.scale.setScalar(1 - 0.94 * pulse);
         focus.scale.setScalar(Math.max(0.001, Math.sin(Math.PI * phase(local, 0.51, 0.9))));
         focus.rotation.y = local * 2.6;
+        const foot = phase(local, 0.53, 0.68);
+        stab.visible = foot > 0 && local < 0.82;
+        stab.scale.y = foot;
+        stab.position.y = 1.49 - 0.68 * foot;
         rays.forEach((ray, k) => {
           ray.visible = local > 0.27 + k * 0.021 && local < 0.68;
         });
@@ -307,43 +341,57 @@ export const force = [
         black = iron(),
         brass = bronze(),
         ivory = pearl();
-      const base = plate(
-        g,
-        black,
-        [
-          [-0.76, 0],
-          [0.76, 0],
-          [0, 1.1]
-        ],
-        1.1
-      );
-      base.position.z = -0.55;
-      const lever = node(g, 0, 1.15, 0);
-      box(lever, brass, 0.43, 0, 0, 5.12, 0.23, 0.88);
-      for (const x of [-1.6, 2.55]) {
-        const pan = node(lever, x, 0.16, 0);
-        disc(pan, black, 0, 0, 0, 0.86, 0.64, 0.24, 8);
-        disc(pan, ivory, 0, 0.13, 0, 0.72, 0.72, 0.045, 8);
-        for (let j = 0; j < 4; j++) {
-          const rim = node(pan);
-          rim.rotation.y = (j * TAU) / 4;
-          box(rim, brass, 0, 0.19, 0.7, 0.41, 0.15, 0.19);
-        }
+      // Offset the bearing and open truss behind the lifting forks, keeping
+      // the body's silhouette visible through the moving end of the lever.
+      const bearingZ = 0.83,
+        axleY = 0.85;
+      for (const offset of [-0.25, 0.25]) {
+        rod(g, black, [-0.63, 0.08, bearingZ + offset], [0, axleY, bearingZ + offset], 0.115);
+        rod(g, black, [0.63, 0.08, bearingZ + offset], [0, axleY, bearingZ + offset], 0.115);
       }
-      for (let k = 0; k < 6; k++) box(lever, black, -1.58 + k * 0.79, -0.14, 0, 0.12, 0.37, 0.99);
-      const pin = disc(g, ivory, 0, 1.15, 0, 0.2, 0.2, 1.23, 16);
+      const lever = node(g, 0, axleY, 0);
+      for (const z of [bearingZ - 0.16, bearingZ + 0.16])
+        rod(lever, brass, [-1.83, 0, z], [2.82, 0, z], 0.085);
+      for (let k = 0; k < 6; k++) {
+        const x = -1.83 + k * 0.775;
+        rod(lever, black, [x, 0, bearingZ - 0.16], [x + 0.775, 0, bearingZ + 0.16], 0.055);
+      }
+      for (const x of [-1.6, 2.55]) {
+        const pan = node(lever, x, 0.13, 0);
+        for (const side of [-1, 1]) {
+          rod(pan, brass, [side * 0.42, 0, bearingZ], [side * 0.42, 0, -0.49], 0.11);
+          box(pan, ivory, side * 0.42, 0.07, -0.27, 0.12, 0.1, 0.53);
+        }
+        if (x < 0) disc(pan, black, 0, 0, 0, 0.53, 0.43, 0.14, 8);
+      }
+      const pin = disc(g, ivory, 0, axleY, bearingZ, 0.16, 0.16, 0.9, 16);
       pin.rotation.x = Math.PI / 2;
       const weight = node(g, -1.58, 4, 0);
       box(weight, black, 0, 0, 0, 1.09, 1.05, 1.13);
       for (const x of [-0.35, 0.35]) box(weight, brass, x, 0, 0, 0.13, 1.11, 1.18);
-      return { g, lever, weight };
+      const lift = many(5, (i) => {
+        const rib = disc(g, i % 2 ? brass : ivory, 0, 0, 0, 0.025, 0.11, 0.91, 4);
+        return rib;
+      });
+      return { g, lever, weight, lift };
     },
-    update({ g, lever, weight }, t, reach, strike) {
+    update({ g, lever, weight, lift }, t, reach, strike) {
       reveal(g, t, 0.9);
       const drop = phase(t, 0.12, 0.44),
         flip = ease(phase(t, 0.44, 0.59));
       lever.rotation.z = -0.24 + 0.76 * flip;
-      weight.position.y = 3.04 - 0.84 * drop * drop - 0.68 * flip;
+      weight.position.y = 3.04 - 1.14 * drop * drop - 0.68 * flip;
+      lift.forEach((rib, i) => {
+        const takeoff = phase(t, 0.46 + i * 0.016, 0.71 + i * 0.016);
+        rib.visible = takeoff > 0 && takeoff < 1;
+        rib.position.set(
+          2.32 + (i - 2) * 0.17 + 0.42 * takeoff,
+          1.15 + 1.9 * takeoff,
+          Math.sin(i * 2) * 0.24
+        );
+        rib.rotation.z = -0.29 + (i - 2) * 0.16;
+        rib.scale.y = Math.sin(Math.PI * takeoff);
+      });
       if (t > 0.43 && t < 0.53) strike('load', -1.58, 0, 1.18);
       if (t > 0.48 && t < 0.68) for (const x of [0.7, 1.5, 2.52]) strike('lift', x, 0, 0.83);
     }
@@ -416,15 +464,26 @@ export const force = [
           );
         })
       );
-      return { g, head, wires, scars };
+      const drum = node(head);
+      for (const x of [-0.5, 0.5]) {
+        const hub = hoop(drum, dark, x, 0, 0, 0.57, 0.12);
+        hub.rotation.y = Math.PI / 2;
+      }
+      for (let i = 0; i < 3; i++) {
+        const roll = node(drum);
+        roll.rotation.x = (i * TAU) / 3;
+        rod(roll, lit, [-0.49, 0.47, 0], [0.48, 0.47, 0], 0.068);
+      }
+      return { g, head, wires, scars, drum };
     },
-    update({ g, head, wires, scars }, t, reach, strike) {
+    update({ g, head, wires, scars, drum }, t, reach, strike) {
       reveal(g, t, 0.88);
       const load = ease(phase(t, 0.06, 0.49)),
         whip = ease(phase(t, 0.5, 0.76)),
-        twist = load * (1 - whip) * TAU * 1.25;
+        twist = load * (1 - whip) * TAU * 2.1;
       const angle = 0.5 * load + whip * TAU * 0.71;
       head.rotation.y = angle;
+      drum.rotation.x = twist * 1.51;
       scars.forEach((lane) =>
         lane.forEach((mark, i) => {
           mark.visible = whip > (i + 0.5) / 13;
@@ -432,7 +491,7 @@ export const force = [
       );
       const point = (s, q) => {
         const theta = q * twist + (s < 0 ? Math.PI : 0),
-          r = 0.34 * Math.sin(Math.PI * q),
+          r = 0.57 * Math.sin(Math.PI * q),
           x = (q * 2 - 1) * 2.55,
           z = Math.cos(theta) * r;
         return [

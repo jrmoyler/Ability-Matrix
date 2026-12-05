@@ -1,7 +1,7 @@
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 const iron=['#dfbb99','#fff0b9','#a16fff','#7aa9b3'];
 function gravity(id,label,hint,cast,range,radius,duration,paint) {
-  return spell({id,label,hint,element:'gravity',contactScale:.56,cast,range,radius,duration},iron,paint);
+  return spell({id,label,hint,element:'gravity',contactScale:id==='monolithcascade'?.27:.56,cast,range,radius,duration},iron,paint);
 }
 export const gravities=[
   gravity('rochelimit','Roche Limit','A layered moon stretches and splits under tidal stress. The broken hemispheres shear into two debris lanes with a safe gap between them.','line',23,1.75,2.65,(b,t,d,hit)=>{
@@ -51,6 +51,13 @@ export const gravities=[
         const debris=pulse(t,k*.015+.10+i*.03,k*.015+.72);
         b.put('seed',cos(theta)*1.25,.12+(y+.34)*debris,z+sin(theta)*.64,.14,.11,.21,3,theta,t*3);
       }
+      const chips=phase(t,k+.052,k+.235);
+      if(chips>0&&chips<1){
+        for(let n=0;n<7;n++){
+          const sign=n%2?1:-1,fr=chips*(.72+(n%3)*.13);
+          b.put('basalt',off+sign*(.56+fr*1.15),.16+1.12*sin(Math.PI*fr),z-.25-fr*(.85+.16*n),.12,.12,.17,0,fr*5,n);
+        }
+      }
       if(t>k+.071&&t<k+.19)hit(i,off,z,1.65);
     }
   }),
@@ -58,7 +65,10 @@ export const gravities=[
     for(let i=0;i<9;i++){
       const a=i*2.4,r=.7+1.76*(i%4)/3,x=r*cos(a),z=r*sin(a);
       const k=.49+.025*(i%5),rise=phase(t,.06+i*.009,.34+i*.008),fall=phase(t,k,k+.21);
-      const y=.28+rise*(1-fall)*(2.5+(i%3)*.82),s=.3+i%3*.105;
+      const y=.28+rise*(1-fall)*(2.05+(i%3)*.58),s=.3+i%3*.105;
+      const landX=x+.94*cos(a+.63),landZ=z+.94*sin(a+.63);
+      const drift=phase(t,k-.055,k+.17),moveX=(landX-x)*drift,moveZ=(landZ-z)*drift;
+      b.pose(moveX,moveZ,0);
       b.put('basalt',x,y,z,s*1.23,s*.9,s*1.15,i%2?0:3,rise*2,a+fall);
       b.put('slab',x,.09,z,s*1.15,.075,s*1.21,2,0,a);
       b.put('abyss',x,.085,z,s*.96,1,s*.82,2);
@@ -73,7 +83,16 @@ export const gravities=[
       }
       b.ring(x,.05,z,s+.35,2);
       b.put('gem',x,y+.44,z,.053,.25+fall*.11,.053,1);
-      if(t>k+.16&&t<k+.29)hit(i,x,z,.95);
+      if(fall>.12&&fall<.94){
+        for(let j=1;j<5;j++){
+          const u=j/5;
+          b.put('gem',x-moveX*u,y+u*.83,z-moveZ*u,.045,.13,.045,1);
+        }
+      }
+      if(t>k+.16&&t<k+.29){
+        b.put('wovenprint',x,.071,z,.59,1,.45,3);
+        hit(i,landX,landZ,.95);
+      }
     }
   }),
   gravity('masscalipers','Mass Calipers','Two articulated jaws converge from either side. Aim between targets to catch them in the moving tips.','zone',17,3.4,2.15,(b,t,d,hit)=>{
@@ -98,27 +117,43 @@ export const gravities=[
       b.put('veil',x,.54,0,.61,.72,.55,2);
       b.put('gem',x,.61,0,.28,.58,.36,1);
       b.ring(x,.06,0,.78,2);
-      if(t>.36&&t<.65)hit('jaw',x,0,.95);
+      if(t>.51&&t<.67){
+        b.stick(x,.61,0,0,.61,0,.061,1);
+        b.put('gem',x,.61,-.39,.13,.14,.10,3);
+        hit('jaw',x,0,.95);
+      }
     }
-    b.star(0,.71,0,1.34*pulse(t,.55,.81),1);
+    const squeeze=pulse(t,.56,.83);
+    b.put('prism',0,.64,0,.13*squeeze,.57*squeeze,.17*squeeze,3,0,0,Math.PI/4);
+    for(let j=0;j<8&&squeeze>0;j++){
+      const a=TAU*j/8,r=.25+.88*phase(t,.56,.81);
+      b.put('gem',r*cos(a),.65+r*.6*sin(a),0,.055*squeeze,.17*squeeze,.055*squeeze,j%2?0:3,0,0,a);
+    }
   }),
   gravity('monolithcascade','Monolith Cascade','Seven weighted slabs topple in sequence. The far edge of each slab drives the next into the ground.','line',19,1.25,2.55,(b,t,d,hit)=>{
-    const spacing=d/8,width=Math.min(1.95,d*.19);
+    const spacing=d/8,width=Math.min(2.28,d*.23);
     for(let i=0;i<7;i++){
       const x=width*sin(i*.98-.63),z=(i+.57)*spacing;
       const nextX=width*sin((i+1)*.98-.63),vx=nextX-x,step=Math.hypot(vx,spacing);
-      const ux=vx/step,uz=spacing/step,h=Math.min(3.55,step*1.14);
+      const ux=vx/step,uz=spacing/step,h=Math.min(3.02,step*.85);
       const k=.12+i*.095,f=phase(t,k,k+.19),a=1.46*f;
       const X=x+h*sin(a)*ux,Y=.17+h*cos(a),Z=z+h*sin(a)*uz;
-      b.segment('monolith',x,.17,z,X,Y,Z,.49,.19,i%2?3:0);
+      b.segment('monolith',x,.17,z,X,Y,Z,.39,.16,i%2?3:0);
       b.segment('bronze',x,.17,z,x+(X-x)*.18,.17+(Y-.17)*.18,z+(Z-z)*.18,.55,.23);
       for(let j=1;j<=3;j++){
         const u=j*.22,xx=x+(X-x)*u,yy=.17+(Y-.17)*u,zz=z+(Z-z)*u;
         b.put('gem',xx,yy,zz-.21,.17,.11,.073,1,a);
       }
       if(f>.65){
-        b.put('wovenprint',X,.057,Z,.68,1,.55,0);
-        if(t<k+.25)hit(i,X,Z,1.25);
+        const scatter=phase(t,k+.12,k+.29);
+        if(scatter<1){
+          for(let n=0;n<7;n++){
+            const fan=(n-3)*.26,travel=scatter*(.65+.12*(n%3));
+            const xx=X+ux*travel+uz*fan*scatter,zz=Z+uz*travel-ux*fan*scatter;
+            b.put('basalt',xx,.13+.73*sin(scatter*Math.PI),zz,.077,.11,.14,0,scatter*4,n);
+          }
+        }
+        if(t<k+.25)hit(i,X,Z,1.12);
       }
     }
   })

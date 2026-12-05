@@ -51,18 +51,24 @@ export const cosmics=[
         if(f<1)hit('trace',X,Z,.8);
       }
     }
-    // A pearlescent pool inside the constellation pours from the lower rim.
-    const pour=phase(t,.52,.70)*(1-phase(t,.82,.95));
-    b.put('orb',1.07,1.20+.35*tilt,-.48,1.30,.12+.18*lift,.74,0,0,0,tilt*.21);
-    for(let n=0;n<5;n++){
-      const s=(n-2)*.12,flow=phase(t,.52+n*.012,.81+n*.012);
-      let x=.19+s,y=1.14+.18*tilt,z=.11;
-      for(let j=1;j<=8;j++){
-        const u=flow*j/8,X=.19+s+.99*u,Z=.11-.57*u+s*.36,Y=1.24+.64*u-1.78*u*u;
-        b.stick(x,y,z,X,Y,Z,.042*pour,n%2?2:1);x=X;y=Y;z=Z;
+    // Starlight leaves the low edge of the tilting bowl in three separate pours.
+    b.put('orb',1.05,1.18+.30*tilt,-.48,1.26,.19+.17*lift,.73,0,0,0,tilt*.55);
+    for(let n=0;n<3;n++){
+      const k=.39+n*.125,f=phase(t,k,k+.27);
+      if(!f)continue;
+      const X=-1.57+n*1.25,Z=.67-n*.54;
+      for(let j=0;j<7;j++){
+        const u=Math.max(0,f-j*.067);
+        const x=.04+(X-.04)*u,z=-.42+(Z+.42)*u;
+        const y=1.09+1.18*sin(Math.PI*u)-.97*u;
+        if(j%2===0)b.star(x,y,z,.26-j*.026,n%2?2:1);
+        else b.put('gem',x,y,z,.085,.14,.085,3);
+      }
+      if(f>.83&&t<k+.38){
+        b.put('pinholeprint',X,.058,Z,.86,1,.78,2);
+        hit(n,X,Z,1.12);
       }
     }
-    if(t>.77&&t<.9)hit('pour',1.2,-.45,1.45);
   }),
   cosmic('galaxywheel','Cartwheel Galaxy','A tilted spiral galaxy rolls down the lane. Its two bright arms sweep the outer edges.','line',20,2.1,2.25,(b,t,d,hit)=>{
     const z=d*phase(t,.1,.8),theta=t*11;
@@ -135,9 +141,15 @@ export const cosmics=[
       b.stick(1.39*cos(a),2.65+1.39*sin(a),0,R*cos(a),2.65+R*sin(a),0,.038,1);
     }
     if(Math.abs(x)<2.45){
-      b.put('gem',x,1.22,.52,.2,1.3,.26,3);
-      b.ring(x,.06,.52,.89,0);
-      hit('umbra',x,.52,.98);
+      const contact=x*.89;
+      const aligned=1-Math.abs(x)/2.45;
+      b.stick(x,2.50,.64,contact,.13,1.24,.09+.09*aligned,2);
+      b.put('orb',contact,.077,1.24,.41+.63*aligned,.032,.72+.25*aligned,2);
+      b.put('hoop',contact,.105,1.24,.51+.63*aligned,.77+.25*aligned,.63,3,Math.PI/2);
+      if(aligned>.48){
+        b.star(contact,.2,1.24,.24+.39*aligned,1);
+        hit('umbra',contact,1.24,.99);
+      }
     }
   })
 ];

@@ -38,7 +38,11 @@ export const tech = [
         legs = orange();
       board.roughness = 0.76;
       board.metalness = 0.22;
-      box(g, board, 0, 0.09, 0, 5.7, 0.18, 4.6);
+      for (const [x, z] of pads) {
+        box(g, board, x, 0.12, z, 1.69, 0.24, 1.43);
+        for (const side of [-1, 1]) box(g, rail, x + side * 0.71, 0.27, z, 0.1, 0.06, 1.21);
+      }
+      box(g, board, -2.24, 0.11, -1.96, 0.86, 0.22, 0.73);
       for (let i = 0; i < 3; i++) {
         const [x, z] = pads[i],
           lane = 2.28 - i * 0.13,
@@ -88,12 +92,13 @@ export const tech = [
         f = ease(phase(u, 0, 0.49));
       head.position.x = prev[0] + (dest[0] - prev[0]) * f;
       beam.position.z = prev[1] + (dest[1] - prev[1]) * f;
-      piston.position.y = 1.85 - 0.75 * Math.sin(Math.PI * phase(u, 0.5, 0.98));
+      piston.position.y = 2.04 - 0.86 * Math.sin(Math.PI * phase(u, 0.49, 0.98));
+      head.rotation.y = 0.18 * Math.sin(Math.PI * f);
       chips.forEach((chip, j) => {
         chip.visible = j <= i;
         if (j === i && u < 0.73)
-          chip.position.set(head.position.x, Math.max(0.18, piston.position.y - 1.06), beam.position.z);
-        else chip.position.set(pads[j][0], 0.18, pads[j][1]);
+          chip.position.set(head.position.x, Math.max(0.29, piston.position.y - 1.03), beam.position.z);
+        else chip.position.set(pads[j][0], 0.29, pads[j][1]);
       });
       if (u >= 0.73 && t < 0.88) strike('seat' + i, dest[0], dest[1], 1.32);
     }
@@ -222,17 +227,23 @@ export const tech = [
       box(scanner, laser, 0, 0.79, 0, 3.73, 0.14, 0.13);
       const terminator = node(g);
       box(terminator, carbon, 0, 0.12, 0, 3.5, 0.13, 0.47);
+      const readout = node(scanner);
+      const swipe = box(readout, led, 0, 0.19, 0, 3.45, 0.1, 0.12);
+      for (const side of [-1, 1])
+        rod(readout, laser, [side * 1.81, 0.77, 0], [side * 1.51, 0.2, 0], 0.062);
       const check = node(terminator);
       for (const side of [-1, 1]) {
         rod(check, led, [side * 0.94, 0.23, -0.11], [side * 1.19, 0.23, 0.14], 0.07);
         rod(check, led, [side * 1.19, 0.23, 0.14], [side * 1.58, 0.23, -0.27], 0.07);
       }
-      return { g, bars, scanner, terminator, check };
+      return { g, bars, scanner, terminator, check, readout };
     },
-    update({ g, bars, scanner, terminator, check }, t, reach, strike) {
+    update({ g, bars, scanner, terminator, check, readout }, t, reach, strike) {
       reveal(g, t, 0.88);
       const p = phase(t, 0.12, 0.82);
       scanner.position.z = reach * p;
+      const nearest = Math.round(p * 14) - 1;
+      readout.scale.y = nearest % 4 === 1 || p > 0.98 ? 1.6 : 0.62;
       terminator.position.z = reach;
       check.visible = p > 0.96;
       if (p >= 0.99 && t < 0.88) for (const x of [-1.18, 0, 1.18]) strike('checksum', x, reach, 1.18);
@@ -280,14 +291,15 @@ export const tech = [
           new ExtrudeGeometry(card, { depth: 0.12, bevelEnabled: false, curveSegments: 16 }),
           stock
         );
+      const stockBed = node(g);
       sheet.rotation.x = Math.PI / 2;
       sheet.position.y = 0.45;
       sheet.castShadow = sheet.receiveShadow = true;
-      g.add(sheet);
-      for (let i = 0; i < 12; i++) box(g, base, -2.26 + i * 0.39, 0.46, -1.59, 0.15, 0.055, 0.15);
+      stockBed.add(sheet);
+      for (let i = 0; i < 12; i++) box(stockBed, base, -2.26 + i * 0.39, 0.46, -1.59, 0.15, 0.055, 0.15);
       for (const side of [-1, 1])
         for (let j = 0; j < 8; j++)
-          box(g, j % 3 ? base : guide, side * 2.37, 0.47, -1.28 + j * 0.36, 0.11, 0.042, 0.16);
+          box(stockBed, j % 3 ? base : guide, side * 2.37, 0.47, -1.28 + j * 0.36, 0.11, 0.042, 0.16);
       const chads = [];
       const combs = many(2, (i) => {
         const n = node(g);
@@ -301,17 +313,18 @@ export const tech = [
           disc(n, chrome, x, 1.21, 0, 0.17, 0.18, 1.44, 12);
           disc(n, bit, x, 0.37, 0, 0.18, 0.085, 0.26, 12);
           disc(n, base, x, 1.65, 0, 0.28, 0.22, 0.35, 8);
-          const h = floorHoop(g, guide, 0.42);
+          const h = floorHoop(stockBed, guide, 0.42);
           h.position.set(x, 0.48, z);
           const slug = disc(g, stock, x, 0.4, z, 0.335, 0.335, 0.12, 16);
           chads[i].push(slug);
         }
         return n;
       });
-      return { g, combs, chads };
+      return { g, combs, chads, stockBed };
     },
-    update({ g, combs, chads }, t, reach, strike) {
+    update({ g, combs, chads, stockBed }, t, reach, strike) {
       reveal(g, t, 0.89);
+      stockBed.position.z = 1.06 * ease(phase(t, 0.75, 0.9));
       combs.forEach((n, i) => {
         const start = 0.16 + i * 0.32,
           u = phase(t, start, start + 0.27);

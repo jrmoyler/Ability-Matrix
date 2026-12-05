@@ -36,7 +36,9 @@ export const motion = [
         shell = enamel(),
         tip = ember(),
         tape = chalk();
-      const ribs=many(12,k=>box(mast,k%4===1?tip:k%4===2?tape:shell,0,0,0,.21,1,.21));
+      const ribs = many(12, (k) =>
+        box(mast, k % 4 === 1 ? tip : k % 4 === 2 ? tape : shell, 0, 0, 0, 0.21, 1, 0.21)
+      );
       const shoe = node(mast, 0, 5, 0);
       shoe.rotation.y = 0.67;
       const boot = plate(
@@ -68,9 +70,9 @@ export const motion = [
         for (const z of [-0.21, 0.21]) disc(shoe, tape, x, -0.42, z, 0.08, 0.025, 0.18, 7);
       const socket = disc(g, shell, 0, 0.12, 0, 0.44, 0.59, 0.25, 8),
         target = floorHoop(g, tip, 2.4);
-      return {g,mast,socket,target,ribs};
+      return { g, mast, socket, target, ribs };
     },
-    update({g,mast,socket,target,ribs}, t, reach, strike) {
+    update({ g, mast, socket, target, ribs }, t, reach, strike) {
       const span = Math.min(reach * 0.58, 5),
         sweep = 0.77,
         pivot = reach - span * Math.cos(sweep),
@@ -83,11 +85,18 @@ export const motion = [
       mast.scale.y = span / 5;
       mast.rotation.order = 'YXZ';
       mast.rotation.set(-1.38 + 2.95 * ease(p), sweep, 0);
-      const flex=1.24*Math.sin(Math.PI*phase(t,.07,.64))*(1-ease(phase(t,.49,.67)));
-      ribs.forEach((rib,k)=>{
-        const a=k/12,b=(k+1)/12,x=flex*Math.sin(a*Math.PI),nx=flex*Math.sin(b*Math.PI),dy=5/12;
-        rib.position.set((x+nx)/2,5*(a+b)/2,0);rib.rotation.z=-Math.atan2(nx-x,dy);
-        rib.scale.y=Math.hypot(nx-x,dy)*1.035;
+      // Bow in the plane of the vault: the shaft trails the rising heel and
+      // straightens just before the shoe reaches the floor. Both ends stay pinned.
+      const flex = 1.85 * Math.sin(Math.PI * phase(t, 0.06, 0.7)) * (1 - ease(phase(t, 0.54, 0.7)));
+      ribs.forEach((rib, k) => {
+        const a = k / 12,
+          b = (k + 1) / 12;
+        const z = -flex * Math.sin(Math.PI * a),
+          nz = -flex * Math.sin(Math.PI * b),
+          dy = 5 / 12;
+        rib.position.set(0, (5 * (a + b)) / 2, (z + nz) / 2);
+        rib.rotation.x = Math.atan2(nz - z, dy);
+        rib.scale.y = Math.hypot(nz - z, dy) * 1.035;
       });
       target.scale.setScalar(0.77 + 0.23 * p);
       if (p === 1 && t < 0.85) strike('heel', 0, reach, 2.45);
@@ -110,9 +119,10 @@ export const motion = [
         blue = enamel(),
         white = chalk(),
         edge = ember();
-      const runners=[];
+      const runners = [];
       for (const side of [-1, 1]) {
-        const blade=node(ski,side*.34,.22,0);runners.push(blade);
+        const blade = node(ski, side * 0.34, 0.22, 0);
+        runners.push(blade);
         plate(
           blade,
           blue,
@@ -166,9 +176,9 @@ export const motion = [
           0.04
         )
       );
-      return {g,ski,ribbons,poles,spray,runners};
+      return { g, ski, ribbons, poles, spray, runners };
     },
-    update({g,ski,ribbons,poles,spray,runners}, t, reach, strike) {
+    update({ g, ski, ribbons, poles, spray, runners }, t, reach, strike) {
       reveal(g, t, 0.86);
       const p = ease(phase(t, 0.07, 0.85)),
         amp = Math.min(2.1, reach * 0.14);
@@ -191,10 +201,15 @@ export const motion = [
       });
       ski.position.set(x(p), 0.24, reach * p);
       ski.rotation.y = Math.atan2(x(p + 0.001) - x(p), 0.001 * reach);
-      const bank=Math.sin(TAU*1.5*p);
-      ski.rotation.z=.54*bank;
-      runners.forEach((runner,i)=>{const side=i?1:-1,inside=Math.max(0,side*bank);
-        runner.position.y=.22+.53*inside;runner.rotation.z=side*.63*inside;runner.rotation.x=-.28*inside;});
+      const bank = Math.sin(TAU * 1.5 * p);
+      ski.rotation.z = 0.54 * bank;
+      runners.forEach((runner, i) => {
+        const side = i ? 1 : -1,
+          inside = Math.max(0, side * bank);
+        runner.position.y = 0.22 + 0.53 * inside;
+        runner.rotation.z = side * 0.63 * inside;
+        runner.rotation.x = -0.28 * inside;
+      });
       spray.forEach((chip, j) => {
         const a = (p * 5 + j * 0.19) % 1,
           side = Math.sin(TAU * p * 1.5) > 0 ? -1 : 1;
@@ -399,9 +414,9 @@ export const motion = [
       const discs = many(3, (index) => {
         const n = node(g);
         disc(n, hull, 0, 0, 0, 0.69, 0.46, 0.27, 24);
-        for (let i=0;i<3+index;i++){
+        for (let i = 0; i < 3 + index; i++) {
           const v = node(n);
-          v.rotation.y=i*TAU/(3+index);
+          v.rotation.y = (i * TAU) / (3 + index);
           const wing = plate(
             v,
             hull,
@@ -417,7 +432,7 @@ export const motion = [
           );
           wing.position.y = 0.2;
           wing.rotation.x = Math.PI / 2;
-          wing.scale.set(1.22-index*.24,1.25+index*.21,1);
+          wing.scale.set(1.22 - index * 0.24, 1.25 + index * 0.21, 1);
           rod(v, light, [-0.06, 0.22, 0.23], [0.2, 0.22, 0.71], 0.07);
         }
         const h = hoop(n, hot, 0, 0, 0, 0.66, 0.075);
@@ -444,8 +459,8 @@ export const motion = [
           u = bounce - index,
           x = (i - 1) * 2.45 * p,
           z = reach * p;
-        const heightScale=[.65,1.15,1.48][i];
-        d.position.set(x,.18+heightScale*(1.7-index*.38)*Math.sin(Math.PI*u),z);
+        const heightScale = [0.65, 1.15, 1.48][i];
+        d.position.set(x, 0.18 + heightScale * (1.7 - index * 0.38) * Math.sin(Math.PI * u), z);
         d.rotation.set(0.31 * Math.sin(u * Math.PI), bounce * 4, 0.38 * (i - 1));
         divots[i].forEach((mark, j) => {
           const q = (j + 1) / 3;
@@ -456,8 +471,8 @@ export const motion = [
         wakes[i].forEach((trail, j) => {
           const q = Math.max(0, p - j * 0.014),
             r = Math.max(0, p - (j + 1) * 0.014);
-          const yi=.18+(skipHeight(q)-.18)*heightScale,
-            yj=.18+(skipHeight(r)-.18)*heightScale,
+          const yi = 0.18 + (skipHeight(q) - 0.18) * heightScale,
+            yj = 0.18 + (skipHeight(r) - 0.18) * heightScale,
             dz = (q - r) * reach,
             dx = (i - 1) * 2.45 * (q - r),
             dy = yi - yj;

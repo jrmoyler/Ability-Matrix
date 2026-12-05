@@ -8,35 +8,28 @@ export const crystal=[
   spell('cleavage-keel','Cleavage Keel','crystal','Two crystal runners shear apart, then cross again at the end of the lane.','#d6a9ff','line',19,1.2,2.15,
     root=>{
       const m=crown();
-      const glaze=m[1];glaze.transparent=true;glaze.opacity=.56;glaze.depthWrite=false;
+      const body=palette('sound','#271944','#412751','#b890ef',.31);
       return [-1,1].map(side=>{
         const runner=group(root);
-        const fin=plaque(runner,glaze,[[-1.25,0],[-.72,.5],[.25,1.05],[1.12,.33],[1.5,-.1],[.1,-.23]],.38);
-        fin.rotation.y=pi/2;
-        const hull=at(gem(runner,m[1],.43,2.82,.40,7),0,.23,.04);
-        hull.rotation.x=pi/2;
-        const core=at(gem(runner,m[0],.21,2.56,.18,5),0,.27,0);
-        core.rotation.x=pi/2;
-        for(let j=0;j<3;j++){
-          const seam=at(gem(runner,m[2],.07,.92),0,.33+j*.10,-.55+j*.42);
-          seam.rotation.z=.32*side;seam.rotation.x=.48;
-        }
+        // One dark lower pavilion occupies the full silhouette under the
+        // polished wedge. Its face stays opaque through the split.
+        const pavilion=plaque(runner,body[0],[[-1.46,.09],[-1.08,-.37],[-.28,-.62],[.65,-.57],[1.44,-.11],[1.13,.27],[.14,.23]],.76);
+        pavilion.rotation.y=pi/2;
+        const crownFace=at(plaque(runner,m[0],[[-1.42,.13],[-.73,.62],[.12,.99],[.79,.65],[1.16,.30],[.16,.29]],.46),0,.04,0);
+        crownFace.rotation.y=pi/2;
         for(const flank of [-1,1]){
-          const cheek=at(plaque(runner,m[1],[[-.86,.18],[-.28,.71],[.22,.82],[.61,.43],[-.18,.24]],.055),flank*.235,0,0);
-          cheek.rotation.y=pi/2;
-          wire(runner,m[2],[[flank*.21,.36,.93],[flank*.24,.59,.44],[flank*.23,.81,-.04]],.035);
+          const bevel=at(plaque(runner,body[1],[[-1.07,-.02],[-.28,-.42],[.64,-.41],[1.12,-.12],[.51,.04]],.052),flank*.411,0,0);
+          bevel.rotation.y=pi/2;
+          wire(runner,m[2],[[flank*.38,.115,1.24],[flank*.39,.15,.47],[flank*.38,.23,-.21],[flank*.34,.272,-1.05]],.049);
+          const cut=at(gem(runner,m[1],.16,1.14,.18,5),flank*.18,.42,-.13);
+          cut.rotation.x=.85;cut.rotation.z=flank*.31;
         }
-        for(let j=0;j<4;j++){
-          const splint=at(gem(runner,m[j===2?2:1],.18,.75-j*.09),side*(.16+j*.07),.32,-.8+j*.32);
-          splint.rotation.x=.55;
-        }
-        wire(runner,m[2],[[0,.08,-1.3],[0,.05,-.1],[0,.18,1.25]],.035);
         return {runner,groove:field(root,'cleavage','#d7adfa')};
       });
     },
     (r,t,L,strike)=>r.forEach(({runner:o,groove},i)=>{
       const sign=i*2-1,u=smooth(phase(t,.09,.88)),x=sign*2.45*sin(pi*u);
-      at(o,x,.20+.38*sin(pi*u),L*u); o.rotation.y=sign*.44*cos(pi*u); show(o,window(t,0,1));
+      at(o,x,.69+.35*sin(pi*u),L*u); o.rotation.y=sign*(.55+.35*cos(pi*u)); show(o,window(t,0,1));
       drawField(groove,x,L*u-1,.88,1.62,t,window(t,.07,.98)*.68);
       if(t>=.09&&t<=.9)strike('keel'+i,x,L*u,.93);
     })

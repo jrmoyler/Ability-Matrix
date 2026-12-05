@@ -3,6 +3,7 @@
 //
 //   node tools/measure-balance.mjs [--out=presets/balance.json] [--only=uid,uid] [--pack=codex]
 //                                  [--workers=2] [--raw=/path/raw.json] [--from-raw=/path/raw.json]
+// --dist serves the built sandbox, optionally selected by CAPTURE_DIST_DIR.
 //
 // Boots packs/sandbox headless (Vite dev server + Chromium/SwiftShader, the
 // same boot as tools/capture-cast.mjs), then for each live castable in

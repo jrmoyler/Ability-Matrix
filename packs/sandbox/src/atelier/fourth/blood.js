@@ -105,7 +105,7 @@ export const bloodSpells=[
         if(p.visible)for(let j=0;j<14;j++){const a=j*tau/14;hit('pulse'+i,Math.sin(a)*radius,Math.cos(a)*radius,.85);}
       });
     }},
-  {id:'carmine-pennon',label:'Carmine Pennon',hint:'A blood-red standard unfurls from its mast and cuts a sweeping half-circle.',cast:'zone',range:14,radius:3.4,duration:1.85,
+  {id:'carmine-pennon',contactScale:.51,label:'Carmine Pennon',hint:'A blood-red standard unfurls from its mast and cuts a sweeping half-circle.',cast:'zone',range:14,radius:3.4,duration:1.85,
     build(g){
       const [red,iron,glow]=palette(), mast=joint(g), cloth=joint(mast,0,1.45);
       piece(mast,turned([[.14,0],[.10,.45],[.07,2.97],[.16,3.03],[0,3.5]]),iron);
@@ -113,11 +113,27 @@ export const bloodSpells=[
       for(let i=0;i<=18;i++){const x=i*3.15/18,z=.19*Math.sin(x*3.5);
         upper.push([x,1.34-.11*x,z]);lower.push([x,.15+.11*x+(i>13?.12*(i-13):0),z]);}
       for(let k=3;k<=12;k+=3){const [x,y,z]=lower[k];const tassel=piece(cloth,droplet(),red,x,y-.26,z);tassel.scale.set(.36,.55,.29);tassel.rotation.z=.22;}
-      piece(cloth,ribbon(upper,lower),red);piece(cloth,wire(upper,.046),glow);
+      const clothMesh=piece(cloth,ribbon(upper,lower),red),clothVerts=clothMesh.geometry.attributes.position,base=new Float32Array(clothVerts.array);
+      const pennants=motif(cloth,5,(p,i)=>{const x=.51+i*.48;p.position.set(x,.25+x*.10,.18*Math.sin(x*3.5));
+        piece(p,plate([[-.14,.06],[.15,.11],[.15,-.19],[-.02,-.82],[-.19,-.35]],.055),i%2?red:iron);
+        piece(p,wire([[.05,.01],[.037,-.24],[-.05,-.55]],.028),glow,0,0,.05);return p;});
+      const tailsA=[],tailsB=[];
+      for(let k=0;k<=28;k++){const f=k/28,a=-1.6+3.3*f,rad=2.78+.19*Math.sin(f*11);
+        tailsA.push([Math.cos(a)*rad,.10,-Math.sin(a)*rad]);
+        tailsB.push([Math.cos(a)*(rad-.40*Math.sin(f*Math.PI)),.10,-Math.sin(a)*(rad-.40*Math.sin(f*Math.PI))]);}
+      const smear=piece(g,ribbon(tailsA,tailsB),red);
+      piece(cloth,wire(upper,.046),glow);
       piece(cloth,wire([[.23,.6,.18],[.73,.97,.12],[1.21,.64,-.16],[1.64,.95,-.1],[2.21,.72,.22]],.035),glow);
-      return {mast,cloth};
+      return {mast,cloth,clothVerts,base,pennants,smear};
     },
-    update({mast,cloth},t,r,hit){
+    update({mast,cloth,clothVerts,base,pennants,smear},t,r,hit){
+      const sweep=ease(.24,.79,t),whip=Math.sin(sweep*Math.PI);
+      for(let j=0;j<clothVerts.count;j++){
+        const k=j*3,x=base[k],u=x/3.15,phase=9*u-13*t;
+        clothVerts.setXYZ(j,x,base[k+1]+u*.28*Math.sin(phase),base[k+2]+u*(.30+.48*whip)*Math.sin(phase-.7));}
+      clothVerts.needsUpdate=true;
+      pennants.forEach((p,i)=>{const u=(.51+i*.48)/3.15;p.rotation.x=.31+.68*Math.sin(u*9-t*13);p.rotation.z=whip*.43;});
+      smear.geometry.setDrawRange(0,Math.floor(sweep*28)*6);smear.scale.setScalar(1-ease(.84,1,t));
       const angle=-1.6+ease(.24,.79,t)*3.3;
       mast.position.y=-2.9*(1-ease(0,.18,t))-2.9*ease(.84,1,t);mast.rotation.y=angle;cloth.scale.x=ease(.11,.32,t)*(1-ease(.80,.97,t));cloth.visible=cloth.scale.x>.001;cloth.rotation.x=.13*Math.sin(t*18);
       if(t>.27&&t<.79)for(const d of [.8,2.52])hit('flag',Math.cos(angle)*d,-Math.sin(angle)*d,1.02);

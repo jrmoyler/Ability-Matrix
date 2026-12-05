@@ -174,23 +174,42 @@ export const time = [
       wedge.rotation.x = Math.PI / 2;
       const sun = orb(shadow, light, 0, 0.27, 3.12, 0.23);
       hoop(sun, gold, 0, 0, 0, 0.32, 0.05);
-      const sweep=plate(shadow,shade,[[-.09,0],[.09,0],[.44,2.65],[.10,3.35],[-.35,2.61]],.025);
-      sweep.rotation.x=Math.PI/2;sweep.position.y=.25;
-      rod(shadow,light,[0,.27,0],[0,.69,3.10],.05);
-      const ticks=many(24,i=>{const n=node(g);n.rotation.y=i*TAU/24;
-        const flare=disc(n,shade,0,.24,2.68,.074,.13,.35,4);return flare;
+      const sweep = plate(
+        shadow,
+        shade,
+        [
+          [-0.09, 0],
+          [0.09, 0],
+          [0.44, 2.65],
+          [0.1, 3.35],
+          [-0.35, 2.61]
+        ],
+        0.025
+      );
+      sweep.rotation.x = Math.PI / 2;
+      sweep.position.y = 0.25;
+      rod(shadow, light, [0, 0.27, 0], [0, 0.69, 3.1], 0.05);
+      const ticks = many(24, (i) => {
+        const n = node(g);
+        n.rotation.y = (i * TAU) / 24;
+        const flare = disc(n, shade, 0, 0.24, 2.68, 0.074, 0.13, 0.35, 4);
+        return flare;
       });
-      return {g,shadow,sun,ticks};
+      return { g, shadow, sun, ticks };
     },
-    update({g,shadow,sun,ticks}, t, reach, strike) {
+    update({ g, shadow, sun, ticks }, t, reach, strike) {
       reveal(g, t, 0.86);
       const p = phase(t, 0.14, 0.83),
         angle = TAU * ease(p);
       shadow.rotation.y = angle;
       sun.position.y = 0.28 + 0.64 * Math.sin(Math.PI * p);
-      sun.scale.setScalar(1+.42*Math.sin(Math.PI*p));
-      ticks.forEach((tick,i)=>{const gap=angle-i*TAU/24;tick.visible=gap>=0&&gap<1.3&&p<1;
-        tick.scale.y=Math.max(.01,2.8*(1-gap/1.3));tick.position.y=.24+.15*tick.scale.y;});
+      sun.scale.setScalar(1 + 0.42 * Math.sin(Math.PI * p));
+      ticks.forEach((tick, i) => {
+        const gap = angle - (i * TAU) / 24;
+        tick.visible = gap >= 0 && gap < 1.3 && p < 1;
+        tick.scale.y = Math.max(0.01, 2.8 * (1 - gap / 1.3));
+        tick.position.y = 0.24 + 0.15 * tick.scale.y;
+      });
       if (p > 0 && p < 1)
         for (let j = 0; j <= 4; j++) {
           const r = 0.8 * j;
@@ -238,7 +257,7 @@ export const time = [
             rod(p, perfs, [-0.41, -0.8 + j * 0.4, -0.04], [-0.03, -0.58 + j * 0.4, -0.04], 0.045);
           return p;
         });
-        const ghost = node(group, 0, 1.24, -.17);
+        const ghost = node(group, 0, 1.24, -0.17);
         orb(ghost, perfs, 0, 0.62, 0, 0.195);
         for (const s of [-1, 1]) {
           rod(ghost, perfs, [s * 0.08, 0.37, 0], [s * 0.42, 0.06, 0], 0.067);
@@ -260,9 +279,9 @@ export const time = [
           (i - 2) * 0.14 * (1 - roll),
           0.17 * (i % 2 ? 1 : -1) * (1 - roll)
         );
-        ghost.visible=p>.85&&(i===1||p<1);
-        ghost.position.set(0,1.15,z-.27);
-        ghost.scale.setScalar(i===1?(1+.28*roll)*(1-ease(phase(t,.9,1))):1);
+        ghost.visible = p > 0.85 && (i === 1 || p < 1);
+        ghost.position.set(0, 1.15, z - 0.27);
+        ghost.scale.setScalar(i === 1 ? (1 + 0.28 * roll) * (1 - ease(phase(t, 0.9, 1))) : 1);
         g.scale.setScalar(
           Math.max(0.001, ease(phase(t, i * 0.055, i * 0.055 + 0.11)) * (1 - ease(phase(t, 0.86, 1))))
         );
@@ -292,7 +311,7 @@ export const time = [
         b = ivory(),
         mount = node(g, 0, 1.24, 0.26),
         wheel = node(mount),
-        anchor = node(g, 0, .98, -1.9);
+        anchor = node(g, 0, 0.98, -1.9);
       mount.rotation.x = -0.78;
       for (const x of [-1.12, 1.12]) rod(g, a, [x, 0.12, 0.35], [x, 1.12, 0.33], 0.16);
       floorHoop(wheel, br, 1.55, 0.16);
@@ -300,10 +319,11 @@ export const time = [
       const jewel = orb(wheel, lavender(), 0, 0.14, 0, 0.24);
       jewel.scale.set(1, 0.65, 1);
       disc(wheel, br, 0, 0, 0, 0.32, 0.35, 0.4);
-      const rubies=[];
+      const rubies = [];
       for (let i = 0; i < 12; i++) {
-        const tooth=node(wheel);
-        const ruby=box(tooth,b,0,.21,1.66,.20,.1,.29);rubies.push(ruby);
+        const tooth = node(wheel);
+        const ruby = box(tooth, b, 0, 0.21, 1.66, 0.2, 0.1, 0.29);
+        rubies.push(ruby);
         tooth.rotation.y = (i * TAU) / 12;
         box(tooth, br, 0.08, 0, 1.66, 0.33, 0.26, 0.47).rotation.y = 0.36;
         if (i % 2 === 0) {
@@ -316,25 +336,44 @@ export const time = [
         box(anchor, b, s * 1.94, 0, 1.44, 0.43, 0.34, 0.66).rotation.y = s * 0.36;
       }
       disc(anchor, a, 0, 0.1, 0, 0.34, 0.34, 0.4);
-      const pallets=many(2,i=>{const sign=i?1:-1,n=node(anchor,sign*1.7,.08,1.48);
-        const pawl=plate(n,a,[[-.24,0],[.23,0],[.13,.65],[0,.85],[-.13,.65]],.22);
-        pawl.rotation.z=sign*1.19;
-        const face=box(n,b,-sign*.55,.26,.15,.30,.16,.26);
+      const pallets = many(2, (i) => {
+        const sign = i ? 1 : -1,
+          n = node(anchor, sign * 1.7, 0.08, 1.48);
+        const pawl = plate(
+          n,
+          a,
+          [
+            [-0.24, 0],
+            [0.23, 0],
+            [0.13, 0.65],
+            [0, 0.85],
+            [-0.13, 0.65]
+          ],
+          0.22
+        );
+        pawl.rotation.z = sign * 1.19;
+        const face = box(n, b, -sign * 0.55, 0.26, 0.15, 0.3, 0.16, 0.26);
         return n;
       });
-      return {g,wheel,anchor,pallets,rubies};
+      return { g, wheel, anchor, pallets, rubies };
     },
-    update({g,wheel,anchor,pallets,rubies}, t, reach, strike) {
+    update({ g, wheel, anchor, pallets, rubies }, t, reach, strike) {
       reveal(g, t, 0.88);
       const ticks = phase(t, 0.13, 0.86) * 4,
         index = Math.floor(ticks),
         s = index % 2 ? -1 : 1;
       wheel.rotation.y = ((index + ease(phase(ticks - index, 0.05, 0.32))) * TAU) / 12;
       anchor.rotation.y = s * 0.32 * (2 * ease(phase(ticks - index, 0, 0.28)) - 1);
-      const elapsed=ticks-index;
-      pallets.forEach((pawl,i)=>{const on=i===(s>0?1:0),latch=on?ease(phase(elapsed,0,.29))*(1-ease(phase(elapsed,.68,1))):0;
-        pawl.position.x=(i?1:-1)*(1.96-.62*latch);pawl.rotation.z=(i?1:-1)*.48*latch;});
-      rubies.forEach((ruby,i)=>{ruby.visible=i===(15-index+(s>0?0:6))%12;});
+      const elapsed = ticks - index;
+      pallets.forEach((pawl, i) => {
+        const on = i === (s > 0 ? 1 : 0),
+          latch = on ? ease(phase(elapsed, 0, 0.29)) * (1 - ease(phase(elapsed, 0.68, 1))) : 0;
+        pawl.position.x = (i ? 1 : -1) * (1.96 - 0.62 * latch);
+        pawl.rotation.z = (i ? 1 : -1) * 0.48 * latch;
+      });
+      rubies.forEach((ruby, i) => {
+        ruby.visible = i === (15 - index + (s > 0 ? 0 : 6)) % 12;
+      });
       if (ticks > 0 && index < 4 && ticks - index > 0.28) strike('bite' + index, s * 1.84, -0.65, 1.27);
     }
   },

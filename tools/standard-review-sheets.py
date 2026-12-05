@@ -9,7 +9,7 @@ import sys
 from itertools import groupby
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 source, destination = map(Path, sys.argv[1:3])
 destination.mkdir(parents=True, exist_ok=True)
@@ -62,6 +62,8 @@ for (pack, element), entries in groupby(moves, key=review_group):
                             panel = image.crop((480 * index, 0, 480 * (index + 1), 300))
                             if max(high for low, high in panel.getextrema()) < 25:
                                 raise ValueError(f"Empty gameplay panel at frame {frame['frame']}")
+                            if sum(ImageStat.Stat(panel.resize((96, 60))).mean) / 3 > 150:
+                                raise ValueError(f"Arena obscured by bloom at frame {frame['frame']}")
                     if pack.startswith("vfx-shots") and item.get("pipelineVersion") != 3:
                         raise ValueError("Shot requires a layered browser compositor capture")
                     prepared.append((move, frames, image, entry))

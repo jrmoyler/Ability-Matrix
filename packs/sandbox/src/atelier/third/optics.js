@@ -18,13 +18,13 @@ const floor=()=>new PlaneGeometry(2,2).rotateX(-Math.PI/2);
 export const opticalShapes={
   basalt:()=>new IcosahedronGeometry(1,0), monolith:()=>new BoxGeometry(1,1,1),
   crust0:()=>lunarPlate(0),crust1:()=>lunarPlate(1),crust2:()=>lunarPlate(2),crust3:()=>lunarPlate(3),
-  abyss:floor,dialface:floor,wing:lunaWing, bellows, chalice, starchart:floor, solarfilm:sailPanel, manuscript:floor, mirror:()=>new CylinderGeometry(1,1,.10,32).rotateX(Math.PI/2),
+  abyss:floor,dialface:floor,wing:lunaWing,wingprint:lunaWing, bellows, chalice, starchart:floor, solarfilm:sailPanel, manuscript:floor, mirror:()=>new CylinderGeometry(1,1,.10,32).rotateX(Math.PI/2),
   spectrumglass:()=>new CylinderGeometry(1,1,2,3).rotateX(Math.PI/2),
   prism:()=>new CylinderGeometry(1,1,2,3).rotateX(Math.PI/2),
   lanternprint:floor, wovenprint:floor, pinholeprint:floor, mirrorprint:floor, prismprint:floor,
   bronze:()=>new BoxGeometry(1,1,1)
 };
-const roles=['bellows','mirror','prism','bronze','lanternprint','wovenprint','pinholeprint','mirrorprint','prismprint','manuscript','chalice','starchart','solarfilm','basalt','monolith','crust0','crust1','crust2','crust3','abyss','dialface','wing','spectrumglass'];
+const roles=['bellows','mirror','prism','bronze','lanternprint','wovenprint','pinholeprint','mirrorprint','prismprint','manuscript','chalice','starchart','solarfilm','basalt','monolith','crust0','crust1','crust2','crust3','abyss','dialface','wing','spectrumglass','wingprint'];
 export function opticalMaterial(shape,uniforms) {
   const role=roles.indexOf(shape), projected=role>=4 && role<=8;
   return new ShaderMaterial({
@@ -32,10 +32,17 @@ export function opticalMaterial(shape,uniforms) {
     blending:projected?AdditiveBlending:NormalBlending,
     defines:{ROLE:role},
     vertexShader:`
+      uniform float t;
       varying vec3 hue,viewDirection,vNormal,localPos;
       varying vec2 tex;
       void main(){
-        vec4 v=modelViewMatrix*instanceMatrix*vec4(position,1.);
+        vec3 posed=position;
+        #if ROLE==12
+          float chord=max(.001,1.-position.x);
+          float loose=sin(clamp(position.x,0.,1.)*3.14159)*clamp(1.-pow(abs(position.y)/chord,2.),0.,1.);
+          posed.z+=loose*(.51*sin(t*11.4+position.x*3.)+.23*cos(t*6.2-position.y*4.));
+        #endif
+        vec4 v=modelViewMatrix*instanceMatrix*vec4(posed,1.);
         hue=instanceColor;tex=uv;localPos=position;viewDirection=-v.xyz;
         vNormal=normalMatrix*mat3(instanceMatrix)*normal;
         gl_Position=projectionMatrix*v;
@@ -49,7 +56,11 @@ export function opticalMaterial(shape,uniforms) {
         vec2 p=tex*2.-1.;
         float intensity=1.;
         vec3 color=hue;
-        #if ROLE==22
+        #if ROLE==23
+          float vein=pow(.5+.5*sin(atan(localPos.z,localPos.x)*18.),12.);
+          color=mix(vec3(.017,.009,.027),vec3(.30,.16,.41),vein*.55);
+          intensity=.85;
+        #elif ROLE==22
           vec3 N=normalize(vNormal),V=normalize(viewDirection);
           float edge=pow(1.-abs(dot(N,V)),1.5);
           float strip=band(abs(localPos.z)-.89,.075);

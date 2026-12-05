@@ -17,10 +17,15 @@ export const sound=[
         wire(stand,m[1],[[side*2.76,.36,-1.36],[side*2.41,.36,-.45],[side*1.64,.36,1.39]],.045);
       }
       for(const s of [-1,1])wire(stand,m[0],[[s*3.02,.14,-1.65],[s*2.7,.38,-.86],[s*1.75,.38,1.55]],.13);
-      const strings=series(4,i=>{const w=2.7-i*.3,z=-1.2+i*.8;return wire(stand,m[2],[[-w,.39,z],[0,.41,z],[w,.39,z]],.06);});
+      const strings=series(4,i=>{
+        const w=2.7-i*.3,z=-1.2+i*.8;
+        const line=wire(stand,m[2],series(28,j=>[-w+2*w*j/27,.43,z]),.048);
+        line.userData.rest=line.geometry.attributes.position.array.slice();
+        return line;
+      });
       const hammers=[-1,1].map(s=>{
-        const p=group(stand);wire(p,m[0],[[0,0,0],[s*.38,.28,0],[s*.84,.03,0]],.075);
-        orb(p,m[1],s*.86,.04,0,.26,.19,.21);return p;
+        const p=group(stand);wire(p,m[0],[[0,0,0],[-s*.43,.19,0],[-s*.98,.01,0]],.087);
+        orb(p,m[1],-s*1.03,0,0,.29,.19,.23);return p;
       });
       const notes=series(4,i=>{
         const vibration=group(stand);
@@ -36,13 +41,25 @@ export const sound=[
         const wave=phase(t,due-.015,due+.30),zLine=-1.2+i*.8;
         drawField(waves[i],0,zLine,2.8-i*.27,1.46,t,.94*sin(pi*wave),wave*1.26,.58+zLine*.18);
         waves[i].mesh.rotation.z=i%2===0?0:pi;
-        show(notes[i],window(t,due-.025,due+.24));w.position.y=.21*sin(v*TAU*3)*(1-v);const z=-1.2+i*.8;
+        show(notes[i],window(t,due-.025,due+.24));const positions=w.geometry.attributes.position,rest=w.userData.rest;
+        const half=2.7-i*.3,direction=i%2===0?1:-1;
+        const center=direction*(-.67+1.62*v);
+        for(let j=0;j<positions.count;j++){
+          const q=rest[j*3]/half,offset=q-center,envelope=Math.max(0,1-q*q);
+          const moving=Math.exp(-18*offset*offset)*.64;
+          const trailing=.14*sin((offset*3.7-v)*TAU)*Math.exp(-4*offset*offset);
+          positions.setY(j,rest[j*3+1]+(moving+trailing)*envelope*sin(pi*phase(t,due-.03,due+.24)));
+        }
+        positions.needsUpdate=true;
+        const z=-1.2+i*.8;
         if(t>=due&&t<due+.06)for(let k=-2;k<=2;k++)strike('note'+i,k*(2.7-i*.3)/2,z,.77);
       });
       hammers.forEach((h,j)=>{
         const i=t<.42+j*.1?j:j+2,due=.19+i*.16,s=j*2-1;
         const lift=Math.min(1,Math.abs(t-due)*7);
-        at(h,s*(2.63-.23*i),.48+lift*1.38,-1.2+i*.8);h.scale.setScalar(1.28);h.rotation.z=-s*(.18+lift*.92);
+        const w=2.7-i*.30;
+        at(h,s*(w+.28),.62+lift*.49,-1.2+i*.8);h.scale.setScalar(1.15);
+        h.rotation.z=-s*lift*.94;
       });
     }
   ),

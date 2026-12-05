@@ -165,15 +165,14 @@ async function capture(move, frames) {
       app.dummies.reset();
       stepCatalog(2);
       const heading = app.character.position.clone().set(0.36, 0, -1).normalize();
-      const positions = [
-        [0, 3],
-        [-0.55, 4.8],
-        [0.72, 5.7]
-      ];
+      // The paired dippers discharge on the two banks around the marker.
+      const banks = move.uid === 'matrix-atelier/scooptide';
+      const positions = banks ? [[0, 5.4], [-3, 5.4], [3, 5.4]] : [[0, 3], [-0.55, 4.8], [0.72, 5.7]];
+      const side = banks ? heading.clone().set(-heading.z, 0, heading.x) : heading.clone().set(1, 0, 0);
       for (const [i, slot] of app.dummies.ownSlots.entries()) {
         const [right, forward] = positions[i];
-        const at = heading.clone().multiplyScalar(forward);
-        slot.dummy.place(at.x + right, at.z, Math.atan2(-at.x, -at.z));
+        const at = heading.clone().multiplyScalar(forward).addScaledVector(side, right);
+        slot.dummy.place(at.x, at.z, Math.atan2(-at.x, -at.z));
       }
       stepCatalog(2);
       if (move.kind === 'buff') {
