@@ -49,6 +49,7 @@ export class ExpansionCombatAdapter {
     if (typeof uid !== 'string' || !/^matrix-expansion\/[a-z0-9-]+$/.test(uid) || typeof ownerId !== 'string' || !ownerId)
       throw new TypeError('Expected an expansion uid and owner id');
     const adapter = this;
+    let firstContactId;
     const owner = () => adapter.manager.entities.get(ownerId);
     return Object.freeze({
       capabilities: CAPABILITIES,
@@ -194,6 +195,9 @@ export class ExpansionCombatAdapter {
         });
         const queued = m.queue[m.queue.length - 1];
         if (queued?.eventId === eventId && ['hit', 'status'].includes(event.type)) {
+          // One ability instance binds once per cast. Its area pulses can span
+          // many ticks and overlap another instance of the same ability.
+          queued.sourceCastId = firstContactId ??= eventId;
           adapter.targetGenerations.set(queued, new Map((event.targetIds ?? []).map((id) => [id, adapter.actorGeneration(id)])));
         }
         return { ok: true, eventId };

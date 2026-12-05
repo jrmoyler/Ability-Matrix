@@ -26,6 +26,12 @@ export function stage({ app, s, m, p, state, mode }) {
         );
       }
     }
+    if (['cadence', 'venom'].includes(p.passive) && mode === 'arm') {
+      // Keep three opponents inside legal aim range, in different spell lanes.
+      for (const [i, [x, z]] of [[2.8, -2.4], [0, -4], [-2.8, -2.4]].entries()) {
+        app.dummies.ownSlots[i].dummy.place(x, z, 0);
+      }
+    }
     if (p.passive === 'quakes') {
       // The flank is outside the 3.5 m tremor but inside the 5.8 m release.
       app.dummies.ownSlots[1].dummy.place(1.6, -4.25, 0);
@@ -218,7 +224,7 @@ export function observe({ app, m, s, p, state, items }) {
     if (held.airStepUntil > m.tick) grant('air step until', held.airStepUntil);
     if (held.beats !== undefined) grant('cadence beats', held.beats);
     if (held.mutation) grant('venom mutation', held.mutation);
-    if (p.passive === 'horizon') {
+    if (['horizon', 'cadence', 'venom'].includes(p.passive)) {
       for (const e of m.recentEvents) {
         if (!e.abilityUid?.startsWith('matrix-expansion/') || !['cast-start', 'hit'].includes(e.type)) continue;
         grant(e.type + ' ' + e.abilityUid, e.tick + ' from ' + (e.position ?? []).map(n).join(',') +
@@ -421,6 +427,8 @@ export async function manual(d, uid) {
     const attacks =
       passive === 'chain'
         ? ['matrix-expansion/synaptic-override']
+        : ['cadence', 'venom'].includes(passive)
+          ? ['matrix-expansion/daybreak-exposure', 'matrix-expansion/mass-weft', 'matrix-expansion/vigil-of-embers']
         : passive === 'horizon'
           ? ['matrix-expansion/daybreak-exposure', 'matrix-expansion/mass-weft']
           : ['matrix-expansion/mass-weft', 'matrix-expansion/vigil-of-embers', 'matrix-expansion/hollow-meridian'];
@@ -435,8 +443,26 @@ export async function manual(d, uid) {
         const p = app.dummies.ownSlots[i].dummy.position;
         return [p.x, p.z];
       }, i);
+      const startTick = ['cadence', 'venom'].includes(passive)
+        ? await d.frame.evaluate(() => app.combat.mechanics.systems.m.tick)
+        : null;
       await aimStandard(d, ...(['ember', 'tide'].includes(passive) ? [5, -3] : targetPoint));
-      await d.advance(15);
+      if (startTick !== null) {
+        // Play to the actual impact. Different abilities have different windups,
+        // and the beat window starts when an opponent is hit.
+        let landed = false;
+        for (let frame = 0; frame < 70 && !landed; frame++) {
+          await d.advance(1);
+          landed = await d.frame.evaluate(({ ability, startTick }) =>
+            app.combat.mechanics.systems.m.recentEvents.some(event =>
+              event.type === 'hit' && event.abilityUid === ability &&
+              event.tick >= startTick && event.targetIds.length), { ability, startTick });
+        }
+        if (!landed) throw Error('Stance combo attack missed: ' + ability);
+        await d.advance(10);
+      } else {
+        await d.advance(15);
+      }
       if (passive === 'horizon' && i === 0) {
         // Cross the *resolved* first beam, then aim the second beam at the
         // opposite flank. Running before the first impact moves its origin.

@@ -40,7 +40,7 @@ export function onSovereignContact(systems, active, event) {
   if (!['cadence','venom','horizon','slipstream'].includes(preset.passive)) return;
   const enemies = event.targetIds.map(id => systems.m.entities.get(id))
     .filter(target => target?.alive && target.teamId !== owner.teamId && event.damageByTarget?.[target.id] !== 0);
-  const contactId = event.castId ?? event.eventId;
+  const contactId = event.castId ?? event.sourceCastId ?? event.eventId;
   if (!enemies.length || active.recentContactCasts?.includes(contactId)) return;
   active.recentContactCasts ??= [];
   active.recentContactCasts.push(contactId);

@@ -1,3 +1,4 @@
+import { ExpansionCombatAdapter } from '../packs/sandbox/src/combat/ucsm/ExpansionCombatAdapter.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Scene } from 'three';
@@ -395,4 +396,28 @@ test('Seraphic guard recognizes a visible target reassigned to the caster team',
   ticks(m, 2);
   assert.ok(Math.abs(recruit.shields - .8 * preset.reduction * .75) < 1e-8);
   assert.ok(m.entities.get('ally').shields > 0);
+});
+
+test('Maestro counts distinct expansion casts once even when their pulses overlap', () => {
+  const { m, s } = setup(STANCE_VARIANTS.find(p => p.passive === 'cadence'));
+  const adapter = new ExpansionCombatAdapter(m);
+  const active = s.stance.active.get('caster');
+  const open = () => adapter.bind('matrix-expansion/mass-weft');
+  const pulse = scope => {
+    const event = scope.emit({type:'hit', element:'gravity', targetIds:['enemy'], damage:0.01});
+    assert.equal(event.ok, true);
+    ticks(m, 15);
+  };
+  const first = open(), second = open(), third = open();
+  pulse(first);
+  pulse(second);
+  pulse(first);
+  assert.equal(active.beats, 2);
+  pulse(third);
+  assert.equal(active.beats, 0);
+  assert.equal(active.bank, 0.85);
+  for (const oldCast of [first, second, third]) pulse(oldCast);
+  assert.equal(active.bank, 0.85);
+  assert.equal(active.beats, 0);
+  adapter.dispose();
 });

@@ -36,3 +36,15 @@ The traces identify each move, input sequence and simulation tick. Open the JPEG
 ## Precedence and limits
 
 The reverse-order runs distinguish an effect expiring during setup from a priority between families. For example, an early counter can expire while the player places the second shrine. The surviving shrine still mitigates the next hit. The tested outcome establishes what happens for that timing. Exact same-tick precedence outside the documented ingestion sequence remains open. The water specification also leaves simultaneous buoyancy and an existing carry effect unspecified. The tested implementation retains the stronger registered support while both are active and restores the surviving effect on exit. The numeric traction choice for ice and the buoyancy measurements are documented in the [terrain report](worldshape-reproduction.md).
+
+## Interruption, boundaries and repeated re-entry
+
+The fixed-tick regressions cover terrain overlap and blocked line of sight, depletion and expiry, simultaneous claims on one imprint, and interruption on the tick when damage or terrain would commit. The same-tick case checks that the independent standard attack still deals damage. The Feedback case checks that interrupting one attacker leaves the other attacker's cast intact.
+
+The mixed-family reset case repeats the same encounter five times in one simulation. Two Infernal Circuit anchors sustain a link while Aegis is held. An ally raises Continental Uprising and opens Shatterpoint Reversal. A third actor begins Harmonic Amplification within reach of the ridge's confirmed earth imprint. Each cycle clears the arena during that charge and advances two seconds beyond it. The checks require zero anchors, links, ridges, imprints, guards, forms, pending casts, delayed responses and results. The same three actors must remain available with full sovereignty, empty cooldowns and normal caster speed. The next cycle uses the ordinary command path for every cast. [Regression](../../tests/mechanics.test.mjs)
+
+The following command runs the 134 simulation and adapter checks covering these interactions.
+
+```sh
+node --test tests/mechanics.test.mjs tests/ucsm-regressions.test.mjs tests/mechanic-command.test.mjs tests/convergence-variants.test.mjs tests/weave-expansion.test.mjs tests/counter-wave.test.mjs tests/worldshape-expansion.test.mjs
+```
