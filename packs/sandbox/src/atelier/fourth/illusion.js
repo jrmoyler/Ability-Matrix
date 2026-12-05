@@ -1,4 +1,5 @@
-import {BoxGeometry, PlaneGeometry, ShaderMaterial, DoubleSide} from 'three';
+import { forgedBlock } from '../stock.js';
+import {PlaneGeometry, ShaderMaterial, DoubleSide} from 'three';
 import {LAYER} from '../../core/Layers.js';
 import {enamel,luminous,piece,joint,plate,hoop,wire,bead,motif,tau,ease,breathe} from './forms.js';
 
@@ -87,7 +88,7 @@ export const illusionSpells=[
         piece(p,jewel,i===0?pink:mint,0,0,.085);
         const back=piece(p,hoop(.23,.042),i===0?pink:mint,0,0,-.099);back.scale.y=1.65;
         piece(p,wire([[-.31,-.49],[0,-.31],[.31,-.49]],.024),i===0?pink:mint,0,0,.107);
-        for(const s of [-1,1])piece(p,new BoxGeometry(.18,.04,.04),mint,s*.29,s*.52,.09);
+        for(const s of [-1,1])piece(p,forgedBlock(.18,.04,.04),mint,s*.29,s*.52,.09);
         return p;});
       const royal=joint(g), tines=motif(royal,5,(p,i)=>{
         const a=tau*i/5;p.position.set(.53*Math.sin(a),0,.53*Math.cos(a));p.rotation.y=a;

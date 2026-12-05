@@ -23,6 +23,12 @@ export const fireSpells=[
       }
       a.mark('pebble',0,x,2.33,z,.69,.54,.71,0,angle);
       a.fields.flame(x,z,.21,.4+1.28*door,(.6+1.52*door)*breathe,angle,i+2);
+      // A furnace exhaust rolls over the lintel as the gate opens. Keep its
+      // incandescent core low and let the taller tongues lean out of the flue.
+      for(let j=0;j<3;j++){
+        const draft=door*(.8+.2*sin(31*t+j*2+i));
+        a.fields.flame(x+(j-1)*.28, z+.18,2.12,.93*draft,(1.8+.48*(j%2))*draft,angle,j+i*3);
+      }
       for(let j=0;j<5;j++){
         const p=ramp(k,j*.07,.65+j*.07),d=1+p*(2.45+j*.12);
         const hot=arch(p)*(.92-.06*j);
@@ -87,6 +93,15 @@ export const fireSpells=[
       a.fields.flame(xx,0,y-.18,.93*flame,2.27*flame,tilt,i);
       if(t>.26+i*.105&&t<.41+i*.105)hit(i,xx,0,1.26);
       if(burn>.05)fringe(a,burn,xx,y,0,5,.79,.75);
+      // The flame front curls away from each consumed head as a sheet of
+      // burning paper. The tips light in reading order across the matchbook.
+      if(p>.04 && p<.98){
+        for(let j=0;j<3;j++){
+          const q=j/3,sweep=(.33+q*.63)*flame;
+          a.fields.flame(xx+(q-.28)*.65,y*.015+q*.18,y+.16+q*.49,
+            (.52+.35*q)*sweep,1.8*sweep,tilt+q*.36,2*i+j);
+        }
+      }
     }
   }),
   fire('chimneycoil','Chimney Swift','A swift made of coal and flame banks down the lane, then dives beak first.','line',21,2.2,1.95,(a,t,r,hit)=>{
@@ -128,7 +143,12 @@ export const fireSpells=[
       const flow=arch(ramp(t,.27,.92));
       for(let i=0;i<10;i++){
         const v=i/10,w=(i+1)/10,span=.75+k*2.7;
-        a.link(i%3?1:2,-.66+v*span,2.86-2.72*v*v,-.5,-.66+w*span,2.86-2.72*w*w,-.5,.09+.17*flow);
+        const x0=-.66+v*span,x1=-.66+w*span,y0=2.86-2.72*v*v,y1=2.86-2.72*w*w;
+        const twist=.09*sin(11*v-t*17),seam=.16+.20*flow;
+        a.link(1,x0,y0,-.5,x1,y1,-.5,.12+.32*flow);
+        a.facet(1,x0,y0,-.5-seam,x0,y0,-.5+seam,x1,y1,-.5+seam,.05);
+        a.facet(2,x0,y0,-.5-seam,x1,y1,-.5+seam,x1,y1,-.5-seam,.045);
+        a.link(2,x0,y0+.06,-.5+twist,x1,y1+.06,-.5+.09*sin(11*w-t*17),.09);
       }
     }
     for(let i=0;i<12;i++){

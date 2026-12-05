@@ -1,4 +1,4 @@
-import { BoxGeometry } from 'three';
+import { forgedBlock } from '../stock.js';
 import { enamel,luminous,piece,joint,plate,hoop,wire,bead,turned,ribbon,motif,tau,ease,breathe } from './forms.js';
 
 const palette = () => [enamel('#20152f','#564278'),luminous('#a79aff'),luminous('#76e9d9')];
@@ -64,12 +64,12 @@ export const voidSpells = [
         piece(face,wire([[-.72,1.53],[-.64,1.07],[0,.91],[.63,1.07],[.74,1.54]],.052),mint,0,0,side*.08);
         for(const end of [-1,1]){
           const wheel=piece(coach,hoop(.36,.093),seam,side*.61,.39,end*.67);wheel.rotation.y=Math.PI/2;
-          piece(wheel,new BoxGeometry(.58,.047,.055),mint);piece(wheel,new BoxGeometry(.047,.58,.055),mint);wheels.push(wheel);
+          piece(wheel,forgedBlock(.58,.047,.055),mint);piece(wheel,forgedBlock(.047,.58,.055),mint);wheels.push(wheel);
         }
       }
       const roof=piece(coach,turned([[.70,0],[.86,.10],[.78,.22],[.46,.32],[0,.38]],8),shell,0,1.67);roof.scale.z=1.25;
       const passenger=piece(coach,bead(),seam,0,1.41,-.52);passenger.scale.set(.25,.34,.18);
-      piece(coach,new BoxGeometry(1.31,.20,1.63),shell,0,.60);
+      piece(coach,forgedBlock(1.31,.20,1.63),shell,0,.60);
       return {frames,coach,wheels};
     },
     update({frames,coach,wheels},t,reach,hit){
@@ -167,7 +167,7 @@ export const voidSpells = [
         const seamwork=wire([[-1.14,.42],[-.93,1.14],[-.37,1.75],[0,1.53],[.37,1.75],[.93,1.14],[1.14,.42]],.053);
         piece(fold,seamwork,seam,0,0,-.16);
         for(const s of [-1,1])piece(fold,plate([[0,.2],[.31,.51],[.42,1.26],[.14,1.55]],.085),shell,s*.62,0,.153).scale.x=s;
-        piece(fold,new BoxGeometry(.09,1.33,.05),mint,0,1.23,.15);return fold;});
+        piece(fold,forgedBlock(.09,1.33,.05),mint,0,1.23,.15);return fold;});
       const shaft=joint(root),terraces=motif(shaft,4,(p,i)=>{
         const q=1.25-.22*i,rail=[[-q,0,-q],[q,0,-q],[q,0,q],[-q,0,q],[-q,0,-q]];
         for(let j=0;j<4;j++)piece(p,wire([rail[j],rail[j+1]],.09-i*.011),i%2?seam:mint);

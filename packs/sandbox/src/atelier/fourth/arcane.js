@@ -1,4 +1,5 @@
-import {BoxGeometry, InstancedMesh, Matrix4, Vector3, TetrahedronGeometry} from 'three';
+import { forgedBlock } from '../stock.js';
+import {InstancedMesh, Matrix4, Vector3, TetrahedronGeometry} from 'three';
 import {enamel,luminous,piece,joint,plate,hoop,wire,turned,bead,ribbon,motif,tau,ease,breathe} from './forms.js';
 
 const palette=()=>[enamel('#38306c','#9080ff'),enamel('#ae8350','#f6ac77'),luminous('#a8c3ff')];
@@ -47,8 +48,8 @@ export const arcaneSpells=[
       const axle=piece(compass,hoop(.35,.09),brass,1.32,2.27);
       piece(axle,turned([[.16,-.24],[.32,-.18],[.32,.18],[.16,.24]],8),ink).rotation.x=Math.PI/2;
       piece(axle,wire([[-.2,-.06],[0,.13],[.2,-.06]],.04),glow,0,0,-.27);
-      piece(compass,new BoxGeometry(.12,.74,.17),ink,1.32,2.84);
-      const dots=new InstancedMesh(new BoxGeometry(.049,.04,1),glow,27), matrix=new Matrix4(),scale=new Vector3();
+      piece(compass,forgedBlock(.12,.74,.17),ink,1.32,2.84);
+      const dots=new InstancedMesh(forgedBlock(.049,.04,1),glow,27), matrix=new Matrix4(),scale=new Vector3();
       for(let i=0;i<27;i++){
         const a=-.62+4.95*i/26;
         matrix.makeRotationY(a).scale(scale.set(1,1,i%3?.20:.40));
@@ -132,9 +133,9 @@ export const arcaneSpells=[
   {id:'folio-falcon',label:'Folio Falcon',hint:'A gilded book beats its covers like wings, then dives at the end of the line.',cast:'line',range:17,radius:2.2,duration:1.85,
     build(g){
       const [ink,brass,glow]=palette(), bird=joint(g);
-      const wings=[-1,1].map(s=>{const p=joint(bird);const cover=piece(p,new BoxGeometry(1.12,.16,1.5),ink,s*.59,0);
-        piece(p,new BoxGeometry(1.04,.12,1.37),brass,s*.58,.13);
-        for(let j=0;j<4;j++)piece(p,new BoxGeometry(.61-j*.067,.025,.03),glow,s*.6,.205,-.45+.21*j);
+      const wings=[-1,1].map(s=>{const p=joint(bird);const cover=piece(p,forgedBlock(1.12,.16,1.5),ink,s*.59,0);
+        piece(p,forgedBlock(1.04,.12,1.37),brass,s*.58,.13);
+        for(let j=0;j<4;j++)piece(p,forgedBlock(.61-j*.067,.025,.03),glow,s*.6,.205,-.45+.21*j);
         return p;});
       for(const s of [-1,1]){
         const leaf=piece(wings[s===1?1:0],plate([[0,0],[.58,.15],[.90,.53],[.78,.54],[.47,.37]],.055),brass,s*.42,.03,-.47);

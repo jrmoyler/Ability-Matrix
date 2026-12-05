@@ -1,4 +1,5 @@
-import {AdditiveBlending, BoxGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, LatheGeometry, NormalBlending, PlaneGeometry, ShaderMaterial, Vector2} from 'three';
+import { forgedBlock } from '../stock.js';
+import {AdditiveBlending, CylinderGeometry, DoubleSide, IcosahedronGeometry, LatheGeometry, NormalBlending, PlaneGeometry, ShaderMaterial, Vector2} from 'three';
 
 import {lunarPlate, lunaWing, sailPanel} from './forms.js';
 
@@ -16,13 +17,13 @@ function chalice(){
 }
 const floor=()=>new PlaneGeometry(2,2).rotateX(-Math.PI/2);
 export const opticalShapes={
-  basalt:()=>new IcosahedronGeometry(1,0), monolith:()=>new BoxGeometry(1,1,1),
+  basalt:()=>new IcosahedronGeometry(1,0), monolith:()=>forgedBlock(1,1,1),
   crust0:()=>lunarPlate(0),crust1:()=>lunarPlate(1),crust2:()=>lunarPlate(2),crust3:()=>lunarPlate(3),
   abyss:floor,dialface:floor,wing:lunaWing,wingprint:lunaWing, bellows, chalice, starchart:floor, solarfilm:sailPanel, manuscript:floor, mirror:()=>new CylinderGeometry(1,1,.10,32).rotateX(Math.PI/2),
   spectrumglass:()=>new CylinderGeometry(1,1,2,3).rotateX(Math.PI/2),
   prism:()=>new CylinderGeometry(1,1,2,3).rotateX(Math.PI/2),
   lanternprint:floor, wovenprint:floor, pinholeprint:floor, mirrorprint:floor, prismprint:floor,
-  bronze:()=>new BoxGeometry(1,1,1)
+  bronze:()=>forgedBlock(1,1,1)
 };
 const roles=['bellows','mirror','prism','bronze','lanternprint','wovenprint','pinholeprint','mirrorprint','prismprint','manuscript','chalice','starchart','solarfilm','basalt','monolith','crust0','crust1','crust2','crust3','abyss','dialface','wing','spectrumglass','wingprint'];
 export function opticalMaterial(shape,uniforms) {

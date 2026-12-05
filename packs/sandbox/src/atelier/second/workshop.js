@@ -135,13 +135,13 @@ export function gem(parent,m,r,h, tilt=.12,n=6) {
 export function plaque(parent,m,xy,depth=.10) {
   const s=new Shape();
   xy.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y)); s.closePath();
-  const geo = new ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:1,bevelSize:.023,bevelThickness:.022,steps:1});
+  const geo = new ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:2,bevelSize:.033,bevelThickness:.022,steps:1});
   geo.translate(0,0,-depth*.5);
   return mesh(parent,geo,m);
 }
 export function wire(parent,m,path,r=.045) {
   const c=new CatmullRomCurve3(path.map(p=>new Vector3(...p)));
-  return mesh(parent,new TubeGeometry(c,Math.max(6,path.length*2),r,6,false),m);
+  return mesh(parent,new TubeGeometry(c,Math.max(12,path.length*3),r,8,false),m);
 }
 export function revolve(parent,m,ry,n=20) {
   return mesh(parent,new LatheGeometry(ry.map(([r,y])=>new Vector2(r,y)),n),m);

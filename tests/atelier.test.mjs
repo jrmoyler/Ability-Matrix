@@ -76,3 +76,38 @@ test('a reflected Atelier light cast keeps its artwork and real hit discs on the
     assert.ok(!ability.touchesBody({x:0,z:7,r:0.2}));
   } finally { ability.destroy(); ability.dispose(); delete settings[spell.id]; }
 });
+
+test('all Atelier strokes have distinct paths, finite meshes and reusable contact effects', async () => {
+  const { Group } = await import('three');
+  const { paths } = await import('../packs/sandbox/src/atelier/strokes/paths.js');
+  const { Gesture } = await import('../packs/sandbox/src/atelier/strokes/Gesture.js');
+  const { ContactVolume } = await import('../packs/sandbox/src/atelier/strokes/ContactVolume.js');
+  assert.deepEqual(Object.keys(paths).sort(), spells.map(spell => spell.id).sort());
+  assert.equal(new Set(Object.values(paths).map(path => JSON.stringify(path.stations))).size, spells.length);
+  for (const spell of spells) {
+    const group = new Group();
+    const gesture = new Gesture(group, spell);
+    const volume = new ContactVolume(group, spell);
+    gesture.reset(5.4, false);
+    gesture.update(.5);
+    assert.equal(gesture.mesh.visible, true, spell.id);
+    const geometry = gesture.mesh.geometry;
+    assert.ok(geometry.attributes.position.array.every(Number.isFinite), spell.id);
+    assert.ok(geometry.index.count > 0);
+    gesture.reset(5.4, false);
+    assert.equal(gesture.mesh.geometry, geometry);
+    gesture.reset(5.4, true);
+    gesture.update(.5);
+    assert.equal(gesture.mesh.visible, false);
+    volume.strike(.25, 1.5, -2, 1);
+    volume.update(.4);
+    assert.equal(volume.mesh.visible, true);
+    assert.deepEqual(volume.mesh.position.toArray(), [1.5, .07, -2]);
+    volume.update(.8);
+    assert.equal(volume.mesh.visible, false);
+    volume.reset();
+    volume.update(0);
+    assert.equal(volume.mesh.visible, false);
+    group.traverse(node => { node.geometry?.dispose(); node.material?.dispose(); });
+  }
+});

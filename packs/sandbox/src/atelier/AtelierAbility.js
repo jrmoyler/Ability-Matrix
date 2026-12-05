@@ -1,3 +1,7 @@
+import { ImpactRelief } from './strokes/ImpactRelief.js';
+import { ContactVolume } from './strokes/ContactVolume.js';
+import { Gesture } from './strokes/Gesture.js';
+import { paths } from './strokes/paths.js';
 import { ContactLight } from './ContactLight.js';
 import { Ability, AbilityPhase } from '../abilities/Ability.js';
 import { settings } from '../config/settings.js';
@@ -10,6 +14,9 @@ export function abilityFor(spell) {
       super(spell.id, context);
       this.group.matrixAutoUpdate = true;
       this.art = spell.build(this.group);
+      this.gesture = paths[spell.id] ? new Gesture(this.group, spell) : null;
+      this.relief = this.gesture ? new ImpactRelief(this.group, spell) : null;
+      this.contactVolume = this.gesture ? new ContactVolume(this.group, spell) : null;
       this.contactLight = new ContactLight(context, spell);
       this.struck = new Map();
       this.targets = [];
@@ -23,6 +30,9 @@ export function abilityFor(spell) {
     onSpawn() {
       this.fullReach = this.length;
       this.contactLight.reset();
+      this.contactVolume?.reset();
+      this.relief?.reset();
+      this.gesture?.reset(this.length, this.contactLight.reduced);
       this.contacted = false;
       this.struck.clear();
       this.contactCount = 0;
@@ -38,11 +48,15 @@ export function abilityFor(spell) {
 
     _strike(key, x, z, radius) {
       this.contacted = true;
+      if (!this.contactLight.reduced) this.relief?.strike(this.age, x, z, radius);
       const dx = this.direction.x, dz = this.direction.z;
       const wx = this.group.position.x + (dz * x + dx * z) * this.scale;
       const wz = this.group.position.z + (dz * z - dx * x) * this.scale;
       const r = radius * this.scale;
-      if (this.contactLight.stamp(this.age, wx, wz, r)) this.lightBoost = 1.8;
+      if (this.contactLight.stamp(this.age, wx, wz, r)) {
+        this.lightBoost = 1.8;
+        this.contactVolume?.strike(this.age, x, z, radius);
+      }
       if (this.ctx.expansionOwnerId) {
         const disc = this.contacts[this.contactCount] ??= {};
         Object.assign(disc, { x: wx, z: wz, r });
@@ -103,6 +117,9 @@ export function abilityFor(spell) {
         this.phase = t >= 0.88 ? AbilityPhase.FADE : this.contacted ? AbilityPhase.IMPACT : AbilityPhase.TRAVEL;
         if (spell.cast === 'zone' && this.contacted) this.u = 1;
       }
+      this.gesture?.update(this.age / this.duration);
+      this.contactVolume?.update(this.age);
+      this.relief?.update(this.age, this.age / this.duration);
       this._updateLight(dt, Math.sin(Math.PI * this.age / this.duration));
       if (this.duration - this.age < 1e-9) this.phase = AbilityPhase.DONE;
     }
