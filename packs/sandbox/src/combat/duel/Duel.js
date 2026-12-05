@@ -1,3 +1,4 @@
+import { bindGlassReflection } from '../ucsm/mechanics/GlassReflection.js';
 import { circuitAim } from '../ucsm/mechanics/WeaveFinal.js';
 import { Color, MathUtils, Quaternion, Vector3 } from 'three';
 
@@ -618,6 +619,7 @@ export class Duel {
         field.exclude = null;
       }
       if (!ability) return false;
+      this._bindLightFlight(ability, record);
       this._records.set(ability, record);
       return true;
     }
@@ -625,9 +627,17 @@ export class Duel {
     const ability = runtime.manager.cast(_origin, _dir, distance, entry.vendorId);
     if (!ability) return false;
     record.runtime = runtime;
+    this._bindLightFlight(ability, record);
     this.owned.set(ability, record);
     this._guardUpdate(ability);
     return true;
+  }
+
+  _bindLightFlight(ability, record) {
+    if (record.shape === 'line' && ELEMENT_OF[record.uid] === 'light') {
+      const combat = this.app.combat;
+      bindGlassReflection(ability, () => combat?.enabled && combat.mechanics.systems.worldshape, record);
+    }
   }
 
   /**

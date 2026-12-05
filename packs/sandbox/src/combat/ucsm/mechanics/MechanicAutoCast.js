@@ -260,6 +260,15 @@ export class MechanicAutoCast {
     const m = s.m;
     const caster = m.entities.get('caster');
     if (preset.passive === 'slipstream') {
+      // Face into the encounter even if the last cast pointed away. Prefer a
+      // target near the end of the dash so the release still has a recipient.
+      const nearLanding = [...m.entities.values()]
+        .filter(e => e.alive && e.teamId !== caster.teamId && e.id !== ATTACKER &&
+          !s.worldshape.blocked(caster.position, e.position))
+        .map(e => ({ e, distance: Math.hypot(e.position[0] - c.x, e.position[2] - c.z) }))
+        .filter(({ distance }) => distance <= preset.finisherRadius)
+        .sort((a, b) => b.distance - a.distance)[0]?.e ?? m.entities.get(attacker);
+      this.app.character.setFacing(Math.atan2(nearLanding.position[0] - c.x, nearLanding.position[2] - c.z));
       this.app.locomotion?.requestDash();
       for (let i=0;i<30 && live() && !(held.airStepUntil>m.tick);i++) await this._frames(1);
       if (!live()) return {ok:false,reason:'superseded'};

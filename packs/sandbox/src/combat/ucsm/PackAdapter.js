@@ -1,3 +1,4 @@
+import { bindGlassReflection } from './mechanics/GlassReflection.js';
 import { Color, Vector3 } from 'three';
 import { Dummy } from '../Dummy.js';
 import { DummyField } from '../DummyField.js';
@@ -195,6 +196,9 @@ export class PackAdapter {
       this._meta.set(ability, meta);
       this._tracked.add(ability);
       this._wrapUpdate(ability);
+      if (meta.isLine && element === 'light') {
+        bindGlassReflection(ability, () => this.enabled && this.mechanics.systems.worldshape, meta);
+      }
       if (this.enabled) {
         const o = ability.origin;
         this.manager.submit({ type: 'cast-start', element, abilityUid: uid, castId: meta.castId, ownerId: CASTER, teamId: PLAYER, position: [o.x, 0, o.z] });

@@ -758,6 +758,19 @@ export class WorldshapeManager {
           if (!this.movementBlocked(out,carried,radius)) out.splice(0,3,...carried);
         }
       }
+      // Heated air rises in the center and draws a moving body toward the
+      // fissure. Integrate only the distance walked through the live plume.
+      if (p.style === 'scorched') {
+        const plumeRadius = p.radius * 0.6;
+        const travel = submergedDistance(from, endpointX, endpointZ, r.position, plumeRadius);
+        const dx = r.position[0] - out[0], dz = r.position[2] - out[2];
+        const distance = Math.hypot(dx, dz);
+        if (travel > 0 && distance > 0.001 && distance < plumeRadius) {
+          const draft = Math.min(distance, travel * 0.35 * (1 - distance / plumeRadius));
+          const pulled = [out[0] + dx * draft / distance, out[1], out[2] + dz * draft / distance];
+          if (!this.movementBlocked(out, pulled, radius)) out.splice(0, 3, ...pulled);
+        }
+      }
       if (!p.current) continue;
       const drift = submergedDistance(from, endpointX, endpointZ, r.position, p.radius) * p.current;
       if (!drift) continue;

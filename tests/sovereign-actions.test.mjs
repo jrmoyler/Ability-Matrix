@@ -205,14 +205,17 @@ test('articulated weapon inputs switch recoil, range and strike shape', () => {
 test('one-click finishes each form after its normal target falls or moves out of reach', async () => {
   const { Vector3 } = await import('three');
   const { MechanicAutoCast } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
-  for (const p of STANCE_VARIANTS.slice(12)) {
+  const skybreaker = STANCE_VARIANTS.find(preset => preset.passive === 'slipstream');
+  for (const p of [skybreaker, ...STANCE_VARIANTS.slice(12)]) {
     const m = new CombatStateManager(),
       s = new MechanicSystems(m);
     const owner = m.upsertEntity({ id: 'caster', teamId: 'player' });
     const dummy = { position: new Vector3(0, 0, 2.8), root: { visible: true } };
     m.upsertEntity({ id: 'dummy:0', teamId: 'targets', position: dummy.position.toArray() });
+    let dashHeading;
     const app = {
-      character: { position: new Vector3(), facing: 0 },
+      character: { position: new Vector3(), facing: Math.PI, setFacing(yaw) { this.facing = yaw; } },
+      locomotion: { requestDash() { dashHeading = app.character.facing; } },
       camera: { getWorldDirection: (v) => v.set(0, 0, -1) },
       dummies: { ownSlots: [{ dummy }] },
       combat: { _dummyId: () => 'dummy:0', manager: m },
@@ -238,6 +241,7 @@ test('one-click finishes each form after its normal target falls or moves out of
     auto._seconds = async (seconds) => auto._frames(s.t(seconds));
     const result = await auto._stance('stance', p.uid, p.uid, () => true);
     assert.equal(result.ok, true, p.name + ': ' + result.reason);
+    if (p === skybreaker) assert.equal(dashHeading, 0, 'dash faces the opponent on the positive Z axis');
     const impact = m.recentEvents.find(
       (e) => e.abilityUid === p.uid && e.castId?.endsWith(':finish') && e.type === 'hit'
     );
