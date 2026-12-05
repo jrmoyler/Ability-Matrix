@@ -1,3 +1,4 @@
+import {drawField,field,stream} from './fields.js';
 import {at,cos,gem,group,loop,orb,palette,phase,pi,plaque,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
 
 const silk=()=>palette('wind','#32686f','#98e2d0','#efffe2',.24);
@@ -26,6 +27,7 @@ export const wind=[
         wire(p,m[2],[[s*.06,.10,-.49],[s*.58,.24,-.02],[s*.98,.14,-.31]],.032);
         const fork=at(pennon(p,m[1],1.67,.30,s),s*.32,0,-.42);
         fork.rotation.z=s*.24;
+        stream(p,u=>[s*(.64+.44*sin(u*pi)),.14+.46*sin(u*pi*1.5),-.20-3.00*u],.42,'#71e6dd',2);
       }
       at(gem(p,m[0],.14,.92),0,.13,.06).rotation.x=pi/2;
       const curls=series(4,(i)=>{
@@ -54,26 +56,37 @@ export const wind=[
   ),
   spell('sirocco-bellows','Sirocco Bellows','wind','Pleated sails squeeze shut and expel three widening pressure fronts.','#e5f5be','line',16,2.4,2.7,
     root=>{
-      const m=palette('wind','#65745b','#c3d5a0','#fbf7cd',.28),sails=group(root,0,1.15,.5);
-      // The bellows sits at an angle to the firing line so that the opening
-      // seam between each accordion fold stays visible behind the caster.
-      sails.rotation.y=-.86;
-      sails.position.x=-1.02;
-      for(let i=0;i<9;i++){
-        const r=i%2===0?.86:1.14, next=i%2===0?1.14:.86;
-        const rib=at(loop(sails,m[i%2?1:0],r,.053),0,0,i*.26);rib.rotation.x=pi/2;
-        sheet(sails,m[i%2?1:0],u=>{
-          const a=u*TAU;
-          return [[r*cos(a),r*sin(a),i*.26],[next*cos(a),next*sin(a),(i+1)*.26]];
-        });
-      }
-      for(const s of [-1,1]){
-        wire(sails,m[0],[[s*.87,-.40,-.06],[s*1.02,-.41,-.45],[s*1.03,.38,-.44],[s*.86,.43,0]],.10);
-        wire(sails,m[1],[[s*.8,0,2.18],[s*.85,.29,2.34],[s*.48,.13,2.64]],.09);
-      }
-      return {sails,waves:series(3,i=>{
+      const m=palette('wind','#5e4836','#beaa73','#f4e6a1',.22),sails=group(root,-1.05,.43,.87);
+      sails.rotation.y=-.62;
+      const contour=[[-.18,1.54],[-.48,1.03],[-.89,.35],[-1.05,-.52],[-.81,-1.24],[-.26,-1.55],[.26,-1.55],[.81,-1.24],[1.05,-.52],[.89,.35],[.48,1.03],[.18,1.54]];
+      const boards=[-1,1].map(sign=>{
+        const board=group(sails);
+        const cover=plaque(board,m[0],contour,.18);cover.rotation.x=pi/2;
+        const rim=wire(board,m[1],[...contour,contour[0]].map(([x,z])=>[x,sign*.10,z]),.055);
+        wire(board,m[1],[[-.19,sign*.09,-1.18],[-.18,sign*.18,-1.93],[.18,sign*.18,-1.93],[.19,sign*.09,-1.18]],.098);
+        at(loop(board,m[1],.35,.056),0,sign*.12,-.54);
+        for(let k=-1;k<2;k++)wire(board,m[1],[[k*.11,sign*.14,-.78],[k*.11,sign*.14,-.32]],.032);
+        return board;
+      });
+      const folds=series(6,i=>{
+        const g=group(sails),scale=i%2?.94:.78;
+        sheet(g,m[i%2?0:1],u=>{
+          const f=u*contour.length,j=Math.min(contour.length-1,Math.floor(f)),v=f-j;
+          const a=contour[j],b=contour[(j+1)%contour.length];
+          const x=a[0]+(b[0]-a[0])*v,z=a[1]+(b[1]-a[1])*v;
+          return [[x*scale,0,z*scale],[x*(1.72-scale),.18,z*(1.72-scale)]];
+        },48);
+        return g;
+      });
+      const nozzle=group(sails,0,.18,1.37);
+      at(gem(nozzle,m[1],.28,1.15),0,0,.33).rotation.x=pi/2;
+      at(loop(nozzle,m[2],.18,.045),0,0,.85).rotation.x=pi/2;
+      return {sails,boards,folds,waves:series(3,i=>{
         const p=group(root);
         for(const side of [-1,1]){
+          for(let j=0;j<2;j++)stream(p,u=>[
+            side*((.35+j*.19)*u+1.88*sin(u*pi*.65)),.16+(1.01+j*.39)*sin(u*pi),.82-2.14*u-.29*j
+          ],.6-j*.18,'#e4f3af',2.5);
           wire(p,m[side===1?1:2],[[0,.8,.8],[side*.8,1,.51],[side*1.78,.48,-.16],[side*2.16,.15,-.65]],.07);
           sheet(p,m[1],u=>{
             const x=side*(.18+u*1.96),y=.24+.57*sin((u+.12)*pi),z=.64-1.20*u*u;
@@ -83,8 +96,10 @@ export const wind=[
         return p;
       })};
     },
-    ({sails,waves},t,L,strike)=>{
-      const breath=sin(phase(t,.08,.68)*3*pi)**2;show(sails,window(t,0,.84));sails.scale.z*=.45+.95*breath;
+    ({sails,boards,folds,waves},t,L,strike)=>{
+      const breath=sin(phase(t,.08,.68)*3*pi)**2;show(sails,window(t,0,.84));
+      boards.forEach((o,i)=>{o.position.y=.075+i*(.27+1.11*breath);o.rotation.x=i*(.08+.32*breath);});
+      folds.forEach((o,i)=>{const height=.24+1.07*breath;o.position.y=.11+i*height/6;o.scale.y=height;o.rotation.x=(i/6)*.25*breath;});
       waves.forEach((p,i)=>{
         const due=.15+i*.19,v=phase(t,due,due+.40),z=L*v;
         at(p,0,.06,z);show(p,window(t,due,due+.43)*(.46+.74*v));
@@ -95,15 +110,19 @@ export const wind=[
   spell('eyewall-iris','Eyewall Iris','wind','Curved pressure vanes close an annulus inward and leave its eye clear until the final snap.','#a6f6ec','zone',18,3.5,2.25,
     root=>{
       const m=silk();
-      return series(7,(i,a)=>{
+      return {eye:field(root,'airflow','#a3fbe6'),vanes:series(7,(i,a)=>{
         const vane=group(root);
+        for(let j=0;j<2;j++)stream(vane,u=>[
+          .12+1.88*u+.23*sin(pi*u),.14+.56*j+(1.48-.28*j)*sin(u*pi*.83),.20+sin(u*pi*.87)*(1.22+j*.32)
+        ],.62-j*.18,'#61ebd1',1.55);
         sheet(vane,m[1],u=>{const x=1.05*u,z=.78*sin(u*pi);return [[x,.26+1.22*(1-u),z],[x-.63*sin(pi*u),.12,z+.16]];});
         wire(vane,m[2],[[0,1.48,0],[.44,.94,.72],[1.05,.26,0]],.05);
         at(pennon(vane,m[0],1.12,.23),0,.33,0);return vane;
-      });
+      })};
     },
-    (vanes,t,L,strike)=>vanes.forEach((p,i)=>{
+    ({vanes,eye},t,L,strike)=>vanes.forEach((p,i)=>{
       const u=smooth(phase(t,.15,.8)),a=i*TAU/7+u*1.95,r=3.35*(1-u)+.16;
+      if(i===0)drawField(eye,0,0,r+.82,r+.82,t,.72*window(t,.03,1));
       const x=r*cos(a),z=r*sin(a);at(p,x,.15+.09*sin(t*pi*3),z);p.rotation.y=-a+.75;show(p,window(t,0,1));
       if(t>.15&&t<.85)strike('eyewall',x,z,.95);
     })
@@ -113,6 +132,12 @@ export const wind=[
       const m=silk();
       return series(5,i=>{
         const tread=group(root);
+        for(const side of [-1,1])stream(tread,u=>[
+          side*(1.16+.24*sin(TAU*u)),.12-(.64+i*.22)*u,.08+.36*sin(pi*u)-.16*u
+        ],.36,'#b6f9dd',2.2);
+        for(const side of [-1,1])stream(tread,u=>[
+          side*(-1.14+2.26*u),.18-.66*sin(pi*u),.18+.68*sin(TAU*u*.7)
+        ],.44,'#82d5c3',2.1);
         sheet(tread,m[1],u=>{const x=3.2*u-1.6,w=sin(pi*u);return [[x,.46*w,-.58*w],[x,.04*w,.64*w]];});
         wire(tread,m[2],[[-1.6,0,0],[-.68,.28,-.24],[.68,.28,-.24],[1.6,0,0]],.05);
         for(const side of [-1,1]){
@@ -124,7 +149,7 @@ export const wind=[
     },
     (steps,t,L,strike)=>steps.forEach((p,i)=>{
       const a=.06+i*.10,b=.62+(4-i)*.063,z=L*(i+1)/5;
-      at(p,0,.12+(1+i*.27)*smooth(phase(t,a,a+.15))*(1-smooth(phase(t,b,b+.09))),z);
+      at(p,0,.12+(.42+i*.62)*smooth(phase(t,a,a+.15))*(1-smooth(phase(t,b,b+.09))),z);
       p.rotation.z=.13*cos(t*6+i);show(p,window(t,a,b+.17));
       if(t>a+.045&&t<a+.1)strike('lift'+i,0,z,1.75);
       if(t>b+.055&&t<b+.11)strike('step'+i,0,z,1.75);
@@ -135,8 +160,18 @@ export const wind=[
       const m=palette('wind','#716343','#eac68b','#fff3cb',.18);
       return series(8,(i)=>{
         const bird=group(root);
+        stream(bird,u=>[.35*sin(1.7*pi*u+i),.16*sin(pi*u)-.24*u,-.15-1.7*u],.25,'#e3ce8f',1.6);
         const wings=[-1,1].map(s=>plaque(bird,m[(i+(s+1)/2)%2],[[0,0],[s*.38,.49],[s*.88,.4],[s*.59,.16],[s*.15,-.13]],.05));
-        const breast=gem(bird,m[2],.1,.52);breast.rotation.x=pi/2;return {bird,wings};
+        for(let j=0;j<2;j++){
+          const wing=wings[j],side=j?1:-1;
+          for(let k=0;k<3;k++){
+            const plume=plaque(wing,m[k%2?1:0],[[0,0],[side*.05,.13],[side*.19,.23],[side*.42,.22],[side*.22,.10]],.035);
+            at(plume,side*(.12+k*.16),.08+k*.045,.07);
+          }
+        }
+        const beak=at(gem(bird,m[0],.083,.27),0,.08,.33);
+        beak.rotation.x=pi/2;
+        const breast=gem(bird,m[2],.13,.62);breast.rotation.x=pi/2;return {bird,wings};
       });
     },
     (flock,t,L,strike)=>flock.forEach(({bird,wings},i)=>{

@@ -214,6 +214,21 @@ async function capture(move, frames) {
         await new Promise((resolve) => requestAnimationFrame(resolve));
         const layered = move.pack.startsWith('vfx-shots');
         drawCatalog(sheet, i * 480, layered);
+        if (move.pack === 'matrix-atelier') {
+          const context = sheet.getContext('2d');
+          const hasScene = () => {
+            const pixels = context.getImageData(i * 480, 0, 480, 300).data;
+            for (let pixel = 0; pixel < pixels.length; pixel += 4 * 97) {
+              if (Math.max(pixels[pixel], pixels[pixel + 1], pixels[pixel + 2]) > 24) return true;
+            }
+            return false;
+          };
+          for (let retry = 0; retry < 2 && !hasScene(); retry++) {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+            drawCatalog(sheet, i * 480, false);
+          }
+          if (!hasScene()) throw Error('Empty gameplay panel at frame ' + f);
+        }
         if (layered) {
           console.debug('capture: reading ' + move.uid + ' f' + f);
           // The browser compositor presents the stacked canvases, including

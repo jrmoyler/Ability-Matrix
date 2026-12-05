@@ -23,6 +23,7 @@ const ivory = () => neon('#fff0ba'),
 export const time = [
   {
     id: 'almanac-fall',
+    contactScale: 0.55,
     label: 'Almanac Fall',
     element: 'time',
     accent: '#ffdea2',
@@ -61,11 +62,14 @@ export const time = [
             0.018
           )
         );
-        return { root, leaf, scraps };
+        const imprint = node(root, 0, 0.075, 0);
+        for (let k = 0; k <= i; k++) box(imprint, red, (k - i / 2) * 0.27, 0, 0, 0.12, 0.045, 0.75);
+        for (const x of [-0.84, 0.84]) box(imprint, clip, x, 0, 0, 0.07, 0.04, 1.26);
+        return { root, leaf, scraps, imprint };
       });
     },
     update(rows, t, reach, strike) {
-      rows.forEach(({ root, leaf, scraps }, i) => {
+      rows.forEach(({ root, leaf, scraps, imprint }, i) => {
         const z = (reach * (i + 1)) / 4,
           p = phase(t, 0.06 + i * 0.14, 0.33 + i * 0.14);
         root.position.z = z;
@@ -78,6 +82,12 @@ export const time = [
           0.24 * (1 - p) * (i % 2 ? 1 : -1)
         );
         const shed = phase(t, 0.32 + i * 0.14, 0.54 + i * 0.14);
+        imprint.visible = p === 1;
+        const curl = ease(phase(t, 0.36 + i * 0.14, 0.6 + i * 0.14));
+        leaf.position.x = curl * (i % 2 ? -0.82 : 0.82);
+        leaf.position.y += 0.71 * Math.sin(Math.PI * curl);
+        leaf.scale.set(1 - 0.91 * curl, 1 - 0.82 * curl, 1 - curl * 0.72);
+        leaf.rotation.y += curl * (i % 2 ? 1 : -1) * 1.5;
         scraps.forEach((chip, k) => {
           const a = (k * TAU) / 6 + 0.27 * i;
           chip.visible = shed > 0 && shed < 1;
@@ -109,8 +119,17 @@ export const time = [
         light = ivory(),
         dark = ink(),
         shade = lavender();
+      dark.roughness = 0.9;
+      dark.metalness = 0.08;
       disc(g, dark, 0, 0.09, 0, 3.55, 3.68, 0.16, 48);
-      floorHoop(g, gold, 3.4, 0.08);
+      const bezel = floorHoop(g, gold, 3.4, 0.08);
+      bezel.position.y = 0.23;
+      for (let i = 0; i < 8; i++) {
+        const spoke = node(g);
+        spoke.rotation.y = (i * TAU) / 8;
+        const inlay = box(spoke, gold, 0, 0.184, 1.88, 0.075, 0.047, 1.18);
+        inlay.rotation.y = 0.15;
+      }
       floorHoop(g, light, 2.91, 0.025);
       for (let i = 0; i < 24; i++) {
         const marker = node(g);
@@ -155,13 +174,23 @@ export const time = [
       wedge.rotation.x = Math.PI / 2;
       const sun = orb(shadow, light, 0, 0.27, 3.12, 0.23);
       hoop(sun, gold, 0, 0, 0, 0.32, 0.05);
-      return { g, shadow };
+      const sweep=plate(shadow,shade,[[-.09,0],[.09,0],[.44,2.65],[.10,3.35],[-.35,2.61]],.025);
+      sweep.rotation.x=Math.PI/2;sweep.position.y=.25;
+      rod(shadow,light,[0,.27,0],[0,.69,3.10],.05);
+      const ticks=many(24,i=>{const n=node(g);n.rotation.y=i*TAU/24;
+        const flare=disc(n,shade,0,.24,2.68,.074,.13,.35,4);return flare;
+      });
+      return {g,shadow,sun,ticks};
     },
-    update({ g, shadow }, t, reach, strike) {
+    update({g,shadow,sun,ticks}, t, reach, strike) {
       reveal(g, t, 0.86);
       const p = phase(t, 0.14, 0.83),
         angle = TAU * ease(p);
       shadow.rotation.y = angle;
+      sun.position.y = 0.28 + 0.64 * Math.sin(Math.PI * p);
+      sun.scale.setScalar(1+.42*Math.sin(Math.PI*p));
+      ticks.forEach((tick,i)=>{const gap=angle-i*TAU/24;tick.visible=gap>=0&&gap<1.3&&p<1;
+        tick.scale.y=Math.max(.01,2.8*(1-gap/1.3));tick.position.y=.24+.15*tick.scale.y;});
       if (p > 0 && p < 1)
         for (let j = 0; j <= 4; j++) {
           const r = 0.8 * j;
@@ -171,6 +200,7 @@ export const time = [
   },
   {
     id: 'exposure-strip',
+    contactScale: 0.48,
     label: 'Long Exposure',
     element: 'time',
     accent: '#bdb8ff',
@@ -208,14 +238,31 @@ export const time = [
             rod(p, perfs, [-0.41, -0.8 + j * 0.4, -0.04], [-0.03, -0.58 + j * 0.4, -0.04], 0.045);
           return p;
         });
-        return { g, blades };
+        const ghost = node(group, 0, 1.24, -.17);
+        orb(ghost, perfs, 0, 0.62, 0, 0.195);
+        for (const s of [-1, 1]) {
+          rod(ghost, perfs, [s * 0.08, 0.37, 0], [s * 0.42, 0.06, 0], 0.067);
+          rod(ghost, perfs, [0, -0.08, 0], [s * 0.24, -0.61, 0], 0.08);
+        }
+        box(ghost, perfs, 0, 0.13, 0, 0.255, 0.6, 0.075);
+        return { g, blades, ghost };
       });
     },
     update(rows, t, reach, strike) {
-      rows.forEach(({ g, blades }, i) => {
+      rows.forEach(({ g, blades, ghost }, i) => {
         const z = (reach * (i + 1)) / 5,
           p = phase(t, 0.4 + (4 - i) * 0.085, 0.47 + (4 - i) * 0.085);
-        g.position.z = z;
+        const develop = phase(t, i * 0.055, i * 0.055 + 0.18),
+          roll = ease(phase(t, 0.49 + (4 - i) * 0.085, 0.71 + (4 - i) * 0.045));
+        g.position.set(0, 0, z);
+        g.rotation.set(
+          -0.67 * (1 - develop) - 1.18 * roll,
+          (i - 2) * 0.14 * (1 - roll),
+          0.17 * (i % 2 ? 1 : -1) * (1 - roll)
+        );
+        ghost.visible=p>.85&&(i===1||p<1);
+        ghost.position.set(0,1.15,z-.27);
+        ghost.scale.setScalar(i===1?(1+.28*roll)*(1-ease(phase(t,.9,1))):1);
         g.scale.setScalar(
           Math.max(0.001, ease(phase(t, i * 0.055, i * 0.055 + 0.11)) * (1 - ease(phase(t, 0.86, 1))))
         );
@@ -229,6 +276,7 @@ export const time = [
   },
   {
     id: 'escapement-bite',
+    contactScale: 0.56,
     label: 'Escapement Bite',
     element: 'time',
     accent: '#ffd38a',
@@ -242,35 +290,57 @@ export const time = [
         br = brass(),
         a = ink(),
         b = ivory(),
-        wheel = node(g, 0, 0.45, 0),
-        anchor = node(g, 0, 0.72, -1.9);
+        mount = node(g, 0, 1.24, 0.26),
+        wheel = node(mount),
+        anchor = node(g, 0, .98, -1.9);
+      mount.rotation.x = -0.78;
+      for (const x of [-1.12, 1.12]) rod(g, a, [x, 0.12, 0.35], [x, 1.12, 0.33], 0.16);
       floorHoop(wheel, br, 1.55, 0.16);
+      floorHoop(wheel, a, 1.27, 0.115);
+      const jewel = orb(wheel, lavender(), 0, 0.14, 0, 0.24);
+      jewel.scale.set(1, 0.65, 1);
       disc(wheel, br, 0, 0, 0, 0.32, 0.35, 0.4);
+      const rubies=[];
       for (let i = 0; i < 12; i++) {
-        const tooth = node(wheel);
+        const tooth=node(wheel);
+        const ruby=box(tooth,b,0,.21,1.66,.20,.1,.29);rubies.push(ruby);
         tooth.rotation.y = (i * TAU) / 12;
         box(tooth, br, 0.08, 0, 1.66, 0.33, 0.26, 0.47).rotation.y = 0.36;
-        if (i % 2 === 0) box(tooth, a, 0, 0, 0.84, 0.18, 0.21, 1.5);
+        if (i % 2 === 0) {
+          box(tooth, a, 0, 0, 0.84, 0.19, 0.22, 1.5);
+          box(tooth, b, 0, 0.15, 0.91, 0.058, 0.05, 1.06);
+        }
       }
       for (const s of [-1, 1]) {
         rod(anchor, br, [0, 0, 0], [s * 1.94, 0, 1.23], 0.15);
         box(anchor, b, s * 1.94, 0, 1.44, 0.43, 0.34, 0.66).rotation.y = s * 0.36;
       }
       disc(anchor, a, 0, 0.1, 0, 0.34, 0.34, 0.4);
-      return { g, wheel, anchor };
+      const pallets=many(2,i=>{const sign=i?1:-1,n=node(anchor,sign*1.7,.08,1.48);
+        const pawl=plate(n,a,[[-.24,0],[.23,0],[.13,.65],[0,.85],[-.13,.65]],.22);
+        pawl.rotation.z=sign*1.19;
+        const face=box(n,b,-sign*.55,.26,.15,.30,.16,.26);
+        return n;
+      });
+      return {g,wheel,anchor,pallets,rubies};
     },
-    update({ g, wheel, anchor }, t, reach, strike) {
+    update({g,wheel,anchor,pallets,rubies}, t, reach, strike) {
       reveal(g, t, 0.88);
       const ticks = phase(t, 0.13, 0.86) * 4,
         index = Math.floor(ticks),
         s = index % 2 ? -1 : 1;
       wheel.rotation.y = ((index + ease(phase(ticks - index, 0.05, 0.32))) * TAU) / 12;
       anchor.rotation.y = s * 0.32 * (2 * ease(phase(ticks - index, 0, 0.28)) - 1);
+      const elapsed=ticks-index;
+      pallets.forEach((pawl,i)=>{const on=i===(s>0?1:0),latch=on?ease(phase(elapsed,0,.29))*(1-ease(phase(elapsed,.68,1))):0;
+        pawl.position.x=(i?1:-1)*(1.96-.62*latch);pawl.rotation.z=(i?1:-1)*.48*latch;});
+      rubies.forEach((ruby,i)=>{ruby.visible=i===(15-index+(s>0?0:6))%12;});
       if (ticks > 0 && index < 4 && ticks - index > 0.28) strike('bite' + index, s * 1.84, -0.65, 1.27);
     }
   },
   {
     id: 'leap-second',
+    contactScale: 0.68,
     label: 'Leap Second',
     element: 'time',
     accent: '#ffbb75',
@@ -305,12 +375,19 @@ export const time = [
       orb(coil, lavender(), 0, 0, 0.28, 0.29);
       orb(coil, light, ...previous, 0.14);
       const footprints = many(5, (k) => {
-        const h = floorHoop(tail, k % 2 ? gold : light, 0.32 + k * 0.1);
+        const h = node(tail);
+        for (let i = 0; i < 3; i++) {
+          const slash = box(h, k % 2 ? gold : light, (i - 1) * 0.27, 0.072, 0, 0.095, 0.059, 0.63);
+          slash.rotation.y = 0.42;
+        }
         return h;
       });
-      return { g, coil, footprints };
+      const echoes = many(3, (i) =>
+        hoop(tail, i % 2 ? gold : gunmetal, 0, 0, 0, 1.02 - i * 0.14, 0.07, TAU * (0.61 - i * 0.08))
+      );
+      return { g, coil, footprints, echoes };
     },
-    update({ g, coil, footprints }, t, reach, strike) {
+    update({ g, coil, footprints, echoes }, t, reach, strike) {
       const p = phase(t, 0.07, 0.83),
         air = phase(p, 0.29, 0.79),
         z = p * reach;
@@ -318,6 +395,13 @@ export const time = [
       coil.position.set(0, 1.17 + 1.72 * Math.sin(Math.PI * air), z);
       coil.rotation.set(0, p * 3.1, p * 13);
       coil.scale.setScalar(0.78 + 0.32 * Math.sin(Math.PI * air));
+      echoes.forEach((echo, i) => {
+        const q = Math.max(0, p - (i + 1) * 0.046),
+          jump = phase(q, 0.29, 0.79);
+        echo.visible = p > 0.27 && p < 0.86;
+        echo.position.set(0, 1.17 + 1.72 * Math.sin(Math.PI * jump), q * reach);
+        echo.rotation.set(0, q * 3.1, q * 13 + i * 0.42);
+      });
       footprints.forEach((h, i) => {
         const q = i < 2 ? i * 0.14 : 0.8 + (i - 2) * 0.1;
         h.position.z = reach * q;

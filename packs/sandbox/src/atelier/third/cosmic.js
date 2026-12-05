@@ -12,7 +12,11 @@ export const cosmics=[
       const f=a+i*Math.PI,x=cos(f)*r,z=sin(f)*r*.74,y=1.35+.35*sin(f);
       const tide=.14*pulse(t,.18,.69);
       b.put('veil',x,y,z,.86+tide,.83,.86,tint[i]);
-      b.put('orb',x,y,z,.48+tide,.48,.48,tint[i]);b.star(x,y,z,.63);
+      b.put('orb',x,y,z,.48+tide,.48,.48,tint[i]);
+      for(let n=0;n<4;n++){
+        const f=n*.25+t*2.1,A=f*TAU;
+        b.put('hoop',x+.48*cos(A),y+.4*sin(A),z,.15,.24,.12,tint[i],1.13,A,.51);
+      }b.star(x,y,z,.63);
       for(let j=1;j<=9;j++){
         const u=Math.max(0,q-j*.014),A=u*8+i*Math.PI,R=2.65*(1-u);
         b.put('seed',cos(A)*R,1.35+.35*sin(A),sin(A)*R*.74,.13-j*.009,.12-j*.008,.13-j*.009,tint[i]);
@@ -33,28 +37,30 @@ export const cosmics=[
     if(t>.66&&t<.74)hit('nova',0,0,1.62);
   }),
   cosmic('ladleofstars','Ladle of Stars','A seven-point constellation draws itself on the ground and pours starlight from its bowl.','zone',21,3.6,2.45,(b,t,d,hit)=>{
-    const p=phase(t,.04,.66)*6;
-    for(let i=0;i<6&&i<=p;i++){
-      const f=Math.min(1,p-i),x=dipX[i],z=dipZ[i],X=x+(dipX[i+1]-x)*f,Z=z+(dipZ[i+1]-z)*f;
-      b.stick(x,.7,z,X,.7,Z,.04,2);b.star(x,.7,z,.42);
-      b.star(X,.7,Z,.21);
-      if(f<1)hit('trace',X,Z,.8);
-    }
-    const cup=phase(t,.4,.66),tip=phase(t,.60,.79),rain=pulse(t,.62,.94);
-    if(cup>0){
-      for(let j=0;j<12;j++){
-        const a=j*TAU/12;
-        const x=1.1+1.24*cos(a),z=-.43+.91*sin(a),y=.78+.83*cup+.72*tip*cos(a);
-        b.stick(1.1,.74,-.43,x,y,z,.054,3);
-        b.star(x,y,z,.24*cup,1);
-        b.put('veil',x,y,z,.28*cup,.28*cup,.28*cup,2);
+    const p=phase(t,.03,.55)*6,tilt=phase(t,.48,.72),lift=phase(t,.15,.49);
+    b.put('starchart',0,.045,0,3.62,1,2.48,0,0,-.11);
+    for(let i=0;i<6;i++){
+      const x=dipX[i],z=dipZ[i],y=.41+.52*lift+.23*tilt*(x+2.9);
+      const xx=dipX[i+1],zz=dipZ[i+1],yy=.41+.52*lift+.23*tilt*(xx+2.9);
+      b.put('orb',x,y,z,.13,.13,.13,i%2?2:3);
+      b.star(x,y,z,i<=p?.30:.14,1);
+      b.stick(x,y,z,xx,yy,zz,.030,i%2?0:2);
+      if(i<p){
+        const f=Math.min(1,p-i),X=x+(xx-x)*f,Z=z+(zz-z)*f,Y=y+(yy-y)*f;
+        b.stick(x,y,z,X,Y,Z,.063,2);
+        if(f<1)hit('trace',X,Z,.8);
       }
-      b.put('veil',1.1,1.29,-.43,1.19*cup,.36*cup,.89*cup,0);
     }
-    for(let i=0;i<9;i++){
-      const x=1.15+cos(i*2.4)*.73,z=-.45+sin(i*2.4)*.74;
-      const f=(t*3.1+i/9)%1;
-      b.put('gem',x-.7+.7*f,1.59-1.47*f*f,z+.34*f,.071*rain,.27*rain,.071*rain,1,0,0,-.35*(1-f));
+    // A pearlescent pool inside the constellation pours from the lower rim.
+    const pour=phase(t,.52,.70)*(1-phase(t,.82,.95));
+    b.put('orb',1.07,1.20+.35*tilt,-.48,1.30,.12+.18*lift,.74,0,0,0,tilt*.21);
+    for(let n=0;n<5;n++){
+      const s=(n-2)*.12,flow=phase(t,.52+n*.012,.81+n*.012);
+      let x=.19+s,y=1.14+.18*tilt,z=.11;
+      for(let j=1;j<=8;j++){
+        const u=flow*j/8,X=.19+s+.99*u,Z=.11-.57*u+s*.36,Y=1.24+.64*u-1.78*u*u;
+        b.stick(x,y,z,X,Y,Z,.042*pour,n%2?2:1);x=X;y=Y;z=Z;
+      }
     }
     if(t>.77&&t<.9)hit('pour',1.2,-.45,1.45);
   }),
@@ -62,6 +68,11 @@ export const cosmics=[
     const z=d*phase(t,.1,.8),theta=t*11;
     b.put('orb',0,1.65,z,.44,.44,.44,1);
     b.put('rim',0,1.65,z,.53,.53,.53,3,.92,theta*.22);
+    const spray=phase(t,.67,.91);
+    for(let k=0;k<12;k++){
+      const A=k*TAU/12+t*.4,tr=1.4+spray*(.85+k%3*.15);
+      b.put('gem',tr*cos(A),1.65+tr*.65*sin(A),z+tr*.7*sin(A),.045+.09*spray,.066+.12*spray,.055,k%2?2:3,0,A);
+    }
     for(let k=0;k<23;k++){
       const r=.58+1.52*(k%7)/6,a=theta+(k*2.4),size=.03+.032*(k%3);
       b.put('gem',r*cos(a),1.65+r*.64*sin(a),z+r*.7*sin(a),size,size*1.8,size,k%2?2:3);
@@ -72,7 +83,7 @@ export const cosmics=[
         const r=j*.135,a=theta+arm*Math.PI+j*.205,X=r*cos(a),Y=1.65+r*.65*sin(a),zz=z+r*.7*sin(a);
         b.stick(x,y,Z,X,Y,zz,.025+j*.003,arm?0:2);
         const cloud=.16+.23*j/15;
-        b.put('veil',X,Y,zz,cloud*1.65,cloud*.7,cloud,arm?0:2,.5,a);
+        b.put('veil',X,Y,zz,cloud*1.31,cloud*.57,cloud*.76,arm?0:2,.5,a);
         if(j%3===0)b.star(X,Y,zz,.19);
         x=X;y=Y;Z=zz;
       }
@@ -85,13 +96,14 @@ export const cosmics=[
     const sx=cos(bank),sy=sin(bank);
     for(const s of [-1,1]){
       const X=x+s*1.35*sx,Y=h+s*1.35*sy;
-      b.put('panel',x,h+.29,z-.4,s*1.37,1.29,1.2,s>0?2:3,0,0,bank);
-      b.put('veil',x+s*.59,h+.36,z-.26,.69,1.02,.24,s>0?2:3,0,0,bank);
+      const spread=.15+.85*phase(t,.035,.26),tack=.56*cos(p*TAU);
+      b.put('solarfilm',x,h+.26,z-.37,s*1.39*spread,1.31,2.46,s>0?2:3,0,tack,bank);
+      b.put('bronze',x,h+.13,z-.4,.095,2.62,.09);
       b.stick(X,Y,z,x,h+1.65,z-.55,.045,1);b.stick(X,Y,z,x,h-.95,z-.4,.045,1);
       b.stick(X,Y,z,x,h,z+.9,.052,0);
-      for(let j=1;j<7;j++){
-        const u=j/7;
-        b.stick(x+(X-x)*u,h+1.65*(1-u)+(Y-h)*u,z-.55*(1-u),x+(X-x)*u,h-.95*(1-u)+(Y-h)*u,z-.4*(1-u),.048,s>0?2:3);
+      for(let j=1;j<3;j++){
+        const u=j/3;
+        b.stick(x+(X-x)*u,h+1.65*(1-u)+(Y-h)*u,z-.55*(1-u),x+(X-x)*u,h-.95*(1-u)+(Y-h)*u,z-.4*(1-u),.024,s>0?2:3);
       }
     }
     b.put('gem',x,h,z,.21,.25,.84,0);
@@ -107,7 +119,12 @@ export const cosmics=[
   cosmic('violettransit','Violet Transit','A violet moon passes across a bright stellar disk. At totality a narrow shadow tracks across the target.','zone',21,2.8,2.35,(b,t,d,hit)=>{
     const p=phase(t,.12,.83),x=-3.35+6.7*p;
     b.put('orb',0,2.65,0,1.36,1.36,.26,2);b.ring(0,2.65,0,1.52,1,0);
-    b.put('veil',0,2.65,0,1.7,1.7,.47,2);
+    b.put('veil',0,2.65,0,1.51,1.51,.38,2);
+    const corona=pulse(t,.31,.66);
+    for(let j=0;j<8;j++){
+      const A=j*TAU/8+.32*t,spread=1.31+.24*corona;
+      b.put('hoop',spread*cos(A),2.65+spread*sin(A),0,.19+.13*corona,.33+.24*corona,.19,3,0,.33,A);
+    }
     b.put('orb',x,2.55,.69,.88,.88,.42,0);
     for(let j=0;j<9;j++){
       const A=j*2.4,rr=(j%4+1)*.146;

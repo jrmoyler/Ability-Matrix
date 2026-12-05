@@ -1,3 +1,4 @@
+import {stream} from './fields.js';
 import {at,cos,gem,group,loop,orb,palette,phase,pi,plaque,revolve,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
 
 function leaf(parent,mat,len,width,bend=.35){
@@ -11,18 +12,21 @@ export const nature=[
     root=>{
       const m=palette('nature','#6d402c','#d58c50','#f8c986',.16),whorl=group(root);
       for(const s of [-1,1]){
-        const wing=group(whorl);
+        const wing=group(whorl);wing.name=s===1?'upper wing':'lower wing';
         wing.rotation.set(pi/2-.24,s*.13,s*1.01);
         plaque(wing,m[1],[[0,0],[-.13,.32],[-.24,1.22],[-.16,1.58],[.05,1.77],[.39,1.51],[.36,.88],[.14,.28]],.06);
         for(const face of [-1,1])for(let i=0;i<4;i++)
           wire(wing,m[i%2?0:2],[[0,.15,face*.071],[-.05,.55,face*.076],[.03+i*.07,1.47-i*.08,face*.071]],.027);
         orb(wing,m[0],0,.06,0,.24,.39,.22);
+        stream(wing,u=>[.01+.24*u,.15+1.47*u,.052+.06*sin(pi*u)],.20,'#f6c781',1.2);
       }
       return whorl;
     },
     (o,t,L,strike)=>{
       const back=t>.53,v=back?phase(t,.53,.92):phase(t,.08,.53),u=back?1-smooth(v):smooth(v),x=(back?-1:1)*1.7*sin(pi*u);
-      at(o,x,.81+.65*sin(pi*v),L*u);o.rotation.set(.30+.39*sin(v*TAU),t*TAU*2.5,.31*cos(v*TAU));show(o,window(t,0,1));
+      at(o,x,.91+.76*sin(pi*v),L*u);
+      o.rotation.set(back?.65+.31*sin(v*TAU):.46+.26*sin(v*TAU),back?.35+1.55*sin(v*pi):t*TAU*2.15,.36*cos(v*TAU));
+      o.children.forEach((wing,j)=>{wing.rotation.x=pi/2-.17-(back?.66:.18)*sin(pi*v+j*.38);});show(o,window(t,0,1));
       if(t>.08&&t<.92)strike(back?'return':'outbound',x,L*u,1.24);
     }
   ),
@@ -78,6 +82,10 @@ export const nature=[
       const segments=series(6,i=>{
         const strand=group(root);
         const s=i%2?1:-1;
+        const knot=at(revolve(strand,m[0],[[.04,.04],[.15,.12],[.105,.34],[.04,.65]],7),s*1.68,0,0);
+        for(const side of [-1,1]){
+          const l=at(leaf(knot,m[1],.44,.15),0,.26,0);l.rotation.z=side*.82;
+        }
         wire(strand,m[0],[[s*1.68,.32,0],[s*.72,.63,.31],[-s*.58,.57,.7],[-s*1.68,.32,1]],.085);
         for(let j=0;j<3;j++)at(gem(strand,m[1],.075,.45),s*(1.06-j*1.03),.7,.19+j*.29).rotation.z=s*.46;
         return strand;
@@ -87,12 +95,13 @@ export const nature=[
     ({shuttle,segments},t,L,strike)=>{
       const u=phase(t,.07,.71),n=Math.min(5,Math.floor(u*6)),f=u*6-n,s=n%2?1:-1;
       const x=s*1.68*(1-2*smooth(f)),z=u*L;
-      at(shuttle,x,.5+.28*sin(f*pi),z);shuttle.rotation.y=-s*.64;show(shuttle,window(t,0,.80));
+      at(shuttle,x,1.04+.58*sin(f*pi),z+.20);shuttle.rotation.y=-s*.64;show(shuttle,window(t,0,.80));
       if(t>.07&&t<.72)strike('thread'+n,x,z,1.08);
       const cinch=smooth(phase(t,.74,.87));
       segments.forEach((p,i)=>{
-        at(p,0,0,i*L/6);p.visible=u*6>=i+.98&&t<.98;
-        p.scale.set(1-.81*cinch,(1+.34*cinch)*(1-smooth(phase(t,.86,.99))),L/6);
+        const q=phase(u*6,i,i+1),side=i%2?1:-1;
+        at(p,side*1.68*(1-q),0,i*L/6);p.visible=q>.008&&t<.98;
+        p.scale.set(Math.max(.002,q*(1-.81*cinch)),Math.max(.002,(1+.34*cinch)*(1-smooth(phase(t,.86,.99)))),Math.max(.002,q*L/6));
         if(t>.79&&t<.88)strike('tighten',0,(i+.55)*L/6,1.55);
       });
     }
@@ -108,15 +117,25 @@ export const nature=[
         const nut=group(root);
         revolve(nut,m[2],[[.035,-.43],[.22,-.3],[.32,-.03],[.31,.15],[.02,.25]],12);
         revolve(nut,m[0],[[.33,.06],[.38,.15],[.29,.3],[.09,.35],[.05,.47]],12);
-        return {nut,x,z};
+        for(let j=0;j<5;j++){
+          const leafNode=at(sheet(b,m[j%2?1:0],u=>{
+            const w=.22*sin(pi*u)*(.62+.38*sin(4*pi*u)**2);
+            return [[-w,.70*u,.13*u*u],[w,.70*u,.08*u*u]];
+          }),1.07+j*.13,2.11+.11*(j%2),0);
+          leafNode.rotation.set(j%2?.81:-.65,-.21,-.32-j*.16);
+        }
+        at(loop(nut,m[0],.35,.047),0,.16,0);
+        return {nut,x,z,branch:b};
       });
       return {tree,nuts};
     },
     ({tree,nuts},t,L,strike)=>{
       const grow=smooth(phase(t,.02,.34));show(tree,window(t,0,1)*(.24+.76*grow));
       if(t>.2&&t<.26)strike('trunk',0,0,1.05);
-      nuts.forEach(({nut,x,z},i)=>{
+      nuts.forEach(({nut,x,z,branch},i)=>{
         const due=.40+i*.14,v=phase(t,due,due+.17),fall=v*v;
+        const recoil=phase(t,due,due+.34);
+        branch.rotation.z=.23*sin(recoil*TAU)*(1-recoil);
         at(nut,x*grow,2.1*grow-1.72*fall,z*grow);nut.rotation.z=.15+i*.3+fall*.7;show(nut,window(t,.16,due+.29));
         if(t>due+.155&&t<due+.22)strike('acorn'+i,x,z,1.28);
       });

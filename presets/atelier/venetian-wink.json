@@ -5,7 +5,7 @@
   "id": "venetian-wink",
   "kind": "ability",
   "label": "Venetian Wink",
-  "hint": "A floating eye opens across six tilting slats and strikes when it blinks.",
+  "hint": "Layered mirror slats part around a wandering iris. Its eyelids snap together at the mark.",
   "element": "illusion",
   "accent": "#eda4d3",
   "cast": "zone",

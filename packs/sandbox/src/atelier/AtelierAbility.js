@@ -21,6 +21,7 @@ export function abilityFor(spell) {
     get handlesOwnHits() { return true; }
 
     onSpawn() {
+      this.fullReach = this.length;
       this.contactLight.reset();
       this.contacted = false;
       this.struck.clear();
@@ -72,23 +73,38 @@ export function abilityFor(spell) {
       return false;
     }
 
+    // The combat adapter wraps advance to apply wind-draft speed and mirror
+    // reflections. Keep choreography and contact on that same flight clock.
+    advance(dt) {
+      this.age = Math.min(this.duration, this.age + dt);
+      const travelled = Math.min(1, this.age / (0.8 * this.duration)) * this.fullReach;
+      this.front = Math.max(0, travelled - (this.fullReach - this.length));
+      this.u = Math.min(1, this.front / this.length);
+      this.pointAt(spell.cast === 'zone' ? 1 : this.u, this.position);
+      return this.u >= 1;
+    }
+
     update(dt) {
       if (!this.isActive || dt <= 0) return;
       this.contactCount = 0;
-      const end = Math.min(this.duration, this.age + dt * settings.global.speed);
-      const steps = Math.ceil((end - this.age) * 60);
-      const delta = steps ? (end - this.age) / steps : 0;
-      for (let i = 0; i < steps; i++) {
-        this.age = i + 1 === steps ? end : this.age + delta;
+      const duration = Math.min(this.duration - this.age, dt * settings.global.speed);
+      const steps = Math.ceil(duration * 60);
+      for (let i = 0; i < steps && this.age < this.duration; i++) {
+        this.advance(duration / steps);
+        if (this.length < this.fullReach) {
+          // The mirror changed the origin and heading mid-cast. Retain the
+          // original local animation coordinates at the point of reflection.
+          this.group.position.copy(this.origin).addScaledVector(this.direction, this.length - this.fullReach);
+          this.group.rotation.y = Math.atan2(this.direction.x, this.direction.z);
+          this.group.updateMatrix();
+        }
         const t = this.age / this.duration;
-        spell.update(this.art, t, this.length, this.strike);
+        spell.update(this.art, t, this.fullReach, this.strike);
         this.phase = t >= 0.88 ? AbilityPhase.FADE : this.contacted ? AbilityPhase.IMPACT : AbilityPhase.TRAVEL;
-        this.u = spell.cast === 'zone' && this.contacted ? 1 : Math.min(1, t / 0.8);
-        this.front = this.u * this.length;
-        this.pointAt(spell.cast === 'zone' ? 1 : this.u, this.position);
+        if (spell.cast === 'zone' && this.contacted) this.u = 1;
       }
       this._updateLight(dt, Math.sin(Math.PI * this.age / this.duration));
-      if (this.age >= this.duration) this.phase = AbilityPhase.DONE;
+      if (this.duration - this.age < 1e-9) this.phase = AbilityPhase.DONE;
     }
 
     onDestroy() {

@@ -2,9 +2,8 @@ import { BoxGeometry } from 'three';
 import { enamel,luminous,piece,joint,plate,hoop,wire,bead,turned,ribbon,motif,tau,ease,breathe } from './forms.js';
 
 const palette = () => [enamel('#20152f','#564278'),luminous('#a79aff'),luminous('#76e9d9')];
-const leaf = [[-.16,-.12],[.31,.08],[.85,1.1],[.44,1.52],[-.18,.64]];
 export const voidSpells = [
-  {id:'oubliette-reel',label:'Oubliette Reel',hint:'A black manuscript unrolls across the mark, cutting along its inked zigzag seam.',cast:'zone',range:15,radius:3.1,duration:2.35,
+  {id:'oubliette-reel',contactScale:.43,label:'Oubliette Reel',hint:'A black manuscript unrolls across the mark, cutting along its inked zigzag seam.',cast:'zone',range:15,radius:3.1,duration:2.35,
     build(g){
       const [shell,seam,mint]=palette(), root=joint(g), roller=joint(root);
       const foldsA=[],foldsB=[];
@@ -32,7 +31,10 @@ export const voidSpells = [
     },
     update({root,roller,page,strips,cleft,jaws},t,r,hit){
       const f=ease(.12,.72,t),z=-2.62+5.3*f;
-      root.rotation.y=.48;roller.position.set(0,.7+.18*Math.sin(f*Math.PI),z);
+      root.rotation.y=.48;
+      const ramp=.30+.12*Math.sin(t*5);page.rotation.x=-ramp;
+      roller.position.set(0,.72+5.3*f*Math.sin(ramp),-2.62+5.3*f*Math.cos(ramp));
+      cleft.position.set(0,.30+5.3*Math.sin(ramp),-2.62+5.3*Math.cos(ramp));
       roller.rotation.x=f*9.8;roller.scale.setScalar(breathe(t)*(1-.37*f));
       page.visible=f>0;page.scale.x=1-ease(.82,1,t);
       const fracture=ease(.66,.76,t)*(1-ease(.81,.98,t));cleft.scale.setScalar(fracture);
@@ -43,17 +45,38 @@ export const voidSpells = [
         hit('manuscript',x*cos+z*sin,z*cos-x*sin,1.38);
       }
     }},
-  {id:'missing-carriage',label:'Missing Carriage',hint:'A train of open doorframes collapses down the aimed lane.',cast:'line',range:16,radius:1.5,duration:1.95,
+  {id:'missing-carriage',contactScale:.58,label:'Missing Carriage',hint:'A train of open doorframes collapses down the aimed lane.',cast:'line',range:16,radius:1.5,duration:1.95,
     build(g){
       const [shell,seam,mint]=palette();
       const jamb=plate([[-1.22,0],[-.86,0],[-.86,1.85],[-.58,2.13],[.58,2.13],[.86,1.85],[.86,0],[1.22,0],[1.22,2.2],[.78,2.63],[-.78,2.63],[-1.22,2.2]],.28);
       const lintel=wire([[-1.05,.35],[-1.04,1.97],[-.65,2.37],[.65,2.37],[1.04,1.97],[1.05,.35]],.035);
       const sliver=plate([[-.78,.22],[-.55,.55],[.08,.30],[.64,.86],[.78,1.6],[.29,.96],[-.24,1.02]],.085);
-      return motif(g,7,(p,i)=>{piece(p,jamb,shell);piece(p,lintel,i%2?seam:mint,0,0,.18);
+      const frames=motif(g,7,(p,i)=>{piece(p,jamb,shell);piece(p,lintel,i%2?seam:mint,0,0,.18);piece(p,lintel,i%2?mint:seam,0,0,-.18);
+        for(const side of [-1,1]){
+          const keystone=piece(p,plate([[0,0],[.12,.14],[0,.37],[-.1,.14]],.12),mint,side*1.035,1.17,-.20);
+        }
         const glass=piece(p,sliver,shell,0,.13,-.1);glass.rotation.z=i%2?.13:-.13;
         piece(glass,wire([[-.61,.39],[-.16,.65],[.1,.54],[.54,.94]],.032),mint,0,0,.078);return p;});
+      const coach=joint(g), wheels=[];
+      const coachWall=plate([[-.79,.51],[-.93,1.37],[-.72,1.72],[.70,1.72],[.93,1.37],[.77,.51]],.08);
+      for(const side of [-1,1]){
+        const face=piece(coach,coachWall,shell,side*.56,0);face.rotation.y=Math.PI/2;
+        piece(face,wire([[-.72,1.53],[-.64,1.07],[0,.91],[.63,1.07],[.74,1.54]],.052),mint,0,0,side*.08);
+        for(const end of [-1,1]){
+          const wheel=piece(coach,hoop(.36,.093),seam,side*.61,.39,end*.67);wheel.rotation.y=Math.PI/2;
+          piece(wheel,new BoxGeometry(.58,.047,.055),mint);piece(wheel,new BoxGeometry(.047,.58,.055),mint);wheels.push(wheel);
+        }
+      }
+      const roof=piece(coach,turned([[.70,0],[.86,.10],[.78,.22],[.46,.32],[0,.38]],8),shell,0,1.67);roof.scale.z=1.25;
+      const passenger=piece(coach,bead(),seam,0,1.41,-.52);passenger.scale.set(.25,.34,.18);
+      piece(coach,new BoxGeometry(1.31,.20,1.63),shell,0,.60);
+      return {frames,coach,wheels};
     },
-    update(frames,t,reach,hit){
+    update({frames,coach,wheels},t,reach,hit){
+      const passage=Math.max(0,Math.min(1,(t-.1)/.60));
+      coach.visible=t<.91;coach.position.set(0,.09*Math.abs(Math.sin(passage*19)),reach*passage);
+      coach.scale.setScalar(breathe(t)*(1-ease(.73,.91,t)));coach.rotation.z=.12*Math.sin(passage*17);
+      wheels.forEach(w=>w.rotation.x=passage*15);
       frames.forEach((p,i)=>{
         const u=t-i*.077, z=reach*(i+1)/frames.length;
         p.position.z=z; p.visible=u>=0&&u<.45;
@@ -103,7 +126,7 @@ export const voidSpells = [
       if(t>.16&&t<.76)hit('broadside',hull.position.x,f*reach,1.55);
       if(t>.755&&t<.84)hit('prow',0,reach,1.88);
     }},
-  {id:'hollow-spindle',label:'Hollow Spindle',hint:'A tilted spindle winds up, sweeping its two hooked tips around the mark.',cast:'zone',range:14,radius:3.4,duration:2.25,
+  {id:'hollow-spindle',contactScale:.72,label:'Hollow Spindle',hint:'A tilted spindle winds up, sweeping its two hooked tips around the mark.',cast:'zone',range:14,radius:3.4,duration:2.25,
     build(g){
       const [shell,seam,mint]=palette(), root=joint(g), axle=piece(root,bead(),shell,0,.95);axle.scale.set(.44,.82,.44);
       piece(root,turned([[.43,.35],[.69,.5],[.64,.62],[.31,.68],[.31,1.22],[.65,1.3],[.72,1.44],[.4,1.52]],12),shell);
@@ -111,29 +134,54 @@ export const voidSpells = [
       piece(root,wire(coil,.048),mint);
       const hook=plate([[0,0],[.9,.28],[2.55,.95],[3.17,.82],[2.63,.14],[2.26,.43],[.64,-.15]],.18);
       for(let i=0;i<2;i++){const p=joint(root,0,.98);p.rotation.y=Math.PI*i;
-        piece(p,hook,shell);piece(p,wire([[.3,0],[1.2,.3],[2.55,.73],[2.99,.75]],.055),seam,0,0,.14);}
+        piece(p,hook,shell);const bladeInlay=wire([[.3,0],[1.2,.3],[2.55,.73],[2.99,.75]],.058);
+        piece(p,bladeInlay,seam,0,0,.14);piece(p,bladeInlay,seam,0,0,-.14);}
       for(const sign of [-1,1]){const tooth=piece(root,plate([[-.14,0],[.15,0],[.29,.76],[.02,.97],[-.2,.38]],.12),shell,sign*2.54,1.66);tooth.rotation.z=sign*.36;piece(tooth,hoop(.11,.037),mint,0,.51,.093);}
       const collar=piece(root,hoop(.51,.07),mint,0,1.15);collar.rotation.x=Math.PI/2;
-      return root;
+      const braid=joint(root,0,1.5);
+      const strands=motif(braid,2,(p,j)=>{
+        const a=[],b=[];
+        for(let k=0;k<=48;k++){
+          const u=k/48,x=(u-.5)*5.1,w=Math.sin(u*Math.PI),angle=u*tau*1.7+j*Math.PI;
+          const y=w*.83*Math.cos(angle),z=w*.77*Math.sin(angle);
+          a.push([x,y+.12*w,z]);b.push([x,y-.12*w,z+.07*w]);
+        }
+        piece(p,ribbon(a,b),j?seam:mint);piece(p,wire(a,.033),j?mint:seam);return p;});
+      return {root,braid,strands};
     },
-    update(root,t,r,hit){
+    update({root,braid,strands},t,r,hit){
+      const wind=ease(.08,.53,t),release=ease(.56,.81,t);
+      braid.rotation.x=wind*4.82-release*8.21;
+      braid.scale.set(1-.41*wind+.57*release,.55+wind*.65,1.0);
+      strands.forEach((p,i)=>p.rotation.x=(i?1:-1)*.42*Math.sin(t*12));
       const angle=ease(.17,.86,t)*tau*1.45;root.rotation.y=angle;root.rotation.z=.24*Math.sin(angle);root.scale.setScalar(breathe(t));
       if(t>.22&&t<.82)for(const sign of [-1,1])hit('hook',sign*2.42*Math.cos(angle),-sign*2.42*Math.sin(angle),1.05);
     }},
-  {id:'blank-monument',label:'Blank Monument',hint:'Four walls rise around a square of missing ground and fall inward together.',cast:'zone',range:16,radius:3,duration:2.05,
+  {id:'blank-monument',contactScale:.6,label:'Blank Monument',hint:'Four walls rise around a square of missing ground and fall inward together.',cast:'zone',range:16,radius:3,duration:2.05,
     build(g){
       const [shell,seam,mint]=palette(), root=joint(g);
       const wall=plate([[-1.6,0],[1.6,0],[1.42,1.7],[.55,2.34],[-.55,2.34],[-1.42,1.7]],.22);
       const cut=wire([[-1.35,1.68],[-.5,2.16],[.5,2.16],[1.35,1.68]],.052);
       const walls=motif(root,4,(p,i)=>{p.rotation.y=i*Math.PI/2;const fold=joint(p,0,.02,1.67);
-        piece(fold,wall,shell);piece(fold,cut,seam,0,0,.15);
+        piece(fold,wall,shell);piece(fold,cut,seam,0,0,.15);piece(fold,cut,mint,0,0,-.15);
+        const seamwork=wire([[-1.14,.42],[-.93,1.14],[-.37,1.75],[0,1.53],[.37,1.75],[.93,1.14],[1.14,.42]],.053);
+        piece(fold,seamwork,seam,0,0,-.16);
         for(const s of [-1,1])piece(fold,plate([[0,.2],[.31,.51],[.42,1.26],[.14,1.55]],.085),shell,s*.62,0,.153).scale.x=s;
         piece(fold,new BoxGeometry(.09,1.33,.05),mint,0,1.23,.15);return fold;});
-      return {root,walls};
+      const shaft=joint(root),terraces=motif(shaft,4,(p,i)=>{
+        const q=1.25-.22*i,rail=[[-q,0,-q],[q,0,-q],[q,0,q],[-q,0,q],[-q,0,-q]];
+        for(let j=0;j<4;j++)piece(p,wire([rail[j],rail[j+1]],.09-i*.011),i%2?seam:mint);
+        return p;});
+      const keystone=piece(shaft,turned([[0,-.69],[.71,.36],[.58,.43],[0,.56]],4),shell);
+      return {root,walls,shaft,terraces,keystone};
     },
-    update({root,walls},t,r,hit){
+    update({root,walls,shaft,terraces,keystone},t,r,hit){
+      const unlock=ease(.38,.58,t),sink=ease(.64,.89,t);
+      shaft.visible=t>.18;shaft.scale.setScalar(ease(.17,.43,t)*(1-ease(.83,.98,t)));
+      terraces.forEach((p,i)=>{p.position.y=.19+(3-i)*.21*unlock+.29*Math.sin(ease(.48+.03*i,.74+.03*i,t)*Math.PI);p.rotation.y=.12*(i-1)*sink;});
+      keystone.position.y=1.81+.43*unlock-2.23*sink;keystone.rotation.y=.75*t;
       root.scale.setScalar(breathe(t));root.rotation.y=.25;
-      walls.forEach((p,i)=>{p.scale.y=ease(.04*i,.25+.04*i,t);p.rotation.x=-ease(.47,.61,t)*Math.PI/2;});
+      walls.forEach((p,i)=>{p.scale.y=ease(.04*i,.25+.04*i,t);p.visible=p.scale.y>.001;p.rotation.x=-ease(.42+.025*i,.59+.026*i,t)*(Math.PI*.65);p.position.z=1.67+ease(.60,.76,t)*.32;});
       if(t>.57&&t<.67)hit('burial',0,0,2.85);
     }}
 ].map(s=>({...s,element:'void',accent:'#aa97ef'}));

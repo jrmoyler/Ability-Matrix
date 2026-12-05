@@ -22,7 +22,7 @@ export const ease = (x) => x * x * (3 - 2 * x);
 export const many = (count, make) => Array.from({ length: count }, (_, i) => make(i));
 // Tool marks stay fixed to the stock as each mechanism rotates. The narrow light
 // sweeps are view dependent so moving parts retain a readable edge at distance.
-const declareSurface = 'varying vec3 atelierPos; varying vec3 atelierNormal; varying vec3 atelierEye;';
+const declareSurface = 'varying vec3 atelierPos; varying vec3 atelierNormal; varying vec3 atelierEye;\n';
 function finish(shader) {
   shader.vertexShader =
     declareSurface +

@@ -92,7 +92,7 @@ export class Fields {
   begin(t,strike){
     if(!this.t||t<this.t){this.marks.length=0;this.seen.clear();this.cursor=0;}
     this.t=t;this.strike=strike;
-    for(const m of this.meshes){m.count=0;m.material.uniforms.clock.value=t;m.material.uniforms.fade.value=Math.min(1,t/.04,(1-t)/.08);}
+    for(const m of this.meshes){m.count=0;m.material.uniforms.clock.value=t;m.material.uniforms.fade.value=Math.min(1,t/.04,(1-t)/.08)*(m===this.floor?this.strength:1);}
   }
   plane(m,x,y,z,w,h,rx,ry,seed){
     if(w<.025||h<.025||m.count>=m.instanceMatrix.count)return;
@@ -107,12 +107,12 @@ export class Fields {
   end(){
     for(const m of this.marks){
       const life=(this.t-m.t)/.38;if(life<0||life>=1)continue;
-      const size=m.r*(1.1+1.62*Math.sqrt(life))*Math.min(1,(1-life)*4);
+      const size=m.r*(.94+1.34*Math.sqrt(life))*(.4+.6*this.strength)*Math.min(1,(1-life)*4);
       this.plane(this.floor,m.x,.052+(m.seed%1)*.012,m.z,size,size,-Math.PI/2,m.seed,m.seed);
       if(life<.76){
         const beat=Math.sin(life/.76*Math.PI);
         const h=m.r*(.35+beat*(this.element==='fire'?1.9:1.25))*(1-life);
-        this.flame(m.x,m.z,.06,m.r*(this.element==='fire'?1.31:1.86),h,m.seed,m.seed);
+        this.flame(m.x,m.z,.06,m.r*(this.element==='fire'?1.31:1.86)*this.strength,h*this.strength,m.seed,m.seed);
       }
     }
     for(const m of this.meshes){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}

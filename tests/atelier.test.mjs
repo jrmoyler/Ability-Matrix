@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { Vector3 } from 'three';
 import { spells, atelierRoster } from '../packs/sandbox/src/atelier/roster.js';
 import { abilityFor } from '../packs/sandbox/src/atelier/AtelierAbility.js';
@@ -14,6 +14,8 @@ test('five authored casts per element with unique names and portable live preset
   const rows = read('atelier/catalog.json').abilities;
   assert.equal(spells.length, 115);
   assert.equal(rows.length, 115);
+  const files = readdirSync(new URL('../presets/atelier/', import.meta.url)).sort();
+  assert.deepEqual(files, ['catalog.json', ...spells.map(s => s.id + '.json')].sort());
   assert.equal(new Set(spells.map(s => s.id)).size, 115);
   for (const { id } of ELEMENT_GROUPS) assert.equal(spells.filter(s => s.element === id).length, 5, id);
   for (const [i, c] of atelierRoster().entries()) {
@@ -52,4 +54,25 @@ test('a rotated, scaled zone hits at its drawn contact and resets deduplication 
       ability.destroy();
     }
   } finally { ability.dispose(); delete settings[spell.id]; }
+});
+
+test('a reflected Atelier light cast keeps its artwork and real hit discs on the reflected path', async () => {
+  const { bindGlassReflection } = await import('../packs/sandbox/src/combat/ucsm/mechanics/GlassReflection.js');
+  const spell = { id:'atelier-reflection-test', element:'light', accent:'#fff7aa', cast:'line',
+    build:()=>({}), update(art,t,reach,strike) { if(t>0.3) strike('ray',0,Math.min(1,t/0.8)*reach,0.1); } };
+  const ability = new (abilityFor(spell))({ expansionOwnerId:'wizard', lights:{acquire:()=>null,release(){}} });
+  const ridge = { x:0, z:4, r:1 };
+  const terrain = { solidRidges:()=>[ridge], blocked:()=>false,
+    regions:new Map([['mirror',{ uid:'mechanics/worldshape/the-glass-labyrinth',ridges:[ridge] }]]) };
+  const record = {};
+  settings[spell.id] = { lifetime:1 };
+  try {
+    ability.spawn(new Vector3(),new Vector3(0,0,1),10);
+    bindGlassReflection(ability,()=>terrain,record);
+    ability.update(0.56);
+    assert.ok(record.reflection);
+    assert.ok(ability.direction.z < -0.99);
+    assert.ok(ability.touchesBody({x:0,z:-1,r:0.2}));
+    assert.ok(!ability.touchesBody({x:0,z:7,r:0.2}));
+  } finally { ability.destroy(); ability.dispose(); delete settings[spell.id]; }
 });

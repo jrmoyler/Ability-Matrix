@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {frame} from '../core/FrameUniforms.js';
 import {sculptures} from './first-solids.js';
+import {opticalMaterial,dialEtching} from './first-optics.js';
+import {brandMaterial} from './first-brand.js';
 import { Fields } from './first-fields.js';
 import { LAYER } from '../core/Layers.js';
 
@@ -11,6 +13,7 @@ export function ease(t) { t = unit(t); return t*t*(3-2*t); }
 export const arch = t => sin(Math.PI*unit(t));
 const shapes = {
   ...sculptures,
+  dialEtch:()=>new T.PlaneGeometry(1,1),
   slab: () => new T.BoxGeometry(1,1,1),
   pebble: () => new T.IcosahedronGeometry(.5,0),
   lens: () => new T.SphereGeometry(.5,18,12),
@@ -18,10 +21,18 @@ const shapes = {
   rod: () => new T.CylinderGeometry(.5,.5,1,10),
   ring: () => new T.TorusGeometry(.5,.055,6,40),
 };
+// A unit wedge maps to any three authored points. Unlike a particle ribbon
+// these faces have an underside and a thickness and participate in shadows.
+shapes.facet=()=>{
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute([0,0,.5,1,0,.5,0,1,.5,0,0,-.5,1,0,-.5,0,1,-.5],3));
+  g.setIndex([0,1,2,5,4,3,0,3,4,0,4,1,1,4,5,1,5,2,2,5,3,2,3,0]);
+  const flat=g.toNonIndexed();flat.computeVertexNormals();g.dispose();return flat;
+};
 const axis = new T.Vector3(0,1,0);
 const geometries = new Map();
 const sr = {
-  fire:['#471c20','#d74d20','#ffe394'], frost:['#285f86','#86d3ec','#f1ffff'],
+  fire:['#471c20','#d74d20','#ffe394','#8b7268','#edbf83','#391e16'], frost:['#244867','#4c9bc5','#b6e6ff','#13426c','#487eaa','#d6b994'],
   storm:['#38305e','#746ed6','#d7fbff','#be8355'], water:['#134c62','#32a6b0','#d1fff3','#87b9ac'],
   earth:['#503930','#a57a49','#f3cb81'],
 };
@@ -64,15 +75,19 @@ function surface(element) {
   });
 }
 class Studio {
-  constructor(group,element) {
+  constructor(group,element,id) {
     this.group=group;
     this.fields=new Fields(group,element);
     this.paint=surface(element);
-    const pigments=element==='earth'?['#48423e','#9c826c','#e5c7a0']:sr[element];
+    this.optics=element==='frost'?opticalMaterial(this.paint.uniforms,'ice'):
+      (element==='water'&&id!=='nautiluswake')?opticalMaterial(this.paint.uniforms,'water'):null;
+    const pigments=element==='earth'?['#48423e','#9c826c','#e5c7a0','#58605a','#b34f33','#c7bfb1']:sr[element];
     this.inks=pigments.map(c=>new T.Color(c));
+    if(id==='brandskipper')this.inks.push(new T.Color(1,2,0),new T.Color(.56,2,0),new T.Color(.16,2,0));
     this.batches={};
     this.pen=new T.Object3D();
     this.dir=new T.Vector3();
+    this.edgeA=new T.Vector3();this.edgeB=new T.Vector3();this.faceNormal=new T.Vector3();this.faceMatrix=new T.Matrix4();
   }
   begin(t) {
     this.paint.uniforms.uClock.value=t;
@@ -90,19 +105,31 @@ class Studio {
     this.pen.quaternion.setFromUnitVectors(axis,this.dir.multiplyScalar(1/len));
     this.place(shape,ink,(x+xx)/2,(y+yy)/2,(z+zz)/2,width,len,width);
   }
+  facet(ink,x,y,z,ax,ay,az,bx,by,bz,thickness=.065){
+    this.edgeA.set(ax-x,ay-y,az-z);this.edgeB.set(bx-x,by-y,bz-z);
+    this.faceNormal.crossVectors(this.edgeA,this.edgeB);
+    if(this.faceNormal.lengthSq()<.000001)return;
+    this.faceNormal.normalize().multiplyScalar(thickness);
+    this.faceMatrix.makeBasis(this.edgeA,this.edgeB,this.faceNormal).setPosition(x,y,z);
+    this.instance('facet',ink,this.faceMatrix);
+  }
   place(shape,ink,x,y,z,sx,sy,sz) {
+    this.pen.position.set(x,y,z);this.pen.scale.set(Math.max(.001,sx),Math.max(.001,sy),Math.max(.001,sz));
+    this.pen.updateMatrix();this.instance(shape,ink,this.pen.matrix);
+  }
+  instance(shape,ink,matrix){
     let batch=this.batches[shape];
     if(!batch){
       if(!geometries.has(shape)) geometries.set(shape,shapes[shape]());
-      batch=new T.InstancedMesh(geometries.get(shape),this.paint,100);
+      const material=shape==='brandDie'?brandMaterial(this.paint.uniforms):shape==='dialEtch'?dialEtching(this.paint.uniforms):(this.optics??this.paint);
+      batch=new T.InstancedMesh(geometries.get(shape),material,100);
       batch.frustumCulled=false;batch.castShadow=true;batch.count=0;batch.layers.set(LAYER.WORLD);
       batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
-      this.batches[shape]=batch;this.group.add(batch);
+      this.batches[shape]=batch;if(shape==='dialEtch'){batch.castShadow=false;batch.layers.set(LAYER.VFX);}
+      this.group.add(batch);
     }
     if(batch.count>=100)throw Error('Atelier instance capacity exceeded');
-    this.pen.position.set(x,y,z);this.pen.scale.set(Math.max(.001,sx),Math.max(.001,sy),Math.max(.001,sz));
-    this.pen.updateMatrix();
-    batch.setMatrixAt(batch.count,this.pen.matrix);batch.setColorAt(batch.count,this.inks[ink]);batch.count++;
+    batch.setMatrixAt(batch.count,matrix);batch.setColorAt(batch.count,this.inks[ink]);batch.count++;
   }
   end() {
     for(const batch of Object.values(this.batches)){
@@ -111,8 +138,15 @@ class Studio {
   }
 }
 export function scene(element,id,label,hint,cast,range,radius,duration,draw) {
-  return {id,label,hint,element,accent:sr[element][1],cast,range,radius,duration,
-    build(group){const art=new Studio(group,element);return art;},
+  const contactScale={
+    brandskipper:.42,chimneycoil:.72,kilnshutters:.69,slagladle:.49,matchbook:.53,
+    rimedial:.44,snowshoeprints:.35,iceauger:.55,coldpleat:.36,brinicles:.46,
+    stormstitch:.46,fulgurkite:.68,rotarygap:.58,thunderstylus:.68,jacobslift:.64,
+    nautiluswake:.37,upwellingsteps:.59,raincomb:.45,beadchain:.38,scooptide:.64,
+    trilithon:.68,taluszipper:.55,cairnfall:.6,mortarwheel:.48,screeabacus:.55,
+  }[id];
+  return {id,label,hint,element,accent:sr[element][1],cast,range,radius,duration,contactScale,
+    build(group){const art=new Studio(group,element,id);art.fields.strength=contactScale;return art;},
     update(art,t,reach,strike){art.begin(t);art.fields.begin(t,strike);draw(art,t,reach,art.fields.forward);art.end();art.fields.end();},
   };
 }

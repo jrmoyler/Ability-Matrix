@@ -7,7 +7,7 @@
   "label": "Brinicle Buoy",
   "hint": "Three hanging brine tubes grow down from a drifting ice shelf. Their tips freeze separate pools on contact.",
   "element": "frost",
-  "accent": "#86d3ec",
+  "accent": "#4c9bc5",
   "cast": "zone",
   "key": "",
   "castAnim": "cast2",
@@ -23,7 +23,7 @@
     "cooldown": 3.6,
     "lifetime": 2.55,
     "castAnim": "cast2",
-    "lightColor": "#86d3ec",
+    "lightColor": "#4c9bc5",
     "lightIntensity": 1.8,
     "lightRadius": 5,
     "zoneRadius": 3.1

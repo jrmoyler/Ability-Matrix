@@ -36,6 +36,8 @@ export const tech = [
         rail = alloy(),
         live = cyan(),
         legs = orange();
+      board.roughness = 0.76;
+      board.metalness = 0.22;
       box(g, board, 0, 0.09, 0, 5.7, 0.18, 4.6);
       for (let i = 0; i < 3; i++) {
         const [x, z] = pads[i],
@@ -55,6 +57,10 @@ export const tech = [
       box(beam, rail, 0, 2.18, 0, 5.4, 0.21, 0.24);
       const head = node(beam);
       box(head, board, 0, 2, 0, 0.69, 0.64, 0.63);
+      for (const side of [-1, 1]) {
+        box(head, legs, side * 0.34, 2, -0.24, 0.19, 0.52, 0.18);
+        box(head, live, side * 0.21, 2.12, -0.33, 0.13, 0.11, 0.06);
+      }
       const piston = node(head, 0, 1.85, 0);
       disc(piston, rail, 0, -0.42, 0, 0.13, 0.13, 0.86);
       disc(piston, live, 0, -0.89, 0, 0.27, 0.12, 0.18);
@@ -65,6 +71,9 @@ export const tech = [
         for (let j = -1; j <= 1; j++)
           for (const s of [-1, 1]) box(chip, legs, s * 0.51, 0.01, j * 0.25, 0.29, 0.12, 0.09);
         box(chip, live, -0.22, 0.22, -0.2, 0.13, 0.035, 0.13);
+        chip.scale.setScalar(1.35);
+        box(chip, legs, 0, 0.22, 0, 0.57, 0.07, 0.54);
+        for (let k = 0; k < 3; k++) box(chip, board, -0.15 + k * 0.15, 0.27, 0, 0.065, 0.04, 0.35);
         return chip;
       });
       return { g, beam, head, piston, chips };
@@ -81,7 +90,10 @@ export const tech = [
       beam.position.z = prev[1] + (dest[1] - prev[1]) * f;
       piston.position.y = 1.85 - 0.75 * Math.sin(Math.PI * phase(u, 0.5, 0.98));
       chips.forEach((chip, j) => {
-        chip.visible = j < i || (j === i && u >= 0.73);
+        chip.visible = j <= i;
+        if (j === i && u < 0.73)
+          chip.position.set(head.position.x, Math.max(0.18, piston.position.y - 1.06), beam.position.z);
+        else chip.position.set(pads[j][0], 0.18, pads[j][1]);
       });
       if (u >= 0.73 && t < 0.88) strike('seat' + i, dest[0], dest[1], 1.32);
     }
@@ -112,11 +124,43 @@ export const tech = [
       box(pen, dark, 0, 1.24, 0, 0.59, 0.53, 0.6);
       disc(pen, amber, 0, 0.78, 0, 0.16, 0.17, 0.74);
       disc(pen, light, 0, 0.29, 0, 0.15, 0.009, 0.26);
-      return { g, carriage, pen, strokes: many(5, () => box(g, light, 0, 0.13, 0, 0.12, 0.065, 1)) };
+      const cartridge = plate(
+        pen,
+        dark,
+        [
+          [-0.28, 0],
+          [-0.36, 0.46],
+          [-0.17, 0.76],
+          [0.21, 0.76],
+          [0.35, 0.45],
+          [0.27, 0]
+        ],
+        0.46
+      );
+      cartridge.position.set(0, 1.37, -0.23);
+      for (let j = 0; j < 3; j++)
+        box(pen, j === 1 ? light : amber, -0.18 + j * 0.18, 1.84, -0.27, 0.085, 0.23, 0.06);
+      const solder = many(5, (i) => {
+        const n = node(g, star[i][0], 0.19, star[i][1]);
+        disc(n, amber, 0, 0, 0, 0.22, 0.32, 0.11, 6);
+        disc(n, light, 0, 0.08, 0, 0.09, 0.15, 0.09, 6);
+        return n;
+      });
+      return {
+        g,
+        carriage,
+        pen,
+        solder,
+        strokes: many(5, () => box(g, light, 0, 0.13, 0, 0.12, 0.065, 1))
+      };
     },
-    update({ g, carriage, pen, strokes }, t, reach, strike) {
+    update({ g, carriage, pen, solder, strokes }, t, reach, strike) {
       reveal(g, t, 0.88);
       const p = phase(t, 0.08, 0.85) * 5;
+      solder.forEach((bead, i) => {
+        bead.visible = p >= i;
+        bead.scale.setScalar(1 + 0.35 * Math.max(0, 1 - (p - i) * 6));
+      });
       for (let i = 0; i < 5; i++) {
         const from = star[i],
           to = star[(i + 1) % 5],
@@ -145,26 +189,53 @@ export const tech = [
     range: 21,
     radius: 2,
     duration: 1.95,
-    hint: 'Project a striped code down the lane. The reader trips a crosswise burst only when it crosses a wide bar.',
+    hint: 'Project a striped code down the lane. The reader trips a crosswise burst at each wide bar and verifies the final checksum at the aim point.',
     build(group) {
       const g = node(group),
         amber = orange(),
         carbon = pcb(),
         led = cyan(),
         laser = neon('#ff5f54');
-      const bars = many(13, (i) => box(g, i % 4 === 1 ? amber : led, 0, 0.07, 0, 3.35, 0.08, 1));
+      const bars = many(13, (i) => box(g, i % 4 === 1 ? amber : carbon, 0, 0.07, 0, 3.35, 0.08, 1));
       const scanner = node(g);
       for (const x of [-1.94, 1.94]) {
         box(scanner, carbon, x, 0.65, 0, 0.55, 1.3, 0.85);
         box(scanner, amber, x, 1.25, 0, 0.59, 0.15, 0.9);
       }
-      box(scanner, laser, 0, 0.77, 0, 3.73, 0.09, 0.13);
-      return { g, bars, scanner };
+      for (const side of [-1, 1]) {
+        const head = plate(
+          scanner,
+          carbon,
+          [
+            [-0.05, 0.22],
+            [-0.47, 0.38],
+            [-0.64, 1.25],
+            [-0.31, 1.51],
+            [0.15, 1.01]
+          ],
+          0.42
+        );
+        head.scale.x = side;
+        head.position.set(side * 1.94, 0.05, -0.23);
+        box(scanner, led, side * 1.93, 0.82, -0.42, 0.23, 0.38, 0.11);
+      }
+      box(scanner, laser, 0, 0.79, 0, 3.73, 0.14, 0.13);
+      const terminator = node(g);
+      box(terminator, carbon, 0, 0.12, 0, 3.5, 0.13, 0.47);
+      const check = node(terminator);
+      for (const side of [-1, 1]) {
+        rod(check, led, [side * 0.94, 0.23, -0.11], [side * 1.19, 0.23, 0.14], 0.07);
+        rod(check, led, [side * 1.19, 0.23, 0.14], [side * 1.58, 0.23, -0.27], 0.07);
+      }
+      return { g, bars, scanner, terminator, check };
     },
-    update({ g, bars, scanner }, t, reach, strike) {
+    update({ g, bars, scanner, terminator, check }, t, reach, strike) {
       reveal(g, t, 0.88);
       const p = phase(t, 0.12, 0.82);
       scanner.position.z = reach * p;
+      terminator.position.z = reach;
+      check.visible = p > 0.96;
+      if (p >= 0.99 && t < 0.88) for (const x of [-1.18, 0, 1.18]) strike('checksum', x, reach, 1.18);
       bars.forEach((bar, i) => {
         const at = (i + 1) / 14;
         bar.position.z = at * reach;
@@ -214,6 +285,9 @@ export const tech = [
       sheet.castShadow = sheet.receiveShadow = true;
       g.add(sheet);
       for (let i = 0; i < 12; i++) box(g, base, -2.26 + i * 0.39, 0.46, -1.59, 0.15, 0.055, 0.15);
+      for (const side of [-1, 1])
+        for (let j = 0; j < 8; j++)
+          box(g, j % 3 ? base : guide, side * 2.37, 0.47, -1.28 + j * 0.36, 0.11, 0.042, 0.16);
       const chads = [];
       const combs = many(2, (i) => {
         const n = node(g);
@@ -241,7 +315,7 @@ export const tech = [
       combs.forEach((n, i) => {
         const start = 0.16 + i * 0.32,
           u = phase(t, start, start + 0.27);
-        n.position.y = 1.58 * (1 - Math.sin(Math.PI * u) ** 4);
+        n.position.y = 0.79 * (1 - Math.sin(Math.PI * u) ** 4);
         if (u > 0.42 && u < 0.62)
           for (const x of punchX[i]) strike('perforate' + i, x, n.position.z, 0.77);
         const fly = ease(phase(t, start + 0.135, start + 0.39));
@@ -319,15 +393,29 @@ export const tech = [
         arrow.position.y = 0.73;
         for (const x of [-0.27, 0, 0.27]) box(n, tint, x, 0.76, -0.17, 0.085, 0.1, 0.44);
         for (const x of [-0.43, 0.43]) box(n, tint, x, 0.59, -0.29, 0.15, 0.17, 0.49);
+        n.scale.setScalar(1.25);
         return n;
       });
-      return { g, tracks, junction, packets, fins };
+      const receivers = many(2, (i) => {
+        const f = node(g);
+        for (const side of [-1, 1]) {
+          box(f, dark, side * 0.45, 0.46, 0, 0.25, 0.58, 0.97);
+          box(f, i ? live : gold, side * 0.45, 0.78, 0, 0.21, 0.075, 0.66);
+        }
+        box(f, dark, 0, 0.19, 0, 1.13, 0.25, 1.16);
+        return f;
+      });
+      return { g, tracks, junction, packets, fins, receivers };
     },
-    update({ g, tracks, junction, packets, fins }, t, reach, strike) {
+    update({ g, tracks, junction, packets, fins, receivers }, t, reach, strike) {
       reveal(g, t, 0.88);
-      const fork = reach * 0.48,
-        spread = Math.min(4.1, reach * 0.31);
+      const fork = reach * 0.4,
+        spread = Math.min(4.8, reach * 0.64);
       junction.position.z = fork;
+      receivers.forEach((rx, i) => {
+        rx.position.set((i ? 1 : -1) * spread, 0, reach);
+        rx.rotation.y = Math.atan2((i ? 1 : -1) * spread, reach - fork);
+      });
       fins.forEach((fin, i) => {
         const release = ease(phase(t, 0.35, 0.49));
         fin.rotation.z = (i ? 1 : -1) * (0.29 - 0.92 * release);
@@ -343,7 +431,7 @@ export const tech = [
         const p = i ? phase(t, 0.43, 0.84) : phase(t, 0.06, 0.42),
           packet = packets[i];
         packet.visible = i ? t >= 0.43 : t <= 0.43;
-        packet.position.set(dx * p, 0, from + dz * p);
+        packet.position.set(dx * p, i ? 0.78 * Math.sin(p * Math.PI) : 0, from + dz * p);
         packet.rotation.y = track.rotation.y;
         if (packet.visible && p > 0 && p < 1) strike('packet' + i, dx * p, from + dz * p, 1.15);
       }

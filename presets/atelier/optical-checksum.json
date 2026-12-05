@@ -5,7 +5,7 @@
   "id": "optical-checksum",
   "kind": "ability",
   "label": "Optical Checksum",
-  "hint": "Project a striped code down the lane. The reader trips a crosswise burst only when it crosses a wide bar.",
+  "hint": "Project a striped code down the lane. The reader trips a crosswise burst at each wide bar and verifies the final checksum at the aim point.",
   "element": "tech",
   "accent": "#ff8976",
   "cast": "line",

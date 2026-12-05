@@ -21,7 +21,7 @@ const { PackAdapter } = await import('../packs/sandbox/src/combat/ucsm/PackAdapt
 
 function gui() {
   const controller = { name() { return this; }, onChange() { return this; }, listen() { return this; } };
-  return { addFolder() { return gui(); }, add() { return controller; }, addColor() { return controller; }, close() {}, destroy() {} };
+  return { addFolder() { return gui(); }, add() { return controller; }, addColor() { return controller; }, close() {}, onOpenClose() {}, destroy() {} };
 }
 function appStub() {
   const app = Object.create(App.prototype);
@@ -200,4 +200,34 @@ test('live expansion presets use native bridge settings and reset to registered 
     assert.deepEqual((await bridge.preset(candidate.uid)).settings, candidate.config.settings);
     live.dispose(); app.abilities.dispose();
   } finally { globalThis.window = priorWindow; globalThis.location = priorLocation; }
+});
+
+test('production registry round-trips all Atelier casts through the player, wizard and framework', async () => {
+  const { atelierRoster } = await import('../packs/sandbox/src/atelier/roster.js');
+  const { presetForUid } = await import('../packs/sandbox/src/framework/SandboxFramework.js');
+  const { compile } = await import('../packs/sandbox/src/framework/compiler.js');
+  const { Duel, castableRoster } = await import('../packs/sandbox/src/combat/duel/Duel.js');
+  const app = appStub();
+  const handle = installProductionExpansion(app);
+  const wizard = Object.assign(Object.create(Duel.prototype), { app, cpu: new AbilityManager({scene:app.scene}) });
+  try {
+    const eligible = new Set(castableRoster().allowed);
+    for (const c of atelierRoster()) {
+      assert.ok(eligible.has(c.uid), c.uid);
+      await app.select(c.uid, { prepare: false });
+      assert.equal(await app.arm(c.uid), true, c.uid);
+      assert.equal(app.uidOf(app.element), c.uid);
+      assert.equal(app.describe(c.uid).label, c.config.meta.label);
+      const preset = presetForUid(app, c.uid);
+      assert.equal(compile(preset).def.element, c.config.meta.element);
+      const entry = await wizard._entryFor(c.uid);
+      assert.equal(entry.nativeId, c.ID);
+      assert.equal(entry.shape, c.config.meta.cast);
+      assert.ok(wizard.cpu.pools.has(c.ID));
+    }
+  } finally {
+    handle.dispose();
+    wizard.cpu.dispose();
+    app.abilities.dispose();
+  }
 });

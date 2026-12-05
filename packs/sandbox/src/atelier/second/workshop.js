@@ -59,6 +59,58 @@ export function palette(finish, base, trim, light, metal=.32) {
       shader.fragmentShader = 'varying vec3 atelierP; uniform vec3 atelierTrim;\n'+shader.fragmentShader
         .replace('#include <color_fragment>', '#include <color_fragment>\n{\n'+finishes[finish]+'\n}');
     };
+    if (finish === 'crystal') {
+      // Three differently oriented internal planes alternately catch the view.
+      // This keeps a cut face colored in its center with a luminous fractured
+      // edge instead of flattening into the white bloom of the surrounding hit.
+      const finishShader = material.onBeforeCompile;
+      material.roughness = .22;
+      material.metalness = .28;
+      material.emissiveIntensity = [.12,.15,.21][i];
+      material.onBeforeCompile = shader => {
+        finishShader(shader);
+        shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+          vec3 faceN=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
+          vec3 sight=normalize(vViewPosition);
+          float grazing=pow(1.-abs(dot(faceN,sight)),2.1);
+          float strata=dot(atelierP,vec3(4.2,-2.8,3.1))+.30*dot(faceN,vec3(1.,2.,3.));
+          float seam=abs(fract(strata)-.5);
+          float sparkle=1.-smoothstep(.018,.046+fwidth(strata)*.35,seam);
+          float bend=.5+.5*sin(strata*3.14+dot(sight,faceN)*4.);
+          vec3 trappedLight=mix(vec3(.13,.83,.97),atelierTrim,.38+.54*bend);
+          outgoingLight=mix(outgoingLight*.70,outgoingLight*vec3(.84,.91,1.13),bend);
+          outgoingLight+=trappedLight*(.14+.64*grazing+.48*sparkle)*(.48+.52*bend);
+          #include <opaque_fragment>
+        `);
+      };
+    }
+    if (finish === 'poison' || finish === 'nature') {
+      const baseShader=material.onBeforeCompile;
+      const varnish=finish==='poison';
+      if(varnish){material.metalness=.14;material.roughness=.18;material.emissiveIntensity=[.12,.19,.31][i];}
+      material.onBeforeCompile=shader=>{
+        baseShader(shader);
+        const finishCode=varnish ? `
+          vec3 n=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
+          vec3 eye=normalize(vViewPosition);
+          float rim=pow(1.-abs(dot(n,eye)),2.1);
+          float coating=.5+.5*cos(13.*atelierP.y+1.5*sin(6.*atelierP.x-atelierP.z));
+          float fleck=pow(smoothstep(.54,.95,coating),4.);
+          outgoingLight*=.74+.23*coating;
+          outgoingLight+=mix(vec3(.20,.56,.045),atelierTrim,.77)*rim*(.27+.66*coating);
+          outgoingLight+=vec3(.39,.49,.20)*fleck*pow(max(n.y,.0),3.);
+        ` : `
+          vec3 n=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
+          float leafEdge=pow(1.-abs(dot(n,normalize(vViewPosition))),2.4);
+          float midrib=1.-smoothstep(.015,.046,abs(atelierP.x));
+          float veins=1.-smoothstep(.018,.065,abs(fract(atelierP.y*3.3-2.7*abs(atelierP.x))-.5));
+          float fibers=.5+.5*sin(26.*atelierP.x+2.*sin(4.*atelierP.y));
+          outgoingLight*=.76+.20*fibers;
+          outgoingLight+=atelierTrim*(.15*veins+.11*midrib+.24*leafEdge);
+        `;
+        shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','{\n'+finishCode+'\n}\n#include <opaque_fragment>');
+      };
+    }
     material.customProgramCacheKey = () => 'atelier-second-'+finish;
     return material;
   });
@@ -121,5 +173,18 @@ export function blades(parent,m,n,outline,depth=.12) {
   });
 }
 export function spell(id,label,element,hint,accent,cast,range,radius,duration,build,update) {
-  return {id,label,element,hint,accent,cast,range,radius,duration,build,update};
+  return {
+    id,label,element,hint,accent,cast,range,radius,duration,
+    contactScale: ({'bramble-shuttle':.43,'samara-return':.54,'lantern-husks':.65,'slug-script':.50,
+      'pedal-reeds':.69,'bent-note':.65,'tourmaline-suture':.68,'beryl-escapement':.56})[id] ?? 1,
+    build(root) {
+      const rig=build(root),clocks=[];
+      root.traverse(node=>{if(node.userData.atelierTime)clocks.push(node.userData.atelierTime);});
+      return {rig,clocks};
+    },
+    update({rig,clocks},t,length,strike) {
+      for(const clock of clocks)clock.value=t*duration;
+      update(rig,t,length,strike);
+    }
+  };
 }

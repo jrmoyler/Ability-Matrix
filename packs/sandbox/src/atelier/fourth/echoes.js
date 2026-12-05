@@ -46,10 +46,11 @@ export class Echoes {
     const count=12;
     this.dots=new InstancedBufferAttribute(new Float32Array(count*4),4);
     this.turn=new InstancedBufferAttribute(new Float32Array(count),1);geo.setAttribute('aStamp',this.dots);geo.setAttribute('aTurn',this.turn);geo.instanceCount=count;
-    this.size=spell.element==='illusion'?1.38:1.26;
+    this.size=(spell.element==='illusion'?1.38:1.26)*(spell.contactScale??1);
+    this.strength=spell.contactScale??1;
     const [ink,tint,hot]=spec.colors.map(c=>new Color(c));
     const mat=new ShaderMaterial({transparent:true,depthWrite:false,side:DoubleSide,
-      uniforms:{uClock:this.clock,uAnchor:{value:this.anchor},uInk:{value:ink},uTint:{value:tint},uHot:{value:hot},uSides:{value:[3,7,5,8,4][index]}},
+      uniforms:{uStrength:{value:this.strength},uClock:this.clock,uAnchor:{value:this.anchor},uInk:{value:ink},uTint:{value:tint},uHot:{value:hot},uSides:{value:[3,7,5,8,4][index]}},
       vertexShader:`attribute vec4 aStamp;attribute float aTurn;uniform float uClock,uSides;uniform vec3 uAnchor;
         varying vec2 vPoint;varying float vLife,vShape;
         void main(){float age=uClock-aStamp.w,u=clamp(age/.74,0.,1.),live=step(0.,age)*(1.-step(.74,age));
@@ -62,11 +63,11 @@ export class Echoes {
         vPoint=p;vLife=u;vShape=uSides;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(wp,1.);
       }`,
-      fragmentShader:`uniform vec3 uInk,uTint,uHot;varying vec2 vPoint;varying float vLife,vShape;
+      fragmentShader:`uniform vec3 uInk,uTint,uHot;uniform float uStrength;varying vec2 vPoint;varying float vLife,vShape;
         void main(){float r=length(vPoint),a=atan(vPoint.y,vPoint.x),u=vLife,body=0.,highlight=0.;
         ${spec.field}
         float fade=smoothstep(0.,.10,u)*(1.-smoothstep(.53,1.,u));
-        float alpha=clamp(body+highlight,0.,.81)*(1.-smoothstep(.80,1.,r))*fade;
+        float alpha=clamp(body+highlight,0.,.81)*(1.-smoothstep(.80,1.,r))*fade*uStrength;
         if(alpha<.016)discard;
         vec3 c=mix(uInk,uTint,clamp(body,0.,1.));gl_FragColor=vec4(mix(c,uHot*1.28,clamp(highlight,0.,1.)),alpha);
         #include <tonemapping_fragment>

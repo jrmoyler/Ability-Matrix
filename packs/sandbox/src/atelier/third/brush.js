@@ -7,8 +7,11 @@ import {
 
 import {doorLeaf, lunarPlate, lunaWing, sailPanel} from './forms.js';
 
+import {opticalMaterial, opticalShapes} from './optics.js';
+
 const geometry = new Map();
 const make = {
+  ...opticalShapes,
   crust0: () => lunarPlate(0), crust1: () => lunarPlate(1),
   crust2: () => lunarPlate(2), crust3: () => lunarPlate(3),
   panel: sailPanel,
@@ -100,8 +103,16 @@ class Brush {
     this.material = createMaterial(element);
     this.element = element;
     this.mistMaterial = null;
+    this.poseMatrix=new Matrix4();
+    this.posedMatrix=new Matrix4();
+    this.hasPose=false;
+  }
+  pose(x,z,yaw) {
+    this.poseMatrix.makeRotationY(yaw).setPosition(x,0,z);
+    this.hasPose=true;
   }
   start(t) {
+    this.hasPose=false;
     this.material.uniforms.t.value = t;
     this.material.uniforms.alpha.value = phase(t+.012,0,.075)*(1-phase(t,.82,1));
     if(this.mistMaterial) this.mistMaterial.uniforms=this.material.uniforms;
@@ -112,6 +123,7 @@ class Brush {
     if (!batch) {
       if (!geometry.has(shape)) geometry.set(shape, make[shape]());
       let material = this.material;
+      if(opticalShapes[shape]) material=opticalMaterial(shape,this.material.uniforms);
       if(shape==='veil') {
         this.mistMaterial ??= createMaterial(this.element,true);
         this.mistMaterial.uniforms=this.material.uniforms;
@@ -131,7 +143,7 @@ class Brush {
     const batch=this.batch(shape);
     if(batch.count>=96) return;
     const i=batch.count++;
-    batch.setMatrixAt(i,m);
+    batch.setMatrixAt(i,this.hasPose ? this.posedMatrix.multiplyMatrices(this.poseMatrix,m) : m);
     batch.setColorAt(i, ink(this.tints[color] || this.tints[0]));
   }
   put(shape,x,y,z,sx,sy,sz,c=0,rx=0,ry=0,rz=0) {
@@ -148,6 +160,14 @@ class Brush {
     rot.setFromUnitVectors(up,spatial.multiplyScalar(1/len));
     matrix.compose(spatial.set((x+X)/2,(y+Y)/2,(z+Z)/2),rot,scale.set(width,len,width));
     this.write('bar',matrix,c);
+  }
+  segment(shape,x,y,z,X,Y,Z,width,depth,c=0) {
+    spatial.set(X-x,Y-y,Z-z);
+    const len=spatial.length();
+    if(len<.001)return;
+    rot.setFromUnitVectors(up,spatial.multiplyScalar(1/len));
+    matrix.compose(spatial.set((x+X)/2,(y+Y)/2,(z+Z)/2),rot,scale.set(width*2,len,depth*2));
+    this.write(shape,matrix,c);
   }
   ring(x,y,z,r,c=1,tilt=Math.PI/2,roll=0) {
     this.put('hoop',x,y,z,r,r,r,c,tilt,roll);

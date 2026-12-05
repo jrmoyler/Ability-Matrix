@@ -7,7 +7,7 @@
   "label": "Snowshoe Stride",
   "hint": "Giant woven snowshoes stamp alternating sides of the lane.",
   "element": "frost",
-  "accent": "#86d3ec",
+  "accent": "#4c9bc5",
   "cast": "line",
   "key": "",
   "castAnim": "cast3",
@@ -23,7 +23,7 @@
     "cooldown": 3.7,
     "lifetime": 2.7,
     "castAnim": "cast3",
-    "lightColor": "#86d3ec",
+    "lightColor": "#4c9bc5",
     "lightIntensity": 1.8,
     "lightRadius": 5
   }

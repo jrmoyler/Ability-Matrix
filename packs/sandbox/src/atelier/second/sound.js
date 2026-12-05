@@ -1,3 +1,4 @@
+import {field,drawField,stream} from './fields.js';
 import {at,cos,gem,group,loop,orb,palette,phase,pi,plaque,revolve,series,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
 
 const brass=()=>palette('sound','#68492f','#dcb967','#fffbc3',.75);
@@ -21,19 +22,27 @@ export const sound=[
         const p=group(stand);wire(p,m[0],[[0,0,0],[s*.38,.28,0],[s*.84,.03,0]],.075);
         orb(p,m[1],s*.86,.04,0,.26,.19,.21);return p;
       });
-      return {stand,strings,hammers};
+      const notes=series(4,i=>{
+        const vibration=group(stand);
+        stream(vibration,u=>[(u-.5)*(5.25-i*.52),.37+.45*sin(4*pi*u)**2,-1.20+i*.80],.19,'#ffd680',2.3);
+        return vibration;
+      });
+      return {stand,strings,hammers,notes,waves:series(4,()=>field(root,'pluck','#ffda7e'))};
     },
-    ({stand,strings,hammers},t,L,strike)=>{
-      show(stand,window(t,0,1));
+    ({stand,strings,hammers,notes,waves},t,L,strike)=>{
+      show(stand,window(t,0,1));stand.rotation.x=-.20;
       strings.forEach((w,i)=>{
         const due=.19+i*.16,v=phase(t,due,due+.17);
-        w.position.y=.21*sin(v*TAU*3)*(1-v);const z=-1.2+i*.8;
+        const wave=phase(t,due-.015,due+.30),zLine=-1.2+i*.8;
+        drawField(waves[i],0,zLine,2.8-i*.27,1.46,t,.94*sin(pi*wave),wave*1.26,.58+zLine*.18);
+        waves[i].mesh.rotation.z=i%2===0?0:pi;
+        show(notes[i],window(t,due-.025,due+.24));w.position.y=.21*sin(v*TAU*3)*(1-v);const z=-1.2+i*.8;
         if(t>=due&&t<due+.06)for(let k=-2;k<=2;k++)strike('note'+i,k*(2.7-i*.3)/2,z,.77);
       });
       hammers.forEach((h,j)=>{
         const i=t<.42+j*.1?j:j+2,due=.19+i*.16,s=j*2-1;
         const lift=Math.min(1,Math.abs(t-due)*7);
-        at(h,s*(2.55-.23*i),.36+lift*.78,-1.2+i*.8);h.rotation.z=-s*(.15+lift*.62);
+        at(h,s*(2.63-.23*i),.48+lift*1.38,-1.2+i*.8);h.scale.setScalar(1.28);h.rotation.z=-s*(.18+lift*.92);
       });
     }
   ),
@@ -43,14 +52,28 @@ export const sound=[
       const bell=revolve(horn,m[1],[[.10,-.6],[.14,-.12],[.26,.19],[.54,.44],[.79,.51],[.78,.57],[.55,.51],[.23,.27],[.1,-.3]],20);bell.rotation.x=pi/2;
       wire(horn,m[0],[[0,0,-.58],[.24,-.32,-.95],[.49,-.08,-1.15],[.13,.32,-1.02],[-.18,.36,-.8]],.12);
       for(let i=0;i<3;i++){const c=loop(voice,m[i===1?2:1],.78-i*.13,.063,pi*.13,pi*1.87);c.rotation.x=pi/2; c.position.z=-i*.28;}
-      return {horn,voice};
+      for(const s of [-1,1])stream(voice,u=>{
+        const a=u*TAU*1.25+s*.45,r=.28+.58*u;
+        return [r*cos(a),r*sin(a),.35-u*1.88];
+      },.22,'#ffe28c',1.8);
+      const trail=series(6,i=>{
+        const wave=group(root);
+        for(const side of [-1,1])stream(wave,u=>[side*(.30+.55*u),.74+.28*sin(u*pi),-.10-1.15*u],.21,'#ffcc78',2.2);
+        return wave;
+      });
+      return {horn,voice,trail};
     },
-    ({horn,voice},t,L,strike)=>{
+    ({horn,voice,trail},t,L,strike)=>{
       const u=phase(t,.18,.84),x=3.08*sin(pi*u)**2,z=L*u;
-      at(horn,0,.92,.9);horn.rotation.y=.28;show(horn,window(t,0,.58));
+      at(horn,-.76,1.09,1.15);horn.rotation.y=.59;show(horn,window(t,0,.58));
       at(voice,x,.87+.32*sin(u*TAU),z);
       voice.rotation.y=Math.atan2(3.08*pi*sin(2*pi*u),L);voice.rotation.z=.9*u;
       show(voice,(.65+.55*sin(pi*u))*window(t,.13,1));
+      trail.forEach((w,i)=>{
+        const d=(i+1)/7,arrival=.18+d*.66;
+        at(w,3.08*sin(pi*d)**2,0,L*d);w.rotation.y=Math.atan2(3.08*pi*sin(2*pi*d),L);
+        show(w,window(t,arrival-.035,arrival+.27));
+      });
       if(t>.18&&t<.87)strike('bend',x,z,1.3);
     }
   ),
@@ -75,13 +98,20 @@ export const sound=[
         for(let j=0;j<3;j++){
           const w=at(loop(lip,m[j===2?1:2],.20,.030,pi*.10,pi*1.8), (j-1)*.56,1.05+j*.59+i*.12,0);
           w.rotation.y=j*.65;
+          const note=group(lip,(j-1)*.56,1.11+j*.59+i*.12,0);
+          stream(note,u=>[.18*sin(TAU*u),.78*u,.19*cos(TAU*u)],.16,'#e9ff9f',2.4);
         }
-        return {bank,lip};
+        const keys=series(5,j=>{
+          const key=at(plaque(bank,m[j%2?0:2],[[-.095,-.27],[.095,-.27],[.095,.37],[-.095,.37]],.07),(j-2)*.23,.38,-.48);
+          key.rotation.x=pi/2;return key;
+        });
+        return {bank,lip,keys};
       });
     },
-    (r,t,L,strike)=>r.forEach(({bank,lip},i)=>{
+    (r,t,L,strike)=>r.forEach(({bank,lip,keys},i)=>{
       const order=[0,2,1,4,3],due=.15+order[i]*.145,v=phase(t,due,due+.22),x=(i%2?1:-1)*.65,z=(i+1)*L/5;
       at(bank,x,0,z);show(bank,window(t,Math.max(0,due-.13),due+.29)); bank.scale.y*=.25+.75*smooth(phase(t,due-.105,due));
+      keys.forEach((key,j)=>{key.rotation.x=pi/2+.30*sin(pi*phase(t,due+j*.01,due+.13+j*.01));});
       lip.scale.set(1+.18*v,1,1+.45*v);lip.position.y=.06+.56*v;
       if(t>=due&&t<due+.13)strike('stop'+i,x,z,1.55);
     })
@@ -101,10 +131,19 @@ export const sound=[
         const s=group(p);s.rotation.y=a;wire(s,m[1],[[.82,.33,0],[.91,.45,0],[1.16,1.18,0]],.046);
         return at(orb(s,m[2],0,0,0,.105),1.17,1.25,0);
       });
-      return {p,head,rods,mallet,roll:series(2,()=>loop(root,m[2],1,.073))};
+      const skins=series(4,i=>{
+        const membrane=group(head);
+        stream(membrane,u=>{const a=TAU*u,r=.14+.205*i;return [r*cos(a),.075+.035*sin(3*a),r*sin(a)];},.11,'#ffebb5',2.5);
+        return membrane;
+      });
+      return {p,head,rods,mallet,skins,drumTone:field(root,'clap','#ffd582'),roll:series(2,()=>loop(root,m[2],1,.073))};
     },
-    ({p,head,rods,mallet,roll},t,L,strike)=>{
+    ({p,head,rods,mallet,roll,skins,drumTone},t,L,strike)=>{
+      const soundTime=t<.49?phase(t,.24,.48):t<.67?phase(t,.49,.67):phase(t,.67,.94);
+      drawField(drumTone,0,0,3.72,3.72,t,sin(pi*soundTime)*.75,.16+.74*soundTime);
       show(p,window(t,0,.96));const pulse=phase(t,.25,.44);
+      p.rotation.x=-.21;
+      skins.forEach((o,i)=>{const f=phase(t,.24+.025*i,.45+.02*i);o.position.y=.60*sin(pi*f)*(1-f);});
       mallet.rotation.x=-.33+.75*sin(pi*phase(t,.10,.39)); show(mallet,window(t,.015,.52));head.scale.setScalar(1+.07*sin(pulse*pi*3));p.scale.y*=1-.18*sin(pulse*pi*2)*(1-pulse);
       rods.forEach((o,i)=>o.position.y=1.25+.16*sin((t*8+i*.37)*pi));
       if(t>.25&&t<.31)strike('skin',0,0,1.45);
@@ -133,16 +172,19 @@ export const sound=[
       const echoes=series(2,i=>{
         const echo=group(root);
         for(const side of [-1,1]){
+          stream(echo,u=>[side*2.55*u,.22+.50*sin(3*pi*u)**2,.64-.47*u],.48,'#b3ffde',3.7);
           wire(echo,m[i?1:2],[[0,.28,.20],[side*.56,.63,.43],[side*.96,.31,.53],[side*1.32,.71,.43],[side*1.77,.42,.18]],.055);
         }
         return echo;
       });
-      return {pair,echoes};
+      return {pair,echoes,cut:field(root,'clap','#b8e5e2')};
     },
-    ({pair,echoes},t,L,strike)=>{
+    ({pair,echoes,cut},t,L,strike)=>{
+      const c=t<.59?phase(t,.26,.52):phase(t,.71,.99);
+      drawField(cut,0,.16,3.88,2.8,t,sin(pi*c)*.89,.18+.72*c);
       echoes.forEach((e,j)=>{
         const due=j?.76:.31,v=phase(t,due,due+.17);
-        at(e,0,.48+v*.48,1.5);show(e,window(t,due-.035,due+.20)*(.35+v));
+        at(e,0,.63+v*.50,.76+v*1.12);show(e,window(t,due-.05,due+.24)*(.52+v));
       });
       pair.forEach((p,i)=>{
       const sign=i*2-1,close=smooth(phase(t,.2,.34))-smooth(phase(t,.4,.66))+smooth(phase(t,.69,.78));

@@ -36,33 +36,66 @@ export const motion = [
         shell = enamel(),
         tip = ember(),
         tape = chalk();
-      box(mast, shell, 0, 2.5, 0, 0.17, 5, 0.17);
-      for (let i = 0; i < 7; i++) box(mast, i % 2 ? tip : tape, 0, 0.52 + i * 0.62, 0, 0.2, 0.27, 0.2);
+      const ribs=many(12,k=>box(mast,k%4===1?tip:k%4===2?tape:shell,0,0,0,.21,1,.21));
       const shoe = node(mast, 0, 5, 0);
-      box(shoe, shell, 0, 0, 0.22, 0.85, 0.49, 1.4);
-      box(shoe, tip, 0, -0.28, 0.25, 0.91, 0.13, 1.55);
-      for (const x of [-0.29, 0.29])
-        for (const z of [-0.18, 0.71]) disc(shoe, tape, x, -0.4, z, 0.09, 0.035, 0.14, 7);
+      shoe.rotation.y = 0.67;
+      const boot = plate(
+        shoe,
+        shell,
+        [
+          [-0.94, -0.22],
+          [-0.88, 0.4],
+          [-0.48, 0.61],
+          [-0.24, 0.26],
+          [0.24, 0.02],
+          [0.73, 0.055],
+          [0.96, -0.11],
+          [0.84, -0.25]
+        ],
+        0.5
+      );
+      boot.position.z = -0.25;
+      box(shoe, tip, -0.02, -0.27, 0, 1.89, 0.13, 0.64);
+      for (let k = 0; k < 3; k++)
+        rod(
+          shoe,
+          tape,
+          [-0.41 + k * 0.17, 0.37 - k * 0.095, -0.29],
+          [-0.27 + k * 0.17, 0.29 - k * 0.095, -0.29],
+          0.048
+        );
+      for (const x of [-0.65, -0.1, 0.55])
+        for (const z of [-0.21, 0.21]) disc(shoe, tape, x, -0.42, z, 0.08, 0.025, 0.18, 7);
       const socket = disc(g, shell, 0, 0.12, 0, 0.44, 0.59, 0.25, 8),
         target = floorHoop(g, tip, 2.4);
-      return { g, mast, socket, target };
+      return {g,mast,socket,target,ribs};
     },
-    update({ g, mast, socket, target }, t, reach, strike) {
+    update({g,mast,socket,target,ribs}, t, reach, strike) {
       const span = Math.min(reach * 0.58, 5),
-        pivot = reach - span,
+        sweep = 0.77,
+        pivot = reach - span * Math.cos(sweep),
+        lateral = -span * Math.sin(sweep),
         p = phase(t, 0.16, 0.73);
       reveal(g, t, 0.86);
-      mast.position.set(0, 0.42, pivot);
-      socket.position.z = pivot;
+      mast.position.set(lateral, 0.42, pivot);
+      socket.position.set(lateral, 0.12, pivot);
       target.position.z = reach;
       mast.scale.y = span / 5;
-      mast.rotation.x = -1.48 + 3.05 * ease(p);
+      mast.rotation.order = 'YXZ';
+      mast.rotation.set(-1.38 + 2.95 * ease(p), sweep, 0);
+      const flex=1.24*Math.sin(Math.PI*phase(t,.07,.64))*(1-ease(phase(t,.49,.67)));
+      ribs.forEach((rib,k)=>{
+        const a=k/12,b=(k+1)/12,x=flex*Math.sin(a*Math.PI),nx=flex*Math.sin(b*Math.PI),dy=5/12;
+        rib.position.set((x+nx)/2,5*(a+b)/2,0);rib.rotation.z=-Math.atan2(nx-x,dy);
+        rib.scale.y=Math.hypot(nx-x,dy)*1.035;
+      });
       target.scale.setScalar(0.77 + 0.23 * p);
       if (p === 1 && t < 0.85) strike('heel', 0, reach, 2.45);
     }
   },
   {
     id: 'banked-slalom',
+    contactScale: 0.65,
     label: 'Banked Slalom',
     element: 'motion',
     accent: '#ff9674',
@@ -77,8 +110,9 @@ export const motion = [
         blue = enamel(),
         white = chalk(),
         edge = ember();
+      const runners=[];
       for (const side of [-1, 1]) {
-        const blade = node(ski, side * 0.34, 0.22, 0);
+        const blade=node(ski,side*.34,.22,0);runners.push(blade);
         plate(
           blade,
           blue,
@@ -96,7 +130,12 @@ export const motion = [
         box(blade, edge, 0, 0.13, 0, 0.085, 0.085, 2.5);
         box(blade, white, 0, 0.29, -0.06, 0.27, 0.24, 0.58);
       }
-      const ribbons = many(34, () => box(g, edge, 0, 0.06, 0, 0.11, 0.07, 1));
+      const ribbons = many(34, () => {
+        const pair = node(g);
+        box(pair, edge, -0.27, 0, 0, 0.095, 0.065, 1);
+        box(pair, white, 0.27, 0, 0, 0.065, 0.05, 1);
+        return pair;
+      });
       const poles = many(3, (i) => {
         const n = node(g),
           side = i % 2 ? -1 : 1;
@@ -114,9 +153,22 @@ export const motion = [
         flag.position.set(side * 0.13, 1.62, 0);
         return n;
       });
-      return { g, ski, ribbons, poles };
+      const spray = many(10, (i) =>
+        plate(
+          g,
+          i % 3 ? blue : edge,
+          [
+            [-0.08, 0],
+            [0.08, 0.01],
+            [0.12, 0.46],
+            [0.02, 0.68]
+          ],
+          0.04
+        )
+      );
+      return {g,ski,ribbons,poles,spray,runners};
     },
-    update({ g, ski, ribbons, poles }, t, reach, strike) {
+    update({g,ski,ribbons,poles,spray,runners}, t, reach, strike) {
       reveal(g, t, 0.86);
       const p = ease(phase(t, 0.07, 0.85)),
         amp = Math.min(2.1, reach * 0.14);
@@ -139,12 +191,28 @@ export const motion = [
       });
       ski.position.set(x(p), 0.24, reach * p);
       ski.rotation.y = Math.atan2(x(p + 0.001) - x(p), 0.001 * reach);
-      ski.rotation.z = 0.46 * Math.sin(TAU * 1.5 * p);
+      const bank=Math.sin(TAU*1.5*p);
+      ski.rotation.z=.54*bank;
+      runners.forEach((runner,i)=>{const side=i?1:-1,inside=Math.max(0,side*bank);
+        runner.position.y=.22+.53*inside;runner.rotation.z=side*.63*inside;runner.rotation.x=-.28*inside;});
+      spray.forEach((chip, j) => {
+        const a = (p * 5 + j * 0.19) % 1,
+          side = Math.sin(TAU * p * 1.5) > 0 ? -1 : 1;
+        chip.visible = p > 0.07 && p < 0.96;
+        chip.position.set(
+          x(p) + side * (0.32 + a * 0.84),
+          0.18 + 1.04 * Math.sin(a * Math.PI),
+          p * reach - 0.67 - a * 0.84
+        );
+        chip.rotation.set(-0.78 + a, 0, side * (-0.54 - a));
+        chip.scale.setScalar(1 - a * 0.74);
+      });
       if (p > 0 && p < 1) strike('edge', x(p), p * reach, 1.25);
     }
   },
   {
     id: 'lemniscate-silk',
+    contactScale: 0.44,
     label: 'Figure Eight Silk',
     element: 'motion',
     accent: '#ffc6a2',
@@ -175,11 +243,26 @@ export const motion = [
       const baton = node(g);
       disc(baton, enamel(), 0, 0, 0, 0.12, 0.18, 1.16, 12);
       for (const y of [-0.57, 0.57]) disc(baton, chalk(), 0, y, 0, 0.19, 0.19, 0.12);
-      return { g, silk, pos, baton, strips };
+      const stitchInk = metal('#b96a57', '#713524');
+      const stitches = many(44, (i) => {
+        const a = (i * TAU) / 44,
+          b = ((i + 0.72) * TAU) / 44;
+        return rod(
+          g,
+          i % 4 === 0 ? chalk() : stitchInk,
+          [3.14 * Math.sin(a), 0.07, 1.8 * Math.sin(2 * a)],
+          [3.14 * Math.sin(b), 0.07, 1.8 * Math.sin(2 * b)],
+          0.052
+        );
+      });
+      return { g, silk, pos, baton, strips, stitches };
     },
-    update({ g, silk, pos, baton, strips }, t, reach, strike) {
+    update({ g, silk, pos, baton, strips, stitches }, t, reach, strike) {
       reveal(g, t, 0.89);
       const p = phase(t, 0.08, 0.86);
+      stitches.forEach((stitch, i) => {
+        stitch.visible = p >= (i + 1) / 44;
+      });
       for (let i = 0; i <= strips; i++) {
         const trail = i / strips,
           q = Math.max(0, p - trail * 0.28),
@@ -211,6 +294,7 @@ export const motion = [
   },
   {
     id: 'relay-handoff',
+    contactScale: 0.69,
     label: 'Relay Handoff',
     element: 'motion',
     accent: '#ffc08d',
@@ -262,7 +346,9 @@ export const motion = [
           return finger;
         });
         rod(hand, ivory, [sign * 0.38, -0.1, 0], [sign * 0.61, 0.18, 0.2], 0.105);
-        return { arm, hand, fingers };
+        const relayMark = node(arm, 0, -0.5, 0);
+        for (const side of [-1, 1]) rod(relayMark, amber, [side * 0.6, 0, -0.4], [0, 0, 0.31], 0.075);
+        return { arm, hand, fingers, relayMark };
       });
       return { g, baton, gates, grips };
     },
@@ -277,12 +363,14 @@ export const motion = [
       gates.forEach((gate, i) => {
         gate.position.z = (reach * (i + 1)) / 3;
       });
-      grips.forEach(({ arm, hand, fingers }, i) => {
+      grips.forEach(({ arm, hand, fingers, relayMark }, i) => {
         const side = i ? -1 : 1,
           at = (i + 1) / 3,
           clutch = Math.exp(-((p - at) ** 2) / 0.004);
         arm.position.set(side * (2.12 + 0.6 * (1 - clutch)), 0.66, at * reach);
         hand.rotation.set(0.18, -side * 0.22, -side * (0.48 + 0.58 * (1 - clutch)));
+        relayMark.visible = p >= at;
+        relayMark.scale.setScalar(1 + 0.38 * clutch);
         fingers.forEach((f, j) => {
           f.rotation.x = clutch * (1.02 - j * 0.09);
         });
@@ -294,6 +382,7 @@ export const motion = [
   },
   {
     id: 'skipjack-trio',
+    contactScale: 0.65,
     label: 'Skipjack Trio',
     element: 'motion',
     accent: '#ffb079',
@@ -307,12 +396,12 @@ export const motion = [
         light = chalk(),
         hot = ember(),
         hull = enamel();
-      const discs = many(3, () => {
+      const discs = many(3, (index) => {
         const n = node(g);
         disc(n, hull, 0, 0, 0, 0.69, 0.46, 0.27, 24);
-        for (let i = 0; i < 3; i++) {
+        for (let i=0;i<3+index;i++){
           const v = node(n);
-          v.rotation.y = (i * TAU) / 3;
+          v.rotation.y=i*TAU/(3+index);
           const wing = plate(
             v,
             hull,
@@ -328,6 +417,7 @@ export const motion = [
           );
           wing.position.y = 0.2;
           wing.rotation.x = Math.PI / 2;
+          wing.scale.set(1.22-index*.24,1.25+index*.21,1);
           rod(v, light, [-0.06, 0.22, 0.23], [0.2, 0.22, 0.71], 0.07);
         }
         const h = hoop(n, hot, 0, 0, 0, 0.66, 0.075);
@@ -336,9 +426,16 @@ export const motion = [
         return n;
       });
       const wakes = many(3, () => many(6, () => box(g, light, 0, 0, 0, 0.095, 0.052, 1)));
-      return { g, discs, wakes };
+      const divots = many(3, () =>
+        many(3, () => {
+          const n = node(g);
+          for (const side of [-1, 1]) rod(n, hot, [0, 0.07, -0.52], [side * 0.42, 0.09, 0.21], 0.058);
+          return n;
+        })
+      );
+      return { g, discs, wakes, divots };
     },
-    update({ g, discs, wakes }, t, reach, strike) {
+    update({ g, discs, wakes, divots }, t, reach, strike) {
       reveal(g, t, 0.9);
       discs.forEach((d, i) => {
         const p = phase(t, 0.03 + 0.055 * i, 0.77 + 0.055 * i),
@@ -347,13 +444,20 @@ export const motion = [
           u = bounce - index,
           x = (i - 1) * 2.45 * p,
           z = reach * p;
-        d.position.set(x, 0.18 + (1.7 - index * 0.38) * Math.sin(Math.PI * u), z);
-        d.rotation.set(0.18 * Math.sin(u * Math.PI), bounce * 4, 0.22 * (i - 1));
+        const heightScale=[.65,1.15,1.48][i];
+        d.position.set(x,.18+heightScale*(1.7-index*.38)*Math.sin(Math.PI*u),z);
+        d.rotation.set(0.31 * Math.sin(u * Math.PI), bounce * 4, 0.38 * (i - 1));
+        divots[i].forEach((mark, j) => {
+          const q = (j + 1) / 3;
+          mark.visible = p >= q - 0.025;
+          mark.position.set((i - 1) * 2.45 * q, 0, reach * q);
+          mark.rotation.y = (i - 1) * 0.22;
+        });
         wakes[i].forEach((trail, j) => {
           const q = Math.max(0, p - j * 0.014),
             r = Math.max(0, p - (j + 1) * 0.014);
-          const yi = skipHeight(q),
-            yj = skipHeight(r),
+          const yi=.18+(skipHeight(q)-.18)*heightScale,
+            yj=.18+(skipHeight(r)-.18)*heightScale,
             dz = (q - r) * reach,
             dx = (i - 1) * 2.45 * (q - r),
             dy = yi - yj;

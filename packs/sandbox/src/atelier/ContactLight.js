@@ -26,6 +26,7 @@ export class ContactLight {
     const [shape, mark, tint] = profiles[spell.element];
     this.ctx = ctx;
     this.footprint = spell.element === 'crystal' ? 0.78 : 1.16;
+    this.contactScale = spell.contactScale ?? 1;
     this.mark = DecalType[mark];
     this.burstMode = ({ fire: BurstMode.FIRE, water: BurstMode.WATER, frost: BurstMode.FROST,
       earth: BurstMode.EARTH, storm: BurstMode.STORM, crystal: BurstMode.FROST, blood: BurstMode.WATER,
@@ -50,10 +51,10 @@ export class ContactLight {
     this.last = age;
     this.point.set(x, 0.08, z);
     this.ctx.decals?.spawn(this.mark, this.point, {
-      radius: Math.min(3, radius * this.footprint), life: 0.95, intensity: this.reduced ? 0.36 : 0.85,
+      radius: Math.min(3, radius * this.footprint * this.contactScale), life: 0.95, intensity: (this.reduced ? 0.36 : 0.85) * this.contactScale,
       width: 0.08, colorA: this.tint, colorB: this.accent
     });
-    if (!this.reduced) this.air.burst(this.point, 9, { radius: Math.min(1.6, radius * 0.6), speed: 1.9, size: 0.13, life: 0.58 });
+    if (!this.reduced) this.air.burst(this.point, 9 * this.contactScale, { radius: Math.min(1.6, radius * 0.6), speed: 1.9, size: 0.13, life: 0.58 });
     return !this.reduced;
   }
 
@@ -63,8 +64,8 @@ export class ContactLight {
     const power = Math.max(0, settings.global.explosionIntensity);
     if (!power) return;
     this.ctx.bursts?.spawn(this.burstMode, position, {
-      radius: 0.16, endRadius: Math.min(2.4, radius * 1.1), life: 0.42,
-      intensity: 0.75 * power, opacity: 0.42, squash: 0.62,
+      radius: 0.16, endRadius: Math.min(2.4, radius * 1.1 * this.contactScale), life: 0.42,
+      intensity: 0.75 * power * this.contactScale, opacity: 0.42, squash: 0.62,
       colorA: this.tint, colorB: this.accent
     });
   }

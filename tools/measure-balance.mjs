@@ -28,7 +28,8 @@
 // (see docs/framework/balance-data.md). Casts that land no blow headless — a
 // summon that needs steering, a self buff — or that fail to run are DERIVED
 // from the ability's own preset settings and flagged `source: 'derived'`.
-import { createServer } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
+import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
+import { createServer, preview } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -90,19 +91,30 @@ const presetOf = (a) => {
 async function measureAll(list) {
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright').catch(() => createRequire(import.meta.url)('playwright'));
   const port = Number(flags.port ?? 5600 + Math.floor(Math.random() * 300));
-  const server = await createServer({
+  const server = flags.dist ? await preview({
+    root: join(ROOT, 'packs/sandbox'),
+    logLevel: 'error',
+    build: { outDir: process.env.CAPTURE_DIST_DIR || 'dist' },
+    preview: { host: '127.0.0.1', port: 0 }
+  }) : await createServer({
     root: join(ROOT, 'packs/sandbox'),
     cacheDir: mkdtempSync(join(tmpdir(), 'measure-vite-')),
+    plugins: [{
+      name: 'balance-capture-shadow-budget',
+      transform(code, id) {
+        if (id.endsWith('/world/Environment.js')) return code.replace('mapSize.set(4096, 4096)', 'mapSize.set(512, 512)');
+      }
+    }],
     server: { host: '127.0.0.1', port, strictPort: false, hmr: false, watch: { ignored: ['**/*'] } },
     logLevel: 'error'
   });
-  await server.listen();
+  if (!flags.dist) await server.listen();
   process.stderr.write('server up\n');
   const url = server.resolvedUrls?.local?.[0] ?? `http://127.0.0.1:${port}/`;
   const browser = await chromium.launch({
     headless: true,
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
-    args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-unsafe-webgpu']
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-unsafe-webgpu']
   });
   process.stderr.write('browser up\n');
   const workers = Math.max(1, Number(flags.workers ?? 2));
@@ -114,9 +126,10 @@ async function measureAll(list) {
     let page = null;
     const open = async () => {
       page = await browser.newPage({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 0.5 });
+      if (flags.dist) await applyCaptureShadowBudget(page);
       page.on('pageerror', (e) => { page.__errors?.push(String(e.message)); });
       page.__errors = [];
-      await page.goto(`${url}?hud=0&warm=0`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${url}?hud=0&warm=0&shotBackend=webgl2`, { waitUntil: 'domcontentloaded' });
       process.stderr.write(`[w${w}] page loading\n`);
       await page.waitForFunction(() => window.matrix && window.app && window.app.character?.root, null, { timeout: 300000 });
       await page.evaluate(installHarness, RULES);
@@ -167,8 +180,7 @@ async function measureAll(list) {
 
 /** Runs in the page once: fixed clock, rendering off, the blow counter. */
 async function installHarness(rules) {
-  const { settings } = await import('/src/config/settings.js');
-  const { Dummy } = await import('/src/combat/Dummy.js');
+  const { settings } = app._vendorHost;
   app.stop();
   app.time.tick = () => 1 / rules.clockHz;
   app.post.render = () => {};
@@ -200,10 +212,10 @@ async function installHarness(rules) {
     if (adapter?.enabled && adapter.scope) { try { adapter._hit(this, adapter.scope, 'hit'); } catch {} }
     return false;
   };
-  const origKill = Dummy.prototype.kill;
-  const origFreeze = Dummy.prototype.freeze;
+
   H.patch = (dummy) => {
     if (dummy.__measured) return;
+    const { kill: origKill, freeze: origFreeze } = Object.getPrototypeOf(dummy);
     dummy.__measured = true;
     dummy.kill = function (x, z, force) { return H.on ? record.call(this, 'kill', x, z, force) : origKill.apply(this, arguments); };
     dummy.freeze = function () { return H.on ? record.call(this, 'freeze', 0, 1, null) : origFreeze.apply(this, arguments); };

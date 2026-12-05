@@ -57,6 +57,11 @@ for (pack, element), entries in groupby(moves, key=review_group):
                         raise ValueError("Expected increasing positive frame numbers")
                     if image.size != (480 * len(frames), 325):
                         raise ValueError("Capture dimensions or frame count mismatch")
+                    if pack == "matrix-atelier":
+                        for index, frame in enumerate(frames):
+                            panel = image.crop((480 * index, 0, 480 * (index + 1), 300))
+                            if max(high for low, high in panel.getextrema()) < 25:
+                                raise ValueError(f"Empty gameplay panel at frame {frame['frame']}")
                     if pack.startswith("vfx-shots") and item.get("pipelineVersion") != 3:
                         raise ValueError("Shot requires a layered browser compositor capture")
                     prepared.append((move, frames, image, entry))

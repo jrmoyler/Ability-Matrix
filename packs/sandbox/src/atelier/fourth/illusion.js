@@ -1,34 +1,54 @@
-import {BoxGeometry} from 'three';
+import {BoxGeometry, PlaneGeometry, ShaderMaterial, DoubleSide} from 'three';
+import {LAYER} from '../../core/Layers.js';
 import {enamel,luminous,piece,joint,plate,hoop,wire,bead,motif,tau,ease,breathe} from './forms.js';
 
 const palette=()=>[enamel('#365864','#87d2d6'),enamel('#af7797','#ffc0d9'),luminous('#a5f7e6'),luminous('#ffc2db')];
 export const illusionSpells=[
-  {id:'venetian-wink',label:'Venetian Wink',hint:'A floating eye opens across six tilting slats and strikes when it blinks.',cast:'zone',range:14,radius:2.55,duration:1.85,
+  {id:'venetian-wink',contactScale:.41,label:'Venetian Wink',hint:'Layered mirror slats part around a wandering iris. Its eyelids snap together at the mark.',cast:'zone',range:14,radius:2.55,duration:1.85,
     build(g){
-      const [teal,rose,mint,pink]=palette(),root=joint(g), bar=new BoxGeometry(3.86,.34,.11),pupil=new BoxGeometry(.27,.34,.065);
-      const slats=motif(root,6,(p,i)=>{const y=(i-2.5)*.39;
-        p.position.y=y;piece(p,bar,i%2?teal:rose);
-        const width=Math.sqrt(Math.max(.02,1-(y/1.02)**2))*1.71;
-        piece(p,new BoxGeometry(2*width,.27,.06),mint,0,0,.085);
-        const irisWidth=2*Math.sqrt(Math.max(0,.79**2-y*y));
-        if(irisWidth>0){
-          piece(p,new BoxGeometry(irisWidth,.29,.065),teal,0,0,.14);
-          piece(p,new BoxGeometry(Math.min(irisWidth*.72,.49),.29,.05),rose,0,0,.20);
-        }
-        if(i===3)piece(p,new BoxGeometry(.23,.19,.045),pink,-.17,.047,.24);
-        return p;});
-      for(const s of [-1,1]){
-        const cap=piece(root,plate([[0,-.24],[.30,0],[0,.61],[-.20,.1]],.12),rose,s*1.98,1.07);cap.rotation.z=-s*.32;
-      }
-      for(const s of [-1,1])piece(root,wire([[s*1.95,-1.14],[s*2.06,0],[s*1.95,1.14]],.035),pink);
-      return {root,slats};
+      const [teal,rose,mint,pink]=palette(),root=joint(g), iris=joint(root,0,0,.35);
+      const glass=piece(iris,bead(),teal);glass.scale.set(.90,.89,.40);
+      const bezel=piece(iris,hoop(.82,.095),rose,0,0,.20);
+      const inner=piece(iris,hoop(.61,.045),mint,0,0,.32);
+      const pupil=piece(iris,plate([[0,-.56],[.21,-.13],[.17,.27],[0,.57],[-.20,.18],[-.18,-.18]],.1),enamel('#131026','#6f4d83'),0,0,.43);
+      const glint=piece(iris,bead(),pink,-.19,.29,.48);glint.scale.set(.13,.15,.06);
+      const sweep=wire([[-2,0,0],[-1.1,.71,.15],[0,.99,.22],[1.10,.71,.15],[2,0,0]],.13);
+      const lips=[-1,1].map(sign=>{const lid=joint(root,0,0,.3);lid.scale.y=sign;
+        piece(lid,sweep,rose);piece(lid,wire([[-2,0,0],[-1,.63,.22],[0,.84,.28],[1,.63,.22],[2,0,0]],.048),mint);
+        const slats=motif(lid,5,(p,i)=>{const x=(i-2)*.62,curve=.93*Math.sqrt(1-(x/1.74)**2);
+          p.position.set(x,curve,-.18+i%2*.17);
+          piece(p,plate([[-.38,-.31],[.24,-.40],[.49,.26],[.11,.52],[-.32,.35]],.15),i%2?rose:teal);
+          piece(p,wire([[-.32,.23],[.1,.40],[.38,.25]],.038),pink,0,0,.115);return p;});
+        return {lid,slats,sign};});
+      const time={value:0};
+      const refraction=new ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,toneMapped:false,side:DoubleSide,
+        uniforms:{uTime:time},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader:`varying vec2 vUv;uniform float uTime;
+          void main(){vec2 q=vUv*2.-1.;float rim=1.-smoothstep(.68,1.,length(q));
+            float phase=fract(vUv.x*5.);float lip=smoothstep(.06,.20,phase)*(1.-smoothstep(.77,.98,phase));
+            float shear=sin(floor(vUv.x*5.)*.92-uTime*8.);
+            float window=rim*lip*(.4+.6*abs(shear));if(window<.01)discard;
+            gl_FragColor=vec4(.5+.44*shear,.5-.27*shear,window,window);}`});
+      const proxy=piece(root,new PlaneGeometry(4.4,2.55),refraction,0,0,.7);proxy.layers.set(LAYER.DISTORTION);
+      proxy.onBeforeRender=(renderer,scene,camera)=>{refraction.colorWrite=camera.layers.mask===(1<<LAYER.DISTORTION);};
+      const tracks=motif(g,5,(p,i)=>{piece(p,plate([[-.17,0],[.13,0],[.32,1.32],[-.07,1.62]],.05),i%2?teal:rose).rotation.x=-Math.PI/2;
+        piece(p,wire([[0,.11,0],[.17,.12,-.67],[.21,.15,-1.37]],.041),i%2?mint:pink);return p;});
+      return {root,iris,lips,time,tracks};
     },
-    update({root,slats},t,r,hit){
-      root.position.y=1.45;root.scale.setScalar(breathe(t));root.rotation.y=.17+.32*Math.sin(t*4);
-      slats.forEach((p,i)=>{const q=t-i*.016;p.rotation.x=(1-ease(.06,.28,q)+ease(.53,.60,q)-ease(.65,.82,q))*1.56;});
+    update({root,iris,lips,time,tracks},t,r,hit){
+      time.value=t;
+      tracks.forEach((p,i)=>{const start=.54+i*.026,press=ease(start,start+.08,t);p.visible=press>.001;
+        p.position.set((i-2)*.65,.11,.57);p.scale.setScalar(press*(1-ease(.85,1,t)));});
+      const open=ease(.05,.24,t)*(1-ease(.46,.59,t)+ease(.65,.8,t));
+      root.position.y=1.57;root.rotation.y=Math.PI+.15+.18*Math.sin(t*5);root.scale.setScalar(breathe(t));
+      iris.position.x=Math.sin(t*7-.8)*.43;iris.rotation.y=.32*Math.sin(t*8);iris.scale.set(1,.11+.89*open,1);
+      for(const {lid,slats,sign} of lips){
+        lid.scale.y=sign*(.10+.9*open);
+        slats.forEach((p,i)=>{const phase=ease(.06+i*.033,.22+i*.033,t)*(1-ease(.46+i*.022,.56+i*.022,t)+ease(.65+i*.022,.76+i*.022,t));p.rotation.x=sign*(.20+phase*1.13);p.position.x=(i-2)*.62+(i%2?1:-1)*.17*Math.sin(t*8+i);p.position.z=.18+.19*Math.sin(t*6+i*.54);});
+      }
       if(t>.57&&t<.68)hit('blink',0,0,2.55);
     }},
-  {id:'painted-ladies',label:'Painted Ladies',hint:'Three mirrored butterflies drift into separate lanes and fold into slicing profiles.',cast:'line',range:15,radius:1.1,duration:2.2,
+  {id:'painted-ladies',contactScale:.64,label:'Painted Ladies',hint:'Three mirrored butterflies drift into separate lanes and fold into slicing profiles.',cast:'line',range:15,radius:1.1,duration:2.2,
     build(g){
       const [teal,rose,mint,pink]=palette(),upper=plate([[0,0],[.27,.34],[.99,.56],[1.22,.38],[1.06,-.14],[.61,-.32],[.19,-.28]],.045),
       lower=plate([[.07,-.23],[.64,-.28],[.82,-.64],[.57,-.91],[.25,-.77],[.05,-.41]],.045);
@@ -48,7 +68,7 @@ export const illusionSpells=[
         if(u>.03&&u<.99)hit('wing'+i,x,u*reach,1.04);
       });
     }},
-  {id:'three-card-omen',label:'Three-Card Omen',hint:'Watch the crowned card as three cards trade places. Its final landing strikes.',cast:'zone',range:13,radius:2.6,duration:2.35,
+  {id:'three-card-omen',contactScale:.69,label:'Three-Card Omen',hint:'Watch the crowned card as three cards trade places. Its final landing strikes.',cast:'zone',range:13,radius:2.6,duration:2.35,
     build(g){
       const [teal,rose,mint,pink]=palette(), card=plate([[-.43,-.73],[.43,-.73],[.51,-.62],[.51,.62],[.43,.73],[-.43,.73],[-.51,.62],[-.51,-.62]],.085);
       const crown=plate([[-.32,.19],[-.14,.04],[0,.29],[.14,.04],[.32,.19],[.23,-.2],[-.23,-.2]],.045);
@@ -64,25 +84,36 @@ export const illusionSpells=[
       const left=[-1,0,1],middle=[1,-1,0],right=[0,1,-1],a=ease(.18,.38,t),b=ease(.39,.59,t),drop=ease(.67,.78,t);
       cards.forEach((p,i)=>{const x=(left[i]+(middle[i]-left[i])*a+(right[i]-middle[i])*b)*1.55;
         p.position.set(x,1.34+.52*Math.sin((a+b)*Math.PI)*(i===1?-1:1)-drop*(i?0:1.11),.38*Math.sin((a+b)*Math.PI)*(i===1?1:-1));
-        p.rotation.y=(a+b)*Math.PI*2;p.rotation.x=i?0:-drop*Math.PI/2;p.rotation.z=(i-1)*.08*(1-a);
+        p.rotation.y=Math.PI+(a+b)*Math.PI*2;p.rotation.x=i?0:-drop*Math.PI/2;p.rotation.z=(i-1)*.08*(1-a);
         p.scale.setScalar(breathe(t)*(i?1-ease(.61,.78,t):1+.48*drop));
       });
       if(t>.75&&t<.84)hit('royal',cards[0].position.x,0,1.85);
     }},
-  {id:'impossible-stair',label:'Impossible Stair',hint:'Floating treads climb outward, then drop in reverse order from the far end.',cast:'line',range:14,radius:1.55,duration:2.55,
+  {id:'impossible-stair',contactScale:.38,label:'Impossible Stair',hint:'An impossible stair assembles over two crossing arcades. From the far landing, its tiled floor unzips and falls.',cast:'line',range:14,radius:1.55,duration:2.55,
     build(g){
-      const [teal,rose,mint,pink]=palette(), slab=plate([[-1.37,-.44],[.77,-.44],[1.37,.12],[-.77,.12]],1.34);
-      return motif(g,8,(p,i)=>{piece(p,slab,i%2?rose:teal);
-        piece(p,wire([[-.76,.152,.704],[1.32,.152,.704]],.052),i%2?mint:pink);
-        const riser=piece(p,plate([[-1.13,-.52],[-.94,0],[.73,0],[.55,-.52]],.05),teal,0,-.24,.65);
-        return p;});
+      const [teal,rose,mint,pink]=palette();
+      const voussoir=plate([[-1.25,-1.12],[-1.25,.18],[1.25,.18],[1.25,-1.12],[.85,-1.12],[.84,-.51],[.50,-.23],[0,-.12],[-.50,-.23],[-.84,-.51],[-.85,-1.12]],.26);
+      const inlay=wire([[-1.04,-1.02],[-1.01,-.46],[-.59,-.10],[0,.02],[.59,-.10],[1.01,-.46],[1.04,-1.02]],.046);
+      const tile=plate([[-.72,-.09],[.52,-.09],[.72,.16],[-.51,.16]],.88);
+      return motif(g,8,(frame,i)=>{
+        const landing=joint(frame), pair=[-1,1].map(side=>{const p=joint(landing,side*.57);piece(p,tile,(i+(side+1)/2)%2?rose:teal);
+          piece(p,wire([[-.51,.18,-.47],[.71,.18,-.47]],.045),i%2?mint:pink);return p;});
+        const arch=joint(landing);
+        if(i%2===1){
+          piece(arch,voussoir,i%4===1?teal:rose);piece(arch,inlay,i%4===1?pink:mint,0,0,-.17);
+          const post=piece(arch,plate([[-.11,0],[.11,0],[.20,.41],[0,.73],[-.20,.41]],.2),i%4===1?rose:teal,-1.12,.20);
+        }
+        return {frame,landing,pair,arch};});
     },
     update(stairs,t,reach,hit){
-      stairs.forEach((p,i)=>{const f=(i+1)/8,appear=ease(i*.036,i*.036+.13,t),start=.43+(7-i)*.049,fall=ease(start,start+.105,t);
-        p.position.set(Math.sin(i*.78)*.75,(.65+i*.26)*(1-fall)+.12,reach*f);
-        p.rotation.y=Math.sin(i*.69)*.27;p.rotation.z=(1-appear)*.94;
-        p.scale.setScalar(appear*(1-ease(start+.14,start+.22,t)));
-        if(t>=start+.084&&t<start+.15)hit('tread',p.position.x,p.position.z,1.55);
+      stairs.forEach(({frame,landing,pair,arch},i)=>{
+        const f=(i+1)/8,appear=ease(i*.036,i*.036+.13,t),start=.43+(7-i)*.049,fall=ease(start,start+.105,t),fracture=ease(start+.06,start+.23,t);
+        const x=Math.sin(i*.78)*.75;frame.position.set(x,(.68+i*.27)*(1-fall)+.15,reach*f);
+        frame.visible=appear>.001&&fracture<.995;frame.scale.setScalar(Math.max(.001,appear*(1-fracture*.8)));
+        landing.rotation.y=.72*Math.sin(i*1.03)+.22*(1-appear);landing.rotation.z=(1-appear)*.72;
+        arch.rotation.y=i%4===1?.13:Math.PI*.48;arch.scale.y=.74+.22*i;arch.rotation.z=fracture*.56;
+        pair.forEach((p,j)=>{const side=j?1:-1;p.position.x=side*(.57+fracture*.72);p.position.y=fracture*(j?.35:-.18);p.rotation.z=side*fracture*1.22;p.rotation.x=side*.2*fracture;});
+        if(t>=start+.084&&t<start+.15)hit('tread'+i,x,reach*f,1.55);
       });
     }},
   {id:'borrowed-faces',label:'Borrowed Faces',hint:'Two theatrical masks circle the mark, then meet face to face at its center.',cast:'zone',range:16,radius:2.4,duration:2.05,
@@ -102,7 +133,7 @@ export const illusionSpells=[
       masks.forEach((p,i)=>{const a=i*Math.PI+wind*3.5;
         p.position.set(Math.sin(a)*d,1.34+.21*Math.sin(2*a),Math.cos(a)*d);
         const rebound=ease(.68,.84,t);p.position.x+=(i?1:-1)*rebound*.85;
-        p.position.y+=rebound*.42;p.rotation.y=(a+Math.PI*collapse)*(1-rebound)+.28*rebound;
+        p.position.y+=rebound*.42;p.rotation.y=(a+Math.PI*collapse)*(1-rebound)+(Math.PI+.28)*rebound;
         p.rotation.z=.15*Math.sin(a)+(i?1:-1)*.28*rebound;
         p.scale.setScalar(breathe(t)*(1-ease(.77,.94,t)));});
       if(t>.64&&t<.72)hit('kiss',0,0,2.4);
