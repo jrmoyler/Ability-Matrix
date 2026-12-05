@@ -2,6 +2,8 @@
 
 All 23 counters have Cast and Arm traces in the fixed 30 Hz practice encounter. Each of the 46 routes opens its own guard, reaches the recorded payoff and clears the guard from the combat ledger. The traces include player inputs and before/after ledgers. The four-frame sheets show the opening and return on each route.
 
+A fresh run against runtime commit `31e8a96` reproduced all 46 routes, all six single-use follow-up contacts and both cross-family encounters. All eight browser batches and the pair run exited successfully on their first attempt. The table identifies the reviewed captures. [Fresh observations, phase ticks and capture hashes](evidence/counter/final-replay.json)
+
 | Counter | Cast ticks, guard → payoff | Arm ticks, guard → payoff | Gameplay |
 | --- | ---: | ---: | --- |
 | [Backdraft Reprisal](evidence/counter/backdraft-reprisal.json) | 201 → 206 | 502 → 508 | [Four frames](evidence/counter/backdraft-reprisal.jpg) |

@@ -1,6 +1,6 @@
 # Interaction matrix
 
-Each row identifies the sole implementation owner and the behavior under test. The named trace directories contain the successful and contested sequences as they finish. Independent verdicts are recorded in the [review](review.md).
+Each row identifies the sole implementation owner and the behavior under test. The linked traces record successful and contested inputs, with both input orders where sequence changes the outcome. Independent verdicts are recorded in the [review](review.md).
 
 | Pair | Owner | Moves and distinguishing observation | Reproduction |
 | --- | --- | --- | --- |

@@ -2,6 +2,8 @@
 
 The Convergence [scorecard](review.md#convergence-casting) links both player-input routes for each of the 23 moves. Each trace identifies the source imprint during charge and follows the same region ID through consumption. Manual Arm creates its ingredient with a Worldshaping move via the spellbook. The one-click route uses the shipped Cast rehearsal.
 
+The production replay passed all 46 routes and both outcomes for each of the two paired encounters. The browser used the sandbox entry bundle `index-8H1XqzzR.js`. All 11 runtime files changed in commit `31e8a96` matched the production source maps byte-for-byte. The first six moves received a separate full replay after the bundle was rebuilt. Every route recorded its control, an ordered trigger and payoff inside its command window, and an arena click for manual Arm.
+
 ## Contact and settlement
 
 All 58 tests in the Convergence suites passed. The three focused regression replays reproduced the checked-in [base](evidence/convergence/regressions/base.json) and [candidate](evidence/convergence/regressions/candidate.json) traces byte-for-byte.

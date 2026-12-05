@@ -54,10 +54,20 @@
         },
         {
           "keyUp": "w"
+        },
+        {
+          "select": "codex/caustic"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.9395443548804332,
+            -5.3582516558602915
+          ]
         }
       ],
       "before": {
-        "tick": 200,
+        "tick": 693,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -111,21 +121,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 253,
-        "energy": 88.33333333333329,
+        "tick": 760,
+        "energy": 88.86666666666662,
         "cooldowns": {
-          "worldshape": 622
+          "worldshape": 1127
         },
-        "recoveryUntil": 238,
+        "recoveryUntil": 743,
         "bodies": [
           {
             "id": "caster",
             "health": 1,
             "shield": 0,
             "at": [
-              1.574,
+              1.589,
               0,
-              1.176
+              1.192
             ]
           },
           {
@@ -133,9 +143,9 @@
             "health": 1,
             "shield": 0,
             "at": [
-              2.671,
+              2.658,
               0,
-              -2.24
+              -2.257
             ]
           },
           {
@@ -161,10 +171,11 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:202:1:terrain-impact"
+          "rg:mc:707:3:terrain-impact",
+          "rg:ev:759:10"
         ],
         "terrain": [
-          "mc:202:1"
+          "mc:707:3"
         ],
         "forms": [],
         "counterWindows": [],
@@ -190,34 +201,10 @@
           ]
         },
         {
-          "keyDown": "a"
+          "keyDown": "w"
         },
         {
-          "keyUp": "a"
-        },
-        {
-          "keyDown": "a"
-        },
-        {
-          "keyUp": "a"
-        },
-        {
-          "keyDown": "a"
-        },
-        {
-          "keyUp": "a"
-        },
-        {
-          "keyDown": "a"
-        },
-        {
-          "keyUp": "a"
-        },
-        {
-          "keyDown": "a"
-        },
-        {
-          "keyUp": "a"
+          "keyUp": "w"
         },
         {
           "keyDown": "w"
@@ -230,10 +217,50 @@
         },
         {
           "keyUp": "w"
+        },
+        {
+          "keyDown": "d"
+        },
+        {
+          "keyUp": "d"
+        },
+        {
+          "keyDown": "d"
+        },
+        {
+          "keyUp": "d"
+        },
+        {
+          "keyDown": "d"
+        },
+        {
+          "keyUp": "d"
+        },
+        {
+          "keyDown": "d"
+        },
+        {
+          "keyUp": "d"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "select": "codex/caustic"
+        },
+        "Arm",
+        {
+          "arena": [
+            4.594806644381442,
+            -6.898587536003003
+          ]
         }
       ],
       "before": {
-        "tick": 438,
+        "tick": 945,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -287,41 +314,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 494,
-        "energy": 88.86666666666662,
+        "tick": 1006,
+        "energy": 90.19999999999995,
         "cooldowns": {
-          "worldshape": 861
+          "worldshape": 1368
         },
-        "recoveryUntil": 477,
+        "recoveryUntil": 984,
         "bodies": [
           {
             "id": "caster",
             "health": 1,
             "shield": 0,
             "at": [
-              -1.368,
+              1.647,
               0,
-              -1.139
-            ]
-          },
-          {
-            "id": "dummy:0",
-            "health": 1,
-            "shield": 0,
-            "at": [
-              0.94,
-              0,
-              -3.357
-            ]
-          },
-          {
-            "id": "dummy:1",
-            "health": 1,
-            "shield": 0,
-            "at": [
-              0,
-              0,
-              -7.5
+              -0.301
             ]
           },
           {
@@ -337,10 +344,11 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:441:2:terrain-impact"
+          "rg:mc:948:4:terrain-impact",
+          "rg:ev:1005:17"
         ],
         "terrain": [
-          "mc:441:2"
+          "mc:948:4"
         ],
         "forms": [],
         "counterWindows": [],
@@ -350,22 +358,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 215,
-      "description": "The Glass Labyrinth legal build site at 2.519, 0, -1.911; 78.2 energy remaining"
+      "tick": 720,
+      "description": "The Glass Labyrinth legal build site at 2.508, 0, -1.927; 78.2 energy remaining"
     },
     "payoff": {
-      "tick": 246,
-      "description": "Arena movement: walked 1.847 m within the field before the ridge stopped the body at 1.506, 0, 1.146 (requested 1.59, 0, 1.146); 4 standing colliders"
+      "tick": 758,
+      "description": "Walked 1.934 m before the ridge stopped the body at 1.579, 0, 1.19; 4 solid colliders; Caustic Cast crossed 1.461 m on the reflected ray. Incident [-0.448,0,-0.894], facet [-0.046,0,-2.049], outgoing [-0.289,0,0.957]"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 454,
+      "tick": 961,
       "description": "The Glass Labyrinth legal build site at 1, 0, -3; 78.2 energy remaining"
     },
     "payoff": {
-      "tick": 488,
-      "description": "Arena movement: walked 1.89 m within the field before the ridge stopped the body at -1.391, 0, -1.139 (requested -1.391, 0, -1.23); 4 standing colliders"
+      "tick": 1002,
+      "description": "Walked 2.147 m before the ridge stopped the body at 1.613, 0, -0.305; 4 solid colliders; Caustic Cast crossed 1.609 m on the reflected ray. Incident [0.438,0,-0.899], facet [1.943,0,-0.909], outgoing [-0.073,0,-0.997]"
     }
   }
 }

@@ -1,7 +1,8 @@
 // Replay one family on a fresh output directory. A renderer crash retries only
 // the affected group. A fresh directory prevents reuse of previous traces.
 import {spawn} from 'node:child_process';
-import {mkdtemp,readFile,stat,writeFile,mkdir} from 'node:fs/promises';
+import {mkdtemp,readFile,stat,writeFile,mkdir,rm,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -12,6 +13,14 @@ const root=process.env.REPLAY_ROOT || tmpdir();
 await mkdir(root,{recursive:true});
 const out=await mkdtemp(join(resolve(root),'replay-'+family+'-'));
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+// Record the bundle served to the browser even when the build predates the
+// evidence commit. A Git SHA alone does not identify an unstaged build.
+const assets=resolve('packs/sandbox',process.env.CAPTURE_DIST_DIR || 'dist','assets');
+const bundle=createHash('sha256');
+for (const name of (await readdir(assets)).filter(name=>name.endsWith('.js')).sort()) {
+  bundle.update(name).update('\0').update(await readFile(join(assets,name))).update('\0');
+}
+const bundleSha256=bundle.digest('hex');
 console.log('Replay',sha,out);
 async function launch(args) {
   return new Promise((done,reject)=>{
@@ -37,27 +46,32 @@ async function complete(row) {
 }
 let pending=[...rows], attempts=[];
 for(let pass=1;pass<=2 && pending.length;pass++){
-  const failedGroups=[];
-  for(let i=0;i<pending.length;i+=3){
-    const group=pending.slice(i,i+3).map(row=>row.id);
-    const result=await launch(group);
-    attempts.push({pass,group,...result});
-    if(result.code!==0) failedGroups.push(group);
-  }
-  // If every route completed but the browser still reported an error (for
-  // example, a shader failure), the group must pass together on the retry.
-  const retry=new Set();
-  for(const group of failedGroups) {
-    const verified=await Promise.all(group.map(slug=>complete(rows.find(row=>row.id===slug))));
-    if(verified.every(Boolean)) for(const slug of group) retry.add(slug);
-  }
   const missing=[];
-  for(const row of pending) if(retry.has(row.id) || !await complete(row))missing.push(row);
+  // Isolate each retry so a failing renderer cannot invalidate its neighbors.
+  const batchSize = pass === 1 ? 3 : 1;
+  for(let i=0;i<pending.length;i+=batchSize){
+    const group=pending.slice(i,i+batchSize);
+    const slugs=group.map(row=>row.id);
+    if(pass>1) {
+      // A successful retry must produce both files itself.
+      for(const slug of slugs) for(const ext of ['json','jpg'])
+        await rm(join(out,family,slug+'.'+ext),{force:true});
+    }
+    const result=await launch(slugs);
+    attempts.push({pass,group:slugs,...result});
+    if(result.code!==0) {
+      // Shader and renderer failures are group-wide. Retest even moves whose
+      // files were written before a later move in this process failed.
+      missing.push(...group);
+    } else {
+      for(const row of group) if(!await complete(row)) missing.push(row);
+    }
+  }
   pending=missing;
 }
 let pairs=await launch(['pairs']);
 if (pairs.code!==0) pairs=await launch(['pairs']);
-const summary={sha,family,out,successfulRoutes:(rows.length-pending.length)*2,missing:pending.map(m=>m.uid),pairs,attempts};
+const summary={sha,bundleSha256,family,out,successfulRoutes:(rows.length-pending.length)*2,missing:pending.map(m=>m.uid),pairs,attempts};
 await writeFile(join(out,'summary.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(JSON.stringify(summary));
 if(pending.length || pairs.code!==0) process.exitCode=1;

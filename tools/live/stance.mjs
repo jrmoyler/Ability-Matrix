@@ -15,9 +15,9 @@ export function stage({ app, s, m, p, state, mode }) {
       forward.y = 0;
       forward.normalize();
       for (const [i, [right, ahead]] of [
-        [3, 5],
-        [-3, 5],
-        [1.25, 2.1],
+        [1.8, 3.8],
+        [-1.8, 3.8],
+        [0.9, 1.9],
       ].entries()) {
         app.dummies.ownSlots[i].dummy.place(
           -forward.z * right + forward.x * ahead,
@@ -25,6 +25,10 @@ export function stage({ app, s, m, p, state, mode }) {
           0,
         );
       }
+    }
+    if (p.passive === 'quakes') {
+      // The flank is outside the 3.5 m tremor but inside the 5.8 m release.
+      app.dummies.ownSlots[1].dummy.place(1.6, -4.25, 0);
     }
     if (p.passive === 'chain' && mode === 'arm') {
       // A full-strength Synaptic Override needs two surviving marked opponents.
@@ -214,7 +218,17 @@ export function observe({ app, m, s, p, state, items }) {
     if (held.airStepUntil > m.tick) grant('air step until', held.airStepUntil);
     if (held.beats !== undefined) grant('cadence beats', held.beats);
     if (held.mutation) grant('venom mutation', held.mutation);
-    if (held.sunTrail) grant('trail endpoint', held.sunTrail.end.map(n).join(','));
+    if (p.passive === 'horizon') {
+      for (const e of m.recentEvents) {
+        if (!e.abilityUid?.startsWith('matrix-expansion/') || !['cast-start', 'hit'].includes(e.type)) continue;
+        grant(e.type + ' ' + e.abilityUid, e.tick + ' from ' + (e.position ?? []).map(n).join(',') +
+          ' to ' + e.targetIds.join(',') + ' for ' + (e.damage ?? 0));
+      }
+    }
+    if (held.sunTrail) {
+      grant('trail endpoint', held.sunTrail.end.map(n).join(',') + ' from ' +
+        held.sunTrail.start.map(n).join(',') + ' at tick ' + held.sunTrail.tick);
+    }
     for (const ev of m.recentEvents) {
       if (ev.abilityUid !== p.uid || !ev.castId?.startsWith(held.id + ':')) continue;
       const parts = ev.castId.slice(held.id.length + 1);
@@ -230,7 +244,7 @@ export function observe({ app, m, s, p, state, items }) {
         p.name +
         ' held; bank ' +
         held.bank.toFixed(3) +
-        ' from absorbed damage; caster health ' +
+        '; caster health ' +
         m.entities.get('caster').health.toFixed(3) +
         ', sovereignty ' +
         s.actor('caster').energy.toFixed(2);
@@ -247,7 +261,7 @@ export function observe({ app, m, s, p, state, items }) {
       const after = foe.health + (foe.shields ?? 0),
         before = state.vitals[id];
       const effect = state.effects?.find((e) => e.effectId === 'damage:' + hit.eventId + ':' + id);
-      if (effect && before > after) {
+      if (effect && before - after >= 0.001) {
         state.impact = { id, before, after, tick: m.tick, cast: hit.castId, amount: effect.amount };
         break;
       }
@@ -407,7 +421,9 @@ export async function manual(d, uid) {
     const attacks =
       passive === 'chain'
         ? ['matrix-expansion/synaptic-override']
-        : ['matrix-expansion/mass-weft', 'matrix-expansion/vigil-of-embers', 'matrix-expansion/hollow-meridian'];
+        : passive === 'horizon'
+          ? ['matrix-expansion/daybreak-exposure', 'matrix-expansion/mass-weft']
+          : ['matrix-expansion/mass-weft', 'matrix-expansion/vigil-of-embers', 'matrix-expansion/hollow-meridian'];
     for (let i = 0; i < Math.min(attacks.length, passive === 'tide' ? 2 : 3); i++) {
       const ability = attacks[i];
       await d.select(ability);
@@ -415,34 +431,62 @@ export async function manual(d, uid) {
       await d.frame.waitForFunction((uid) => app.slot?.uid === uid && app.activeAim?.isArmed, ability, {
         timeout: 6000,
       });
-      if (passive === 'horizon' && i === 1) {
-        await d.frame.evaluate(() => window.focus());
-        await d.keyDown('KeyD');
-        await d.advance(27);
-        await d.keyUp('KeyD');
-      }
       const targetPoint = await d.frame.evaluate((i) => {
         const p = app.dummies.ownSlots[i].dummy.position;
         return [p.x, p.z];
       }, i);
       await aimStandard(d, ...(['ember', 'tide'].includes(passive) ? [5, -3] : targetPoint));
       await d.advance(15);
+      if (passive === 'horizon' && i === 0) {
+        // Cross the *resolved* first beam, then aim the second beam at the
+        // opposite flank. Running before the first impact moves its origin.
+        let trail;
+        for (let n = 0; n < 90 && !trail; n++) {
+          trail = await d.frame.evaluate(() => app.combat.mechanics.systems.stance.active.get('caster')?.sunTrail);
+          if (!trail) await d.advance(1);
+        }
+        if (!trail) throw Error('First exposure did not land');
+        const span = await d.frame.evaluate(() => {
+          const targets = app.dummies.ownSlots;
+          return targets[0].dummy.position.distanceTo(targets[1].dummy.position);
+        });
+        await d.frame.evaluate(() => window.focus());
+        await d.keyDown('ShiftLeft');
+        await d.keyDown('KeyD');
+        for (let n = 0; n < 55; n++) {
+          await d.advance(1);
+          const moved = await d.frame.evaluate(start =>
+            Math.hypot(app.character.position.x - start[0], app.character.position.z - start[2]), trail.start);
+          if (moved >= span - 0.5) break;
+        }
+        await d.keyUp('KeyD');
+        await d.keyUp('ShiftLeft');
+      }
     }
     await d.select(uid);
     // The held stance owns arena input after a standard aim is consumed.
     if (passive === 'chain') {
-      for (let i = 0; i < 50; i++) {
-        const aim = await d.frame.evaluate(() => {
-          const s = app.combat.mechanics.systems;
-          const live = [...s.m.entities.values()].filter(
-            (e) => e.alive && e.statuses.some((v) => v.tag === 'charged' && v.expiresTick > s.m.tick),
-          );
-          return live.length >= 2 ? [live[0].position[0], live[0].position[2]] : null;
+      for (let i = 0; i < 120; i++) {
+        const state = await d.frame.evaluate(() => {
+          const s = app.combat.mechanics.systems, m = s.m;
+          const owner = m.entities.get('caster');
+          const near = (a, b) => Math.hypot(a.position[0] - b.position[0], a.position[2] - b.position[2]);
+          const foes = [...m.entities.values()].filter(e => e.teamId !== owner.teamId && e.alive &&
+            e.statuses.some(v => v.tag === 'charged' && v.expiresTick > m.tick));
+          const targets = foes.filter(target => foes.some(other => other !== target && near(other, owner) <= 3 && near(other, target) <= 4));
+          targets.sort((a,b) => near(owner,b) - near(owner,a));
+          return {
+            aim: targets.length ? [targets[0].position[0], targets[0].position[2]] : null,
+            foes: [...m.entities.values()].filter(e=>e.teamId !== owner.teamId).map(e=>[e.id,e.health,e.shields,e.position,e.statuses.map(v=>v.tag)]),
+            events: m.recentEvents.slice(-8).map(e=>[e.abilityUid,e.type,e.targetIds]),
+            armed:app.activeAim?.isArmed, owner:owner.position
+          };
         });
-        if (aim) {
-          await d.aim(...aim);
+        if (state.aim) {
+          await d.aim(...state.aim);
           break;
         }
+        if (i === 119) throw Error('No legal conduction target after Synaptic Override: ' + JSON.stringify(state));
         await d.advance(1);
       }
     }
@@ -469,7 +513,7 @@ export async function manual(d, uid) {
     await d.advance(15);
     await d.select(uid);
   }
-  if (['ember', 'venom', 'horizon', 'cadence', 'tide'].includes(passive)) {
+  if (['ember', 'venom', 'horizon', 'cadence', 'tide', 'chain'].includes(passive)) {
     // Wait out the supporting abilities' longest visual lifetime. Keep the
     // unspent stance and its real accumulated power for a readable release.
     await d.advance(145);

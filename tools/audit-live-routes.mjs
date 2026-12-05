@@ -11,6 +11,28 @@ const reviewed = checkReviewed
   ? JSON.parse(await readFile('docs/live-combat/reviewed-sheets.json', 'utf8'))
   : null;
 const roster = JSON.parse(await readFile('presets/mechanics/catalog.json')).abilities;
+// Some manual recipes select and cast a separate move to supply an imprint.
+// Only an arena input while the reviewed move is armed demonstrates its route.
+function usedControl(inputs, uid, mode) {
+  if (!Array.isArray(inputs)) return false;
+  let selected;
+  let armed;
+  for (const input of inputs) {
+    if (input?.select) {
+      selected = input.select;
+      armed = undefined;
+    } else if (input === 'Cast' && mode === 'cast' && selected === uid) {
+      return true;
+    } else if (input === 'Arm') {
+      armed = selected;
+    } else if (mode === 'arm' && armed === uid && Array.isArray(input?.arena) &&
+               input.arena.length === 2 && input.arena.every(Number.isFinite)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const failures = [];
 let complete = 0;
 for (const move of roster) {
@@ -29,11 +51,11 @@ for (const move of roster) {
       if (!(trigger?.tick > precedingEnd && payoff?.tick > trigger?.tick && trigger.description && payoff.description))
         throw Error(mode + ' phases missing or unordered');
       const route = trace.routes?.[mode];
-      if (!route?.before || !route.after || !route.inputs?.includes(mode === 'cast' ? 'Cast' : 'Arm'))
-        throw Error(mode + ' missing control or boundary ledger');
-      if (mode === 'arm' && !route.inputs.some(input => Array.isArray(input?.arena)))
-        throw Error('No recorded manual arena input');
-      if (trigger.tick < route.before.tick || payoff.tick > route.after.tick)
+      if (!Number.isInteger(route?.before?.tick) || !Number.isInteger(route?.after?.tick))
+        throw Error(mode + ' missing route boundary ticks');
+      if (!usedControl(route.inputs, move.uid, mode))
+        throw Error(mode + ' missing player input for ' + move.uid);
+      if (route.before.tick <= precedingEnd || trigger.tick < route.before.tick || payoff.tick > route.after.tick)
         throw Error(mode + ' phases outside route window');
       const mentions = (trigger.description + ' ' + payoff.description).matchAll(/mc:(\d+):(\d+)/g);
       const ids = new Set();

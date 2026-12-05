@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 1378,
+        "tick": 847,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1510,
-        "energy": 91.19999999999966,
+        "tick": 973,
+        "energy": 89.59999999999967,
         "cooldowns": {
-          "stance": 1932
+          "stance": 1401
         },
-        "recoveryUntil": 1422,
+        "recoveryUntil": 891,
         "bodies": [
           {
             "id": "caster",
@@ -82,7 +82,7 @@
           },
           {
             "id": "dummy:1",
-            "health": 1,
+            "health": 0.21999999999999997,
             "shield": 0,
             "at": [
               3.6,
@@ -93,7 +93,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:1392:9:finish:terrain-impact"
+          "rg:mc:861:5:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -128,7 +128,7 @@
         "Arm"
       ],
       "before": {
-        "tick": 1695,
+        "tick": 1158,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -182,12 +182,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1795,
+        "tick": 1258,
         "energy": 78.66666666666629,
         "cooldowns": {
-          "stance": 2238
+          "stance": 1701
         },
-        "recoveryUntil": 1728,
+        "recoveryUntil": 1191,
         "bodies": [
           {
             "id": "caster",
@@ -212,7 +212,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:1698:11:finish:terrain-impact"
+          "rg:mc:1161:7:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -223,22 +223,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 1445,
+      "tick": 914,
       "description": "Eternal Second held; bank 0.108 from absorbed damage; caster health 0.791, sovereignty 83.83"
     },
     "payoff": {
-      "tick": 1471,
-      "description": "Eternal Second released; dummy:0 health + shield 1.000 → 0.000; hit mc:1392:9:finish (1.342); bank 0.402 and held form consumed. Signature observations: recorded impacts=1; stroke:1:hit:dummy:2=0.4 applied to dummy:2; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=2; stroke:2:hit:dummy:2=0.4 applied to dummy:2; HP 0.2; shield absorbed 0, remaining 0; stroke:3:hit:dummy:2=0.4 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+      "tick": 940,
+      "description": "Eternal Second released; dummy:0 health + shield 0.600 → 0.000; hit mc:861:5:finish (1.342); bank 0.402 and held form consumed. Signature observations: recorded impacts=1; stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=2; stroke:2:hit:dummy:1=0.4 applied to dummy:1; HP 0.6; shield absorbed 0, remaining 0; stroke:3:hit:dummy:2=0.4 applied to dummy:2; HP 0.6; shield absorbed 0, remaining 0; replayed dummy:1 for 0.38, dummy:2 for 0.38"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1757,
+      "tick": 1220,
       "description": "Eternal Second held; bank 0.102 from absorbed damage; caster health 0.802, sovereignty 82.83"
     },
     "payoff": {
-      "tick": 1793,
-      "description": "Eternal Second released; dummy:0 health + shield 0.600 → 0.000; hit mc:1698:11:finish (1.042); bank 0.102 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=1; replayed dummy:0 for 0.38"
+      "tick": 1256,
+      "description": "Eternal Second released; dummy:0 health + shield 0.600 → 0.000; hit mc:1161:7:finish (1.042); bank 0.102 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=1; replayed dummy:0 for 0.38"
     }
   }
 }

@@ -115,7 +115,33 @@ export function observe(ctx) {
     if(blocked && speed>.5 && dist(to,intended)>.009 && state.walked>.03){
       state.coverContact={at:to.map(round),attempt:intended.map(round),walked:round(state.walked)};
     }
-    if(state.coverContact) out.payoff='Arena movement: walked '+state.coverContact.walked+' m within the field before the ridge stopped the body at '+state.coverContact.at.join(', ')+' (requested '+state.coverContact.attempt.join(', ')+'); '+r.ridges.length+' standing colliders';
+    if(state.coverContact) {
+      const contact = 'Walked '+state.coverContact.walked+' m before the ridge stopped the body at '+state.coverContact.at.join(', ')+'; '+r.ridges.length+' solid colliders';
+      if (p.element === 'earth') out.payoff = contact;
+      else {
+        for (const ability of app.combat._tracked) {
+          const meta = app.combat._meta.get(ability), hit = meta?.reflection;
+          if (meta?.uid !== 'codex/caustic' || hit?.field !== p.uid) continue;
+          const x = ability.position.x - hit.point[0], z = ability.position.z - hit.point[2];
+          const along = x * hit.direction[0] + z * hit.direction[2];
+          const incoming = hit.incident[0] * hit.normal[0] + hit.incident[2] * hit.normal[2];
+          const outgoing = hit.direction[0] * hit.normal[0] + hit.direction[2] * hit.normal[2];
+          if (along > 0.55 && Math.abs(incoming + outgoing) < 0.001) {
+            out.payoff = contact+'; Caustic Cast crossed '+round(along)+' m on the reflected ray. Incident ['+hit.incident.map(round)+'], facet ['+hit.point.map(round)+'], outgoing ['+hit.direction.map(round)+']';
+          }
+        }
+      }
+    }
+  } else if (p.style === 'scorched') {
+    const dx = r.position[0] - intended[0], dz = r.position[2] - intended[2];
+    const distance = Math.hypot(dx,dz);
+    const requested = dist(from,intended), inward = distance > 0
+      ? ((to[0]-intended[0])*dx + (to[2]-intended[2])*dz)/distance : 0;
+    if (requested > 0.01 && inward > 0.001 && distance < p.radius*0.6) {
+      state.draft = (state.draft || 0) + inward;
+      if (state.draft > 0.08 && state.hit)
+        out.payoff = 'WASD travelled '+round(state.walked)+' m through the thermal inflow; the player moved '+round(state.draft)+' m toward the fissure beyond requested motion; '+state.hit;
+    }
   } else if(p.current){
     const residual=[to[0]-intended[0],to[2]-intended[2]];
     const downstream=residual[0]*r.direction[0]+residual[1]*r.direction[2];
@@ -186,7 +212,7 @@ export async function manual(d,uid) {
 // Both manual and one-click routes receive identical keyboard follow-through.
 export async function exercise(d,uid) {
   const slug=uid.split('/').at(-1);
-  const walking=['continental-uprising','the-glass-labyrinth','glaciers-dominion','the-living-floodplain','jetstream-province'];
+  const walking=['the-scorched-kingdom','continental-uprising','the-glass-labyrinth','glaciers-dominion','the-living-floodplain','jetstream-province'];
   const acoustic=slug==='resonant-amphitheater', cosmic=slug==='celestial-fracture';
   if(!walking.includes(slug) && !acoustic && !cosmic) return;
   let formed=false;
@@ -228,5 +254,38 @@ export async function exercise(d,uid) {
     try{status=await d.advance(3);}finally{await d.keyUp(aim);}
     if(slug==='glaciers-dominion' && n>=3) status=await d.advance(2);
     if(status.done)break;
+    if(slug==='the-glass-labyrinth' && await d.frame.evaluate(() => review.diagnostic().stateKeys.includes('coverContact'))) break;
   }
+  if (slug === 'the-glass-labyrinth') await aimLightAcrossPillar(d);
+}
+
+async function aimLightAcrossPillar(d) {
+  const shot = await d.frame.evaluate(() => {
+    const origin = app.character.position;
+    const field = [...app.combat.mechanics.systems.worldshape.regions.values()].find(r => r.uid.endsWith('/the-glass-labyrinth'));
+    if (!field) return null;
+    const bounds = app.canvas.getBoundingClientRect();
+    for (const ridge of field.ridges) {
+      const vx = ridge.x - origin.x, vz = ridge.z - origin.z, length = Math.hypot(vx,vz);
+      if (length < 1.6) continue;
+      for (const sign of [-1,1]) {
+        const x = vx - sign * vz / length * ridge.r * 0.55;
+        const z = vz + sign * vx / length * ridge.r * 0.55;
+        const scale = (length + 3.2) / Math.hypot(x,z);
+        const target = [origin.x + x * scale, origin.z + z * scale];
+        const pointer = review.aim(...target);
+        if (pointer.x < 6 || pointer.y < 6 || pointer.x >= bounds.width-6 || pointer.y >= bounds.height-6) continue;
+        return target;
+      }
+    }
+    return null;
+  });
+  if (!shot) throw Error('No visible aim line across a crystal pillar');
+  await d.select('codex/caustic');
+  await d.clickArm();
+  await d.frame.waitForFunction(() => app.slot?.uid === 'codex/caustic' && app.activeAim.isArmed);
+  const pointer = await d.frame.evaluate(([x,z]) => review.aim(x,z), shot);
+  await d.frame.locator('#viewport').hover({position:pointer,force:true});
+  await d.advance(2);
+  await d.aim(...shot);
 }

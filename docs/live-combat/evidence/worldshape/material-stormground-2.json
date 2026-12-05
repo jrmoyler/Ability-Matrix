@@ -1,0 +1,237 @@
+{
+  "id": "material-stormground-2",
+  "world": "mechanics/worldshape/stormground",
+  "standard": "codex/maelstrom",
+  "reaction": "Storm Conduction",
+  "setup": "One visible training target enters the field 0.3 m from the aim point",
+  "participant": "dummy:0",
+  "result": {
+    "reactionId": "rx:storm|water:ev:247:5+mc:197:1:terrain-impact",
+    "sourceEventIds": [
+      "ev:247:5",
+      "mc:197:1:terrain-impact"
+    ],
+    "participantIds": [
+      "dummy:0",
+      "dummy:1"
+    ],
+    "kind": "Storm Conduction",
+    "tier": 1,
+    "elements": [
+      "storm",
+      "water"
+    ],
+    "intensity": 0.85,
+    "depth": 1,
+    "position": [
+      1,
+      0,
+      -3
+    ],
+    "radius": 4,
+    "statusDeltas": [
+      {
+        "entityId": "dummy:0",
+        "added": "shocked"
+      },
+      {
+        "entityId": "dummy:1",
+        "added": "shocked"
+      }
+    ],
+    "worldDeltas": [],
+    "emittedEvents": [],
+    "presentationCues": [
+      {
+        "kind": "reaction",
+        "name": "Storm Conduction",
+        "tier": 1,
+        "rule": "conduct electricity through wet connected targets",
+        "elements": [
+          "storm",
+          "water"
+        ],
+        "position": [
+          1,
+          0,
+          -3
+        ],
+        "radius": 4,
+        "intensity": 0.85,
+        "depth": 1,
+        "reactionId": "rx:storm|water:ev:247:5+mc:197:1:terrain-impact"
+      }
+    ]
+  },
+  "log": [
+    {
+      "phase": "terrain",
+      "file": "material-stormground-2-terrain.jpg",
+      "tick": 239,
+      "energy": 85.9333333333333,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/stormground",
+          "id": "mc:197:1",
+          "expires": 458,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 3.466569577504788,
+              "z": -2.177786816374335,
+              "r": 0.55
+            },
+            {
+              "kind": "disc",
+              "x": -1.4665695775047878,
+              "z": -3.822213183625665,
+              "r": 0.55
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/stormground",
+          "element": "storm",
+          "expires": 458
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/stormground",
+          "id": "mc:197:1",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:197:1:cast-start",
+          "uid": "mechanics/worldshape/stormground",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/stormground",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 85 · Health 100%"
+    },
+    {
+      "phase": "reaction",
+      "file": "material-stormground-2-reaction.jpg",
+      "tick": 248,
+      "energy": 88.33333333333329,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/stormground",
+          "id": "mc:197:1",
+          "expires": 458,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 3.466569577504788,
+              "z": -2.177786816374335,
+              "r": 0.55
+            },
+            {
+              "kind": "disc",
+              "x": -1.4665695775047878,
+              "z": -3.822213183625665,
+              "r": 0.55
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/stormground",
+          "element": "storm",
+          "expires": 458
+        },
+        {
+          "id": "rg:ev:247:5",
+          "uid": "codex/maelstrom",
+          "element": "water",
+          "expires": 337
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/stormground",
+          "id": "mc:197:1",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:197:1:cast-start",
+          "uid": "mechanics/worldshape/stormground",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/stormground",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "ev:242:3",
+          "uid": "codex/maelstrom",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:pulse:242:hit",
+          "uid": "mechanics/worldshape/stormground",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "ev:247:5",
+          "uid": "codex/maelstrom",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Storm Conduction",
+          "sources": [
+            "ev:247:5",
+            "mc:197:1:terrain-impact"
+          ],
+          "participants": [
+            "dummy:0",
+            "dummy:1"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "shocked"
+            },
+            {
+              "entityId": "dummy:1",
+              "added": "shocked"
+            }
+          ]
+        }
+      ],
+      "visibleStatus": "Sovereignty 88 · Health 100%"
+    }
+  ]
+}

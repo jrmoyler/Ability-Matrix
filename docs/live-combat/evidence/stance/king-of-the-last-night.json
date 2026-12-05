@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 1381,
+        "tick": 194,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1513,
-        "energy": 91.19999999999966,
+        "tick": 320,
+        "energy": 90.46666666666634,
         "cooldowns": {
-          "stance": 1935
+          "stance": 748
         },
-        "recoveryUntil": 1425,
+        "recoveryUntil": 238,
         "bodies": [
           {
             "id": "caster",
@@ -93,7 +93,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:1395:9:finish:terrain-impact"
+          "rg:mc:208:1:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -128,7 +128,7 @@
         "Arm"
       ],
       "before": {
-        "tick": 1698,
+        "tick": 505,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -182,12 +182,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1798,
+        "tick": 605,
         "energy": 78.66666666666629,
         "cooldowns": {
-          "stance": 2241
+          "stance": 1048
         },
-        "recoveryUntil": 1731,
+        "recoveryUntil": 538,
         "bodies": [
           {
             "id": "caster",
@@ -212,7 +212,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:1701:11:finish:terrain-impact"
+          "rg:mc:508:3:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -223,22 +223,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 1448,
+      "tick": 261,
       "description": "King of the Last Night held; bank 0.089 from absorbed damage; caster health 0.772, sovereignty 83.83"
     },
     "payoff": {
-      "tick": 1474,
-      "description": "King of the Last Night released; dummy:0 health + shield 0.370 → 0.000; hit mc:1395:9:finish (1.239); bank 0.319 and held form consumed. Signature observations: delayed echo due at=1418; delayed echo due at=1430; delayed echo due at=1442"
+      "tick": 285,
+      "description": "King of the Last Night released; dummy:0 health + shield 0.370 → 0.000; hit mc:208:1:finish (1.239); bank 0.319 and held form consumed. Signature observations: delayed echo due at=231; stroke:1:echo:hit:dummy:2=0.63 applied to dummy:2; HP 0.37; shield absorbed 0, remaining 0; delayed echo due at=243; stroke:2:echo:hit:dummy:2=0.63 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; delayed echo due at=255; stroke:3:echo:hit:dummy:0=0.63 applied to dummy:0; HP 0.37; shield absorbed 0, remaining 0"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1760,
+      "tick": 567,
       "description": "King of the Last Night held; bank 0.084 from absorbed damage; caster health 0.784, sovereignty 82.83"
     },
     "payoff": {
-      "tick": 1796,
-      "description": "King of the Last Night released; dummy:2 health + shield 1.000 → 0.000; hit mc:1701:11:finish (1.004); bank 0.084 and held form consumed. Signature observations: delayed echo due at=1770; delayed echo due at=1783"
+      "tick": 603,
+      "description": "King of the Last Night released; dummy:2 health + shield 1.000 → 0.000; hit mc:508:3:finish (1.004); bank 0.084 and held form consumed. Signature observations: delayed echo due at=577; stroke:1:echo:hit:dummy:0=0.63 applied to dummy:0; HP 0.37; shield absorbed 0, remaining 0; delayed echo due at=590; stroke:2:echo:hit:dummy:0=0.63 applied to dummy:0; HP 0; shield absorbed 0, remaining 0"
     }
   }
 }

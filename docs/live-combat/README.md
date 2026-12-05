@@ -28,7 +28,7 @@ for family in weave stance counter worldshape convergence; do
 done
 ```
 
-To replay a single move, append its public slug, for example `node tools/live-combat.mjs counter facet-reprisal`. Set `MECHANICS_EVIDENCE_DIR` to a temporary directory for verification without replacing reviewed files. For a clean, isolated replay of one family, run `node tools/live-suite.mjs weave`. It records the checked-out commit and writes new evidence to a temporary directory. Audit all five existing family directories with `node tools/audit-live-routes.mjs`. Each successful two-route trace has a matching four-panel JPEG. Read the tick and outcome in each JSON alongside the image. A missing sheet or a missing passing review keeps the gate open.
+To replay a single move, append its public slug, for example `node tools/live-combat.mjs counter facet-reprisal`. Set `MECHANICS_EVIDENCE_DIR` to a temporary directory for verification without replacing reviewed files. For a clean, isolated replay of one family, run `node tools/live-suite.mjs weave`. It records the checked-out commit and the SHA-256 digest of the JavaScript bundle served during the run. Each replay writes fresh evidence to a temporary directory. Audit the traces and their independent review fingerprints with `node tools/audit-live-routes.mjs --reviewed`. Check the ten interaction pairs with `node tools/audit-live-pairs.mjs`. Each successful two-route trace has a matching four-panel JPEG. Read the tick and outcome in each JSON alongside the image. A missing sheet or a missing passing review keeps the gate open.
 
 ```sh
 python -m http.server 8193 --bind 127.0.0.1 --directory site

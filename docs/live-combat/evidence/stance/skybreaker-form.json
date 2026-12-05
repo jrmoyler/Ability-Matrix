@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 4029,
+        "tick": 195,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,37 +63,37 @@
         "pending": 0
       },
       "after": {
-        "tick": 4131,
-        "energy": 97.19999999999983,
+        "tick": 309,
+        "energy": 90.033333333333,
         "cooldowns": {
-          "stance": 4589
+          "stance": 737
         },
-        "recoveryUntil": 4079,
+        "recoveryUntil": 227,
         "bodies": [
           {
             "id": "caster",
             "health": 0.11833872500000003,
             "shield": 0,
             "at": [
+              1.32,
               0,
-              0,
-              0
+              -5.999
             ]
           },
           {
-            "id": "dummy:1",
-            "health": 1,
+            "id": "dummy:2",
+            "health": 0.6599999999999999,
             "shield": 0,
             "at": [
-              3.6,
+              -1.25,
               0,
-              -5.4
+              0.67
             ]
           }
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:4049:16:finish:terrain-impact"
+          "rg:mc:197:1:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -113,10 +113,29 @@
             -2.5
           ]
         },
+        {
+          "select": "matrix-expansion/mass-weft"
+        },
+        "Arm",
+        {
+          "keyDown": "KeyD"
+        },
+        {
+          "keyUp": "KeyD"
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "select": "mechanics/stance/skybreaker-form"
+        },
         "Arm"
       ],
       "before": {
-        "tick": 4316,
+        "tick": 494,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -170,21 +189,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 4420,
-        "energy": 77.9999999999996,
+        "tick": 659,
+        "energy": 67.83333333333265,
         "cooldowns": {
-          "stance": 4859
+          "stance": 1037
         },
-        "recoveryUntil": 4349,
+        "recoveryUntil": 527,
         "bodies": [
           {
             "id": "caster",
-            "health": 1,
+            "health": 0.751,
             "shield": 0,
             "at": [
-              1.95,
+              2.355,
               0,
-              0.153
+              2.142
             ]
           },
           {
@@ -200,7 +219,8 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:4319:18:finish:terrain-impact"
+          "rg:ev:598:19",
+          "rg:mc:497:3:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -211,22 +231,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 4075,
-      "description": "Skybreaker Form held; bank 0.181 from absorbed damage; caster health 0.118, sovereignty 88.33"
+      "tick": 223,
+      "description": "Skybreaker Form held; bank 0.300 from absorbed damage; caster health 1.000, sovereignty 88.33"
     },
     "payoff": {
-      "tick": 4092,
-      "description": "Skybreaker Form released; dummy:0 health + shield 1.000 → 0.000; hit mc:4049:16:finish (1.031); bank 0.181 and held form consumed. Signature observations: no separate passive observed"
+      "tick": 275,
+      "description": "Skybreaker Form released; dummy:0 health + shield 0.660 → 0.000; hit mc:197:1:finish (1.331); bank 0.481 and held form consumed. Signature observations: air step until=238; juggle:ev:216:3:hit:dummy:0=0.3 applied to dummy:0; HP 0.66; shield absorbed 0, remaining 0; juggle=hit dummy:0 0.3; juggle:ev:224:6:hit:dummy:1=0.3 applied to dummy:1; HP 0.66; shield absorbed 0, remaining 0; juggle=hit dummy:1 0.3; juggle:ev:236:9:hit:dummy:2=0.3 applied to dummy:2; HP 0.66; shield absorbed 0, remaining 0; juggle=hit dummy:2 0.3"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 4365,
-      "description": "Skybreaker Form held; bank 0.300 from absorbed damage; caster health 1.000, sovereignty 85.00"
+      "tick": 556,
+      "description": "Skybreaker Form held; bank 0.051 from absorbed damage; caster health 0.751, sovereignty 82.83"
     },
     "payoff": {
-      "tick": 4418,
-      "description": "Skybreaker Form released; dummy:0 health + shield 1.000 → 0.000; hit mc:4319:18:finish (1.750); bank 0.900 and held form consumed. Signature observations: air step until=4387; air step until=4414; air step until=4434"
+      "tick": 657,
+      "description": "Skybreaker Form released; dummy:2 health + shield 1.000 → 0.000; hit mc:497:3:finish (1.201); bank 0.351 and held form consumed. Signature observations: air step until=612; juggle:ev:599:20:hit:dummy:0=0.3 applied to dummy:0; HP 0.35; shield absorbed 0, remaining 0; juggle=hit dummy:0 0.3"
     }
   }
 }

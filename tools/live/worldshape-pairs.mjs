@@ -111,7 +111,7 @@ async function weaveAndWall(d,reverse) {
 }
 // Use ordinary standard casts to create the substrate or catalyst. Trace the
 // resolution participants and world deltas as well as the named reaction.
-async function materialInteraction(d, world, standard, reaction, index) {
+async function materialInteraction(d, world, standard, reaction, expectedStatus, index) {
   const id='material-'+world.split('/').at(-1)+'-'+index;
   await d.reset(world,'pair');
   const at=await d.frame.evaluate(uid=>{
@@ -133,11 +133,14 @@ async function materialInteraction(d, world, standard, reaction, index) {
   assert.ok(participant,'a visible live participant can enter the field');
   await d.advance(2);
   const terrain=await record(d,id,'terrain');
-  assert.ok(terrain.fields.some(r=>r.uid===world));
+  const field = terrain.fields.find(row => row.uid === world);
+  assert.ok(field, 'the selected field formed before the standard cast');
   await d.select(standard);
   await d.clickArm();
   // A cold pack loads asynchronously after Arm. Wait until the player can aim it.
   await d.frame.waitForFunction(uid => app.slot?.uid === uid && app.activeAim.isArmed, standard);
+  const pointer = await d.frame.evaluate(([x,z]) => review.aim(x,z), at);
+  await d.frame.locator('#viewport').hover({position:pointer, force:true});
   await d.advance(3);
   await d.aim(...at);
   let result;
@@ -148,15 +151,19 @@ async function materialInteraction(d, world, standard, reaction, index) {
   }
   if (!result) {
     const diagnostic = await d.frame.evaluate(() => ({
-      events: app.combat.manager.recentEvents.slice(-20).map(e => [e.type, e.abilityUid, e.element]),
+      events: app.combat.manager.recentEvents.slice(-20).map(e => [e.type, e.abilityUid, e.element, e.position, e.shape]),
       reactions: app.combat.manager.log.slice(-8).map(row => row.kind),
       regions: [...app.combat.manager.regions.values()].map(row => row.sourceUid)
     }));
     assert.fail(world + ' + ' + standard + ' expected ' + reaction + ': ' + JSON.stringify(diagnostic));
   }
   const impact=await record(d,id,'reaction');
+  const sources = impact.events.filter(event => result.sourceEventIds.includes(event.id));
+  const earlierEvents = new Set(terrain.events.map(event => event.id));
+  assert.ok(sources.some(event => event.uid === standard && !earlierEvents.has(event.id)), 'the new standard cast supplied the catalyst');
+  assert.ok(sources.some(event => event.uid === world && event.id === field.id + ':terrain-impact'), 'the field placed in this encounter supplied the substrate');
   assert.ok(result.participantIds.includes(participant),'reaction reached the named participant');
-  assert.ok(result.statusDeltas.some(delta=>delta.entityId===participant && delta.added),'applied reactive status');
+  assert.ok(result.statusDeltas.some(delta=>delta.entityId===participant && delta.added===expectedStatus),'applied ' + expectedStatus + ' to the participant');
   if(reaction==='Wildfire'||reaction==='Firestorm')assert.ok(result.worldDeltas.some(delta=>delta.element==='fire'),'spawned altered fire footprint');
   await writeFile(join(d.out,id+'.json'),JSON.stringify({id,world,standard,reaction,setup:'One visible training target enters the field 0.3 m from the aim point',participant,result,log:[terrain,impact]},null,2)+'\n');
 }
@@ -173,13 +180,13 @@ export async function pairs(d) {
     await writeFile(join(d.out, row.id + '.json'), JSON.stringify(row, null, 2) + '\n');
   }]);
   const materials = [
-    ['the-scorched-kingdom', 'codex/pollen', 'Wildfire'],
-    ['the-scorched-kingdom', 'codex/downburst', 'Firestorm'],
-    ['stormground', 'codex/maelstrom', 'Storm Conduction'],
-    ['the-glass-labyrinth', 'codex/aureole', 'Prism Cathedral']
+    ['the-scorched-kingdom', 'codex/pollen', 'Wildfire', 'burning'],
+    ['the-scorched-kingdom', 'codex/downburst', 'Firestorm', 'burning'],
+    ['stormground', 'codex/maelstrom', 'Storm Conduction', 'shocked'],
+    ['the-glass-labyrinth', 'codex/aureole', 'Prism Cathedral', 'dazzled']
   ];
-  for (const [index, [slug, spell, reaction]] of materials.entries()) {
-    cases.push([reaction, () => materialInteraction(d, 'mechanics/worldshape/' + slug, spell, reaction, index)]);
+  for (const [index, [slug, spell, reaction, status]] of materials.entries()) {
+    cases.push([reaction, () => materialInteraction(d, 'mechanics/worldshape/' + slug, spell, reaction, status, index)]);
   }
   const requested = process.env.WORLDSHAPE_CASE;
   const selected = requested ? cases.filter(([name]) => name === requested) : cases;

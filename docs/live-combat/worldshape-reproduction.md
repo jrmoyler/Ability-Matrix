@@ -27,3 +27,14 @@ To rerun a single interaction after a correction, set `WORLDSHAPE_CASE` when run
 ```sh
 WORLDSHAPE_CASE='Prism Cathedral' node tools/live-combat.mjs worldshape pairs
 ```
+
+### Material reactions through player controls
+
+After placing each terrain field, the player arms the standard cast, moves its reticle over the field and confirms. In the fixed-clock capture, the pointer needs a simulation tick to update the reticle before confirmation. Each replay checks that the reaction references the active field’s own terrain-impact event and a new event from the selected standard spell. The trace identifies the affected opponents and the status applied to the named target.
+
+| Existing field | Standard cast | Observed reaction |
+| --- | --- | --- |
+| The Scorched Kingdom | Pollen | [Wildfire burned two targets and created a fire footprint](evidence/worldshape/material-the-scorched-kingdom-0.json) · [Field](evidence/worldshape/material-the-scorched-kingdom-0-terrain.jpg) · [Reaction](evidence/worldshape/material-the-scorched-kingdom-0-reaction.jpg) |
+| The Scorched Kingdom | Downburst | [Firestorm burned two targets and created a fire footprint](evidence/worldshape/material-the-scorched-kingdom-1.json) · [Field](evidence/worldshape/material-the-scorched-kingdom-1-terrain.jpg) · [Reaction](evidence/worldshape/material-the-scorched-kingdom-1-reaction.jpg) |
+| Stormground | Maelstrom | [Storm Conduction shocked two targets on the conductive field](evidence/worldshape/material-stormground-2.json) · [Field](evidence/worldshape/material-stormground-2-terrain.jpg) · [Reaction](evidence/worldshape/material-stormground-2-reaction.jpg) |
+| The Glass Labyrinth | Aureole | [Prism Cathedral dazzled two targets inside the crystal field](evidence/worldshape/material-the-glass-labyrinth-3.json) · [Field](evidence/worldshape/material-the-glass-labyrinth-3-terrain.jpg) · [Reaction](evidence/worldshape/material-the-glass-labyrinth-3-reaction.jpg) |

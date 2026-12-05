@@ -8,8 +8,13 @@ Build the sandbox with `npm run build`. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_EX
 
 ```sh
 node tools/live-combat.mjs stance crown-of-the-first-ember
+node tools/live-combat.mjs stance solar-ascendant
 node tools/live-combat.mjs stance pairs
 node --test tests/stance-variants.test.mjs tests/sovereign-actions.test.mjs
 ```
 
 The two focused test files passed all 40 cases. The paired encounters verify that a perfect counter protects the stance bank, an early guard allows a hit into the bank, and a held stance and terrain can coexist in either cast order. The terrain-refusal trace checks the original ridge identifier through release. [Counter encounter](evidence/stance/aegis-backdraft.json) · [Stance then terrain](evidence/stance/aegis-ridge-stance-first.json) · [Terrain then stance](evidence/stance/aegis-ridge-terrain-first.json).
+
+## Solar Ascendant crossing
+
+On the Cast route, the practice caster dashes across the first trail. On manual Arm, the player aims Daybreak Exposure at the right flank, sprints across its resolved trail, and aims Mass Weft at the other flank. Both crossings deal 0.65 damage to the third sparring partner. On the recorded manual run, the stance bank rises from 0.066 to 0.516 before release. [Input ledger and impacts](evidence/stance/solar-ascendant.json) · [Trigger and release frames](evidence/stance/solar-ascendant.jpg).

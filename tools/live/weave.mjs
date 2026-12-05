@@ -366,11 +366,13 @@ export function dispose({app,state}) {
 // the route runner. There are no additional casts, attacks or forced resets.
 export async function exercise(driver, uid, mode) {
   if (uid !== 'mechanics/weave/tectonic-triangulation') return;
+  // The spellbook posts its Cast message across the iframe. Return control to
+  // the browser between advances so it can deliver that input before expiry.
+  let raised = false;
+  for (let i = 0; i < 100 && !raised; i++) raised = (await driver.advance(3)).done;
+  if (!raised) throw Error('Tectonic summit did not reach the standing caster');
   const timeline=await driver.frame.evaluate(async()=>{
     const systems=app.combat.mechanics.systems;
-    for(let i=0;i<180;i++) {
-      if ((await review.advance(1)).done) break;
-    }
     const edges=[...systems.weave.tectonicFields()];
     if (edges.length!==1) throw Error('Tectonic floor never became walkable');
     const center=edges[0].vertices.reduce((v,node)=>v.map((n,i)=>n+node[i]/3),[0,0,0]);
