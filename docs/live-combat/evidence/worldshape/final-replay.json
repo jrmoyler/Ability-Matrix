@@ -6,7 +6,22 @@
   "suiteRoutes": 44,
   "followUp": {
     "command": "node tools/live-combat.mjs worldshape the-glass-labyrinth",
-    "successfulRoutes": 2
+    "successfulRoutes": 2,
+    "controlDiagnostic": {
+      "withoutCanvasCheck": {
+        "screenPoint": [
+          60.05586014570878,
+          278.136748787462
+        ],
+        "elementUnderPointer": "details.duel-panel",
+        "armedAfterClick": true,
+        "spawnedProjectiles": 0
+      },
+      "withCanvasCheck": {
+        "trace": "the-glass-labyrinth.json",
+        "sheet": "the-glass-labyrinth.jpg"
+      }
+    }
   },
   "replayDriverSha256": {
     "tools/live/worldshape.mjs": "d97bcfba02bdbc0cf16b3fbeb19b97ce6b8c0c7958818ff1afe2d93e51e02e27",
