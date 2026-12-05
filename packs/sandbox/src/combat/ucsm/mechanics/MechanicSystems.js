@@ -32,6 +32,26 @@ export class WeavingManager {
     this.hitCooldowns = new Map();
     this.floodCooldowns = new Map();
     this.floodCasts = new Map();
+    /**
+     * Sandbox rule (off by default, so encounters keep strict weaving): when
+     * this returns true for an owner, that owner's own anchors give way to a
+     * new one — another weave's anchors when the weave changes, one it would
+     * stand on, the oldest when the limit is reached — so a weave cast is
+     * never refused because of the caster's own earlier anchors.
+     */
+    this.yieldsOwn = () => false;
+  }
+  /** Own anchors that give way for `c` (empty when none may). */
+  _yielding(c) {
+    const out = new Set();
+    if (!this.yieldsOwn(c.ownerId)) return out;
+    const s = this.s, p = s.preset(c), uid = c.uid ?? P.weave.uid;
+    const own = sorted(this.anchors).filter((a) => a.ownerId === c.ownerId).sort((a, b) => a.expiresTick - b.expiresTick);
+    // Another weave's anchors, and one this new anchor would stand on, step aside.
+    for (const a of own) if ((a.uid ?? P.weave.uid) !== uid || dist(a.position, c.position) < 1.5) out.add(a.id);
+    const spare = own.filter((a) => !out.has(a.id));
+    while (spare.length && (spare.length >= p.maxAnchors || this.anchors.size - out.size >= s.b.maxAnchors)) out.add(spare.shift().id);
+    return out;
   }
   draftSpeed(x, z, team) {
     for (const link of this.links) {
@@ -44,11 +64,12 @@ export class WeavingManager {
   }
   placement(c) {
     const s = this.s, p = s.preset(c);
-    const own = [...this.anchors.values()].filter((a) => a.ownerId === c.ownerId);
+    const yielding = this._yielding(c);
+    const own = [...this.anchors.values()].filter((a) => a.ownerId === c.ownerId && !yielding.has(a.id));
     const links = [];
     let reason = null;
     if (Math.hypot(c.position[0], c.position[2]) > s.b.arenaRadius) reason = 'outside cast range';
-    else if (own.length >= p.maxAnchors || this.anchors.size >= s.b.maxAnchors) reason = 'anchor limit';
+    else if (own.length >= p.maxAnchors || this.anchors.size - yielding.size >= s.b.maxAnchors) reason = 'anchor limit';
     else if (own.some((a) => (a.uid ?? P.weave.uid) !== (c.uid ?? P.weave.uid))) reason = 'remove existing anchors before changing weave';
     else if (own.some((a) => dist(a.position, c.position) < 1.5)) reason = 'anchors too close';
     else if (own.length) {
@@ -63,6 +84,10 @@ export class WeavingManager {
   activate(c) {
     const { reason } = this.placement(c);
     if (reason) return reason;
+    for (const id of this._yielding(c)) {
+      const old = this.anchors.get(id);
+      if (old) this.breakAnchor(old, { shatter: false, cue: 'anchor-expire' });
+    }
     const s = this.s, p = s.preset(c);
     const a = { ...c, id: c.id, health: p.anchorHealth, expiresTick: s.m.tick + s.t(p.life) };
     this.anchors.set(a.id, a);
@@ -165,7 +190,7 @@ export class WeavingManager {
       for (const cast of interrupted) s.result(cast, 'Interrupted by Neural Thunder Grid');
     }
   }
-  breakAnchor(a, { shatter = true } = {}) {
+  breakAnchor(a, { shatter = true, cue = 'anchor-break' } = {}) {
     this.anchors.delete(a.id);
     // Links are rebuilt at tick start; invalidate affected ones now, not
     // on the next tick. Pending events from those links must not land
@@ -190,7 +215,7 @@ export class WeavingManager {
       this.s.m.cancelEvents((event) => event.ownerId === a.ownerId && casts.has(event.castId));
       this.s.m.cues = this.s.m.cues.filter((cue) => !(cue.kind === 'mechanic' && cue.ownerId === a.ownerId && casts.has(cue.id)));
     }
-    this.s.cue('anchor-break', a);
+    this.s.cue(cue, a);
     const p = this.s.preset(a);
     if (shatter && p.behavior === 'shatter' && this.s.alive(a.ownerId)) {
       const c = { ...a, id: `${a.id}:shatter:${this.s.m.tick}` };
@@ -646,13 +671,40 @@ export class WorldshapeManager {
   constructor(s) {
     this.s = s;
     this.regions = new Map();
+    /**
+     * Sandbox rule (off by default, so encounters keep strict terrain): when
+     * this returns true for an owner, that owner's own standing terrain gives
+     * way to its next shape — the oldest when the budget is full, any that
+     * overlaps the new footprint — so a terrain cast always rises.
+     */
+    this.yieldsOwn = () => false;
+  }
+  /** Own regions that would have to give way for `c` to rise (empty when none may). */
+  _yielding(c) {
+    if (!this.yieldsOwn(c.ownerId)) return new Set();
+    const s = this.s, p = s.preset(c), own = [...this.regions.values()].filter((r) => r.ownerId === c.ownerId);
+    const out = new Set(own.filter((r) => dist(r.position, c.position) < p.radius + s.preset(r).radius).map((r) => r.id));
+    const spare = own.filter((r) => !out.has(r.id)).sort((a, b) => a.formedTick - b.formedTick);
+    while (spare.length && this.regions.size - out.size >= s.b.maxWorldshapes) out.add(spare.shift().id);
+    return out;
+  }
+  /** Retire one region now, exactly as its natural expiry does. */
+  retire(id) {
+    const r = this.regions.get(id);
+    if (!r) return false;
+    this.regions.delete(id);
+    this.s.m.regions.delete(`rg:${r.id}:terrain-impact`);
+    this.s.cue('terrain-expire', r);
+    return true;
   }
   placement(c) {
     const s = this.s, p = s.preset(c);
-    if (this.regions.size >= s.b.maxWorldshapes) return { reason: 'terrain budget' };
+    const yielding = this._yielding(c);
+    if (this.regions.size - yielding.size >= s.b.maxWorldshapes) return { reason: 'terrain budget' };
     if (Math.hypot(c.position[0], c.position[2]) + p.radius > s.b.arenaRadius)
       return { reason: 'terrain outside arena' };
     for (const region of this.regions.values()) {
+      if (yielding.has(region.id)) continue;
       if (dist(region.position, c.position) < p.radius + s.preset(region).radius)
         return { reason: 'terrain overlap' };
     }
@@ -669,6 +721,7 @@ export class WorldshapeManager {
     const s = this.s, p = s.preset(c);
     const { reason, ridges } = this.placement(c);
     if (reason) return reason;
+    for (const id of this._yielding(c)) this.retire(id);
     const r = { ...c, ridges, formedTick: s.m.tick, expiresTick: s.m.tick + s.t(p.life), nextPulse: s.m.tick + s.t(p.pulse ?? p.life) };
     if (!s.emit(c, { type: 'terrain-impact', shape: disc(c.position, p.radius), durationTicks: s.t(p.life) })) return 'event budget';
     this.regions.set(r.id, r);
@@ -826,9 +879,7 @@ export class WorldshapeManager {
   update() {
     for (const [id, r] of this.regions)
       if (r.expiresTick <= this.s.m.tick || !this.s.alive(r.ownerId)) {
-        this.regions.delete(id);
-        this.s.m.regions.delete(`rg:${r.id}:terrain-impact`);
-        this.s.cue('terrain-expire', r);
+        this.retire(id);
       } else {
         const p = this.s.preset(r);
         if (p.pulse && this.s.m.tick >= r.nextPulse) {

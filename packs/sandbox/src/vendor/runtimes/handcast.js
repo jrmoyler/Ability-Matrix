@@ -59,11 +59,14 @@ export async function create(host) {
 
   const assets = new AssetLoader();
   const m = runtime.models;
-  const drone = await assets.loadGLTF('./models/drone.glb');
+  // The three rigs download and parse side by side.
+  const [drone, monowheel, phoenix] = await Promise.all([
+    assets.loadGLTF('./models/drone.glb'),
+    assets.loadGLTF('./models/monowheelArmyBot.glb'),
+    assets.loadGLTF('./models/phoenix_bird.glb')
+  ]);
   m.drone = buildDroneRig(drone.scene, { span: settings.drone.size });
-  const monowheel = await assets.loadGLTF('./models/monowheelArmyBot.glb');
   m.monowheel = buildMonowheelRig(monowheel.scene, { height: settings.monowheel.size });
-  const phoenix = await assets.loadGLTF('./models/phoenix_bird.glb');
   await assets.settled?.();
   m.phoenix = buildPhoenixRig(phoenix, { wingspan: settings.phoenix.wingspan });
 

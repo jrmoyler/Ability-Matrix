@@ -1,9 +1,9 @@
 /**
- * The seven source repos, as engines the sandbox loads on first use.
+ * The seven source repos, as engines hosted in the one sandbox.
  *
- * Each import is its own chunk, so opening the sandbox costs the native engine
- * only; picking, say, the Dragon pulls in the Ability Casting engine and its
- * seven rigs the first time and never again.
+ * Each import is its own chunk, fetched in parallel behind the loading veil
+ * (App#load), so every engine is in the scene before the first cast and no
+ * selection or cast ever waits for one to download.
  */
 export const VENDOR_PACKS = {
   linear: { title: 'Linear Ability Casting', load: () => import('../vendor/runtimes/linear.js') },

@@ -370,7 +370,9 @@ export class App {
       input: this.input,
       // The WebGPU packs draw on a canvas stacked over this one.
       canvas: this.renderer.gl.domElement,
-      renderer: this.renderer
+      renderer: this.renderer,
+      // Raised mechanic terrain, so every renderer shares one ground.
+      terrain: () => this.combat?.mechanics?.presentation?.terrainRoots?.() ?? []
     };
   }
 
@@ -500,11 +502,24 @@ export class App {
       const check = () => (performance.now() - this._lastCastAt < 900 || this.isBusy() ? setTimeout(check, 200) : go());
       check();
     });
-    const packs = Object.keys(VENDOR_PACKS);
-    this.warmup.total = this.uids.length + packs.length;
-    // Natives first: they are already loaded and the most common picks.
+    // Every engine is loaded at boot; one that failed then gets a second try
+    // here, before its abilities are warmed with everyone else's.
+    for (const pack of Object.keys(VENDOR_PACKS)) {
+      if (this.runtimes.has(pack)) continue;
+      await idle();
+      try {
+        await this.loadRuntime(pack, { quiet: true });
+      } catch (error) {
+        console.warn(`[warm] ${pack}`, error);
+      }
+    }
+    const uids = this.uids;
+    this.warmup.total = uids.length;
     const warmOne = async (uid) => {
-      if (this._warmed.has(uid)) return;
+      if (this._warmed.has(uid)) {
+        this.warmup.done += 1;
+        return;
+      }
       await idle();
       const ref = this.parse(uid);
       try {
@@ -520,19 +535,8 @@ export class App {
       }
       this.warmup.done += 1;
     };
-    const draw = lowMemory ? async () => {} : warmOne;
-    for (const uid of this.uids) await draw(uid);
-    for (const pack of packs) {
-      await idle();
-      try {
-        const runtime = await this.loadRuntime(pack, { quiet: true });
-        this.warmup.total += runtime.ids.length;
-        for (const id of runtime.ids) await draw(`${pack}/${id}`);
-      } catch (error) {
-        console.warn(`[warm] ${pack}`, error);
-      }
-      this.warmup.done += 1;
-    }
+    // Low-memory devices keep every engine loaded but build abilities on use.
+    if (!lowMemory) for (const uid of uids) await warmOne(uid);
     this.warmup.running = false;
     this.warmup.finished = true;
     return this.warmup;
@@ -541,6 +545,11 @@ export class App {
   /** Whether a cast is still playing out (the warm-up waits for quiet). */
   isBusy() {
     if (this._selecting > 0) return true;
+    // A warm draw costs a frame; spend it while the caster stands still, not
+    // mid-stride where a dropped frame reads as lag.
+    const v = this.locomotion?.velocity;
+    if (v && Math.hypot(v.x, v.z) > 0.2) return true;
+    if (this.combat?.mechanics?.auto?._session) return true;
     if (this.abilities.active.length) return true;
     for (const runtime of this.runtimes.values()) if (runtime.active.length) return true;
     return false;
@@ -636,7 +645,14 @@ export class App {
 
   /* ------------------------------------------------------------------ */
 
-  /** Load assets, warm the shader cache, then start the loop. */
+  /**
+   * Load assets and every engine, warm the shader cache, then start the loop.
+   *
+   * The sandbox is one place: every engine that hosts a castable — the native
+   * one and the seven source packs — is in the scene before the veil lifts, so
+   * no selection or cast ever stops to download, parse or build an engine.
+   * Everything that does not depend on the environment loads side by side.
+   */
   async load() {
     const assets = new AssetLoader();
 
@@ -645,14 +661,33 @@ export class App {
     await this.environment.loadEnvironment(hdr);
     frame.uEnvMap.value = this.environment.equirect;
 
-    this.loading.setProgress(0.35, 'Loading floor…');
-    await this.ground.loadTextures(assets);
-
-    this.loading.setProgress(0.5, 'Loading character…');
-    await this.character.load(new CharacterAssets());
-
-    this.loading.setProgress(0.72, 'Loading targets…');
-    await this.dummies.load(assets);
+    const packs = Object.keys(VENDOR_PACKS);
+    const jobs = [
+      ['floor', this.ground.loadTextures(assets)],
+      ['character', this.character.load(new CharacterAssets())],
+      ['targets', this.dummies.load(assets)],
+      ...packs.map((pack) => [VENDOR_PACKS[pack].title, this.loadRuntime(pack, { quiet: true })])
+    ];
+    let settled = 0;
+    const pending = new Set(jobs.map(([name]) => name));
+    const report = () => {
+      const next = pending.values().next().value;
+      this.loading.setProgress(0.1 + 0.75 * (settled / jobs.length), next ? `Loading ${next}…` : 'Loading…');
+    };
+    report();
+    const results = await Promise.allSettled(jobs.map(([name, job]) => job.finally(() => {
+      settled += 1;
+      pending.delete(name);
+      report();
+    })));
+    // The floor, caster and targets are the sandbox itself; a failed source
+    // engine is retried on first use instead of taking the whole page down.
+    results.forEach((result, i) => {
+      if (result.status === 'fulfilled') return;
+      const [name] = jobs[i];
+      if (i < 3) throw result.reason;
+      console.warn(`[boot] ${name} did not load; it will retry on first use`, result.reason);
+    });
 
     await this._precompile(0.85, 0.99);
 
