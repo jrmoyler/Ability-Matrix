@@ -9,7 +9,7 @@ import { Raycaster, Plane, Vector2, Vector3 } from 'three';
 import { MechanicSystems } from './MechanicSystems.js';
 import { MechanicPresentation } from './MechanicPresentation.js';
 import { MechanicControls } from './MechanicControls.js';
-import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS } from './presets.js';
+import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS, MECHANIC_BUDGET } from './presets.js';
 import { shapeContains } from '../CombatStateManager.js';
 import { issueMechanicCast } from './MechanicCommand.js';
 import { attachMechanicFeedback } from './ConvergenceCounterStanceFeedback.js';
@@ -17,13 +17,30 @@ import { WeavePlacementPreview } from './WeavePlacementPreview.js';
 import { weaveBeat } from './WeaveBeats.js';
 import { worldshapeBeat } from './WorldshapeBeats.js';
 import { MechanicAutoCast } from './MechanicAutoCast.js';
+import { settings as sandboxSettings } from '../../../config/settings.js';
+
+/**
+ * How far past the caster's walking boundary a mechanic may still land: the
+ * longest mechanic reach plus the widest terrain footprint. The sandbox lets
+ * the caster walk anywhere inside `settings.move.arenaRadius`, and every
+ * mechanic has to work wherever the caster stands.
+ */
+const MECHANIC_REACH = 16;
+export function mechanicArenaRadius(walk = sandboxSettings.move?.arenaRadius) {
+  return Math.max(MECHANIC_BUDGET.arenaRadius, (Number.isFinite(walk) ? walk : 0) + MECHANIC_REACH);
+}
 
 /** Sandbox glue. All gameplay runs in UCSM; this owns input, audio and scene lifetime. */
 export class MechanicHost {
   constructor(adapter) {
     this.adapter = adapter;
     this.app = adapter.app;
-    this.systems = new MechanicSystems(adapter.manager);
+    this.systems = new MechanicSystems(adapter.manager, { arenaRadius: mechanicArenaRadius() });
+    // Outside a duel the caster's own terrain and anchors give way to its next
+    // cast, so a move always lands wherever, and however often, it is cast.
+    const sandboxOwner = (ownerId) => ownerId === 'caster' && this.app.duel?.mode !== 'duel';
+    this.systems.worldshape.yieldsOwn = sandboxOwner;
+    this.systems.weave.yieldsOwn = sandboxOwner;
     this.presentation = new MechanicPresentation(this.app.scene, this.systems);
     // Convergence, counter and stance beats shake, flash and punch the light through the ability context.
     attachMechanicFeedback(this.presentation, this.app.abilities?.ctx);
@@ -299,6 +316,8 @@ export class MechanicHost {
     if (this.audio.state !== 'running') void this.audio.resume().catch(() => {});
   }
   update() {
+    // One arena: the combat boundary follows the walkable one (editor slider included).
+    this.systems.b.arenaRadius = mechanicArenaRadius();
     this.auto?.practiceScene?.update();
     this.presentation.update();
     this.convergenceIngredientCount = null;

@@ -365,6 +365,8 @@ export class GpuLayer {
     const roots = [];
     if (this.host.character?.root) roots.push(this.host.character.root);
     for (const slot of this.host.dummies?.slots ?? []) if (slot.dummy?.root) roots.push(slot.dummy.root);
+    // Raised mechanic terrain hides a shot behind it, as the flat floor does.
+    roots.push(...(this.host.terrain?.() ?? []));
     for (const root of roots) {
       if (!visibleInScene(root)) continue;
       root.traverseVisible((node) => {

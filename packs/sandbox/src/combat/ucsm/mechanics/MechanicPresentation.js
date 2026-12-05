@@ -33,6 +33,9 @@ import { buildWorldshapeTelegraph, buildWorldshapeVariant, buildWorldshapePulse,
 const TAU = Math.PI * 2;
 const up = new Vector3(0, 1, 0);
 
+/** Presentation kinds that are raised, solid ground rather than a marker or an effect. */
+const TERRAIN_KINDS = new Set(['worldshape', 'counter-ridge', 'tectonic-field', 'titan-uplift']);
+
 /** Solid geometry first, emissive detail second. Shared immutable resources; bounded live objects. */
 export class MechanicPresentation {
   constructor(scene, systems) {
@@ -473,6 +476,12 @@ export class MechanicPresentation {
     const id = `vfx:${c.id}:${c.phase}:${c.tick}`;
     this.add(id, c.phase, c, durations[c.phase]);
     this.effects.push(id);
+  }
+  /** Raised ground every renderer must treat as solid (the WebGPU shot layer reads these). */
+  terrainRoots() {
+    const out = [];
+    for (const i of this.items.values()) if (TERRAIN_KINDS.has(i.kind)) out.push(i.g);
+    return out;
   }
   remove(id) {
     const i = this.items.get(id);

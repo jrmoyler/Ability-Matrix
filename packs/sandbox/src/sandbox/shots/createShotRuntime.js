@@ -169,6 +169,35 @@ export async function createShotRuntime(spec) {
   /** Called by the sandbox after it has drawn its own frame. */
   runtime.afterRender = () => layer.render();
 
+  /**
+   * Build a shot and draw it once on the layer, so its node materials are
+   * compiled before the first cast rather than during it. The sandbox's own
+   * warm draw cannot do this: the shot lives on the WebGPU renderer. The next
+   * frame redraws the layer, so the warm frame never stays on screen.
+   */
+  runtime.prewarm = (id) => {
+    const pool = runtime.manager.pools.get(id);
+    if (!pool) return null;
+    const ability = pool.acquire();
+    const hidden = [];
+    const culled = [];
+    ability.group.traverse((node) => {
+      if (node.visible === false) { node.visible = true; hidden.push(node); }
+      if (node.frustumCulled === true) { node.frustumCulled = false; culled.push(node); }
+    });
+    try {
+      layer.render(true);
+    } catch (error) {
+      console.warn(`[warm] ${spec.pack}/${id}`, error);
+    } finally {
+      for (const node of hidden) node.visible = false;
+      for (const node of culled) node.frustumCulled = true;
+      pool.release(ability);
+      layer.markFrame();
+    }
+    return null;
+  };
+
   const baseClear = runtime.clear;
   runtime.clear = () => {
     baseClear();
