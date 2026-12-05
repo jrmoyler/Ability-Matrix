@@ -1,0 +1,265 @@
+{
+  "uid": "mechanics/stance/maestro-of-ruin",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/maestro-of-ruin"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 303,
+        "energy": 92.33333333333304,
+        "cooldowns": {
+          "stance": 737
+        },
+        "recoveryUntil": 227,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.161328125,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.96,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:197:1:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/maestro-of-ruin"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "select": "matrix-expansion/daybreak-exposure"
+        },
+        "Arm",
+        {
+          "arena": [
+            2.8,
+            -2.4
+          ]
+        },
+        {
+          "select": "matrix-expansion/mass-weft"
+        },
+        "Arm",
+        {
+          "arena": [
+            0,
+            -4
+          ]
+        },
+        {
+          "select": "matrix-expansion/vigil-of-embers"
+        },
+        "Arm",
+        {
+          "arena": [
+            -2.8,
+            -2.4
+          ]
+        },
+        {
+          "select": "mechanics/stance/maestro-of-ruin"
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 488,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 821,
+        "energy": 39.833333333332945,
+        "cooldowns": {
+          "stance": 1031
+        },
+        "recoveryUntil": 521,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.775,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.889,
+              0,
+              -9.508
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:491:3:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 238,
+      "description": "Maestro of Ruin held; bank 0.850; caster health 1.000, sovereignty 85.83"
+    },
+    "payoff": {
+      "tick": 266,
+      "description": "Maestro of Ruin released; dummy:0 health + shield 0.960 → 0.000; hit mc:197:1:finish (2.130); bank 1.130 and held form consumed. Signature observations: cadence beats=1; cadence beats=2; cadence beats=0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 550,
+      "description": "Maestro of Ruin held; bank 0.075; caster health 0.775, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 819,
+      "description": "Maestro of Ruin released; dummy:6 health + shield 1.000 → 0.000; hit mc:491:3:finish (2.775); bank 1.775 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=554 from 0,0,0 to  for 0; cadence beats=1; hit matrix-expansion/daybreak-exposure=577 from 2.8,0,-2.4 to dummy:0 for 1.4499435110406473; cast-start matrix-expansion/mass-weft=589 from 0,0,0 to  for 0; cadence beats=2; hit matrix-expansion/mass-weft=596 from 0,0,-2 to dummy:1 for 0.35; cast-start matrix-expansion/vigil-of-embers=608 from 0,0,0 to  for 0; cadence beats=0; hit matrix-expansion/vigil-of-embers=615 from -2.81,0,-2.41 to dummy:1,dummy:2 for 0.4; hit matrix-expansion/mass-weft=627 from 0,0,-2 to dummy:1 for 0.35; hit matrix-expansion/vigil-of-embers=651 from -2.81,0,-2.41 to dummy:2 for 0.4; hit matrix-expansion/vigil-of-embers=687 from -2.81,0,-2.41 to dummy:2 for 0.4"
+    }
+  }
+}

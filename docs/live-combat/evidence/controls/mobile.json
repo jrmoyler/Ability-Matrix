@@ -17,19 +17,19 @@
     "Arm again to release"
   ],
   "cast": {
-    "tick": 54,
+    "tick": 71,
     "ridges": [
       {
-        "id": "mc:30:1",
+        "id": "mc:49:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ridges": 3
       }
     ],
     "stance": null,
-    "energy": 81.13333333333331,
+    "energy": 80.59999999999998,
     "results": [
       {
-        "id": "mc:30:1",
+        "id": "mc:49:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ok": true,
         "reason": null
@@ -37,25 +37,25 @@
     ]
   },
   "arm": {
-    "tick": 104,
+    "tick": 121,
     "ridges": [
       {
-        "id": "mc:30:1",
+        "id": "mc:49:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ridges": 3
       }
     ],
     "stance": "mechanics/stance/aegis-exemplar",
-    "energy": 82.4666666666666,
+    "energy": 81.06666666666659,
     "results": [
       {
-        "id": "mc:30:1",
+        "id": "mc:49:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ok": true,
         "reason": null
       },
       {
-        "id": "mc:88:2",
+        "id": "mc:103:2",
         "uid": "mechanics/stance/aegis-exemplar",
         "ok": true,
         "reason": null
@@ -63,31 +63,31 @@
     ]
   },
   "release": {
-    "tick": 115,
+    "tick": 128,
     "ridges": [
       {
-        "id": "mc:30:1",
+        "id": "mc:49:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ridges": 3
       }
     ],
     "stance": null,
-    "energy": 81.49999999999989,
+    "energy": 79.89999999999989,
     "results": [
       {
-        "id": "mc:30:1",
+        "id": "mc:49:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ok": true,
         "reason": null
       },
       {
-        "id": "mc:88:2",
+        "id": "mc:103:2",
         "uid": "mechanics/stance/aegis-exemplar",
         "ok": true,
         "reason": null
       },
       {
-        "id": "mc:112:3",
+        "id": "mc:127:3",
         "uid": "mechanics/stance/aegis-exemplar",
         "ok": true,
         "reason": null
@@ -105,7 +105,7 @@
     "stance": {
       "count": 23,
       "reachable": [
-        "Alt+X · Aegis Exemplar · 16.8s",
+        "Alt+X · Aegis Exemplar · 16.9s",
         "Warframe Overdrive"
       ]
     },
@@ -119,7 +119,7 @@
     "worldshape": {
       "count": 23,
       "reachable": [
-        "Alt+V · Continental Uprising · 10.9s",
+        "Alt+V · Continental Uprising · 11.1s",
         "Bastion Geometry"
       ]
     },
@@ -130,5 +130,6 @@
         "Kinetic Convergence"
       ]
     }
-  }
+  },
+  "productionEntrySha256": "0737d0a457b8489682b813ddd1befffb80116cf29175f624cec8079ffc5fbacd"
 }

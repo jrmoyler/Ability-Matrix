@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 193,
+        "tick": 1008,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 307,
-        "energy": 90.46666666666634,
+        "tick": 1134,
+        "energy": 91.19999999999966,
         "cooldowns": {
-          "stance": 735
+          "stance": 1556
         },
-        "recoveryUntil": 225,
+        "recoveryUntil": 1046,
         "bodies": [
           {
             "id": "caster",
@@ -93,7 +93,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:195:1:finish:terrain-impact"
+          "rg:mc:1016:5:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -114,13 +114,23 @@
           ]
         },
         {
+          "select": "matrix-expansion/daybreak-exposure"
+        },
+        "Arm",
+        {
+          "arena": [
+            2.8,
+            -2.4
+          ]
+        },
+        {
           "select": "matrix-expansion/mass-weft"
         },
         "Arm",
         {
           "arena": [
-            0.55,
-            -2.5
+            0,
+            -4
           ]
         },
         {
@@ -129,18 +139,8 @@
         "Arm",
         {
           "arena": [
-            3.6,
-            -5.4
-          ]
-        },
-        {
-          "select": "matrix-expansion/hollow-meridian"
-        },
-        "Arm",
-        {
-          "arena": [
-            -1.25,
-            0.67
+            -2.8,
+            -2.4
           ]
         },
         {
@@ -149,7 +149,7 @@
         "Arm"
       ],
       "before": {
-        "tick": 492,
+        "tick": 1319,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -203,12 +203,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 800,
-        "energy": 43.99999999999955,
+        "tick": 1652,
+        "energy": 39.833333333332945,
         "cooldowns": {
-          "stance": 1035
+          "stance": 1862
         },
-        "recoveryUntil": 525,
+        "recoveryUntil": 1352,
         "bodies": [
           {
             "id": "caster",
@@ -219,11 +219,21 @@
               0,
               0
             ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.827,
+              0,
+              -9.519
+            ]
           }
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:495:3:finish:terrain-impact"
+          "rg:mc:1322:7:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -234,22 +244,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 248,
-      "description": "Venom Regent held; bank 0.076 from absorbed damage; caster health 0.759, sovereignty 83.83"
+      "tick": 1069,
+      "description": "Venom Regent held; bank 0.076; caster health 0.759, sovereignty 83.83"
     },
     "payoff": {
-      "tick": 272,
-      "description": "Venom Regent released; dummy:0 health + shield 0.960 → 0.000; hit mc:195:1:finish (1.217); bank 0.267 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation:ev:235:7:hit:dummy:2=0.33 applied to dummy:2; HP 0.63; shield absorbed 0, remaining 0; mutation=hit dummy:2 0.33"
+      "tick": 1095,
+      "description": "Venom Regent released; dummy:0 health + shield 0.960 → 0.000; hit mc:1016:5:finish (1.217); bank 0.267 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation:ev:1056:39:hit:dummy:2=0.33 applied to dummy:2; HP 0.63; shield absorbed 0, remaining 0; mutation=hit dummy:2 0.33"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 554,
-      "description": "Venom Regent held; bank 0.072 from absorbed damage; caster health 0.772, sovereignty 82.83"
+      "tick": 1381,
+      "description": "Venom Regent held; bank 0.072; caster health 0.772, sovereignty 82.83"
     },
     "payoff": {
-      "tick": 798,
-      "description": "Venom Regent released; dummy:2 health + shield 1.000 → 0.000; hit mc:495:3:finish (1.022); bank 0.072 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation:ev:594:22:hit:dummy:0=0.33 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; mutation=hit dummy:0 0.33; mutation:ev:622:24:hit:dummy:1=0.33 applied to dummy:1; HP 0; shield absorbed 0, remaining 0; mutation=hit dummy:1 0.33"
+      "tick": 1650,
+      "description": "Venom Regent released; dummy:7 health + shield 1.000 → 0.000; hit mc:1322:7:finish (1.022); bank 0.072 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=1385 from 0,0,0 to  for 0; venom mutation=1; hit matrix-expansion/daybreak-exposure=1408 from 2.8,0,-2.4 to dummy:0 for 1.4499474192516648; cast-start matrix-expansion/mass-weft=1420 from 0,0,0 to  for 0; venom mutation=2; hit matrix-expansion/mass-weft=1427 from 0,0,-2 to dummy:1 for 0.35; cast-start matrix-expansion/vigil-of-embers=1439 from 0,0,0 to  for 0; venom mutation=3; hit matrix-expansion/vigil-of-embers=1446 from -2.81,0,-2.41 to dummy:1,dummy:2 for 0.4; mutation:ev:1446:57:hit:dummy:1=0.33 applied to dummy:1; HP 0; shield absorbed 0, remaining 0; mutation=hit dummy:1 0.33; hit matrix-expansion/vigil-of-embers=1482 from -2.81,0,-2.41 to dummy:2 for 0.4; hit matrix-expansion/vigil-of-embers=1518 from -2.81,0,-2.41 to dummy:2 for 0.4"
     }
   }
 }

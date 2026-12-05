@@ -17,19 +17,19 @@
     "Arm again to release"
   ],
   "cast": {
-    "tick": 44,
+    "tick": 65,
     "ridges": [
       {
-        "id": "mc:21:1",
+        "id": "mc:43:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ridges": 3
       }
     ],
     "stance": null,
-    "energy": 80.86666666666665,
+    "energy": 80.59999999999998,
     "results": [
       {
-        "id": "mc:21:1",
+        "id": "mc:43:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ok": true,
         "reason": null
@@ -37,25 +37,25 @@
     ]
   },
   "arm": {
-    "tick": 82,
+    "tick": 98,
     "ridges": [
       {
-        "id": "mc:21:1",
+        "id": "mc:43:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ridges": 3
       }
     ],
     "stance": "mechanics/stance/aegis-exemplar",
-    "energy": 78.99999999999994,
+    "energy": 77.39999999999995,
     "results": [
       {
-        "id": "mc:21:1",
+        "id": "mc:43:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ok": true,
         "reason": null
       },
       {
-        "id": "mc:66:2",
+        "id": "mc:82:2",
         "uid": "mechanics/stance/aegis-exemplar",
         "ok": true,
         "reason": null
@@ -63,31 +63,31 @@
     ]
   },
   "release": {
-    "tick": 91,
+    "tick": 107,
     "ridges": [
       {
-        "id": "mc:21:1",
+        "id": "mc:43:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ridges": 3
       }
     ],
     "stance": null,
-    "energy": 77.4999999999999,
+    "energy": 75.8999999999999,
     "results": [
       {
-        "id": "mc:21:1",
+        "id": "mc:43:1",
         "uid": "mechanics/worldshape/continental-uprising",
         "ok": true,
         "reason": null
       },
       {
-        "id": "mc:66:2",
+        "id": "mc:82:2",
         "uid": "mechanics/stance/aegis-exemplar",
         "ok": true,
         "reason": null
       },
       {
-        "id": "mc:90:3",
+        "id": "mc:106:3",
         "uid": "mechanics/stance/aegis-exemplar",
         "ok": true,
         "reason": null
@@ -119,7 +119,7 @@
     "worldshape": {
       "count": 23,
       "reachable": [
-        "Alt+V · Continental Uprising · 11.5s",
+        "Alt+V · Continental Uprising · 11.7s",
         "Bastion Geometry"
       ]
     },
@@ -130,5 +130,6 @@
         "Kinetic Convergence"
       ]
     }
-  }
+  },
+  "productionEntrySha256": "0737d0a457b8489682b813ddd1befffb80116cf29175f624cec8079ffc5fbacd"
 }

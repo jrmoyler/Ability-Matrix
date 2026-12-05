@@ -1,5 +1,6 @@
 // Inspect real pointer/touch input on a staged production site. No simulation writes.
 import {mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 import {applyCaptureShadowBudget} from './capture-shadow-budget.mjs';
@@ -18,6 +19,14 @@ try {
     page.setDefaultTimeout(45000);
     await applyCaptureShadowBudget(page);
     await page.addInitScript(()=>{
+      if (window === top) {
+        window.openingCastFinished = false;
+        window.addEventListener('message', event => {
+          if (event.source === document.querySelector('#stage')?.contentWindow &&
+              event.data?.matrix === 'cast' && event.data.uid === 'mechanics/worldshape/continental-uprising' &&
+              event.data.fired) window.openingCastFinished = true;
+        });
+      }
       if(location.pathname.endsWith('/packs/sandbox/index.html')){
         const url=new URL(location.href);url.searchParams.set('warm','0');history.replaceState(null,'',url);
       }
@@ -32,6 +41,8 @@ try {
         stance:s.stance.active.get('caster')?.uid??null,energy:s.actor('caster').energy,
         results:s.results.slice(-8).map(({id,uid,ok,reason})=>({id,uid,ok,reason}))};
     });
+    // Finish the hash-selected opening cast before clearing and testing a second input.
+    await page.waitForFunction(() => window.openingCastFinished, null, {timeout:180000});
     await press(page.locator('#clearBtn'));
     await frame.waitForFunction(()=>!app.combat.mechanics.systems.worldshape.regions.size);
     await press(page.locator('#castBtn'));
@@ -84,7 +95,11 @@ try {
     }
     await press(details.locator('summary'));
     await page.screenshot({path:resolve(out,key+'.jpg'),quality:85,type:'jpeg'});
-    const report={key,viewport,device:mobile?'Emulated touch viewport':'Emulated mouse viewport',browser:browser.version(),
+    const entry = await frame.locator('script[type="module"][src]').first().getAttribute('src');
+    const response = await page.request.get(new URL(entry, frame.url()).href);
+    assert.ok(response.ok(), 'production entry bundle retrievable');
+    const productionEntrySha256 = createHash('sha256').update(await response.body()).digest('hex');
+    const report={key,viewport,productionEntrySha256,device:mobile?'Emulated touch viewport':'Emulated mouse viewport',browser:browser.version(),
       renderer:await frame.evaluate(()=>{const g=app.canvas.getContext('webgl2');const e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?.UNMASKED_RENDERER_WEBGL??g.RENDERER);}),
       inputs:['Clear','Cast Continental Uprising','Select without casting','Choose Aegis Exemplar','Arm',mobile?'Tap arena Cast':'Click arena','Arm again to release'],cast,arm,release,familyControls};
     await writeFile(resolve(out,key+'.json'),JSON.stringify(report,null,2)+'\n');

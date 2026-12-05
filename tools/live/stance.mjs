@@ -421,17 +421,23 @@ export async function manual(d, uid) {
     await setDrill(d, false);
   }
   const passive = await d.frame.evaluate((id) => app.combat.mechanics.auto.presetOf(id).passive, uid);
+  const timedCombo = ['cadence', 'venom'].includes(passive);
+  const initialBank = passive === 'cadence' ? await d.frame.evaluate(
+    () => app.combat.mechanics.systems.stance.active.get('caster').bank
+  ) : null;
   if (['ember', 'tide', 'cadence', 'venom', 'horizon', 'chain'].includes(passive)) {
     // Distinct standard casts go through player Arm + actual projected clicks.
     // For combo-only forms, aim long so their area burst is the only close hit.
-    const attacks =
-      passive === 'chain'
-        ? ['matrix-expansion/synaptic-override']
-        : ['cadence', 'venom'].includes(passive)
-          ? ['matrix-expansion/daybreak-exposure', 'matrix-expansion/mass-weft', 'matrix-expansion/vigil-of-embers']
-        : passive === 'horizon'
-          ? ['matrix-expansion/daybreak-exposure', 'matrix-expansion/mass-weft']
-          : ['matrix-expansion/mass-weft', 'matrix-expansion/vigil-of-embers', 'matrix-expansion/hollow-meridian'];
+    const daybreak = 'matrix-expansion/daybreak-exposure';
+    const weft = 'matrix-expansion/mass-weft';
+    const vigil = 'matrix-expansion/vigil-of-embers';
+    const timedAttacks = [daybreak, weft, vigil];
+    const attacks = {
+      chain: ['matrix-expansion/synaptic-override'],
+      horizon: [daybreak, weft],
+      cadence: timedAttacks,
+      venom: timedAttacks,
+    }[passive] ?? [weft, vigil, 'matrix-expansion/hollow-meridian'];
     for (let i = 0; i < Math.min(attacks.length, passive === 'tide' ? 2 : 3); i++) {
       const ability = attacks[i];
       await d.select(ability);
@@ -443,7 +449,7 @@ export async function manual(d, uid) {
         const p = app.dummies.ownSlots[i].dummy.position;
         return [p.x, p.z];
       }, i);
-      const startTick = ['cadence', 'venom'].includes(passive)
+      const startTick = timedCombo
         ? await d.frame.evaluate(() => app.combat.mechanics.systems.m.tick)
         : null;
       await aimStandard(d, ...(['ember', 'tide'].includes(passive) ? [5, -3] : targetPoint));
@@ -543,6 +549,12 @@ export async function manual(d, uid) {
     // Wait out the supporting abilities' longest visual lifetime. Keep the
     // unspent stance and its real accumulated power for a readable release.
     await d.advance(145);
+  }
+  if (initialBank !== null) {
+    const finalBank = await d.frame.evaluate(() => app.combat.mechanics.systems.stance.active.get('caster').bank);
+    if (Math.abs(finalBank - initialBank - 0.85) > 1e-6) {
+      throw Error('Three confirmed casts must award cadence exactly once: ' + initialBank + ' → ' + finalBank);
+    }
   }
   // A fourth opponent enters from the flank after the three standard strikes.
   // It starts upright outside the attack lane and walks the entire distance.

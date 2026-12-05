@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 196,
+        "tick": 1019,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,21 +63,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 310,
-        "energy": 90.033333333333,
+        "tick": 1157,
+        "energy": 88.89999999999962,
         "cooldowns": {
-          "stance": 738
+          "stance": 1573
         },
-        "recoveryUntil": 228,
+        "recoveryUntil": 1063,
         "bodies": [
           {
             "id": "caster",
             "health": 0.1443426,
             "shield": 0,
             "at": [
-              4.892,
+              4.928,
               0,
-              3.348
+              3.295
             ]
           },
           {
@@ -85,9 +85,9 @@
             "health": 0.96,
             "shield": 0,
             "at": [
-              0.66,
+              0.617,
               0,
-              -4.153
+              -4.159
             ]
           },
           {
@@ -95,15 +95,15 @@
             "health": 0.31,
             "shield": 0,
             "at": [
-              1.816,
+              1.804,
               0,
-              -1.06
+              -1.079
             ]
           }
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:198:1:finish:terrain-impact"
+          "rg:mc:1033:5:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -129,8 +129,8 @@
         "Arm",
         {
           "arena": [
-            4.1961976329540756,
-            -0.26818915934581633
+            4.193733866812042,
+            -0.30429632655310845
           ]
         },
         {
@@ -151,8 +151,8 @@
         "Arm",
         {
           "arena": [
-            2.45071186590695,
-            -3.4167252377536705
+            2.4212129842221914,
+            -3.437692203358798
           ]
         },
         {
@@ -161,7 +161,7 @@
         "Arm"
       ],
       "before": {
-        "tick": 495,
+        "tick": 1342,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -215,27 +215,27 @@
         "pending": 0
       },
       "after": {
-        "tick": 820,
+        "tick": 1667,
         "energy": 41.16666666666626,
         "cooldowns": {
-          "stance": 1038
+          "stance": 1885
         },
-        "recoveryUntil": 528,
+        "recoveryUntil": 1375,
         "bodies": [
           {
             "id": "caster",
             "health": 0.766,
             "shield": 0,
             "at": [
-              3.359,
+              3.385,
               0,
-              3.108
+              3.08
             ]
           }
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:498:3:finish:terrain-impact"
+          "rg:mc:1345:7:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -246,22 +246,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 236,
+      "tick": 1071,
       "description": "Solar Ascendant held; bank 0.450; caster health 1.000, sovereignty 86.33"
     },
     "payoff": {
-      "tick": 276,
-      "description": "Solar Ascendant released; dummy:0 health + shield 0.960 → 0.000; hit mc:198:1:finish (1.741); bank 0.691 and held form consumed. Signature observations: trail endpoint=3.63,0,-2.12 from 0,0,0 at tick 214; trail endpoint=0.66,0,-4.15 from 4.89,0,3.35 at tick 235; cross:ev:235:5:hit:dummy:2=0.65 applied to dummy:2; HP 0.35; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; trail endpoint=1.82,0,-1.06 from 4.89,0,3.35 at tick 237"
+      "tick": 1121,
+      "description": "Solar Ascendant released; dummy:0 health + shield 0.960 → 0.000; hit mc:1033:5:finish (1.741); bank 0.691 and held form consumed. Signature observations: trail endpoint=3.61,0,-2.16 from 0,0,0 at tick 1049; trail endpoint=0.62,0,-4.16 from 4.93,0,3.29 at tick 1070; cross:ev:1070:38:hit:dummy:2=0.65 applied to dummy:2; HP 0.35; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; trail endpoint=1.8,0,-1.08 from 4.93,0,3.29 at tick 1082"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 557,
+      "tick": 1404,
       "description": "Solar Ascendant held; bank 0.066; caster health 0.766, sovereignty 82.83"
     },
     "payoff": {
-      "tick": 818,
-      "description": "Solar Ascendant released; dummy:6 health + shield 1.000 → 0.000; hit mc:498:3:finish (1.566); bank 0.516 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=561 from 0,0,0 to  for 0; hit matrix-expansion/daybreak-exposure=585 from 4.2,0,-0.27 to dummy:0 for 1.4496590546870456; trail endpoint=4.2,0,-0.27 from 0,0,0 at tick 585; cast-start matrix-expansion/mass-weft=605 from 2.56,0,2.28 to  for 0; hit matrix-expansion/mass-weft=614 from 2.6,0,-0.51 to dummy:1,dummy:2 for 0.35; trail endpoint=2.45,0,-3.42 from 3.36,0,3.11 at tick 614; cross:ev:614:21:hit:dummy:2=0.65 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; hit matrix-expansion/mass-weft=645 from 2.6,0,-0.51 to dummy:1 for 0.35; trail endpoint=2.45,0,-3.42 from 3.36,0,3.11 at tick 645; hit matrix-expansion/mass-weft=675 from 2.6,0,-0.51 to dummy:1 for 0.35; trail endpoint=2.45,0,-3.42 from 3.36,0,3.11 at tick 675"
+      "tick": 1665,
+      "description": "Solar Ascendant released; dummy:7 health + shield 1.000 → 0.000; hit mc:1345:7:finish (1.566); bank 0.516 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=1408 from 0,0,0 to  for 0; hit matrix-expansion/daybreak-exposure=1432 from 4.19,0,-0.3 to dummy:0 for 1.4495939428239686; trail endpoint=4.19,0,-0.3 from 0,0,0 at tick 1432; cast-start matrix-expansion/mass-weft=1452 from 2.58,0,2.26 to  for 0; hit matrix-expansion/mass-weft=1461 from 2.59,0,-0.54 to dummy:1,dummy:2 for 0.35; trail endpoint=2.42,0,-3.44 from 3.38,0,3.08 at tick 1461; cross:ev:1461:54:hit:dummy:2=0.65 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; hit matrix-expansion/mass-weft=1492 from 2.59,0,-0.54 to dummy:1 for 0.35; hit matrix-expansion/mass-weft=1522 from 2.59,0,-0.54 to dummy:1 for 0.35"
     }
   }
 }
