@@ -102,11 +102,11 @@ export class DuelRound {
    * @param {{ignoreGrace?: boolean}} [options]
    * @returns {{landed: boolean, dealt: number, lethal: boolean}}
    */
-  hit(side, amount, { ignoreGrace = false } = {}) {
+  hit(side, amount, { ignoreGrace = false, settled = false } = {}) {
     const none = { landed: false, dealt: 0, lethal: false };
     if (this.over || !(side in this.hp)) return none;
     if (!ignoreGrace && this.since[side] < this.grace) return none;
-    const dealt = Math.max(0, amount * (1 - Math.min(0.9, this.reduction[side] ?? 0)));
+    const dealt = Math.max(0, amount * (settled ? 1 : 1 - Math.min(0.9, this.reduction[side] ?? 0)));
     this.hp[side] = Math.max(0, this.hp[side] - dealt);
     this.since[side] = 0;
     this.hits[side] += 1;
@@ -127,4 +127,20 @@ export class DuelRound {
       wizard: { hp: Math.round(this.hp.wizard), max: this.max.wizard, hitsTaken: this.hits.wizard }
     };
   }
+}
+
+// Feed the same contact geometry used by the round through normal UCSM defenses.
+export function submitWizardContact(manager, ownerId, record, origin, player, element, roundDamage) {
+  const castId = 'duel:contact:' + record.id;
+  return manager.submit({
+    eventId: castId + ':hit', castId, type: 'hit', ownerId,
+    teamId: manager.entities.get(ownerId).teamId, abilityUid: record.uid,
+    element: element ?? 'arcane', targetIds: ['caster'], damage: roundDamage / 22,
+    position: [player.x, 0, player.z], sourcePosition: [origin.x, 0, origin.z],
+    tags: [record.shape === 'line' ? 'projectile' : 'pulse']
+  });
+}
+
+export function settledRoundDamage(effect, nominalRoundDamage) {
+  return effect.rawAmount > 0 ? nominalRoundDamage * Math.max(0, effect.amount - effect.absorbed) / effect.rawAmount : 0;
 }

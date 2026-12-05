@@ -167,14 +167,15 @@ export class CombatStateManager {
   /* entities                                                            */
   /* ------------------------------------------------------------------ */
 
-  upsertEntity({ id, kind = 'actor', teamId = 'neutral', position = [0, 0, 0], health = 1, shields = 0, tags = [], alive }) {
+  upsertEntity({ id, kind = 'actor', teamId, position = [0, 0, 0], health = 1, shields = 0, tags = [], alive }) {
     const existing = this.entities.get(id);
     if (existing) {
+      if (teamId !== undefined) existing.teamId = teamId;
       existing.position = position.map(snap);
       if (alive !== undefined) this.setAlive(id, alive);
       return existing;
     }
-    const entity = { id, kind, teamId, position: position.map(snap), health, maxHealth: health, shields, statuses: [], tags: [...tags], resistances: {}, alive: alive ?? true };
+    const entity = { id, kind, teamId: teamId ?? 'neutral', position: position.map(snap), health, maxHealth: health, shields, statuses: [], tags: [...tags], resistances: {}, alive: alive ?? true };
     this.entities.set(id, entity);
     return entity;
   }
@@ -333,9 +334,10 @@ export class CombatStateManager {
       this.recentEvents.push(event);
       if (this.recentEvents.length > 64) this.recentEvents.shift();
       // 4–7, per event
+      const rawDamage = event.damage;
       this.mechanics?.beforeEvent(event);
       const contacts = this._apply(event, tick);
-      this._damage(event);
+      this._damage(event, rawDamage);
       for (const contact of contacts) this._react(event, contact, tick);
       this.mechanics?.afterEvent(event);
       this.expansionObserver?.onEvent(event);
@@ -347,7 +349,7 @@ export class CombatStateManager {
     this.tick++;
   }
 
-  _damage(event) {
+  _damage(event, rawDamage) {
     if (event.type !== 'hit' || event.damage === null) return;
     for (const id of event.targetIds) {
       const e = this.entities.get(id);
@@ -358,7 +360,7 @@ export class CombatStateManager {
       e.shields -= shield; e.health = Math.max(0, e.health - (amount - shield));
       if (e.health === 0) e.alive = false;
       const source = event.sourcePosition ?? event.position;
-      this.effects.push({ kind: 'damage', effectId: `damage:${event.eventId}:${id}`, targetId: id, amount, health: e.health, from: [source[0], source[2]], element: event.element, abilityUid: event.abilityUid, ...(event.hitForce ? {hitForce:{...event.hitForce}} : {}) });
+      this.effects.push({ kind: 'damage', effectId: `damage:${event.eventId}:${id}`, targetId: id, amount, absorbed: shield, rawAmount: rawDamage, castId: event.castId, health: e.health, from: [source[0], source[2]], element: event.element, abilityUid: event.abilityUid, ...(event.hitForce ? {hitForce:{...event.hitForce}} : {}) });
     }
   }
 

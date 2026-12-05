@@ -1938,8 +1938,10 @@ export class Dummy {
     const config = settings.dummies;
 
     if (this.state === 'alive') {
+      const combat = this.__ucsmAdapter;
+      const mobility = combat?.enabled ? combat.mechanics?.systems?.speed?.(combat._ids.get(this)) ?? 1 : 1;
       if (this.arch && dt > 0) {
-        const step = stepArchetype(this.arch, dt, config.archetypes);
+        const step = stepArchetype(this.arch, dt, config.archetypes, mobility);
         if (step.shieldRaised) this.onBlow?.(this, 'shield');
         if (this.archetype === 'runner' && this._home) {
           const offset = runnerOffset(this.arch, config.archetypes);
@@ -1953,9 +1955,11 @@ export class Dummy {
           this.bubble.scale.set(0.62 * pulse, 1.05 * pulse, 0.62 * pulse);
         }
       }
-      if (config.watch && watch) this._turnToward(watch, dt);
-      this.mixer.timeScale = settings.global.animationSpeed;
-      this.mixer.update(dt);
+      if (mobility > 0) {
+        if (config.watch && watch) this._turnToward(watch, dt);
+        this.mixer.timeScale = settings.global.animationSpeed;
+        this.mixer.update(dt);
+      }
       return;
     }
 

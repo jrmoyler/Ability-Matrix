@@ -259,7 +259,13 @@ export class MechanicAutoCast {
     const slug = fullUid.split('/').at(-1);
     const m = s.m;
     const caster = m.entities.get('caster');
-    if (['ember','tide','cadence','venom','horizon','chain'].includes(preset.passive)) {
+    if (preset.passive === 'slipstream') {
+      this.app.locomotion?.requestDash();
+      for (let i=0;i<30 && live() && !(held.airStepUntil>m.tick);i++) await this._frames(1);
+      if (!live()) return {ok:false,reason:'superseded'};
+      attacker = this._attacker({maxDistance});
+    }
+    if (['ember','tide','cadence','venom','horizon','chain','slipstream'].includes(preset.passive)) {
       // Free-practice combo: animate three standard strikes. The held stance
       // consumes the ordinary cast and contact stream, just as it does when
       // the player supplies standard abilities during a manual activation.
@@ -267,6 +273,15 @@ export class MechanicAutoCast {
         !s.worldshape.blocked(caster.position,e.position) && Math.hypot(e.position[0]-c.x,e.position[2]-c.z)<=preset.range);
       for (let i=0;i<3 && live();i++) {
         const target=foes[i%Math.max(1,foes.length)] ?? m.entities.get(attacker);
+        if (preset.passive === 'horizon' && i === 1 && held.sunTrail) {
+          // Cross the first blade trail while moving through normal locomotion.
+          const from=held.sunTrail.start, end=held.sunTrail.end;
+          const x=from[0]+end[0]-target.position[0], z=from[2]+end[2]-target.position[2];
+          this.app.character.setFacing(Math.atan2(x-c.x,z-c.z));
+          this.app.locomotion?.requestDash();
+          await this._seconds(.28);
+          if (!live()) return {ok:false,reason:'superseded'};
+        }
         const strike={ownerId:'caster',teamId:caster.teamId,element:preset.element,
           abilityUid:'sandbox/practice-combo',castId:held.id+':practice:'+i,position:[...caster.position]};
         this.app._throwBody?.(Math.atan2(target.position[0]-c.x,target.position[2]-c.z),'cast'+(i+1));
@@ -277,14 +292,23 @@ export class MechanicAutoCast {
       if (!live()) return {ok:false,reason:'superseded'};
     }
     if (interactive) {
-      for (let i = 0; i < 3 && live(); i++) {
+      const strokes = preset.passive === 'phase' ? 4 : 3;
+      for (let i = 0; i < strokes && live(); i++) {
         if (!m.entities.get(attacker)?.alive) attacker = this._attacker({ maxDistance });
+        if (preset.passive === 'replay') {
+          // Alternate recorded sites when a second enemy is in reach. Repeated
+          // strikes on a single fragile body can leave nothing to replay onto.
+          const standing=[...m.entities.values()].filter(e=>e.alive && e.teamId!==caster.teamId &&
+            Math.hypot(e.position[0]-c.x,e.position[2]-c.z)<=Math.min(preset.range,8) &&
+            !s.worldshape.blocked(caster.position,e.position));
+          if (standing.length) attacker=standing[i%standing.length].id;
+        }
         const aim = [...m.entities.get(attacker).position];
         const dx = aim[0]-caster.position[0], dz = aim[2]-caster.position[2];
         const length = Math.hypot(dx,dz) || 1;
         // Ground clicks select short and long grammar. Include the target's
         // actual position for the timed replay and precise vitality hit.
-        if (i === 1 && preset.passive !== 'replay') {
+        if (i === 1 && !['phase','replay'].includes(preset.passive)) {
           const reach = preset.passive === 'ricochet' ? -2 : length > 3.35 ? 2.7 : 4.3;
           aim[0] = caster.position[0]+reach*dx/length;
           aim[2] = caster.position[2]+reach*dz/length;
@@ -409,7 +433,7 @@ export class MechanicAutoCast {
       if (!dummy?.root?.visible) continue;
       const id = adapter._dummyId?.(dummy);
       const actor = m.entities.get(id);
-      if (!actor?.alive || actor.health <= minimumHealth) continue;
+      if (!actor?.alive || actor.teamId === m.entities.get('caster')?.teamId || actor.health <= minimumHealth) continue;
       const d = Math.hypot(dummy.position.x - c.x, dummy.position.z - c.z);
       if (d < bestD && d <= maxDistance) {
         best = id;

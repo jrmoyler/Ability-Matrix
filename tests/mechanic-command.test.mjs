@@ -128,3 +128,17 @@ test('arena Clear removes a practice ingredient and a queued secondary footprint
   assert.equal(m.regions.size,0);
   assert.ok(m.entities.get('caster').alive);
 });
+
+test('free Cast practice selects a hostile body when the nearest visible body is allied', async () => {
+  const { MechanicAutoCast } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
+  const h=host();
+  h.app.character={position:{x:0,z:0}};
+  const slots=['player','targets'].map((teamId,i)=>{
+    const id='dummy:'+i;
+    h.systems.m.upsertEntity({id,teamId,position:[i+1,0,0]});
+    return {dummy:{id,root:{visible:true},position:{x:i+1,z:0}}};
+  });
+  h.app.combat={_dummyId:dummy=>dummy.id};
+  h.app.dummies={ownSlots:slots};
+  assert.equal(new MechanicAutoCast(h)._attacker(),'dummy:1');
+});

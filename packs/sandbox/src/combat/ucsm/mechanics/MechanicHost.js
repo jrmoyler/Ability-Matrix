@@ -187,7 +187,7 @@ export class MechanicHost {
       this.nextThreat = m.tick + m.ticksFor(3);
       const caster = m.entities.get('caster');
       const candidates = [...m.entities.values()]
-        .filter((e) => e.id.startsWith('dummy:') && e.alive)
+        .filter((e) => e.id.startsWith('dummy:') && e.alive && e.teamId !== caster.teamId)
         .sort((a, b) => a.id.localeCompare(b.id));
       const source = candidates.find((e) => !this.systems.worldshape.blocked(e.position, caster.position));
       if (source) {

@@ -33,6 +33,15 @@ export class WeavingManager {
     this.floodCooldowns = new Map();
     this.floodCasts = new Map();
   }
+  draftSpeed(x, z, team) {
+    for (const link of this.links) {
+      const preset = MECHANIC_VARIANTS[link.uid];
+      if (preset?.behavior !== 'draft') continue;
+      if (team !== undefined && this.s.m.entities.get(link.ownerId)?.teamId !== team) continue;
+      if (shapeContains(link.shape, x, z)) return preset.draftSpeed;
+    }
+    return 1;
+  }
   placement(c) {
     const s = this.s, p = s.preset(c);
     const own = [...this.anchors.values()].filter((a) => a.ownerId === c.ownerId);
@@ -1120,12 +1129,8 @@ export class MechanicSystems {
       ? 0.65
       : 1;
     const entity = this.m.entities.get(id);
-    const inDraft = entity && this.weave.links.some((l) => {
-      const owner = this.m.entities.get(l.ownerId);
-      const p = MECHANIC_VARIANTS[l.uid];
-      return p?.behavior === 'draft' && owner?.teamId === entity.teamId && shapeContains(l.shape, entity.position[0], entity.position[2]);
-    });
-    return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed * (this.stance.active.get(id).heavy ? .53 : 1) : 1) * (inDraft ? 1.35 : 1);
+    const draft = entity ? this.weave.draftSpeed(entity.position[0], entity.position[2], entity.teamId) : 1;
+    return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed * (this.stance.active.get(id).heavy ? .53 : 1) : 1) * draft;
   }
   cancel(id) {
     this.convergence.responses.delete(id);

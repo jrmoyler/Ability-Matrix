@@ -10,7 +10,7 @@ import { VENDOR_PACKS } from '../../sandbox/vendors.js';
 import { MECHANIC_PRESETS, MECHANIC_VARIANTS, PLAYABLE_MECHANICS } from '../ucsm/mechanics/presets.js';
 import { WizardBody, loadWizardAssets } from './WizardBody.js';
 import { DuelBrain, difficultyOf, DIFFICULTIES } from './DuelAI.js';
-import { DuelRound, beforeBody, castTouches } from './DuelReferee.js';
+import { DuelRound, beforeBody, castTouches, submitWizardContact, settledRoundDamage } from './DuelReferee.js';
 import { DuelTelegraph } from './DuelTelegraph.js';
 import { buildLoadout, classifyCastable, classifyMechanic, filterCastables } from './DuelLoadout.js';
 
@@ -291,6 +291,7 @@ export class Duel {
     this.app.dummies.addBody(wizard);
     this.ownerId = this.app.combat?._dummyId?.(wizard) ?? null;
     this.cpuCtx.expansionOwnerId = this.ownerId;
+    this._resetRoundCombat();
     this._setStatus(mode === 'duel' ? `Duel · ${this.difficulty.label}` : `Watching · ${this.difficulty.label}`);
     this._emit('start');
     return this.state();
@@ -306,7 +307,7 @@ export class Duel {
     this.mode = mode;
     this._standWizard();
     this.app.dummies.addBody(this.wizard);
-    this._reviveCaster();
+    this._resetRoundCombat();
     this._emit('start');
     return this.state();
   }
@@ -330,6 +331,13 @@ export class Duel {
         m.setAlive(this.ownerId, false);
       }
     }
+    const manager = this.app.combat?.manager;
+    manager?.cancelEvents(event => String(event.castId).startsWith('duel:contact:'));
+    for (const [id, max] of this._practiceMax ?? []) {
+      const body = manager?.entities.get(id);
+      if (body) { body.maxHealth = max; body.health = max; }
+    }
+    this._practiceMax = null;
     this._reviveCaster();
     if (!silent) {
       this._setStatus('Off');
@@ -438,8 +446,9 @@ export class Duel {
         const ax = record.frontX ?? ability.origin.x, az = record.frontZ ?? ability.origin.z;
         const bx = ability.position.x, bz = ability.position.z;
         const limit = beforeBody(ax, az, bx, bz, body, body.r + cast.lineRadius);
-        if (interceptLine(this.app.abilities.ctx, ax, az, ax + (bx - ax) * limit, az + (bz - az) * limit,
-          ability.origin.x, ability.origin.z)) {
+        const endX = ax + (bx - ax) * limit, endZ = az + (bz - az) * limit;
+        if (interceptLine(this.app.abilities.ctx, ax, az, endX, endZ, ability.origin.x, ability.origin.z) ||
+          this.app.combat?.enabled && this.app.combat.mechanics.systems.worldshape.blocked([ax,0,az], [endX,0,endZ])) {
           // Every native and hosted pack uses the same DONE pool contract.
           // The owning manager releases its lights, meshes and state next tick.
           ability.phase = 'done';
@@ -451,7 +460,11 @@ export class Duel {
       }
       if (!castTouches(cast, body)) return;
       record.hit = true;
-      this._hitPlayer(this.difficulty.damage, record.label, ability.direction);
+      if (this.round.since.player < this.round.grace) return;
+      const combat = this.app.combat;
+      if (combat?.enabled && combat.manager.entities.has(this.ownerId)) {
+        submitWizardContact(combat.manager, this.ownerId, record, ability.origin, player, ELEMENT_OF[record.uid], this.difficulty.damage);
+      } else this._hitPlayer(this.difficulty.damage, record.label, ability.direction);
     };
     for (const ability of this.cpu.active) check(ability, this._records.get(ability));
     for (const [ability, record] of this.owned) check(ability, record);
@@ -488,7 +501,8 @@ export class Duel {
       this._dodge.t -= dt;
     }
     const p = wizard.position;
-    const [dxStep,dzStep] = constrainEnemyStep(app.abilities.ctx,p.x,p.z,vx*dt,vz*dt);
+    const mobility = app.combat?.enabled ? app.combat.mechanics?.systems?.speed?.(this.ownerId) ?? 1 : 1;
+    const [dxStep,dzStep] = constrainEnemyStep(app.abilities.ctx,p.x,p.z,vx*dt*mobility,vz*dt*mobility);
     if (!crossesExcision(app.abilities.ctx,p.x,p.z,p.x+dxStep,p.z+dzStep)) {
       p.x += dxStep;
       p.z += dzStep;
@@ -672,7 +686,11 @@ export class Duel {
       this._hitPlayer(this.difficulty.damage * 0.5, 'Parry');
       return 'ignore';
     }
-    const result = this.round.hit('wizard', 10);
+    return this._hitWizard(10);
+  }
+
+  _hitWizard(amount, settled = false) {
+    const result = this.round.hit('wizard', amount, { settled });
     if (!result.landed) return 'ignore';
     this._emit('wizard-hit', { dealt: result.dealt, hp: this.round.hp.wizard });
     if (result.lethal) {
@@ -709,13 +727,52 @@ export class Duel {
     adapter.__duelWrapped = true;
     const apply = adapter._applyEffect.bind(adapter);
     adapter._applyEffect = (effect) => {
-      if (this.mode === 'duel' && effect.targetId === 'caster' && effect.kind === 'damage' && String(effect.abilityUid ?? '').startsWith('mechanics/')) {
-        this._hitPlayer(Math.max(6, (effect.amount ?? 0.5) * 22), MECHANIC_VARIANTS[effect.abilityUid]?.name ?? 'a mechanic');
-        return;
+      if (this.mode === 'duel' && effect.kind === 'damage') {
+        const mechanic = String(effect.abilityUid).startsWith('mechanics/');
+        const cpuContact = String(effect.castId).startsWith('duel:contact:');
+        if (effect.targetId === 'caster' && (mechanic || cpuContact)) {
+          const amount = settledRoundDamage(effect, cpuContact ? this.difficulty.damage : Math.max(6, effect.rawAmount * 22));
+          if (amount > 0) this._hitPlayer(amount, MECHANIC_VARIANTS[effect.abilityUid]?.name ?? labelOf(effect.abilityUid));
+          return;
+        }
+        if (effect.targetId === this.ownerId && mechanic && this.round && !this.round.over) {
+          const amount = settledRoundDamage(effect, 10 * effect.rawAmount);
+          if (amount > 0) {
+            const verdict = this._hitWizard(amount, true);
+            const p = this.wizard.position;
+            this.wizard.showSettledHit(verdict, p.x - effect.from[0], p.z - effect.from[1]);
+          }
+          return;
+        }
       }
       if (this.mode === 'duel' && effect.targetId === 'caster' && effect.kind === 'kill') return;
       apply(effect);
     };
+  }
+
+  _resetRoundCombat() {
+    this.clock = 0;
+    this.counterUntil = -1;
+    this.app.clearEffects();
+    this.app.cooldowns.clear();
+    const manager = this.app.combat?.manager;
+    if (!manager) return;
+    const participants = new Set(['caster', this.ownerId]);
+    manager.cancelEvents(event => participants.has(event.ownerId) || event.targetIds.some(id => participants.has(id)));
+    for (const id of participants) {
+      const body = manager.entities.get(id);
+      if (!body) continue;
+      manager.setAlive(id, true);
+      if (this.round) {
+        this._practiceMax ??= new Map();
+        if (!this._practiceMax.has(id)) this._practiceMax.set(id, body.maxHealth);
+        body.maxHealth = Math.max(this._practiceMax.get(id), id === 'caster' ? this.round.max.player / 22 : this.round.max.wizard / 10);
+      }
+      body.health = body.maxHealth;
+      body.shields = 0;
+      body.statuses.length = 0;
+      body.pendingKill = false;
+    }
   }
 
   _reviveCaster() {

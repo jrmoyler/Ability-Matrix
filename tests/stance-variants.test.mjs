@@ -377,3 +377,22 @@ test('a Titan tremor raises walkable ground and removing the imprint restores it
   m.regions.delete(field.id);
   assert.equal(s.worldshape.heightAt([0,0,0]),0);
 });
+
+test('Seraphic guard recognizes a visible target reassigned to the caster team', () => {
+  const preset = STANCE_VARIANTS.find(p => p.passive === 'intercession');
+  const {m} = setup(preset);
+  const recruit = m.entities.get('enemy2');
+  recruit.health = recruit.maxHealth * .25;
+  m.upsertEntity({id:recruit.id, teamId:'player', position:[1,0,1]});
+  m.upsertEntity({id:recruit.id, position:[1.2,0,1]});
+  assert.equal(recruit.teamId, 'player');
+  hit(m);
+  ticks(m, 2);
+  assert.ok(Math.abs(recruit.shields - .8 * preset.reduction * .75) < 1e-8);
+  assert.equal(m.entities.get('ally').shields, 0);
+  m.upsertEntity({id:recruit.id, teamId:'enemy', position:recruit.position});
+  hit(m);
+  ticks(m, 2);
+  assert.ok(Math.abs(recruit.shields - .8 * preset.reduction * .75) < 1e-8);
+  assert.ok(m.entities.get('ally').shields > 0);
+});

@@ -205,6 +205,15 @@ export class PackAdapter {
   _wrapUpdate(ability) {
     if (this._wrapped.has(ability)) return;
     this._wrapped.add(ability);
+    if (typeof ability.advance === 'function') {
+      const advance = ability.advance.bind(ability);
+      ability.advance = (dt) => {
+        const draft = this.enabled && this._meta.get(ability)?.isLine
+          ? this.mechanics?.systems?.weave?.draftSpeed(ability.position.x, ability.position.z) ?? 1
+          : 1;
+        return advance(dt * draft);
+      };
+    }
     const original = ability.update.bind(ability);
     ability.update = (dt) => this._within(ability, () => original(dt));
   }
