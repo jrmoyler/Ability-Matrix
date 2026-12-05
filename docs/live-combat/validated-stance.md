@@ -2,6 +2,8 @@
 
 Every recorded route starts with a spellbook selection. Cast runs the normal practice demonstration. Arm requires an arena click to enter the form and a second Arm press to release it. A completed route requires banked power, a consumed form and a recorded decrease in a visible opponent’s health or shield. The named forms also check their own signatures. The player-input ledger and four-panel contact sheet sit beside each other in the [stance evidence directory](evidence/stance/). The [independent scorecard](review.md#sovereign-stances) tracks visual review separately.
 
+The [fresh family replay](evidence/stance/final-replay.json) records all 46 control routes and three pair-scenario traces on runtime `b0022a7`. Each route records the impact tick, the consumed form and the health or shield lost by its opponent.
+
 ## Reproducing the checks
 
 Build the sandbox with `npm run build`. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` for local browser installations. Use `MECHANICS_EVIDENCE_DIR` to direct fresh captures outside the repository.

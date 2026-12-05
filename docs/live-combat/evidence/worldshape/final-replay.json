@@ -1,0 +1,583 @@
+{
+  "runtimeCommit": "b0022a7709e0a2aae5552c4bec64072518f22c62",
+  "bundleSha256": "6b948ae8a83b9db65fd78c5f41599204694069d07443564c9f6ef42e6faa5fd8",
+  "command": "node tools/live-suite.mjs worldshape",
+  "successfulRoutes": 46,
+  "suiteRoutes": 44,
+  "followUp": {
+    "command": "node tools/live-combat.mjs worldshape the-glass-labyrinth",
+    "successfulRoutes": 2
+  },
+  "replayDriverSha256": {
+    "tools/live/worldshape.mjs": "d97bcfba02bdbc0cf16b3fbeb19b97ce6b8c0c7958818ff1afe2d93e51e02e27",
+    "tools/live/worldshape-pairs.mjs": "a00cd1d994a63b0846b3e9343750fcab75c5f746215959033eb09b31a2363848"
+  },
+  "attempts": [
+    {
+      "pass": 1,
+      "group": [
+        "the-scorched-kingdom",
+        "glaciers-dominion",
+        "stormground"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "the-living-floodplain",
+        "continental-uprising",
+        "the-glass-labyrinth"
+      ],
+      "code": 1,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "jetstream-province",
+        "resonant-amphitheater",
+        "primeval-reclamation"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "blight-territory",
+        "solar-meridian",
+        "consecrated-ground"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "celestial-fracture",
+        "the-inverted-expanse",
+        "the-endless-dusk"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "the-hollow-frontier",
+        "the-crimson-biome",
+        "leyline-dominion"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "unreliable-reality",
+        "epoch-overlap",
+        "kinetic-landscape"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "nanoforge-territory",
+        "bastion-geometry"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "the-living-floodplain"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "continental-uprising"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "the-glass-labyrinth"
+      ],
+      "code": 1,
+      "signal": null
+    }
+  ],
+  "moves": [
+    {
+      "uid": "mechanics/worldshape/the-scorched-kingdom",
+      "reviewedSheet": "the-scorched-kingdom.jpg",
+      "reviewedSheetSha256": "7a9db172d85a63275de8e7e2a648c4677b0eb8bd9e43b98608ac196813288c66",
+      "cast": {
+        "triggerTick": 215,
+        "payoffTick": 254,
+        "observation": "WASD travelled 2.897 m through the thermal inflow; the player moved 0.304 m toward the fissure beyond requested motion; dummy:0 vitality 1 → 0.78"
+      },
+      "arm": {
+        "triggerTick": 463,
+        "payoffTick": 502,
+        "observation": "WASD travelled 2.76 m through the thermal inflow; the player moved 0.244 m toward the fissure beyond requested motion; dummy:0 vitality 1 → 0.78"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/glaciers-dominion",
+      "reviewedSheet": "glaciers-dominion.jpg",
+      "reviewedSheetSha256": "ff27e907182fcb813e6e66655968d2a68ba884fb57e9e5768c45a1b5715d88a6",
+      "cast": {
+        "triggerTick": 709,
+        "payoffTick": 733,
+        "observation": "After movement key release on the shelf: player speed 3.4 → 3.033 m/s. Braking 11 m/s²; ordinary ground 22 m/s²; 3 cover ridges"
+      },
+      "arm": {
+        "triggerTick": 941,
+        "payoffTick": 967,
+        "observation": "After movement key release on the shelf: player speed 3.4 → 3.033 m/s. Braking 11 m/s²; ordinary ground 22 m/s²; 3 cover ridges"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/stormground",
+      "reviewedSheet": "stormground.jpg",
+      "reviewedSheetSha256": "42dce87b7fa0c5e2c1dadfbd86964c9dc942d4224a4aec490eba5f05cb0eec9d",
+      "cast": {
+        "triggerTick": 1180,
+        "payoffTick": 1215,
+        "observation": "Stormground dummy:0 vitality 1 → 0.75 · field persists through tick 1428"
+      },
+      "arm": {
+        "triggerTick": 1420,
+        "payoffTick": 1455,
+        "observation": "Stormground dummy:0 vitality 1 → 0.75 · field persists through tick 1668"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/the-living-floodplain",
+      "reviewedSheet": "the-living-floodplain.jpg",
+      "reviewedSheetSha256": "680585781bd50e00377d45ff98998c155ee43059371825799491432988b2a622",
+      "cast": {
+        "triggerTick": 214,
+        "payoffTick": 231,
+        "observation": "WASD drove the player 0.472 m through the field; measured 0.124 m extra downstream displacement beyond the locomotion input; elevation 0 m"
+      },
+      "arm": {
+        "triggerTick": 438,
+        "payoffTick": 457,
+        "observation": "WASD drove the player 0.554 m through the field; measured 0.145 m extra downstream displacement beyond the locomotion input; elevation 0 m"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/continental-uprising",
+      "reviewedSheet": "continental-uprising.jpg",
+      "reviewedSheetSha256": "78f5c5cfdc1c068e64bfcd3a4d545640062a080a4f7854b71e767eaa32adb95d",
+      "cast": {
+        "triggerTick": 210,
+        "payoffTick": 240,
+        "observation": "Walked 1.777 m before the ridge stopped the body at 1.067, 0.415, -1.462; 3 solid colliders"
+      },
+      "arm": {
+        "triggerTick": 449,
+        "payoffTick": 481,
+        "observation": "Walked 1.838 m before the ridge stopped the body at 1.069, 0.412, -1.461; 3 solid colliders"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/the-glass-labyrinth",
+      "reviewedSheet": "the-glass-labyrinth.jpg",
+      "reviewedSheetSha256": "bb17d07991dffec290ae511ed3c1d015c50c520a424c8fd015d4697766eb111c",
+      "cast": {
+        "triggerTick": 218,
+        "payoffTick": 264,
+        "observation": "Walked 1.926 m before the ridge stopped the body at 1.562, 0, 1.178; 4 solid colliders; Caustic Cast crossed 1.482 m on the reflected ray. Incident [-0.443,0,-0.896], facet [-0.025,0,-2.05], outgoing [-0.269,0,0.963]"
+      },
+      "arm": {
+        "triggerTick": 471,
+        "payoffTick": 519,
+        "observation": "Walked 2.034 m before the ridge stopped the body at -1.695, 0, -1.096; 4 solid colliders; Caustic Cast crossed 1.419 m on the reflected ray. Incident [0.998,0,0.065], facet [1.941,0,-0.898], outgoing [-0.961,0,-0.276]"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/jetstream-province",
+      "reviewedSheet": "jetstream-province.jpg",
+      "reviewedSheetSha256": "d712c0e51fdd28e35ed03ba7e0746d16c24227aef8e0909a87a13767cc4a1cb4",
+      "cast": {
+        "triggerTick": 207,
+        "payoffTick": 223,
+        "observation": "WASD drove the player 0.32 m through the field; measured 0.144 m extra downstream displacement beyond the locomotion input; elevation 0.431 m"
+      },
+      "arm": {
+        "triggerTick": 431,
+        "payoffTick": 449,
+        "observation": "WASD drove the player 0.357 m through the field; measured 0.16 m extra downstream displacement beyond the locomotion input; elevation 0.432 m"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/resonant-amphitheater",
+      "reviewedSheet": "resonant-amphitheater.jpg",
+      "reviewedSheetSha256": "e6fefd1935a274a8e0dc2d961c9ec0dbe5d9b2b5cb0dd6d3ea661e635c902be3",
+      "cast": {
+        "triggerTick": 660,
+        "payoffTick": 694,
+        "observation": "outer echo 0.084 to dummy:0; matching 0.2 sound inside baffles spent only 0.1 HP (0.8 → 0.7)"
+      },
+      "arm": {
+        "triggerTick": 902,
+        "payoffTick": 938,
+        "observation": "outer echo 0.084 to dummy:0; matching 0.2 sound inside baffles spent only 0.1 HP (0.8 → 0.7)"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/primeval-reclamation",
+      "reviewedSheet": "primeval-reclamation.jpg",
+      "reviewedSheetSha256": "2a35818cb8889a420f1e91846233f4db41e9433545e409546c76ba12386112d6",
+      "cast": {
+        "triggerTick": 1145,
+        "payoffTick": 1224,
+        "observation": "First dry pulse missed fringe; rain extended root reach to 2.868 m: dummy:0 entangled, HP 1 → 0.82"
+      },
+      "arm": {
+        "triggerTick": 1427,
+        "payoffTick": 1506,
+        "observation": "First dry pulse missed fringe; rain extended root reach to 2.868 m: dummy:0 entangled, HP 1 → 0.82"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/blight-territory",
+      "reviewedSheet": "blight-territory.jpg",
+      "reviewedSheetSha256": "fb639962123e92934e3fcba7c3325c22fcc41b3c789ffb8d94c106cab0865ed1",
+      "cast": {
+        "triggerTick": 208,
+        "payoffTick": 299,
+        "observation": "Infected host dummy:0 spread poison to dummy:1 at 2.075 m, beyond the 1.7 m initial infection radius; HP 0.79"
+      },
+      "arm": {
+        "triggerTick": 502,
+        "payoffTick": 593,
+        "observation": "Infected host dummy:0 spread poison to dummy:1 at 2.075 m, beyond the 1.7 m initial infection radius; HP 0.79"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/solar-meridian",
+      "reviewedSheet": "solar-meridian.jpg",
+      "reviewedSheetSha256": "28fd78138ca732fc663142f5cbb29bdcdc727b55ad45be9cf83563dd396d3b1b",
+      "cast": {
+        "triggerTick": 797,
+        "payoffTick": 818,
+        "observation": "Rotating light lane stripped obscured and illuminated dummy:0; dummy:0 vitality 1 → 0.88"
+      },
+      "arm": {
+        "triggerTick": 1019,
+        "payoffTick": 1040,
+        "observation": "Rotating light lane stripped obscured and illuminated dummy:0; dummy:0 vitality 1 → 0.88"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/consecrated-ground",
+      "reviewedSheet": "consecrated-ground.jpg",
+      "reviewedSheetSha256": "f389b67ecc92224a62b132238a7a6db4281eda0a65ab3062bac933d14714418f",
+      "cast": {
+        "triggerTick": 1242,
+        "payoffTick": 1296,
+        "observation": "Liturgy cleansed chilled and supplied caster shield 0 → 0.14"
+      },
+      "arm": {
+        "triggerTick": 1500,
+        "payoffTick": 1554,
+        "observation": "Liturgy cleansed chilled and supplied caster shield 0 → 0.14"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/celestial-fracture",
+      "reviewedSheet": "celestial-fracture.jpg",
+      "reviewedSheetSha256": "fa6cf53327be92281715d7618f7eba3a81b247db35031964f878862e6216d2fc",
+      "cast": {
+        "triggerTick": 211,
+        "payoffTick": 259,
+        "observation": "Real drill endpoint bent 2.266 m from player; caster kept 1 HP, seam dummy:0 vitality 1 → 0.62"
+      },
+      "arm": {
+        "triggerTick": 466,
+        "payoffTick": 516,
+        "observation": "Real drill endpoint bent 2.266 m from player; caster kept 1 HP, seam dummy:0 vitality 1 → 0.62"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/the-inverted-expanse",
+      "reviewedSheet": "the-inverted-expanse.jpg",
+      "reviewedSheetSha256": "0bfa7e723601fef30fb1b8ceee0439ea2118a768ca253eb2011c2edf0fd558f0",
+      "cast": {
+        "triggerTick": 722,
+        "payoffTick": 763,
+        "observation": "dummy:1 displaced 1.25 m by gravity · dummy:1 vitality 1 → 0.88"
+      },
+      "arm": {
+        "triggerTick": 998,
+        "payoffTick": 1039,
+        "observation": "dummy:0 displaced 1.25 m by gravity · dummy:0 vitality 1 → 0.88"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/the-endless-dusk",
+      "reviewedSheet": "the-endless-dusk.jpg",
+      "reviewedSheetSha256": "1ccd51bca973a603dc6d93e08fd09d82d4b4c6f118069a9fed8fe3a0a622ce6a",
+      "cast": {
+        "triggerTick": 1239,
+        "payoffTick": 1251,
+        "observation": "caster traversed linked dusk pools · 3.7 m"
+      },
+      "arm": {
+        "triggerTick": 1515,
+        "payoffTick": 1573,
+        "observation": "caster traversed linked dusk pools · 3.1 m"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/the-hollow-frontier",
+      "reviewedSheet": "the-hollow-frontier.jpg",
+      "reviewedSheetSha256": "787dff5abd39f74f633e804713a416654fdcd2ba10fdce2aac3902c8abbd9ab5",
+      "cast": {
+        "triggerTick": 210,
+        "payoffTick": 254,
+        "observation": "hostile imprint dissolved · rupture · dummy:1 · 0.19 damage · removed rg:ev:219:3 before tick 309 · dummy:1 vitality 1 → 0.81"
+      },
+      "arm": {
+        "triggerTick": 492,
+        "payoffTick": 536,
+        "observation": "hostile imprint dissolved · rupture · dummy:0 · 0.19 damage · removed rg:ev:501:8 before tick 591 · dummy:0 vitality 1 → 0.81"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/the-crimson-biome",
+      "reviewedSheet": "the-crimson-biome.jpg",
+      "reviewedSheetSha256": "fedbdbaba8abde17b094b68a6cd5c487ba8e5ec5bcbcba0b34343211ebe3630c",
+      "cast": {
+        "triggerTick": 745,
+        "payoffTick": 814,
+        "observation": "bleeding target fed caster transfusion · dummy:1 · 0.17 damage · dummy:1 vitality 0.83 → 0.66 · caster health 0.75 → 0.91"
+      },
+      "arm": {
+        "triggerTick": 1021,
+        "payoffTick": 1090,
+        "observation": "bleeding target fed caster transfusion · dummy:0 · 0.17 damage · dummy:0 vitality 0.83 → 0.66 · caster health 0.7 → 0.86"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/leyline-dominion",
+      "reviewedSheet": "leyline-dominion.jpg",
+      "reviewedSheetSha256": "47798f29e3235654e54cdd87bb4e3a22fe6002a99ad1b74171969a478f240003",
+      "cast": {
+        "triggerTick": 1303,
+        "payoffTick": 1315,
+        "observation": "spell relayed down leyline · dummy:1 · 0.34 damage · dummy:1 vitality 1 → 0.66"
+      },
+      "arm": {
+        "triggerTick": 1573,
+        "payoffTick": 1593,
+        "observation": "spell relayed down leyline · dummy:0 · 0.34 damage · dummy:0 vitality 1 → 0.66"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/unreliable-reality",
+      "reviewedSheet": "unreliable-reality.jpg",
+      "reviewedSheetSha256": "00e18e2e23b55e986e54a9d715a04761a42274d2f7cd30332a6b02e003d28267",
+      "cast": {
+        "triggerTick": 211,
+        "payoffTick": 251,
+        "observation": "walk-through mirage deceived target · dummy:1 · 0.13 damage · dummy:1 vitality 1 → 0.87"
+      },
+      "arm": {
+        "triggerTick": 487,
+        "payoffTick": 527,
+        "observation": "walk-through mirage deceived target · dummy:0 · 0.13 damage · dummy:0 vitality 1 → 0.87"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/epoch-overlap",
+      "reviewedSheet": "epoch-overlap.jpg",
+      "reviewedSheetSha256": "6a4edbb3650f0a1313838def301533c4a645df602b3be25ef9cd25dd617d40bc",
+      "cast": {
+        "triggerTick": 728,
+        "payoffTick": 791,
+        "observation": "earlier floor restored · recorded position struck · dummy:1 · 0.40 damage · restored causeway, recorded at 2.642, 0, -2.329 · dummy:1 vitality 1 → 0.6"
+      },
+      "arm": {
+        "triggerTick": 998,
+        "payoffTick": 1061,
+        "observation": "earlier floor restored · recorded position struck · dummy:0 · 0.40 damage · restored causeway, recorded at 0.889, 0, -3.427 · dummy:0 vitality 1 → 0.6"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/kinetic-landscape",
+      "reviewedSheet": "kinetic-landscape.jpg",
+      "reviewedSheetSha256": "18046ef636d0248b6919c2f68ef04cff8f8be003ac76a959e248d7a92c0f6d4d",
+      "cast": {
+        "triggerTick": 1269,
+        "payoffTick": 1307,
+        "observation": "dummy:1 displaced 1.35 m by motion · dummy:1 vitality 1 → 0.85"
+      },
+      "arm": {
+        "triggerTick": 1539,
+        "payoffTick": 1577,
+        "observation": "dummy:0 displaced 1.35 m by motion · dummy:0 vitality 1 → 0.85"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/nanoforge-territory",
+      "reviewedSheet": "nanoforge-territory.jpg",
+      "reviewedSheetSha256": "aa19b8217d62c0dfe9e5faf1da6b9ee3821d5c4c9fed864923152983efa612ed",
+      "cast": {
+        "triggerTick": 214,
+        "payoffTick": 273,
+        "observation": "reacquired target · reinforced shot · dummy:1 · 0.32 damage · same lock dummy:1 from 0.15 to 0.315 · dummy:1 vitality 0.85 → 0.535"
+      },
+      "arm": {
+        "triggerTick": 478,
+        "payoffTick": 537,
+        "observation": "reacquired target · reinforced shot · dummy:0 · 0.32 damage · same lock dummy:0 from 0.15 to 0.315 · dummy:0 vitality 0.85 → 0.535"
+      }
+    },
+    {
+      "uid": "mechanics/worldshape/bastion-geometry",
+      "reviewedSheet": "bastion-geometry.jpg",
+      "reviewedSheetSha256": "72ce1668d1cf0bb22bd5fb049ba395180ede18cb4cd566080106be2c5f3ae0db",
+      "cast": {
+        "triggerTick": 743,
+        "payoffTick": 786,
+        "observation": "caster shielded behind bridge · forward shock · dummy:1 · 0.24 damage · dummy:1 vitality 1 → 0.76 · caster shield 0 → 0.15"
+      },
+      "arm": {
+        "triggerTick": 1025,
+        "payoffTick": 1068,
+        "observation": "caster shielded behind bridge · forward shock · dummy:0 · 0.24 damage · dummy:0 vitality 1 → 0.76 · caster shield 0 → 0.15"
+      }
+    }
+  ],
+  "crossFamily": [
+    {
+      "scenario": "worldshape-convergence-charge-first",
+      "phases": [
+        "dry-charge",
+        "dry-ground",
+        "water-ready",
+        "charged"
+      ],
+      "expected": "Dry charge refuses. A charged water imprint is consumed exactly once. Shared recovery and cooldown apply."
+    },
+    {
+      "scenario": "worldshape-convergence-field-first",
+      "phases": [
+        "water-ready",
+        "charged",
+        "repeat-denied"
+      ],
+      "expected": "Dry charge refuses. A charged water imprint is consumed exactly once. Shared recovery and cooldown apply."
+    },
+    {
+      "scenario": "worldshape-weave-anchors-first",
+      "phases": [
+        "linked",
+        "lane-blocked",
+        "after-ridge-expiry"
+      ],
+      "expected": "An existing pair loses its link while the ridge blocks line of sight and reconnects on expiry only if both anchors still exist. An expired anchor cannot leave a phantom link. The same ridge refuses the second anchor if built first."
+    },
+    {
+      "scenario": "worldshape-weave-wall-first",
+      "phases": [
+        "link-refused",
+        "lane-restored"
+      ],
+      "expected": "An existing pair loses its link while the ridge blocks line of sight and reconnects on expiry only if both anchors still exist. An expired anchor cannot leave a phantom link. The same ridge refuses the second anchor if built first."
+    }
+  ],
+  "materials": [
+    {
+      "reaction": "Storm Conduction",
+      "field": "mechanics/worldshape/stormground",
+      "standard": "codex/maelstrom",
+      "sourceEvents": [
+        "ev:2402:47",
+        "mc:2352:16:terrain-impact"
+      ],
+      "targetStatuses": [
+        {
+          "entityId": "dummy:0",
+          "added": "shocked"
+        },
+        {
+          "entityId": "dummy:1",
+          "added": "shocked"
+        }
+      ]
+    },
+    {
+      "reaction": "Prism Cathedral",
+      "field": "mechanics/worldshape/the-glass-labyrinth",
+      "standard": "codex/aureole",
+      "sourceEvents": [
+        "ev:2638:53",
+        "mc:2590:17:terrain-impact"
+      ],
+      "targetStatuses": [
+        {
+          "entityId": "dummy:0",
+          "added": "dazzled"
+        },
+        {
+          "entityId": "dummy:1",
+          "added": "dazzled"
+        }
+      ]
+    },
+    {
+      "reaction": "Wildfire",
+      "field": "mechanics/worldshape/the-scorched-kingdom",
+      "standard": "codex/pollen",
+      "sourceEvents": [
+        "ev:1925:32",
+        "mc:1876:14:terrain-impact"
+      ],
+      "targetStatuses": [
+        {
+          "entityId": "dummy:0",
+          "added": "burning"
+        },
+        {
+          "entityId": "dummy:1",
+          "added": "burning"
+        }
+      ]
+    },
+    {
+      "reaction": "Firestorm",
+      "field": "mechanics/worldshape/the-scorched-kingdom",
+      "standard": "codex/downburst",
+      "sourceEvents": [
+        "ev:2163:39",
+        "mc:2114:15:terrain-impact"
+      ],
+      "targetStatuses": [
+        {
+          "entityId": "dummy:0",
+          "added": "burning"
+        },
+        {
+          "entityId": "dummy:1",
+          "added": "burning"
+        }
+      ]
+    }
+  ]
+}

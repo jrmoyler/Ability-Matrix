@@ -13,7 +13,8 @@ const [family, ...filters] = process.argv.slice(2);
 const moves = catalog.filter(m => m.family === family && (!filters.length || filters.includes(m.id))).map(m=>m.uid);
 const duel = filters.find(key => ['duel', 'duel-counter'].includes(key));
 const retention = filters.find(key => ['retention-base','retention-fixed'].includes(key));
-if (!moves.length && !filters.includes('pairs') && !retention && !duel) throw Error('Expected family, optional move slugs or pairs');
+const resetCycles = filters.includes('reset-cycles');
+if (!moves.length && !filters.includes('pairs') && !retention && !duel && !resetCycles) throw Error('Expected family, optional move slugs or pairs');
 const out = resolve(root, process.env.MECHANICS_EVIDENCE_DIR || 'docs/live-combat/evidence', family);
 await mkdir(out,{recursive:true});
 const mime = {
@@ -152,6 +153,7 @@ try {
     reset: (uid,mode) => frame.evaluate(args=>review.reset(...args),[uid,mode]),
     phases: () => frame.evaluate(()=>review.phases())
   };
+  if (resetCycles) await (await import('./live/reset-cycles.mjs')).run(d);
   if (retention) await (await import('./live/retention.mjs')).run(d,retention);
   if (filters.includes('pairs')) await (await import('./live/'+family+'-pairs.mjs')).pairs(d);
   const familyModule=await import('./live/'+family+'.mjs');

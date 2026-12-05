@@ -11,6 +11,8 @@ The scorecard covers all 23 Covenant Weaving moves. Each has a Cast trace, a man
 | Jetstream Loom | Two Chain Arc fronts cover 1.009 m on the link and 0.748 m off it in the same simulation tick. The rider also gains a 1.35× movement multiplier. | [Control trace](evidence/weave/jetstream-loom.json) · [Gameplay frames](evidence/weave/jetstream-loom.jpg) |
 | Vector Rail | Entering a span moves the rider 1.45 m on both controls. The separate regression records one launch per entry for two riders observed across 230 ticks. | [Control trace](evidence/weave/vector-rail.json) · [Earlier launches](evidence/weave/regression/vector-rail-before.json) · [Corrected launches](evidence/weave/regression/vector-rail-after.json) |
 
+Runtime `b0022a7` reproduced all 46 routes on Chromium 158. Six isolated reruns completed after two grouped renderer crashes. The six successful, contested and reverse-order shrine encounters reproduced the expected damage for both Aegis Exemplar and Shatterpoint Reversal. [Runtime, bundle digest, route payoffs and pair results](evidence/weave/final-replay.json)
+
 The focused suite passed 73 tests covering variants, placement, network effects, visuals and the final ten weaves. The six deterministic first-wave comparisons reproduced the recorded candidate values. [Regression comparison](evidence/weave/regression/signatures-after.json)
 
 ```sh

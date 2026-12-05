@@ -2,7 +2,7 @@
 
 All 23 counters have Cast and Arm traces in the fixed 30 Hz practice encounter. Each of the 46 routes opens its own guard, reaches the recorded payoff and clears the guard from the combat ledger. The traces include player inputs and before/after ledgers. The four-frame sheets show the opening and return on each route.
 
-A fresh run against runtime commit `31e8a96` reproduced all 46 routes, all six single-use follow-up contacts and both cross-family encounters. All eight browser batches and the pair run exited successfully on their first attempt. The table identifies the reviewed captures. [Fresh observations, phase ticks and capture hashes](evidence/counter/final-replay.json)
+The final production replay at runtime commit `b0022a7` passed 46/46 routes, the six single-use follow-ups and both cross-family encounters. All 92 trigger and payoff observations matched the reviewed routes after accounting for run-specific command IDs and clock ticks. A Chromium renderer exited during startup for the Undertow, Faultline and Facet batch. Each move passed in an isolated browser retry. The table links the independently reviewed captures. [Final replay observations, bundle digest, capture hashes and attempts](evidence/counter/final-replay.json)
 
 | Counter | Cast ticks, guard → payoff | Arm ticks, guard → payoff | Gameplay |
 | --- | ---: | ---: | --- |
@@ -45,3 +45,7 @@ Run the targeted counter and Arch-Wizard tests from the repository root with `no
 ## Apprentice duel
 
 The first unguarded Solar Lash cost the player 10 round HP. On the next attack, the Cast button opened Backdraft before contact. At tick 278 the incoming Solar Lash had no remaining target and the return hit the Arch-Wizard for 0.85 combat damage. The player remained at 90 HP and the wizard dropped from 90 to 81.5. The encounter recorded zero practice attacks. [Round and combat trace](evidence/counter/duel-counter.json) · [Telegraph](evidence/counter/duel-counter-telegraph.jpg) · [Guard](evidence/counter/duel-counter-guard.jpg) · [Payoff](evidence/counter/duel-counter-payoff.jpg)
+
+The same production bundle reproduced both apprentice duels. Ignition on bare ground refunded the caster to 100 energy. The first Backdraft opened the guard, and a second activation during recovery was refused. The input landed two ticks earlier relative to the accepted guard, so regeneration left 89.87 energy at the refusal versus 90.40 in the reviewed run. The combat outcomes agreed. [Reviewed cooldown encounter](evidence/counter/duel-cooldown.json) · [Cooldown frame](evidence/counter/duel-cooldown.jpg)
+
+In the contact replay, the unguarded Solar Lash again took 10 round HP. The timed Backdraft stopped the next Solar Lash and returned 8.5 round HP at tick 274. The player finished at 90 and the wizard at 81.5, with zero practice hits. [Final duel measurements](evidence/counter/final-replay.json)

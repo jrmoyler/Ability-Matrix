@@ -260,32 +260,66 @@ export async function exercise(d,uid) {
 }
 
 async function aimLightAcrossPillar(d) {
-  const shot = await d.frame.evaluate(() => {
-    const origin = app.character.position;
-    const field = [...app.combat.mechanics.systems.worldshape.regions.values()].find(r => r.uid.endsWith('/the-glass-labyrinth'));
-    if (!field) return null;
-    const bounds = app.canvas.getBoundingClientRect();
-    for (const ridge of field.ridges) {
-      const vx = ridge.x - origin.x, vz = ridge.z - origin.z, length = Math.hypot(vx,vz);
-      if (length < 1.6) continue;
-      for (const sign of [-1,1]) {
-        const x = vx - sign * vz / length * ridge.r * 0.55;
-        const z = vz + sign * vx / length * ridge.r * 0.55;
-        const scale = (length + 3.2) / Math.hypot(x,z);
-        const target = [origin.x + x * scale, origin.z + z * scale];
-        const pointer = review.aim(...target);
-        if (pointer.x < 6 || pointer.y < 6 || pointer.x >= bounds.width-6 || pointer.y >= bounds.height-6) continue;
-        return target;
-      }
-    }
-    return null;
-  });
-  if (!shot) throw Error('No visible aim line across a crystal pillar');
   await d.select('codex/caustic');
   await d.clickArm();
   await d.frame.waitForFunction(() => app.slot?.uid === 'codex/caustic' && app.activeAim.isArmed);
-  const pointer = await d.frame.evaluate(([x,z]) => review.aim(x,z), shot);
-  await d.frame.locator('#viewport').hover({position:pointer,force:true});
-  await d.advance(2);
-  await d.aim(...shot);
+  // The player has just released a movement key on contact with cover. Let
+  // braking finish before projecting the next shot from the actual cast origin.
+  await d.advance(8);
+  const targets = await d.frame.evaluate(() => {
+    const origin = app.activeAim.origin;
+    const terrain = app.combat.mechanics.systems.worldshape;
+    const field = [...terrain.regions.values()].find(r => r.uid.endsWith('/the-glass-labyrinth'));
+    if (!field) return [];
+    const bounds = app.canvas.getBoundingClientRect();
+    const candidates = [];
+    for (const ridge of field.ridges) {
+      const vx = ridge.x - origin.x, vz = ridge.z - origin.z, length = Math.hypot(vx,vz);
+      if (length < 1.6) continue;
+      for (const offset of [0, -.45, .45]) {
+        const x = vx - offset * vz / length * ridge.r;
+        const z = vz + offset * vx / length * ridge.r;
+        const scale = (length + 3.2) / Math.hypot(x,z);
+        const target = [origin.x + x * scale, origin.z + z * scale];
+        const pointer = review.aim(...target);
+        if (pointer.x >= 6 && pointer.y >= 6 && pointer.x < bounds.width-6 && pointer.y < bounds.height-6 &&
+            document.elementFromPoint(bounds.left + pointer.x, bounds.top + pointer.y) === app.canvas) {
+          candidates.push(target);
+        }
+      }
+    }
+    return candidates;
+  });
+  for (const target of targets) {
+    const pointer = await d.frame.evaluate(([x,z]) => review.aim(x,z), target);
+    await d.frame.locator('#viewport').hover({position:pointer,force:true});
+    await d.advance(2);
+    const canReflect = await d.frame.evaluate(async () => {
+      const { mirrorContact } = await import('/packs/sandbox/src/combat/ucsm/mechanics/GlassReflection.js');
+      const terrain = app.combat.mechanics.systems.worldshape;
+      const { origin, direction, distance, valid } = app.activeAim;
+      if (!valid) return false;
+      const hit = mirrorContact(terrain, origin.x, origin.z, direction.x, direction.z, distance);
+      if (!hit || distance - hit.distance < 1) return false;
+      const approach = [hit.point[0] - direction.x * .002, 0, hit.point[2] - direction.z * .002];
+      return !terrain.blocked(origin.toArray(), approach);
+    });
+    if (canReflect) {
+      await d.aim(...target);
+      const sample = () => d.frame.evaluate(() => {
+        const aim = app.activeAim;
+        const beams = [...app.combat._tracked].filter(beam => app.combat._meta.get(beam)?.uid === 'codex/caustic');
+        return {armed:aim.isArmed, origin:aim.origin.toArray(), heading:aim.direction.toArray(), distance:aim.distance,
+          beams:beams.map(beam => ({origin:beam.origin.toArray(), heading:beam.direction.toArray(),
+            front:beam.front, length:beam.length, reflected:app.combat._meta.get(beam).reflection?.point}))};
+      });
+      const samples = [await sample()];
+      for (let tick=0; tick<40; tick+=2) {
+        if ((await d.advance(2)).done) return;
+        samples.push(await sample());
+      }
+      throw Error('Light shot did not reflect after the player confirmed: '+JSON.stringify(samples.filter((_,i) => i % 3 === 0)));
+    }
+  }
+  throw Error('No visible legal shot across a Glass Labyrinth pillar');
 }

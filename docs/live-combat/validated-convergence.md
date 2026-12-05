@@ -2,7 +2,9 @@
 
 The Convergence [scorecard](review.md#convergence-casting) links both player-input routes for each of the 23 moves. Each trace identifies the source imprint during charge and follows the same region ID through consumption. Manual Arm creates its ingredient with a Worldshaping move via the spellbook. The one-click route uses the shipped Cast rehearsal.
 
-The production replay passed all 46 routes and both outcomes for each of the two paired encounters. The browser used the sandbox entry bundle `index-8H1XqzzR.js`. All 11 runtime files changed in commit `31e8a96` matched the production source maps byte-for-byte. The first six moves received a separate full replay after the bundle was rebuilt. Every route recorded its control, an ordered trigger and payoff inside its command window, and an arena click for manual Arm.
+The final production replay at `b0022a7` passed 46 of 46 routes. Each started at full energy with an empty cooldown, terrain and effect ledger. Both routes identified the charged ingredient, consumed the same region ID and produced the reviewed payoff. The comparison allows generated command IDs to change and compares the point-to-point distances of world-space shapes when a different aim rotates or translates the pattern. All four contested and successful outcomes across the two paired encounters also passed. [Final traces and bundle digest](evidence/convergence/final-replay.json) · [92 trigger and payoff frames](evidence/convergence/final-replay.jpg)
+
+The replay used production entry `index-CikBAJQ2.js`. All 30 changed sandbox source modules matched their production source maps. Chromium exited during one three-move group. Each affected move then passed through Cast and Arm in a fresh browser process.
 
 ## Contact and settlement
 

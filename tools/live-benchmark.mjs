@@ -16,6 +16,8 @@ const moves = [
 ];
 const viewport = { width: 900, height: 660 };
 const timeout = 6 * 60 * 1000;
+const softwareProfile = process.env.BENCH_SOFTWARE === '1';
+const devicePixelRatio = softwareProfile ? 0.5 : 1;
 
 function stats(samples) {
   assert.ok(samples.length, 'timed interval has presented frames');
@@ -57,8 +59,10 @@ const report = {
   schema: 2,
   encounter: moves,
   viewport,
-  devicePixelRatio: 1,
-  rendering: 'Production Three.js renderer; native requestAnimationFrame; no timing or render overrides',
+  devicePixelRatio,
+  rendering: softwareProfile
+    ? 'Production Three.js pipeline, native animation clock, 512px sun shadow map, background catalog warm-up disabled'
+    : 'Production Three.js renderer; native requestAnimationFrame; no timing or render overrides',
   system: {
     os: platform(),
     arch: arch(),
@@ -87,13 +91,20 @@ for (const [revision, url, sha] of [
     ]
   });
   try {
-    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block' });
+    const page = await browser.newPage({ viewport, deviceScaleFactor: devicePixelRatio, serviceWorkers: 'block' });
     page.setDefaultTimeout(timeout);
     // Listen before boot. Each manual card activation and its response must
     // refer to the same uid. Use epoch-relative monotonic timestamps so shell
     // input and iframe animation timings share one clock.
-    await page.addInitScript(() => {
-      if (window !== top) return;
+    await page.addInitScript((software) => {
+      if (window !== top) {
+        if (software) {
+          const url = new URL(location.href);
+          url.searchParams.set('warm', '0');
+          history.replaceState(null, '', url);
+        }
+        return;
+      }
       window.benchInput = [];
       window.benchReplies = [];
       document.addEventListener(
@@ -113,11 +124,20 @@ for (const [revision, url, sha] of [
             t: performance.timeOrigin + performance.now()
           });
       });
-    });
+    }, softwareProfile);
     console.log('Starting', revision, url);
     await page.goto(start.toString(), { waitUntil: 'domcontentloaded' });
     const frame = await (await page.locator('#stage').elementHandle()).contentFrame();
     await frame.waitForFunction(() => window.app?.combat?.mechanics && window.matrix?.clear, null, { timeout });
+    if (softwareProfile) {
+      await frame.evaluate(() => {
+        const shadow = app.environment.sun.shadow;
+        shadow.map?.dispose();
+        shadow.map = null;
+        shadow.mapSize.set(512, 512);
+        shadow.needsUpdate = true;
+      });
+    }
     await page.waitForFunction((id) => benchReplies.some((r) => r.uid === id), opening, { timeout });
     await page.locator('#clearBtn').click();
     const nextFrames = (n) =>
@@ -223,6 +243,7 @@ for (const [revision, url, sha] of [
         gpu: gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER),
         webgl: gl.getParameter(gl.VERSION),
         canvas: [canvas.width, canvas.height],
+        shadowMap: app.environment.sun.shadow.mapSize.toArray(),
         browserDPR: window.devicePixelRatio,
         rendererDPR: app.renderer.gl.getPixelRatio(),
         entryURL: document.querySelector('script[type="module"][src]')?.src
@@ -248,6 +269,7 @@ for (const [revision, url, sha] of [
       assert.ok(receipt.input && receipt.reply.fired, JSON.stringify(receipt));
       const proofKey = ['terrain', 'fusion', 'circuit'][index];
       await frame.waitForFunction((key) => !!bench.proof[key], proofKey, { timeout });
+      console.log(revision, 'observed', proofKey);
       segments.push({ uid, ...receipt, proof: await frame.evaluate((key) => bench.proof[key], proofKey) });
     }
     await nextFrames(12);
@@ -263,13 +285,36 @@ for (const [revision, url, sha] of [
       segment.timings = stats(samples.filter((f) => f.t > segment.input.t && f.t <= until));
     }
     const end = await frame.evaluate(() => performance.timeOrigin + performance.now());
+    const run = {
+      revision,
+      declaredSha: sha ?? null,
+      url: start.origin + start.pathname,
+      browser: browser.version(),
+      ...setup,
+      before,
+      segments,
+      active,
+      cleanup: null,
+      fullEncounter: stats(samples),
+      busiestWindow: busiest(samples),
+      frameSeries: samples.map((f) => ({
+        ...f,
+        t: Number((f.t - segments[0].input.t).toFixed(2)),
+        ms: Number(f.ms.toFixed(2))
+      })),
+      recordedThroughMs: Number((end - segments[0].input.t).toFixed(2))
+    };
+    report.runs.push(run);
+    // Keep measured frames if the post-clear observation times out on a software GPU.
+    await writeFile(output, JSON.stringify(report, null, 2) + '\n');
     await page.locator('#clearBtn').click();
     await nextFrames(2);
     const afterClear = await state();
+    console.log(revision, 'checking cleanup at tick', afterClear.tick);
     const settleTick = afterClear.tick + 120;
     await frame.waitForFunction((t) => app.combat.manager.tick >= t, settleTick, { timeout });
     const settled = await state();
-    const cleanup = {
+    run.cleanup = {
       afterClear,
       afterFourSimulationSeconds: settled,
       residualTransientState: [
@@ -285,25 +330,6 @@ for (const [revision, url, sha] of [
       residualImprints: settled.imprints.length,
       extraLivingBodies: settled.aliveBodies.filter((id) => !before.aliveBodies.includes(id))
     };
-    report.runs.push({
-      revision,
-      declaredSha: sha ?? null,
-      url: start.origin + start.pathname,
-      browser: browser.version(),
-      ...setup,
-      before,
-      segments,
-      active,
-      cleanup,
-      fullEncounter: stats(samples),
-      busiestWindow: busiest(samples),
-      frameSeries: samples.map((f) => ({
-        ...f,
-        t: Number((f.t - segments[0].input.t).toFixed(2)),
-        ms: Number(f.ms.toFixed(2))
-      })),
-      recordedThroughMs: Number((end - segments[0].input.t).toFixed(2))
-    });
     await writeFile(output, JSON.stringify(report, null, 2) + '\n');
     console.log('Measured', revision, report.runs.at(-1).fullEncounter);
   } finally {
@@ -315,3 +341,9 @@ assert.deepEqual(base.canvas, head.canvas, 'matching real framebuffer sizes');
 assert.equal(base.gpu, head.gpu);
 assert.equal(base.browser, head.browser);
 assert.equal(base.rendererDPR, head.rendererDPR);
+assert.deepEqual(base.shadowMap, head.shadowMap);
+// The base is allowed to reproduce the defect. A candidate that still leaks
+// an imprint, active mechanic or temporary body fails the cleanup check.
+assert.deepEqual(head.cleanup.residualTransientState, [], 'candidate transient state after Clear');
+assert.equal(head.cleanup.residualImprints, 0, 'candidate imprints after Clear');
+assert.deepEqual(head.cleanup.extraLivingBodies, [], 'candidate temporary combatants after Clear');

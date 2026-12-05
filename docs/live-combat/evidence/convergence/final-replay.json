@@ -1,0 +1,806 @@
+{
+  "runtimeCommit": "b0022a7709e0a2aae5552c4bec64072518f22c62",
+  "bundleSha256": "6b948ae8a83b9db65fd78c5f41599204694069d07443564c9f6ef42e6faa5fd8",
+  "command": "node tools/live-suite.mjs convergence",
+  "successfulRoutes": 46,
+  "emptyResourceLedgersAtEntry": 46,
+  "moves": [
+    {
+      "uid": "mechanics/convergence/promethean-ignition",
+      "reviewedSheet": "promethean-ignition.jpg",
+      "reviewedSheetSha256": "6ccc21803b5ac638af3d6828a13d8e18bbc78bc983219c563b95c26a7cbcb198",
+      "cast": {
+        "start": 195,
+        "trigger": {
+          "tick": 208,
+          "description": "water ingredient rg:autocast:mechanics/convergence/promethean-ignition:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 224,
+          "description": "Vapor Dominion consumed rg:autocast:mechanics/convergence/promethean-ignition:1; nova struck dummy:0, dummy:1 once each for 1.1; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 225,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 410,
+        "trigger": {
+          "tick": 465,
+          "description": "water ingredient rg:mc:417:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+        },
+        "payoff": {
+          "tick": 481,
+          "description": "Vapor Dominion consumed rg:mc:417:2:terrain-impact; nova struck dummy:0, dummy:1 once each for 1.1; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 481,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/absolute-crystallization",
+      "reviewedSheet": "absolute-crystallization.jpg",
+      "reviewedSheetSha256": "7440d5b9de86d70503fd45bb265c1a92eb5e3c78a9cc116044dc141bf56f973f",
+      "cast": {
+        "start": 666,
+        "trigger": {
+          "tick": 685,
+          "description": "water ingredient rg:autocast:mechanics/convergence/absolute-crystallization:2 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 701,
+          "description": "Glacial Bloom consumed rg:autocast:mechanics/convergence/absolute-crystallization:2; crown struck dummy:0, dummy:1 once each for 0.7; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 702,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 887,
+        "trigger": {
+          "tick": 942,
+          "description": "water ingredient rg:mc:894:5:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+        },
+        "payoff": {
+          "tick": 958,
+          "description": "Glacial Bloom consumed rg:mc:894:5:terrain-impact; crown struck dummy:0, dummy:1 once each for 0.7; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 958,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/storm-catalyst",
+      "reviewedSheet": "storm-catalyst.jpg",
+      "reviewedSheetSha256": "e973022c36a1acc8b8a52c94b5e91a69214511b61e2b1f900ebab7396743dc24",
+      "cast": {
+        "start": 1143,
+        "trigger": {
+          "tick": 1156,
+          "description": "water ingredient rg:autocast:mechanics/convergence/storm-catalyst:3 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 1172,
+          "description": "Storm Conduction consumed rg:autocast:mechanics/convergence/storm-catalyst:3"
+        },
+        "end": 1173,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 1358,
+        "trigger": {
+          "tick": 1413,
+          "description": "water ingredient rg:mc:1365:8:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+        },
+        "payoff": {
+          "tick": 1429,
+          "description": "Storm Conduction consumed rg:mc:1365:8:terrain-impact"
+        },
+        "end": 1429,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/hydrodynamic-synthesis",
+      "reviewedSheet": "hydrodynamic-synthesis.jpg",
+      "reviewedSheetSha256": "ac0b1d504714ae0666b8415389c7e288512e0a1fa60aa7179528900109412a07",
+      "cast": {
+        "start": 195,
+        "trigger": {
+          "tick": 214,
+          "description": "fire ingredient rg:autocast:mechanics/convergence/hydrodynamic-synthesis:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 230,
+          "description": "Vapor Dominion consumed rg:autocast:mechanics/convergence/hydrodynamic-synthesis:1; wave struck dummy:0, dummy:1 once each for 0.8; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 231,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 416,
+        "trigger": {
+          "tick": 471,
+          "description": "fire ingredient rg:mc:423:2:terrain-impact from mechanics/worldshape/the-scorched-kingdom in charge radius"
+        },
+        "payoff": {
+          "tick": 487,
+          "description": "Vapor Dominion consumed rg:mc:423:2:terrain-impact; wave struck dummy:0, dummy:1 once each for 0.8; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 487,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/elemental-lithification",
+      "reviewedSheet": "elemental-lithification.jpg",
+      "reviewedSheetSha256": "853748f8d4f1994c738d412e37b1baaba07343fa569e7d61a800435be8f289a2",
+      "cast": {
+        "start": 197,
+        "trigger": {
+          "tick": 212,
+          "description": "frost ingredient rg:autocast:mechanics/convergence/elemental-lithification:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 231,
+          "description": "Permafrost consumed rg:autocast:mechanics/convergence/elemental-lithification:1; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 233,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 418,
+        "trigger": {
+          "tick": 475,
+          "description": "frost ingredient rg:mc:425:2:terrain-impact from mechanics/worldshape/glaciers-dominion in charge radius"
+        },
+        "payoff": {
+          "tick": 494,
+          "description": "Permafrost consumed rg:mc:425:2:terrain-impact; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 495,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/prismatic-multiplication",
+      "reviewedSheet": "prismatic-multiplication.jpg",
+      "reviewedSheetSha256": "25b8549273c4f8e6671bd4496bc043d096d72d47d9cc8f7c045b433e156dab50",
+      "cast": {
+        "start": 196,
+        "trigger": {
+          "tick": 209,
+          "description": "storm ingredient rg:autocast:mechanics/convergence/prismatic-multiplication:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 225,
+          "description": "Arc Prism consumed rg:autocast:mechanics/convergence/prismatic-multiplication:1; fan struck dummy:0, dummy:1 once each for 0.75; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 226,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 411,
+        "trigger": {
+          "tick": 466,
+          "description": "storm ingredient rg:mc:418:2:terrain-impact from mechanics/worldshape/stormground in charge radius"
+        },
+        "payoff": {
+          "tick": 482,
+          "description": "Arc Prism consumed rg:mc:418:2:terrain-impact; fan struck dummy:0, dummy:1 once each for 0.75; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 482,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/atmospheric-ascension",
+      "reviewedSheet": "atmospheric-ascension.jpg",
+      "reviewedSheetSha256": "cbe6a5729000eab0633593c9a7c8877077859ede8b4a3cb8e4e81b361bd41fd3",
+      "cast": {
+        "start": 197,
+        "trigger": {
+          "tick": 209,
+          "description": "water ingredient rg:autocast:mechanics/convergence/atmospheric-ascension:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 252,
+          "description": "Squall consumed rg:autocast:mechanics/convergence/atmospheric-ascension:1; dummy:0, dummy:1 hit; water traveled through 3 registered shapes: 2.52,0,-1.91 → 4.97,0,-2.65 → 5.8,0,-5.03"
+        },
+        "end": 257,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 442,
+        "trigger": {
+          "tick": 496,
+          "description": "water ingredient rg:mc:449:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+        },
+        "payoff": {
+          "tick": 539,
+          "description": "Squall consumed rg:mc:449:2:terrain-impact; dummy:0, dummy:1 hit; water traveled through 3 registered shapes: 1,0,-3 → 2.61,0,-4.99 → 1.95,0,-7.43"
+        },
+        "end": 543,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/harmonic-amplification",
+      "reviewedSheet": "harmonic-amplification.jpg",
+      "reviewedSheetSha256": "3e107569de25a81f39586bf31ffaffd8f8fff5fe67b956f3deec002c8df85bbb",
+      "cast": {
+        "start": 728,
+        "trigger": {
+          "tick": 745,
+          "description": "earth ingredient rg:autocast:mechanics/convergence/harmonic-amplification:2 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 779,
+          "description": "Tremor consumed rg:autocast:mechanics/convergence/harmonic-amplification:2; 3 follow-up strikes of 0.275 across dummy:0 → dummy:2 → dummy:1"
+        },
+        "end": 782,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 967,
+        "trigger": {
+          "tick": 1020,
+          "description": "earth ingredient rg:mc:974:5:terrain-impact from mechanics/worldshape/continental-uprising in charge radius"
+        },
+        "payoff": {
+          "tick": 1054,
+          "description": "Tremor consumed rg:mc:974:5:terrain-impact; 3 follow-up strikes of 0.275 across dummy:0 → dummy:2 → dummy:1"
+        },
+        "end": 1056,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/symbiotic-bloom",
+      "reviewedSheet": "symbiotic-bloom.jpg",
+      "reviewedSheetSha256": "4415c0c0a170bb28b69c4d29fe14e845e2dbd036eaa74e8945cf8502c338850f",
+      "cast": {
+        "start": 1241,
+        "trigger": {
+          "tick": 1261,
+          "description": "water ingredient rg:autocast:mechanics/convergence/symbiotic-bloom:3 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 1306,
+          "description": "Overgrowth consumed rg:autocast:mechanics/convergence/symbiotic-bloom:3; dummy:0, dummy:2 hit; water traveled through 3 registered shapes: 2.56,0,-1.86 → 5.2,0,-1.12 → 2.67,0,-4.6"
+        },
+        "end": 1307,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 1492,
+        "trigger": {
+          "tick": 1548,
+          "description": "water ingredient rg:mc:1499:8:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+        },
+        "payoff": {
+          "tick": 1593,
+          "description": "Overgrowth consumed rg:mc:1499:8:terrain-impact; dummy:0, dummy:2 hit; water traveled through 3 registered shapes: 1,0,-3 → 3.58,0,-3.93 → -0.5,0,-5.29"
+        },
+        "end": 1593,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/mutagenic-confluence",
+      "reviewedSheet": "mutagenic-confluence.jpg",
+      "reviewedSheetSha256": "c98f75a02fd3329655646b0e90665466126beebf17b03bbdef518ff60b3e5af5",
+      "cast": {
+        "start": 202,
+        "trigger": {
+          "tick": 215,
+          "description": "water ingredient rg:autocast:mechanics/convergence/mutagenic-confluence:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 260,
+          "description": "Contaminated Tide consumed rg:autocast:mechanics/convergence/mutagenic-confluence:1; 3 follow-up strikes of 0.325 across dummy:0 → dummy:1 → dummy:2"
+        },
+        "end": 262,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 447,
+        "trigger": {
+          "tick": 502,
+          "description": "water ingredient rg:mc:454:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+        },
+        "payoff": {
+          "tick": 547,
+          "description": "Contaminated Tide consumed rg:mc:454:2:terrain-impact; 3 follow-up strikes of 0.325 across dummy:0 → dummy:1 → dummy:2"
+        },
+        "end": 548,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/photonic-transmutation",
+      "reviewedSheet": "photonic-transmutation.jpg",
+      "reviewedSheetSha256": "5d983cafdfe4bcc75502c0830de6c93337a77132e0387b5e09aac697c7dc950f",
+      "cast": {
+        "start": 733,
+        "trigger": {
+          "tick": 751,
+          "description": "illusion ingredient rg:autocast:mechanics/convergence/photonic-transmutation:2 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 767,
+          "description": "Mirage consumed rg:autocast:mechanics/convergence/photonic-transmutation:2; light struck dummy:0, dummy:1 once each for 1.15; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 769,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 954,
+        "trigger": {
+          "tick": 1008,
+          "description": "illusion ingredient rg:mc:961:5:terrain-impact from mechanics/worldshape/unreliable-reality in charge radius"
+        },
+        "payoff": {
+          "tick": 1024,
+          "description": "Mirage consumed rg:mc:961:5:terrain-impact; light struck dummy:0, dummy:1 once each for 1.15; off-shape witness dummy:2 had zero hits"
+        },
+        "end": 1025,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/sacred-concordance",
+      "reviewedSheet": "sacred-concordance.jpg",
+      "reviewedSheetSha256": "e9ffba9e4428412d8a63a6ccfbc919cf533d87315c4b48e31f37357bb0355e7b",
+      "cast": {
+        "start": 1210,
+        "trigger": {
+          "tick": 1225,
+          "description": "poison ingredient rg:autocast:mechanics/convergence/sacred-concordance:3 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 1247,
+          "description": "Purge consumed rg:autocast:mechanics/convergence/sacred-concordance:3; caster shield 0 → 0.75"
+        },
+        "end": 1252,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 1437,
+        "trigger": {
+          "tick": 1494,
+          "description": "poison ingredient rg:mc:1444:8:terrain-impact from mechanics/worldshape/blight-territory in charge radius"
+        },
+        "payoff": {
+          "tick": 1516,
+          "description": "Purge consumed rg:mc:1444:8:terrain-impact; caster shield 0 → 0.75"
+        },
+        "end": 1520,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/stellar-synthesis",
+      "reviewedSheet": "stellar-synthesis.jpg",
+      "reviewedSheetSha256": "66564d9be9c74c921975f8b40b281fae11e4259ec818f1f5c8038a7f01f37549",
+      "cast": {
+        "start": 195,
+        "trigger": {
+          "tick": 214,
+          "description": "time ingredient rg:autocast:mechanics/convergence/stellar-synthesis:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 270,
+          "description": "Starfall Delay consumed rg:autocast:mechanics/convergence/stellar-synthesis:1; dummy:0, dummy:1 hit; time traveled through 4 registered shapes: 2.52,0,-1.91 → 2.27,0,-4.55 → 4.99,0,-3.79 → 4.99,0,-0.96"
+        },
+        "end": 273,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 458,
+        "trigger": {
+          "tick": 513,
+          "description": "time ingredient rg:mc:465:2:terrain-impact from mechanics/worldshape/epoch-overlap in charge radius"
+        },
+        "payoff": {
+          "tick": 569,
+          "description": "Starfall Delay consumed rg:mc:465:2:terrain-impact; dummy:0, dummy:1 hit; time traveled through 4 registered shapes: 1,0,-3 → -0.69,0,-5.04 → 1.98,0,-5.94 → 3.58,0,-3.62"
+        },
+        "end": 571,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/singularity-infusion",
+      "reviewedSheet": "singularity-infusion.jpg",
+      "reviewedSheetSha256": "b205d8c081f9035cc6acf5b964bfd7d2475e318cd81fdd9a33d24d9d2df6f191",
+      "cast": {
+        "start": 756,
+        "trigger": {
+          "tick": 776,
+          "description": "water ingredient rg:autocast:mechanics/convergence/singularity-infusion:2 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 801,
+          "description": "Undertow · moving well carried water into the contracting ring · owner caster; consumed rg:autocast:mechanics/convergence/singularity-infusion:2"
+        },
+        "end": 828,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 1013,
+        "trigger": {
+          "tick": 1069,
+          "description": "water ingredient rg:mc:1020:5:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+        },
+        "payoff": {
+          "tick": 1094,
+          "description": "Undertow · moving well carried water into the contracting ring · owner caster; consumed rg:mc:1020:5:terrain-impact"
+        },
+        "end": 1096,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/umbra-convergence",
+      "reviewedSheet": "umbra-convergence.jpg",
+      "reviewedSheetSha256": "4be1a7912ee6b388ce6fae934b692d63749ed94d0263bee5840f3872ca824c38",
+      "cast": {
+        "start": 1281,
+        "trigger": {
+          "tick": 1299,
+          "description": "illusion ingredient rg:autocast:mechanics/convergence/umbra-convergence:3 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 1328,
+          "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster; consumed rg:autocast:mechanics/convergence/umbra-convergence:3"
+        },
+        "end": 1335,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 1520,
+        "trigger": {
+          "tick": 1574,
+          "description": "illusion ingredient rg:mc:1527:8:terrain-impact from mechanics/worldshape/unreliable-reality in charge radius"
+        },
+        "payoff": {
+          "tick": 1603,
+          "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster; consumed rg:mc:1527:8:terrain-impact"
+        },
+        "end": 1603,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/annihilation-interface",
+      "reviewedSheet": "annihilation-interface.jpg",
+      "reviewedSheetSha256": "7b16043e5f46635f4496e635ecd64a0388b73f6bade42a67d3b6aacb054eb1d7",
+      "cast": {
+        "start": 192,
+        "trigger": {
+          "tick": 206,
+          "description": "arcane ingredient rg:autocast:mechanics/convergence/annihilation-interface:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 232,
+          "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 42 ticks · owner caster; consumed rg:autocast:mechanics/convergence/annihilation-interface:1"
+        },
+        "end": 240,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 425,
+        "trigger": {
+          "tick": 481,
+          "description": "arcane ingredient rg:mc:432:2:terrain-impact from mechanics/worldshape/leyline-dominion in charge radius"
+        },
+        "payoff": {
+          "tick": 507,
+          "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 35 ticks · owner caster; consumed rg:mc:432:2:terrain-impact"
+        },
+        "end": 508,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/vital-covenant",
+      "reviewedSheet": "vital-covenant.jpg",
+      "reviewedSheetSha256": "8bc5699fe169e4d9d0603af6ce259557676b9890a1029dd313c26bb99dbc525c",
+      "cast": {
+        "start": 693,
+        "trigger": {
+          "tick": 712,
+          "description": "holy ingredient rg:autocast:mechanics/convergence/vital-covenant:2 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 741,
+          "description": "Sacrificial Sanctuary · vitality deposited and recovered 0.09 after draining a target · owner caster; consumed rg:autocast:mechanics/convergence/vital-covenant:2"
+        },
+        "end": 759,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 944,
+        "trigger": {
+          "tick": 999,
+          "description": "holy ingredient rg:mc:951:5:terrain-impact from mechanics/worldshape/consecrated-ground in charge radius"
+        },
+        "payoff": {
+          "tick": 1028,
+          "description": "Sacrificial Sanctuary · vitality deposited and recovered 0.09 after draining a target · owner caster; consumed rg:mc:951:5:terrain-impact"
+        },
+        "end": 1033,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/universal-spellforge",
+      "reviewedSheet": "universal-spellforge.jpg",
+      "reviewedSheetSha256": "b9ca2f2381ef7e3b7165fab0de1d45a9555e0eed3b53c6e0a7811c59ba1c03e9",
+      "cast": {
+        "start": 1218,
+        "trigger": {
+          "tick": 1239,
+          "description": "crystal ingredient rg:autocast:mechanics/convergence/universal-spellforge:3 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 1266,
+          "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:autocast:mechanics/convergence/universal-spellforge:3"
+        },
+        "end": 1296,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 1481,
+        "trigger": {
+          "tick": 1538,
+          "description": "crystal ingredient rg:mc:1488:8:terrain-impact from mechanics/worldshape/the-glass-labyrinth in charge radius"
+        },
+        "payoff": {
+          "tick": 1565,
+          "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:mc:1488:8:terrain-impact"
+        },
+        "end": 1570,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/phantasmal-synthesis",
+      "reviewedSheet": "phantasmal-synthesis.jpg",
+      "reviewedSheetSha256": "4c9a9a6a257687e5595210088f0323b3da4533fb060baf6f545405b1a0101bb3",
+      "cast": {
+        "start": 195,
+        "trigger": {
+          "tick": 220,
+          "description": "shadow ingredient rg:autocast:mechanics/convergence/phantasmal-synthesis:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 253,
+          "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:autocast:mechanics/convergence/phantasmal-synthesis:1"
+        },
+        "end": 261,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 446,
+        "trigger": {
+          "tick": 501,
+          "description": "shadow ingredient rg:mc:453:2:terrain-impact from mechanics/worldshape/the-endless-dusk in charge radius"
+        },
+        "payoff": {
+          "tick": 534,
+          "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:mc:453:2:terrain-impact"
+        },
+        "end": 535,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/chrono-convergence",
+      "reviewedSheet": "chrono-convergence.jpg",
+      "reviewedSheetSha256": "6bd86af32839d9df25e05232e7dc01f271b382c071b24e3919ca94da8add8a9e",
+      "cast": {
+        "start": 720,
+        "trigger": {
+          "tick": 733,
+          "description": "motion ingredient rg:autocast:mechanics/convergence/chrono-convergence:2 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 778,
+          "description": "Paradox Velocity · recorded targets struck by both delayed replays · owner caster; consumed rg:autocast:mechanics/convergence/chrono-convergence:2"
+        },
+        "end": 786,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 971,
+        "trigger": {
+          "tick": 1026,
+          "description": "motion ingredient rg:mc:978:5:terrain-impact from mechanics/worldshape/kinetic-landscape in charge radius"
+        },
+        "payoff": {
+          "tick": 1071,
+          "description": "Paradox Velocity · recorded targets struck by both delayed replays · owner caster; consumed rg:mc:978:5:terrain-impact"
+        },
+        "end": 1072,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/vector-fusion",
+      "reviewedSheet": "vector-fusion.jpg",
+      "reviewedSheetSha256": "5ef960844910350c80447165e25a5c40f96020caec0466373249878951d00d34",
+      "cast": {
+        "start": 1257,
+        "trigger": {
+          "tick": 1275,
+          "description": "time ingredient rg:autocast:mechanics/convergence/vector-fusion:3 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 1294,
+          "description": "Paradox Velocity · swept front hit separate targets while traversing its aimed switchback · owner caster; consumed rg:autocast:mechanics/convergence/vector-fusion:3"
+        },
+        "end": 1311,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 1496,
+        "trigger": {
+          "tick": 1550,
+          "description": "time ingredient rg:mc:1503:8:terrain-impact from mechanics/worldshape/epoch-overlap in charge radius"
+        },
+        "payoff": {
+          "tick": 1569,
+          "description": "Paradox Velocity · swept front hit separate targets while traversing its aimed switchback · owner caster; consumed rg:mc:1503:8:terrain-impact"
+        },
+        "end": 1573,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/cybernetic-integration",
+      "reviewedSheet": "cybernetic-integration.jpg",
+      "reviewedSheetSha256": "3165113fda9ecafbff161e159d5b9cad2d22c41817f76b3a474a0e22ae6e0b60",
+      "cast": {
+        "start": 193,
+        "trigger": {
+          "tick": 206,
+          "description": "force ingredient rg:autocast:mechanics/convergence/cybernetic-integration:1 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 229,
+          "description": "Autonomous Bastion · live deployed relay discharged the bound force into a target · owner caster; consumed rg:autocast:mechanics/convergence/cybernetic-integration:1"
+        },
+        "end": 247,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 432,
+        "trigger": {
+          "tick": 487,
+          "description": "force ingredient rg:mc:439:2:terrain-impact from mechanics/worldshape/bastion-geometry in charge radius"
+        },
+        "payoff": {
+          "tick": 510,
+          "description": "Autonomous Bastion · live deployed relay discharged the bound force into a target · owner caster; consumed rg:mc:439:2:terrain-impact"
+        },
+        "end": 515,
+        "matchesReviewedOutcome": true
+      }
+    },
+    {
+      "uid": "mechanics/convergence/kinetic-convergence",
+      "reviewedSheet": "kinetic-convergence.jpg",
+      "reviewedSheetSha256": "ac1c62794d9300f17d7be8881964653c2b0909c66b4391fb603dd63a0d74ad66",
+      "cast": {
+        "start": 700,
+        "trigger": {
+          "tick": 720,
+          "description": "tech ingredient rg:autocast:mechanics/convergence/kinetic-convergence:2 from sandbox/imprint in charge radius"
+        },
+        "payoff": {
+          "tick": 740,
+          "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:autocast:mechanics/convergence/kinetic-convergence:2"
+        },
+        "end": 772,
+        "matchesReviewedOutcome": true
+      },
+      "arm": {
+        "start": 957,
+        "trigger": {
+          "tick": 1013,
+          "description": "tech ingredient rg:mc:964:5:terrain-impact from mechanics/worldshape/nanoforge-territory in charge radius"
+        },
+        "payoff": {
+          "tick": 1033,
+          "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:mc:964:5:terrain-impact"
+        },
+        "end": 1034,
+        "matchesReviewedOutcome": true
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "weave-convergence",
+      "scenarios": [
+        {
+          "kind": "contested",
+          "expected": "Fusion before the ingredient is available must refuse and refund.",
+          "observed": {
+            "id": "mc:238:2",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/hydrodynamic-synthesis",
+            "tick": 253,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          }
+        },
+        {
+          "kind": "successful",
+          "expected": "second anchor completes a fire lane. The fusion consumes the live compatible imprint and resolves a typed reaction.",
+          "observed": {
+            "impact": {
+              "id": "mc:335:4:terrain-impact",
+              "consumed": [
+                "rg:mc:198:1:mc:279:3:342:terrain-impact"
+              ]
+            },
+            "reaction": {
+              "sources": [
+                "mc:198:1:mc:279:3:342:terrain-impact",
+                "mc:335:4:terrain-impact"
+              ],
+              "kind": "Vapor Dominion",
+              "elements": [
+                "fire",
+                "water"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stance-convergence",
+      "scenarios": [
+        {
+          "kind": "contested",
+          "expected": "Fusion before the ingredient is available must refuse and refund.",
+          "observed": {
+            "id": "mc:586:6",
+            "ownerId": "caster",
+            "family": "convergence",
+            "uid": "mechanics/convergence/cybernetic-integration",
+            "tick": 601,
+            "ok": false,
+            "reason": "needs a compatible active region"
+          }
+        },
+        {
+          "kind": "successful",
+          "expected": "releasing Aegis leaves its force footprint. The fusion consumes the live compatible imprint and resolves a typed reaction.",
+          "observed": {
+            "impact": {
+              "id": "mc:640:8:terrain-impact",
+              "consumed": [
+                "rg:mc:546:5:finish:terrain-impact"
+              ]
+            },
+            "reaction": {
+              "sources": [
+                "mc:546:5:finish:terrain-impact",
+                "mc:640:8:terrain-impact"
+              ],
+              "kind": "Autonomous Bastion",
+              "elements": [
+                "force",
+                "tech"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

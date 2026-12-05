@@ -1,0 +1,394 @@
+{
+  "runtimeCommit": "b0022a7709e0a2aae5552c4bec64072518f22c62",
+  "bundleSha256": "6b948ae8a83b9db65fd78c5f41599204694069d07443564c9f6ef42e6faa5fd8",
+  "command": "node tools/live-suite.mjs weave",
+  "browser": "Chromium 158.0.8127.0 with SwiftShader",
+  "successfulRoutes": 46,
+  "retriedGroups": [
+    {
+      "pass": 2,
+      "group": [
+        "hydrostatic-labyrinth"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "tectonic-triangulation"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "prismatic-cathedral"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "plague-circuit"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "helios-array"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "sanctum-concord"
+      ],
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "pairs": {
+    "weave-stance": [
+      {
+        "case": "successful",
+        "expected": 0.0371,
+        "observed": 0.0371
+      },
+      {
+        "case": "contested",
+        "expected": 0.07,
+        "observed": 0.07
+      },
+      {
+        "case": "reverse",
+        "expected": 0.0371,
+        "observed": 0.0371
+      }
+    ],
+    "weave-counter": [
+      {
+        "case": "successful",
+        "expected": 0.053,
+        "observed": 0.053
+      },
+      {
+        "case": "contested",
+        "expected": 0.1,
+        "observed": 0.1
+      },
+      {
+        "case": "reverse",
+        "expected": 0.106,
+        "observed": 0.106
+      }
+    ]
+  },
+  "moves": [
+    {
+      "uid": "mechanics/weave/infernal-circuit",
+      "cast": {
+        "triggerTick": 241,
+        "payoffTick": 257,
+        "observed": "mc:204:1:mc:242:3:256 hit dummy:1: vitality 1 → 0; exposure burning; 3 links remain."
+      },
+      "arm": {
+        "triggerTick": 502,
+        "payoffTick": 535,
+        "observed": "mc:488:5:mc:520:6:534 hit dummy:1: vitality 1 → 0; exposure burning; 3 links remain."
+      }
+    },
+    {
+      "uid": "mechanics/weave/cryostasis-mesh",
+      "cast": {
+        "triggerTick": 782,
+        "payoffTick": 839,
+        "observed": "Shielded runner dummy:6 slowed to ×0.65 on tick 806, traveled 0.415 m, then stood at [1.977,0,-2.198] for 6 ticks with brittle exposure and 1.2 vitality."
+      },
+      "arm": {
+        "triggerTick": 1073,
+        "payoffTick": 1139,
+        "observed": "Shielded runner dummy:10 slowed to ×0.65 on tick 1106, traveled 0.415 m, then stood at [0.389,0,-2.93] for 6 ticks with brittle exposure and 1.2 vitality."
+      }
+    },
+    {
+      "uid": "mechanics/weave/neural-thunder-grid",
+      "cast": {
+        "triggerTick": 1365,
+        "payoffTick": 1389,
+        "observed": "mc:1328:13:mc:1351:14:1388:chain hit dummy:1: vitality 1 → 0.6 with interrupted windup mc:1388:16; exposure charged; 3 links remain."
+      },
+      "arm": {
+        "triggerTick": 1632,
+        "payoffTick": 1665,
+        "observed": "mc:1586:17:mc:1618:18:1664:chain hit dummy:1: vitality 1 → 0.6 with interrupted windup mc:1664:20; exposure charged; 3 links remain."
+      }
+    },
+    {
+      "uid": "mechanics/weave/hydrostatic-labyrinth",
+      "cast": {
+        "triggerTick": 237,
+        "payoffTick": 306,
+        "observed": "mc:200:1:flood:305 hit dummy:0: vitality 3 → 2.65; exposure wet; 3 links remain. Current carried dummy:0 from [2.405,0,-2.832] to [2.767,0,-2.619]. Projectile crossed [1.595,0,-2.422] toward [6.058,0,-2.121], bent to [5.452,0,-0.157]; caster retained 1 HP."
+      },
+      "arm": {
+        "triggerTick": 540,
+        "payoffTick": 577,
+        "observed": "mc:494:4:flood:572 hit dummy:1: vitality 1 → 0; exposure wet; 3 links remain. Current carried dummy:0 from [-0.033,0,-3.667] to [0.386,0,-3.696]. Projectile crossed [-0.05,0,-2.9] toward [3.803,0,-5.17], bent to [4.411,0,-3.208]; caster retained 1 HP."
+      }
+    },
+    {
+      "uid": "mechanics/weave/tectonic-triangulation",
+      "cast": {
+        "triggerTick": 242,
+        "payoffTick": 276,
+        "observed": "Closed triangle lifts the caster and walkable ground to 0.65 m at 2.043, 0, -3.045. Outside remains 0 m."
+      },
+      "arm": {
+        "triggerTick": 818,
+        "payoffTick": 861,
+        "observed": "Closed triangle lifts the caster and walkable ground to 0.65 m at -0.033, 0, -3.667. Outside remains 0 m."
+      }
+    },
+    {
+      "uid": "mechanics/weave/prismatic-cathedral",
+      "cast": {
+        "triggerTick": 245,
+        "payoffTick": 267,
+        "observed": "mc:208:1:shatter:265 hit dummy:0: vitality 0.55 → 0; exposure refracting, fractured; 1 links remain. Projectile crossed [1.595,0,-2.422] toward [6.058,0,-2.121], bent to [5.701,0,-4.198]; caster retained 1 HP."
+      },
+      "arm": {
+        "triggerTick": 506,
+        "payoffTick": 545,
+        "observed": "mc:460:4:shatter:543 hit dummy:0: vitality 0.55 → 0; exposure refracting, fractured; 1 links remain. Projectile crossed [-0.05,0,-2.9] toward [3.803,0,-5.17], bent to [2.336,0,-6.682]; caster retained 1 HP."
+      }
+    },
+    {
+      "uid": "mechanics/weave/jetstream-loom",
+      "cast": {
+        "triggerTick": 239,
+        "payoffTick": 255,
+        "observed": "On-link Chain Arc traveled 1.009 m vs 0.748 m outside in 0.033 s. Caster movement ×1.35."
+      },
+      "arm": {
+        "triggerTick": 500,
+        "payoffTick": 533,
+        "observed": "On-link Chain Arc traveled 1.009 m vs 0.748 m outside in 0.033 s. Caster movement ×1.35."
+      }
+    },
+    {
+      "uid": "mechanics/weave/harmonic-interference",
+      "cast": {
+        "triggerTick": 786,
+        "payoffTick": 819,
+        "observed": "mc:749:7:network:818:mc:749:7 hit dummy:0: vitality 1 → 0.15; exposure resonating; 3 links remain."
+      },
+      "arm": {
+        "triggerTick": 1053,
+        "payoffTick": 1086,
+        "observed": "mc:1007:10:network:1085:mc:1007:10 hit dummy:0: vitality 1 → 0.15; exposure resonating; 3 links remain."
+      }
+    },
+    {
+      "uid": "mechanics/weave/worldroot-network",
+      "cast": {
+        "triggerTick": 1339,
+        "payoffTick": 1381,
+        "observed": "Injured caster recovered 0.75 → 0.87 on the connected root."
+      },
+      "arm": {
+        "triggerTick": 1618,
+        "payoffTick": 1660,
+        "observed": "Injured caster recovered 0.75 → 0.87 on the connected root."
+      }
+    },
+    {
+      "uid": "mechanics/weave/plague-circuit",
+      "cast": {
+        "triggerTick": 240,
+        "payoffTick": 262,
+        "observed": "mc:203:1:network:261:mc:203:1:mc:247:3 hit dummy:1: vitality 1 → 0.45; exposure poisoned; 3 links remain."
+      },
+      "arm": {
+        "triggerTick": 507,
+        "payoffTick": 540,
+        "observed": "mc:461:4:network:539:mc:493:5:mc:525:6 hit dummy:1: vitality 1 → 0.45; exposure poisoned; 3 links remain."
+      }
+    },
+    {
+      "uid": "mechanics/weave/helios-array",
+      "cast": {
+        "triggerTick": 242,
+        "payoffTick": 280,
+        "observed": "mc:205:1:network:279:focus hit dummy:1: vitality 1 → 0; exposure illuminated; 3 links remain."
+      },
+      "arm": {
+        "triggerTick": 515,
+        "payoffTick": 553,
+        "observed": "mc:469:4:network:552:focus hit dummy:0: vitality 0.28 → 0; exposure illuminated; 3 links remain."
+      }
+    },
+    {
+      "uid": "mechanics/weave/sanctum-concord",
+      "cast": {
+        "triggerTick": 240,
+        "payoffTick": 268,
+        "observed": "Consecrated lane reduced incoming 0.2 to 0.106; HP 1 → 0.894."
+      },
+      "arm": {
+        "triggerTick": 507,
+        "payoffTick": 544,
+        "observed": "Consecrated lane reduced incoming 0.2 to 0.106; HP 1 → 0.894."
+      }
+    },
+    {
+      "uid": "mechanics/weave/constellation-engine",
+      "cast": {
+        "triggerTick": 237,
+        "payoffTick": 285,
+        "observed": "mc:200:1:network:284:star hit dummy:0: vitality 1 → 0; exposure starmarked; 3 links remain."
+      },
+      "arm": {
+        "triggerTick": 522,
+        "payoffTick": 570,
+        "observed": "mc:476:4:network:569:star hit dummy:0: vitality 1 → 0; exposure starmarked; 3 links remain."
+      }
+    },
+    {
+      "uid": "mechanics/weave/lagrangian-architecture",
+      "cast": {
+        "triggerTick": 808,
+        "payoffTick": 836,
+        "observed": "The shot missed at the equilibrium point. Removed target and unchanged caster HP 1."
+      },
+      "arm": {
+        "triggerTick": 1075,
+        "payoffTick": 1112,
+        "observed": "The shot missed at the equilibrium point. Removed target and unchanged caster HP 1."
+      }
+    },
+    {
+      "uid": "mechanics/weave/penumbra-web",
+      "cast": {
+        "triggerTick": 1367,
+        "payoffTick": 1391,
+        "observed": "Caster moved from lane midpoint to 0.342, 0, -3.158 with active concealment."
+      },
+      "arm": {
+        "triggerTick": 1634,
+        "payoffTick": 1667,
+        "observed": "Caster moved from lane midpoint to -1.5, 0, -2.8 with active concealment."
+      }
+    },
+    {
+      "uid": "mechanics/weave/nullspace-topology",
+      "cast": {
+        "triggerTick": 261,
+        "payoffTick": 277,
+        "observed": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented Incoming 0.4; caster vitality 1 → 1."
+      },
+      "arm": {
+        "triggerTick": 547,
+        "payoffTick": 563,
+        "observed": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented Incoming 0.4; caster vitality 1 → 1."
+      }
+    },
+    {
+      "uid": "mechanics/weave/hemodynamic-conduit",
+      "cast": {
+        "triggerTick": 824,
+        "payoffTick": 844,
+        "observed": "0.56 damage to dummy:0, 0.08 health and 1.20 energy returned; committed mc:760:7:lock:819:discharge reduced dummy:0 vitality 1 → 0.44."
+      },
+      "arm": {
+        "triggerTick": 1118,
+        "payoffTick": 1138,
+        "observed": "0.56 damage to dummy:0, 0.08 health and 2.40 energy returned; committed mc:1036:10:lock:1113:discharge reduced dummy:0 vitality 1 → 0.44."
+      }
+    },
+    {
+      "uid": "mechanics/weave/runic-compiler",
+      "cast": {
+        "triggerTick": 1395,
+        "payoffTick": 1409,
+        "observed": "The placement order compiled storm, dealing 0.68 to dummy:0; committed mc:1331:13:lock:1390:discharge reduced dummy:0 vitality 1 → 0.32."
+      },
+      "arm": {
+        "triggerTick": 1683,
+        "payoffTick": 1697,
+        "observed": "The placement order compiled time, dealing 0.61 to dummy:0; committed mc:1601:16:lock:1678:discharge reduced dummy:0 vitality 1 → 0.39."
+      }
+    },
+    {
+      "uid": "mechanics/weave/impossible-geometry",
+      "cast": {
+        "triggerTick": 271,
+        "payoffTick": 293,
+        "observed": "dummy:0 aimed down the false corridor at [2.9, 0.0, -4.3]"
+      },
+      "arm": {
+        "triggerTick": 563,
+        "payoffTick": 585,
+        "observed": "dummy:0 aimed down the false corridor at [0.0, 0.0, -5.2]"
+      }
+    },
+    {
+      "uid": "mechanics/weave/chronometric-lattice",
+      "cast": {
+        "triggerTick": 846,
+        "payoffTick": 880,
+        "observed": "dummy:0 rewound 1.10 m"
+      },
+      "arm": {
+        "triggerTick": 1158,
+        "payoffTick": 1192,
+        "observed": "dummy:0 rewound 1.10 m"
+      }
+    },
+    {
+      "uid": "mechanics/weave/vector-rail",
+      "cast": {
+        "triggerTick": 1459,
+        "payoffTick": 1482,
+        "observed": "dummy:0 traversed the rail 1.45 m"
+      },
+      "arm": {
+        "triggerTick": 1753,
+        "payoffTick": 1776,
+        "observed": "dummy:0 traversed the rail 1.45 m"
+      }
+    },
+    {
+      "uid": "mechanics/weave/distributed-combat-network",
+      "cast": {
+        "triggerTick": 263,
+        "payoffTick": 284,
+        "observed": "3 linked transmitters focused dummy:0 for 1.35; committed mc:199:1:lock:258:discharge reduced dummy:0 vitality 1 → 0."
+      },
+      "arm": {
+        "triggerTick": 557,
+        "payoffTick": 578,
+        "observed": "3 linked transmitters focused dummy:0 for 1.35; committed mc:475:4:lock:552:discharge reduced dummy:0 vitality 1 → 0."
+      }
+    },
+    {
+      "uid": "mechanics/weave/kinetic-truss",
+      "cast": {
+        "triggerTick": 848,
+        "payoffTick": 872,
+        "observed": "0.22 force absorbed across three braces and returned to dummy:0; committed mc:782:7:lock:843:discharge reduced dummy:0 vitality 1 → 0.78. Incoming 0.4; caster vitality 1 → 0.82."
+      },
+      "arm": {
+        "triggerTick": 1146,
+        "payoffTick": 1170,
+        "observed": "0.22 force absorbed across three braces and returned to dummy:0; committed mc:1064:10:lock:1141:discharge reduced dummy:0 vitality 1 → 0.78. Incoming 0.4; caster vitality 1 → 0.82."
+      }
+    }
+  ]
+}
