@@ -225,6 +225,60 @@ export const CAST_MAP = Object.freeze({
 
 const firstNum = (...xs) => { for (const x of xs) if (typeof x === 'number' && Number.isFinite(x) && x >= 0) return x; return undefined; };
 
+// ── balance data ─────────────────────────────────────────────────────────────
+
+/** Format tag of presets/balance.json (written by tools/measure-balance.mjs). */
+export const BALANCE_FORMAT = 'collective-ability-balance@1';
+
+let BALANCE = null;
+
+/**
+ * Install the per-ability balance table (`presets/balance.json`) that
+ * `fromPreset` reads effect numbers, cooldown, cast time, range, radius and
+ * duration from. Pass the parsed JSON (or `{ abilities }`); `null` removes it.
+ * The compile cache is cleared, because compiled presets change with it.
+ * Works the same in node and the browser: node callers read the file
+ * (tools/balance-data.mjs `loadBalanceData()`), a page fetches it.
+ * @param {object|null} json
+ * @returns {number} entries installed
+ */
+export function setBalanceData(json) {
+  if (json == null) { BALANCE = null; CACHE.clear(); return 0; }
+  if (typeof json !== 'object' || !json.abilities || typeof json.abilities !== 'object') {
+    throw new TypeError('setBalanceData: expected { format, abilities: { uid: entry } }');
+  }
+  if (json.format !== undefined && json.format !== BALANCE_FORMAT) {
+    throw new TypeError(`setBalanceData: unsupported format "${json.format}"`);
+  }
+  BALANCE = { format: BALANCE_FORMAT, rules: json.rules ?? null, generatedAt: json.generatedAt ?? null, abilities: json.abilities };
+  CACHE.clear();
+  return Object.keys(json.abilities).length;
+}
+
+/** The installed balance table, or null. */
+export function getBalanceData() { return BALANCE; }
+
+/** The balance entry for a uid, or null (`table` overrides the installed one). */
+export function balanceEntryFor(uid, table = BALANCE) {
+  const e = table?.abilities?.[uid];
+  return e && typeof e === 'object' && Array.isArray(e.effects) ? e : null;
+}
+
+const cleanEffects = (list) => list.map((fx) => {
+  const o = { op: fx.op };
+  if (Number.isFinite(fx.amount)) o.amount = fx.amount;
+  if (Number.isFinite(fx.duration)) o.duration = fx.duration;
+  if (typeof fx.status === 'string') o.status = fx.status;
+  if (typeof fx.target === 'string') o.target = fx.target;
+  return o;
+});
+
+/**
+ * Old inference, kept only for presets with no balance entry (flagged
+ * `extra.balanceSource: 'inferred'`): heal/shield words in label or hint,
+ * buff → haste, summon → spawn, otherwise one flat damage, plus knockback
+ * from settings.hit.impulse.
+ */
 function inferEffects(p, s, duration) {
   if (Array.isArray(p.effects) && p.effects.length) return structuredClone(p.effects);
   const text = `${p.label ?? ''} ${p.hint ?? ''}`.toLowerCase();
@@ -242,21 +296,47 @@ function inferEffects(p, s, duration) {
 /**
  * Convert a repo preset ("collective-ability-preset@1") into an AbilityDef.
  * Visual settings are not copied; uid → id, label → name, cast → delivery and
- * targeting via CAST_MAP, numbers from the top level falling back to settings.
+ * targeting via CAST_MAP.
+ *
+ * Gameplay numbers come from the balance table when the uid has an entry
+ * (`setBalanceData`, or `opts.balance` for one call): effects, cooldown,
+ * castTime, range, radius and duration as measured in the sandbox (or derived
+ * from the ability's own settings), with `extra.balanceSource` = the entry's
+ * `source` ('measured' | 'derived'). Without an entry the numbers fall back to
+ * the preset's top level / settings and the effects are inferred
+ * (`extra.balanceSource: 'inferred'`).
+ * @param {object} preset
+ * @param {{balance?: object|null}} [opts] a balance table to use instead of the installed one (null = none)
  */
-export function fromPreset(preset) {
+export function fromPreset(preset, opts = {}) {
   if (!preset || typeof preset !== 'object') throw new TypeError('fromPreset: preset must be an object');
   const s = preset.settings ?? {};
   const cast = preset.cast ?? 'projectile';
   const map = CAST_MAP[cast] ?? CAST_MAP.projectile;
   const selfish = map.targeting === 'self';
-  const duration = firstNum(preset.duration, s.duration, s.lifetime) ?? 0;
-  const radius = firstNum(preset.zoneRadius, s.zoneRadius, s.radius) ?? 0;
-  const element = isElement(preset.element) ? preset.element : (isElement(s.element) ? s.element : 'force');
   const id = preset.uid ?? (preset.pack && preset.id ? `${preset.pack}/${preset.id}` : preset.id ?? '');
+  const table = opts && 'balance' in opts ? (opts.balance && opts.balance.abilities ? opts.balance : null) : BALANCE;
+  const bal = balanceEntryFor(id, table);
+  const presetDuration = firstNum(preset.duration, s.duration, s.lifetime) ?? 0;
+  const presetRadius = firstNum(preset.zoneRadius, s.zoneRadius, s.radius) ?? 0;
+  const duration = bal ? (firstNum(bal.duration) ?? presetDuration) : presetDuration;
+  const radius = bal ? (firstNum(bal.radius) ?? presetRadius) : presetRadius;
+  const element = isElement(preset.element) ? preset.element : (isElement(s.element) ? s.element : 'force');
   const tags = [`cast:${cast}`];
   if (preset.pack) tags.push(`pack:${preset.pack}`);
   if (preset.kind) tags.push(`kind:${preset.kind}`);
+  const presetRange = selfish ? 0 : (firstNum(preset.range, s.range) ?? 20);
+  const balanceExtra = bal
+    ? {
+        balanceSource: bal.source === 'measured' || bal.source === 'derived' ? bal.source : 'derived',
+        // The duel never interrupts a cast; castTime here is time to the first blow.
+        uninterruptible: true,
+        balance: {
+          ...(Number.isFinite(bal.targetsHit) ? { targetsHit: bal.targetsHit } : {}),
+          ...(typeof bal.notes === 'string' ? { notes: bal.notes } : {})
+        }
+      }
+    : { balanceSource: 'inferred' };
   return normalizeDef({
     id,
     name: preset.label ?? id,
@@ -265,19 +345,20 @@ export function fromPreset(preset) {
     delivery: selfish && cast === 'self' && radius > 0 ? 'aura' : map.delivery,
     targeting: map.targeting,
     behavior: 'instant',
-    range: selfish ? 0 : (firstNum(preset.range, s.range) ?? 20),
+    range: selfish ? 0 : (bal ? (firstNum(bal.range) ?? presetRange) : presetRange),
     radius,
     duration,
-    cooldown: firstNum(preset.cooldown, s.cooldown) ?? 1,
-    castTime: firstNum(s.castTime) ?? 0,
+    cooldown: (bal ? firstNum(bal.cooldown) : undefined) ?? firstNum(preset.cooldown, s.cooldown) ?? 1,
+    castTime: (bal ? firstNum(bal.castTime) : undefined) ?? firstNum(s.castTime) ?? 0,
     cost: { resource: 'none', amount: 0 },
-    effects: inferEffects(preset, s, duration),
+    effects: bal ? cleanEffects(bal.effects) : inferEffects(preset, s, duration),
     tags,
     modifiers: [],
     extra: {
       source: PRESET_FORMAT,
       uid: id,
       cast,
+      ...balanceExtra,
       ...(isElement(preset.element) ? {} : { elementInferred: true }),
       ...(firstNum(preset.minRange, s.minRange) ? { minRange: firstNum(preset.minRange, s.minRange) } : {}),
       ...(preset.key ? { key: preset.key } : {}),

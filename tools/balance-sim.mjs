@@ -5,7 +5,9 @@
  *   node tools/balance-sim.mjs [--pack collective] [--limit 30] [--trials 30] [--seed 1]
  *                              [--mode realtime|turn] [--k 1.75] [--out path.md] [--json path.json]
  *
- * Loads presets/<pack>/*.json (skips _shared.json and anything that is not a
+ * Loads presets/balance.json into the compiler (setBalanceData; --balance <file>
+ * to use another, --balance none for the old inferred numbers), then
+ * presets/<pack>/*.json (skips _shared.json and anything that is not a
  * "collective-ability-preset@1"), compiles them with compiler.fromPreset, takes a
  * seeded sample of --limit abilities, runs abilityReport + interactionMatrix +
  * suggestTuning and writes Markdown (stdout by default).
@@ -16,11 +18,12 @@ import { fileURLToPath } from 'node:url';
 import { compile, fromPreset, PRESET_FORMAT } from '../packs/sandbox/src/framework/compiler.js';
 import { balanceReport, toMarkdown } from '../packs/sandbox/src/framework/simulator.js';
 import { rng } from '../packs/sandbox/src/framework/schema.js';
+import { loadBalanceData, BALANCE_PATH } from './balance-data.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const o = { pack: 'collective', limit: 30, trials: 30, seed: 1, mode: 'realtime', k: 1.75, out: null, json: null };
+  const o = { pack: 'collective', limit: 30, trials: 30, seed: 1, mode: 'realtime', k: 1.75, out: null, json: null, balance: BALANCE_PATH };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const v = argv[i + 1];
@@ -60,16 +63,21 @@ function sample(list, n, seed) {
 async function main() {
   const o = parseArgs(process.argv.slice(2));
   if (o.help) {
-    process.stdout.write('usage: node tools/balance-sim.mjs [--pack collective] [--limit 30] [--trials 30] [--seed 1] [--mode realtime|turn] [--k 1.75] [--out file.md] [--json file.json]\n');
+    process.stdout.write('usage: node tools/balance-sim.mjs [--pack collective] [--limit 30] [--trials 30] [--seed 1] [--mode realtime|turn] [--k 1.75] [--balance presets/balance.json|none] [--out file.md] [--json file.json]\n');
     return;
   }
+  let balance = null;
+  if (o.balance !== 'none' && fs.existsSync(o.balance)) balance = loadBalanceData({ file: o.balance });
   const { defs, skipped } = loadPack(o.pack);
+  const sources = defs.reduce((acc, d) => { const k = d.def?.extra?.balanceSource ?? 'inferred'; acc[k] = (acc[k] ?? 0) + 1; return acc; }, {});
   const chosen = sample(defs, o.limit, o.seed);
   const result = balanceReport(chosen, {
     seed: o.seed, mode: o.mode, trials: o.trials, k: o.k,
     title: `Balance report — ${o.pack}`,
     meta: {
       pack: o.pack, presets: defs.length, sampled: chosen.length, skipped: skipped.length,
+      balance: balance ? `${path.relative(ROOT, path.resolve(o.balance))} (${balance.generatedAt})` : 'none (inferred placeholders)',
+      sources: Object.entries(sources).map(([k, v]) => `${k} ${v}`).join(', '),
       trials: o.trials, seed: o.seed, mode: o.mode, command: `node tools/balance-sim.mjs --pack ${o.pack} --limit ${o.limit} --trials ${o.trials} --seed ${o.seed}${o.mode !== 'realtime' ? ` --mode ${o.mode}` : ''}`
     }
   });

@@ -534,7 +534,7 @@ export class Battle {
           const d = dist2(h.pos, u.pos) || 1;
           const push = Math.min(10, fx.amount ?? 1) * 0.5 * (fx.op === 'pull' ? -1 : 1);
           this._place(h, [h.pos[0] + ((h.pos[0] - u.pos[0]) / d) * push, h.pos[1] + ((h.pos[1] - u.pos[1]) / d) * push]);
-          if (h.casting) { h.casting = null; this._log({ type: 'interrupt', target: h.id }); }
+          this._interrupt(h);
           this._slow(u, h, 0.5, a.id);
           break;
         }
@@ -567,7 +567,19 @@ export class Battle {
     const to = Math.max(h.stunUntil, this.t + dur);
     if (to > from) this._abStats(u, abilityId).stunApplied += to - from;
     h.stunUntil = to;
-    if (h.casting) { h.casting = null; this._log({ type: 'interrupt', target: h.id }); }
+    this._interrupt(h);
+  }
+
+  /**
+   * Stun and knockback break a wind-up, unless the ability says it cannot be
+   * broken (`extra.uninterruptible`). Sandbox casts compiled from
+   * presets/balance.json carry it: the duel has no interrupts, and their
+   * castTime is the measured time to the first blow (travel, rise), not a wind-up.
+   */
+  _interrupt(h) {
+    if (!h.casting || h.casting.ability?.def?.extra?.uninterruptible) return;
+    h.casting = null;
+    this._log({ type: 'interrupt', target: h.id });
   }
 
   _slow(u, h, dur, abilityId) {
@@ -722,7 +734,7 @@ export class BalanceSimulator {
   duel(loadoutA, loadoutB, { trials = 50, seed = this.seed } = {}) {
     const A = normalizeLoadout(loadoutA, 'A');
     const B = normalizeLoadout(loadoutB, 'B');
-    let wa = 0, wb = 0, dr = 0, time = 0, ttkSum = 0, ttkN = 0;
+    let wa = 0, wb = 0, dr = 0, time = 0, ttkSum = 0, ttkN = 0, share = 0;
     const dmg = { A: 0, B: 0 };
     const reactions = {};
     const tiers = { authored: 0, rule: 0 };
@@ -734,7 +746,9 @@ export class BalanceSimulator {
       if (res.winner === 'A') { wa++; outcomes += 'A'; } else if (res.winner === 'B') { wb++; outcomes += 'B'; } else { dr++; outcomes += 'D'; }
       time += res.time;
       if (res.winner) { ttkSum += res.time; ttkN++; }
-      dmg.A += res.teams.A?.damage ?? 0; dmg.B += res.teams.B?.damage ?? 0;
+      const da = res.teams.A?.damage ?? 0, db = res.teams.B?.damage ?? 0;
+      dmg.A += da; dmg.B += db;
+      share += da + db > EPS ? da / (da + db) : 0.5;
       for (const [k, v] of Object.entries(res.reactions)) reactions[k] = (reactions[k] ?? 0) + v;
       tiers.authored += res.reactionTiers.authored; tiers.rule += res.reactionTiers.rule;
       for (const u of Object.values(res.units)) for (const [id, n] of Object.entries(u.casts)) casts[u.team][id] = (casts[u.team][id] ?? 0) + n;
@@ -744,7 +758,7 @@ export class BalanceSimulator {
     return {
       kind: 'duel', a: A.name, b: B.name, trials, seed, mode: this.mode,
       winRateA: r4(wa / n), winRateB: r4(wb / n), draws: dr, drawRate: r4(dr / n), scoreA: r4(score),
-      avgTime: r3(time / n), avgDamage: { A: r3(dmg.A / n), B: r3(dmg.B / n) }, ttk: ttkN ? r3(ttkSum / ttkN) : null,
+      damageShareA: r4(share / n), avgTime: r3(time / n), avgDamage: { A: r3(dmg.A / n), B: r3(dmg.B / n) }, ttk: ttkN ? r3(ttkSum / ttkN) : null,
       reactions: sortObj(reactions), reactionTiers: tiers, casts: { A: sortObj(casts.A), B: sortObj(casts.B) },
       ci95: wilson95(score, trials), outcomes
     };
@@ -808,27 +822,67 @@ export class BalanceSimulator {
    */
   abilityReport(defs, opts = {}) {
     const {
-      trials = 30, seed = this.seed, baseline, dummyTime = 20, zThreshold = 2, winThreshold = 0.3,
-      degenerateUptime = 0.9, minSpread = 0.1
+      trials = 30, seed = this.seed, baseline = 'median', dummyTime = 20, zThreshold = 2, winThreshold = 0.3,
+      degenerateUptime = 0.9, minSpread = 0.1, shareMargin = 0.1, panel = 3
     } = opts;
     const abilities = defs.map(toCompiled);
-    const base = normalizeLoadout(baseline ?? { abilities: [BASELINE_DEF] }, 'baseline');
-    const rows = abilities.map((a, idx) => {
+    // Pass 1: throughput against dummies (independent of the mirror reference).
+    const pre = abilities.map((a) => {
       const s = hash32(`${seed}|ability|${a.id}`) || 1;
       const dummy = this._throughput(a, { dummies: 1, time: dummyTime, seed: s });
       const cluster = this._throughput(a, { dummies: 3, time: dummyTime, seed: s ^ 0x9e3779b9 });
-      const withA = { ...base, abilities: [...base.abilities.filter((x) => x.id !== a.id), a], name: `baseline+${a.id}` };
-      const d = this.duel(withA, base, { trials, seed: s ^ 0x85ebca6b });
+      return { a, s, dummy, cluster };
+    });
+    // The mirror opponent. 'median' (default): head-to-head against a panel of
+    // the `panel` abilities nearest the set's median by dummy value/s (trials
+    // split between them), so a typical ability scores ~0.5 and one quirky
+    // reference (a slow first hit, a short range) does not skew every row.
+    // A loadout: the old kit test (that kit + this ability vs that kit).
+    let mirrorMode;
+    let refs;
+    if (baseline === 'median' || baseline === undefined || baseline === null) {
+      mirrorMode = 'vs-median';
+      const order = [...pre].sort((x, y) => x.dummy.vps - y.dummy.vps || (x.a.id < y.a.id ? -1 : 1));
+      if (!order.length) refs = [normalizeLoadout({ abilities: [toCompiled(BASELINE_DEF)] }, 'median')];
+      else {
+        const k = Math.max(1, Math.min(panel, order.length));
+        const mid = (order.length - 1) >> 1;
+        const lo = Math.max(0, Math.min(order.length - k, mid - ((k - 1) >> 1)));
+        refs = order.slice(lo, lo + k).map(({ a }) => normalizeLoadout({ abilities: [a], name: `median:${a.id}` }, 'median'));
+      }
+    } else {
+      mirrorMode = 'kit';
+      refs = [normalizeLoadout(baseline === 'strike' ? { abilities: [BASELINE_DEF] } : baseline, 'baseline')];
+    }
+    const rows = pre.map(({ a, s, dummy, cluster }, idx) => {
+      const parts = refs.map((base, i) => {
+        const n = Math.floor(trials / refs.length) + (i < trials % refs.length ? 1 : 0);
+        if (!n) return null;
+        const withA = mirrorMode === 'kit'
+          ? { ...base, abilities: [...base.abilities.filter((x) => x.id !== a.id), a], name: `baseline+${a.id}` }
+          : { ...base, abilities: [a], name: a.id };
+        return { n, d: this.duel(withA, base, { trials: n, seed: (s ^ 0x85ebca6b) + i }) };
+      }).filter(Boolean);
+      const tot = parts.reduce((m, p) => m + p.n, 0) || 1;
+      const wsum = (f) => parts.reduce((m, p) => m + f(p.d) * p.n, 0) / tot;
+      const scoreA = r4(wsum((d) => d.scoreA));
+      const dmgA = wsum((d) => d.avgDamage.A), dmgB = wsum((d) => d.avgDamage.B);
+      const d = {
+        scoreA, ci95: wilson95(scoreA, tot), avgTime: r3(wsum((d) => d.avgTime)), damageShareA: r4(wsum((d) => d.damageShareA)),
+        avgDamage: { A: dmgA, B: dmgB }, casts: { A: { [a.id]: parts.reduce((m, p) => m + (p.d.casts.A[a.id] ?? 0), 0) } }
+      };
       const casts = (d.casts.A[a.id] ?? 0);
       return {
         id: a.id, name: a.name, element: a.element, delivery: a.delivery, targeting: a.targeting, index: idx,
         cooldown: a.cooldown, castTime: a.castTime, cost: { ...a.cost },
         effects: a.effects.map((fx) => ({ op: fx.op, ...(Number.isFinite(fx.amount) ? { amount: fx.amount } : {}), ...(Number.isFinite(fx.duration) ? { duration: fx.duration } : {}) })),
         estimate: { power: a.estimate.power, dps: a.estimate.dps, damage: a.estimate.damage, control: a.estimate.control },
+        balanceSource: a.def?.extra?.balanceSource ?? null,
         dummy, cluster: { ...cluster, aoeFactor: dummy.vps > EPS ? r3(cluster.vps / dummy.vps) : null },
         mirror: {
           winRate: d.scoreA, delta: r4(d.scoreA - 0.5), ci95: d.ci95, casts, castsPerTrial: r3(casts / Math.max(1, trials)), avgTime: d.avgTime,
-          damageRatio: d.avgDamage.B > EPS ? r3(d.avgDamage.A / d.avgDamage.B) : null
+          damageRatio: d.avgDamage.B > EPS ? r3(d.avgDamage.A / d.avgDamage.B) : null,
+          damageShare: d.damageShareA
         },
         efficiency: dummy.vps, combined: r4((dummy.vps + cluster.vps) / 2)
       };
@@ -841,15 +895,28 @@ export class BalanceSimulator {
     if (!(scale > EPS)) scale = 1;
     const wins = rows.map((r) => r.mirror.winRate);
     const medWin = median(wins);
+    // Against the median ability the fair centre is 0.5 by construction; with a
+    // kit baseline it is the set's median win rate.
+    const centre = mirrorMode === 'vs-median' ? 0.5 : medWin;
     for (const r of rows) {
       r.z = r3((r.efficiency - med) / scale);
       r.winVsMedian = r4(r.mirror.winRate - medWin);
+      const dWin = r4(r.mirror.winRate - centre);
       r.flags = [];
       r.reasons = [];
       if (r.z > zThreshold) { r.flags.push('overtuned'); r.reasons.push(`efficiency z=${r.z} > ${zThreshold} (value/s ${r.efficiency} vs median ${r3(med)})`); }
       else if (r.z < -zThreshold) { r.flags.push('undertuned'); r.reasons.push(`efficiency z=${r.z} < -${zThreshold} (value/s ${r.efficiency} vs median ${r3(med)})`); }
-      if (r.winVsMedian > winThreshold && !r.flags.includes('overtuned')) { r.flags.push('overtuned'); r.reasons.push(`mirror win ${r.mirror.winRate} is ${r.winVsMedian} above the median ${medWin}`); }
-      if (r.winVsMedian < -winThreshold && !r.flags.includes('undertuned')) { r.flags.push('undertuned'); r.reasons.push(`mirror win ${r.mirror.winRate} is ${-r.winVsMedian} below the median ${medWin}`); }
+      // A win-rate flag needs the point estimate beyond winThreshold AND the
+      // CI's bound nearest the centre beyond winThreshold / 2, so trial noise
+      // in short runs does not flag a typical ability. Against the median
+      // ability the duel is close to deterministic, so a near-tie still ends
+      // 1.0 or 0.0: the flag also needs the damage share (A's share of all
+      // damage dealt, 0.5 = even) to be off even by more than shareMargin.
+      const ci = r.mirror.ci95;
+      const share = r.mirror.damageShare;
+      const shareOk = (sign) => mirrorMode !== 'vs-median' || !Number.isFinite(share) || sign * (share - 0.5) > shareMargin;
+      if (dWin > winThreshold && ci.low - centre > winThreshold / 2 && shareOk(1) && !r.flags.includes('overtuned')) { r.flags.push('overtuned'); r.reasons.push(`mirror win ${r.mirror.winRate} (CI ${ci.low}–${ci.high}, damage share ${share}) is ${dWin} above ${centre}`); }
+      if (dWin < -winThreshold && centre - ci.high > winThreshold / 2 && shareOk(-1) && !r.flags.includes('undertuned')) { r.flags.push('undertuned'); r.reasons.push(`mirror win ${r.mirror.winRate} (CI ${ci.low}–${ci.high}, damage share ${share}) is ${-dWin} below ${centre}`); }
       if (r.dummy.controlUptime >= degenerateUptime && r.dummy.sustainable) {
         r.flags.push('degenerate'); r.reasons.push(`control uptime ${r.dummy.controlUptime} ≥ ${degenerateUptime} at sustainable cost (lock)`);
       } else if (r.cooldown === 0 && r.castTime === 0 && !r.cost.amount && (r.estimate.damage > 0 || r.estimate.control > 0)) {
@@ -861,8 +928,8 @@ export class BalanceSimulator {
     for (const r of rows) for (const f of r.flags) (flagged[f] ??= []).push(r.id);
     return {
       kind: 'abilityReport', version: SIM_VERSION, seed, mode: this.mode, trials, policy: this.policyName,
-      baseline: base.abilities.map((a) => a.id),
-      thresholds: { zThreshold, winThreshold, degenerateUptime, minSpread, dummyTime },
+      baseline: refs.flatMap((b) => b.abilities.map((a) => a.id)), mirrorMode,
+      thresholds: { zThreshold, winThreshold, degenerateUptime, minSpread, dummyTime, shareMargin, panel },
       median: { efficiency: r4(med), winRate: r4(medWin), mad: r4(mad), scale: r4(scale) },
       abilities: rows, flagged
     };
@@ -1053,12 +1120,15 @@ export function toMarkdown(result, { title, topPairs = 15 } = {}) {
     }
     case 'abilityReport': {
       h('Per-ability metrics');
-      lines.push(`Seed ${result.seed}, ${result.mode} mode, ${result.trials} mirror trials per ability, policy \`${result.policy}\`, baseline kit \`${result.baseline.join(', ')}\`.`,
+      const vs = result.mirrorMode === 'kit'
+        ? `mirror = baseline kit \`${result.baseline.join(', ')}\` + the ability vs that kit`
+        : `mirror = the ability alone vs ${result.baseline.length > 1 ? `the ${result.baseline.length} abilities nearest the set's median` : "the set's median ability"} \`${result.baseline.join(', ')}\` (by dummy value/s, trials split between them), so ~0.5 is typical. The duel is close to deterministic, so a near-tie still ends 1.0 or 0.0; damage share (this ability's share of all damage dealt, 0.5 = even) is the continuous reading`;
+      lines.push(`Seed ${result.seed}, ${result.mode} mode, ${result.trials} mirror trials per ability, policy \`${result.policy}\`, ${vs}.`,
         `Median value/s ${fmt(result.median.efficiency)} (spread used for z: ${fmt(result.median.scale)}), median mirror win ${fmt(result.median.winRate)}.`, '');
-      lines.push('| ability | element | est. power | dummy dps | value/s | 1v3 value/s | AoE × | control uptime | mirror win (CI) | mirror dmg ratio | z | flags |', '|---|---|---|---|---|---|---|---|---|---|---|---|');
+      lines.push('| ability | element | est. power | dummy dps | value/s | 1v3 value/s | AoE × | control uptime | mirror win (CI) | mirror dmg share | z | flags |', '|---|---|---|---|---|---|---|---|---|---|---|---|');
       const sorted = [...result.abilities].sort((x, y) => y.z - x.z || (x.id < y.id ? -1 : 1));
       for (const r of sorted) {
-        lines.push(`| ${esc(r.id)} | ${r.element} | ${fmt(r.estimate.power, 1)} | ${fmt(r.dummy.dps)} | ${fmt(r.efficiency)} | ${fmt(r.cluster.vps)} | ${fmt(r.cluster.aoeFactor)} | ${fmt(r.dummy.controlUptime)} | ${fmt(r.mirror.winRate)} (${fmt(r.mirror.ci95.low)}–${fmt(r.mirror.ci95.high)}) | ${fmt(r.mirror.damageRatio)} | ${fmt(r.z)} | ${r.flags.join(', ') || '—'} |`);
+        lines.push(`| ${esc(r.id)} | ${r.element} | ${fmt(r.estimate.power, 1)} | ${fmt(r.dummy.dps)} | ${fmt(r.efficiency)} | ${fmt(r.cluster.vps)} | ${fmt(r.cluster.aoeFactor)} | ${fmt(r.dummy.controlUptime)} | ${fmt(r.mirror.winRate)} (${fmt(r.mirror.ci95.low)}–${fmt(r.mirror.ci95.high)}) | ${fmt(r.mirror.damageShare)} | ${fmt(r.z)} | ${r.flags.join(', ') || '—'} |`);
       }
       lines.push('');
       const fl = result.abilities.filter((r) => r.flags.length);

@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  compile, compileAll, clearCompileCache, fromPreset, AbilityCompileError, estimate, CAST_MAP, PRESET_FORMAT
+  compile, compileAll, clearCompileCache, fromPreset, AbilityCompileError, estimate, CAST_MAP, PRESET_FORMAT,
+  setBalanceData, balanceEntryFor
 } from '../../packs/sandbox/src/framework/compiler.js';
 import { COMPILED_FORMAT, validateDef, hash32, stableStringify } from '../../packs/sandbox/src/framework/schema.js';
 
@@ -185,9 +186,11 @@ const ALL_PRESETS = presetFiles(PRESETS)
   .map((f) => ({ f, j: JSON.parse(fs.readFileSync(f, 'utf8')) }))
   .filter(({ j }) => j.format === PRESET_FORMAT);
 
-test('fromPreset maps aegis (zone) correctly', () => {
+test('fromPreset maps aegis (zone) correctly (no balance data: inferred fallback)', () => {
   const aegis = JSON.parse(fs.readFileSync(path.join(PRESETS, 'collective/aegis.json'), 'utf8'));
+  setBalanceData(null);
   const def = fromPreset(aegis);
+  assert.equal(def.extra.balanceSource, 'inferred', 'the fallback is flagged');
   assert.equal(def.id, 'collective/aegis');
   assert.equal(def.name, 'Aegis Bulwark');
   assert.equal(def.element, 'force');
@@ -248,5 +251,31 @@ test('every preset file in the repo compiles with zero errors', () => {
   for (const c of abilities.values()) {
     assert.ok(Object.isFrozen(c));
     assert.ok(c.estimate.power >= 0 && Number.isFinite(c.estimate.power), c.id);
+  }
+});
+
+test('fromPreset uses presets/balance.json when it is installed', () => {
+  const balance = JSON.parse(fs.readFileSync(path.join(PRESETS, 'balance.json'), 'utf8'));
+  setBalanceData(balance);
+  try {
+    const aegis = JSON.parse(fs.readFileSync(path.join(PRESETS, 'collective/aegis.json'), 'utf8'));
+    const e = balanceEntryFor('collective/aegis');
+    assert.ok(e, 'aegis has an entry');
+    const def = fromPreset(aegis);
+    assert.equal(def.extra.balanceSource, e.source);
+    assert.equal(def.cooldown, e.cooldown);
+    assert.notEqual(def.cooldown, 0.6, 'not the preset placeholder cooldown');
+    assert.deepEqual(def.effects.map((fx) => fx.op), e.effects.map((fx) => fx.op));
+    assert.equal(def.id, 'collective/aegis');
+    assert.equal(def.delivery, 'zone');
+    // Different abilities now carry different numbers.
+    const meteor = fromPreset(JSON.parse(fs.readFileSync(path.join(PRESETS, 'linear/meteor.json'), 'utf8')));
+    const dmg = (d) => d.effects.filter((fx) => fx.op === 'damage').reduce((n, fx) => n + fx.amount, 0);
+    assert.ok(dmg(def) !== dmg(meteor) || def.cooldown !== meteor.cooldown || def.duration !== meteor.duration);
+    // Every preset file still compiles with the data installed.
+    const { errors } = compileAll(ALL_PRESETS.map(({ j }) => fromPreset(j)));
+    assert.deepEqual(errors, []);
+  } finally {
+    setBalanceData(null);
   }
 });

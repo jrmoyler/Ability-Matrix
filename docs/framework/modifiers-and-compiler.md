@@ -109,8 +109,9 @@ estimate → `hash32(stableStringify(def))` → deep freeze. Any problem throws
 | self, move | self / self (aura if it has a radius) |
 | summon | summon / point |
 
-Numbers come from the top level first, then `settings` (`duration` → `settings.duration` → `settings.lifetime`;
-`zoneRadius` → `settings.zoneRadius` → `settings.radius`). Effects are inferred: heal or shield words in
-label/hint, `kind: buff` → haste, `kind: summon` → spawn, otherwise damage 10, plus knockback from
-`settings.hit.impulse`. A preset with no element is given `force` with `extra.elementInferred: true`.
+**Balance data.** Gameplay numbers come from `presets/balance.json` (see [balance-data.md](balance-data.md)), which `tools/measure-balance.mjs` measures in the real sandbox. Install the table with `setBalanceData(json)`. In node, use `loadBalanceData()` from `tools/balance-data.mjs`; in a page, fetch the file. When the preset's uid has an entry, `effects`, `cooldown`, `castTime`, `range`, `radius` and `duration` are taken from it, and `extra.balanceSource` is the entry's `source` (`'measured'` or `'derived'`, with `extra.balance.targetsHit`). Such defs also carry `extra.uninterruptible: true`: the duel never cancels a cast, and their `castTime` is the measured time to the first blow, not a wind-up, so the simulator's stun and knockback do not break it. `fromPreset(preset, { balance })` uses another table for one call; `{ balance: null }` ignores the installed one. `getBalanceData()`, `balanceEntryFor(uid)` and `BALANCE_FORMAT` are exported. `setBalanceData` clears the compile cache.
+
+**Fallback (no entry).** The old inference applies and the def is flagged `extra.balanceSource: 'inferred'`. Numbers come from the top level first, then `settings` (`duration` → `settings.duration` → `settings.lifetime`; `zoneRadius` → `settings.zoneRadius` → `settings.radius`). Effects are inferred: heal or shield words in the label or hint, `kind: buff` → haste, `kind: summon` → spawn, otherwise damage 10, plus knockback from `settings.hit.impulse`.
+
+A preset with no element is given `force` with `extra.elementInferred: true`.
 Every preset file in the repo compiles cleanly (see `tests/framework/compiler.test.mjs`).

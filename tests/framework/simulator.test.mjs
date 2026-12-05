@@ -174,4 +174,46 @@ test('CLI runs on a small pack sample and prints markdown', () => {
   assert.match(r.stdout, /## Per-ability metrics/);
   assert.match(r.stdout, /## Interaction matrix/);
   assert.match(r.stdout, /\| collective\//);
+  // The CLI installs presets/balance.json: no ability falls back to the inferred placeholders.
+  assert.match(r.stdout, /\*\*balance\*\*: presets\/balance\.json/);
+  assert.doesNotMatch(r.stdout, /\*\*sources\*\*:.*inferred/);
+  assert.match(r.stdout, /\*\*sources\*\*: (measured|derived)/);
+  const none = spawnSync(process.execPath, [path.join(ROOT, 'tools/balance-sim.mjs'), '--pack', 'collective', '--limit', '3', '--trials', '3', '--balance', 'none'], { cwd: ROOT, encoding: 'utf8', timeout: 60000 });
+  assert.equal(none.status, 0, none.stderr);
+  assert.match(none.stdout, /\*\*sources\*\*: inferred 12/);
+});
+
+test('default mirror is head-to-head vs the set median, so win rates do not saturate', () => {
+  const set = [strike('weak', 'fire', 5), strike('mid-a', 'frost', 10), strike('mid-b', 'earth', 10), strike('mid-c', 'wind', 10), strike('strong', 'tech', 20)];
+  const rep = new BalanceSimulator({ seed: 4 }).abilityReport(set, { trials: 20 });
+  assert.equal(rep.mirrorMode, 'vs-median');
+  // A panel of the 3 abilities nearest the median (trials split between them).
+  assert.deepEqual([...rep.baseline].sort(), ['mid-a', 'mid-b', 'mid-c']);
+  assert.equal(new BalanceSimulator({ seed: 4 }).abilityReport(set, { trials: 4, panel: 1 }).baseline.length, 1);
+  const win = Object.fromEntries(rep.abilities.map((r) => [r.id, r.mirror.winRate]));
+  assert.ok(win.strong > 0.8, `strong ${win.strong}`);
+  assert.ok(win.weak < 0.2, `weak ${win.weak}`);
+  assert.ok(win['mid-b'] > 0.2 && win['mid-b'] < 0.8, `a median ability vs the panel ${win['mid-b']}`);
+  // Damage share is the continuous reading: ~0.5 for the reference against itself.
+  const share = Object.fromEntries(rep.abilities.map((r) => [r.id, r.mirror.damageShare]));
+  assert.ok(Math.abs(share['mid-b'] - 0.5) < 0.1, `median share ${share['mid-b']}`);
+  assert.ok(share.strong > 0.6 && share.weak < 0.4, JSON.stringify(share));
+  // The old kit test is still available.
+  const kit = new BalanceSimulator({ seed: 4 }).abilityReport(set.slice(0, 2), { trials: 4, baseline: 'strike' });
+  assert.equal(kit.mirrorMode, 'kit');
+  assert.deepEqual(kit.baseline, ['baseline/strike']);
+});
+
+test('extra.uninterruptible keeps a cast through knockback (balance-data casts)', () => {
+  // A slow-landing heavy hit against a fast knockback zone: without the flag
+  // every wind-up is broken; with it the heavy hit lands and wins.
+  const fast = { id: 'fast', name: 'fast', element: 'force', delivery: 'zone', targeting: 'point', range: 18, radius: 3, cooldown: 1.5, castTime: 0.4,
+    effects: [{ op: 'damage', amount: 10 }, { op: 'knockback', amount: 6 }] };
+  const heavy = (extra) => ({ id: 'heavy', name: 'heavy', element: 'earth', delivery: 'line', targeting: 'direction', range: 18, cooldown: 1.5, castTime: 0.6,
+    effects: [{ op: 'damage', amount: 100 }], extra });
+  const sim = new BalanceSimulator({ seed: 2 });
+  const broken = sim.duel([heavy({})], [fast], { trials: 6 });
+  const kept = sim.duel([heavy({ uninterruptible: true })], [fast], { trials: 6 });
+  assert.ok(broken.winRateA < 0.5, `interruptible heavy should lose (${broken.winRateA})`);
+  assert.equal(kept.winRateA, 1);
 });
