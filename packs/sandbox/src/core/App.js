@@ -453,6 +453,7 @@ export class App {
       previous.object3D.visible = false;
     }
     this.activeAim.object3D.visible = true;
+    this.touch?.onSelect?.(uid);
     return this.describe(uid);
   }
 
