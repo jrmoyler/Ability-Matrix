@@ -26,6 +26,7 @@ import { frame } from '../../core/FrameUniforms.js';
 import { settings } from '../../config/settings.js';
 import { getColor } from '../../utils/color.js';
 import { saturate, lerp, smoothstep, Easing, randRange } from '../../utils/math.js';
+import { takeBody, returnBody } from '../../sandbox/BodyLease.js';
 
 export const ID = 'blink';
 
@@ -46,18 +47,6 @@ const _out = new Vector3();
 const _up = new Vector3(0, 1, 0);
 const _dummy = new Object3D();
 
-/**
- * Which blink currently has its hands on the character, if any.
- *
- * Module scope because ownership is a property of the *character*, not of a
- * cast: there is one body and possibly two blinks in flight (a re-cast inside
- * the cooldown, or two pooled instances). Whoever takes the body releases the
- * previous holder first, so exactly one blink ever has it hidden or squeezed,
- * and the saved scale it restores is always the body's real one.
- *
- * @type {BlinkStepAbility|null}
- */
-let characterOwner = null;
 
 /**
  * BLINK STEP — Movement, line cast.
@@ -117,7 +106,8 @@ let characterOwner = null;
  *
  * ## The body
  *
- * The character is only touched while this blink *owns* it (`characterOwner`).
+ * The character is only touched while this blink *owns* it, through the one
+ * lease every body-taking cast shares (`sandbox/BodyLease.js`).
  * Taking it saves `root.scale` and `root.visible`; every way out — the reform
  * finishing, `destroy` (a clear, or the manager retiring the cast), or another
  * blink taking the body — goes through `_releaseCharacter`, which puts both
@@ -344,8 +334,7 @@ export class BlinkStepAbility extends Ability {
   _takeCharacter() {
     const character = this.ctx.character;
     if (!character?.root) return;
-    if (characterOwner && characterOwner !== this) characterOwner._releaseCharacter();
-    characterOwner = this;
+    takeBody(this);
     this._owns = true;
     this._savedScale.copy(character.root.scale);
     this._savedVisible = character.root.visible;
@@ -360,7 +349,7 @@ export class BlinkStepAbility extends Ability {
       character.root.visible = this._savedVisible;
     }
     this._owns = false;
-    if (characterOwner === this) characterOwner = null;
+    returnBody(this);
   }
 
   /** Squeeze / stretch the body relative to its saved scale. */
