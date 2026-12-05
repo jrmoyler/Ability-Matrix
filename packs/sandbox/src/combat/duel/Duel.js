@@ -11,6 +11,7 @@ import { VENDOR_PACKS } from '../../sandbox/vendors.js';
 import { MECHANIC_PRESETS, MECHANIC_VARIANTS, PLAYABLE_MECHANICS } from '../ucsm/mechanics/presets.js';
 import { WizardBody, loadWizardAssets } from './WizardBody.js';
 import { DuelBrain, difficultyOf, DIFFICULTIES } from './DuelAI.js';
+import { BRAINS } from './FrameworkBrain.js';
 import { DuelRound, beforeBody, castTouches, submitWizardContact, settledRoundDamage } from './DuelReferee.js';
 import { DuelTelegraph } from './DuelTelegraph.js';
 import { buildLoadout, classifyCastable, classifyMechanic, filterCastables } from './DuelLoadout.js';
@@ -80,6 +81,20 @@ export const labelOf = (uid) => {
   return ELEMENT_META[id]?.label ?? id.replace(/[-_]/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
 };
 
+
+/** The brain for a round: classic, or the framework's AbilityAI when asked for and available. */
+function newBrain(duel) {
+  const options = { difficulty: duel.difficulty, loadout: duel.entries };
+  if (duel.brainKind === 'framework' && duel.app?.framework?.duelBrain) {
+    try {
+      return duel.app.framework.duelBrain(duel, options);
+    } catch (error) {
+      console.warn('[Duel] framework brain unavailable, using the classic one:', error.message);
+    }
+  }
+  return new DuelBrain(options);
+}
+
 export class Duel {
   constructor(app) {
     this.app = app;
@@ -91,6 +106,13 @@ export class Duel {
     this.round = null;
     this.brain = null;
     this.difficulty = DIFFICULTIES.adept;
+    /**
+     * Who picks the casts: 'classic' (least recently used in reach, DuelAI.js)
+     * or 'framework' (the Ability Framework's AbilityAI over compiled abilities
+     * and the live combat state; FrameworkBrain.js). Movement, telegraph and
+     * aim are the classic brain's either way.
+     */
+    this.brainKind = 'classic';
     /** The resolved loadout: castable uids and mechanic uids. */
     this.loadout = { castables: [], mechanics: [] };
     this.entries = [];
@@ -271,6 +293,7 @@ export class Duel {
     this._setStatus('Summoning the Arch-Wizard…');
     const wizard = await this._ensureWizard();
     this.difficulty = difficultyOf(options.difficulty ?? this.difficulty.id);
+    if (options.brain !== undefined) this.brainKind = BRAINS.includes(options.brain) ? options.brain : 'classic';
     this.entries = await this._resolve(options);
     if (!this.entries.length) {
       // Never stand there with nothing: fall back to a random element.
@@ -286,7 +309,7 @@ export class Duel {
 
     this.mode = mode;
     this.clock = 0;
-    this.brain = new DuelBrain({ difficulty: this.difficulty, loadout: this.entries });
+    this.brain = newBrain(this);
     this.round = mode === 'duel' ? new DuelRound({ playerHp: 100, wizardHp: this.difficulty.hp }) : null;
     this._standWizard();
     this.app.dummies.addBody(wizard);
@@ -303,7 +326,7 @@ export class Duel {
     if (this.mode === 'off' && !this.entries.length) return this.start();
     const mode = this.mode === 'off' ? 'duel' : this.mode;
     this._clearCasts();
-    this.brain = new DuelBrain({ difficulty: this.difficulty, loadout: this.entries });
+    this.brain = newBrain(this);
     this.round = mode === 'duel' ? new DuelRound({ playerHp: 100, wizardHp: this.difficulty.hp }) : null;
     this.mode = mode;
     this._standWizard();
@@ -351,6 +374,7 @@ export class Duel {
     return {
       mode: this.mode,
       difficulty: this.difficulty.id,
+      brain: this.brain?.kind ?? this.brainKind,
       loadout: { ...this.loadout },
       status: this.status,
       round: this.round?.snapshot() ?? null,
@@ -544,7 +568,7 @@ export class Duel {
       wizard.setFacing(Math.atan2(aim.dirX, aim.dirZ));
       const fired = this._cast(entry, aim);
       this._setStatus(`${this._modeLabel()} · ${fired ? 'casts' : 'fizzles'} ${entry.label}`);
-      this._emit('cast', { uid: entry.uid, label: entry.label, fired });
+      this._emit('cast', { uid: entry.uid, label: entry.label, fired, kind: entry.kind, x: aim.x, z: aim.z });
     }
   }
 
@@ -738,7 +762,8 @@ export class Duel {
     const apply = adapter._applyEffect.bind(adapter);
     adapter._applyEffect = (effect) => {
       if (this.mode === 'duel' && effect.kind === 'damage') {
-        const mechanic = String(effect.abilityUid).startsWith('mechanics/');
+        // Framework outputs (a composed reaction, a passive) count like a mechanic.
+        const mechanic = /^(mechanics|fusion|passive)\//.test(String(effect.abilityUid));
         const cpuContact = String(effect.castId).startsWith('duel:contact:');
         if (effect.targetId === 'caster' && (mechanic || cpuContact)) {
           const amount = settledRoundDamage(effect, cpuContact ? this.difficulty.damage : Math.max(6, effect.rawAmount * 22));

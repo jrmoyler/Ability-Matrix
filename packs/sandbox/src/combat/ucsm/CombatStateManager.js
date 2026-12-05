@@ -152,7 +152,20 @@ export class CombatStateManager {
     this.log = [];
     this.effects = [];
     this.cues = [];
-    this.stats = { events: 0, rejected: 0, reactions: 0, refused: 0, kills: 0 };
+    this.stats = { events: 0, rejected: 0, reactions: 0, refused: 0, kills: 0, compositions: 0 };
+    /** Observers of committed events (see `onEvent`). */
+    this._listeners = new Set();
+  }
+
+  /**
+   * Observe every event the tick commits (after validation, in tick order).
+   * Listeners read; anything they want to happen goes back in via `submit`.
+   * @param {(event: object, manager: CombatStateManager) => void} listener
+   * @returns {() => void} unsubscribe
+   */
+  onEvent(listener) {
+    (this._listeners ??= new Set()).add(listener);
+    return () => this._listeners?.delete(listener);
   }
 
   get seconds() {
@@ -246,7 +259,16 @@ export class CombatStateManager {
       parentReactionId: event.parentReactionId ?? null,
       depth: event.depth ?? 0,
       damage: Number.isFinite(event.damage) ? Math.max(0, Math.min(10, event.damage)) : null,
-      consumeRegions: [...(event.consumeRegions ?? [])]
+      consumeRegions: [...(event.consumeRegions ?? [])],
+      // A composed reaction (framework CompositionLayer) rides on its cast-start.
+      ...(event.composition && typeof event.composition.reaction === 'string' ? { composition: {
+        reaction: event.composition.reaction,
+        tier: event.composition.tier,
+        elements: [...(event.composition.elements ?? [])].slice(0, 2),
+        radius: Number.isFinite(event.composition.radius) ? Math.max(0.5, event.composition.radius) : 2,
+        intensity: Number.isFinite(event.composition.intensity) ? event.composition.intensity : 1,
+        from: [...(event.composition.from ?? [])].map(String)
+      } } : {})
     };
     if (this.queue.length >= this.budget.maxQueue) {
       this._reject(out, 'queue full');
@@ -339,8 +361,16 @@ export class CombatStateManager {
       const contacts = this._apply(event, tick);
       this._damage(event, rawDamage);
       for (const contact of contacts) this._react(event, contact, tick);
+      if (event.composition && event.type === 'cast-start') this._composed(event);
       this.mechanics?.afterEvent(event);
       this.expansionObserver?.onEvent(event);
+      for (const listener of this._listeners ?? []) {
+        try {
+          listener(event, this);
+        } catch (error) {
+          console.error('[ucsm] event listener failed', error);
+        }
+      }
     }
 
     this._dueEvents = null;
@@ -589,6 +619,27 @@ export class CombatStateManager {
     reaction.presentationCues.push(cue);
     this.cues.push(cue);
     this.log.push(reaction);
+    if (this.log.length > 128) this.log.shift();
+  }
+
+  /**
+   * A composed reaction (two live casts combined by the framework's
+   * CompositionLayer) commits here, on the tick, exactly once per cast id:
+   * a reaction cue (feed line, floor ring) and a log entry. Its damage is a
+   * separate `hit` event, so it goes through `_damage` and the outbox.
+   */
+  _composed(event) {
+    const c = event.composition;
+    const key = `composed:${event.castId ?? event.eventId}`;
+    if (this._committed.has(key)) return;
+    this._commitKey(key);
+    this.stats.compositions = (this.stats.compositions ?? 0) + 1;
+    const elements = c.elements.length === 2 && c.elements.every(isElement) ? c.elements : [event.element, event.element];
+    const intensity = Math.min(this.budget.maxIntensity, c.intensity);
+    const position = [event.position[0], 0, event.position[2]];
+    const cue = { kind: 'reaction', name: c.reaction, tier: c.tier, rule: 'composition', composed: true, elements: [...elements], position, radius: c.radius, intensity, depth: 1, reactionId: event.castId ?? event.eventId };
+    this.cues.push(cue);
+    this.log.push({ reactionId: cue.reactionId, sourceEventIds: [...c.from], participantIds: [], kind: c.reaction, tier: c.tier, composed: true, elements: [...elements], intensity, depth: 1, position, radius: c.radius, statusDeltas: [], worldDeltas: [], emittedEvents: [], presentationCues: [cue] });
     if (this.log.length > 128) this.log.shift();
   }
 
