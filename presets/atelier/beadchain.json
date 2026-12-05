@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/beadchain",
+  "pack": "matrix-atelier",
+  "id": "beadchain",
+  "kind": "ability",
+  "label": "Capillary Chain",
+  "hint": "Water beads bridge a line of glass cups. The last cup overflows into a broad pool.",
+  "element": "water",
+  "accent": "#32a6b0",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.7,
+  "range": 22,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:1\"></span>",
+  "settings": {
+    "range": 22,
+    "minRange": 0.6,
+    "cooldown": 3.7,
+    "lifetime": 2.7,
+    "castAnim": "cast3",
+    "lightColor": "#32a6b0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

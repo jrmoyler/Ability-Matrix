@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/coldpleat",
+  "pack": "matrix-atelier",
+  "id": "coldpleat",
+  "kind": "ability",
+  "label": "Concertina Glacier",
+  "hint": "A pleated ice fan unfolds across the mark, each rib landing farther from its hinge.",
+  "element": "frost",
+  "accent": "#4c9bc5",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.2,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": 3.7,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:0\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.2,
+    "castAnim": "cast2",
+    "lightColor": "#4c9bc5",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.7
+  }
+}

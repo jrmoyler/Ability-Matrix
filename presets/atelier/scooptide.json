@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/scooptide",
+  "pack": "matrix-atelier",
+  "id": "scooptide",
+  "kind": "ability",
+  "label": "Tide Dippers",
+  "hint": "Paired water scoops counterbalance on a pivot and spill onto opposite banks.",
+  "element": "water",
+  "accent": "#32a6b0",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.8,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.5,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:1\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.8,
+    "lifetime": 2.75,
+    "castAnim": "cast2",
+    "lightColor": "#32a6b0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.5
+  }
+}

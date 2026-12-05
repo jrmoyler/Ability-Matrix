@@ -1,0 +1,151 @@
+import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
+
+const pearl=['#ffe9a0','#fffbf0','#ffae68','#89cbd2'];
+function holy(id,label,hint,cast,range,radius,duration,paint) {
+  return spell({id,label,hint,element:'holy',contactScale:.61,cast,range,radius,duration},pearl,paint);
+}
+
+export const holies=[
+  holy('pilgrimstairs','Pilgrim Stair','Five votive steps rise in procession. Each landing consecrates a separate patch of ground.','line',18,1.65,2.45,(b,t,d,hit)=>{
+    for(let i=0;i<5;i++){
+      const k=.07+i*.135,show=phase(t,k,k+.1),z=(i+1)*d/5;
+      if(!show)continue;
+      const lift=pulse(t,k,k+.24),y=.15+i*.21+.51*lift;
+      const xOffset=.79*sin(i*.99-.75);
+      b.pose(xOffset,0,0);
+      b.put('monolith',0,y*show,z,2.35,.27,d*.15,0);
+      b.put('bronze',0,y*show+.152,z,1.58,.041,d*.105,2);
+      b.put('pinholeprint',0,y*show+.179,z,.55,1,.47,0);
+      b.put('gem',0,y*show+.163,z,.24,.028,.34,1);
+      b.put('veil',0,y+.19,z,.48,.08,.43,0);
+      b.stick(-1.12,y*show+.13,z+d*.071,1.12,y*show+.13,z+d*.071,.04,1);
+      for(const x of [-.98,.98]){
+        b.put('orb',x,y+.18,z,.17,.075,.17,2);
+        b.put('bar',x,y+.32,z,.085,.41,.085,1);
+        b.put('veil',x,y+.63,z,.13,.23,.13,2);
+        b.put('gem',x,y+.61+.035*sin(t*13+i),z,.065,.13,.065,2);
+      }
+      const beat=pulse(t,k,k+.23);
+      if(beat>0){
+        b.put('prism',0,y+.25,z,.14,.24,.60,2,-.35);
+        b.put('pinholeprint',0,.055,z,.44+.91*beat,1,.43+.74*beat,0);
+        b.stick(-1.07,.09,z, -1.07,y+.07,z,.052,0);
+        b.stick(1.07,.09,z, 1.07,y+.07,z,.052,0);
+      }
+      if(t>=k+.072&&t<k+.2)hit(i,xOffset,z,1.65);
+    }
+  }),
+  holy('mercydoors','Doors of Mercy','A pointed arch opens over the target. Its two heavy leaves swing shut and strike the threshold.','zone',19,2.6,2.7,(b,t,d,hit)=>{
+    const open=phase(t,.1,.36)*(1-phase(t,.55,.67)),h=3.04*phase(t,0,.18),w=1.48;
+    for(const s of [-1,1]){
+      b.stick(s*w,0,0,s*w,h,0,.135,0);
+      b.stick(s*w,h,0,0,h+.73,0,.13,1);
+      const a=s*open*1.35,x=s*w-s*cos(a)*w*.5,z=-Math.abs(sin(a))*w*.5;
+      b.put('door',x,.14,z,-s*w*.95,h*.84,1,2,0,-a);
+      for(let j=0;j<4;j++){
+        const local=(j-1.5)*w*.19,xx=x+local*cos(a),zz=z+local*sin(a)-.12;
+        b.stick(xx,.28,zz,xx,h*.72,zz,.032,0);
+      }
+      for(let j=0;j<3;j++){
+        const u=(j-1)*.28,xx=x+u*cos(a),zz=z+u*sin(a)-.10;
+        b.put('prism',xx,h*.79,zz,.21,.31,.13,j%2?3:2,0,-a);
+      }
+      b.stick(x,.28,z,x,h*.85,z,.045,1);
+      for(let j=0;j<3;j++){
+        const q=(j+1)*h*.22;
+        b.put('gem',x,q,z-.13,.24,.32,.07,0,0,-a);
+      }
+      b.put('gem',x,h*.52,z-.14,.11,.23,.11,0);
+    }
+    b.ring(0,.04,0,1+1.65*phase(t,.59,.79),0);
+    const ray=pulse(t,.58,.83);
+    b.put('pinholeprint',0,.066,.35,1.52*open,1,1.42*open,3);
+    b.put('veil',0,h*.43,0,.27*open+.03,h*.39,.27,0);
+    b.put('gem',0,2,0,.24*ray,2.7*ray,.24*ray,1);
+    if(t>.59){
+      const travel=phase(t,.60,.79),evaporate=1-phase(t,.82,.95);
+      for(let j=0;j<9;j++){
+        const angle=(j-4)*.33,R=2.66*travel,x=R*sin(angle),z=R*cos(angle);
+        b.stick(x*.55,.12,z*.55,x,.12+.20*evaporate,z,.066*evaporate,j%2?0:3);
+        b.put('gem',x,.14,z,.13*evaporate,.24*evaporate,.14*evaporate,1);
+      }
+    }
+    if(t>.625&&t<.75) hit('threshold',0,0,2.6);
+  }),
+  holy('livingrubric','Living Rubric','A scroll unrolls over the floor. Four illuminated letters come alive in reading order.','line',19,1.75,2.5,(b,t,d,hit)=>{
+    const len=d*phase(t,.04,.5);
+    b.put('slab',0,.1,len/2,2.7,.065,len,0);
+    b.put('manuscript',0,.143,len/2,1.31,1,len/2,0);
+    b.put('bar',0,.22,.15,.22,3.05,.22,2,0,0,Math.PI/2);
+    b.put('bar',0,.29,len,.24,3.15,.24,2,0,0,Math.PI/2);
+    for(const side of [-1,1])b.stick(side*1.18,.15,0,side*1.18,.15,len,.035,2);
+    for(let i=0;i<4;i++){
+      const z=d*(i+1)/4-.5;if(z>len)continue;
+      const k=.24+i*.13,glow=pulse(t,k,k+.29),h=.17+glow*1.45;
+      b.stick(-.52,.17,z-.45,0,h,z+.54,.08,2);
+      b.stick(0,h,z+.54,.52,.17,z-.45,.08,2);
+      b.stick(-.37,.18,z-.12,.37,.18,z-.12,.06,3);
+      if(i%2===0)b.stick(-.31,.2,z+.26,.51,.2,z+.26,.048,3);
+      if(i>1)b.ring(0,h+.07,z,.28,2);
+      for(const side of [-1,1]){
+        b.put('gem',side*.89,.18,z,.13,.036,.28,2);
+        b.stick(side*.83,.185,z+.48,side*.96,.185,z+.68,.032,3);
+      }
+      b.put('veil',0,h+.16,z,.72*glow,1.0*glow,.44*glow,0);
+      b.star(0,h+.28,z,glow*.56);
+      if(t>k+.035&&t<k+.2)hit(i,0,z,1.75);
+    }
+  }),
+  holy('vesperscales','Vesper Scales','Twin pans take turns descending beside the mark. Stand the aim point between two targets.','zone',18,3.3,2.6,(b,t,d,hit)=>{
+    const swing=.49*pulse(t,.17,.51)-.58*pulse(t,.48,.85);
+    b.stick(0,.08,0,0,3.58,0,.102,0);b.star(0,3.84,0,.49,1);
+    b.ring(0,.06,0,.69,0);
+    for(const s of [-1,1]){
+      const x=s*2*cos(swing),y=3.26+s*2*sin(swing);
+      b.stick(0,3.26,0,x,y,0,.088,0);
+      for(let j=0;j<3;j++){
+        const a=TAU*j/3;
+        b.stick(x,y,0,x+.74*cos(a),y-1.62,.74*sin(a),.033,1);
+      }
+      for(let j=0;j<3;j++){
+        const q=j*TAU/3;
+        b.put('gem',x+.33*cos(q),y-1.45,.33*sin(q),.17,.29,.17,j===1?2:3);
+      }
+      b.put('chalice',x,y-1.82,0,.82,.35,.82,0);
+      b.ring(x,y-1.63,0,.8,2);
+      b.put('veil',x,y-1.42,0,.47,.17,.47,0);
+      b.put('rim',x,y-.14,0,.16,.21,.16,2,0);
+      b.put('bronze',0,3.26,0,.43,.47,.39,0,0,0,swing);
+      if((s<0&&t>.28&&t<.43)||(s>0&&t>.59&&t<.76)){
+        b.ring(x,.06,0,1.38,3);hit(s,x,0,1.56);
+      }
+    }
+  }),
+  holy('brimminggrail','Brimming Grail','A chalice fills, spills over its lip and sends a circular wave of benediction out from its foot.','zone',20,3.65,2.6,(b,t,d,hit)=>{
+    b.put('orb',0,.18,0,.81,.19,.81,0);b.put('bar',0,.65,0,.14,.96,.14,0);
+    b.put('chalice',0,1.10,0,1.06,1.02,1.06,0);
+    b.ring(0,2.10,0,1.04,2);
+    for(const side of [-1,1]){
+      b.put('rim',side*.91,1.68,0,.31,.39,.31,2,0,0,side*.22);
+    }
+    b.put('orb',0,1.2+phase(t,.08,.44)*.82,0,.89,.1,.89,3);
+    const spill=phase(t,.30,.64),drain=1-phase(t,.78,.94);
+    let x=.88,y=2.03,z=.22;
+    for(let j=1;j<=14;j++){
+      const u=j/14*spill,X=.88+1.01*u,Y=2.03+.85*u-2.75*u*u,Z=.22+.52*u;
+      const width=(.095+.065*u)*drain;
+      b.stick(x,y,z,X,Y,Z,width,3);
+      b.stick(x-.04,y,z-.025,X-.04,Y,Z-.025,width*.31,1);
+      x=X;y=Y;z=Z;
+    }
+    if(t>.57){
+      const R=.18+3.14*phase(t,.57,.86);
+      b.ring(1.89,.11,.74,R,3);
+      b.put('lanternprint',1.89,.055,.74,R*.88,1,R*.88,3);
+      b.put('veil',1.89,.18,.74,.45,.23,.45,3);
+      for(let i=0;i<18&&t<.88;i++){
+        const a=i*TAU/18;hit('wash',1.89+R*cos(a),.74+R*sin(a),.78);
+      }
+    }
+  })
+];

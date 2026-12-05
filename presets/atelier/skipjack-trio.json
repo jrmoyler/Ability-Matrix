@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/skipjack-trio",
+  "pack": "matrix-atelier",
+  "id": "skipjack-trio",
+  "kind": "ability",
+  "label": "Skipjack Trio",
+  "hint": "Three skipping discs fan out. Only their staggered touchdowns strike, leaving gaps between the skips.",
+  "element": "motion",
+  "accent": "#ffb079",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:10\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 2,
+    "castAnim": "cast3",
+    "lightColor": "#ffb079",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

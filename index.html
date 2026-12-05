@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Ability Matrix</title>
-<meta name="description" content="308 castable Three.js abilities in one sandbox. Cast them, tune them, copy their presets. Installs as an app and works offline.">
+<meta name="description" content="423 castable Three.js abilities in one sandbox. Cast them, tune them, copy their presets. Installs as an app and works offline.">
 <meta name="theme-color" content="#0b0d14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -71,7 +71,8 @@ button { cursor: pointer; }
 .screen .loading[hidden] { display: none; }
 .now { display: flex; gap: 12px; align-items: center; min-width: 0; }
 .now .sigil { width: 46px; height: 46px; flex: none; color: var(--a, var(--accent)); border: 1px solid var(--line); border-radius: 10px; display: grid; place-items: center; background: var(--panel); }
-.now .sigil :is(svg, .cast-icon) { width: 30px; height: 30px; }
+.atelier-icon { display: inline-block; width: 100%; height: 100%; background: url("icons/elemental-atelier.webp") no-repeat; background-size: 1000% 1200%; background-position: calc(var(--col) * 100% / 9) calc(var(--row) * 100% / 11); }
+.now .sigil :is(svg, .cast-icon, .atelier-icon) { width: 30px; height: 30px; }
 .now h2 { margin: 0; font: 650 14px/1.15 var(--display); letter-spacing: 0.04em; text-transform: uppercase; text-wrap: balance; }
 .now p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
 .now .details-toggle { border: 0; padding: 2px 0; background: transparent; color: var(--muted); font: 11px var(--mono); text-decoration: underline; text-underline-offset: 3px; }
@@ -109,7 +110,7 @@ body:not(.advanced) #groupPack { display: none; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-bottom: 8px; }
 .card { text-align: left; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 8px; align-items: center; border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; padding: 7px 8px; color: var(--fg); }
 .card .g { grid-row: span 2; width: 30px; height: 30px; color: var(--a); display: grid; place-items: center; }
-.card .g :is(svg, .cast-icon) { width: 26px; height: 26px; }
+.card .g :is(svg, .cast-icon, .atelier-icon) { width: 26px; height: 26px; }
 .card .n { font-weight: 600; font-size: 13px; line-height: 1.15; overflow-wrap: anywhere; }
 .card .m { font: 10px var(--mono); color: var(--muted); display: flex; gap: 6px; align-items: center; }
 .card.sel { border-color: var(--a); box-shadow: 0 0 0 1px var(--a) inset; }
@@ -402,8 +403,8 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
 
 <script>
 const $ = (id) => document.getElementById(id);
-const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'mechanics', 'moves'];
-const NEW_PACKS = ['collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'mechanics'];
+const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics', 'moves'];
+const NEW_PACKS = ['collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics'];
 // Everything the Collective added on top of the source packs carries a "new" tag.
 const isNew = (a) => NEW_PACKS.includes(a.pack);
 const KINDS = { ability: 'Abilities', summon: 'Summons', buff: 'Buffs', mechanic: 'Combat mechanics', move: 'Moves', archived: 'Archived' };
@@ -931,7 +932,9 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 updateInstallUI();
 
-Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets/mechanics/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] })), fetch('presets/expansion/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] }))]).then(([c, mechanics, expansion]) => {
+Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets/mechanics/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] })), fetch('presets/expansion/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] })), fetch('presets/atelier/catalog.json').then((r) => r.json())]).then(([c, mechanics, expansion, atelier]) => {
+  c.abilities.push(...atelier.abilities);
+  c.packs.push({ pack: 'matrix-atelier', title: 'Elemental Atelier', repo: 'collective-ai (new)', count: atelier.abilities.length });
   const approved = expansion.abilities.filter((a) => a.status === 'live');
   c.abilities.push(...approved);
   c.packs.push({ pack: 'matrix-expansion', title: 'Elemental expansion', repo: 'collective-ai (new)', count: approved.length });

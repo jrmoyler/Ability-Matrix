@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { Vector3 } from 'three';
+import { spells, atelierRoster } from '../packs/sandbox/src/atelier/roster.js';
+import { abilityFor } from '../packs/sandbox/src/atelier/AtelierAbility.js';
+import { settings } from '../packs/sandbox/src/config/settings.js';
+import { ELEMENT_GROUPS } from '../packs/sandbox/src/config/elements.js';
+
+test('five authored casts per element with unique names and portable live presets', () => {
+  const read = f => JSON.parse(readFileSync(new URL('../presets/' + f, import.meta.url)));
+  const names = new Set(['catalog.json','expansion/catalog.json','mechanics/catalog.json']
+    .flatMap(f => read(f).abilities.map(a => a.label?.toLowerCase())));
+  const rows = read('atelier/catalog.json').abilities;
+  assert.equal(spells.length, 115);
+  assert.equal(rows.length, 115);
+  const files = readdirSync(new URL('../presets/atelier/', import.meta.url)).sort();
+  assert.deepEqual(files, ['catalog.json', ...spells.map(s => s.id + '.json')].sort());
+  assert.equal(new Set(spells.map(s => s.id)).size, 115);
+  for (const { id } of ELEMENT_GROUPS) assert.equal(spells.filter(s => s.element === id).length, 5, id);
+  for (const [i, c] of atelierRoster().entries()) {
+    const row = rows[i], name = row.label.toLowerCase();
+    assert.match(c.uid, /^matrix-atelier\/[a-z0-9-]+$/);
+    assert.ok(!names.has(name), row.label);
+    names.add(name);
+    assert.equal(row.uid, c.uid);
+    const preset = read('atelier/' + c.ID + '.json');
+    assert.deepEqual(preset.settings, c.config.settings);
+    assert.equal(row.element, c.config.meta.element);
+    assert.equal(row.status, 'live');
+  }
+});
+
+test('a rotated, scaled zone hits at its drawn contact and resets deduplication when reused', () => {
+  const body = { position: new Vector3(12, 0, -6), kill() { hits++; } };
+  let hits = 0;
+  const spell = { id: 'test-atelier', element:'water', accent:'#95f7dd', cast:'zone', radius:1, build:()=>({}),
+    update(art,t,reach,strike) { if (t > 0.2 && t < 0.8) strike('crest',1,0,0.4); } };
+  const context = { expansionOwnerId:'wizard', lights:{acquire:()=>null,release(){}}, dummies: {
+    slots:[{ dummy:body, external:true }],
+    findTargets(x,z,radius,out) { out.length = 0; if (Math.hypot(body.position.x-x,body.position.z-z) <= radius) out.push(body); }
+  } };
+  settings[spell.id] = { lifetime:1, zoneRadius:2 };
+  const ability = new (abilityFor(spell))(context);
+  try {
+    for (let i = 0; i < 2; i++) {
+      ability.spawn(new Vector3(2,0,-4),new Vector3(1,0,0),10);
+      ability.update(0.5);
+      assert.equal(hits, i+1);
+      assert.ok(ability.touchesBody({x:12,z:-6,r:0.3}));
+      assert.ok(!ability.touchesBody({x:9,z:-4,r:0.3}));
+      ability.update(0.5);
+      assert.ok(ability.isFinished);
+      ability.destroy();
+    }
+  } finally { ability.dispose(); delete settings[spell.id]; }
+});
+
+test('a reflected Atelier light cast keeps its artwork and real hit discs on the reflected path', async () => {
+  const { bindGlassReflection } = await import('../packs/sandbox/src/combat/ucsm/mechanics/GlassReflection.js');
+  const spell = { id:'atelier-reflection-test', element:'light', accent:'#fff7aa', cast:'line',
+    build:()=>({}), update(art,t,reach,strike) { if(t>0.3) strike('ray',0,Math.min(1,t/0.8)*reach,0.1); } };
+  const ability = new (abilityFor(spell))({ expansionOwnerId:'wizard', lights:{acquire:()=>null,release(){}} });
+  const ridge = { x:0, z:4, r:1 };
+  const terrain = { solidRidges:()=>[ridge], blocked:()=>false,
+    regions:new Map([['mirror',{ uid:'mechanics/worldshape/the-glass-labyrinth',ridges:[ridge] }]]) };
+  const record = {};
+  settings[spell.id] = { lifetime:1 };
+  try {
+    ability.spawn(new Vector3(),new Vector3(0,0,1),10);
+    bindGlassReflection(ability,()=>terrain,record);
+    ability.update(0.56);
+    assert.ok(record.reflection);
+    assert.ok(ability.direction.z < -0.99);
+    assert.ok(ability.touchesBody({x:0,z:-1,r:0.2}));
+    assert.ok(!ability.touchesBody({x:0,z:7,r:0.2}));
+  } finally { ability.destroy(); ability.dispose(); delete settings[spell.id]; }
+});

@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/missing-carriage",
+  "pack": "matrix-atelier",
+  "id": "missing-carriage",
+  "kind": "ability",
+  "label": "Missing Carriage",
+  "hint": "A train of open doorframes collapses down the aimed lane.",
+  "element": "void",
+  "accent": "#aa97ef",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:7\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 1.95,
+    "castAnim": "cast3",
+    "lightColor": "#aa97ef",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

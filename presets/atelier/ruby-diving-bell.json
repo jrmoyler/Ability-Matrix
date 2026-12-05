@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/ruby-diving-bell",
+  "pack": "matrix-atelier",
+  "id": "ruby-diving-bell",
+  "kind": "ability",
+  "label": "Ruby Diving Bell",
+  "hint": "A hollow bell of blood lifts into view, sealing the ground when it drops.",
+  "element": "blood",
+  "accent": "#f76570",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 2.75,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:8\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 1.95,
+    "castAnim": "cast2",
+    "lightColor": "#f76570",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.75
+  }
+}

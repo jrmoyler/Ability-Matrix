@@ -17,7 +17,8 @@ const frameOption = args.find((arg) => arg.startsWith('--frames='));
 const requestedFrames = frameOption?.slice(9).split(',').map(Number);
 if (requestedFrames?.some((f, i) => !Number.isInteger(f) || f < 1 || f <= (requestedFrames[i - 1] ?? 0)))
   throw Error('Expected ascending positive frame numbers');
-const catalog = ['presets/catalog.json', 'presets/expansion/catalog.json']
+const catalog = ['presets/catalog.json', 'presets/expansion/catalog.json', 'presets/atelier/catalog.json']
+  .filter(existsSync)
   .flatMap((file) => JSON.parse(readFileSync(file)).abilities)
   .filter((row) => row.status === 'live' && ['ability', 'buff', 'summon'].includes(row.kind));
 const moves = catalog.filter(
@@ -86,7 +87,7 @@ async function openPage() {
   });
   if (process.env.CAPTURE_TRACE)
     page.on('console', (m) => {
-      if (m.text().startsWith('capture:')) console.log(m.text());
+      if (m.type() === 'error' || m.text().startsWith('capture:')) console.log(m.text());
     });
   rendererCrash = new Promise((_, reject) => {
     page.once('crash', () => reject(Error('Browser renderer crashed')));
@@ -101,7 +102,7 @@ async function openPage() {
     }
   });
   if (process.env.CAPTURE_TRACE) console.log('Loading game');
-  await page.goto(server.resolvedUrls.local[0] + '?hud=0&shotBackend=webgl2', {
+  await page.goto(server.resolvedUrls.local[0] + '?hud=0&warm=0&shotBackend=webgl2', {
     waitUntil: 'domcontentloaded'
   });
   await Promise.race([
@@ -164,15 +165,16 @@ async function capture(move, frames) {
       app.dummies.reset();
       stepCatalog(2);
       const heading = app.character.position.clone().set(0.36, 0, -1).normalize();
-      const positions = [
-        [0, 3],
-        [-0.55, 4.8],
-        [0.72, 5.7]
-      ];
+      // The paired dippers discharge on the two banks around the marker.
+      const banks = move.uid === 'matrix-atelier/scooptide';
+      const positions = banks ? [[0, 5.4], [-3, 5.4], [3, 5.4]] : [[0, 3], [-0.55, 4.8], [0.72, 5.7]];
+      const side = banks ? heading.clone().set(-heading.z, 0, heading.x) : heading.clone().set(1, 0, 0);
       for (const [i, slot] of app.dummies.ownSlots.entries()) {
         const [right, forward] = positions[i];
         const at = heading.clone().multiplyScalar(forward);
-        slot.dummy.place(at.x + right, at.z, Math.atan2(-at.x, -at.z));
+        const facing = Math.atan2(-at.x, -at.z);
+        at.addScaledVector(side, right);
+        slot.dummy.place(at.x, at.z, banks ? Math.atan2(-at.x, -at.z) : facing);
       }
       stepCatalog(2);
       if (move.kind === 'buff') {
@@ -213,6 +215,21 @@ async function capture(move, frames) {
         await new Promise((resolve) => requestAnimationFrame(resolve));
         const layered = move.pack.startsWith('vfx-shots');
         drawCatalog(sheet, i * 480, layered);
+        if (move.pack === 'matrix-atelier') {
+          const context = sheet.getContext('2d');
+          const hasScene = () => {
+            const pixels = context.getImageData(i * 480, 0, 480, 300).data;
+            for (let pixel = 0; pixel < pixels.length; pixel += 4 * 97) {
+              if (Math.max(pixels[pixel], pixels[pixel + 1], pixels[pixel + 2]) > 24) return true;
+            }
+            return false;
+          };
+          for (let retry = 0; retry < 2 && !hasScene(); retry++) {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+            drawCatalog(sheet, i * 480, false);
+          }
+          if (!hasScene()) throw Error('Empty gameplay panel at frame ' + f);
+        }
         if (layered) {
           console.debug('capture: reading ' + move.uid + ' f' + f);
           // The browser compositor presents the stacked canvases, including
@@ -224,7 +241,16 @@ async function capture(move, frames) {
         }
         const active = app.slot?.runtime?.active ?? app.abilities.active;
         const phase = active?.[0]?.phase;
-        states.push({frame: f, phase: typeof phase === 'string' ? phase : null, active: active?.length ?? 0});
+        const state = {frame: f, phase: typeof phase === 'string' ? phase : null, active: active?.length ?? 0};
+        if (move.pack === 'matrix-atelier') {
+          const ability = active?.find((item) => item.element === app.slot.id);
+          if (ability) {
+            state.elapsed = Number(ability.age.toFixed(3));
+            state.duration = Number(ability.duration.toFixed(3));
+            state.struckBodies = new Set([...ability.struck.values()].flatMap((bodies) => [...bodies])).size;
+          }
+        }
+        states.push(state);
         const ctx = sheet.getContext('2d');
         ctx.fillStyle = '#142331';
         ctx.fillRect(i * 480, 300, 480, 25);
@@ -235,6 +261,12 @@ async function capture(move, frames) {
           i * 480 + 8,
           318
         );
+      }
+      if (move.pack === 'matrix-atelier') {
+        if (!states.some((state) => state.elapsed > 0)) throw Error('Cast never became active');
+        stepCatalog(Math.ceil((states.find((state) => state.duration).duration + 0.5) * 30));
+        if (app.abilities.active.some((ability) => ability.element === app.slot.id))
+          throw Error('Cast failed to finish within its configured lifetime');
       }
       return {jpeg: sheet.toDataURL('image/jpeg', 0.87).split(',')[1], states};
     },
@@ -247,8 +279,13 @@ try {
     const longPerformance =
       ['collective', 'casting', 'handcast', 'linear-extended'].includes(move.pack) ||
       ['linear-ext/portal', 'linear-ext/aether'].includes(move.uid);
+    const atelierDuration = move.pack === 'matrix-atelier' ? move.duration ??
+      JSON.parse(readFileSync('presets/atelier/' + move.id + '.json')).settings?.lifetime : null;
+    const choreography = Number.isFinite(atelierDuration)
+      ? [0.1, 0.33, 0.55, 0.79, 0.94].map((fraction) => Math.max(1, Math.round(atelierDuration * fraction * 30)))
+      : null;
     const frames =
-      requestedFrames ??
+      requestedFrames ?? choreography ??
       (move.pack.startsWith('vfx-shots')
         ? [18, 60, 98, 142]
         : longPerformance
@@ -269,7 +306,7 @@ try {
     let issue, states;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        if (!page || count >= 7 || pack !== move.pack) await openPage();
+        if (!page || count >= (move.pack === 'matrix-atelier' ? 24 : 7) || pack !== move.pack) await openPage();
         pack = move.pack;
         count++;
         errors.length = 0;

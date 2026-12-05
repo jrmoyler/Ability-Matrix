@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/leap-second",
+  "pack": "matrix-atelier",
+  "id": "leap-second",
+  "kind": "ability",
+  "label": "Leap Second",
+  "hint": "A balance spring skips the middle of the lane and snaps shut on landing. Aim its leap past the front rank.",
+  "element": "time",
+  "accent": "#ffbb75",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3,
+  "range": 22,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:9\"></span>",
+  "settings": {
+    "range": 22,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 1.95,
+    "castAnim": "cast3",
+    "lightColor": "#ffbb75",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

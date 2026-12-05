@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/inversionrain",
+  "pack": "matrix-atelier",
+  "id": "inversionrain",
+  "kind": "ability",
+  "label": "Inversion Rain",
+  "hint": "Weight reverses under a ring of stones. They hang overhead, then fall back onto their separate footprints.",
+  "element": "gravity",
+  "accent": "#dfbb99",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.6,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.2,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:6\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.6,
+    "castAnim": "cast2",
+    "lightColor": "#dfbb99",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.2
+  }
+}

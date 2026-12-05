@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/opal-stairwell",
+  "pack": "matrix-atelier",
+  "id": "opal-stairwell",
+  "kind": "ability",
+  "label": "Opal Stairwell",
+  "hint": "A screw dislocation grows angular crystal terraces around a fixed axis. The final fault drops back through its core.",
+  "element": "crystal",
+  "accent": "#ffcbb5",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.8,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": 3.15,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:2\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 3.8,
+    "lifetime": 2.75,
+    "castAnim": "cast2",
+    "lightColor": "#ffcbb5",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.15
+  }
+}

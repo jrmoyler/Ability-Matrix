@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/thornstitch",
+  "pack": "matrix-atelier",
+  "id": "thornstitch",
+  "kind": "ability",
+  "label": "Thornstitch",
+  "hint": "A crooked seam stitches forward along the floor. Side thorns unfold successively from its bends.",
+  "element": "shadow",
+  "accent": "#b090ff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.3,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:7\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.25,
+    "castAnim": "cast3",
+    "lightColor": "#b090ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

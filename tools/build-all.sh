@@ -11,3 +11,4 @@ done
 node "$ROOT/tools/extract-presets.mjs"
 node "$ROOT/tools/extract-mechanics.mjs"
 node "$ROOT/tools/extract-expansion.mjs"
+node "$ROOT/tools/extract-atelier.mjs"

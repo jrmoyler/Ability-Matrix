@@ -13,9 +13,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const PRESETS = path.join(ROOT, 'presets');
 const BALANCE = JSON.parse(fs.readFileSync(path.join(PRESETS, 'balance.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(PRESETS, 'catalog.json'), 'utf8'));
-const EXPANSION = fs.readdirSync(path.join(PRESETS, 'expansion')).filter((f) => f.endsWith('.json') && !f.startsWith('_'))
-  .map((f) => ({ file: path.join(PRESETS, 'expansion', f), j: JSON.parse(fs.readFileSync(path.join(PRESETS, 'expansion', f), 'utf8')) }))
+const expansionFiles = (dir) => fs.readdirSync(path.join(PRESETS, dir)).filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+  .map((f) => ({ file: path.join(PRESETS, dir, f), j: JSON.parse(fs.readFileSync(path.join(PRESETS, dir, f), 'utf8')) }))
   .filter(({ j }) => j.format === PRESET_FORMAT && j.status === 'live' && j.kind !== 'move');
+const EXPANSION = ['expansion', 'atelier'].flatMap(expansionFiles);
 // Live castables: the catalog's (kind != move) plus the Matrix Expansion casts.
 const LIVE = [
   ...catalog.abilities.filter((a) => a.status === 'live' && a.kind !== 'move'),

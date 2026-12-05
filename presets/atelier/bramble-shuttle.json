@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/bramble-shuttle",
+  "pack": "matrix-atelier",
+  "id": "bramble-shuttle",
+  "kind": "ability",
+  "label": "Bramble Shuttle",
+  "hint": "A thorn shuttle weaves a trellis between the lane’s edges and pulls the finished weave tight.",
+  "element": "nature",
+  "accent": "#a7d87a",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.6,
+  "range": 15,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:4\"></span>",
+  "settings": {
+    "range": 15,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.6,
+    "castAnim": "cast3",
+    "lightColor": "#a7d87a",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

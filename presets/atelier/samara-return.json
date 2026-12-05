@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/samara-return",
+  "pack": "matrix-atelier",
+  "id": "samara-return",
+  "kind": "ability",
+  "label": "Samara Return",
+  "hint": "A paired maple seed sails to the aim point and glides home along a second curve.",
+  "element": "nature",
+  "accent": "#edaa6f",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.5,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:4\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.45,
+    "castAnim": "cast3",
+    "lightColor": "#edaa6f",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/sundew-palms",
+  "pack": "matrix-atelier",
+  "id": "sundew-palms",
+  "kind": "ability",
+  "label": "Sundew Palms",
+  "hint": "Three sticky fronds comb inward from the perimeter, bowing their dew-covered tips toward the mark.",
+  "element": "nature",
+  "accent": "#dcef84",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.6,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:1;--row:4\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.55,
+    "castAnim": "cast2",
+    "lightColor": "#dcef84",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3
+  }
+}

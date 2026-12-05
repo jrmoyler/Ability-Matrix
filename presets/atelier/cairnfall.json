@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/cairnfall",
+  "pack": "matrix-atelier",
+  "id": "cairnfall",
+  "kind": "ability",
+  "label": "Cantilever Cairn",
+  "hint": "A leaning stack of stones topples out from the centre. The capstone lands last and farthest.",
+  "element": "earth",
+  "accent": "#a57a49",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.5,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": 3.7,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:2;--row:2\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.5,
+    "castAnim": "cast2",
+    "lightColor": "#a57a49",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.7
+  }
+}

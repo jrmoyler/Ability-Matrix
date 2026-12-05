@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/mercydoors",
+  "pack": "matrix-atelier",
+  "id": "mercydoors",
+  "kind": "ability",
+  "label": "Doors of Mercy",
+  "hint": "A pointed arch opens over the target. Its two heavy leaves swing shut and strike the threshold.",
+  "element": "holy",
+  "accent": "#ffe9a0",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.7,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 2.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:5\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.7,
+    "lifetime": 2.7,
+    "castAnim": "cast2",
+    "lightColor": "#ffe9a0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.6
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/exposure-strip",
+  "pack": "matrix-atelier",
+  "id": "exposure-strip",
+  "kind": "ability",
+  "label": "Long Exposure",
+  "hint": "Five open photographic frames develop downrange. Their apertures snap shut in reverse order.",
+  "element": "time",
+  "accent": "#bdb8ff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.9,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:9\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 2.9,
+    "lifetime": 1.85,
+    "castAnim": "cast3",
+    "lightColor": "#bdb8ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

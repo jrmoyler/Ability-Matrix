@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/heliograph",
+  "pack": "matrix-atelier",
+  "id": "heliograph",
+  "kind": "ability",
+  "label": "Heliograph Relay",
+  "hint": "Three tilted signal mirrors send a pulse down a zigzag route. Aim through the returning glints.",
+  "element": "light",
+  "accent": "#ffcc56",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:5\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 2,
+    "castAnim": "cast3",
+    "lightColor": "#ffcc56",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

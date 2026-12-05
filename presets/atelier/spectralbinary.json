@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/spectralbinary",
+  "pack": "matrix-atelier",
+  "id": "spectralbinary",
+  "kind": "ability",
+  "label": "Spectral Binary",
+  "hint": "Two stars spiral toward one another at the mark and merge in a compact flare.",
+  "element": "cosmic",
+  "accent": "#ac83ff",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.3,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": 3.1,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:6\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.3,
+    "castAnim": "cast2",
+    "lightColor": "#ac83ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.1
+  }
+}

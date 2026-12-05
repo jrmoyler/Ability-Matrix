@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/iceauger",
+  "pack": "matrix-atelier",
+  "id": "iceauger",
+  "kind": "ability",
+  "label": "Glacial Auger",
+  "hint": "A screw of blue ice bores upward, striking first at the point and then at the cutting lip.",
+  "element": "frost",
+  "accent": "#4c9bc5",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.4,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 2.25,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:0\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.4,
+    "lifetime": 2.35,
+    "castAnim": "cast2",
+    "lightColor": "#4c9bc5",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.25
+  }
+}

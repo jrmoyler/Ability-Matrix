@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/hammered-interval",
+  "pack": "matrix-atelier",
+  "id": "hammered-interval",
+  "kind": "ability",
+  "label": "Hammered Interval",
+  "hint": "A dulcimer lays four strings across the marked ground. Its mallets alternate from bass to treble.",
+  "element": "sound",
+  "accent": "#ffd68d",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.9,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 3.3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:3\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.9,
+    "lifetime": 2.85,
+    "castAnim": "cast2",
+    "lightColor": "#ffd68d",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.3
+  }
+}

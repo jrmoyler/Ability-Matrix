@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/gall-retort",
+  "pack": "matrix-atelier",
+  "id": "gall-retort",
+  "kind": "ability",
+  "label": "Gall Retort",
+  "hint": "A crooked retort boils and spits three beads of gall onto successively farther marks.",
+  "element": "poison",
+  "accent": "#c5e650",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.8,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:4\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 3.8,
+    "lifetime": 2.8,
+    "castAnim": "cast3",
+    "lightColor": "#c5e650",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

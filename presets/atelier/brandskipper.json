@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/brandskipper",
+  "pack": "matrix-atelier",
+  "id": "brandskipper",
+  "kind": "ability",
+  "label": "Skipping Brand",
+  "hint": "A white-hot iron skips three times. Each landing throws a skirt of cinders.",
+  "element": "fire",
+  "accent": "#d74d20",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.2,
+  "range": 22,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:1;--row:0\"></span>",
+  "settings": {
+    "range": 22,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.15,
+    "castAnim": "cast3",
+    "lightColor": "#d74d20",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/pick-and-place",
+  "pack": "matrix-atelier",
+  "id": "pick-and-place",
+  "kind": "ability",
+  "label": "Pick and Place",
+  "hint": "Place a miniature circuit assembly line. A rail-mounted vacuum head seats three chips in a triangular pattern.",
+  "element": "tech",
+  "accent": "#7cecdf",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.6,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.2,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:10\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.55,
+    "castAnim": "cast2",
+    "lightColor": "#7cecdf",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.2
+  }
+}

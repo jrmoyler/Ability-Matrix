@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/amethyst-carillon",
+  "pack": "matrix-atelier",
+  "id": "amethyst-carillon",
+  "kind": "ability",
+  "label": "Amethyst Carillon",
+  "hint": "A hanging cluster tolls from the center outward in three hexagonal courses.",
+  "element": "crystal",
+  "accent": "#cd8cff",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.9,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:2\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.9,
+    "lifetime": 2.9,
+    "castAnim": "cast2",
+    "lightColor": "#cd8cff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

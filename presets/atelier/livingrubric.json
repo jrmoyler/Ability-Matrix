@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/livingrubric",
+  "pack": "matrix-atelier",
+  "id": "livingrubric",
+  "kind": "ability",
+  "label": "Living Rubric",
+  "hint": "A scroll unrolls over the floor. Four illuminated letters come alive in reading order.",
+  "element": "holy",
+  "accent": "#ffe9a0",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.5,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:5\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.5,
+    "castAnim": "cast3",
+    "lightColor": "#ffe9a0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

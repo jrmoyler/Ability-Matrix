@@ -1,6 +1,6 @@
 """Build pack contact sheets and a per-UID index from capture-standard-catalog.mjs.
 
-Run from the repository root: python tools/standard-review-sheets.py INPUT OUTPUT
+Run from the repository root: python tools/standard-review-sheets.py INPUT OUTPUT [CATALOG ...]
 Requires Pillow 10.1 or newer. Missing or failed captures produce a nonzero exit.
 """
 
@@ -9,11 +9,13 @@ import sys
 from itertools import groupby
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 source, destination = map(Path, sys.argv[1:3])
 destination.mkdir(parents=True, exist_ok=True)
-catalogs = ["presets/catalog.json", "presets/expansion/catalog.json"]
+catalogs = sys.argv[3:] or [
+    "presets/catalog.json", "presets/expansion/catalog.json", "presets/atelier/catalog.json"
+]
 moves = [
     row
     for filename in catalogs
@@ -26,7 +28,11 @@ title = ImageFont.load_default(size=25)
 subhead = ImageFont.load_default(size=17)
 caption = ImageFont.load_default(size=14)
 
-for pack, entries in groupby(moves, key=lambda row: row["pack"]):
+def review_group(row):
+    return (row["pack"], row["element"] if row["pack"] == "matrix-atelier" else "")
+
+
+for (pack, element), entries in groupby(moves, key=review_group):
     entries = list(entries)
     for offset in range(0, len(entries), 5):
         page_rows = entries[offset : offset + 5]
@@ -51,6 +57,13 @@ for pack, entries in groupby(moves, key=lambda row: row["pack"]):
                         raise ValueError("Expected increasing positive frame numbers")
                     if image.size != (480 * len(frames), 325):
                         raise ValueError("Capture dimensions or frame count mismatch")
+                    if pack == "matrix-atelier":
+                        for index, frame in enumerate(frames):
+                            panel = image.crop((480 * index, 0, 480 * (index + 1), 300))
+                            if max(high for low, high in panel.getextrema()) < 25:
+                                raise ValueError(f"Empty gameplay panel at frame {frame['frame']}")
+                            if sum(ImageStat.Stat(panel.resize((96, 60))).mean) / 3 > 150:
+                                raise ValueError(f"Arena obscured by bloom at frame {frame['frame']}")
                     if pack.startswith("vfx-shots") and item.get("pipelineVersion") != 3:
                         raise ValueError("Shot requires a layered browser compositor capture")
                     prepared.append((move, frames, image, entry))
@@ -61,14 +74,15 @@ for pack, entries in groupby(moves, key=lambda row: row["pack"]):
             manifest.append(entry)
         if not prepared:
             continue
-        filename = f"{pack}-{offset//5+1:02d}.jpg"
+        filename = f"{pack}-{element}-{offset//5+1:02d}.jpg" if element else f"{pack}-{offset//5+1:02d}.jpg"
         heights = [
             int((width - 2 * margin - (len(frames) - 1) * gap) / len(frames) * 300 / 480)
             for _, frames, _, _ in prepared
         ]
         canvas = Image.new("RGB", (width, 68 + sum(heights) + len(heights) * 60 + 8), "#0b121b")
         draw = ImageDraw.Draw(canvas)
-        draw.text((margin, 8), pack.upper().replace("-", " "), fill="#f2f6fa", font=title)
+        heading = (pack + (" / " + element if element else "")).upper().replace("-", " ")
+        draw.text((margin, 8), heading, fill="#f2f6fa", font=title)
         draw.text(
             (margin, 38),
             f"8 m gameplay camera   /   30 Hz   /   sheet {offset//5+1}",
@@ -94,6 +108,8 @@ for pack, entries in groupby(moves, key=lambda row: row["pack"]):
                     font=caption,
                 )
             entry.update(sheet=filename, row=row_number, frames=[f["frame"] for f in frames])
+            if element:
+                entry.update(element=element, samples=frames)
             y += h + 33
         canvas.save(destination / filename, quality=83, optimize=True)
 (destination / "captures.json").write_text(json.dumps(manifest, indent=2) + "\n")

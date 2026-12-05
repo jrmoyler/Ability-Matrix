@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/meridian-trial",
+  "pack": "matrix-atelier",
+  "id": "meridian-trial",
+  "kind": "ability",
+  "label": "Meridian Trial",
+  "hint": "Place a sundial. Its long violet shadow marks targets as it sweeps one clockwise revolution.",
+  "element": "time",
+  "accent": "#ffe294",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.3,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 3.7,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:9\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.25,
+    "castAnim": "cast2",
+    "lightColor": "#ffe294",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.7
+  }
+}

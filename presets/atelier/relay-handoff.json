@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/relay-handoff",
+  "pack": "matrix-atelier",
+  "id": "relay-handoff",
+  "kind": "ability",
+  "label": "Relay Handoff",
+  "hint": "A luminous baton changes runners twice. Each exchange sends it diagonally into the next lane.",
+  "element": "motion",
+  "accent": "#ffc08d",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.9,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:10\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 2.9,
+    "lifetime": 1.85,
+    "castAnim": "cast3",
+    "lightColor": "#ffc08d",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

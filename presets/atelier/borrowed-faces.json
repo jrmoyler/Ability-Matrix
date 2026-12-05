@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/borrowed-faces",
+  "pack": "matrix-atelier",
+  "id": "borrowed-faces",
+  "kind": "ability",
+  "label": "Borrowed Faces",
+  "hint": "Two theatrical masks circle the mark, then meet face to face at its center.",
+  "element": "illusion",
+  "accent": "#eda4d3",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.1,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 2.4,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:9\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.1,
+    "lifetime": 2.05,
+    "castAnim": "cast2",
+    "lightColor": "#eda4d3",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.4
+  }
+}

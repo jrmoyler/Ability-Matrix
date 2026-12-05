@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/quill-of-erasure",
+  "pack": "matrix-atelier",
+  "id": "quill-of-erasure",
+  "kind": "ability",
+  "label": "Quill of Erasure",
+  "hint": "A feather pen inscribes three broad slashes across the aimed lane.",
+  "element": "arcane",
+  "accent": "#a5aeff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3,
+  "range": 14,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:8\"></span>",
+  "settings": {
+    "range": 14,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 1.95,
+    "castAnim": "cast3",
+    "lightColor": "#a5aeff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

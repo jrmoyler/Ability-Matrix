@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/leeward-ladder",
+  "pack": "matrix-atelier",
+  "id": "leeward-ladder",
+  "kind": "ability",
+  "label": "Leeward Ladder",
+  "hint": "Five steps of compressed air climb the lane, then collapse in reverse order.",
+  "element": "wind",
+  "accent": "#c9ead3",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.9,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:3\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.9,
+    "lifetime": 2.85,
+    "castAnim": "cast3",
+    "lightColor": "#c9ead3",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

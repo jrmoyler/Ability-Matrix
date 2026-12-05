@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/gloammoth",
+  "pack": "matrix-atelier",
+  "id": "gloammoth",
+  "kind": "ability",
+  "label": "Gloam Moth",
+  "hint": "A broad-winged moth swerves down the lane, dusting the ground with violet scales beneath each wingbeat.",
+  "element": "shadow",
+  "accent": "#b090ff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.1,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:7\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.1,
+    "lifetime": 2.05,
+    "castAnim": "cast3",
+    "lightColor": "#b090ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

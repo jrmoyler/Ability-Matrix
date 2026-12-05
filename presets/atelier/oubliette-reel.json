@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/oubliette-reel",
+  "pack": "matrix-atelier",
+  "id": "oubliette-reel",
+  "kind": "ability",
+  "label": "Oubliette Reel",
+  "hint": "A black manuscript unrolls across the mark, cutting along its inked zigzag seam.",
+  "element": "void",
+  "accent": "#aa97ef",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.4,
+  "range": 15,
+  "minRange": 0.6,
+  "zoneRadius": 3.1,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:7\"></span>",
+  "settings": {
+    "range": 15,
+    "minRange": 0.6,
+    "cooldown": 3.4,
+    "lifetime": 2.35,
+    "castAnim": "cast2",
+    "lightColor": "#aa97ef",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.1
+  }
+}

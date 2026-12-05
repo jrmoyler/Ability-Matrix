@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/perforator-bed",
+  "pack": "matrix-atelier",
+  "id": "perforator-bed",
+  "kind": "ability",
+  "label": "Jacquard Punch",
+  "hint": "Stamp a staggered pattern into a punch card. The two combs strike alternately, leaving each other’s gaps open.",
+  "element": "tech",
+  "accent": "#8affd4",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:10\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 2,
+    "castAnim": "cast2",
+    "lightColor": "#8affd4",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3
+  }
+}

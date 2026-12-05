@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/bent-note",
+  "pack": "matrix-atelier",
+  "id": "bent-note",
+  "kind": "ability",
+  "label": "Bent Note",
+  "hint": "A brass horn throws a bowed note off-axis before it bends back to the selected point.",
+  "element": "sound",
+  "accent": "#e7cd7d",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.2,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:3\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.15,
+    "castAnim": "cast3",
+    "lightColor": "#e7cd7d",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

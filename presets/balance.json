@@ -1,6 +1,6 @@
 {
  "format": "collective-ability-balance@1",
- "generatedAt": "2026-12-05T19:51:09.098Z",
+ "generatedAt": "2026-12-05T21:23:53.822Z",
  "generator": "node tools/measure-balance.mjs",
  "rules": {
   "hpPerBlow": 10,
@@ -21,7 +21,7 @@
   "maxSeconds": 20
  },
  "counts": {
-  "measured": 308
+  "measured": 423
  },
  "abilities": {
   "atlas/chakram": {
@@ -8695,6 +8695,4617 @@
     "reactions": [],
     "aimDistance": 17.4,
     "presetCooldown": 0.5
+   }
+  },
+  "matrix-atelier/adder-fan": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "poisoned",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 0.27,
+   "range": 17,
+   "radius": 3.4,
+   "duration": 2.17,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.25,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.267,
+    "active": 2.167,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "poisoned"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/almanac-fall": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "delayed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 1.43,
+   "range": 21,
+   "radius": 2.1,
+   "duration": 2.33,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.433,
+    "active": 2.333,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "delayed"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/amethyst-carillon": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "refracting",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.9,
+   "castTime": 0.67,
+   "range": 18,
+   "radius": 3.6,
+   "duration": 2.9,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 9,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.5,
+    "damagePerCast": 90,
+    "timeToFirstHit": 0.667,
+    "active": 2.9,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "refracting"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.9
+   }
+  },
+  "matrix-atelier/banked-slalom": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "momentum",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.2,
+   "range": 22,
+   "radius": 2.1,
+   "duration": 1.93,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.2,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "momentum"
+    ],
+    "reactions": [],
+    "aimDistance": 15.58,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/beadchain": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "wet",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 1.77,
+   "range": 22,
+   "radius": 2.58,
+   "duration": 2.67,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.767,
+    "active": 2.667,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "wet"
+    ],
+    "reactions": [],
+    "aimDistance": 15.58,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/bent-note": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "resonating",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 1.47,
+   "range": 19,
+   "radius": 2.1,
+   "duration": 2.13,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.467,
+    "active": 2.133,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "resonating"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/beryl-escapement": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "refracting",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.4,
+   "range": 16,
+   "radius": 3,
+   "duration": 2.27,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 8,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 80,
+    "timeToFirstHit": 0.4,
+    "active": 2.267,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "refracting"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/bitter-capsule": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "poisoned",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 0.7,
+   "range": 17,
+   "radius": 3.3,
+   "duration": 2.43,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 8,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.14,
+    "damagePerCast": 80,
+    "timeToFirstHit": 0.7,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "poisoned"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/blank-monument": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "hollowed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.1,
+   "castTime": 1.17,
+   "range": 16,
+   "radius": 3,
+   "duration": 2.03,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.167,
+    "active": 2.033,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "hollowed"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.1
+   }
+  },
+  "matrix-atelier/borrowed-faces": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "deceived",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.1,
+   "castTime": 1.3,
+   "range": 16,
+   "radius": 2.4,
+   "duration": 2.03,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.3,
+    "active": 2.033,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "deceived"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.1
+   }
+  },
+  "matrix-atelier/bramble-shuttle": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "entangled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.33,
+   "range": 15,
+   "radius": 1.49,
+   "duration": 2.57,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.5,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.333,
+    "active": 2.567,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "entangled"
+    ],
+    "reactions": [],
+    "aimDistance": 10.68,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/brandskipper": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "burning",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 1.77,
+   "range": 22,
+   "radius": 1.49,
+   "duration": 2.13,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.767,
+    "active": 2.133,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "burning"
+    ],
+    "reactions": [],
+    "aimDistance": 15.58,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/brimminggrail": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "sanctified",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.47,
+   "range": 20,
+   "radius": 3.65,
+   "duration": 2.57,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 60,
+    "timeToFirstHit": 1.467,
+    "active": 2.567,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "sanctified"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/brinicles": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "chilled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.13,
+   "range": 18,
+   "radius": 3.1,
+   "duration": 2.53,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.2,
+    "damagePerCast": 60,
+    "timeToFirstHit": 1.133,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "chilled"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/cairnfall": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "rooted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 1.37,
+   "range": 20,
+   "radius": 3.7,
+   "duration": 2.47,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.367,
+    "active": 2.467,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "rooted"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/carmine-pennon": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "bleeding",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 0.47,
+   "range": 14,
+   "radius": 3.4,
+   "duration": 1.83,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.467,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "bleeding"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/casting-bones": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "inscribed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 0.93,
+   "range": 13,
+   "radius": 3,
+   "duration": 2.57,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.2,
+    "damagePerCast": 60,
+    "timeToFirstHit": 0.933,
+    "active": 2.567,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "inscribed"
+    ],
+    "reactions": [],
+    "aimDistance": 9.28,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/caustic-hammer": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "staggered",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 1.53,
+   "range": 19,
+   "radius": 1.49,
+   "duration": 2.17,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.533,
+    "active": 2.167,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "staggered"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/cellardoor": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "obscured",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 0.87,
+   "range": 18,
+   "radius": 2.3,
+   "duration": 2.37,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.67,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.867,
+    "active": 2.367,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "obscured"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/chimneycoil": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "burning",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.47,
+   "range": 21,
+   "radius": 2.58,
+   "duration": 1.93,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.467,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "burning"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/chromafold": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "illuminated",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 1.07,
+   "range": 18,
+   "radius": 2.58,
+   "duration": 1.83,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.067,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "illuminated"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/cleavage-keel": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "refracting",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 1.4,
+   "range": 19,
+   "radius": 1.49,
+   "duration": 2.13,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.4,
+    "active": 2.133,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "refracting"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/coldpleat": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "chilled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 0.63,
+   "range": 21,
+   "radius": 3.7,
+   "duration": 2.17,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.67,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.633,
+    "active": 2.167,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "chilled"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/cradle-transfer": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "staggered",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.97,
+   "range": 18,
+   "radius": 3.6,
+   "duration": 2.23,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.967,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "staggered"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/dustwing-migration": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "buffeted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 0.27,
+   "range": 18,
+   "radius": 3.5,
+   "duration": 2.63,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 12,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.71,
+    "damagePerCast": 120,
+    "timeToFirstHit": 0.267,
+    "active": 2.633,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "buffeted"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/escapement-bite": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "delayed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 0.33,
+   "range": 19,
+   "radius": 3.1,
+   "duration": 1.97,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 2,
+    "damagePerCast": 40,
+    "timeToFirstHit": 0.333,
+    "active": 1.967,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "delayed"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/exposure-strip": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "delayed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 0.87,
+   "range": 20,
+   "radius": 2.1,
+   "duration": 1.83,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.867,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "delayed"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/eyewall-iris": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "buffeted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.33,
+   "range": 18,
+   "radius": 3.5,
+   "duration": 2.23,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 7,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 70,
+    "timeToFirstHit": 0.333,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "buffeted"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/folio-falcon": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "inscribed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 1.33,
+   "range": 17,
+   "radius": 2.58,
+   "duration": 1.83,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.333,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "inscribed"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/fulcrum-flip": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "staggered",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 0.83,
+   "range": 19,
+   "radius": 3.6,
+   "duration": 1.93,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.833,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "staggered"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/fulgurkite": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "charged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.8,
+   "range": 22,
+   "radius": 0,
+   "duration": 2.53,
+   "targetsHit": 1,
+   "measured": {
+    "blowsPerCast": 1,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 10,
+    "timeToFirstHit": 1.8,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "charged"
+    ],
+    "reactions": [],
+    "aimDistance": 15.58,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/galaxywheel": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "starmarked",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 1.3,
+   "range": 20,
+   "radius": 2.98,
+   "duration": 2.23,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.3,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "starmarked"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/gall-retort": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "poisoned",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.8,
+   "castTime": 2.07,
+   "range": 17,
+   "radius": 1.49,
+   "duration": 2.77,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 2.067,
+    "active": 2.767,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "poisoned"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.8
+   }
+  },
+  "matrix-atelier/gloammoth": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "obscured",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.1,
+   "castTime": 1.13,
+   "range": 19,
+   "radius": 2.58,
+   "duration": 2.03,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.133,
+    "active": 2.033,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "obscured"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.1
+   }
+  },
+  "matrix-atelier/hammered-interval": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "resonating",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.9,
+   "castTime": 0.53,
+   "range": 16,
+   "radius": 3.3,
+   "duration": 2.83,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 8,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 80,
+    "timeToFirstHit": 0.533,
+    "active": 2.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "resonating"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.9
+   }
+  },
+  "matrix-atelier/heliograph": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "illuminated",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.23,
+   "range": 21,
+   "radius": 2.1,
+   "duration": 1.97,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.233,
+    "active": 1.967,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "illuminated"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/heliopausesail": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "starmarked",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 1.3,
+   "range": 22,
+   "radius": 2.1,
+   "duration": 2.27,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.3,
+    "active": 2.267,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "starmarked"
+    ],
+    "reactions": [],
+    "aimDistance": 15.58,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/hollow-spindle": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "hollowed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.47,
+   "range": 14,
+   "radius": 3.4,
+   "duration": 2.23,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 60,
+    "timeToFirstHit": 0.467,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "hollowed"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/iceauger": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "chilled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 0.37,
+   "range": 18,
+   "radius": 2.25,
+   "duration": 2.33,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 40,
+    "timeToFirstHit": 0.367,
+    "active": 2.333,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "chilled"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/impossible-stair": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "deceived",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.3,
+   "range": 14,
+   "radius": 2.1,
+   "duration": 2.53,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.3,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "deceived"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/inversionrain": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "heavy",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.67,
+   "range": 19,
+   "radius": 3.2,
+   "duration": 2.57,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.667,
+    "active": 2.567,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "heavy"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/jacobslift": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "charged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 0.33,
+   "range": 19,
+   "radius": 3,
+   "duration": 2.13,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.25,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.333,
+    "active": 2.133,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "charged"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/kilnshutters": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "burning",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.57,
+   "range": 20,
+   "radius": 3.6,
+   "duration": 2.23,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.567,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "burning"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/ladleofstars": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "starmarked",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 0.17,
+   "range": 21,
+   "radius": 3.6,
+   "duration": 2.43,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 8,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.6,
+    "damagePerCast": 80,
+    "timeToFirstHit": 0.167,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "starmarked"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/lantern-husks": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "entangled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.8,
+   "castTime": 1.4,
+   "range": 17,
+   "radius": 2.1,
+   "duration": 2.77,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.4,
+    "active": 2.767,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "entangled"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.8
+   }
+  },
+  "matrix-atelier/lanterncrossing": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "illuminated",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 1.03,
+   "range": 20,
+   "radius": 3.3,
+   "duration": 2.67,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.5,
+    "damagePerCast": 60,
+    "timeToFirstHit": 1.033,
+    "active": 2.667,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "illuminated"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/leap-second": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "delayed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.3,
+   "range": 22,
+   "radius": 2.1,
+   "duration": 1.93,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.3,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "delayed"
+    ],
+    "reactions": [],
+    "aimDistance": 15.58,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/leeward-ladder": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "buffeted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.9,
+   "castTime": 1.13,
+   "range": 16,
+   "radius": 2.1,
+   "duration": 2.83,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 2,
+    "damagePerCast": 60,
+    "timeToFirstHit": 1.133,
+    "active": 2.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "buffeted"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.9
+   }
+  },
+  "matrix-atelier/lemniscate-silk": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "momentum",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 0.17,
+   "range": 16,
+   "radius": 3.6,
+   "duration": 2.17,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 7,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.17,
+    "damagePerCast": 70,
+    "timeToFirstHit": 0.167,
+    "active": 2.167,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "momentum"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/livingrubric": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "sanctified",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 1.33,
+   "range": 19,
+   "radius": 2.1,
+   "duration": 2.47,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.333,
+    "active": 2.467,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "sanctified"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/longhound": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "obscured",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 1.47,
+   "range": 23,
+   "radius": 2.58,
+   "duration": 2.27,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.467,
+    "active": 2.267,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "obscured"
+    ],
+    "reactions": [],
+    "aimDistance": 16.28,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/luxweaver": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "illuminated",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.7,
+   "castTime": 0.9,
+   "range": 20,
+   "radius": 2.1,
+   "duration": 1.63,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.9,
+    "active": 1.633,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "illuminated"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 2.7
+   }
+  },
+  "matrix-atelier/marrow-lamprey": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "bleeding",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 0.9,
+   "range": 15,
+   "radius": 2.1,
+   "duration": 1.83,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.9,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "bleeding"
+    ],
+    "reactions": [],
+    "aimDistance": 10.68,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/masscalipers": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "heavy",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 1.07,
+   "range": 17,
+   "radius": 3.4,
+   "duration": 2.13,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.067,
+    "active": 2.133,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "heavy"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/matchbook": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "burning",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 0.87,
+   "range": 17,
+   "radius": 3.3,
+   "duration": 2.43,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.67,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.867,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "burning"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/mercydoors": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "sanctified",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 1.67,
+   "range": 19,
+   "radius": 2.6,
+   "duration": 2.67,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.667,
+    "active": 2.667,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "sanctified"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/meridian-divider": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "inscribed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.43,
+   "range": 15,
+   "radius": 3.15,
+   "duration": 2.27,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.433,
+    "active": 2.267,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "inscribed"
+    ],
+    "reactions": [],
+    "aimDistance": 10.68,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/meridian-trial": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "delayed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.3,
+   "range": 18,
+   "radius": 3.7,
+   "duration": 2.23,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 7,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 70,
+    "timeToFirstHit": 0.3,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "delayed"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/missing-carriage": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "hollowed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 0.97,
+   "range": 16,
+   "radius": 2.1,
+   "duration": 1.93,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.967,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "hollowed"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/monolithcascade": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "heavy",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.8,
+   "range": 19,
+   "radius": 2.1,
+   "duration": 2.53,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.8,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "heavy"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/mortarwheel": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "rooted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 0.33,
+   "range": 18,
+   "radius": 3.6,
+   "duration": 2.53,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 7,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 70,
+    "timeToFirstHit": 0.333,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "rooted"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/nautiluswake": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "wet",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 1.5,
+   "range": 20,
+   "radius": 2.1,
+   "duration": 2.47,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.5,
+    "active": 2.467,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "wet"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/needlecamera": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "illuminated",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.8,
+   "castTime": 1.1,
+   "range": 24,
+   "radius": 0,
+   "duration": 1.77,
+   "targetsHit": 1,
+   "measured": {
+    "blowsPerCast": 1,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 10,
+    "timeToFirstHit": 1.1,
+    "active": 1.767,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "illuminated"
+    ],
+    "reactions": [],
+    "aimDistance": 16.98,
+    "presetCooldown": 2.8
+   }
+  },
+  "matrix-atelier/negative-keel": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "hollowed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 1.03,
+   "range": 14,
+   "radius": 2.1,
+   "duration": 2.17,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.033,
+    "active": 2.167,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "hollowed"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/nightgnomon": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "obscured",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 0.57,
+   "range": 20,
+   "radius": 3.4,
+   "duration": 2.43,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 60,
+    "timeToFirstHit": 0.567,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "obscured"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/oakfall-cache": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "entangled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 4,
+   "castTime": 0.6,
+   "range": 18,
+   "radius": 2.8,
+   "duration": 3,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.6,
+    "active": 3,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "entangled"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 4
+   }
+  },
+  "matrix-atelier/opal-stairwell": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 30
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "refracting",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.8,
+   "castTime": 0.47,
+   "range": 17,
+   "radius": 3.15,
+   "duration": 2.73,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 8,
+    "blowsMaxTarget": 3,
+    "blowsMeanTarget": 1.6,
+    "damagePerCast": 80,
+    "timeToFirstHit": 0.467,
+    "active": 2.733,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "refracting"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.8
+   }
+  },
+  "matrix-atelier/optical-checksum": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "tagged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.57,
+   "range": 21,
+   "radius": 1.49,
+   "duration": 1.93,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.567,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "tagged"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/oubliette-reel": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "hollowed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 0.27,
+   "range": 15,
+   "radius": 3.1,
+   "duration": 2.33,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 10,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.43,
+    "damagePerCast": 100,
+    "timeToFirstHit": 0.267,
+    "active": 2.333,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "hollowed"
+    ],
+    "reactions": [
+     "Abyss"
+    ],
+    "aimDistance": 10.68,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/packet-switch": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "tagged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 1.6,
+   "range": 23,
+   "radius": 1.49,
+   "duration": 2.27,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.6,
+    "active": 2.267,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "tagged"
+    ],
+    "reactions": [],
+    "aimDistance": 16.28,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/painted-ladies": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "deceived",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 1.1,
+   "range": 15,
+   "radius": 2.98,
+   "duration": 2.17,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.1,
+    "active": 2.167,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "deceived"
+    ],
+    "reactions": [],
+    "aimDistance": 10.68,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/pedal-reeds": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "resonating",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.47,
+   "range": 17,
+   "radius": 1.49,
+   "duration": 2.53,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.467,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "resonating"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/pen-plotter": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "tagged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 0.27,
+   "range": 18,
+   "radius": 3.1,
+   "duration": 2.47,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.267,
+    "active": 2.467,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "tagged"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/perforator-bed": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "tagged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 0.53,
+   "range": 18,
+   "radius": 3,
+   "duration": 1.97,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.533,
+    "active": 1.967,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "tagged"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/pick-and-place": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 30
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "momentum",
+     "duration": 4
+    },
+    {
+     "op": "status",
+     "status": "tagged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 0.67,
+   "range": 19,
+   "radius": 3.2,
+   "duration": 2.53,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 12,
+    "blowsMaxTarget": 3,
+    "blowsMeanTarget": 1.71,
+    "damagePerCast": 120,
+    "timeToFirstHit": 0.667,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "momentum",
+     "tagged"
+    ],
+    "reactions": [
+     "Railspark",
+     "Railspark"
+    ],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/pilgrimstairs": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "sanctified",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 1.33,
+   "range": 18,
+   "radius": 2.1,
+   "duration": 2.43,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.333,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "sanctified"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/quill-of-erasure": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "inscribed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.07,
+   "range": 14,
+   "radius": 2.58,
+   "duration": 1.93,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.067,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "inscribed"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/raincomb": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "wet",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.1,
+   "castTime": 0.5,
+   "range": 20,
+   "radius": 3.7,
+   "duration": 2.07,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.5,
+    "active": 2.067,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "wet"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.1
+   }
+  },
+  "matrix-atelier/recoil-brake": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "staggered",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 1.2,
+   "range": 17,
+   "radius": 2.98,
+   "duration": 1.87,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.2,
+    "active": 1.867,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "staggered"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/red-seamstress": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "bleeding",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.1,
+   "castTime": 0.93,
+   "range": 14,
+   "radius": 2.58,
+   "duration": 2.03,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 0.933,
+    "active": 2.033,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "bleeding"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 3.1
+   }
+  },
+  "matrix-atelier/relay-handoff": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "momentum",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 1.2,
+   "range": 21,
+   "radius": 2.1,
+   "duration": 1.83,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.2,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "momentum"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/rest-scissors": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "resonating",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.2,
+   "castTime": 0.5,
+   "range": 16,
+   "radius": 3.2,
+   "duration": 2.17,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 2,
+    "damagePerCast": 60,
+    "timeToFirstHit": 0.5,
+    "active": 2.167,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "resonating"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.2
+   }
+  },
+  "matrix-atelier/rimedial": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "chilled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.53,
+   "range": 19,
+   "radius": 3.6,
+   "duration": 2.23,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.533,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "chilled"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/rochelimit": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "heavy",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 1.9,
+   "range": 23,
+   "radius": 1.49,
+   "duration": 2.63,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.9,
+    "active": 2.633,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "heavy"
+    ],
+    "reactions": [],
+    "aimDistance": 16.28,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/rotarygap": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "charged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 0,
+   "range": 19,
+   "radius": 3.4,
+   "duration": 2.63,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 60,
+    "timeToFirstHit": 0,
+    "active": 2.633,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "charged"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/royal-imprimatur": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "inscribed",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 0.73,
+   "range": 15,
+   "radius": 2.55,
+   "duration": 1.83,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 0.733,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "inscribed"
+    ],
+    "reactions": [],
+    "aimDistance": 10.68,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/ruby-diving-bell": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "bleeding",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.03,
+   "range": 16,
+   "radius": 2.75,
+   "duration": 1.93,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.033,
+    "active": 1.933,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "bleeding"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/samara-return": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "entangled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 0.93,
+   "range": 19,
+   "radius": 2.1,
+   "duration": 2.43,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 40,
+    "timeToFirstHit": 0.933,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "entangled"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/scooptide": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "wet",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.8,
+   "castTime": 1.53,
+   "range": 19,
+   "radius": 3.5,
+   "duration": 2.73,
+   "targetsHit": 1,
+   "measured": {
+    "blowsPerCast": 1,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 10,
+    "timeToFirstHit": 1.533,
+    "active": 2.733,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "wet"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.8
+   }
+  },
+  "matrix-atelier/screeabacus": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "rooted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 0.57,
+   "range": 19,
+   "radius": 3.55,
+   "duration": 2.57,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.25,
+    "damagePerCast": 50,
+    "timeToFirstHit": 0.567,
+    "active": 2.567,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "rooted"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/sirocco-bellows": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 30
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "buffeted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 1.07,
+   "range": 16,
+   "radius": 2.58,
+   "duration": 2.67,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 12,
+    "blowsMaxTarget": 3,
+    "blowsMeanTarget": 3,
+    "damagePerCast": 120,
+    "timeToFirstHit": 1.067,
+    "active": 2.667,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "buffeted"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/skin-and-rim": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "resonating",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 0.6,
+   "range": 18,
+   "radius": 3.2,
+   "duration": 2.37,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 9,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.29,
+    "damagePerCast": 90,
+    "timeToFirstHit": 0.6,
+    "active": 2.367,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "resonating"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/skipjack-trio": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "momentum",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3,
+   "castTime": 1.47,
+   "range": 19,
+   "radius": 2.98,
+   "duration": 1.97,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.467,
+    "active": 1.967,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "momentum"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3
+   }
+  },
+  "matrix-atelier/slagladle": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "burning",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 0.73,
+   "range": 19,
+   "radius": 3.3,
+   "duration": 2.33,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 0.733,
+    "active": 2.333,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "burning"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/slug-script": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "poisoned",
+     "duration": 4
+    }
+   ],
+   "cooldown": 4,
+   "castTime": 1.63,
+   "range": 16,
+   "radius": 2.1,
+   "duration": 3,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 5,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.67,
+    "damagePerCast": 50,
+    "timeToFirstHit": 1.633,
+    "active": 3,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "poisoned"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 4
+   }
+  },
+  "matrix-atelier/snowshoeprints": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "chilled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 1.77,
+   "range": 19,
+   "radius": 1.49,
+   "duration": 2.67,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.767,
+    "active": 2.667,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "chilled"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/spectralbinary": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "starmarked",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 0.23,
+   "range": 20,
+   "radius": 3.1,
+   "duration": 2.27,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 8,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 80,
+    "timeToFirstHit": 0.233,
+    "active": 2.267,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "starmarked"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/stormstitch": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "charged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 1.7,
+   "range": 21,
+   "radius": 1.49,
+   "duration": 2.47,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.7,
+    "active": 2.467,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "charged"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/sundew-palms": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 30
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "entangled",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 0.53,
+   "range": 16,
+   "radius": 3,
+   "duration": 2.53,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 8,
+    "blowsMaxTarget": 3,
+    "blowsMeanTarget": 1.6,
+    "damagePerCast": 80,
+    "timeToFirstHit": 0.533,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "entangled"
+    ],
+    "reactions": [],
+    "aimDistance": 11.38,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/swallowtail-tack": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "buffeted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 1.47,
+   "range": 20,
+   "radius": 2.1,
+   "duration": 2.23,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.467,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "buffeted"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/taluszipper": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "rooted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 1.5,
+   "range": 20,
+   "radius": 1.49,
+   "duration": 2.53,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.5,
+    "active": 2.533,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "rooted"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/thornstitch": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "obscured",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.3,
+   "castTime": 1.23,
+   "range": 20,
+   "radius": 1.49,
+   "duration": 2.23,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.233,
+    "active": 2.233,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "obscured"
+    ],
+    "reactions": [],
+    "aimDistance": 14.18,
+    "presetCooldown": 3.3
+   }
+  },
+  "matrix-atelier/three-card-omen": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "deceived",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 1.73,
+   "range": 13,
+   "radius": 2.6,
+   "duration": 2.33,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.733,
+    "active": 2.333,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "deceived"
+    ],
+    "reactions": [],
+    "aimDistance": 9.28,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/thunderstylus": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "charged",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 0.33,
+   "range": 18,
+   "radius": 3.3,
+   "duration": 2.43,
+   "targetsHit": 5,
+   "measured": {
+    "blowsPerCast": 7,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.4,
+    "damagePerCast": 70,
+    "timeToFirstHit": 0.333,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "charged"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/tidalterrace": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "heavy",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.8,
+   "castTime": 1.5,
+   "range": 18,
+   "radius": 2.58,
+   "duration": 2.73,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.5,
+    "active": 2.733,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "heavy"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.8
+   }
+  },
+  "matrix-atelier/torsion-release": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "staggered",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.1,
+   "castTime": 1,
+   "range": 18,
+   "radius": 3.3,
+   "duration": 2.03,
+   "targetsHit": 6,
+   "measured": {
+    "blowsPerCast": 6,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 60,
+    "timeToFirstHit": 1,
+    "active": 2.033,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "staggered"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.1
+   }
+  },
+  "matrix-atelier/tourmaline-suture": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "refracting",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.5,
+   "castTime": 1.57,
+   "range": 17,
+   "radius": 1.49,
+   "duration": 2.43,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 1.567,
+    "active": 2.433,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "refracting"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 3.5
+   }
+  },
+  "matrix-atelier/trilithon": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "rooted",
+     "duration": 4
+    }
+   ],
+   "cooldown": 4.1,
+   "castTime": 2.1,
+   "range": 17,
+   "radius": 1.49,
+   "duration": 3.07,
+   "targetsHit": 2,
+   "measured": {
+    "blowsPerCast": 2,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 20,
+    "timeToFirstHit": 2.1,
+    "active": 3.067,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "rooted"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 4.1
+   }
+  },
+  "matrix-atelier/upwellingsteps": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "wet",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.7,
+   "castTime": 1.17,
+   "range": 19,
+   "radius": 2.1,
+   "duration": 2.63,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 1.167,
+    "active": 2.633,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "wet"
+    ],
+    "reactions": [],
+    "aimDistance": 13.48,
+    "presetCooldown": 3.7
+   }
+  },
+  "matrix-atelier/vaulting-spar": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "momentum",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.7,
+   "castTime": 1.23,
+   "range": 17,
+   "radius": 2.58,
+   "duration": 1.67,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.233,
+    "active": 1.667,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "momentum"
+    ],
+    "reactions": [],
+    "aimDistance": 12.08,
+    "presetCooldown": 2.7
+   }
+  },
+  "matrix-atelier/venetian-wink": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "deceived",
+     "duration": 4
+    }
+   ],
+   "cooldown": 2.9,
+   "castTime": 1.03,
+   "range": 14,
+   "radius": 2.55,
+   "duration": 1.83,
+   "targetsHit": 4,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 40,
+    "timeToFirstHit": 1.033,
+    "active": 1.833,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "deceived"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 2.9
+   }
+  },
+  "matrix-atelier/ventricle-bellows": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "bleeding",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 0.67,
+   "range": 14,
+   "radius": 3.6,
+   "duration": 2.37,
+   "targetsHit": 7,
+   "measured": {
+    "blowsPerCast": 14,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 2,
+    "damagePerCast": 140,
+    "timeToFirstHit": 0.667,
+    "active": 2.367,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "bleeding"
+    ],
+    "reactions": [],
+    "aimDistance": 9.98,
+    "presetCooldown": 3.4
+   }
+  },
+  "matrix-atelier/vesper-pomander": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 30
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "poisoned",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.8,
+   "castTime": 0.33,
+   "range": 18,
+   "radius": 2.9,
+   "duration": 2.77,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 7,
+    "blowsMaxTarget": 3,
+    "blowsMeanTarget": 2.33,
+    "damagePerCast": 70,
+    "timeToFirstHit": 0.333,
+    "active": 2.767,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "poisoned"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.8
+   }
+  },
+  "matrix-atelier/vesperscales": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "sanctified",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.6,
+   "castTime": 0.7,
+   "range": 18,
+   "radius": 3.3,
+   "duration": 2.57,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 4,
+    "blowsMaxTarget": 2,
+    "blowsMeanTarget": 1.33,
+    "damagePerCast": 40,
+    "timeToFirstHit": 0.7,
+    "active": 2.567,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "sanctified"
+    ],
+    "reactions": [],
+    "aimDistance": 12.78,
+    "presetCooldown": 3.6
+   }
+  },
+  "matrix-atelier/violettransit": {
+   "source": "measured",
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "knockback",
+     "amount": 6
+    },
+    {
+     "op": "status",
+     "status": "starmarked",
+     "duration": 4
+    }
+   ],
+   "cooldown": 3.4,
+   "castTime": 0.87,
+   "range": 21,
+   "radius": 2.8,
+   "duration": 2.33,
+   "targetsHit": 3,
+   "measured": {
+    "blowsPerCast": 3,
+    "blowsMaxTarget": 1,
+    "blowsMeanTarget": 1,
+    "damagePerCast": 30,
+    "timeToFirstHit": 0.867,
+    "active": 2.333,
+    "impulse": 6,
+    "lift": 3.4,
+    "statuses": [
+     "starmarked"
+    ],
+    "reactions": [],
+    "aimDistance": 14.88,
+    "presetCooldown": 3.4
    }
   },
   "matrix-expansion/absolute-zero-thread": {

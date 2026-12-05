@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/brimminggrail",
+  "pack": "matrix-atelier",
+  "id": "brimminggrail",
+  "kind": "ability",
+  "label": "Brimming Grail",
+  "hint": "A chalice fills, spills over its lip and sends a circular wave of benediction out from its foot.",
+  "element": "holy",
+  "accent": "#ffe9a0",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.6,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": 3.65,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:5\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.6,
+    "castAnim": "cast2",
+    "lightColor": "#ffe9a0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.65
+  }
+}

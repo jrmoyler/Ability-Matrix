@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/escapement-bite",
+  "pack": "matrix-atelier",
+  "id": "escapement-bite",
+  "kind": "ability",
+  "label": "Escapement Bite",
+  "hint": "Set a watch escapement at the aim point. The brass anchor alternates bites on opposite sides of the wheel.",
+  "element": "time",
+  "accent": "#ffd38a",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.1,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:9\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 2,
+    "castAnim": "cast2",
+    "lightColor": "#ffd38a",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.1
+  }
+}

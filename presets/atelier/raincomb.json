@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/raincomb",
+  "pack": "matrix-atelier",
+  "id": "raincomb",
+  "kind": "ability",
+  "label": "Rain Comb",
+  "hint": "A long comb pulls hanging streams of rain from the back of the mark to the front.",
+  "element": "water",
+  "accent": "#32a6b0",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.1,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": 3.7,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:1\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 3.1,
+    "lifetime": 2.1,
+    "castAnim": "cast2",
+    "lightColor": "#32a6b0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.7
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/adder-fan",
+  "pack": "matrix-atelier",
+  "id": "adder-fan",
+  "kind": "ability",
+  "label": "Adder Fan",
+  "hint": "Five enameled fangs open like a folding fan and rake from left to right.",
+  "element": "poison",
+  "accent": "#d7e978",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.2,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": 3.4,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:4\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.2,
+    "castAnim": "cast2",
+    "lightColor": "#d7e978",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.4
+  }
+}

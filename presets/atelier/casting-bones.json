@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/casting-bones",
+  "pack": "matrix-atelier",
+  "id": "casting-bones",
+  "kind": "ability",
+  "label": "Casting Bones",
+  "hint": "Five engraved divining dice tumble onto a pentagram. The fifth die connects their marks and strikes the center.",
+  "element": "arcane",
+  "accent": "#a5aeff",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.6,
+  "range": 13,
+  "minRange": 0.6,
+  "zoneRadius": 3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:8\"></span>",
+  "settings": {
+    "range": 13,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.6,
+    "castAnim": "cast2",
+    "lightColor": "#a5aeff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/mortarwheel",
+  "pack": "matrix-atelier",
+  "id": "mortarwheel",
+  "kind": "ability",
+  "label": "Quern and Runner",
+  "hint": "A millstone traps the centre. Its runner grinds a growing spiral into the surrounding ground.",
+  "element": "earth",
+  "accent": "#a57a49",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.6,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:2\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.55,
+    "castAnim": "cast2",
+    "lightColor": "#a57a49",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

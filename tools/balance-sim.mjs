@@ -38,7 +38,8 @@ function parseArgs(argv) {
 }
 
 export function loadPack(pack) {
-  const dir = path.join(ROOT, 'presets', pack);
+  const directory = { 'matrix-atelier': 'atelier', 'matrix-expansion': 'expansion' }[pack] ?? pack;
+  const dir = path.join(ROOT, 'presets', directory);
   if (!fs.existsSync(dir)) throw new Error(`no such pack: presets/${pack}`);
   const defs = [];
   const skipped = [];

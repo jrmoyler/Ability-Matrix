@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/lanterncrossing",
+  "pack": "matrix-atelier",
+  "id": "lanterncrossing",
+  "kind": "ability",
+  "label": "Lantern Crossing",
+  "hint": "Three pleated lanterns drift across the mark. Each lights a different patch of floor as it rises.",
+  "element": "light",
+  "accent": "#ffcc56",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.7,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": 3.3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:5\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 3.7,
+    "lifetime": 2.7,
+    "castAnim": "cast2",
+    "lightColor": "#ffcc56",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.3
+  }
+}

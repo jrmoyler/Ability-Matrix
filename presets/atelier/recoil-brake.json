@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/recoil-brake",
+  "pack": "matrix-atelier",
+  "id": "recoil-brake",
+  "kind": "ability",
+  "label": "Recoil Brake",
+  "hint": "Two flywheels drive a floating carriage down its rails. It kicks back at discharge, throwing a widening pressure front.",
+  "element": "force",
+  "accent": "#ffb18a",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.9,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:11\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 2.9,
+    "lifetime": 1.9,
+    "castAnim": "cast3",
+    "lightColor": "#ffb18a",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

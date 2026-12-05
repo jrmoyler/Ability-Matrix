@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/royal-imprimatur",
+  "pack": "matrix-atelier",
+  "id": "royal-imprimatur",
+  "kind": "ability",
+  "label": "Royal Imprimatur",
+  "hint": "A brass seal stamps the ground and leaves its glowing monogram behind.",
+  "element": "arcane",
+  "accent": "#a5aeff",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 2.9,
+  "range": 15,
+  "minRange": 0.6,
+  "zoneRadius": 2.55,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:8\"></span>",
+  "settings": {
+    "range": 15,
+    "minRange": 0.6,
+    "cooldown": 2.9,
+    "lifetime": 1.85,
+    "castAnim": "cast2",
+    "lightColor": "#a5aeff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.55
+  }
+}

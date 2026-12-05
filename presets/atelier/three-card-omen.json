@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/three-card-omen",
+  "pack": "matrix-atelier",
+  "id": "three-card-omen",
+  "kind": "ability",
+  "label": "Three-Card Omen",
+  "hint": "Watch the crowned card as three cards trade places. Its final landing strikes.",
+  "element": "illusion",
+  "accent": "#eda4d3",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.4,
+  "range": 13,
+  "minRange": 0.6,
+  "zoneRadius": 2.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:2;--row:9\"></span>",
+  "settings": {
+    "range": 13,
+    "minRange": 0.6,
+    "cooldown": 3.4,
+    "lifetime": 2.35,
+    "castAnim": "cast2",
+    "lightColor": "#eda4d3",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.6
+  }
+}

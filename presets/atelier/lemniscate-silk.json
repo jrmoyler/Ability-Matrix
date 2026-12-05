@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/lemniscate-silk",
+  "pack": "matrix-atelier",
+  "id": "lemniscate-silk",
+  "kind": "ability",
+  "label": "Figure Eight Silk",
+  "hint": "Lay a figure eight on the ground. A silk streamer whips along both lobes and crosses the center twice.",
+  "element": "motion",
+  "accent": "#ffc6a2",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.2,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:2;--row:10\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.2,
+    "castAnim": "cast2",
+    "lightColor": "#ffc6a2",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

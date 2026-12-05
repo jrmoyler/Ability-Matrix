@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/chimneycoil",
+  "pack": "matrix-atelier",
+  "id": "chimneycoil",
+  "kind": "ability",
+  "label": "Chimney Swift",
+  "hint": "A swift made of coal and flame banks down the lane, then dives beak first.",
+  "element": "fire",
+  "accent": "#d74d20",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:0\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 1.95,
+    "castAnim": "cast3",
+    "lightColor": "#d74d20",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

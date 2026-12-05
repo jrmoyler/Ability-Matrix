@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/heliopausesail",
+  "pack": "matrix-atelier",
+  "id": "heliopausesail",
+  "kind": "ability",
+  "label": "Heliopause Sail",
+  "hint": "A four-sided solar sail tacks left, then right. The luminous prow strikes along its curved course.",
+  "element": "cosmic",
+  "accent": "#ac83ff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.3,
+  "range": 22,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:6\"></span>",
+  "settings": {
+    "range": 22,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.3,
+    "castAnim": "cast3",
+    "lightColor": "#ac83ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

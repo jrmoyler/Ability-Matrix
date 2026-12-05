@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/kilnshutters",
+  "pack": "matrix-atelier",
+  "id": "kilnshutters",
+  "kind": "ability",
+  "label": "Kiln Shutters",
+  "hint": "Three furnace shutters swing open and blast a widening fan across the floor.",
+  "element": "fire",
+  "accent": "#d74d20",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.3,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:0\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.25,
+    "castAnim": "cast2",
+    "lightColor": "#d74d20",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

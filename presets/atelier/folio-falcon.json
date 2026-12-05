@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/folio-falcon",
+  "pack": "matrix-atelier",
+  "id": "folio-falcon",
+  "kind": "ability",
+  "label": "Folio Falcon",
+  "hint": "A gilded book beats its covers like wings, then dives at the end of the line.",
+  "element": "arcane",
+  "accent": "#a5aeff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.9,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:8\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 2.9,
+    "lifetime": 1.85,
+    "castAnim": "cast3",
+    "lightColor": "#a5aeff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/thunderstylus",
+  "pack": "matrix-atelier",
+  "id": "thunderstylus",
+  "kind": "ability",
+  "label": "Thunder Stylus",
+  "hint": "A charged needle plays a grooved disc. The pickup tracks inward and discharges through the spindle.",
+  "element": "storm",
+  "accent": "#746ed6",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.5,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 3.3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:1\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.45,
+    "castAnim": "cast2",
+    "lightColor": "#746ed6",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.3
+  }
+}
