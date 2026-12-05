@@ -610,7 +610,7 @@ export class App {
   _cast(origin, direction, distance) {
     const element = this.element;
     this.abilities.cast(origin, direction, distance, element);
-    this.cooldowns.set(this.uidOf(element), Math.max(0, settings[element].cooldown));
+    this.cooldowns.set(this.uidOf(element), Math.max(0, settings[element].cooldown) * (this.framework?.cooldownScale() ?? 1));
     this._throwBody(this.aim.facing, settings[element].castAnim);
   }
 
@@ -619,7 +619,7 @@ export class App {
     if (!id) return;
     runtime.cast(id, origin, direction, distance);
     const block = runtime.settings[id] ?? {};
-    this.cooldowns.set(`${runtime.pack}/${id}`, Math.max(0, block.cooldown ?? 0));
+    this.cooldowns.set(`${runtime.pack}/${id}`, Math.max(0, block.cooldown ?? 0) * (this.framework?.cooldownScale() ?? 1));
     this._throwBody(runtime.aim.facing, block.castAnim);
   }
 
@@ -922,6 +922,8 @@ export class App {
     this.duelPanel?.update(raw);
     // Every hit is in by now: the combat state steps and issues its reactions.
     this.combat?.update(dt);
+    // The Ability Framework (framework/SandboxFramework.js): composed casts, passives.
+    this.framework?.update(dt);
     this.particles.flush();
     this.decals.update(dt);
     this.bursts.update(dt);
@@ -994,6 +996,7 @@ export class App {
     this.duel?.dispose();
     this.expansionDev?.dispose();
     this.expansionLive?.dispose();
+    this.framework?.dispose();
     this.combat?.dispose();
     this.input.dispose();
     this.aim.dispose();

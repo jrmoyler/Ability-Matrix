@@ -134,6 +134,8 @@ export class DuelBrain {
    * @param {() => number} [options.random]
    */
   constructor({ difficulty = DIFFICULTIES.adept, loadout = [], random = Math.random } = {}) {
+    /** 'classic' here; FrameworkDuelBrain says 'framework'. */
+    this.kind = 'classic';
     this.difficulty = difficulty;
     this.loadout = loadout;
     this.random = random;
@@ -150,6 +152,17 @@ export class DuelBrain {
     this.aim = null;
     this.dodgeCooldown = 0;
     this.seen = new Set();
+    /** Multiplies each cast's cooldown (a passive's `cooldown.scale`, see SandboxFramework). */
+    this.cooldownScale = 1;
+  }
+
+  /**
+   * What to cast now, or null. The classic brain: least recently used cast
+   * that is ready and in reach (`chooseCast`). `FrameworkDuelBrain` overrides
+   * this with the framework's AbilityAI; movement, telegraph and aim stay here.
+   */
+  pick(distance, sense) {
+    return chooseCast(this.loadout, { distance, ready: (id) => this.ready(id), lastUsed: this.lastUsed, random: this.random });
   }
 
   _interval() {
@@ -207,7 +220,7 @@ export class DuelBrain {
       if (this.timer <= 0) {
         const entry = this.current;
         const aim = aimAt(self, target, sense.targetVelocity, d, { random: this.random, minRange: entry.minRange ?? 0, range: entry.range ?? 18 });
-        this.cooldowns.set(entry.id, Math.max(entry.cooldown ?? 0, 0.5));
+        this.cooldowns.set(entry.id, Math.max((entry.cooldown ?? 0) * (this.cooldownScale > 0 ? this.cooldownScale : 1), 0.5));
         this.lastUsed.set(entry.id, this.clock);
         out.release = { entry, aim };
         this.state = 'recover';
@@ -226,7 +239,7 @@ export class DuelBrain {
     out.move = steer(self, target, this.strafeSign, d.speed);
     this.wait -= dt;
     if (this.state === 'strafe' && this.wait <= 0) {
-      const entry = chooseCast(this.loadout, { distance, ready: (id) => this.ready(id), lastUsed: this.lastUsed, random: this.random });
+      const entry = this.pick(distance, sense);
       if (entry) {
         this.state = 'windup';
         this.current = entry;

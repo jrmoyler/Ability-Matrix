@@ -2,6 +2,8 @@ import { App } from './core/App.js';
 import { installMatrixBridge } from './bridge/MatrixBridge.js';
 import { LoadingScreen } from './ui/HUD.js';
 import { PackAdapter } from './combat/ucsm/PackAdapter.js';
+import { SandboxFramework } from './framework/SandboxFramework.js';
+import { installFrameworkBridge } from './bridge/FrameworkBridge.js';
 import { hasLiveExpansion } from './abilities/expansion-2026/status.js';
 import { Editor } from './ui/Editor.js';
 import { buildMechanicLookEditors } from './combat/ucsm/mechanics/ConvergenceCounterStanceEditor.js';
@@ -25,7 +27,10 @@ async function boot() {
     window.app = app;
     // Every cast, from every pack, reports into one combat state (combat/ucsm).
     app.combat = new PackAdapter(app);
-    app.combat.buildEditor(app.editor.gui);
+    const combatFolder = app.combat.buildEditor(app.editor.gui);
+    // The Ability Framework, live: composed casts, passives, the duel's AI brain.
+    app.framework = new SandboxFramework({ app });
+    app.framework.buildEditor(combatFolder);
     // Look folders for the five mechanic families' presentation.
     buildMechanicLookEditors(app.editor.gui, Editor);
     buildWeaveEditor(app.editor.gui, WEAVE_LOOK, Editor);
@@ -49,9 +54,17 @@ async function boot() {
     app.duel = new Duel(app);
     app.duelPanel = new DuelPanel(app, app.duel);
     installDuelBridge(app, app.duel);
+    app.framework.attachDuel(app.duel);
+    installFrameworkBridge(app, app.framework);
     // Compile and load everything in idle time so the first Cast never waits.
     window.matrix.warmup = () => ({ ...app.warmup });
     app.warmEverything();
+    // The framework kit compiles every live castable in idle time, after the
+    // balance data (if the compiler takes it) is in.
+    // presets/balance.json sits two levels up only in the staged site (site/packs/sandbox/);
+    // the bare dev server has no presets folder, so the kit builds on compiler defaults there.
+    const staged = /\/packs\/sandbox\//.test(location.pathname);
+    setTimeout(() => (staged ? app.framework.loadBalance() : Promise.resolve()).finally(() => app.framework.buildKit()), 1500);
   } catch (error) {
     console.error('[boot] failed to start', error);
     new LoadingScreen().fail(

@@ -87,8 +87,12 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     };
   }
 
-  /** Where a "sensible" aim lands: up-screen of the caster, 70% into its reach. */
-  function aimPoint(config, aim, fraction = 0.7) {
+  /**
+   * Where a "sensible" aim lands: up-screen of the caster, 70% into its reach.
+   * `distance` (metres, clamped to the reach) pins it instead, so two casts
+   * can be put on the same spot (matrix.framework.castFused).
+   */
+  function aimPoint(config, aim, fraction = 0.7, distance = undefined) {
     const origin = aim.origin;
     raycaster.setFromCamera(ndc.set(0, 0.25), app.camera);
     if (raycaster.ray.intersectPlane(GROUND, hit)) flat.copy(hit).sub(origin);
@@ -98,7 +102,8 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     flat.normalize();
     const min = config.minRange ?? 0.5;
     const max = config.range ?? min + 6;
-    target.copy(origin).addScaledVector(flat, min + (max - min) * fraction);
+    const reach = Number.isFinite(distance) ? Math.min(Math.max(distance, min), max) : min + (max - min) * fraction;
+    target.copy(origin).addScaledVector(flat, reach);
     target.y = 0;
     return target.clone().project(app.camera);
   }
@@ -146,9 +151,9 @@ export function installMatrixBridge(app, packId = 'sandbox') {
    * for the next frames to do it. Returns false when an aim needs real frames
    * (a drawn or snapped aim), and the caller falls back to stepping it.
    */
-  function fireNow(aim, config, fraction) {
+  function fireNow(aim, config, fraction, distance) {
     aim.setOrigin?.(app.character.position);
-    const point = aimPoint(config, aim, fraction);
+    const point = aimPoint(config, aim, fraction, distance);
     aim.point(new Vector2(point.x, point.y));
     aim.update?.(0);
     return aim.confirm();
@@ -176,7 +181,7 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     const config = (runtime ? runtime.settings : settings)[slot.id] ?? {};
     if (!app.activeAim.isArmed && !(await app.arm(uid))) return false;
     const aim = app.activeAim;
-    if (fireNow(aim, config, options.fraction ?? 0.7)) {
+    if (fireNow(aim, config, options.fraction ?? 0.7, options.distance)) {
       castCount += 1;
       post({ matrix: 'cast', uid, fired: true, count: castCount });
       return true;
@@ -184,7 +189,7 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     if (!aim.isArmed && !(await app.arm(uid))) return false;
     await frame();
     if (!current()) return false;
-    const point = aimPoint(config, aim, options.fraction ?? 0.7);
+    const point = aimPoint(config, aim, options.fraction ?? 0.7, options.distance);
     aim.point(new Vector2(point.x, point.y));
     await frame();
     await frame();
