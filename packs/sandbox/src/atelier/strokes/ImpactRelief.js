@@ -10,6 +10,9 @@ export class ImpactRelief {
   constructor(group,spell) {
     const [crust,face,tip]=finishes[spell.element];
     const geometry=reliefGeometry(spell.element);
+    // These moving foreground subjects repeatedly cross their own contact trail.
+    // Leave space around the maple wings, husks and lamprey head.
+    this.footprintScale=({'samara-return':.65,'lantern-husks':.73,'marrow-lamprey':.74})[spell.id] ?? 1;
     this.birth=new InstancedBufferAttribute(new Float32Array(capacity),1);
     geometry.setAttribute('birth',this.birth);
     this.mesh=new InstancedMesh(geometry,new ShaderMaterial({
@@ -69,7 +72,7 @@ export class ImpactRelief {
     // leave the youngest relief intact until the oldest has had time to rise.
     if(age-site.born<.38)return;
     Object.assign(site,{x,z,r,born:age});
-    const size=Math.max(.43,Math.min(2.15,r*.91));
+    const size=Math.max(.43,Math.min(2.15,r*.91*this.footprintScale));
     this.matrix.makeRotationY(index*2.39996).multiplyScalar(size);
     this.matrix.elements[15]=1;
     this.matrix.setPosition(x,.045,z);

@@ -111,3 +111,35 @@ test('all Atelier strokes have distinct paths, finite meshes and reusable contac
     group.traverse(node => { node.geometry?.dispose(); node.material?.dispose(); });
   }
 });
+
+test('sustained strikes reuse terrain, distinct hit sites leave separate relief, and pooling clears it', async () => {
+  const { Group, Matrix4 } = await import('three');
+  const { ImpactRelief } = await import('../packs/sandbox/src/atelier/strokes/ImpactRelief.js');
+  const relief = new ImpactRelief(new Group(), spells.find(s => s.id === 'rochelimit'));
+  try {
+    relief.strike(.1, -2, 3, 1);
+    relief.strike(.11, -2.1, 3, 1);
+    relief.strike(.11, 2, 3, 1);
+    relief.update(.25, .4);
+    assert.equal(relief.mesh.count, 2);
+    assert.equal(relief.mesh.visible, true);
+    const transform = new Matrix4();
+    for (const [index, x] of [-2, 2].entries()) {
+      relief.mesh.getMatrixAt(index, transform);
+      const position = new Vector3().setFromMatrixPosition(transform);
+      assert.equal(position.x, x);
+      assert.equal(position.z, 3);
+    }
+    for (let i=0; i<30; i++) relief.strike(.12+i*.001, 5+i, 3, .3);
+    assert.equal(relief.mesh.count, 6);
+    relief.update(2, .95);
+    assert.equal(relief.mesh.visible, false);
+    relief.reset();
+    assert.equal(relief.mesh.count, 0);
+    relief.strike(.01, -2, 3, 1);
+    assert.equal(relief.mesh.count, 1);
+  } finally {
+    relief.mesh.geometry.dispose();
+    relief.mesh.material.dispose();
+  }
+});
