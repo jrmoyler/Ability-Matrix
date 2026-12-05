@@ -185,6 +185,36 @@ Every cast in the sandbox, from every pack, reports into one combat state, `comb
 
 `tests/ucsm.test.mjs` pins the pair coverage, determinism, order sensitivity, exactly-once commits, the budgets, expiry, team policy and the registry; `tests/line-trail.test.mjs` pins the trail.
 
+## Ability Framework
+
+A data-driven layer under `packs/sandbox/src/framework/` (plain ES modules, no three.js, runs in node) for using the matrix's abilities in other games. Casters can be humanoids, cards, vehicles, buildings, creatures, civilizations or environmental objects. Everything is deterministic per seed. `import * as F from './packs/sandbox/src/framework/index.js'` gets all of it.
+
+| Module | What it does | Reference |
+|---|---|---|
+| `schema.js` | The shared contract: `AbilityDef`, `CompiledAbility`, caster kinds, cast modes, enums | — |
+| `graph.js`, `graph-editor.js` | **Ability Graph**: node-based authoring that converts to a def and back exactly, with undo/redo and an SVG view | [ability-graph](docs/framework/ability-graph.md) |
+| `fusion.js` | **Fusion Engine**: combines two abilities through the UCSM reaction tiers, under a power budget | [fusion-and-composition](docs/framework/fusion-and-composition.md) |
+| `composition.js` | **Composition layer**: two live casts in a time and distance window become a new reaction | same |
+| `modifiers.js` | **Modifier System**: 26 modifiers for range, duration, behavior, targeting, potency, economy, element and caster | [modifiers-and-compiler](docs/framework/modifiers-and-compiler.md) |
+| `compiler.js` | **Ability Compiler**: deep-frozen, hashed, cached runtime definitions with a turn view and power estimates; `fromPreset` compiles every preset | same |
+| `passives.js` | **Passive Engine**: conditional and persistent powers: 11 triggers, stacks, auras, thresholds, turn hooks, 20 library passives | [passive-engine](docs/framework/passive-engine.md) |
+| `ai.js` | **Ability AI**: utility-scored NPC ability selection, six profiles, three difficulties, reaction combos, turn planning | [ability-ai](docs/framework/ability-ai.md) |
+| `casting.js` | **Universal Casting API**: one session for real-time, turn-based and vehicle casting, feeding passives, composition and the combat manager | [casting-api](docs/framework/casting-api.md) |
+| `api.js` | **External API**: `createAbilityKit` loads defs, presets and graphs into a portable, hash-checked kit | [external-api](docs/framework/external-api.md) |
+| `net.js` | **Multiplayer-safe UCSM serialization**: canonical binary/JSON wire format, CRC frames, event log, lockstep with desync detection | [net-serialization](docs/framework/net-serialization.md) |
+| `simulator.js` | **Balance Simulator**: duels, round robins, per-ability outlier flags, interaction matrix, tuning suggestions; `node tools/balance-sim.mjs` | [balance-simulator](docs/framework/balance-simulator.md) |
+
+```js
+import { createAbilityKit } from './packs/sandbox/src/framework/index.js';
+const kit = createAbilityKit({ abilities: [
+  { id: 'soak', element: 'water', delivery: 'zone', targeting: 'point', radius: 3, effects: [{ op: 'damage', amount: 4 }] },
+  { id: 'bolt', element: 'storm', targeting: 'unit', effects: [{ op: 'damage', amount: 8 }] }
+] });
+const session = kit.session({ mode: 'turn', seed: 7 });
+```
+
+The sandbox's touch controls also gained drag-to-aim casting and a quick-slot bar on phones ([touch-casting](docs/touch-casting.md)).
+
 ## Using an ability as a preset
 
 Each preset is the ability's complete settings block:
