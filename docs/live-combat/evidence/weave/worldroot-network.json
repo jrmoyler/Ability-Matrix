@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 4643,
+        "tick": 1865,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,21 +63,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 4733,
+        "tick": 1961,
         "energy": 99.3333333333333,
         "cooldowns": {
-          "weave": 5327
+          "weave": 2555
         },
-        "recoveryUntil": 4724,
+        "recoveryUntil": 1952,
         "bodies": [
           {
             "id": "caster",
             "health": 0.87,
             "shield": 0,
             "at": [
-              2.513,
+              1.912,
               0,
-              -2.34
+              -2.679
             ]
           },
           {
@@ -85,9 +85,9 @@
             "health": 0.39999999999999997,
             "shield": 0,
             "at": [
-              1.713,
+              1.112,
               0,
-              -2.34
+              -2.679
             ]
           },
           {
@@ -95,9 +95,9 @@
             "health": 0.7,
             "shield": 0,
             "at": [
-              1.713,
+              1.112,
               0,
-              -3.59
+              -3.929
             ]
           },
           {
@@ -112,9 +112,9 @@
           }
         ],
         "anchors": [
-          "mc:4651:49",
-          "mc:4674:50",
-          "mc:4697:51"
+          "mc:1879:19",
+          "mc:1902:20",
+          "mc:1925:21"
         ],
         "regions": [],
         "terrain": [],
@@ -149,7 +149,7 @@
         }
       ],
       "before": {
-        "tick": 4918,
+        "tick": 2146,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -203,12 +203,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 5023,
+        "tick": 2251,
         "energy": 96.93333333333324,
         "cooldowns": {
-          "weave": 5615
+          "weave": 2843
         },
-        "recoveryUntil": 5012,
+        "recoveryUntil": 2240,
         "bodies": [
           {
             "id": "caster",
@@ -252,9 +252,9 @@
           }
         ],
         "anchors": [
-          "mc:4921:52",
-          "mc:4953:53",
-          "mc:4985:54"
+          "mc:2149:22",
+          "mc:2181:23",
+          "mc:2213:24"
         ],
         "regions": [],
         "terrain": [],
@@ -266,21 +266,21 @@
   },
   "cast": {
     "trigger": {
-      "tick": 4688,
-      "description": "2 placed anchors form 1 live links; first link mc:4651:49:mc:4674:50"
+      "tick": 1916,
+      "description": "2 placed anchors form 1 live links; first link mc:1879:19:mc:1902:20"
     },
     "payoff": {
-      "tick": 4730,
+      "tick": 1958,
       "description": "Injured caster recovered 0.75 → 0.87 on the connected root."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 4967,
-      "description": "2 placed anchors form 1 live links; first link mc:4921:52:mc:4953:53"
+      "tick": 2195,
+      "description": "2 placed anchors form 1 live links; first link mc:2149:22:mc:2181:23"
     },
     "payoff": {
-      "tick": 5009,
+      "tick": 2237,
       "description": "Injured caster recovered 0.75 → 0.87 on the connected root."
     }
   }

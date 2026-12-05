@@ -1,23 +1,290 @@
 {
   "uid": "mechanics/convergence/universal-spellforge",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/universal-spellforge"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 199,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 277,
+        "energy": 96.59999999999994,
+        "cooldowns": {
+          "convergence": 420
+        },
+        "recoveryUntil": 246,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:210:1:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/universal-spellforge"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-glass-labyrinth"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/universal-spellforge"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 462,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 551,
+        "energy": 75.59999999999992,
+        "cooldowns": {
+          "worldshape": 889,
+          "convergence": 719
+        },
+        "recoveryUntil": 545,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 8.56,
+            "shield": 0,
+            "at": [
+              0.918,
+              0,
+              -3.133
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 8.56,
+            "shield": 0,
+            "at": [
+              1.775,
+              0,
+              -5.324
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 8.56,
+            "shield": 0,
+            "at": [
+              1.775,
+              0,
+              -5.324
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:509:3:terrain-impact",
+          "rg:mc:509:3:response:0:terrain-impact"
+        ],
+        "terrain": [
+          "mc:469:2"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 12849,
-      "description": "crystal ingredient rg:autocast:mechanics/convergence/universal-spellforge:18 from sandbox/imprint in charge radius"
+      "tick": 220,
+      "description": "crystal ingredient rg:autocast:mechanics/convergence/universal-spellforge:1 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 12876,
-      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:autocast:mechanics/convergence/universal-spellforge:18"
+      "tick": 247,
+      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:autocast:mechanics/convergence/universal-spellforge:1"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 13144,
-      "description": "crystal ingredient rg:mc:13096:48:terrain-impact from mechanics/worldshape/the-glass-labyrinth in charge radius"
+      "tick": 519,
+      "description": "crystal ingredient rg:mc:469:2:terrain-impact from mechanics/worldshape/the-glass-labyrinth in charge radius"
     },
     "payoff": {
-      "tick": 13171,
-      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:mc:13096:48:terrain-impact"
+      "tick": 546,
+      "description": "Arcane Amplification · crystal signature compiled into a damaging blade · owner caster; consumed rg:mc:469:2:terrain-impact"
     }
   }
 }

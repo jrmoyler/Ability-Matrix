@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 197,
+        "tick": 204,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 263,
+        "tick": 270,
         "energy": 90.19999999999995,
         "cooldowns": {
-          "worldshape": 625
+          "worldshape": 632
         },
-        "recoveryUntil": 241,
+        "recoveryUntil": 248,
         "bodies": [
           {
             "id": "caster",
@@ -97,7 +97,7 @@
             "at": [
               0,
               0,
-              -9.2
+              -7.5
             ]
           },
           {
@@ -113,10 +113,10 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:205:1:terrain-impact"
+          "rg:mc:212:1:terrain-impact"
         ],
         "terrain": [
-          "mc:205:1"
+          "mc:212:1"
         ],
         "forms": [],
         "counterWindows": [],
@@ -137,7 +137,7 @@
         }
       ],
       "before": {
-        "tick": 448,
+        "tick": 455,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -191,12 +191,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 505,
+        "tick": 512,
         "energy": 89.13333333333328,
         "cooldowns": {
-          "worldshape": 871
+          "worldshape": 878
         },
-        "recoveryUntil": 487,
+        "recoveryUntil": 494,
         "bodies": [
           {
             "id": "caster",
@@ -225,7 +225,7 @@
             "at": [
               0,
               0,
-              -9.2
+              -7.5
             ]
           },
           {
@@ -241,10 +241,10 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:451:2:terrain-impact"
+          "rg:mc:458:2:terrain-impact"
         ],
         "terrain": [
-          "mc:451:2"
+          "mc:458:2"
         ],
         "forms": [],
         "counterWindows": [],
@@ -254,22 +254,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 218,
+      "tick": 225,
       "description": "The Scorched Kingdom legal build site at 2.519, 0, -1.911; 78.2 energy remaining"
     },
     "payoff": {
-      "tick": 259,
-      "description": "The Scorched Kingdom dummy:0 vitality 1 → 0.78 · field persists through tick 496"
+      "tick": 266,
+      "description": "The Scorched Kingdom dummy:0 vitality 1 → 0.78 · field persists through tick 503"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 464,
+      "tick": 471,
       "description": "The Scorched Kingdom legal build site at 1, 0, -3; 78.2 energy remaining"
     },
     "payoff": {
-      "tick": 505,
-      "description": "The Scorched Kingdom dummy:0 vitality 1 → 0.78 · field persists through tick 742"
+      "tick": 512,
+      "description": "The Scorched Kingdom dummy:0 vitality 1 → 0.78 · field persists through tick 749"
     }
   }
 }

@@ -184,12 +184,14 @@ export async function exercise(d,uid,mode){
     const e=item && m.recentEvents.find(e=>e.castId===item.data.id && e.type==='hit');
     return e && {tick:m.tick,id:e.castId,source:e.targetIds[0]};
   },uid));
-  if(slug==='briar-retribution'){
+  const idleDrill=slug==='briar-retribution'||(slug==='adaptive-countermeasure'&&mode==='cast');
+  if(idleDrill){
     await drill(d,true);
   }else{
     // Let the original free-practice recipe finish; selecting the next move
     // sooner would cancel it and make an apparent return a failed Cast.
     if(mode==='cast')await wait(()=>d.page.evaluate(id=>replies.some(r=>r.uid===id&&r.matrix==='cast'&&r.fired),uid));
+    await wait(()=>d.frame.evaluate(()=>app.combat.manager.tick>=app.combat.mechanics.systems.actor('caster').recoveryUntil));
     await d.select('mechanics/stance/aegis-exemplar');
     if(slug==='flashpoint-riposte'){
       await d.clickArm(); await d.advance(2); await d.aim(.55,-2.5);
@@ -197,27 +199,27 @@ export async function exercise(d,uid,mode){
       await d.clickArm();
     }else await d.clickCast();
   }
-  const measured=await wait(()=>d.frame.evaluate(([slug,ret])=>{
+  const measured=await wait(()=>d.frame.evaluate(([slug,ret,idleDrill])=>{
     const s=app.combat.mechanics.systems,m=s.m;
     const follow=m.recentEvents.find(e=>{
       if(e.tick<ret.tick || e.type!=='hit')return false;
       if(slug==='flashpoint-riposte')
         return e.abilityUid==='mechanics/stance/aegis-exemplar' && e.targetIds.includes(ret.source) && e.castId?.endsWith(':finish');
       if(slug==='adaptive-countermeasure')
-        return e.abilityUid==='sandbox/strike' && e.element==='fire' && e.targetIds.includes('caster');
+        return e.abilityUid===(idleDrill?'practice/telegraphed-strike':'sandbox/strike') && e.element==='fire' && e.targetIds.includes('caster');
       return e.abilityUid==='practice/telegraphed-strike' && e.ownerId===ret.source && e.targetIds.includes('caster');
     });
     if(!follow)return;
     const target=slug==='flashpoint-riposte'?ret.source:'caster';
     const actual=follow.damageByTarget?.[target];
-    const multiplier=slug==='briar-retribution'?.5:slug==='flashpoint-riposte'?1.35:.25*(1-s.preset({family:'stance'}).reduction);
+    const multiplier=slug==='briar-retribution'?.5:slug==='flashpoint-riposte'?1.35:.25*(idleDrill?1:1-s.preset({family:'stance'}).reduction);
     if(!(actual>0 && Math.abs(follow.damage*multiplier-actual)<1e-5))return;
     const remaining=slug==='adaptive-countermeasure'?s.counter.adaptations.has('caster'):
       m.entities.get(ret.source).statuses.some(st=>st.counterMark);
     if(remaining)return;
     return {target,event:follow.eventId,followUp:follow.abilityUid,raw:follow.damage,actual,multiplier,singleUseResourceConsumed:true};
-  },[slug,ret]));
-  if(slug==='briar-retribution')await drill(d,false);
+  },[slug,ret,idleDrill]));
+  if(idleDrill)await drill(d,false);
   const {mkdir,writeFile}=await import('node:fs/promises');
   const {join}=await import('node:path');
   const directory=join(d.out,'follow-ups');

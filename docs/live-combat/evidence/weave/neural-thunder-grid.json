@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 1319,
+        "tick": 1332,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1391,
+        "tick": 1404,
         "energy": 96.13333333333331,
         "cooldowns": {
-          "weave": 1997
+          "weave": 2010
         },
-        "recoveryUntil": 1394,
+        "recoveryUntil": 1407,
         "bodies": [
           {
             "id": "caster",
@@ -85,7 +85,7 @@
             "health": 0.35,
             "shield": 0,
             "at": [
-              1.596,
+              1.597,
               0,
               -2.421
             ]
@@ -95,7 +95,7 @@
             "health": 0.6,
             "shield": 0,
             "at": [
-              1.596,
+              1.597,
               0,
               -3.671
             ]
@@ -112,14 +112,12 @@
           }
         ],
         "anchors": [
-          "mc:1321:13",
-          "mc:1344:14",
-          "mc:1367:15"
+          "mc:1334:13",
+          "mc:1357:14",
+          "mc:1380:15"
         ],
         "regions": [
-          "rg:mc:1321:13:mc:1344:14:1380:terrain-impact",
-          "rg:mc:1321:13:mc:1367:15:1380:terrain-impact",
-          "rg:mc:1344:14:mc:1367:15:1380:terrain-impact"
+          "rg:mc:1334:13:mc:1357:14:1380:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -153,7 +151,7 @@
         }
       ],
       "before": {
-        "tick": 1576,
+        "tick": 1589,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -207,12 +205,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1681,
+        "tick": 1694,
         "energy": 96.93333333333324,
         "cooldowns": {
-          "weave": 2273
+          "weave": 2286
         },
-        "recoveryUntil": 1670,
+        "recoveryUntil": 1683,
         "bodies": [
           {
             "id": "caster",
@@ -256,14 +254,14 @@
           }
         ],
         "anchors": [
-          "mc:1579:16",
-          "mc:1611:17",
-          "mc:1643:18"
+          "mc:1592:17",
+          "mc:1624:18",
+          "mc:1656:19"
         ],
         "regions": [
-          "rg:mc:1579:16:mc:1611:17:1680:terrain-impact",
-          "rg:mc:1579:16:mc:1643:18:1680:terrain-impact",
-          "rg:mc:1611:17:mc:1643:18:1680:terrain-impact"
+          "rg:mc:1592:17:mc:1624:18:1680:terrain-impact",
+          "rg:mc:1592:17:mc:1656:19:1680:terrain-impact",
+          "rg:mc:1624:18:mc:1656:19:1680:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -274,22 +272,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 1358,
-      "description": "2 placed anchors form 1 live links; first link mc:1321:13:mc:1344:14"
+      "tick": 1371,
+      "description": "2 placed anchors form 1 live links; first link mc:1334:13:mc:1357:14"
     },
     "payoff": {
-      "tick": 1382,
-      "description": "mc:1321:13:mc:1344:14:1381:chain hit dummy:1: vitality 1 → 0.6; exposure charged; 3 links remain."
+      "tick": 1395,
+      "description": "mc:1334:13:mc:1357:14:1394:chain hit dummy:1: vitality 1 → 0.6 with interrupted windup mc:1394:16; exposure charged; 3 links remain."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1625,
-      "description": "2 placed anchors form 1 live links; first link mc:1579:16:mc:1611:17"
+      "tick": 1638,
+      "description": "2 placed anchors form 1 live links; first link mc:1592:17:mc:1624:18"
     },
     "payoff": {
-      "tick": 1658,
-      "description": "mc:1579:16:mc:1611:17:1657:chain hit dummy:1: vitality 1 → 0.6; exposure charged; 3 links remain."
+      "tick": 1671,
+      "description": "mc:1592:17:mc:1624:18:1670:chain hit dummy:1: vitality 1 → 0.6 with interrupted windup mc:1670:20; exposure charged; 3 links remain."
     }
   }
 }

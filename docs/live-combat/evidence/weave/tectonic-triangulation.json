@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 2419,
+        "tick": 771,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,21 +63,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 2503,
-        "energy": 96.13333333333331,
+        "tick": 1152,
+        "energy": 100,
         "cooldowns": {
-          "weave": 3109
+          "weave": 1449
         },
-        "recoveryUntil": 2506,
+        "recoveryUntil": 846,
         "bodies": [
           {
             "id": "caster",
             "health": 1,
             "shield": 0,
             "at": [
+              1.962,
               0,
-              0,
-              0
+              -3.111
             ]
           },
           {
@@ -85,19 +85,19 @@
             "health": 0.35,
             "shield": 0,
             "at": [
-              1.595,
+              5.962,
               0,
-              -2.422
+              -3.111
             ]
           },
           {
             "id": "dummy:1",
-            "health": 0.55,
+            "health": 1,
             "shield": 0,
             "at": [
-              1.595,
+              -2.038,
               0,
-              -3.672
+              -3.111
             ]
           },
           {
@@ -105,19 +105,20 @@
             "health": 1,
             "shield": 0,
             "at": [
-              -3.7,
+              1.962,
               0,
-              -4.2
+              -7.111
             ]
           }
         ],
         "anchors": [
-          "mc:2433:25",
-          "mc:2456:26",
-          "mc:2479:27"
+          "mc:796:8",
+          "mc:819:9"
         ],
         "regions": [
-          "rg:mc:2433:25:mc:2456:26:2484:terrain-impact"
+          "rg:mc:773:7:mc:796:8:1116:terrain-impact",
+          "rg:mc:773:7:mc:819:9:1116:terrain-impact",
+          "rg:mc:796:8:mc:819:9:1116:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -151,7 +152,7 @@
         }
       ],
       "before": {
-        "tick": 2688,
+        "tick": 1337,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -205,21 +206,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 2793,
-        "energy": 96.93333333333324,
+        "tick": 1719,
+        "energy": 100,
         "cooldowns": {
-          "weave": 3385
+          "weave": 2034
         },
-        "recoveryUntil": 2782,
+        "recoveryUntil": 1431,
         "bodies": [
           {
             "id": "caster",
             "health": 1,
             "shield": 0,
             "at": [
+              -0.033,
               0,
-              0,
-              0
+              -3.667
             ]
           },
           {
@@ -227,19 +228,19 @@
             "health": 0.35,
             "shield": 0,
             "at": [
-              -0.05,
+              3.967,
               0,
-              -2.9
+              -3.667
             ]
           },
           {
             "id": "dummy:1",
-            "health": 0.55,
+            "health": 0.35,
             "shield": 0,
             "at": [
-              -0.05,
+              -4.033,
               0,
-              -4.15
+              -3.667
             ]
           },
           {
@@ -247,21 +248,20 @@
             "health": 1,
             "shield": 0,
             "at": [
-              -3.7,
+              -0.033,
               0,
-              -4.2
+              -7.667
             ]
           }
         ],
         "anchors": [
-          "mc:2691:28",
-          "mc:2723:29",
-          "mc:2755:30"
+          "mc:1372:11",
+          "mc:1404:12"
         ],
         "regions": [
-          "rg:mc:2691:28:mc:2723:29:2772:terrain-impact",
-          "rg:mc:2691:28:mc:2755:30:2772:terrain-impact",
-          "rg:mc:2723:29:mc:2755:30:2772:terrain-impact"
+          "rg:mc:1340:10:mc:1372:11:1692:terrain-impact",
+          "rg:mc:1340:10:mc:1404:12:1692:terrain-impact",
+          "rg:mc:1372:11:mc:1404:12:1692:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -272,22 +272,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 2470,
-      "description": "2 placed anchors form 1 live links; first link mc:2433:25:mc:2456:26"
+      "tick": 810,
+      "description": "2 placed anchors form 1 live links; first link mc:773:7:mc:796:8"
     },
     "payoff": {
-      "tick": 2494,
-      "description": "mc:2433:25:mc:2456:26:2493:quake hit dummy:1: vitality 1 → 0.55; exposure rooted; 3 links remain."
+      "tick": 844,
+      "description": "Closed triangle lifts the caster and walkable ground to 0.65 m at 1.962, 0, -3.111. Outside remains 0 m."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 2737,
-      "description": "2 placed anchors form 1 live links; first link mc:2691:28:mc:2723:29"
+      "tick": 1386,
+      "description": "2 placed anchors form 1 live links; first link mc:1340:10:mc:1372:11"
     },
     "payoff": {
-      "tick": 2770,
-      "description": "mc:2691:28:mc:2723:29:2769:quake hit dummy:1: vitality 1 → 0.55; exposure rooted; 3 links remain."
+      "tick": 1429,
+      "description": "Closed triangle lifts the caster and walkable ground to 0.65 m at -0.033, 0, -3.667. Outside remains 0 m."
     }
   }
 }

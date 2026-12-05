@@ -1,0 +1,267 @@
+{
+  "uid": "mechanics/counter/trajectory-reversal",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/trajectory-reversal"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 279,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 242
+        },
+        "recoveryUntil": 220,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.16000000000000003,
+            "shield": 0,
+            "at": [
+              2.161,
+              0,
+              -2.145
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/trajectory-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "before": {
+        "tick": 464,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 519,
+        "energy": 93.33333333333331,
+        "cooldowns": {
+          "counter": 543
+        },
+        "recoveryUntil": 521,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.16000000000000003,
+            "shield": 0,
+            "at": [
+              2.161,
+              0,
+              -2.145
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 201,
+      "description": "Trajectory Reversal guard opened; caster health 1; perfect window ends at tick 204"
+    },
+    "payoff": {
+      "tick": 206,
+      "description": "dummy:0 vitality 1 → 0.16; dummy:0 received 0.84 motion damage; rush diverted 1.65 m sideways."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 502,
+      "description": "Trajectory Reversal guard opened; caster health 1; perfect window ends at tick 505"
+    },
+    "payoff": {
+      "tick": 508,
+      "description": "dummy:0 vitality 1 → 0.16; dummy:0 received 0.84 motion damage; rush diverted 1.65 m sideways."
+    }
+  }
+}

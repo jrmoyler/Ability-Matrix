@@ -56,7 +56,8 @@
           "consumed": []
         }
       ],
-      "reactionLog": []
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 85 · Health 100%"
     },
     {
       "phase": "charged",
@@ -181,7 +182,8 @@
             }
           ]
         }
-      ]
+      ],
+      "visibleStatus": "Sovereignty 72 · Health 100%"
     },
     {
       "phase": "repeat-denied",
@@ -312,7 +314,8 @@
             }
           ]
         }
-      ]
+      ],
+      "visibleStatus": "Sovereignty 75 · Health 100% · recovering"
     }
   ]
 }

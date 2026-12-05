@@ -1,0 +1,295 @@
+{
+  "uid": "mechanics/convergence/cybernetic-integration",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/cybernetic-integration"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1733,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1799,
+        "energy": 91.79999999999995,
+        "cooldowns": {
+          "convergence": 1960
+        },
+        "recoveryUntil": 1781,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1750:10:terrain-impact",
+          "rg:ev:1766:62",
+          "rg:mc:1750:10:response:0:spawn",
+          "rg:mc:1750:10:response:2:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/cybernetic-integration"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/bastion-geometry"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/cybernetic-integration"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1984,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2067,
+        "energy": 73.99999999999993,
+        "cooldowns": {
+          "worldshape": 2411,
+          "convergence": 2241
+        },
+        "recoveryUntil": 2062,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0.15,
+            "at": [
+              0,
+              0.252,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.38,
+            "shield": 0,
+            "at": [
+              0.918,
+              0,
+              -3.133
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 8.930000000000001,
+            "shield": 0,
+            "at": [
+              2.882,
+              0,
+              -1.53
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 9.38,
+            "shield": 0,
+            "at": [
+              -0.882,
+              0,
+              -4.47
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:2031:12:terrain-impact",
+          "rg:ev:2047:75",
+          "rg:mc:2031:12:response:0:spawn",
+          "rg:mc:2031:12:response:1:terrain-impact"
+        ],
+        "terrain": [
+          "mc:1991:11"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1758,
+      "description": "force ingredient rg:autocast:mechanics/convergence/cybernetic-integration:4 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 1781,
+      "description": "Autonomous Bastion · live deployed relay discharged the bound force into a target · owner caster; consumed rg:autocast:mechanics/convergence/cybernetic-integration:4"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2039,
+      "description": "force ingredient rg:mc:1991:11:terrain-impact from mechanics/worldshape/bastion-geometry in charge radius"
+    },
+    "payoff": {
+      "tick": 2062,
+      "description": "Autonomous Bastion · live deployed relay discharged the bound force into a target · owner caster; consumed rg:mc:1991:11:terrain-impact"
+    }
+  }
+}

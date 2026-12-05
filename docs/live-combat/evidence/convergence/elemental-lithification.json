@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 1150,
+        "tick": 679,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1198,
+        "tick": 727,
         "energy": 87.99999999999997,
         "cooldowns": {
-          "convergence": 1347
+          "convergence": 876
         },
-        "recoveryUntil": 1202,
+        "recoveryUntil": 731,
         "bodies": [
           {
             "id": "caster",
@@ -85,9 +85,9 @@
             "health": 9,
             "shield": 0,
             "at": [
-              2.488,
+              2.492,
               0,
-              -2.017
+              -2.013
             ]
           },
           {
@@ -95,9 +95,9 @@
             "health": 9,
             "shield": 0,
             "at": [
-              4.486,
+              4.492,
               0,
-              -3.454
+              -3.447
             ]
           },
           {
@@ -105,16 +105,16 @@
             "health": 10,
             "shield": 0,
             "at": [
-              1.285,
+              1.291,
               0,
-              -3.514
+              -3.512
             ]
           }
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:1167:7:terrain-impact",
-          "rg:ev:1188:28"
+          "rg:mc:696:4:terrain-impact",
+          "rg:ev:717:18"
         ],
         "terrain": [],
         "forms": [],
@@ -151,7 +151,7 @@
         }
       ],
       "before": {
-        "tick": 1383,
+        "tick": 912,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -205,13 +205,13 @@
         "pending": 0
       },
       "after": {
-        "tick": 1460,
+        "tick": 989,
         "energy": 73.39999999999993,
         "cooldowns": {
-          "worldshape": 1810,
-          "convergence": 1610
+          "worldshape": 1339,
+          "convergence": 1139
         },
-        "recoveryUntil": 1465,
+        "recoveryUntil": 994,
         "bodies": [
           {
             "id": "caster",
@@ -238,7 +238,7 @@
             "health": 9,
             "shield": 0,
             "at": [
-              1.791,
+              1.79,
               0,
               -5.372
             ]
@@ -256,12 +256,12 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:1430:9:terrain-impact",
-          "rg:ev:1451:35",
-          "rg:ev:1454:37"
+          "rg:mc:959:6:terrain-impact",
+          "rg:ev:980:25",
+          "rg:ev:983:27"
         ],
         "terrain": [
-          "mc:1390:8"
+          "mc:919:5"
         ],
         "forms": [],
         "counterWindows": [],
@@ -271,22 +271,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 1177,
-      "description": "frost ingredient rg:autocast:mechanics/convergence/elemental-lithification:3 from sandbox/imprint in charge radius"
+      "tick": 706,
+      "description": "frost ingredient rg:autocast:mechanics/convergence/elemental-lithification:2 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 1196,
-      "description": "Permafrost consumed rg:autocast:mechanics/convergence/elemental-lithification:3; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
+      "tick": 725,
+      "description": "Permafrost consumed rg:autocast:mechanics/convergence/elemental-lithification:2; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1440,
-      "description": "frost ingredient rg:mc:1390:8:terrain-impact from mechanics/worldshape/glaciers-dominion in charge radius"
+      "tick": 969,
+      "description": "frost ingredient rg:mc:919:5:terrain-impact from mechanics/worldshape/glaciers-dominion in charge radius"
     },
     "payoff": {
-      "tick": 1459,
-      "description": "Permafrost consumed rg:mc:1390:8:terrain-impact; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
+      "tick": 988,
+      "description": "Permafrost consumed rg:mc:919:5:terrain-impact; eruption struck dummy:0, dummy:1 once each for 1; off-shape witness dummy:2 had zero hits"
     }
   }
 }

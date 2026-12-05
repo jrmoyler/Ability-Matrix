@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 3495,
+        "tick": 2602,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 3585,
+        "tick": 2692,
         "energy": 97.19999999999983,
         "cooldowns": {
-          "stance": 4043
+          "stance": 3150
         },
-        "recoveryUntil": 3533,
+        "recoveryUntil": 2640,
         "bodies": [
           {
             "id": "caster",
@@ -93,7 +93,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:3503:12:finish:terrain-impact"
+          "rg:mc:2610:9:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -116,7 +116,7 @@
         "Arm"
       ],
       "before": {
-        "tick": 3770,
+        "tick": 2877,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -170,17 +170,17 @@
         "pending": 0
       },
       "after": {
-        "tick": 3844,
-        "energy": 82.99999999999974,
+        "tick": 3131,
+        "energy": 52.999999999999424,
         "cooldowns": {
-          "stance": 4313
+          "stance": 3420
         },
-        "recoveryUntil": 3803,
+        "recoveryUntil": 2910,
         "bodies": [
           {
             "id": "caster",
             "health": 0.844,
-            "shield": 0,
+            "shield": 0.03799999999999998,
             "at": [
               0,
               0,
@@ -200,7 +200,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:3773:14:finish:terrain-impact"
+          "rg:mc:2880:11:finish:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -211,22 +211,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 3529,
+      "tick": 2636,
       "description": "Diamond Sovereign held; bank 0.717 from absorbed damage; caster health 0.573, sovereignty 88.33"
     },
     "payoff": {
-      "tick": 3546,
-      "description": "Diamond Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:3503:12:finish (1.667); bank 0.717 and held form consumed. Signature observations: facet stage=1; shield 0; facet stage=2; shield 0.15; facet stage=3; shield 0"
+      "tick": 2653,
+      "description": "Diamond Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:2610:9:finish (1.667); bank 0.717 and held form consumed. Signature observations: facet stage=1; shield 0; facet stage=2; shield 0.15; facet stage=3; shield 0"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 3832,
+      "tick": 2939,
       "description": "Diamond Sovereign held; bank 0.144 from absorbed damage; caster health 0.844, sovereignty 82.83"
     },
     "payoff": {
-      "tick": 3842,
-      "description": "Diamond Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:3773:14:finish (1.094); bank 0.144 and held form consumed. Signature observations: facet stage=1; shield 0"
+      "tick": 3129,
+      "description": "Diamond Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:2880:11:finish (1.382); bank 0.432 and held form consumed. Signature observations: facet stage=1; shield 0; facet stage=2; shield 0.19; facet stage=3; shield 0.04"
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "ice": {
+    "fixture": "2 m/s walker, release all inputs for 15 frames at 30 Hz",
+    "shelfStoppingDistanceM": 0.06,
+    "dryStoppingDistanceM": 0.06
+  },
+  "water": {
+    "fixture": "free 0.1 m radius joint; -10 m/s² gravity; one 60 Hz substep; 0.105 m waterline",
+    "submergedAccelerationMps2": -10,
+    "halfSubmergedAccelerationMps2": -10,
+    "dryAccelerationMps2": -10
+  }
+}

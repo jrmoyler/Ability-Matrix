@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 202,
+        "tick": 195,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 292,
+        "tick": 279,
         "energy": 100,
         "cooldowns": {
-          "counter": 264
+          "counter": 251
         },
-        "recoveryUntil": 233,
+        "recoveryUntil": 220,
         "bodies": [
           {
             "id": "caster",
@@ -133,7 +133,7 @@
         }
       ],
       "before": {
-        "tick": 477,
+        "tick": 464,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -187,12 +187,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 532,
+        "tick": 519,
         "energy": 93.33333333333331,
         "cooldowns": {
-          "counter": 565
+          "counter": 552
         },
-        "recoveryUntil": 534,
+        "recoveryUntil": 521,
         "bodies": [
           {
             "id": "caster",
@@ -237,7 +237,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:511:2:return:footprint:terrain-impact"
+          "rg:mc:498:2:return:footprint:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -248,22 +248,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 214,
-      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 217"
+      "tick": 201,
+      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 204"
     },
     "payoff": {
-      "tick": 219,
-      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:210:1:return:footprint:terrain-impact; guard consumed"
+      "tick": 206,
+      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:197:1:return:footprint:terrain-impact; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 515,
-      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 518"
+      "tick": 502,
+      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 505"
     },
     "payoff": {
-      "tick": 521,
-      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:511:2:return:footprint:terrain-impact; guard consumed"
+      "tick": 508,
+      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:498:2:return:footprint:terrain-impact; guard consumed"
     }
   }
 }

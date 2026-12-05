@@ -1,5 +1,5 @@
 // Replay one family on a fresh output directory. A renderer crash retries only
-// moves which still lack both frames and a trace from this particular run.
+// the affected group. A fresh directory prevents reuse of previous traces.
 import {spawn} from 'node:child_process';
 import {mkdtemp,readFile,stat,writeFile,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -28,25 +28,36 @@ async function complete(row) {
     const trace=JSON.parse(await readFile(base+'.json'));
     return trace.uid===row.uid && ['cast','arm'].every(mode=>{
       const phase=trace[mode], route=trace.routes?.[mode];
-      return route && route.inputs.includes(mode==='arm'?'Arm':'Cast') &&
-        phase.trigger.tick<phase.payoff.tick && phase.trigger.tick>=route.before.tick;
+      if (!route || !route.inputs.includes(mode === 'arm' ? 'Arm' : 'Cast')) return false;
+      if (mode === 'arm' && !route.inputs.some(input => Array.isArray(input?.arena))) return false;
+      return phase.trigger.tick < phase.payoff.tick && phase.trigger.tick >= route.before.tick &&
+        phase.payoff.tick <= route.after.tick && (mode === 'cast' || phase.trigger.tick > trace.routes.cast.after.tick);
     }) && (await stat(base+'.jpg')).size>0;
   } catch {return false;}
 }
 let pending=[...rows], attempts=[];
 for(let pass=1;pass<=2 && pending.length;pass++){
-  for(let i=0;i<pending.length;i+=6){
-    const group=pending.slice(i,i+6).map(row=>row.id);
-    attempts.push({pass,group,...await launch(group)});
+  const failedGroups=[];
+  for(let i=0;i<pending.length;i+=3){
+    const group=pending.slice(i,i+3).map(row=>row.id);
+    const result=await launch(group);
+    attempts.push({pass,group,...result});
+    if(result.code!==0) failedGroups.push(group);
+  }
+  // If every route completed but the browser still reported an error (for
+  // example, a shader failure), the group must pass together on the retry.
+  const retry=new Set();
+  for(const group of failedGroups) {
+    const verified=await Promise.all(group.map(slug=>complete(rows.find(row=>row.id===slug))));
+    if(verified.every(Boolean)) for(const slug of group) retry.add(slug);
   }
   const missing=[];
-  for(const row of pending) if(!await complete(row))missing.push(row);
+  for(const row of pending) if(retry.has(row.id) || !await complete(row))missing.push(row);
   pending=missing;
 }
-const pairs=await launch(['pairs']);
+let pairs=await launch(['pairs']);
+if (pairs.code!==0) pairs=await launch(['pairs']);
 const summary={sha,family,out,successfulRoutes:(rows.length-pending.length)*2,missing:pending.map(m=>m.uid),pairs,attempts};
 await writeFile(join(out,'summary.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(JSON.stringify(summary));
-const unresolvedError=attempts.some(attempt=>attempt.code!==0 &&
-  attempt.group.some(slug=>!attempts.some(retry=>retry.pass>attempt.pass && retry.code===0 && retry.group.includes(slug))));
-if(pending.length || pairs.code!==0 || unresolvedError) process.exitCode=1;
+if(pending.length || pairs.code!==0) process.exitCode=1;

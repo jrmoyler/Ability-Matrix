@@ -1,0 +1,244 @@
+{
+  "uid": "mechanics/stance/crimson-archon",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/crimson-archon"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 2579,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2711,
+        "energy": 91.19999999999966,
+        "cooldowns": {
+          "stance": 3133
+        },
+        "recoveryUntil": 2623,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.32381533333333334,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:2593:17:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/crimson-archon"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 2896,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2996,
+        "energy": 78.66666666666629,
+        "cooldowns": {
+          "stance": 3439
+        },
+        "recoveryUntil": 2929,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.652,
+            "shield": 0.24,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:2899:19:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 2646,
+      "description": "Crimson Archon held; bank 0.094 from absorbed damage; caster health 0.796, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 2672,
+      "description": "Crimson Archon released; dummy:0 health + shield 0.480 → 0.000; hit mc:2593:17:finish (1.550); bank 0.510 and held form consumed. Signature observations: blood forge=sabre; precision repayments 1; blood forge=lance; precision repayments 1; blood forge=sabre; precision repayments 2"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2958,
+      "description": "Crimson Archon held; bank 0.114 from absorbed damage; caster health 0.814, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 2994,
+      "description": "Crimson Archon released; dummy:2 health + shield 1.000 → 0.000; hit mc:2899:19:finish (1.154); bank 0.114 and held form consumed. Signature observations: blood forge=sabre; precision repayments 1; blood forge=lance; precision repayments 1"
+    }
+  }
+}

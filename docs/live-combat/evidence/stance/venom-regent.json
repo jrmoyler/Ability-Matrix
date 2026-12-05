@@ -1,0 +1,267 @@
+{
+  "uid": "mechanics/stance/venom-regent",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/venom-regent"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 869,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 989,
+        "energy": 91.19999999999966,
+        "cooldowns": {
+          "stance": 1411
+        },
+        "recoveryUntil": 901,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.1555488,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.96,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:871:5:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/venom-regent"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "select": "matrix-expansion/mass-weft"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "select": "matrix-expansion/vigil-of-embers"
+        },
+        "Arm",
+        {
+          "arena": [
+            3.6,
+            -5.4
+          ]
+        },
+        {
+          "select": "matrix-expansion/hollow-meridian"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.25,
+            0.67
+          ]
+        },
+        {
+          "select": "mechanics/stance/venom-regent"
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1174,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1334,
+        "energy": 68.666666666666,
+        "cooldowns": {
+          "stance": 1717
+        },
+        "recoveryUntil": 1207,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.772,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:ev:1258:43",
+          "rg:ev:1279:49",
+          "rg:mc:1177:7:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 924,
+      "description": "Venom Regent held; bank 0.076 from absorbed damage; caster health 0.759, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 950,
+      "description": "Venom Regent released; dummy:0 health + shield 0.960 → 0.000; hit mc:871:5:finish (1.217); bank 0.267 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation:ev:911:30:hit:dummy:2=0.33 applied to dummy:2; HP 0.63; shield absorbed 0, remaining 0; mutation=hit dummy:2 0.33"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1236,
+      "description": "Venom Regent held; bank 0.072 from absorbed damage; caster health 0.772, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1332,
+      "description": "Venom Regent released; dummy:7 health + shield 1.000 → 0.000; hit mc:1177:7:finish (1.022); bank 0.072 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation=hit dummy:0 0.33; mutation:ev:1295:51:hit:dummy:2=0.33 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; mutation=hit dummy:2 0.33"
+    }
+  }
+}

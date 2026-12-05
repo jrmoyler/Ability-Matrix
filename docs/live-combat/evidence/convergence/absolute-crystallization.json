@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 665,
+        "tick": 664,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 707,
+        "tick": 706,
         "energy": 86.39999999999998,
         "cooldowns": {
-          "convergence": 892
+          "convergence": 891
         },
-        "recoveryUntil": 712,
+        "recoveryUntil": 711,
         "bodies": [
           {
             "id": "caster",
@@ -85,9 +85,9 @@
             "health": 9.3,
             "shield": 0,
             "at": [
-              4.812,
+              4.835,
               0,
-              -3.849
+              -3.821
             ]
           },
           {
@@ -95,16 +95,16 @@
             "health": 10,
             "shield": 0,
             "at": [
-              3.561,
+              3.589,
               0,
-              -4.769
+              -4.749
             ]
           }
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:682:4:terrain-impact",
-          "rg:ev:698:18"
+          "rg:mc:681:4:terrain-impact",
+          "rg:ev:697:18"
         ],
         "terrain": [],
         "forms": [],
@@ -141,7 +141,7 @@
         }
       ],
       "before": {
-        "tick": 892,
+        "tick": 891,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -195,13 +195,13 @@
         "pending": 0
       },
       "after": {
-        "tick": 963,
+        "tick": 962,
         "energy": 71.79999999999994,
         "cooldowns": {
-          "worldshape": 1319,
-          "convergence": 1149
+          "worldshape": 1318,
+          "convergence": 1148
         },
-        "recoveryUntil": 969,
+        "recoveryUntil": 968,
         "bodies": [
           {
             "id": "caster",
@@ -228,7 +228,7 @@
             "health": 10,
             "shield": 0,
             "at": [
-              0.399,
+              0.398,
               0,
               -5.939
             ]
@@ -236,11 +236,11 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:939:6:terrain-impact",
-          "rg:ev:955:26"
+          "rg:mc:938:6:terrain-impact",
+          "rg:ev:954:26"
         ],
         "terrain": [
-          "mc:899:5"
+          "mc:898:5"
         ],
         "forms": [],
         "counterWindows": [],
@@ -250,22 +250,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 690,
+      "tick": 689,
       "description": "water ingredient rg:autocast:mechanics/convergence/absolute-crystallization:2 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 706,
+      "tick": 705,
       "description": "Glacial Bloom consumed rg:autocast:mechanics/convergence/absolute-crystallization:2; crown struck dummy:0, dummy:1 once each for 0.7; off-shape witness dummy:2 had zero hits"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 947,
-      "description": "water ingredient rg:mc:899:5:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+      "tick": 946,
+      "description": "water ingredient rg:mc:898:5:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
     },
     "payoff": {
-      "tick": 963,
-      "description": "Glacial Bloom consumed rg:mc:899:5:terrain-impact; crown struck dummy:0, dummy:1 once each for 0.7; off-shape witness dummy:2 had zero hits"
+      "tick": 962,
+      "description": "Glacial Bloom consumed rg:mc:898:5:terrain-impact; crown struck dummy:0, dummy:1 once each for 0.7; off-shape witness dummy:2 had zero hits"
     }
   }
 }

@@ -1,0 +1,169 @@
+{
+  "setup": "Apprentice Solar Lash CPU duel, stationary player, fixed 30 Hz. AI random midpoint removes spread. Time the normal Cast button from the previous unguarded contact. No staged hits or direct command calls.",
+  "baseline": {
+    "contact": {
+      "kind": "player-hit",
+      "dealt": 10,
+      "hp": {
+        "player": 90,
+        "wizard": 90
+      },
+      "label": "Solar Lash",
+      "tick": 133
+    },
+    "release": {
+      "kind": "cast",
+      "uid": "codex/solarlash",
+      "label": "Solar Lash",
+      "fired": true,
+      "tick": 122,
+      "hp": {
+        "player": 100,
+        "wizard": 90
+      }
+    },
+    "delay": 11
+  },
+  "before": {
+    "player": 90,
+    "wizard": 90
+  },
+  "after": {
+    "player": 90,
+    "wizard": 81.5
+  },
+  "incoming": {
+    "eventId": "duel:contact:2:hit",
+    "tick": 278,
+    "sequence": 2,
+    "type": "hit",
+    "actorId": "dummy:6",
+    "ownerId": "dummy:6",
+    "teamId": "cpu",
+    "abilityUid": "codex/solarlash",
+    "castId": "duel:contact:2",
+    "element": "fire",
+    "mechanic": "standard",
+    "targetIds": [],
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "sourcePosition": [
+      4.401,
+      0,
+      -9.005
+    ],
+    "shape": null,
+    "tags": [
+      "projectile"
+    ],
+    "intensity": 1,
+    "durationTicks": 0,
+    "parentReactionId": null,
+    "depth": 0,
+    "damage": 0.45454545454545453,
+    "consumeRegions": []
+  },
+  "returned": {
+    "eventId": "mc:273:0:return:hit",
+    "tick": 278,
+    "sequence": 3,
+    "type": "hit",
+    "actorId": "caster",
+    "ownerId": "caster",
+    "teamId": "player",
+    "abilityUid": "mechanics/counter/backdraft-reprisal",
+    "castId": "mc:273:0:return",
+    "element": "fire",
+    "mechanic": "counter",
+    "targetIds": [
+      "dummy:6"
+    ],
+    "position": [
+      3.969,
+      0,
+      -9.205
+    ],
+    "sourcePosition": [
+      0,
+      0,
+      0
+    ],
+    "shape": null,
+    "tags": [
+      "counter-return"
+    ],
+    "intensity": 1,
+    "durationTicks": 0,
+    "parentReactionId": null,
+    "depth": 0,
+    "damage": 0.85,
+    "consumeRegions": []
+  },
+  "events": [
+    {
+      "kind": "windup",
+      "uid": "codex/solarlash",
+      "label": "Solar Lash",
+      "tick": 97,
+      "hp": {
+        "player": 100,
+        "wizard": 90
+      }
+    },
+    {
+      "kind": "cast",
+      "uid": "codex/solarlash",
+      "label": "Solar Lash",
+      "fired": true,
+      "tick": 122,
+      "hp": {
+        "player": 100,
+        "wizard": 90
+      }
+    },
+    {
+      "kind": "player-hit",
+      "dealt": 10,
+      "hp": {
+        "player": 90,
+        "wizard": 90
+      },
+      "label": "Solar Lash",
+      "tick": 133
+    },
+    {
+      "kind": "windup",
+      "uid": "codex/solarlash",
+      "label": "Solar Lash",
+      "tick": 243,
+      "hp": {
+        "player": 90,
+        "wizard": 90
+      }
+    },
+    {
+      "kind": "cast",
+      "uid": "codex/solarlash",
+      "label": "Solar Lash",
+      "fired": true,
+      "tick": 268,
+      "hp": {
+        "player": 90,
+        "wizard": 90
+      }
+    },
+    {
+      "kind": "wizard-hit",
+      "dealt": 8.5,
+      "hp": {
+        "player": 90,
+        "wizard": 81.5
+      },
+      "tick": 280
+    }
+  ],
+  "practice": []
+}

@@ -1,0 +1,289 @@
+{
+  "uid": "mechanics/convergence/vector-fusion",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/vector-fusion"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1232,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1286,
+        "energy": 90.19999999999996,
+        "cooldowns": {
+          "convergence": 1453
+        },
+        "recoveryUntil": 1272,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 8.89,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1243:7:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/vector-fusion"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/epoch-overlap"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "select": "mechanics/convergence/vector-fusion"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1471,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1548,
+        "energy": 72.39999999999993,
+        "cooldowns": {
+          "worldshape": 1898,
+          "convergence": 1728
+        },
+        "recoveryUntil": 1547,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.06,
+            "shield": 0,
+            "at": [
+              0.918,
+              0,
+              -3.133
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 8.89,
+            "shield": 0,
+            "at": [
+              0.755,
+              0,
+              -5.664
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 8.65,
+            "shield": 0,
+            "at": [
+              0.786,
+              0,
+              -7.656
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1518:9:terrain-impact"
+        ],
+        "terrain": [
+          "mc:1478:8"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1250,
+      "description": "time ingredient rg:autocast:mechanics/convergence/vector-fusion:3 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 1269,
+      "description": "Paradox Velocity · swept front hit separate targets while traversing its aimed switchback · owner caster; consumed rg:autocast:mechanics/convergence/vector-fusion:3"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1525,
+      "description": "time ingredient rg:mc:1478:8:terrain-impact from mechanics/worldshape/epoch-overlap in charge radius"
+    },
+    "payoff": {
+      "tick": 1544,
+      "description": "Paradox Velocity · swept front hit separate targets while traversing its aimed switchback · owner caster; consumed rg:mc:1478:8:terrain-impact"
+    }
+  }
+}

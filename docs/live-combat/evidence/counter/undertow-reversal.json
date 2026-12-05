@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 710,
+        "tick": 1746,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 800,
+        "tick": 1830,
         "energy": 100,
         "cooldowns": {
-          "counter": 772
+          "counter": 1802
         },
-        "recoveryUntil": 741,
+        "recoveryUntil": 1771,
         "bodies": [
           {
             "id": "caster",
@@ -133,7 +133,7 @@
         }
       ],
       "before": {
-        "tick": 985,
+        "tick": 2015,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -187,12 +187,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1040,
+        "tick": 2070,
         "energy": 93.33333333333331,
         "cooldowns": {
-          "counter": 1073
+          "counter": 2103
         },
-        "recoveryUntil": 1042,
+        "recoveryUntil": 2072,
         "bodies": [
           {
             "id": "caster",
@@ -237,7 +237,7 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:1019:6:return:footprint:terrain-impact"
+          "rg:mc:2049:10:return:footprint:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -248,22 +248,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 722,
-      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 726"
+      "tick": 1752,
+      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 1756"
     },
     "payoff": {
-      "tick": 727,
-      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.25 m sideways; live water imprint rg:mc:718:5:return:footprint:terrain-impact; guard consumed"
+      "tick": 1757,
+      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.25 m sideways; live water imprint rg:mc:1748:9:return:footprint:terrain-impact; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1023,
-      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 1027"
+      "tick": 2053,
+      "description": "Undertow Reversal guard opened; caster health 1; perfect window ends at tick 2057"
     },
     "payoff": {
-      "tick": 1029,
-      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.15 m sideways; live water imprint rg:mc:1019:6:return:footprint:terrain-impact; guard consumed"
+      "tick": 2059,
+      "description": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.15 m sideways; live water imprint rg:mc:2049:10:return:footprint:terrain-impact; guard consumed"
     }
   }
 }

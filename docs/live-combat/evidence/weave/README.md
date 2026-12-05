@@ -26,4 +26,16 @@ node tools/live/weave-regression.mjs .
 
 The Vector Rail traces record six launches for two stationary riders on the base and two launches after the fix. [Before](regression/vector-rail-before.json) · [After](regression/vector-rail-after.json)
 
-The October design and the shipped preset differ for some early mechanics. A Hydrostatic Labyrinth flood hit verifies damage within the triangle. Tectonic Triangulation's quake verifies nearby-target damage, and Prismatic Cathedral's shatter verifies damage from a broken anchor. Deflection, walkable terrain elevation and subsequent spell refraction require their own evidence. Jetstream Loom's movement multiplier verifies the caster's speed. The current implementation and its unit tests explicitly restrict this benefit to the player.
+The first seven encounter probes check the October design's additional effects. The frost target receives a documented training shield to survive repeated exposure; the storm target begins an actual interruptible command. Hydrostatic Labyrinth and Prismatic Cathedral receive a projectile aimed through a connected facet, with the original aim and redirected endpoint recorded. Tectonic Triangulation samples the ground surface and the standing character's height. Jetstream Loom launches two identical Chain Arc shots simultaneously from inside and outside the lane, recording the distance each front travels over the same time. The independent scorecard tracks which of these outcomes the captured builds have demonstrated.
+
+## Comparable runtime traces
+
+Six first-wave regressions use identical positions, inputs and clocks on each checkout. The traces contain actual status, interrupt result, projectile recipient/endpoint, victim location, terrain height and travel-front measurements. [Base trace](regression/signatures-before.json) · [Candidate trace](regression/signatures-after.json)
+
+```sh
+node tools/live/weave-signatures.mjs ../ability-main
+node tools/live/weave-signatures.mjs .
+node --test tests/weave-expansion.test.mjs tests/weave-final.test.mjs
+```
+
+Projectile contacts use the first live facet crossed on the traveled segment. The October spec gives no precedence for two facets crossed at the very same point. A tie leaves the original trajectory intact. A single crystal facet uses the crystal shader’s existing 0.66 air/glass ratio for its bend. A water lane carries the remaining distance toward its forward endpoint. Breaking a facet removes it from subsequent contacts.

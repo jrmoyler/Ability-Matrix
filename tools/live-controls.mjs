@@ -54,6 +54,13 @@ try {
     await press(page.locator('#armBtn'));
     await frame.waitForFunction(()=>!app.combat.mechanics.systems.stance.active.has('caster'));
     const release=await state();
+    assert.equal(cast.ridges.length,1,key+' single terrain activation');
+    assert.equal(cast.ridges[0].uid,'mechanics/worldshape/continental-uprising');
+    assert.equal(cast.ridges[0].ridges,3,key+' expected ridge count');
+    assert.deepEqual(arm.ridges,cast.ridges,key+' terrain survives Arm input');
+    assert.deepEqual(release.ridges,cast.ridges,key+' terrain survives stance release');
+    assert.equal(arm.stance,uid);
+    assert.equal(release.stance,null);
     console.log(key, 'Cast, Arm and release verified');
     await press(page.locator('#pauseBtn'));
     const details=frame.locator('.mechanic-controls');

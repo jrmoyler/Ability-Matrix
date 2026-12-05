@@ -9,9 +9,9 @@ const fmt = (n) => Number(n.toFixed(3));
 const owns = (uid, values) =>
   [...values].filter((a) => a.uid === uid && a.ownerId === 'caster');
 
-function moveDummy(ctx, index, at) {
+function moveDummy(ctx, index, at, yaw = 0) {
   const dummy = ctx.app.dummies.ownSlots[index].dummy;
-  dummy.place(at[0], at[2], 0);
+  dummy.place(at[0], at[2], yaw);
   return ctx.app.combat._dummyId(dummy);
 }
 function shot(ctx, source, to, damage, extra = {}) {
@@ -30,6 +30,14 @@ function shot(ctx, source, to, damage, extra = {}) {
 }
 export function stage(ctx) {
   const {m, s, p, state, app} = ctx;
+  if (p.uid.endsWith('/cryostasis-mesh') && !state.training) {
+    const config=app._vendorHost.settings.dummies;
+    state.training={mix:config.mix,range:config.archetypes.runnerRange};
+    // Give the target a short visible patrol along the link. Restore the
+    // field configuration on reset so other scenarios have their stock actors.
+    config.mix={standard:1,runner:2,armored:0,giant:0,caster:0};
+    config.archetypes.runnerRange=.7;
+  }
   state.prePositions=Object.fromEntries([...m.entities.values()].map(e=>[e.id,[...e.position]]));
   state.previousEvents = new Set(m.recentEvents);
   state.preRouteEvents ??= new Set(m.recentEvents);
@@ -54,11 +62,19 @@ export function stage(ctx) {
         'stellar-strike': center,
         shatter: positions[0],
       }[p.behavior] ?? mid;
-    const first = moveDummy(ctx, 0, at);
+    const yaw=p.uid.endsWith('/cryostasis-mesh')
+      ? Math.atan2(positions[0][2]-positions[1][2],positions[1][0]-positions[0][0]) : 0;
+    const first = moveDummy(ctx, 0, at,yaw);
     const second = moveDummy(ctx, 1, [at[0], 0, at[2] - 1.25]);
     // Give the frost target enough ordinary shield to survive two independent
     // lane contacts. Its normal damage, chill, freeze and expiry still run.
     if (p.uid.endsWith('/cryostasis-mesh')) m.entities.get(first).shields += 1.5;
+    // The current moves living bodies. The shield lets the witness survive
+    // simultaneous flood and link damage long enough to measure displacement.
+    if (p.behavior === 'flood') {
+      m.entities.get(first).shields += 3;
+      state.prePositions[first] = [...at];
+    }
     state.arena = {
       mid,
       center,
@@ -76,17 +92,36 @@ export function stage(ctx) {
       const [x0,,z0]=positions[0], [x1,,z1]=positions[1], length=Math.hypot(x1-x0,z1-z0);
       const tx=(x1-x0)/length,tz=(z1-z0)/length;
       const point=(along,across)=>[mid[0]+along*tx-across*tz,0,mid[2]+along*tz+across*tx];
-      const shooter=point(-2,-1), target=point(4,2);
+      const thirdSide=(center[0]-mid[0])*(-tz)+(center[2]-mid[2])*tx;
+      // Approach the first facet from outside the triangle. Starting behind
+      // another facet can produce a genuine but nearly normal-incidence ray.
+      const outside=thirdSide<0?1:-1;
+      const shooter=point(-2,outside), target=point(4,-2*outside);
       state.arena.shooter=moveDummy(ctx,2,shooter);
       state.arena.aim=target;
       app.character.position.set(...target);
+    }
+    if (p.behavior === 'draft') {
+      // Two identical Chain Arc casts are launched together. Only the first
+      // starts inside the observed link. Neither cast changes the wind state.
+      const origin = app.character.position.clone().set(...mid);
+      const dir = origin.clone().set(positions[1][0]-positions[0][0],0,positions[1][2]-positions[0][2]).normalize();
+      const outside = origin.clone().addScaledVector(dir.clone().set(-dir.z,0,dir.x), 8);
+      state.draftShots = [origin,outside].map(o=>app.abilities.cast(o,dir,8,'chain'));
     }
     if (p.behavior === 'chain') {
       // An actual hostile command in its windup is the interruption target.
       const pending=s.command({family:'worldshape',ownerId:second,position:[at[0]+3,0,at[2]-1.25]});
       state.arena.charge=pending.id;
     }
-    if (p.behavior === 'quake') app.character.position.set(...center);
+    if (p.behavior === 'quake') {
+      // Clear the summit before the witness steps onto it. Otherwise normal
+      // character collision pushes the caster off the small triangle.
+      moveDummy(ctx, 0, [center[0]+4,0,center[2]]);
+      moveDummy(ctx, 1, [center[0]-4,0,center[2]]);
+      moveDummy(ctx, 2, [center[0],0,center[2]-4]);
+      app.character.position.set(...center);
+    }
     if (p.behavior === 'root-conduit') shot(ctx, second, 'caster', 0.25);
     return;
   }
@@ -187,18 +222,31 @@ export function observe(ctx) {
   if (p.uid.endsWith('/cryostasis-mesh')) {
     const target=m.entities.get(a.first);
     const cold=target.statuses.find(s=>s.tag==='chilled');
-    if (cold && cold.stacks===1) state.firstChill={tick:m.tick,speed:s.speed(target.id)};
+    const runner=app.dummies.ownSlots[0].dummy;
+    if (cold && cold.stacks===1 && !state.firstChill) {
+      state.firstChill={tick:m.tick,speed:s.speed(target.id),at:runner.position.toArray()};
+    }
     if (state.firstChill && target.statuses.some(s=>s.tag==='brittle') && s.speed(target.id)===0) {
-      result.payoff='Armored target '+target.id+' slowed to ×'+state.firstChill.speed+' on tick '+state.firstChill.tick+
-        ', then froze at ×0 with brittle exposure and '+fmt(vit(target))+' remaining vitality.';
+      const point=runner.position.toArray();
+      state.frozen ??= {tick:m.tick,at:point};
+      const drift=Math.hypot(point[0]-state.frozen.at[0],point[2]-state.frozen.at[2]);
+      const travel=Math.hypot(point[0]-state.firstChill.at[0],point[2]-state.firstChill.at[2]);
+      if (runner.archetype==='runner' && travel>.03 && m.tick-state.frozen.tick>=6 && drift<.001) {
+        result.payoff='Shielded runner '+target.id+' slowed to ×'+state.firstChill.speed+' on tick '+state.firstChill.tick+
+          ', traveled '+fmt(travel)+' m, then stood at ['+point.map(fmt)+'] for '+(m.tick-state.frozen.tick)+
+          ' ticks with brittle exposure and '+fmt(vit(target))+' vitality.';
+      }
     }
     return result;
   }
-  if (p.behavior === 'draft' && s.speed('caster') >= p.draftSpeed)
-    result.payoff =
-      'Caster on the wind lane has measured movement multiplier ' +
-      s.speed('caster') +
-      '×.';
+  if (p.behavior === 'draft') {
+    const [inside,outside] = state.draftShots ?? [];
+    if (s.speed('caster') >= p.draftSpeed && outside?.front > 0.12 &&
+        Math.abs(inside.front / outside.front - p.draftSpeed) < .015) {
+      result.payoff = 'On-link Chain Arc traveled '+fmt(inside.front)+' m vs '+fmt(outside.front)+
+        ' m outside in '+fmt(inside.age)+' s. Caster movement ×'+s.speed('caster')+'.';
+    }
+  }
   else if (
     p.behavior === 'shadow-step' &&
     caster.statuses.some((status) => status.tag === 'obscured') &&
@@ -299,10 +347,53 @@ export function observe(ctx) {
   }
   if(p.behavior==='flood' && result.payoff) {
     const prior=state.prePositions[a.first], after=m.entities.get(a.first).position;
-    if(prior && Math.hypot(prior[0]-after[0],prior[2]-after[2])>.05) state.floodProof=result.payoff+' Current carried '+a.first+' from ['+prior.map(fmt)+'] to ['+after.map(fmt)+'].';
+    if(prior && m.entities.get(a.first).alive && Math.abs(Math.hypot(prior[0]-after[0],prior[2]-after[2])-p.width)<.005) state.floodProof=result.payoff+' Current carried '+a.first+' from ['+prior.map(fmt)+'] to ['+after.map(fmt)+'].';
     delete result.payoff;
   }
   if(p.behavior==='flood' && state.floodProof && state.transit) result.payoff=state.floodProof+' '+state.transit;
   if(p.behavior==='shatter' && result.payoff) result.payoff+=' '+state.transit;
   return result;
+}
+
+export function dispose({app,state}) {
+  if (!state.training) return;
+  const config=app._vendorHost.settings.dummies;
+  config.mix=state.training.mix;
+  config.archetypes.runnerRange=state.training.range;
+}
+
+// Follow the naturally expiring earth surface past the payoff frame saved by
+// the route runner. There are no additional casts, attacks or forced resets.
+export async function exercise(driver, uid, mode) {
+  if (uid !== 'mechanics/weave/tectonic-triangulation') return;
+  const timeline=await driver.frame.evaluate(async()=>{
+    const systems=app.combat.mechanics.systems;
+    for(let i=0;i<180;i++) {
+      if ((await review.advance(1)).done) break;
+    }
+    const edges=[...systems.weave.tectonicFields()];
+    if (edges.length!==1) throw Error('Tectonic floor never became walkable');
+    const center=edges[0].vertices.reduce((v,node)=>v.map((n,i)=>n+node[i]/3),[0,0,0]);
+    const sample=()=>({
+      tick:systems.m.tick,
+      surface:systems.worldshape.heightAt(center),
+      standing:app.character.position.y,
+      activeLinks:systems.weave.links.length,
+    });
+    const peak=sample();
+    if (peak.surface<.6 || Math.abs(peak.surface-peak.standing)>.025) throw Error('Caster did not stand at the lifted centroid '+JSON.stringify({peak,center}));
+    let descending,restored;
+    for(let i=0;i<680;i++) {
+      await review.advance(1);
+      const now=sample();
+      if (!descending && now.surface>0 && now.surface<peak.surface-.04) descending=now;
+      if (now.surface===0 && now.standing===0) { restored=now;break; }
+    }
+    if(!descending || !restored) throw Error('Walkable triangular ground did not descend and clear');
+    return {center,peak,descending,restored};
+  });
+  const {mkdir,writeFile}=await import('node:fs/promises');
+  const {join}=await import('node:path');
+  await mkdir(join(driver.out,'regression'),{recursive:true});
+  await writeFile(join(driver.out,'regression','tectonic-triangulation-'+mode+'-height.json'),JSON.stringify(timeline,null,2)+'\n');
 }

@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 195,
+        "tick": 198,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 285,
+        "tick": 294,
         "energy": 100,
         "cooldowns": {
-          "counter": 248
+          "counter": 257
         },
-        "recoveryUntil": 226,
+        "recoveryUntil": 235,
         "bodies": [
           {
             "id": "caster",
@@ -133,7 +133,7 @@
         }
       ],
       "before": {
-        "tick": 470,
+        "tick": 479,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -187,12 +187,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 525,
+        "tick": 534,
         "energy": 93.33333333333331,
         "cooldowns": {
-          "counter": 549
+          "counter": 558
         },
-        "recoveryUntil": 527,
+        "recoveryUntil": 536,
         "bodies": [
           {
             "id": "caster",
@@ -246,22 +246,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 207,
-      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 209"
+      "tick": 216,
+      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 218"
     },
     "payoff": {
-      "tick": 212,
-      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:207:2; dummy:1 splash vitality 1 → 0.55; guard consumed"
+      "tick": 221,
+      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:216:2; dummy:1 splash vitality 1 → 0.55; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 508,
-      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 510"
+      "tick": 517,
+      "description": "Feedback Execution guard opened; caster health 1; perfect window ends at tick 519"
     },
     "payoff": {
-      "tick": 514,
-      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:509:4; dummy:1 splash vitality 1 → 0.55; guard consumed"
+      "tick": 523,
+      "description": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:518:4; dummy:1 splash vitality 1 → 0.55; guard consumed"
     }
   }
 }

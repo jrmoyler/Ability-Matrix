@@ -1,0 +1,244 @@
+{
+  "uid": "mechanics/stance/king-of-the-last-night",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/king-of-the-last-night"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1381,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1513,
+        "energy": 91.19999999999966,
+        "cooldowns": {
+          "stance": 1935
+        },
+        "recoveryUntil": 1425,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.17938240000000005,
+            "shield": 0,
+            "at": [
+              -0.795,
+              0,
+              -0.334
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1395:9:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/king-of-the-last-night"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1698,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1798,
+        "energy": 78.66666666666629,
+        "cooldowns": {
+          "stance": 2241
+        },
+        "recoveryUntil": 1731,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.784,
+            "shield": 0,
+            "at": [
+              0.096,
+              0,
+              -0.248
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1701:11:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1448,
+      "description": "King of the Last Night held; bank 0.089 from absorbed damage; caster health 0.772, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 1474,
+      "description": "King of the Last Night released; dummy:0 health + shield 0.370 → 0.000; hit mc:1395:9:finish (1.239); bank 0.319 and held form consumed. Signature observations: delayed echo due at=1418; delayed echo due at=1430; delayed echo due at=1442"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1760,
+      "description": "King of the Last Night held; bank 0.084 from absorbed damage; caster health 0.784, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1796,
+      "description": "King of the Last Night released; dummy:2 health + shield 1.000 → 0.000; hit mc:1701:11:finish (1.004); bank 0.084 and held form consumed. Signature observations: delayed echo due at=1770; delayed echo due at=1783"
+    }
+  }
+}

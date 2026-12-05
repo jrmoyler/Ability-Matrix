@@ -71,3 +71,16 @@ node tools/live/counter-regressions.mjs ../ability-matrix-base . /tmp/six-return
 ```
 
 [Measured base and candidate results](evidence/counter/six-return-regressions.json)
+
+### Arch-Wizard contact
+
+The baseline referee sent ordinary CPU spell contacts directly to the round health bar. A timed guard could open without receiving the hit, and a nonlethal mechanic return could reduce the wizard’s simulation health without moving its round health bar. The referee now submits the real spell contact to the combat state. Settled damage excludes shields, honors the per-target defense result, and reaches the wizard’s flinch and round health once.
+
+The regression exercises an unguarded Solar Lash, a perfectly guarded Solar Lash, the resulting Backdraft return and a fully shielded contact. The browser encounter uses the production Apprentice AI with its normal Solar Lash loadout, holds the player still and fixes the AI’s random sample at the midpoint for reproducible aim. It times the player’s Cast from the previous unguarded contact. Compare the round health totals and the matching incoming and return cast IDs in the trace.
+
+```sh
+node --test tests/duel-arch-wizard.test.mjs tests/duel-wizard-body.test.mjs
+node tools/live-combat.mjs counter duel-counter
+```
+
+In the captured duel, an unguarded Solar Lash took 10 HP. The timed Backdraft stopped the next Solar Lash and returned 8.5 round HP of damage to the wizard. [Duel trace](evidence/counter/duel-counter.json) · [Telegraph](evidence/counter/duel-counter-telegraph.jpg) · [Guard](evidence/counter/duel-counter-guard.jpg) · [Payoff](evidence/counter/duel-counter-payoff.jpg)

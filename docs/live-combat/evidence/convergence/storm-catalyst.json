@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 196,
+        "tick": 1147,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -26,7 +26,7 @@
           },
           {
             "id": "dummy:0",
-            "health": 1,
+            "health": 10,
             "shield": 0,
             "at": [
               0.55,
@@ -36,7 +36,7 @@
           },
           {
             "id": "dummy:1",
-            "health": 1,
+            "health": 10,
             "shield": 0,
             "at": [
               3.6,
@@ -46,7 +46,7 @@
           },
           {
             "id": "dummy:2",
-            "health": 1,
+            "health": 10,
             "shield": 0,
             "at": [
               -3.7,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 238,
+        "tick": 1189,
         "energy": 86.39999999999998,
         "cooldowns": {
-          "convergence": 393
+          "convergence": 1344
         },
-        "recoveryUntil": 243,
+        "recoveryUntil": 1194,
         "bodies": [
           {
             "id": "caster",
@@ -85,9 +85,9 @@
             "health": 10,
             "shield": 0,
             "at": [
-              4.511,
+              4.385,
               0,
-              -3.422
+              -3.583
             ]
           },
           {
@@ -95,15 +95,15 @@
             "health": 10,
             "shield": 0,
             "at": [
-              3.387,
+              3.239,
               0,
-              -4.076
+              -4.196
             ]
           }
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:213:1:terrain-impact"
+          "rg:mc:1164:7:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -140,7 +140,7 @@
         }
       ],
       "before": {
-        "tick": 423,
+        "tick": 1374,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -194,13 +194,13 @@
         "pending": 0
       },
       "after": {
-        "tick": 494,
+        "tick": 1445,
         "energy": 71.79999999999994,
         "cooldowns": {
-          "worldshape": 850,
-          "convergence": 650
+          "worldshape": 1801,
+          "convergence": 1601
         },
-        "recoveryUntil": 500,
+        "recoveryUntil": 1451,
         "bodies": [
           {
             "id": "caster",
@@ -225,10 +225,10 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:470:3:terrain-impact"
+          "rg:mc:1421:9:terrain-impact"
         ],
         "terrain": [
-          "mc:430:2"
+          "mc:1381:8"
         ],
         "forms": [],
         "counterWindows": [],
@@ -238,22 +238,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 221,
-      "description": "water ingredient rg:autocast:mechanics/convergence/storm-catalyst:1 from sandbox/imprint in charge radius"
+      "tick": 1172,
+      "description": "water ingredient rg:autocast:mechanics/convergence/storm-catalyst:3 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 237,
-      "description": "Storm Conduction consumed rg:autocast:mechanics/convergence/storm-catalyst:1"
+      "tick": 1188,
+      "description": "Storm Conduction consumed rg:autocast:mechanics/convergence/storm-catalyst:3"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 478,
-      "description": "water ingredient rg:mc:430:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+      "tick": 1429,
+      "description": "water ingredient rg:mc:1381:8:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
     },
     "payoff": {
-      "tick": 494,
-      "description": "Storm Conduction consumed rg:mc:430:2:terrain-impact"
+      "tick": 1445,
+      "description": "Storm Conduction consumed rg:mc:1381:8:terrain-impact"
     }
   }
 }

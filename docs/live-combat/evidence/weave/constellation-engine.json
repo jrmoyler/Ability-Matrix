@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 6867,
+        "tick": 1318,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 6957,
+        "tick": 1414,
         "energy": 100,
         "cooldowns": {
-          "weave": 7545
+          "weave": 2002
         },
-        "recoveryUntil": 6942,
+        "recoveryUntil": 1399,
         "bodies": [
           {
             "id": "caster",
@@ -92,9 +92,9 @@
           }
         ],
         "anchors": [
-          "mc:6869:73",
-          "mc:6892:74",
-          "mc:6915:75"
+          "mc:1326:13",
+          "mc:1349:14",
+          "mc:1372:15"
         ],
         "regions": [],
         "terrain": [],
@@ -129,7 +129,7 @@
         }
       ],
       "before": {
-        "tick": 7142,
+        "tick": 1599,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -183,12 +183,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 7247,
+        "tick": 1704,
         "energy": 96.93333333333324,
         "cooldowns": {
-          "weave": 7839
+          "weave": 2296
         },
-        "recoveryUntil": 7236,
+        "recoveryUntil": 1693,
         "bodies": [
           {
             "id": "caster",
@@ -212,9 +212,9 @@
           }
         ],
         "anchors": [
-          "mc:7145:76",
-          "mc:7177:77",
-          "mc:7209:78"
+          "mc:1602:16",
+          "mc:1634:17",
+          "mc:1666:18"
         ],
         "regions": [],
         "terrain": [],
@@ -226,22 +226,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 6906,
-      "description": "2 placed anchors form 1 live links; first link mc:6869:73:mc:6892:74"
+      "tick": 1363,
+      "description": "2 placed anchors form 1 live links; first link mc:1326:13:mc:1349:14"
     },
     "payoff": {
-      "tick": 6954,
-      "description": "mc:6869:73:network:6953:star hit dummy:0: vitality 1 → 0; exposure starmarked; 3 links remain."
+      "tick": 1411,
+      "description": "mc:1326:13:network:1410:star hit dummy:0: vitality 1 → 0; exposure starmarked; 3 links remain."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 7191,
-      "description": "2 placed anchors form 1 live links; first link mc:7145:76:mc:7177:77"
+      "tick": 1648,
+      "description": "2 placed anchors form 1 live links; first link mc:1602:16:mc:1634:17"
     },
     "payoff": {
-      "tick": 7239,
-      "description": "mc:7145:76:network:7238:star hit dummy:0: vitality 1 → 0; exposure starmarked; 3 links remain."
+      "tick": 1696,
+      "description": "mc:1602:16:network:1695:star hit dummy:0: vitality 1 → 0; exposure starmarked; 3 links remain."
     }
   }
 }

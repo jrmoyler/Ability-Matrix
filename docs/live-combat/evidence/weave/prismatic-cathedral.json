@@ -1,0 +1,231 @@
+{
+  "uid": "mechanics/weave/prismatic-cathedral",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/prismatic-cathedral"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 200,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 278,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 884
+        },
+        "recoveryUntil": 281,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              6.058,
+              0,
+              -2.119
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:231:2",
+          "mc:254:3"
+        ],
+        "regions": [
+          "rg:mc:208:1:mc:231:2:264:terrain-impact",
+          "rg:ev:273:7"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/prismatic-cathedral"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 463,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 568,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 1160
+        },
+        "recoveryUntil": 557,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.803,
+              0,
+              -5.17
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:498:5",
+          "mc:530:6"
+        ],
+        "regions": [
+          "rg:ev:549:18",
+          "rg:mc:498:5:mc:530:6:552:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 245,
+      "description": "2 placed anchors form 1 live links; first link mc:208:1:mc:231:2"
+    },
+    "payoff": {
+      "tick": 275,
+      "description": "mc:208:1:shatter:273 hit dummy:0: vitality 0.55 → 0; exposure refracting, fractured; 1 links remain. Projectile crossed [1.596,0,-2.422] toward [6.058,0,-2.119], bent to [5.701,0,-4.196]; caster retained 1 HP."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 512,
+      "description": "2 placed anchors form 1 live links; first link mc:466:4:mc:498:5"
+    },
+    "payoff": {
+      "tick": 551,
+      "description": "mc:466:4:shatter:549 hit dummy:0: vitality 0.55 → 0; exposure refracting, fractured; 1 links remain. Projectile crossed [-0.05,0,-2.9] toward [3.803,0,-5.17], bent to [2.336,0,-6.682]; caster retained 1 HP."
+    }
+  }
+}

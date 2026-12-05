@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 7432,
+        "tick": 1889,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 7504,
+        "tick": 1973,
         "energy": 96.13333333333331,
         "cooldowns": {
-          "weave": 8110
+          "weave": 2579
         },
-        "recoveryUntil": 7507,
+        "recoveryUntil": 1976,
         "bodies": [
           {
             "id": "caster",
@@ -85,9 +85,9 @@
             "health": 1,
             "shield": 0,
             "at": [
-              1.727,
+              1.6,
               0,
-              -2.33
+              -2.419
             ]
           },
           {
@@ -95,9 +95,9 @@
             "health": 1,
             "shield": 0,
             "at": [
-              2.159,
+              1.86,
               0,
-              -5.519
+              -5.627
             ]
           },
           {
@@ -112,9 +112,9 @@
           }
         ],
         "anchors": [
-          "mc:7434:79",
-          "mc:7457:80",
-          "mc:7480:81"
+          "mc:1903:19",
+          "mc:1926:20",
+          "mc:1949:21"
         ],
         "regions": [],
         "terrain": [],
@@ -149,7 +149,7 @@
         }
       ],
       "before": {
-        "tick": 7689,
+        "tick": 2158,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -203,12 +203,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 7794,
+        "tick": 2263,
         "energy": 96.93333333333324,
         "cooldowns": {
-          "weave": 8386
+          "weave": 2855
         },
-        "recoveryUntil": 7783,
+        "recoveryUntil": 2252,
         "bodies": [
           {
             "id": "caster",
@@ -252,9 +252,9 @@
           }
         ],
         "anchors": [
-          "mc:7692:82",
-          "mc:7724:83",
-          "mc:7756:84"
+          "mc:2161:22",
+          "mc:2193:23",
+          "mc:2225:24"
         ],
         "regions": [],
         "terrain": [],
@@ -266,21 +266,21 @@
   },
   "cast": {
     "trigger": {
-      "tick": 7471,
-      "description": "2 placed anchors form 1 live links; first link mc:7434:79:mc:7457:80"
+      "tick": 1940,
+      "description": "2 placed anchors form 1 live links; first link mc:1903:19:mc:1926:20"
     },
     "payoff": {
-      "tick": 7499,
+      "tick": 1968,
       "description": "The shot missed at the equilibrium point. Removed target and unchanged caster HP 1."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 7738,
-      "description": "2 placed anchors form 1 live links; first link mc:7692:82:mc:7724:83"
+      "tick": 2207,
+      "description": "2 placed anchors form 1 live links; first link mc:2161:22:mc:2193:23"
     },
     "payoff": {
-      "tick": 7775,
+      "tick": 2244,
       "description": "The shot missed at the equilibrium point. Removed target and unchanged caster HP 1."
     }
   }

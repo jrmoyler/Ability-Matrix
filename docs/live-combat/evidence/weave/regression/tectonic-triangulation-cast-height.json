@@ -1,0 +1,25 @@
+{
+  "center": [
+    1.9620000000000002,
+    0,
+    -3.110666666666667
+  ],
+  "peak": {
+    "tick": 844,
+    "surface": 0.6499999999999999,
+    "standing": 0.6499999999999999,
+    "activeLinks": 3
+  },
+  "descending": {
+    "tick": 1131,
+    "surface": 0.6066666666666666,
+    "standing": 0.6499999999999999,
+    "activeLinks": 3
+  },
+  "restored": {
+    "tick": 1146,
+    "surface": 0,
+    "standing": 0,
+    "activeLinks": 1
+  }
+}

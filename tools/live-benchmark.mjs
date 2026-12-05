@@ -1,40 +1,317 @@
-// Serve the staged base and candidate directories, then supply both URLs.
-import {writeFile} from 'node:fs/promises';
-const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const [base,candidate,output] = process.argv.slice(2);
-if (!output) throw Error('Expected base URL, candidate URL, output JSON path');
-const rows=[];
-for(const [revision,url] of [['base',base],['candidate',candidate]]) {
-  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  try {
-    const page=await browser.newPage({viewport:{width:900,height:660},serviceWorkers:'block'});
-    await page.goto(url+'/#mechanics_worldshape_continental-uprising',{waitUntil:'domcontentloaded'});
-    const frame=await (await page.locator('#stage').elementHandle()).contentFrame();
-    await frame.waitForFunction(()=>window.app?.duel && window.matrix?.clear,null,{timeout:240000});
-    const count=()=>frame.evaluate(()=>{
-      const s=app.combat.mechanics.systems, gl=app.canvas.getContext('webgl2');
-      const ext=gl.getExtension('WEBGL_debug_renderer_info');
-      return {renderer:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),tick:s.m.tick,anchors:s.m.anchors.size,terrain:s.worldshape.regions.size,imprints:s.m.regions.size,responses:s.convergence.responses.size,visuals:app.combat.mechanics.presentation.items.size};
-    });
-    const frames=n=>frame.evaluate(n=>new Promise(resolve=>{
-      const times=[]; let last;
-      function next(t){if(last!==undefined)times.push(t-last);last=t;
-        if(times.length<n) requestAnimationFrame(next);else resolve(times);}
-      requestAnimationFrame(next);
-    }),n);
-    await page.locator('#clearBtn').click();
-    await frames(6);
-    const before=await count();
-    const samples=frames(75);
-    for(const uid of ['mechanics/worldshape/the-living-floodplain','mechanics/convergence/storm-catalyst','mechanics/weave/infernal-circuit']){
-      await page.locator('#list [data-uid="'+uid+'"]').click();
-      await frames(9);
-    }
-    const busy=await count();
-    const times=(await samples).sort((a,b)=>a-b);
-    await page.locator('#clearBtn').click();
-    await frames(15);
-    rows.push({revision,viewport:[900,660],frames:times.length,medianMs:times[37],p95Ms:times[71],maxMs:times.at(-1),before,busy,afterClear:await count()});
-    await writeFile(output,JSON.stringify(rows,null,2)+'\n');
-  } finally {await browser.close();}
+// Compare two complete staged sites. Browser frame intervals retain real
+// scheduling, rendering, input, simulation and shader compilation costs.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+import { cpus, totalmem, platform, arch } from 'node:os';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const [baseURL, headURL, output] = process.argv.slice(2);
+if (!(baseURL && headURL && output)) throw Error('Expected base site URL, head site URL and output JSON path');
+
+const opening = 'mechanics/worldshape/continental-uprising';
+const moves = [
+  'mechanics/worldshape/the-living-floodplain',
+  'mechanics/convergence/storm-catalyst',
+  'mechanics/weave/infernal-circuit'
+];
+const viewport = { width: 900, height: 660 };
+const timeout = 6 * 60 * 1000;
+
+function stats(samples) {
+  assert.ok(samples.length, 'timed interval has presented frames');
+  const times = samples.map((r) => r.ms).sort((a, b) => a - b);
+  const quantile = (p) => Number(times[Math.max(0, Math.ceil(times.length * p) - 1)].toFixed(2));
+  return {
+    frames: times.length,
+    spanMs: Number(times.reduce((a, b) => a + b, 0).toFixed(2)),
+    medianMs: quantile(0.5),
+    p95Ms: quantile(0.95),
+    maxMs: quantile(1),
+    maxTriangles: Math.max(...samples.map((r) => r.triangles)),
+    maxDrawCalls: Math.max(...samples.map((r) => r.calls))
+  };
 }
+
+// Select the contiguous frame window with the most mean drawn triangles.
+// Each window contains actual samples from one encounter and one revision.
+function busiest(samples) {
+  const width = Math.min(12, samples.length);
+  let best = 0,
+    index = 0;
+  for (let i = 0; i + width <= samples.length; i++) {
+    const sum = samples.slice(i, i + width).reduce((n, f) => n + f.triangles, 0);
+    if (sum > best) {
+      best = sum;
+      index = i;
+    }
+  }
+  return {
+    startFrame: index,
+    endFrame: index + width - 1,
+    meanTriangles: Math.round(best / width),
+    ...stats(samples.slice(index, index + width))
+  };
+}
+
+const report = {
+  schema: 2,
+  encounter: moves,
+  viewport,
+  devicePixelRatio: 1,
+  rendering: 'Production Three.js renderer; native requestAnimationFrame; no timing or render overrides',
+  system: {
+    os: platform(),
+    arch: arch(),
+    cpu: cpus()[0]?.model,
+    logicalCpus: cpus().length,
+    memoryGiB: Number((totalmem() / 2 ** 30).toFixed(2))
+  },
+  runs: []
+};
+
+for (const [revision, url, sha] of [
+  ['base', baseURL, process.env.BENCH_BASE_SHA],
+  ['candidate', headURL, process.env.BENCH_HEAD_SHA]
+]) {
+  const start = new URL(url);
+  start.hash = opening.replaceAll('/', '_');
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_EXECUTABLE,
+    args: [
+      '--no-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-gpu-watchdog',
+      '--renderer-process-limit=2',
+      '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader'
+    ]
+  });
+  try {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block' });
+    page.setDefaultTimeout(timeout);
+    // Listen before boot. Each manual card activation and its response must
+    // refer to the same uid. Use epoch-relative monotonic timestamps so shell
+    // input and iframe animation timings share one clock.
+    await page.addInitScript(() => {
+      if (window !== top) return;
+      window.benchInput = [];
+      window.benchReplies = [];
+      document.addEventListener(
+        'click',
+        (e) => {
+          const uid = e.target.closest?.('#list [data-uid]')?.dataset.uid;
+          if (uid) benchInput.push({ uid, t: performance.timeOrigin + performance.now() });
+        },
+        true
+      );
+      window.addEventListener('message', (e) => {
+        if (e.source === document.querySelector('#stage')?.contentWindow && e.data?.matrix === 'cast')
+          benchReplies.push({
+            uid: e.data.uid,
+            fired: e.data.fired,
+            reason: e.data.reason ?? null,
+            t: performance.timeOrigin + performance.now()
+          });
+      });
+    });
+    console.log('Starting', revision, url);
+    await page.goto(start.toString(), { waitUntil: 'domcontentloaded' });
+    const frame = await (await page.locator('#stage').elementHandle()).contentFrame();
+    await frame.waitForFunction(() => window.app?.combat?.mechanics && window.matrix?.clear, null, { timeout });
+    await page.waitForFunction((id) => benchReplies.some((r) => r.uid === id), opening, { timeout });
+    await page.locator('#clearBtn').click();
+    const nextFrames = (n) =>
+      frame.evaluate(
+        (n) =>
+          new Promise((resolve) => {
+            function step() {
+              if (--n <= 0) resolve();
+              else requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          }),
+        n
+      );
+    await nextFrames(5);
+
+    await frame.evaluate(([terrainUid, stormUid, weaveUid]) => {
+      const h = app.combat.mechanics,
+        s = h.systems,
+        m = s.m,
+        r = app.renderer.gl;
+      const bench = (window.bench = {
+        frames: [],
+        proof: { terrain: null, fusion: null, circuit: null },
+        recording: true
+      });
+      bench.state = () => ({
+        tick: m.tick,
+        anchors: m.anchors.size,
+        links: s.weave.links.length,
+        terrain: s.worldshape.regions.size,
+        imprints: [...m.regions.values()].map((x) => ({ uid: x.sourceUid, expiry: x.expiresTick })),
+        responses: s.convergence.responses.size,
+        stances: s.stance.active.size,
+        guards: s.counter.windows.size,
+        visuals: h.presentation.items.size,
+        mechanicActors: s.actors.size,
+        pending: s.pending.length,
+        aliveBodies: [...m.entities.values()].filter((e) => e.alive).map((e) => e.id),
+        geometries: r.info.memory.geometries,
+        textures: r.info.memory.textures
+      });
+      let previous;
+      function sample(now) {
+        if (!bench.recording) return;
+        const t = performance.timeOrigin + now;
+        if (previous !== undefined)
+          bench.frames.push({
+            t,
+            ms: t - previous,
+            tick: m.tick,
+            calls: r.info.render.calls,
+            triangles: r.info.render.triangles,
+            anchors: m.anchors.size,
+            links: s.weave.links.length,
+            terrain: s.worldshape.regions.size,
+            imprints: m.regions.size,
+            visuals: h.presentation.items.size
+          });
+        previous = t;
+        if (!bench.proof.terrain) {
+          const terrain = [...s.worldshape.regions.values()].find(
+            (x) => x.uid === terrainUid && x.ownerId === 'caster'
+          );
+          if (terrain) bench.proof.terrain = { tick: m.tick, id: terrain.id, colliders: terrain.ridges.length };
+        }
+        if (!bench.proof.fusion) {
+          const hit = m.recentEvents.findLast(
+            (e) => e.abilityUid === stormUid && e.type === 'terrain-impact' && e.consumeRegions.length
+          );
+          const rx = hit && m.log.find((row) => row.sourceEventIds.includes(hit.eventId));
+          if (rx && hit.consumeRegions.every((id) => !m.regions.has(id)))
+            bench.proof.fusion = {
+              tick: m.tick,
+              event: hit.eventId,
+              consumed: hit.consumeRegions,
+              reaction: rx.kind
+            };
+        }
+        if (!bench.proof.circuit) {
+          const anchors = [...m.anchors.values()].filter((a) => a.uid === weaveUid);
+          const links = s.weave.links.filter((l) => l.uid === weaveUid);
+          const burn = m.recentEvents.findLast((e) => e.abilityUid === weaveUid && e.type === 'terrain-impact');
+          if (anchors.length === 3 && links.length && burn)
+            bench.proof.circuit = {
+              tick: m.tick,
+              anchors: anchors.map((a) => a.id),
+              links: links.length,
+              pulse: burn.eventId
+            };
+        }
+        requestAnimationFrame(sample);
+      }
+      requestAnimationFrame(sample);
+    }, moves);
+    const state = () => frame.evaluate(() => bench.state());
+    const before = await state();
+    const setup = await frame.evaluate(() => {
+      const canvas = app.canvas,
+        gl = app.renderer.gl.getContext(),
+        ext = gl.getExtension('WEBGL_debug_renderer_info');
+      return {
+        gpu: gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER),
+        webgl: gl.getParameter(gl.VERSION),
+        canvas: [canvas.width, canvas.height],
+        browserDPR: window.devicePixelRatio,
+        rendererDPR: app.renderer.gl.getPixelRatio(),
+        entryURL: document.querySelector('script[type="module"][src]')?.src
+      };
+    });
+    const entry = await page.request.get(setup.entryURL);
+    assert.ok(entry.ok(), 'production entry bundle retrievable');
+    setup.entrySha256 = createHash('sha256')
+      .update(await entry.body())
+      .digest('hex');
+    const segments = [];
+    for (const [index, uid] of moves.entries()) {
+      console.log(revision, 'casting', uid);
+      await page.locator('#list [data-uid="' + uid + '"]').click();
+      await page.waitForFunction((id) => benchReplies.some((r) => r.uid === id), uid, { timeout });
+      const receipt = await page.evaluate(
+        (id) => ({
+          input: benchInput.findLast((r) => r.uid === id),
+          reply: benchReplies.findLast((r) => r.uid === id)
+        }),
+        uid
+      );
+      assert.ok(receipt.input && receipt.reply.fired, JSON.stringify(receipt));
+      const proofKey = ['terrain', 'fusion', 'circuit'][index];
+      await frame.waitForFunction((key) => !!bench.proof[key], proofKey, { timeout });
+      segments.push({ uid, ...receipt, proof: await frame.evaluate((key) => bench.proof[key], proofKey) });
+    }
+    await nextFrames(12);
+    const active = await state();
+    const raw = await frame.evaluate(() => {
+      bench.recording = false;
+      return bench.frames;
+    });
+    const samples = raw.filter((f) => f.t - f.ms >= segments[0].input.t);
+    assert.ok(samples.length >= 12, 'complete live rendering window');
+    for (const [i, segment] of segments.entries()) {
+      const until = segments[i + 1]?.input.t ?? Infinity;
+      segment.timings = stats(samples.filter((f) => f.t > segment.input.t && f.t <= until));
+    }
+    const end = await frame.evaluate(() => performance.timeOrigin + performance.now());
+    await page.locator('#clearBtn').click();
+    await nextFrames(2);
+    const afterClear = await state();
+    const settleTick = afterClear.tick + 120;
+    await frame.waitForFunction((t) => app.combat.manager.tick >= t, settleTick, { timeout });
+    const settled = await state();
+    const cleanup = {
+      afterClear,
+      afterFourSimulationSeconds: settled,
+      residualTransientState: [
+        'anchors',
+        'links',
+        'terrain',
+        'responses',
+        'stances',
+        'guards',
+        'visuals',
+        'pending'
+      ].filter((k) => settled[k] > before[k]),
+      residualImprints: settled.imprints.length,
+      extraLivingBodies: settled.aliveBodies.filter((id) => !before.aliveBodies.includes(id))
+    };
+    report.runs.push({
+      revision,
+      declaredSha: sha ?? null,
+      url: start.origin + start.pathname,
+      browser: browser.version(),
+      ...setup,
+      before,
+      segments,
+      active,
+      cleanup,
+      fullEncounter: stats(samples),
+      busiestWindow: busiest(samples),
+      frameSeries: samples.map((f) => ({
+        ...f,
+        t: Number((f.t - segments[0].input.t).toFixed(2)),
+        ms: Number(f.ms.toFixed(2))
+      })),
+      recordedThroughMs: Number((end - segments[0].input.t).toFixed(2))
+    });
+    await writeFile(output, JSON.stringify(report, null, 2) + '\n');
+    console.log('Measured', revision, report.runs.at(-1).fullEncounter);
+  } finally {
+    await browser.close();
+  }
+}
+const [base, head] = report.runs;
+assert.deepEqual(base.canvas, head.canvas, 'matching real framebuffer sizes');
+assert.equal(base.gpu, head.gpu);
+assert.equal(base.browser, head.browser);
+assert.equal(base.rendererDPR, head.rendererDPR);

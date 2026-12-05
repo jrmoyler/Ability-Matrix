@@ -1,0 +1,15 @@
+# Sovereign Stances replay
+
+Every recorded route starts with a spellbook selection. Cast runs the normal practice demonstration. Arm requires an arena click to enter the form and a second Arm press to release it. A completed route requires banked power, a consumed form and a recorded decrease in a visible opponent’s health or shield. The named forms also check their own signatures. The player-input ledger and four-panel contact sheet sit beside each other in the [stance evidence directory](evidence/stance/). The [independent scorecard](review.md#sovereign-stances) tracks visual review separately.
+
+## Reproducing the checks
+
+Build the sandbox with `npm run build`. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` for local browser installations. Use `MECHANICS_EVIDENCE_DIR` to direct fresh captures outside the repository.
+
+```sh
+node tools/live-combat.mjs stance crown-of-the-first-ember
+node tools/live-combat.mjs stance pairs
+node --test tests/stance-variants.test.mjs tests/sovereign-actions.test.mjs
+```
+
+The two focused test files passed all 40 cases. The paired encounters verify that a perfect counter protects the stance bank, an early guard allows a hit into the bank, and a held stance and terrain can coexist in either cast order. The terrain-refusal trace checks the original ridge identifier through release. [Counter encounter](evidence/stance/aegis-backdraft.json) · [Stance then terrain](evidence/stance/aegis-ridge-stance-first.json) · [Terrain then stance](evidence/stance/aegis-ridge-terrain-first.json).

@@ -23,8 +23,8 @@
     {
       "image": "counter-terrain-counter-first-recovery.jpg",
       "hud": "counter-terrain-counter-first-recovery-hud.jpg",
-      "tick": 552,
-      "energy": 94.13333333333331,
+      "tick": 535,
+      "energy": 89.06666666666666,
       "actors": [
         {
           "id": "caster",
@@ -55,13 +55,13 @@
       "terrain": [],
       "results": [
         {
-          "id": "mc:528:4",
+          "id": "mc:530:4",
           "uid": "mechanics/counter/undertow-reversal",
           "ok": true,
           "reason": null
         },
         {
-          "id": "mc:531:5",
+          "id": "mc:533:5",
           "uid": "mechanics/worldshape/continental-uprising",
           "ok": false,
           "reason": "recovering"
@@ -69,10 +69,10 @@
       ],
       "events": [
         {
-          "id": "mc:528:4:cast-start",
+          "id": "mc:530:4:cast-start",
           "uid": "mechanics/counter/undertow-reversal",
           "type": "cast-start",
-          "cast": "mc:528:4",
+          "cast": "mc:530:4",
           "targets": [],
           "spent": []
         }
@@ -80,7 +80,7 @@
     },
     {
       "image": "counter-terrain-counter-first-return.jpg",
-      "tick": 718,
+      "tick": 720,
       "energy": 87.79999999999991,
       "actors": [
         {
@@ -110,57 +110,81 @@
       ],
       "regions": [
         {
-          "id": "rg:mc:624:6:terrain-impact",
+          "id": "rg:mc:626:6:terrain-impact",
           "source": "mechanics/worldshape/continental-uprising",
           "element": "earth",
-          "expires": 945
+          "shape": {
+            "kind": "disc",
+            "x": 4,
+            "z": -1,
+            "r": 4.2
+          },
+          "expires": 947
         },
         {
-          "id": "rg:mc:703:7:return:footprint:terrain-impact",
+          "id": "rg:mc:705:7:return:footprint:terrain-impact",
           "source": "mechanics/counter/undertow-reversal",
           "element": "water",
-          "expires": 769
+          "shape": {
+            "kind": "disc",
+            "x": 1.673,
+            "z": -2.253,
+            "r": 3
+          },
+          "expires": 771
         },
         {
-          "id": "rg:ev:710:16",
+          "id": "rg:ev:712:16",
           "source": "reaction/earth|water",
           "element": "earth",
-          "expires": 830
+          "shape": {
+            "kind": "disc",
+            "x": 1.673,
+            "z": -2.253,
+            "r": 2.75
+          },
+          "expires": 832
         },
         {
-          "id": "rg:ev:710:17",
+          "id": "rg:ev:712:17",
           "source": "reaction/earth|water",
           "element": "earth",
-          "expires": 830
+          "shape": {
+            "kind": "disc",
+            "x": 2.837,
+            "z": -1.626,
+            "r": 3.3
+          },
+          "expires": 832
         }
       ],
       "terrain": [
         {
-          "id": "mc:624:6",
+          "id": "mc:626:6",
           "uid": "mechanics/worldshape/continental-uprising"
         }
       ],
       "results": [
         {
-          "id": "mc:528:4",
+          "id": "mc:530:4",
           "uid": "mechanics/counter/undertow-reversal",
           "ok": true,
           "reason": null
         },
         {
-          "id": "mc:531:5",
+          "id": "mc:533:5",
           "uid": "mechanics/worldshape/continental-uprising",
           "ok": false,
           "reason": "recovering"
         },
         {
-          "id": "mc:624:6",
+          "id": "mc:626:6",
           "uid": "mechanics/worldshape/continental-uprising",
           "ok": true,
           "reason": null
         },
         {
-          "id": "mc:703:7",
+          "id": "mc:705:7",
           "uid": "mechanics/counter/undertow-reversal",
           "ok": true,
           "reason": null
@@ -168,34 +192,34 @@
       ],
       "events": [
         {
-          "id": "mc:528:4:cast-start",
+          "id": "mc:530:4:cast-start",
           "uid": "mechanics/counter/undertow-reversal",
           "type": "cast-start",
-          "cast": "mc:528:4",
+          "cast": "mc:530:4",
           "targets": [],
           "spent": []
         },
         {
-          "id": "mc:624:6:cast-start",
+          "id": "mc:626:6:cast-start",
           "uid": "mechanics/worldshape/continental-uprising",
           "type": "cast-start",
-          "cast": "mc:624:6",
+          "cast": "mc:626:6",
           "targets": [],
           "spent": []
         },
         {
-          "id": "mc:624:6:terrain-impact",
+          "id": "mc:626:6:terrain-impact",
           "uid": "mechanics/worldshape/continental-uprising",
           "type": "terrain-impact",
-          "cast": "mc:624:6",
+          "cast": "mc:626:6",
           "targets": [],
           "spent": []
         },
         {
-          "id": "mc:703:7:cast-start",
+          "id": "mc:705:7:cast-start",
           "uid": "mechanics/counter/undertow-reversal",
           "type": "cast-start",
-          "cast": "mc:703:7",
+          "cast": "mc:705:7",
           "targets": [],
           "spent": []
         },
@@ -208,25 +232,25 @@
           "spent": []
         },
         {
-          "id": "mc:703:7:return:hit",
+          "id": "mc:705:7:return:hit",
           "uid": "mechanics/counter/undertow-reversal",
           "type": "hit",
-          "cast": "mc:703:7:return",
+          "cast": "mc:705:7:return",
           "targets": [
             "dummy:0"
           ],
           "spent": []
         },
         {
-          "id": "mc:703:7:return:footprint:terrain-impact",
+          "id": "mc:705:7:return:footprint:terrain-impact",
           "uid": "mechanics/counter/undertow-reversal",
           "type": "terrain-impact",
-          "cast": "mc:703:7:return:footprint",
+          "cast": "mc:705:7:return:footprint",
           "targets": [],
           "spent": []
         },
         {
-          "id": "ev:710:16",
+          "id": "ev:712:16",
           "uid": "reaction/earth|water",
           "type": "terrain-impact",
           "cast": null,
@@ -234,7 +258,7 @@
           "spent": []
         },
         {
-          "id": "ev:710:17",
+          "id": "ev:712:17",
           "uid": "reaction/earth|water",
           "type": "terrain-impact",
           "cast": null,

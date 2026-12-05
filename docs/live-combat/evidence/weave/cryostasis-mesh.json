@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 740,
+        "tick": 755,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 836,
+        "tick": 851,
         "energy": 100,
         "cooldowns": {
-          "weave": 1454
+          "weave": 1469
         },
-        "recoveryUntil": 821,
+        "recoveryUntil": 836,
         "bodies": [
           {
             "id": "caster",
@@ -85,9 +85,9 @@
             "health": 1,
             "shield": 0.19999999999999996,
             "at": [
-              1.596,
+              1.597,
               0,
-              -2.422
+              -2.421
             ]
           },
           {
@@ -102,14 +102,14 @@
           }
         ],
         "anchors": [
-          "mc:748:7",
-          "mc:771:8",
-          "mc:794:9"
+          "mc:763:7",
+          "mc:786:8",
+          "mc:809:9"
         ],
         "regions": [
-          "rg:mc:748:7:mc:771:8:810:terrain-impact",
-          "rg:mc:748:7:mc:794:9:810:terrain-impact",
-          "rg:mc:771:8:mc:794:9:810:terrain-impact"
+          "rg:mc:763:7:mc:786:8:837:terrain-impact",
+          "rg:mc:763:7:mc:809:9:837:terrain-impact",
+          "rg:mc:786:8:mc:809:9:837:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -143,7 +143,7 @@
         }
       ],
       "before": {
-        "tick": 1021,
+        "tick": 1036,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -197,12 +197,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1132,
+        "tick": 1147,
         "energy": 98.53333333333323,
         "cooldowns": {
-          "weave": 1748
+          "weave": 1763
         },
-        "recoveryUntil": 1115,
+        "recoveryUntil": 1130,
         "bodies": [
           {
             "id": "caster",
@@ -246,14 +246,14 @@
           }
         ],
         "anchors": [
-          "mc:1024:10",
-          "mc:1056:11",
-          "mc:1088:12"
+          "mc:1039:10",
+          "mc:1071:11",
+          "mc:1103:12"
         ],
         "regions": [
-          "rg:mc:1024:10:mc:1056:11:1107:terrain-impact",
-          "rg:mc:1024:10:mc:1088:12:1107:terrain-impact",
-          "rg:mc:1056:11:mc:1088:12:1107:terrain-impact"
+          "rg:mc:1039:10:mc:1071:11:1134:terrain-impact",
+          "rg:mc:1039:10:mc:1103:12:1134:terrain-impact",
+          "rg:mc:1071:11:mc:1103:12:1134:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -264,22 +264,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 785,
-      "description": "2 placed anchors form 1 live links; first link mc:748:7:mc:771:8"
+      "tick": 800,
+      "description": "2 placed anchors form 1 live links; first link mc:763:7:mc:786:8"
     },
     "payoff": {
-      "tick": 836,
-      "description": "Armored target dummy:0 slowed to ×0.65 on tick 835, then froze at ×0 with brittle exposure and 1.2 remaining vitality."
+      "tick": 851,
+      "description": "Armored target dummy:0 slowed to ×0.65 on tick 850, then froze at ×0 with brittle exposure and 1.2 remaining vitality."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1070,
-      "description": "2 placed anchors form 1 live links; first link mc:1024:10:mc:1056:11"
+      "tick": 1085,
+      "description": "2 placed anchors form 1 live links; first link mc:1039:10:mc:1071:11"
     },
     "payoff": {
-      "tick": 1130,
-      "description": "Armored target dummy:0 slowed to ×0.65 on tick 1129, then froze at ×0 with brittle exposure and 1.2 remaining vitality."
+      "tick": 1145,
+      "description": "Armored target dummy:0 slowed to ×0.65 on tick 1144, then froze at ×0 with brittle exposure and 1.2 remaining vitality."
     }
   }
 }

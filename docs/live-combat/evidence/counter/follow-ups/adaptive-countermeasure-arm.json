@@ -1,0 +1,14 @@
+{
+  "move": "mechanics/counter/adaptive-countermeasure",
+  "route": "arm",
+  "returnId": "mc:500:2:return",
+  "measured": {
+    "target": "caster",
+    "event": "ev:543:9",
+    "followUp": "sandbox/strike",
+    "raw": 0.31666666666666665,
+    "actual": 0.027708333333333328,
+    "multiplier": 0.0875,
+    "singleUseResourceConsumed": true
+  }
+}

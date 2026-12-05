@@ -11,8 +11,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(await readFile(resolve(root, 'presets/mechanics/catalog.json'))).abilities;
 const [family, ...filters] = process.argv.slice(2);
 const moves = catalog.filter(m => m.family === family && (!filters.length || filters.includes(m.id))).map(m=>m.uid);
+const duel = filters.find(key => ['duel', 'duel-counter'].includes(key));
 const retention = filters.find(key => ['retention-base','retention-fixed'].includes(key));
-if (!moves.length && !filters.includes('pairs') && !retention && !filters.includes('duel')) throw Error('Expected family, optional move slugs or pairs');
+if (!moves.length && !filters.includes('pairs') && !retention && !duel) throw Error('Expected family, optional move slugs or pairs');
 const out = resolve(root, process.env.MECHANICS_EVIDENCE_DIR || 'docs/live-combat/evidence', family);
 await mkdir(out,{recursive:true});
 const mime = {
@@ -82,7 +83,7 @@ try {
     url.searchParams.set('warm', '0');
     history.replaceState(null, '', url);
   });
-  const location = filters.includes('duel') ? '/?duel=1&cpu=codex/solarlash&difficulty=apprentice&encounter=aegis-backdraft' : '/#mechanics_worldshape_continental-uprising';
+  const location = duel ? '/?duel=1&cpu=codex/solarlash&difficulty=apprentice&encounter=aegis-backdraft' : '/#mechanics_worldshape_continental-uprising';
   await page.goto('http://127.0.0.1:' + server.address().port + location, {
     waitUntil: 'domcontentloaded'
   });
@@ -100,8 +101,9 @@ try {
     console.error('Sandbox startup', frame.url(), await frame.locator('body').innerText({ timeout: 5000 }));
     throw error;
   }
-  if (filters.includes('duel')) {
-    await (await import('./live/duel.mjs')).run(page, frame, out);
+  if (duel) {
+    const encounter = duel === 'duel-counter' ? await import('./live/duel-counter.mjs') : await import('./live/duel.mjs');
+    await encounter.run(page, frame, out);
   } else {
   await frame.evaluate(async () => {
     const { installArena } = await import('/tools/review-fixtures/arena.mjs');
@@ -129,6 +131,8 @@ try {
   });
   const d = {
     page, frame, out,
+    keyDown: key => { inputs.push({keyDown:key}); return page.keyboard.down(key); },
+    keyUp: key => { inputs.push({keyUp:key}); return page.keyboard.up(key); },
     select: uid => { inputs.push({select:uid}); return page.locator('#list [data-uid="'+uid+'"]').click(); },
     clickCast: () => { inputs.push('Cast'); return page.locator('#castBtn').click(); },
     clickArm: async () => {

@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 8532,
+        "tick": 197,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,21 +63,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 8628,
+        "tick": 293,
         "energy": 99.3333333333333,
         "cooldowns": {
-          "weave": 9222
+          "weave": 887
         },
-        "recoveryUntil": 8619,
+        "recoveryUntil": 284,
         "bodies": [
           {
             "id": "caster",
             "health": 1,
             "shield": 0,
             "at": [
-              1.632,
+              1.596,
               0,
-              -2.344
+              -2.422
             ]
           },
           {
@@ -85,9 +85,9 @@
             "health": 1,
             "shield": 0,
             "at": [
-              9.091,
+              8.665,
               0,
-              0.677
+              0.136
             ]
           },
           {
@@ -112,9 +112,9 @@
           }
         ],
         "anchors": [
-          "mc:8546:91",
-          "mc:8569:92",
-          "mc:8592:93"
+          "mc:211:1",
+          "mc:234:2",
+          "mc:257:3"
         ],
         "regions": [],
         "terrain": [],
@@ -149,7 +149,7 @@
         }
       ],
       "before": {
-        "tick": 8813,
+        "tick": 478,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -203,12 +203,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 8918,
+        "tick": 583,
         "energy": 96.93333333333324,
         "cooldowns": {
-          "weave": 9510
+          "weave": 1175
         },
-        "recoveryUntil": 8907,
+        "recoveryUntil": 572,
         "bodies": [
           {
             "id": "caster",
@@ -227,7 +227,7 @@
             "at": [
               7.23,
               0,
-              -4.781
+              -4.78
             ]
           },
           {
@@ -252,9 +252,9 @@
           }
         ],
         "anchors": [
-          "mc:8816:94",
-          "mc:8848:95",
-          "mc:8880:96"
+          "mc:481:4",
+          "mc:513:5",
+          "mc:545:6"
         ],
         "regions": [],
         "terrain": [],
@@ -266,22 +266,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 8612,
-      "description": "Three linked anchors acquire dummy:0 at [1.6, 0.0, -2.3]"
+      "tick": 277,
+      "description": "Three linked anchors acquire dummy:0 at [1.6, 0.0, -2.4]"
     },
     "payoff": {
-      "tick": 8628,
-      "description": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented"
+      "tick": 293,
+      "description": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented Incoming 0.4; caster vitality 1 → 1."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 8898,
+      "tick": 563,
       "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
     },
     "payoff": {
-      "tick": 8914,
-      "description": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented"
+      "tick": 579,
+      "description": "Incoming construct from dummy:0 severed at the seam, 0.40 damage prevented Incoming 0.4; caster vitality 1 → 1."
     }
   }
 }

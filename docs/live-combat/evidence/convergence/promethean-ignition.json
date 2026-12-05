@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 194,
+        "tick": 193,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 224,
+        "tick": 223,
         "energy": 86.39999999999998,
         "cooldowns": {
-          "convergence": 379
+          "convergence": 378
         },
-        "recoveryUntil": 229,
+        "recoveryUntil": 228,
         "bodies": [
           {
             "id": "caster",
@@ -113,8 +113,8 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:199:1:terrain-impact",
-          "rg:ev:215:5"
+          "rg:mc:198:1:terrain-impact",
+          "rg:ev:214:5"
         ],
         "terrain": [],
         "forms": [],
@@ -151,7 +151,7 @@
         }
       ],
       "before": {
-        "tick": 409,
+        "tick": 408,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -205,13 +205,13 @@
         "pending": 0
       },
       "after": {
-        "tick": 480,
+        "tick": 479,
         "energy": 71.79999999999994,
         "cooldowns": {
-          "worldshape": 836,
-          "convergence": 636
+          "worldshape": 835,
+          "convergence": 635
         },
-        "recoveryUntil": 486,
+        "recoveryUntil": 485,
         "bodies": [
           {
             "id": "caster",
@@ -238,7 +238,7 @@
             "health": 8.9,
             "shield": 0,
             "at": [
-              1.791,
+              1.79,
               0,
               -5.372
             ]
@@ -256,11 +256,11 @@
         ],
         "anchors": [],
         "regions": [
-          "rg:mc:456:3:terrain-impact",
-          "rg:ev:472:11"
+          "rg:mc:455:3:terrain-impact",
+          "rg:ev:471:11"
         ],
         "terrain": [
-          "mc:416:2"
+          "mc:415:2"
         ],
         "forms": [],
         "counterWindows": [],
@@ -270,22 +270,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 207,
+      "tick": 206,
       "description": "water ingredient rg:autocast:mechanics/convergence/promethean-ignition:1 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 223,
+      "tick": 222,
       "description": "Vapor Dominion consumed rg:autocast:mechanics/convergence/promethean-ignition:1; nova struck dummy:0, dummy:1 once each for 1.1; off-shape witness dummy:2 had zero hits"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 464,
-      "description": "water ingredient rg:mc:416:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+      "tick": 463,
+      "description": "water ingredient rg:mc:415:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
     },
     "payoff": {
-      "tick": 480,
-      "description": "Vapor Dominion consumed rg:mc:416:2:terrain-impact; nova struck dummy:0, dummy:1 once each for 1.1; off-shape witness dummy:2 had zero hits"
+      "tick": 479,
+      "description": "Vapor Dominion consumed rg:mc:415:2:terrain-impact; nova struck dummy:0, dummy:1 once each for 1.1; off-shape witness dummy:2 had zero hits"
     }
   }
 }

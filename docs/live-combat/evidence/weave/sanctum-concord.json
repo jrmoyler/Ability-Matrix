@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 6314,
+        "tick": 765,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,21 +63,21 @@
         "pending": 0
       },
       "after": {
-        "tick": 6392,
+        "tick": 843,
         "energy": 96.13333333333331,
         "cooldowns": {
-          "weave": 6998
+          "weave": 1449
         },
-        "recoveryUntil": 6395,
+        "recoveryUntil": 846,
         "bodies": [
           {
             "id": "caster",
             "health": 0.894,
             "shield": 0,
             "at": [
-              2.526,
+              2.397,
               0,
-              -2.332
+              -2.421
             ]
           },
           {
@@ -85,9 +85,9 @@
             "health": 1,
             "shield": 0,
             "at": [
-              1.725,
+              1.597,
               0,
-              -2.332
+              -2.421
             ]
           },
           {
@@ -95,9 +95,9 @@
             "health": 1,
             "shield": 0,
             "at": [
-              1.725,
+              1.597,
               0,
-              -3.582
+              -3.671
             ]
           },
           {
@@ -112,9 +112,9 @@
           }
         ],
         "anchors": [
-          "mc:6322:67",
-          "mc:6345:68",
-          "mc:6368:69"
+          "mc:773:7",
+          "mc:796:8",
+          "mc:819:9"
         ],
         "regions": [],
         "terrain": [],
@@ -149,7 +149,7 @@
         }
       ],
       "before": {
-        "tick": 6577,
+        "tick": 1028,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -203,12 +203,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 6682,
+        "tick": 1133,
         "energy": 96.93333333333324,
         "cooldowns": {
-          "weave": 7274
+          "weave": 1725
         },
-        "recoveryUntil": 6671,
+        "recoveryUntil": 1122,
         "bodies": [
           {
             "id": "caster",
@@ -252,9 +252,9 @@
           }
         ],
         "anchors": [
-          "mc:6580:70",
-          "mc:6612:71",
-          "mc:6644:72"
+          "mc:1031:10",
+          "mc:1063:11",
+          "mc:1095:12"
         ],
         "regions": [],
         "terrain": [],
@@ -266,21 +266,21 @@
   },
   "cast": {
     "trigger": {
-      "tick": 6359,
-      "description": "2 placed anchors form 1 live links; first link mc:6322:67:mc:6345:68"
+      "tick": 810,
+      "description": "2 placed anchors form 1 live links; first link mc:773:7:mc:796:8"
     },
     "payoff": {
-      "tick": 6387,
+      "tick": 838,
       "description": "Consecrated lane reduced incoming 0.2 to 0.106; HP 1 → 0.894."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 6626,
-      "description": "2 placed anchors form 1 live links; first link mc:6580:70:mc:6612:71"
+      "tick": 1077,
+      "description": "2 placed anchors form 1 live links; first link mc:1031:10:mc:1063:11"
     },
     "payoff": {
-      "tick": 6663,
+      "tick": 1114,
       "description": "Consecrated lane reduced incoming 0.2 to 0.106; HP 1 → 0.894."
     }
   }

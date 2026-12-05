@@ -14,11 +14,11 @@
       ],
       "expected": "Fusion before the ingredient is available must refuse and refund.",
       "observed": {
-        "id": "mc:237:2",
+        "id": "mc:236:2",
         "ownerId": "caster",
         "family": "convergence",
         "uid": "mechanics/convergence/hydrodynamic-synthesis",
-        "tick": 252,
+        "tick": 251,
         "ok": false,
         "reason": "needs a compatible active region"
       },
@@ -27,19 +27,19 @@
         "weave-convergence-contested-payoff.jpg"
       ],
       "before": {
-        "tick": 235,
+        "tick": 234,
         "energy": 99.86666666666663,
         "held": null,
         "anchors": [
-          "mc:197:1"
+          "mc:196:1"
         ],
         "results": [
           {
-            "id": "mc:197:1",
+            "id": "mc:196:1",
             "ownerId": "caster",
             "family": "weave",
             "uid": "mechanics/weave/infernal-circuit",
-            "tick": 209,
+            "tick": 208,
             "ok": true,
             "reason": null
           }
@@ -49,19 +49,19 @@
         "reactions": []
       },
       "chargeLedger": {
-        "tick": 244,
+        "tick": 243,
         "energy": 81.6,
         "held": null,
         "anchors": [
-          "mc:197:1"
+          "mc:196:1"
         ],
         "results": [
           {
-            "id": "mc:197:1",
+            "id": "mc:196:1",
             "ownerId": "caster",
             "family": "weave",
             "uid": "mechanics/weave/infernal-circuit",
-            "tick": 209,
+            "tick": 208,
             "ok": true,
             "reason": null
           }
@@ -71,28 +71,28 @@
         "reactions": []
       },
       "after": {
-        "tick": 256,
+        "tick": 255,
         "energy": 100,
         "held": null,
         "anchors": [
-          "mc:197:1"
+          "mc:196:1"
         ],
         "results": [
           {
-            "id": "mc:197:1",
+            "id": "mc:196:1",
             "ownerId": "caster",
             "family": "weave",
             "uid": "mechanics/weave/infernal-circuit",
-            "tick": 209,
+            "tick": 208,
             "ok": true,
             "reason": null
           },
           {
-            "id": "mc:237:2",
+            "id": "mc:236:2",
             "ownerId": "caster",
             "family": "convergence",
             "uid": "mechanics/convergence/hydrodynamic-synthesis",
-            "tick": 252,
+            "tick": 251,
             "ok": false,
             "reason": "needs a compatible active region"
           }
@@ -113,12 +113,12 @@
         "impact": {
           "id": "mc:335:4:terrain-impact",
           "consumed": [
-            "rg:mc:197:1:mc:278:3:342:terrain-impact"
+            "rg:mc:196:1:mc:277:3:342:terrain-impact"
           ]
         },
         "reaction": {
           "sources": [
-            "mc:197:1:mc:278:3:342:terrain-impact",
+            "mc:196:1:mc:277:3:342:terrain-impact",
             "mc:335:4:terrain-impact"
           ],
           "kind": "Vapor Dominion",
@@ -137,41 +137,41 @@
         "energy": 100,
         "held": null,
         "anchors": [
-          "mc:197:1",
-          "mc:278:3"
+          "mc:196:1",
+          "mc:277:3"
         ],
         "results": [
           {
-            "id": "mc:197:1",
+            "id": "mc:196:1",
             "ownerId": "caster",
             "family": "weave",
             "uid": "mechanics/weave/infernal-circuit",
-            "tick": 209,
+            "tick": 208,
             "ok": true,
             "reason": null
           },
           {
-            "id": "mc:237:2",
+            "id": "mc:236:2",
             "ownerId": "caster",
             "family": "convergence",
             "uid": "mechanics/convergence/hydrodynamic-synthesis",
-            "tick": 252,
+            "tick": 251,
             "ok": false,
             "reason": "needs a compatible active region"
           },
           {
-            "id": "mc:278:3",
+            "id": "mc:277:3",
             "ownerId": "caster",
             "family": "weave",
             "uid": "mechanics/weave/infernal-circuit",
-            "tick": 290,
+            "tick": 289,
             "ok": true,
             "reason": null
           }
         ],
         "regions": [
           {
-            "id": "rg:mc:197:1:mc:278:3:324:terrain-impact",
+            "id": "rg:mc:196:1:mc:277:3:324:terrain-impact",
             "uid": "mechanics/weave/infernal-circuit",
             "element": "fire",
             "expiry": 342
@@ -185,34 +185,34 @@
         "energy": 86.13333333333331,
         "held": null,
         "anchors": [
-          "mc:197:1",
-          "mc:278:3"
+          "mc:196:1",
+          "mc:277:3"
         ],
         "results": [
           {
-            "id": "mc:197:1",
+            "id": "mc:196:1",
             "ownerId": "caster",
             "family": "weave",
             "uid": "mechanics/weave/infernal-circuit",
-            "tick": 209,
+            "tick": 208,
             "ok": true,
             "reason": null
           },
           {
-            "id": "mc:237:2",
+            "id": "mc:236:2",
             "ownerId": "caster",
             "family": "convergence",
             "uid": "mechanics/convergence/hydrodynamic-synthesis",
-            "tick": 252,
+            "tick": 251,
             "ok": false,
             "reason": "needs a compatible active region"
           },
           {
-            "id": "mc:278:3",
+            "id": "mc:277:3",
             "ownerId": "caster",
             "family": "weave",
             "uid": "mechanics/weave/infernal-circuit",
-            "tick": 290,
+            "tick": 289,
             "ok": true,
             "reason": null
           },
@@ -244,14 +244,14 @@
           {
             "id": "mc:335:4:terrain-impact",
             "consumed": [
-              "rg:mc:197:1:mc:278:3:342:terrain-impact"
+              "rg:mc:196:1:mc:277:3:342:terrain-impact"
             ]
           }
         ],
         "reactions": [
           {
             "sources": [
-              "mc:197:1:mc:278:3:342:terrain-impact",
+              "mc:196:1:mc:277:3:342:terrain-impact",
               "mc:335:4:terrain-impact"
             ],
             "kind": "Vapor Dominion",

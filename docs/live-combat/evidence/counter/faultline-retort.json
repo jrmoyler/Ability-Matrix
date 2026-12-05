@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 1225,
+        "tick": 2255,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,12 +63,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1309,
+        "tick": 2351,
         "energy": 100,
         "cooldowns": {
-          "counter": 1272
+          "counter": 2314
         },
-        "recoveryUntil": 1254,
+        "recoveryUntil": 2296,
         "bodies": [
           {
             "id": "caster",
@@ -123,7 +123,7 @@
         }
       ],
       "before": {
-        "tick": 1494,
+        "tick": 2536,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -177,12 +177,12 @@
         "pending": 0
       },
       "after": {
-        "tick": 1549,
+        "tick": 2591,
         "energy": 93.33333333333331,
         "cooldowns": {
-          "counter": 1573
+          "counter": 2615
         },
-        "recoveryUntil": 1555,
+        "recoveryUntil": 2597,
         "bodies": [
           {
             "id": "caster",
@@ -226,21 +226,21 @@
   },
   "cast": {
     "trigger": {
-      "tick": 1231,
-      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 1233"
+      "tick": 2273,
+      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 2275"
     },
     "payoff": {
-      "tick": 1236,
+      "tick": 2278,
       "description": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; ridge at 0.98,0,-4.453 raised ground to 0.65 m and blocks line of sight; dummy:1 splash vitality 1 → 0.7; guard consumed"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1532,
-      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 1534"
+      "tick": 2574,
+      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 2576"
     },
     "payoff": {
-      "tick": 1538,
+      "tick": 2580,
       "description": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; ridge at 0.98,0,-4.453 raised ground to 0.65 m and blocks line of sight; dummy:1 splash vitality 1 → 0.7; guard consumed"
     }
   }

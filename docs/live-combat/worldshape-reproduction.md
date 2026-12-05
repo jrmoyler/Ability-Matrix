@@ -8,12 +8,22 @@ node tools/live-combat.mjs worldshape pairs
 node --test tests/worldshape-expansion.test.mjs tests/world-domains.test.mjs
 node tools/live/worldshape-relay.mjs ../base
 node tools/live/worldshape-relay.mjs .
+node tools/live/worldshape-surfaces.mjs ../base
+node tools/live/worldshape-surfaces.mjs .
 ```
 
-The family suite selects each catalog entry, clicks Cast, then starts a fresh encounter for Arm and clicks the projected arena floor. Each route records the legal placement frame and its gameplay outcome. The world fixture moves visible training targets clear of ridge placement and into the formed terrain. The final ten use the normal Cast recipe for opponents and prerequisite spells. Manual Crimson Biome, Hollow Frontier and Leyline Dominion use explicitly staged training inputs for the hostile blow, hostile construct and channel spell. The Endless Dusk manual route uses keyboard movement.
+The family suite selects each catalog entry, clicks Cast, then starts a fresh encounter for Arm and clicks the projected arena floor. Each route records the legal placement frame and its gameplay outcome. The world fixture moves visible training targets clear of ridge placement and into the formed terrain. The final ten use the normal Cast recipe for opponents and prerequisite spells. Manual Crimson Biome turns on the incoming drill, Leyline Dominion arms and aims a standard pollen spell, and Hollow Frontier uses a labeled hostile construct as its deterministic opponent input. The Endless Dusk manual route uses keyboard movement.
 
-Storm Conduction, Wildfire, Firestorm and Prism Cathedral are distinct substrate cases in the pair runner. They arm and aim standard spells through the spellbook against an existing terrain field. The terrain pairings place every imprint, ridge and anchor using the shell and arena controls. Captures use a fixed 30 Hz clock. For the Ice, Earth, Crystal, Water and Wind terrain routes, physical WASD inputs move the player through the field or against its ridges. The observer compares the actual position with requested locomotion, measures the downstream component or verifies a failed entry into solid terrain. For ice it measures velocity after key release against ordinary ground braking.
+Storm Conduction, Wildfire, Firestorm and Prism Cathedral are distinct substrate cases in the pair runner. They arm and aim standard spells through the spellbook against an existing terrain field. The sound chamber receives two labeled opposing sound hits; controlled rain, a shaded target and a chilled ally supply explicit environmental prerequisites for the expanded fields. The terrain pairings place every imprint, ridge and anchor using the shell and arena controls. Captures use a fixed 30 Hz clock. For the Ice, Earth, Crystal, Water and Wind terrain routes, physical WASD inputs move the player through the field or against its ridges. The observer compares the actual position with requested locomotion, measures the downstream component or verifies a failed entry into solid terrain. For ice it measures velocity after key release against ordinary ground braking.
 
 Glacier's Dominion now reduces steering acceleration and braking to half their ordinary values on the shelf. The combat spec specifies slippery traversal and gives no friction coefficient. Full walking speed, dash timing, cast energy and cooldown retain their existing values. The shelf's radius, formation, expiry and collision geometry determine where the change applies.
 
 Floodplain's water now supports submerged ragdoll joints at the same 0.105 m waterline used by its rendered foam. The solver determines immersion from the joint's diameter. The test measures −5 m/s² at half immersion under −10 m/s² test gravity and restores −10 after expiry. The spec does not define stacking with another ability already carrying a body. Both contributions remain live, with the stronger support determining the joint's remaining weight. Leaving the water restores the other ability's support and preserves its ownership.
+
+The same 2 m/s walker stopped after 0.06 m on either surface at base commit `a8237db`. On the integrated branch it stopped after 0.15 m on ice and 0.06 m on ordinary ground. The half-submerged joint accelerated vertically under gravity at −10 m/s² on base and −5 m/s² after the correction. Both experiments drive the production solvers with fixed initial conditions. [Base solver trace](evidence/worldshape/regressions/surfaces-before.json) · [Corrected solver trace](evidence/worldshape/regressions/surfaces-after.json)
+
+To rerun a single interaction after a correction, set `WORLDSHAPE_CASE` when running the pair driver. The four opening orders are `field-first`, `charge-first`, `wall-first` and `anchors-first`. The material cases are `Wildfire`, `Firestorm`, `Storm Conduction` and `Prism Cathedral`.
+
+```sh
+WORLDSHAPE_CASE='Prism Cathedral' node tools/live-combat.mjs worldshape pairs
+```

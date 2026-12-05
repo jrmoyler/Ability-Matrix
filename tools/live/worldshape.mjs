@@ -1,6 +1,7 @@
 // Both controls use the same simulation and fixed arena clock. When a field
 // needs a participant, the named live training dummy walks into the field after
 // legal placement. No fixture calls worldshape.activate or edits the output ledger.
+import { prepare, evidence, witnessed } from './worldshape-witness.mjs';
 import { stage as domainSetup, observe as domainProof } from '../review-fixtures/worldshape.mjs';
 
 const round = value => Number(value.toFixed(3));
@@ -20,18 +21,42 @@ export function stage(ctx) {
   state.clock=app.elapsed;
   if (!state.ready) {
     // No caster may place a ridge through an occupied body.
-    app.dummies.ownSlots.forEach(({dummy},i)=>dummy.place((i-1)*3.5,-9.2,0));
+    app.dummies.ownSlots.forEach(({dummy},i)=>dummy.place((i-1)*3.5,i===1?-7.5:-9.2,0));
     state.ready=true;
     state.clearedBuildSite=true;
   }
-  if (p.domain && mode==='arm' && p.element!=='shadow') domainSetup(ctx);
   const r=fieldOf(ctx);
-  if (!r || state.placed || p.domain) return;
+  if (p.domain && mode==='arm') {
+    if(['blood','arcane','force'].includes(p.element)) {
+      if(r && !state.placed){
+        const slot=app.dummies.ownSlots.find(({dummy})=>dummy.alive);
+        if(slot){
+          slot.dummy.place(r.position[0]+.29*r.direction[0],r.position[2]+.29*r.direction[2],0);
+          state.placed=true;
+        }
+      }
+    } else if(p.element!=='shadow') domainSetup(ctx);
+  }
+  if (r && p.element==='void') {
+    const owned=[...m.regions.values()].find(v=>v.teamId==='targets' &&
+      ['review/rune-construct','sandbox/domain-arcane'].includes(v.sourceUid));
+    if(owned)state.hostileImprint={id:owned.id,expiry:owned.expiresTick};
+  }
+  if (r && p.element==='time' && r.recorded?.length)
+    state.recorded=r.recorded.map(v=>[...v]);
+  if (!r || p.domain) return;
+  if(state.placed){prepare(ctx,r);return;}
   const slot=app.dummies.ownSlots.find(({dummy})=>dummy.alive);
   if (!slot) return;
-  const [dx,,dz]=r.direction, side=p.element==='sound'?2.05:0.17;
+  const [dx,,dz]=r.direction, side=p.element==='nature'?2.85:p.element==='poison'?.65:0.17;
   const [x,,z]=r.position;
   slot.dummy.place(x+dz*side+.32*dx, z-dx*side+.32*dz,0);
+  if(p.element==='poison'){
+    const other=app.dummies.ownSlots[1].dummy;
+    other.place(x+dz*2.05+.32*dx,z-dx*2.05+.32*dz,0);
+    state.host=app.combat._dummyId(slot.dummy);
+    state.secondary=app.combat._dummyId(other);
+  }
   state.placed=true;
 }
 
@@ -58,6 +83,21 @@ export function observe(ctx) {
   if(prev && caster.shields>prev.shield) state.shield='caster shield '+round(prev.shield)+' → '+round(caster.shields);
   if(prev && caster.health>prev.health) state.heal='caster health '+round(prev.health)+' → '+round(caster.health);
   if(p.domain) {
+    if(out.payoff && p.element==='void'){
+      const old=state.hostileImprint;
+      if(!old || old.expiry<=m.tick || m.regions.has(old.id))delete out.payoff;
+      else out.payoff+=' · removed '+old.id+' before tick '+old.expiry;
+    }
+    if(out.payoff && p.element==='time'){
+      if(!r.restored || !state.recorded?.length)delete out.payoff;
+      else out.payoff+=' · restored causeway, recorded at '+state.recorded[0].map(round).join(', ');
+    }
+    if(out.payoff && p.element==='tech'){
+      const victim=r.lockId;
+      const shots=m.recentEvents.filter(e=>e.abilityUid===p.uid && e.type==='hit' && e.targetIds.includes(victim));
+      if(!shots.some(e=>Math.abs(e.damage-p.damage)<.0001) || !shots.some(e=>Math.abs(e.damage-p.damage*2.1)<.0001))delete out.payoff;
+      else out.payoff+=' · same lock '+victim+' from '+round(p.damage)+' to '+round(p.damage*2.1);
+    }
     if (out.payoff) {
       if(p.element==='blood' && !state.heal || p.element==='force' && !state.shield) delete out.payoff;
       else if(state.hit || state.heal || state.shield) out.payoff += ' · '+[state.hit,state.heal,state.shield].filter(Boolean).join(' · ');
@@ -91,7 +131,10 @@ export function observe(ctx) {
       const dry=app._vendorHost.settings.move.deceleration;
       if(Math.abs(braking-dry*.5)<.1) out.payoff='After movement key release on the shelf: player speed '+round(state.speed)+' → '+round(speed)+' m/s. Braking '+round(braking)+' m/s²; ordinary ground '+dry+' m/s²; '+r.ridges.length+' cover ridges';
     }
-  } else if(p.element==='holy' && state.shield) out.payoff=state.shield;
+  } else if(witnessed.has(p.element)){
+    const proof=evidence(ctx,r);if(proof)state.rule=proof;
+    if(state.rule)out.payoff=state.rule;
+  }
   else if(state.hit && m.tick>=state.contactTick+2) out.payoff=p.name+' '+state.hit+' · field persists through tick '+r.expiresTick;
   return out;
 }
@@ -101,22 +144,42 @@ export function observe(ctx) {
 // attacker and prerequisite spell in tools/review-fixtures/worldshape.mjs.
 export async function manual(d,uid) {
   await d.aim(1,-3);
-  if(!uid.endsWith('/the-endless-dusk')) return;
-  await d.advance(24);
+  const blood=uid.endsWith('/the-crimson-biome'), relay=uid.endsWith('/leyline-dominion');
+  if(!blood && !relay && !uid.endsWith('/the-endless-dusk')) return;
+  await d.advance(26);
+  if(blood){
+    const {drill}=await import('./counter.mjs');
+    await drill(d,true);
+    try{
+      for(let i=0;i<80;i++){if((await d.advance(3)).done)break;}
+    }finally{await drill(d,false);}
+    return;
+  }
+  if(relay){
+    await d.select('codex/pollen');
+    await d.clickArm();
+    await d.frame.waitForFunction(() => app.slot?.uid === 'codex/pollen' && app.activeAim.isArmed);
+    await d.advance(3);await d.aim(1,-3);
+    return;
+  }
+  await d.frame.evaluate(()=>window.focus());
+  await d.aim(0,-2);
   for(let i=0;i<65;i++) {
     const info=await d.frame.evaluate(()=>{
       const h=app.combat.mechanics,s=h.systems;
       const r=[...s.worldshape.regions.values()].find(r=>r.uid.endsWith('/the-endless-dusk'));
       if(!r || [...h.presentation.items.values()].some(i=>i.data.domainBeat==='traverse'))return null;
-      const gate=r.position.map((v,i)=>v+(i===0?-1.8*r.direction[2]:i===2?1.8*r.direction[0]:0));
+      const body=app.character.position;
+      const gate=[-1,1].map(sign=>[r.position[0]+sign*1.8*r.direction[2],0,r.position[2]-sign*1.8*r.direction[0]])
+        .sort((a,b)=>Math.hypot(a[0]-body.x,a[2]-body.z)-Math.hypot(b[0]-body.x,b[2]-body.z))[0];
       const v=app.camera.getWorldDirection(app.character.position.clone()); v.y=0; v.normalize();
       const x=gate[0]-app.character.position.x,z=gate[2]-app.character.position.z;
       const f=x*v.x+z*v.z,side=x*(-v.z)+z*v.x;
       return Math.abs(f)>Math.abs(side)?(f>0?'w':'s'):(side>0?'d':'a');
     });
     if(!info)break;
-    await d.page.keyboard.down(info);
-    try {await d.advance(2);} finally {await d.page.keyboard.up(info);}
+    await d.keyDown(info);
+    try {await d.advance(2);} finally {await d.keyUp(info);}
   }
 }
 
@@ -124,7 +187,8 @@ export async function manual(d,uid) {
 export async function exercise(d,uid) {
   const slug=uid.split('/').at(-1);
   const walking=['continental-uprising','the-glass-labyrinth','glaciers-dominion','the-living-floodplain','jetstream-province'];
-  if(!walking.includes(slug)) return;
+  const acoustic=slug==='resonant-amphitheater', cosmic=slug==='celestial-fracture';
+  if(!walking.includes(slug) && !acoustic && !cosmic) return;
   let formed=false;
   for(let attempt=0;attempt<35;attempt++) {
     await d.advance(4);
@@ -132,6 +196,15 @@ export async function exercise(d,uid) {
     if(formed)break;
   }
   if(!formed) throw Error('No live terrain after the input for '+uid);
+  if(cosmic){
+    const {drill}=await import('./counter.mjs');
+    await drill(d,true);
+    try{
+      for(let i=0;i<90;i++){if((await d.advance(3)).done)break;}
+    }finally{await drill(d,false);}
+    return;
+  }
+  if(acoustic)await d.advance(6);
   await d.frame.evaluate(()=>window.focus());
   // Actual arena click gives the child frame keyboard focus. The mechanic's
   // one-shot aim is consumed by this point.
@@ -150,9 +223,9 @@ export async function exercise(d,uid) {
       return Math.abs(forward)>Math.abs(side)?(forward>0?'w':'s'):(side>0?'d':'a');
     },slug);
     if(!aim)break;
-    await d.page.keyboard.down(aim);
+    await d.keyDown(aim);
     let status;
-    try{status=await d.advance(3);}finally{await d.page.keyboard.up(aim);}
+    try{status=await d.advance(3);}finally{await d.keyUp(aim);}
     if(slug==='glaciers-dominion' && n>=3) status=await d.advance(2);
     if(status.done)break;
   }

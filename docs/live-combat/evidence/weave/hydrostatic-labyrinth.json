@@ -9,7 +9,7 @@
         "Cast"
       ],
       "before": {
-        "tick": 1866,
+        "tick": 194,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -63,31 +63,31 @@
         "pending": 0
       },
       "after": {
-        "tick": 1944,
-        "energy": 96.13333333333331,
+        "tick": 296,
+        "energy": 100,
         "cooldowns": {
-          "weave": 2550
+          "weave": 864
         },
-        "recoveryUntil": 1947,
+        "recoveryUntil": 261,
         "bodies": [
           {
             "id": "caster",
             "health": 1,
             "shield": 0,
             "at": [
+              6.058,
               0,
-              0,
-              0
+              -2.119
             ]
           },
           {
-            "id": "dummy:1",
-            "health": 0.35,
-            "shield": 0,
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0.9999999999999999,
             "at": [
-              2.04,
+              2.767,
               0,
-              -4.297
+              -2.619
             ]
           },
           {
@@ -95,19 +95,21 @@
             "health": 1,
             "shield": 0,
             "at": [
-              -3.7,
+              -0.635,
               0,
-              -4.2
+              -2.573
             ]
           }
         ],
         "anchors": [
-          "mc:1874:19",
-          "mc:1897:20",
-          "mc:1920:21"
+          "mc:196:1",
+          "mc:219:2",
+          "mc:234:3"
         ],
         "regions": [
-          "rg:mc:1874:19:mc:1897:20:1920:terrain-impact"
+          "rg:mc:196:1:mc:219:2:288:terrain-impact",
+          "rg:mc:196:1:mc:234:3:288:terrain-impact",
+          "rg:mc:219:2:mc:234:3:288:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -141,7 +143,7 @@
         }
       ],
       "before": {
-        "tick": 2129,
+        "tick": 481,
         "energy": 100,
         "cooldowns": {},
         "recoveryUntil": 0,
@@ -195,21 +197,31 @@
         "pending": 0
       },
       "after": {
-        "tick": 2234,
+        "tick": 586,
         "energy": 96.93333333333324,
         "cooldowns": {
-          "weave": 2826
+          "weave": 1178
         },
-        "recoveryUntil": 2223,
+        "recoveryUntil": 575,
         "bodies": [
           {
             "id": "caster",
             "health": 1,
             "shield": 0,
             "at": [
+              3.803,
               0,
+              -5.17
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 2,
+            "at": [
+              0.386,
               0,
-              0
+              -3.696
             ]
           },
           {
@@ -217,21 +229,21 @@
             "health": 1,
             "shield": 0,
             "at": [
-              -3.7,
+              -1.976,
               0,
-              -4.2
+              -1.765
             ]
           }
         ],
         "anchors": [
-          "mc:2132:22",
-          "mc:2164:23",
-          "mc:2196:24"
+          "mc:484:4",
+          "mc:516:5",
+          "mc:548:6"
         ],
         "regions": [
-          "rg:mc:2132:22:mc:2164:23:2232:terrain-impact",
-          "rg:mc:2132:22:mc:2196:24:2232:terrain-impact",
-          "rg:mc:2164:23:mc:2196:24:2232:terrain-impact"
+          "rg:mc:484:4:mc:516:5:576:terrain-impact",
+          "rg:mc:484:4:mc:548:6:576:terrain-impact",
+          "rg:mc:516:5:mc:548:6:576:terrain-impact"
         ],
         "terrain": [],
         "forms": [],
@@ -242,22 +254,22 @@
   },
   "cast": {
     "trigger": {
-      "tick": 1911,
-      "description": "2 placed anchors form 1 live links; first link mc:1874:19:mc:1897:20"
+      "tick": 233,
+      "description": "2 placed anchors form 1 live links; first link mc:196:1:mc:219:2"
     },
     "payoff": {
-      "tick": 1935,
-      "description": "mc:1874:19:flood:1934 hit dummy:0: vitality 1 → 0; exposure wet; 3 links remain."
+      "tick": 294,
+      "description": "mc:196:1:flood:293 hit dummy:0: vitality 3 → 2.65; exposure wet; 3 links remain. Current carried dummy:0 from [2.405,0,-2.832] to [2.767,0,-2.619]. Projectile crossed [1.596,0,-2.422] toward [6.058,0,-2.119], bent to [5.451,0,-0.155]; caster retained 1 HP."
     }
   },
   "arm": {
     "trigger": {
-      "tick": 2178,
-      "description": "2 placed anchors form 1 live links; first link mc:2132:22:mc:2164:23"
+      "tick": 530,
+      "description": "2 placed anchors form 1 live links; first link mc:484:4:mc:516:5"
     },
     "payoff": {
-      "tick": 2211,
-      "description": "mc:2132:22:flood:2210 hit dummy:0: vitality 1 → 0; exposure wet; 3 links remain."
+      "tick": 567,
+      "description": "mc:484:4:flood:562 hit dummy:1: vitality 1 → 0; exposure wet; 3 links remain. Current carried dummy:0 from [-0.033,0,-3.667] to [0.386,0,-3.696]. Projectile crossed [-0.05,0,-2.9] toward [3.803,0,-5.17], bent to [4.411,0,-3.208]; caster retained 1 HP."
     }
   }
 }

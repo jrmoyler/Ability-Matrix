@@ -1,0 +1,14 @@
+{
+  "move": "mechanics/counter/briar-retribution",
+  "route": "arm",
+  "returnId": "mc:1028:6:return",
+  "measured": {
+    "target": "caster",
+    "event": "drill:3",
+    "followUp": "practice/telegraphed-strike",
+    "raw": 0.3,
+    "actual": 0.15,
+    "multiplier": 0.5,
+    "singleUseResourceConsumed": true
+  }
+}

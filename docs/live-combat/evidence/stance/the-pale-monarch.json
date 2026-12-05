@@ -1,23 +1,242 @@
 {
   "uid": "mechanics/stance/the-pale-monarch",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-pale-monarch"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1447,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1543,
+        "energy": 97.19999999999983,
+        "cooldowns": {
+          "stance": 2001
+        },
+        "recoveryUntil": 1491,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.34687500000000004,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1461:5:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-pale-monarch"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1728,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1802,
+        "energy": 82.99999999999974,
+        "cooldowns": {
+          "stance": 2271
+        },
+        "recoveryUntil": 1761,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.85,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 0.04999999999999993,
+            "shield": 0,
+            "at": [
+              -1.25,
+              0,
+              0.67
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1731:7:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 1447,
+      "tick": 1487,
       "description": "The Pale Monarch held; bank 0.653 from absorbed damage; caster health 0.347, sovereignty 88.33"
     },
     "payoff": {
-      "tick": 1464,
-      "description": "The Pale Monarch released; dummy:0 health + shield 0.650 → 0.000; bank 0.653 and held form consumed. Signature observations: retort=hit dummy:0 0.35"
+      "tick": 1504,
+      "description": "The Pale Monarch released; dummy:0 health + shield 1.000 → 0.000; hit mc:1461:5:finish (1.453); bank 0.653 and held form consumed. Signature observations: crystalline ammo=1; released shard at dummy:2 for 0.35"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 1750,
+      "tick": 1790,
       "description": "The Pale Monarch held; bank 0.150 from absorbed damage; caster health 0.850, sovereignty 82.83"
     },
     "payoff": {
-      "tick": 1766,
-      "description": "The Pale Monarch released; dummy:0 health + shield 1.000 → 0.000; bank 0.150 and held form consumed. Signature observations: crystalline ammo=1; released shard at dummy:0 for 0.35"
+      "tick": 1800,
+      "description": "The Pale Monarch released; dummy:0 health + shield 1.000 → 0.000; hit mc:1731:7:finish (0.950); bank 0.150 and held form consumed. Signature observations: crystalline ammo=1; released shard at dummy:0 for 0.35"
     }
   }
 }

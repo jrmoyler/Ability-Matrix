@@ -1,0 +1,252 @@
+{
+  "uid": "mechanics/stance/seraphic-judgment",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/seraphic-judgment"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 2160,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2256,
+        "energy": 97.19999999999983,
+        "cooldowns": {
+          "stance": 2714
+        },
+        "recoveryUntil": 2204,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.30311562500000006,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 0.5,
+            "shield": 0.42763359375,
+            "at": [
+              -1.25,
+              0,
+              0.67
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:2174:13:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/seraphic-judgment"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 2441,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2515,
+        "energy": 82.99999999999974,
+        "cooldowns": {
+          "stance": 2984
+        },
+        "recoveryUntil": 2474,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.835,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 0.5,
+            "shield": 0.10125,
+            "at": [
+              -1.25,
+              0,
+              0.67
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:2444:15:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 2200,
+      "description": "Seraphic Judgment held; bank 0.570 from absorbed damage; caster health 0.303, sovereignty 88.33"
+    },
+    "payoff": {
+      "tick": 2217,
+      "description": "Seraphic Judgment released; dummy:0 health + shield 1.000 → 0.000; hit mc:2174:13:finish (1.570); bank 0.570 and held form consumed. Signature observations: wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.11; wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.24; wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.43"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2503,
+      "description": "Seraphic Judgment held; bank 0.135 from absorbed damage; caster health 0.835, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 2513,
+      "description": "Seraphic Judgment released; dummy:0 health + shield 1.000 → 0.000; hit mc:2444:15:finish (1.135); bank 0.135 and held form consumed. Signature observations: wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.1"
+    }
+  }
+}

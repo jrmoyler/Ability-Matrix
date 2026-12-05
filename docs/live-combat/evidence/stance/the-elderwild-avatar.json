@@ -1,0 +1,253 @@
+{
+  "uid": "mechanics/stance/the-elderwild-avatar",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-elderwild-avatar"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1535,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1619,
+        "energy": 97.19999999999983,
+        "cooldowns": {
+          "stance": 2077
+        },
+        "recoveryUntil": 1567,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.2785206,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1537:9:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-elderwild-avatar"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1804,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1878,
+        "energy": 82.99999999999974,
+        "cooldowns": {
+          "stance": 2347
+        },
+        "recoveryUntil": 1837,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.8260000000000001,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.03400000000000003,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 0.03400000000000003,
+            "shield": 0,
+            "at": [
+              -1.25,
+              0,
+              0.67
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1807:11:root:1865:terrain-impact",
+          "rg:mc:1807:11:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1563,
+      "description": "The Elderwild Avatar held; bank 0.522 from absorbed damage; caster health 0.279, sovereignty 88.33"
+    },
+    "payoff": {
+      "tick": 1580,
+      "description": "The Elderwild Avatar released; dummy:0 health + shield 1.000 → 0.000; hit mc:1537:9:finish (1.362); bank 0.522 and held form consumed. Signature observations: root=terrain-impact  0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1866,
+      "description": "The Elderwild Avatar held; bank 0.126 from absorbed damage; caster health 0.826, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1876,
+      "description": "The Elderwild Avatar released; dummy:0 health + shield 1.000 → 0.034; hit mc:1807:11:finish (0.966); bank 0.126 and held form consumed. Signature observations: root=terrain-impact  0"
+    }
+  }
+}

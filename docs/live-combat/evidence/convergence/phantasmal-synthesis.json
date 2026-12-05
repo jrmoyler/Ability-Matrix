@@ -1,23 +1,294 @@
 {
   "uid": "mechanics/convergence/phantasmal-synthesis",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/phantasmal-synthesis"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 736,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 796,
+        "energy": 91.79999999999995,
+        "cooldowns": {
+          "convergence": 957
+        },
+        "recoveryUntil": 779,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.2305,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:747:4:terrain-impact",
+          "rg:ev:764:22",
+          "rg:mc:747:4:response:1:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/phantasmal-synthesis"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-endless-dusk"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/phantasmal-synthesis"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 981,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1070,
+        "energy": 75.59999999999992,
+        "cooldowns": {
+          "worldshape": 1408,
+          "convergence": 1238
+        },
+        "recoveryUntil": 1060,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.43,
+            "shield": 0,
+            "at": [
+              0.918,
+              0,
+              -3.133
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.2305,
+            "shield": 0,
+            "at": [
+              3.435,
+              0,
+              -3.506
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 9.2305,
+            "shield": 0,
+            "at": [
+              0.099,
+              0,
+              -5.514
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1028:6:terrain-impact",
+          "rg:ev:1045:34",
+          "rg:mc:1028:6:response:0:terrain-impact",
+          "rg:mc:1028:6:response:1:terrain-impact"
+        ],
+        "terrain": [
+          "mc:988:5"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 13380,
-      "description": "shadow ingredient rg:autocast:mechanics/convergence/phantasmal-synthesis:19 from sandbox/imprint in charge radius"
+      "tick": 755,
+      "description": "shadow ingredient rg:autocast:mechanics/convergence/phantasmal-synthesis:2 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 13413,
-      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:autocast:mechanics/convergence/phantasmal-synthesis:19"
+      "tick": 788,
+      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:autocast:mechanics/convergence/phantasmal-synthesis:2"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 13657,
-      "description": "shadow ingredient rg:mc:13611:51:terrain-impact from mechanics/worldshape/the-endless-dusk in charge radius"
+      "tick": 1036,
+      "description": "shadow ingredient rg:mc:988:5:terrain-impact from mechanics/worldshape/the-endless-dusk in charge radius"
     },
     "payoff": {
-      "tick": 13690,
-      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:mc:13611:51:terrain-impact"
+      "tick": 1069,
+      "description": "Phantom Theatre · both bounded copies hit their separate chambers at 35% power · owner caster; consumed rg:mc:988:5:terrain-impact"
     }
   }
 }

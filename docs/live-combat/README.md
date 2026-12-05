@@ -41,3 +41,16 @@ node tools/live-benchmark.mjs http://127.0.0.1:8194 http://127.0.0.1:8193 /tmp/f
 ## Measurement conditions
 
 Route captures fix the simulation at 30 Hz, place three visible training opponents, reset encounter vitals and replace the recipe's frame waits. The driver clicks the spellbook, Cast, Arm and the arena. Family fixtures can stage incoming threats, movement and target formations. Read each fixture beside its traces to distinguish player actions from the opponent's scenario inputs. The capture renderer draws the trigger and payoff frames on demand with reduced shadows and a 0.75 device pixel ratio. The separate frame-time benchmark uses native animation frames and the production renderer. Mobile coverage uses emulated touch.
+
+## Duel and reset regressions
+
+On the base, native and hosted wizard spells called the shader warmup function without its build callback. The duel could fail before its round started. The regression starts a native and hosted loadout through the production duel initializer. The live CPU scenario opens an apprentice duel, tries fusion on bare ground, opens a guard, then tries it again before recovery. The trace distinguishes a missing ingredient from a cooldown refusal and records the round and resource ledger. [Actual duel](evidence/counter/duel-cooldown.json)
+
+An additional base/candidate replay arms Continental Uprising and starts a one-click guard while the ridge's expiry tick is still in the future. The base destroys the ridge. The corrected command leaves its original ID and expiry intact. [Base](evidence/regression/worldshape/retention-base.json) · [Candidate](evidence/regression/worldshape/retention-fixed.json)
+
+```sh
+node tools/live-combat.mjs counter duel
+MECHANICS_EVIDENCE_DIR=/tmp/retention CAPTURE_DIST_DIR=/absolute/path/to/base/packs/sandbox/dist node tools/live-combat.mjs worldshape retention-base
+MECHANICS_EVIDENCE_DIR=/tmp/retention node tools/live-combat.mjs worldshape retention-fixed
+node --test tests/duel-arch-wizard.test.mjs tests/mechanic-command.test.mjs
+```

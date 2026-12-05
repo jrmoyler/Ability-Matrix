@@ -1,23 +1,291 @@
 {
   "uid": "mechanics/convergence/kinetic-convergence",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/kinetic-convergence"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1798,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1876,
+        "energy": 94.99999999999994,
+        "cooldowns": {
+          "convergence": 2025
+        },
+        "recoveryUntil": 1850,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1815:10:terrain-impact",
+          "rg:ev:1834:58"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/kinetic-convergence"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/nanoforge-territory"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/kinetic-convergence"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 2061,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2138,
+        "energy": 72.39999999999993,
+        "cooldowns": {
+          "worldshape": 2488,
+          "convergence": 2318
+        },
+        "recoveryUntil": 2143,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 8.93,
+            "shield": 0,
+            "at": [
+              1.134,
+              0,
+              -3.782
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.31,
+            "shield": 0,
+            "at": [
+              1.711,
+              0,
+              -5.135
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 9.31,
+            "shield": 0,
+            "at": [
+              2.439,
+              0,
+              -7.317
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:2108:12:terrain-impact",
+          "rg:ev:2127:69"
+        ],
+        "terrain": [
+          "mc:2068:11"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
   "cast": {
     "trigger": {
-      "tick": 15383,
-      "description": "tech ingredient rg:autocast:mechanics/convergence/kinetic-convergence:23 from sandbox/imprint in charge radius"
+      "tick": 1824,
+      "description": "tech ingredient rg:autocast:mechanics/convergence/kinetic-convergence:4 from sandbox/imprint in charge radius"
     },
     "payoff": {
-      "tick": 15403,
-      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:autocast:mechanics/convergence/kinetic-convergence:23"
+      "tick": 1844,
+      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:autocast:mechanics/convergence/kinetic-convergence:4"
     }
   },
   "arm": {
     "trigger": {
-      "tick": 15672,
-      "description": "tech ingredient rg:mc:15625:61:terrain-impact from mechanics/worldshape/nanoforge-territory in charge radius"
+      "tick": 2117,
+      "description": "tech ingredient rg:mc:2068:11:terrain-impact from mechanics/worldshape/nanoforge-territory in charge radius"
     },
     "payoff": {
-      "tick": 15692,
-      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:mc:15625:61:terrain-impact"
+      "tick": 2137,
+      "description": "Autonomous Bastion · piledriver contact redirected the target along the aim · owner caster; consumed rg:mc:2068:11:terrain-impact"
     }
   }
 }

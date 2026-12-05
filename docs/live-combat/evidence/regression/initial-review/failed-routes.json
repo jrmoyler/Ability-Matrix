@@ -1,0 +1,585 @@
+{
+  "epoch-overlap": {
+    "uid": "mechanics/worldshape/epoch-overlap",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "\u2014 / \u2014 / \u2014 (renderer failure)",
+    "diagnostic": "locator.click: Target crashed"
+  },
+  "the-inverted-expanse": {
+    "uid": "mechanics/worldshape/the-inverted-expanse",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:214:1",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/the-inverted-expanse",
+          "tick": 234,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "cast-start",
+          "mechanics/worldshape/the-inverted-expanse"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/worldshape/the-inverted-expanse"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-inverted-expanse"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-inverted-expanse"
+        ]
+      ]
+    }
+  },
+  "the-endless-dusk": {
+    "uid": "mechanics/worldshape/the-endless-dusk",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:1517:4",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/the-endless-dusk",
+          "tick": 1537,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "cast-start",
+          "mechanics/worldshape/the-endless-dusk"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/worldshape/the-endless-dusk"
+        ]
+      ]
+    }
+  },
+  "the-hollow-frontier": {
+    "uid": "mechanics/worldshape/the-hollow-frontier",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:2472:5",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/the-hollow-frontier",
+          "tick": 2492,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "terrain-impact",
+          "mechanics/worldshape/the-hollow-frontier"
+        ],
+        [
+          "spawn",
+          "sandbox/domain-arcane"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-hollow-frontier"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-hollow-frontier"
+        ]
+      ]
+    }
+  },
+  "the-crimson-biome": {
+    "uid": "mechanics/worldshape/the-crimson-biome",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:3493:7",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/the-crimson-biome",
+          "tick": 3513,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "terrain-impact",
+          "mechanics/worldshape/the-crimson-biome"
+        ],
+        [
+          "hit",
+          "sandbox/domain-blood"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-crimson-biome"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-crimson-biome"
+        ]
+      ]
+    }
+  },
+  "leyline-dominion": {
+    "uid": "mechanics/worldshape/leyline-dominion",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:4567:9",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/leyline-dominion",
+          "tick": 4587,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "terrain-impact",
+          "sandbox/domain-crystal"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/leyline-dominion"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/leyline-dominion"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/leyline-dominion"
+        ]
+      ]
+    }
+  },
+  "flashpoint-riposte": {
+    "uid": "mechanics/counter/flashpoint-riposte",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": "No verified follow-up for mechanics/counter/flashpoint-riposte arm"
+  },
+  "maestro-of-ruin": {
+    "uid": "mechanics/stance/maestro-of-ruin",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:503:3",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/maestro-of-ruin",
+          "tick": 518,
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:613:4",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/maestro-of-ruin",
+          "tick": 613,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "cast-start",
+          "collective/chain"
+        ],
+        [
+          "hit",
+          "collective/chain"
+        ],
+        [
+          "terrain-impact",
+          "collective/chain"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/stance/maestro-of-ruin"
+        ]
+      ]
+    }
+  },
+  "venom-regent": {
+    "uid": "mechanics/stance/venom-regent",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:2246:11",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/venom-regent",
+          "tick": 2261,
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:2356:12",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/venom-regent",
+          "tick": 2356,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "terrain-impact",
+          "collective/sonic"
+        ],
+        [
+          "cast-start",
+          "collective/chain"
+        ],
+        [
+          "hit",
+          "collective/chain"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/stance/venom-regent"
+        ]
+      ]
+    }
+  },
+  "solar-ascendant": {
+    "uid": "mechanics/stance/solar-ascendant",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:3455:15",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/solar-ascendant",
+          "tick": 3470,
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:3565:16",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/solar-ascendant",
+          "tick": 3565,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "terrain-impact",
+          "collective/sonic"
+        ],
+        [
+          "cast-start",
+          "collective/chain"
+        ],
+        [
+          "hit",
+          "collective/chain"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/stance/solar-ascendant"
+        ]
+      ]
+    }
+  },
+  "continental-uprising": {
+    "uid": "mechanics/worldshape/continental-uprising",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:702:3",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "tick": 723,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "cast-start",
+          "mechanics/worldshape/continental-uprising"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/worldshape/continental-uprising"
+        ]
+      ]
+    }
+  },
+  "the-glass-labyrinth": {
+    "uid": "mechanics/worldshape/the-glass-labyrinth",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:1770:5",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "tick": 1791,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "hit",
+          "mechanics/worldshape/the-glass-labyrinth"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-glass-labyrinth"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-glass-labyrinth"
+        ],
+        [
+          "hit",
+          "mechanics/worldshape/the-glass-labyrinth"
+        ]
+      ]
+    }
+  },
+  "jetstream-province": {
+    "uid": "mechanics/worldshape/jetstream-province",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [
+        "trigger"
+      ],
+      "results": [
+        {
+          "id": "mc:2841:7",
+          "ownerId": "caster",
+          "family": "worldshape",
+          "uid": "mechanics/worldshape/jetstream-province",
+          "tick": 2861,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "cast-start",
+          "mechanics/worldshape/jetstream-province"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/worldshape/jetstream-province"
+        ]
+      ]
+    }
+  },
+  "thundergod-conduction": {
+    "uid": "mechanics/stance/thundergod-conduction",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [],
+      "results": [
+        {
+          "id": "mc:544:3",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/thundergod-conduction",
+          "tick": 559,
+          "ok": true,
+          "reason": null
+        },
+        {
+          "id": "mc:794:4",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/thundergod-conduction",
+          "tick": 794,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": null,
+      "events": [
+        [
+          "terrain-impact",
+          "codex/solarlash"
+        ],
+        [
+          "hit",
+          "codex/permafrost"
+        ],
+        [
+          "hit",
+          "codex/permafrost"
+        ],
+        [
+          "terrain-impact",
+          "mechanics/stance/thundergod-conduction"
+        ]
+      ]
+    }
+  },
+  "leviathans-mantle": {
+    "uid": "mechanics/stance/leviathans-mantle",
+    "failedRoute": "arm",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": {
+      "captured": [],
+      "results": [
+        {
+          "id": "mc:1935:7",
+          "ownerId": "caster",
+          "family": "stance",
+          "uid": "mechanics/stance/leviathans-mantle",
+          "tick": 1950,
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "selected": "stance",
+      "events": [
+        [
+          "hit",
+          "reaction/frost|water"
+        ],
+        [
+          "hit",
+          "reaction/frost|water"
+        ],
+        [
+          "terrain-impact",
+          "codex/solarlash"
+        ],
+        [
+          "hit",
+          "practice/telegraphed-strike"
+        ]
+      ]
+    }
+  },
+  "kinetic-landscape": {
+    "uid": "mechanics/worldshape/kinetic-landscape",
+    "failedRoute": "cast and arm",
+    "alternativeVerified": false,
+    "originalScore": "\u2014 / \u2014 / \u2014 (renderer failure)",
+    "diagnostic": "frame.evaluate: Target page, context or browser has been closed"
+  },
+  "nanoforge-territory": {
+    "uid": "mechanics/worldshape/nanoforge-territory",
+    "failedRoute": "cast and arm",
+    "alternativeVerified": false,
+    "originalScore": "\u2014 / \u2014 / \u2014 (renderer failure)",
+    "diagnostic": "frame.evaluate: Target page, context or browser has been closed"
+  },
+  "bastion-geometry": {
+    "uid": "mechanics/worldshape/bastion-geometry",
+    "failedRoute": "cast and arm",
+    "alternativeVerified": false,
+    "originalScore": "\u2014 / \u2014 / \u2014 (renderer failure)",
+    "diagnostic": "frame.evaluate: Target page, context or browser has been closed"
+  },
+  "adaptive-countermeasure": {
+    "uid": "mechanics/counter/adaptive-countermeasure",
+    "failedRoute": "cast",
+    "alternativeVerified": true,
+    "originalScore": "5 / \u2014 / \u2014",
+    "diagnostic": "No verified follow-up for mechanics/counter/adaptive-countermeasure cast"
+  }
+}

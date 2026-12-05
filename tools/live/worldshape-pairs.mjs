@@ -124,33 +124,75 @@ async function materialInteraction(d, world, standard, reaction, index) {
   },world);
   assert.ok(at,'legal visible ground');
   await armAt(d,world,...at);
+  const participant=await d.frame.evaluate(([x,z])=>{
+    const slot=app.dummies.ownSlots.find(({dummy})=>dummy.alive && dummy.root.visible);
+    if(!slot)return null;
+    slot.dummy.place(x+.3,z,0);
+    return app.combat._dummyId(slot.dummy);
+  },at);
+  assert.ok(participant,'a visible live participant can enter the field');
+  await d.advance(2);
   const terrain=await record(d,id,'terrain');
   assert.ok(terrain.fields.some(r=>r.uid===world));
-  await d.select(standard); await d.clickArm(); await d.advance(3); await d.aim(...at);
+  await d.select(standard);
+  await d.clickArm();
+  // A cold pack loads asynchronously after Arm. Wait until the player can aim it.
+  await d.frame.waitForFunction(uid => app.slot?.uid === uid && app.activeAim.isArmed, standard);
+  await d.advance(3);
+  await d.aim(...at);
   let result;
   for(let i=0;i<40;i++){
     await d.advance(3);
     result=await d.frame.evaluate(name=>app.combat.manager.log.findLast(row=>row.kind===name),reaction);
     if(result) break;
   }
-  assert.ok(result,world+' + '+standard+' should resolve '+reaction);
+  if (!result) {
+    const diagnostic = await d.frame.evaluate(() => ({
+      events: app.combat.manager.recentEvents.slice(-20).map(e => [e.type, e.abilityUid, e.element]),
+      reactions: app.combat.manager.log.slice(-8).map(row => row.kind),
+      regions: [...app.combat.manager.regions.values()].map(row => row.sourceUid)
+    }));
+    assert.fail(world + ' + ' + standard + ' expected ' + reaction + ': ' + JSON.stringify(diagnostic));
+  }
   const impact=await record(d,id,'reaction');
-  assert.ok(result.worldDeltas.length || result.statusDeltas.length || result.participantIds.length,'committed reaction outcome');
-  await writeFile(join(d.out,id+'.json'),JSON.stringify({id,world,standard,reaction,result,log:[terrain,impact]},null,2)+'\n');
+  assert.ok(result.participantIds.includes(participant),'reaction reached the named participant');
+  assert.ok(result.statusDeltas.some(delta=>delta.entityId===participant && delta.added),'applied reactive status');
+  if(reaction==='Wildfire'||reaction==='Firestorm')assert.ok(result.worldDeltas.some(delta=>delta.element==='fire'),'spawned altered fire footprint');
+  await writeFile(join(d.out,id+'.json'),JSON.stringify({id,world,standard,reaction,setup:'One visible training target enters the field 0.3 m from the aim point',participant,result,log:[terrain,impact]},null,2)+'\n');
 }
 
-export async function pairs(d){
-  for(const run of [()=>floodAndStorm(d,false),()=>floodAndStorm(d,true),()=>weaveAndWall(d,false),()=>weaveAndWall(d,true)]){
-    const row=await run(); await writeFile(join(d.out,row.id+'.json'),JSON.stringify(row,null,2)+'\n');
-    console.log('verified',row.id);
-  }
-  const materials = [
-    ['the-scorched-kingdom','codex/pollen','Wildfire'],
-    ['the-scorched-kingdom','codex/downburst','Firestorm'],
-    ['stormground','codex/maelstrom','Storm Conduction'],
-    ['the-glass-labyrinth','codex/aureole','Prism Cathedral']
+export async function pairs(d) {
+  const terrainCases = [
+    ['field-first', () => floodAndStorm(d, false)],
+    ['charge-first', () => floodAndStorm(d, true)],
+    ['wall-first', () => weaveAndWall(d, false)],
+    ['anchors-first', () => weaveAndWall(d, true)]
   ];
-  for(const [i,[slug,spell,reaction]] of materials.entries()) {
-    await materialInteraction(d,'mechanics/worldshape/'+slug,spell,reaction,i);
+  const cases = terrainCases.map(([name, run]) => [name, async () => {
+    const row = await run();
+    await writeFile(join(d.out, row.id + '.json'), JSON.stringify(row, null, 2) + '\n');
+  }]);
+  const materials = [
+    ['the-scorched-kingdom', 'codex/pollen', 'Wildfire'],
+    ['the-scorched-kingdom', 'codex/downburst', 'Firestorm'],
+    ['stormground', 'codex/maelstrom', 'Storm Conduction'],
+    ['the-glass-labyrinth', 'codex/aureole', 'Prism Cathedral']
+  ];
+  for (const [index, [slug, spell, reaction]] of materials.entries()) {
+    cases.push([reaction, () => materialInteraction(d, 'mechanics/worldshape/' + slug, spell, reaction, index)]);
   }
+  const requested = process.env.WORLDSHAPE_CASE;
+  const selected = requested ? cases.filter(([name]) => name === requested) : cases;
+  assert.ok(selected.length, 'Unknown Worldshaping scenario ' + requested);
+  const failures = [];
+  for (const [name, run] of selected) {
+    try {
+      await run();
+      console.log('verified', name);
+    } catch (error) {
+      console.error('FAILED', name, error.message);
+      failures.push(error);
+    }
+  }
+  if (failures.length) throw new AggregateError(failures, 'Worldshaping interaction failures');
 }
