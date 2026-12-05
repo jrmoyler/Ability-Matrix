@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/weave/lagrangian-architecture",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/lagrangian-architecture"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1889,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1973,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 2579
+        },
+        "recoveryUntil": 1976,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.6,
+              0,
+              -2.419
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.86,
+              0,
+              -5.627
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1903:19",
+          "mc:1926:20",
+          "mc:1949:21"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/lagrangian-architecture"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 2158,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2263,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 2855
+        },
+        "recoveryUntil": 2252,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.341,
+              0,
+              -5.83
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:2161:22",
+          "mc:2193:23",
+          "mc:2225:24"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1940,
+      "description": "2 placed anchors form 1 live links; first link mc:1903:19:mc:1926:20"
+    },
+    "payoff": {
+      "tick": 1968,
+      "description": "The shot missed at the equilibrium point. Removed target and unchanged caster HP 1."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2207,
+      "description": "2 placed anchors form 1 live links; first link mc:2161:22:mc:2193:23"
+    },
+    "payoff": {
+      "tick": 2244,
+      "description": "The shot missed at the equilibrium point. Removed target and unchanged caster HP 1."
+    }
+  }
+}

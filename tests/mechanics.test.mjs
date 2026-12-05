@@ -334,6 +334,58 @@ test('death, clear and interrupted anticipation leave no orphaned constructs or 
   assert.equal(s.pending.length, 0);
 });
 
+test('repeated arena clears release a live network, stance, guard, ridge and pending fusion before re-entry', () => {
+  const { m, s } = arena();
+  // Leave enough distance for constructs and allies to coexist without hitting the witnesses.
+  m.setPosition('ally', 0, 0, 0);
+  const fusionPreset = MECHANIC_VARIANTS['mechanics/convergence/harmonic-amplification'];
+  for (let cycle = 0; cycle < 5; cycle++) {
+    cast(s, 'weave', [2, 0, -3]);
+    ticks(m, 24);
+    cast(s, 'weave', [7, 0, -3]);
+    ticks(m, 24);
+    cast(s, 'stance');
+    const ridge = s.command({ ownerId: 'ally', family: 'worldshape', position: [-4, 0, 5] });
+    ticks(m, s.t(P.worldshape.anticipation + P.worldshape.recovery) + 2);
+    const guard = s.command({ ownerId: 'ally', family: 'counter' });
+    ticks(m, s.t(P.counter.anticipation) + 1);
+    const fusion = s.command({ ownerId: 'enemy', family: 'convergence', uid: fusionPreset.uid, position: [-4, 0, 5] });
+    m.advance();
+
+    assert.equal(m.anchors.size, 2);
+    assert.equal(s.weave.links.length, 1);
+    assert.ok(s.stance.active.has('caster'));
+    assert.ok(s.worldshape.regions.has(ridge.id));
+    const ingredients = s.convergence.ingredients(fusionPreset, [-4, 0, 5]);
+    assert.ok(ingredients.some(region => region.id === 'rg:' + ridge.id + ':terrain-impact'));
+    assert.equal(s.counter.windows.get('ally')?.id, guard.id);
+    assert.ok(s.pending.some(command => command.id === fusion.id));
+
+    // These are the two simulation operations called by App.clearEffects().
+    s.reset();
+    m.clearTerrainEffects();
+    ticks(m, s.t(2)); // beyond the original guard and pending cast windows
+    assert.equal(m.anchors.size, 0);
+    assert.equal(s.weave.links.length, 0);
+    assert.equal(s.worldshape.regions.size, 0);
+    assert.equal(m.regions.size, 0);
+    assert.equal(s.stance.active.size, 0);
+    assert.equal(s.counter.windows.size, 0);
+    assert.equal(s.convergence.responses.size, 0);
+    assert.equal(s.pending.length, 0);
+    assert.equal(s.commands.length, 0);
+    assert.equal(s.results.length, 0);
+    assert.equal(s.speed('caster'), 1);
+    assert.equal(s.actors.size, 0);
+    for (const id of ['caster', 'ally', 'enemy']) {
+      const actor = s.actor(id);
+      assert.equal(actor.energy, s.b.energy);
+      assert.deepEqual(Object.keys(actor.cooldowns), []);
+      assert.ok(m.entities.get(id).alive);
+    }
+  }
+});
+
 test('command, actor, pending, event and UCSM queue budgets are bounded', () => {
   const { m, s } = arena({ maxQueue: 3 }, { maxCommands: 2, eventsPerTick: 1, maxActors: 1 });
   assert.equal(s.command({ family: 'weave', position: [1, 0, 0] }).ok, true);

@@ -1,0 +1,382 @@
+{
+  "id": "worldshape-weave-anchors-first",
+  "moves": [
+    "mechanics/worldshape/continental-uprising",
+    "mechanics/weave/infernal-circuit"
+  ],
+  "site": {
+    "x": 0,
+    "z": -6.9,
+    "dx": 0,
+    "dz": -2.3
+  },
+  "inputs": [
+    "Place two anchors",
+    "Raise ridge across link",
+    "Wait for expiry"
+  ],
+  "expected": "An existing pair loses its link while the ridge blocks line of sight and reconnects on expiry only if both anchors still exist. An expired anchor cannot leave a phantom link. The same ridge refuses the second anchor if built first.",
+  "log": [
+    {
+      "phase": "linked",
+      "file": "worldshape-weave-anchors-first-linked.jpg",
+      "tick": 1365,
+      "energy": 100,
+      "anchors": [
+        {
+          "id": "mc:1283:11",
+          "at": [
+            0,
+            0,
+            -4.6
+          ],
+          "expires": 1655
+        },
+        {
+          "id": "mc:1325:12",
+          "at": [
+            0,
+            0,
+            -9.201
+          ],
+          "expires": 1697
+        }
+      ],
+      "links": [
+        [
+          "mc:1283:11",
+          "mc:1325:12"
+        ]
+      ],
+      "fields": [],
+      "imprints": [
+        {
+          "id": "rg:mc:1283:11:mc:1325:12:1350:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "element": "fire",
+          "expires": 1368
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:1283:11",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:1325:12",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:1283:11:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1325:12:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1283:11:mc:1325:12:1350:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 100 · Health 100%"
+    },
+    {
+      "phase": "lane-blocked",
+      "file": "worldshape-weave-anchors-first-lane-blocked.jpg",
+      "tick": 1391,
+      "energy": 81.13333333333331,
+      "anchors": [
+        {
+          "id": "mc:1283:11",
+          "at": [
+            0,
+            0,
+            -4.6
+          ],
+          "expires": 1655
+        },
+        {
+          "id": "mc:1325:12",
+          "at": [
+            0,
+            0,
+            -9.201
+          ],
+          "expires": 1697
+        }
+      ],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/continental-uprising",
+          "id": "mc:1367:13",
+          "expires": 1688,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 2.5999999997286922,
+              "z": -6.9009624393505185,
+              "r": 1.1
+            },
+            {
+              "kind": "disc",
+              "x": 0,
+              "z": -6.901,
+              "r": 1.1
+            },
+            {
+              "kind": "disc",
+              "x": -2.5999999997286922,
+              "z": -6.901037560649481,
+              "r": 1.1
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:1283:11:mc:1325:12:1386:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "element": "fire",
+          "expires": 1404
+        },
+        {
+          "id": "rg:mc:1367:13:terrain-impact",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "element": "earth",
+          "expires": 1688
+        },
+        {
+          "id": "rg:ev:1389:28",
+          "uid": "reaction/earth|fire",
+          "element": "fire",
+          "expires": 1479
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:1283:11",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:1325:12",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/worldshape/continental-uprising",
+          "id": "mc:1367:13",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:1283:11:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1325:12:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1283:11:mc:1325:12:1350:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:1367:13:cast-start",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1283:11:mc:1325:12:1368:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:1283:11:mc:1325:12:1386:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:1367:13:terrain-impact",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "ev:1389:28",
+          "uid": "reaction/earth|fire",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Magma Seam",
+          "sources": [
+            "mc:1283:11:mc:1325:12:1386:terrain-impact",
+            "mc:1367:13:terrain-impact"
+          ],
+          "participants": [],
+          "terrain": [
+            {
+              "add": "magma",
+              "element": "fire",
+              "shape": {
+                "kind": "disc",
+                "x": 0,
+                "z": -6.901,
+                "r": 0.96
+              },
+              "ticks": 90
+            }
+          ],
+          "status": []
+        }
+      ],
+      "visibleStatus": "Sovereignty 81 · Health 100%"
+    },
+    {
+      "phase": "after-ridge-expiry",
+      "file": "worldshape-weave-anchors-first-after-ridge-expiry.jpg",
+      "tick": 1691,
+      "energy": 100,
+      "anchors": [
+        {
+          "id": "mc:1325:12",
+          "at": [
+            0,
+            0,
+            -9.201
+          ],
+          "expires": 1697
+        }
+      ],
+      "links": [],
+      "fields": [],
+      "imprints": [],
+      "results": [
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:1283:11",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:1325:12",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/worldshape/continental-uprising",
+          "id": "mc:1367:13",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:1283:11:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1325:12:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1283:11:mc:1325:12:1350:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:1367:13:cast-start",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1283:11:mc:1325:12:1368:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:1283:11:mc:1325:12:1386:terrain-impact",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:1367:13:terrain-impact",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "ev:1389:28",
+          "uid": "reaction/earth|fire",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Magma Seam",
+          "sources": [
+            "mc:1283:11:mc:1325:12:1386:terrain-impact",
+            "mc:1367:13:terrain-impact"
+          ],
+          "participants": [],
+          "terrain": [
+            {
+              "add": "magma",
+              "element": "fire",
+              "shape": {
+                "kind": "disc",
+                "x": 0,
+                "z": -6.901,
+                "r": 0.96
+              },
+              "ticks": 90
+            }
+          ],
+          "status": []
+        }
+      ],
+      "visibleStatus": "Sovereignty 100 · Health 100%"
+    }
+  ]
+}

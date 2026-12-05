@@ -1,0 +1,266 @@
+{
+  "uid": "mechanics/stance/the-unwritten-form",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-unwritten-form"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 790,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 922,
+        "energy": 87.59999999999961,
+        "cooldowns": {
+          "stance": 1338
+        },
+        "recoveryUntil": 828,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.23294720000000002,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0.6,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:798:5:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-unwritten-form"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            3.6,
+            -5.4
+          ]
+        },
+        {
+          "arena": [
+            3.6,
+            -5.4
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1107,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1233,
+        "energy": 74.33333333333283,
+        "cooldowns": {
+          "stance": 1650
+        },
+        "recoveryUntil": 1140,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.808,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.44999999999999996,
+            "shield": 0.31999999999999995,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 0.46199999999999986,
+            "shield": 0,
+            "at": [
+              -1.25,
+              0,
+              0.67
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1110:7:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 863,
+      "description": "The Unwritten Form held; bank 0.114 from absorbed damage; caster health 0.797, sovereignty 81.83"
+    },
+    "payoff": {
+      "tick": 889,
+      "description": "The Unwritten Form released; dummy:0 health + shield 0.770 → 0.000; hit mc:798:5:finish (1.461); bank 0.431 and held form consumed. Signature observations: instability=1; stroke:1:hit:dummy:2=0.55 applied to dummy:2; HP 0.45; shield absorbed 0, remaining 0.6; instability=2; stroke:2:hit:dummy:2=0.55 applied to dummy:2; HP 0; shield absorbed 0, remaining 0.6; instability=3; stroke:3:hit:dummy:0=0.55 applied to dummy:0; HP 0.45; shield absorbed 0, remaining 0.6; instability=0; stroke:4:hit:dummy:0=0.28 applied to dummy:0; HP 0.45; shield absorbed 0.28, remaining 0.32"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1169,
+      "description": "The Unwritten Form held; bank 0.108 from absorbed damage; caster health 0.808, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1231,
+      "description": "The Unwritten Form released; dummy:2 health + shield 1.600 → 0.462; hit mc:1110:7:finish (1.138); bank 0.108 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.55 applied to dummy:0; HP 0.45; shield absorbed 0, remaining 0.6; instability=1; stroke:2:hit:dummy:0=0.55 applied to dummy:0; HP 0; shield absorbed 0, remaining 0.6; instability=2; stroke:3:hit:dummy:1=0.55 applied to dummy:1; HP 0.45; shield absorbed 0, remaining 0.6; instability=3; stroke:4:hit:dummy:1=0.28 applied to dummy:1; HP 0.45; shield absorbed 0.28, remaining 0.32; instability=0"
+    }
+  }
+}

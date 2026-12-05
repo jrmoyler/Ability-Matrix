@@ -1,0 +1,267 @@
+{
+  "id": "material-the-glass-labyrinth-3",
+  "world": "mechanics/worldshape/the-glass-labyrinth",
+  "standard": "codex/aureole",
+  "reaction": "Prism Cathedral",
+  "setup": "One visible training target enters the field 0.3 m from the aim point",
+  "participant": "dummy:0",
+  "result": {
+    "reactionId": "rx:crystal|light:ev:245:4+mc:197:1:terrain-impact",
+    "sourceEventIds": [
+      "ev:245:4",
+      "mc:197:1:terrain-impact"
+    ],
+    "participantIds": [
+      "dummy:0",
+      "dummy:1"
+    ],
+    "kind": "Prism Cathedral",
+    "tier": 1,
+    "elements": [
+      "crystal",
+      "light"
+    ],
+    "intensity": 1.25,
+    "depth": 1,
+    "position": [
+      1.3,
+      0,
+      -3
+    ],
+    "radius": 2.5,
+    "statusDeltas": [
+      {
+        "entityId": "dummy:0",
+        "added": "dazzled"
+      },
+      {
+        "entityId": "dummy:1",
+        "added": "dazzled"
+      }
+    ],
+    "worldDeltas": [],
+    "emittedEvents": [],
+    "presentationCues": [
+      {
+        "kind": "reaction",
+        "name": "Prism Cathedral",
+        "tier": 1,
+        "rule": "redirect light through reflective facets",
+        "elements": [
+          "crystal",
+          "light"
+        ],
+        "position": [
+          1.3,
+          0,
+          -3
+        ],
+        "radius": 2.5,
+        "intensity": 1.25,
+        "depth": 1,
+        "reactionId": "rx:crystal|light:ev:245:4+mc:197:1:terrain-impact"
+      }
+    ]
+  },
+  "log": [
+    {
+      "phase": "terrain",
+      "file": "material-the-glass-labyrinth-3-terrain.jpg",
+      "tick": 239,
+      "energy": 85.9333333333333,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "id": "mc:197:1",
+          "expires": 518,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 2.5811199910421037,
+              "z": -0.7863921815445678,
+              "r": 0.65
+            },
+            {
+              "kind": "disc",
+              "x": -1.5930746785813836,
+              "z": -2.177829876911078,
+              "r": 0.65
+            },
+            {
+              "kind": "disc",
+              "x": 3.5930746785813836,
+              "z": -3.822170123088922,
+              "r": 0.65
+            },
+            {
+              "kind": "disc",
+              "x": -0.5811199910421037,
+              "z": -5.213607818455432,
+              "r": 0.65
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "element": "crystal",
+          "expires": 518
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "id": "mc:197:1",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:197:1:cast-start",
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 85 · Health 100%"
+    },
+    {
+      "phase": "reaction",
+      "file": "material-the-glass-labyrinth-3-reaction.jpg",
+      "tick": 248,
+      "energy": 88.33333333333329,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "id": "mc:197:1",
+          "expires": 518,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 2.5811199910421037,
+              "z": -0.7863921815445678,
+              "r": 0.65
+            },
+            {
+              "kind": "disc",
+              "x": -1.5930746785813836,
+              "z": -2.177829876911078,
+              "r": 0.65
+            },
+            {
+              "kind": "disc",
+              "x": 3.5930746785813836,
+              "z": -3.822170123088922,
+              "r": 0.65
+            },
+            {
+              "kind": "disc",
+              "x": -0.5811199910421037,
+              "z": -5.213607818455432,
+              "r": 0.65
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "element": "crystal",
+          "expires": 518
+        },
+        {
+          "id": "rg:ev:245:6",
+          "uid": "codex/aureole",
+          "element": "light",
+          "expires": 335
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "id": "mc:197:1",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:197:1:cast-start",
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:197:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-glass-labyrinth",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "ev:242:3",
+          "uid": "codex/aureole",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "ev:245:4",
+          "uid": "codex/aureole",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "ev:245:5",
+          "uid": "codex/aureole",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "ev:245:6",
+          "uid": "codex/aureole",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Prism Cathedral",
+          "sources": [
+            "ev:245:4",
+            "mc:197:1:terrain-impact"
+          ],
+          "participants": [
+            "dummy:0",
+            "dummy:1"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "dazzled"
+            },
+            {
+              "entityId": "dummy:1",
+              "added": "dazzled"
+            }
+          ]
+        }
+      ],
+      "visibleStatus": "Sovereignty 88 · Health 100%"
+    }
+  ]
+}

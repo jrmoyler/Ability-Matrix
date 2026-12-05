@@ -1,0 +1,262 @@
+{
+  "id": "worldshape-convergence-charge-first",
+  "moves": [
+    "mechanics/worldshape/the-living-floodplain",
+    "mechanics/convergence/storm-catalyst"
+  ],
+  "inputs": [
+    "Storm into dry ground",
+    "Raise Floodplain",
+    "Storm into water"
+  ],
+  "expected": "Dry charge refuses. A charged water imprint is consumed exactly once. Shared recovery and cooldown apply.",
+  "log": [
+    {
+      "phase": "dry-charge",
+      "file": "worldshape-convergence-charge-first-dry-charge.jpg",
+      "tick": 468,
+      "energy": 81.06666666666666,
+      "anchors": [],
+      "links": [],
+      "fields": [],
+      "imprints": [],
+      "results": [],
+      "events": [
+        {
+          "id": "mc:463:4:cast-start",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "cast-start",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 81 · Health 100%"
+    },
+    {
+      "phase": "dry-ground",
+      "file": "worldshape-convergence-charge-first-dry-ground.jpg",
+      "tick": 484,
+      "energy": 100,
+      "anchors": [],
+      "links": [],
+      "fields": [],
+      "imprints": [],
+      "results": [
+        {
+          "uid": "mechanics/convergence/storm-catalyst",
+          "id": "mc:463:4",
+          "ok": false,
+          "reason": "needs a compatible active region"
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:463:4:cast-start",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "cast-start",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 100 · Health 100% · needs a compatible active region"
+    },
+    {
+      "phase": "water-ready",
+      "file": "worldshape-convergence-charge-first-water-ready.jpg",
+      "tick": 544,
+      "energy": 85.39999999999996,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:504:5",
+          "expires": 825,
+          "ridges": []
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:504:5:terrain-impact",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "element": "water",
+          "expires": 825
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/convergence/storm-catalyst",
+          "id": "mc:463:4",
+          "ok": false,
+          "reason": "needs a compatible active region"
+        },
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:504:5",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:463:4:cast-start",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:504:5:cast-start",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:504:5:terrain-impact",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 85 · Health 100%"
+    },
+    {
+      "phase": "charged",
+      "file": "worldshape-convergence-charge-first-charged.jpg",
+      "tick": 569,
+      "energy": 72.0666666666666,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:504:5",
+          "expires": 825,
+          "ridges": []
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:546:6:terrain-impact",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "element": "storm",
+          "expires": 651
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/convergence/storm-catalyst",
+          "id": "mc:463:4",
+          "ok": false,
+          "reason": "needs a compatible active region"
+        },
+        {
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "id": "mc:504:5",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/convergence/storm-catalyst",
+          "id": "mc:546:6",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:463:4:cast-start",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:504:5:cast-start",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:504:5:terrain-impact",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:546:6:cast-start",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:504:5:pulse:561:hit",
+          "uid": "mechanics/worldshape/the-living-floodplain",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "mc:546:6:terrain-impact",
+          "uid": "mechanics/convergence/storm-catalyst",
+          "type": "terrain-impact",
+          "consumed": [
+            "rg:mc:504:5:terrain-impact"
+          ]
+        },
+        {
+          "id": "ev:562:14",
+          "uid": "reaction/water|storm",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "ev:562:15",
+          "uid": "reaction/water|storm",
+          "type": "hit",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Storm Conduction",
+          "sources": [
+            "mc:504:5:terrain-impact",
+            "mc:546:6:terrain-impact"
+          ],
+          "participants": [
+            "dummy:0",
+            "dummy:1"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "shocked"
+            },
+            {
+              "entityId": "dummy:1",
+              "added": "shocked"
+            }
+          ]
+        },
+        {
+          "kind": "Storm Conduction",
+          "sources": [
+            "ev:562:14",
+            "mc:504:5:pulse:561:hit"
+          ],
+          "participants": [
+            "dummy:0"
+          ],
+          "terrain": [],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "shocked"
+            }
+          ]
+        }
+      ],
+      "visibleStatus": "Sovereignty 72 · Health 100%"
+    }
+  ]
+}

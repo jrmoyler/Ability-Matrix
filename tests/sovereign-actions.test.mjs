@@ -205,14 +205,17 @@ test('articulated weapon inputs switch recoil, range and strike shape', () => {
 test('one-click finishes each form after its normal target falls or moves out of reach', async () => {
   const { Vector3 } = await import('three');
   const { MechanicAutoCast } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
-  for (const p of STANCE_VARIANTS.slice(12)) {
+  const skybreaker = STANCE_VARIANTS.find(preset => preset.passive === 'slipstream');
+  for (const p of [skybreaker, ...STANCE_VARIANTS.slice(12)]) {
     const m = new CombatStateManager(),
       s = new MechanicSystems(m);
     const owner = m.upsertEntity({ id: 'caster', teamId: 'player' });
     const dummy = { position: new Vector3(0, 0, 2.8), root: { visible: true } };
     m.upsertEntity({ id: 'dummy:0', teamId: 'targets', position: dummy.position.toArray() });
+    let dashHeading;
     const app = {
-      character: { position: new Vector3(), facing: 0 },
+      character: { position: new Vector3(), facing: Math.PI, setFacing(yaw) { this.facing = yaw; } },
+      locomotion: { requestDash() { dashHeading = app.character.facing; } },
       camera: { getWorldDirection: (v) => v.set(0, 0, -1) },
       dummies: { ownSlots: [{ dummy }] },
       combat: { _dummyId: () => 'dummy:0', manager: m },
@@ -238,11 +241,14 @@ test('one-click finishes each form after its normal target falls or moves out of
     auto._seconds = async (seconds) => auto._frames(s.t(seconds));
     const result = await auto._stance('stance', p.uid, p.uid, () => true);
     assert.equal(result.ok, true, p.name + ': ' + result.reason);
+    if (p === skybreaker) assert.equal(dashHeading, 0, 'dash faces the opponent on the positive Z axis');
     const impact = m.recentEvents.find(
       (e) => e.abilityUid === p.uid && e.castId?.endsWith(':finish') && e.type === 'hit'
     );
     assert.ok(impact?.targetIds.length, p.name);
     assert.equal(s.stance.active.size, 0);
+    // A practice blow cannot grant armor that absorbs subsequent real combat.
+    assert.ok(owner.shields <= 0.6, p.name + ' retained practice armor: ' + owner.shields);
     if (m.entities.has('practice-attacker')) assert.equal(m.entities.get('practice-attacker').alive, false);
   }
 });
@@ -261,4 +267,24 @@ test('the false body and its outgoing strike remain individually owned and clear
   view.clear();
   assert.equal(scene.children.length, 0);
   view.dispose();
+});
+
+test('Conduction dash requires two live charged foes and respects intervening terrain', () => {
+  const g=arena('storm'), other=g.m.upsertEntity({id:'second',teamId:'foes',position:[3,0,2.8]});
+  const tap=()=>royalStrike(g.s,g.a,other.position);
+  assert.equal(tap(),false);
+  for(const foe of [g.target,other]) foe.statuses.push({tag:'charged',expiresTick:g.m.tick+60});
+  const blocked=g.s.worldshape.blocked.bind(g.s.worldshape);
+  g.s.worldshape.blocked=()=>true;
+  assert.equal(tap(),false);
+  g.s.worldshape.blocked=blocked;
+  assert.equal(tap(),true);
+  assert.ok(g.owner.position[0]>2 && g.owner.position[2]>2);
+});
+test('a liquid dodge moves the caster and leaves a committed water wake', () => {
+  const g=arena('water');
+  g.click([2,0,1]);
+  assert.deepEqual(g.a.dodgeFrom,[0,0,0]);
+  assert.ok(g.owner.position[0]>1.9);
+  assert.ok([...g.m.regions.values()].some(r=>r.tag==='tidal-wake' && r.element==='water'));
 });

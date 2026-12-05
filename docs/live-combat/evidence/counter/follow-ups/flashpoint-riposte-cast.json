@@ -1,0 +1,14 @@
+{
+  "move": "mechanics/counter/flashpoint-riposte",
+  "route": "cast",
+  "returnId": "mc:1328:7:return",
+  "measured": {
+    "target": "dummy:0",
+    "event": "mc:1410:8:finish:hit",
+    "followUp": "mechanics/stance/aegis-exemplar",
+    "raw": 1,
+    "actual": 1.35,
+    "multiplier": 1.35,
+    "singleUseResourceConsumed": true
+  }
+}

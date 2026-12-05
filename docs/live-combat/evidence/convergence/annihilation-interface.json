@@ -1,0 +1,290 @@
+{
+  "uid": "mechanics/convergence/annihilation-interface",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/annihilation-interface"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1727,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1775,
+        "energy": 90.19999999999996,
+        "cooldowns": {
+          "convergence": 1942
+        },
+        "recoveryUntil": 1766,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.36,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1732:10:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/annihilation-interface"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/leyline-dominion"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/annihilation-interface"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1960,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2043,
+        "energy": 73.99999999999993,
+        "cooldowns": {
+          "worldshape": 2387,
+          "convergence": 2217
+        },
+        "recoveryUntil": 2041,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 8.68,
+            "shield": 0,
+            "at": [
+              0.918,
+              0,
+              -3.133
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 8.68,
+            "shield": 0,
+            "at": [
+              1,
+              0,
+              -3
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 8.68,
+            "shield": 0,
+            "at": [
+              1,
+              0,
+              -3
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:review:deploy:arm:1960",
+          "rg:mc:2007:12:terrain-impact"
+        ],
+        "terrain": [
+          "mc:1967:11"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1741,
+      "description": "arcane ingredient rg:autocast:mechanics/convergence/annihilation-interface:4 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 1767,
+      "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 42 ticks · owner caster; consumed rg:autocast:mechanics/convergence/annihilation-interface:4"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2016,
+      "description": "arcane ingredient rg:mc:1967:11:terrain-impact from mechanics/worldshape/leyline-dominion in charge radius"
+    },
+    "payoff": {
+      "tick": 2042,
+      "description": "Null Sigil · hostile construct fragmented, lifespan reduced by 35 ticks · owner caster; consumed rg:mc:1967:11:terrain-impact"
+    }
+  }
+}

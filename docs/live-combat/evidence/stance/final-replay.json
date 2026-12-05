@@ -1,0 +1,471 @@
+{
+  "runtimeCommit": "b0022a7709e0a2aae5552c4bec64072518f22c62",
+  "bundleSha256": "6b948ae8a83b9db65fd78c5f41599204694069d07443564c9f6ef42e6faa5fd8",
+  "command": "node tools/live-suite.mjs stance",
+  "successfulRoutes": 46,
+  "moves": [
+    {
+      "uid": "mechanics/stance/crown-of-the-first-ember",
+      "reviewedSheet": "crown-of-the-first-ember.jpg",
+      "reviewedSheetSha256": "c3209782c8bf5be79a9375b871aaaac1060de1b6a3d5c632e5a899548c731996",
+      "replaySheetSha256": "e85ff21c39640acb4a287058472195d0abdaa69be5f343dabac817d2b4d30446",
+      "replayTraceSha256": "dbc27c8c550e5cde369913574dd09f501da6233347ceb25b789dc8327a03c8a1",
+      "cast": {
+        "triggerTick": 255,
+        "payoffTick": 279,
+        "observation": "Crown of the First Ember released; dummy:0 health + shield 0.260 → 0.000; hit mc:202:1:finish (1.517); bank 0.217 and held form consumed. Signature observations: armed footprint=rg:mc:202:1:combo:0:terrain-impact; combo=hit dummy:0,dummy:2 0.7; combo=terrain-impact  0; entrant dummy:1=takes 0.7; vitality remaining 0.26"
+      },
+      "arm": {
+        "triggerTick": 561,
+        "payoffTick": 805,
+        "observation": "Crown of the First Ember released; dummy:0 health + shield 0.300 → 0.000; hit mc:502:3:finish (1.360); bank 0.060 and held form consumed. Signature observations: armed footprint=rg:mc:502:3:combo:0:terrain-impact; combo=hit dummy:0,dummy:2 0.7; combo=terrain-impact  0; entrant dummy:1=takes 0.7; vitality remaining 0"
+      }
+    },
+    {
+      "uid": "mechanics/stance/the-pale-monarch",
+      "reviewedSheet": "the-pale-monarch.jpg",
+      "reviewedSheetSha256": "196fa688e675d69981bf466fa1906a4a85f2357db08758af324f6372df56ab01",
+      "replaySheetSha256": "de6f5759b0eae6f61a397385bba2c78447e83675b0acb9a44ea5c48f77f0eb6a",
+      "replayTraceSha256": "4bbcbd87f33f618cdaf76f678cface435079cd3fafb2f79bc765d315f90fecab",
+      "cast": {
+        "triggerTick": 1020,
+        "payoffTick": 1036,
+        "observation": "The Pale Monarch released; dummy:0 health + shield 1.000 → 0.000; hit mc:994:5:finish (1.453); bank 0.653 and held form consumed. Signature observations: crystalline ammo=1; released shard at dummy:2 for 0.35"
+      },
+      "arm": {
+        "triggerTick": 1317,
+        "payoffTick": 1327,
+        "observation": "The Pale Monarch released; dummy:0 health + shield 1.000 → 0.000; hit mc:1258:7:finish (0.950); bank 0.150 and held form consumed. Signature observations: crystalline ammo=1; released shard at dummy:0 for 0.35"
+      }
+    },
+    {
+      "uid": "mechanics/stance/thundergod-conduction",
+      "reviewedSheet": "thundergod-conduction.jpg",
+      "reviewedSheetSha256": "84a2e96678d56a110939fbc6d113818f4ea759c9ba5d509c311496e0ea33bf39",
+      "replaySheetSha256": "ab63a8aa1d8db80b963466b87f7d8251c59d6748b485211c8618e1a7629e4377",
+      "replayTraceSha256": "69be0bf096f827c6110125bedf312921140dd47d72103331d61e029f0e941e1a",
+      "cast": {
+        "triggerTick": 1605,
+        "payoffTick": 1631,
+        "observation": "Thundergod Conduction released; dummy:0 health + shield 0.960 → 0.000; hit mc:1516:9:finish (1.157); bank 0.157 and held form consumed. Signature observations: marked dash=0,0,0→-0.54,0,0.29"
+      },
+      "arm": {
+        "triggerTick": 1917,
+        "payoffTick": 2139,
+        "observation": "Thundergod Conduction released; dummy:0 health + shield 1.000 → 0.000; hit mc:1858:11:finish (1.045); bank 0.045 and held form consumed. Signature observations: marked dash=0,0,0→1.01,0,-4.02"
+      }
+    },
+    {
+      "uid": "mechanics/stance/leviathans-mantle",
+      "reviewedSheet": "leviathans-mantle.jpg",
+      "reviewedSheetSha256": "0444c6c693b22fef37c4d449efcb4edee452157a7cf3c2b0ba99b728668b25d0",
+      "replaySheetSha256": "a9c975f1599a366a4c5968ff406cbdbd0928c9049234af1fd915d1f82cf64fe0",
+      "replayTraceSha256": "f8f658d9a50b553c8d786ea302887c6f7949b259f8e537eeeef4148a28c0486d",
+      "cast": {
+        "triggerTick": 294,
+        "payoffTick": 318,
+        "observation": "Leviathan's Mantle released; dummy:0 health + shield 0.460 → 0.000; hit mc:205:1:finish (1.317); bank 0.417 and held form consumed. Signature observations: combo=hit dummy:0,dummy:2 0.5; liquid dodge=0,0,0→-1.25,0,0.67; water wake=rg:mc:205:1:stroke:1:terrain-impact; liquid dodge=-0.45,0,0.67→-3.8,0,0.67; water wake=rg:mc:205:1:stroke:2:terrain-impact; liquid dodge=-3.8,0,0.67→-1.25,0,0.67; water wake=rg:mc:205:1:stroke:3:terrain-impact"
+      },
+      "arm": {
+        "triggerTick": 600,
+        "payoffTick": 830,
+        "observation": "Leviathan's Mantle released; dummy:0 health + shield 0.500 → 0.000; hit mc:541:3:finish (1.005); bank 0.105 and held form consumed. Signature observations: combo=hit dummy:0,dummy:2 0.5; water wake=rg:mc:541:3:stroke:1:terrain-impact; liquid dodge=0,0,0→0.2,0,-1"
+      }
+    },
+    {
+      "uid": "mechanics/stance/titan-of-the-deep-strata",
+      "reviewedSheet": "titan-of-the-deep-strata.jpg",
+      "reviewedSheetSha256": "dc89521e03e008d2b1f17709aa17f19015ab6bc262cd9520d40e491230c4bcb4",
+      "replaySheetSha256": "67ebfffb80e8ecae7896e44656d3756056935ef93b77f2aeacfcbb118cd070a4",
+      "replayTraceSha256": "ddbb000e1a8ca96086320fff51471ca9c5be52544e99245c01a85fa9da5d4e19",
+      "cast": {
+        "triggerTick": 1051,
+        "payoffTick": 1068,
+        "observation": "Titan of the Deep Strata released; dummy:1 health + shield 1.000 → 0.000; hit mc:1025:5:finish (2.180); bank 1.030 and held form consumed. Signature observations: walkable upheaval=rg:mc:1025:5:quake:0:terrain-impact peak 0.65 m; quake:0:hit:dummy:0=0.5 applied to dummy:0; HP 0.5; shield absorbed 0, remaining 0; quake:0:hit:dummy:2=0.5 applied to dummy:2; HP 0.5; shield absorbed 0, remaining 0; quake=hit dummy:0,dummy:2 0.5; quake=terrain-impact  0; walkable upheaval=rg:mc:1025:5:quake:1:terrain-impact peak 0.65 m; quake:1:hit:dummy:0=0.5 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; quake:1:hit:dummy:2=0.5 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 1354,
+        "payoffTick": 1454,
+        "observation": "Titan of the Deep Strata released; dummy:0 health + shield 0.500 → 0.000; hit mc:1295:7:finish (1.570); bank 0.420 and held form consumed. Signature observations: walkable upheaval=rg:mc:1295:7:quake:0:terrain-impact peak 0.65 m; quake:0:hit:dummy:0=0.5 applied to dummy:0; HP 0.5; shield absorbed 0, remaining 0; quake:0:hit:dummy:2=0.5 applied to dummy:2; HP 0.5; shield absorbed 0, remaining 0; quake=hit dummy:0,dummy:2 0.5; quake=terrain-impact  0"
+      }
+    },
+    {
+      "uid": "mechanics/stance/diamond-sovereign",
+      "reviewedSheet": "diamond-sovereign.jpg",
+      "reviewedSheetSha256": "c38b354a314533bbc083829eee8d1e365681fa99378e57783344a50e9ea7b06e",
+      "replaySheetSha256": "990872394491e99b9fd60fc2ed66ed94a7b1d5a740c7d7837dd76279a56e0fcf",
+      "replayTraceSha256": "b30008c9497aad700bef418fef5a49667bd1734fd12666988c25916a10b7a0cd",
+      "cast": {
+        "triggerTick": 1681,
+        "payoffTick": 1698,
+        "observation": "Diamond Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:1655:9:finish (1.667); bank 0.717 and held form consumed. Signature observations: facet stage=1; shield 0; facet stage=2; shield 0.15; facet stage=3; shield 0"
+      },
+      "arm": {
+        "triggerTick": 1984,
+        "payoffTick": 2174,
+        "observation": "Diamond Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:1925:11:finish (1.382); bank 0.432 and held form consumed. Signature observations: facet stage=1; shield 0; facet stage=2; shield 0.19; facet stage=3; shield 0.04"
+      }
+    },
+    {
+      "uid": "mechanics/stance/skybreaker-form",
+      "reviewedSheet": "skybreaker-form.jpg",
+      "reviewedSheetSha256": "c3c9d701df24291007d2bd6668279456accd2093f86528f2ebd57ed913e3e042",
+      "replaySheetSha256": "c3c9d701df24291007d2bd6668279456accd2093f86528f2ebd57ed913e3e042",
+      "replayTraceSha256": "830af81ffb99deb921d32a7e6aa29c3fd75e82ace070ff3a125d2fbe6e4d691b",
+      "cast": {
+        "triggerTick": 224,
+        "payoffTick": 276,
+        "observation": "Skybreaker Form released; dummy:0 health + shield 0.660 → 0.000; hit mc:198:1:finish (1.331); bank 0.481 and held form consumed. Signature observations: air step until=239; juggle:ev:217:3:hit:dummy:0=0.3 applied to dummy:0; HP 0.66; shield absorbed 0, remaining 0; juggle=hit dummy:0 0.3; juggle:ev:225:6:hit:dummy:1=0.3 applied to dummy:1; HP 0.66; shield absorbed 0, remaining 0; juggle=hit dummy:1 0.3; juggle:ev:237:9:hit:dummy:2=0.3 applied to dummy:2; HP 0.66; shield absorbed 0, remaining 0; juggle=hit dummy:2 0.3"
+      },
+      "arm": {
+        "triggerTick": 557,
+        "payoffTick": 658,
+        "observation": "Skybreaker Form released; dummy:2 health + shield 1.000 → 0.000; hit mc:498:3:finish (1.201); bank 0.351 and held form consumed. Signature observations: air step until=613; juggle:ev:600:20:hit:dummy:0=0.3 applied to dummy:0; HP 0.35; shield absorbed 0, remaining 0; juggle=hit dummy:0 0.3"
+      }
+    },
+    {
+      "uid": "mechanics/stance/maestro-of-ruin",
+      "reviewedSheet": "maestro-of-ruin.jpg",
+      "reviewedSheetSha256": "78d957b39284be2099a98cc925704dee08c725d266feed6946e6350626667bc8",
+      "replaySheetSha256": "fcc59e7ce368fe5c08d4826592d49f0a12082f84de9f0cc5965c696ddbc473ac",
+      "replayTraceSha256": "0c537e7302177643db6ee91285feefa2b01b1a6066d2f9b0ef81d7e2337fc33c",
+      "cast": {
+        "triggerTick": 888,
+        "payoffTick": 926,
+        "observation": "Maestro of Ruin released; dummy:0 health + shield 0.960 → 0.000; hit mc:847:5:finish (2.130); bank 1.130 and held form consumed. Signature observations: cadence beats=1; cadence beats=2; cadence beats=0"
+      },
+      "arm": {
+        "triggerTick": 1206,
+        "payoffTick": 1475,
+        "observation": "Maestro of Ruin released; dummy:7 health + shield 1.000 → 0.000; hit mc:1147:7:finish (1.925); bank 0.925 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=1210 from 0,0,0 to  for 0; cadence beats=1; hit matrix-expansion/daybreak-exposure=1233 from 2.8,0,-2.4 to dummy:0 for 1.4499009571105517; cast-start matrix-expansion/mass-weft=1245 from 0,0,0 to  for 0; cadence beats=2; hit matrix-expansion/mass-weft=1252 from 0,0,-2 to dummy:1 for 0.35; cast-start matrix-expansion/vigil-of-embers=1264 from 0,0,0 to  for 0; cadence beats=0; hit matrix-expansion/vigil-of-embers=1271 from -2.81,0,-2.41 to dummy:1,dummy:2 for 0.4; hit matrix-expansion/mass-weft=1283 from 0,0,-2 to dummy:1 for 0.35; hit matrix-expansion/vigil-of-embers=1307 from -2.81,0,-2.41 to dummy:2 for 0.4; hit matrix-expansion/vigil-of-embers=1343 from -2.81,0,-2.41 to dummy:2 for 0.4"
+      }
+    },
+    {
+      "uid": "mechanics/stance/the-elderwild-avatar",
+      "reviewedSheet": "the-elderwild-avatar.jpg",
+      "reviewedSheetSha256": "cac63e0eb5e121c6fbc4cecb963bbd8486f50efac6e1ee48fec900ccbf3a1b8f",
+      "replaySheetSha256": "380204cd642864575ada916efb67e24c69f77166c7b70bb6983e0d8e685f861a",
+      "replayTraceSha256": "7e2c3a64b440d2e02c8ce53e0d2f6ca796e7311ec5b35d222fe87341e183868a",
+      "cast": {
+        "triggerTick": 1696,
+        "payoffTick": 1713,
+        "observation": "The Elderwild Avatar released; dummy:0 health + shield 1.000 → 0.000; hit mc:1670:9:finish (1.362); bank 0.522 and held form consumed. Signature observations: root=terrain-impact  0"
+      },
+      "arm": {
+        "triggerTick": 1999,
+        "payoffTick": 2009,
+        "observation": "The Elderwild Avatar released; dummy:0 health + shield 1.000 → 0.034; hit mc:1940:11:finish (0.966); bank 0.126 and held form consumed. Signature observations: root=terrain-impact  0"
+      }
+    },
+    {
+      "uid": "mechanics/stance/venom-regent",
+      "reviewedSheet": "venom-regent.jpg",
+      "reviewedSheetSha256": "5f9b8810c15aa69586b8fd53f73bf3292a6432184dadffac10f29658ea100f06",
+      "replaySheetSha256": "e483aac959968415d28aa9d2a7f2533168330f51ee06d51bad8f54679c071662",
+      "replayTraceSha256": "e5676d1a500b2dede860dc76ccea38d80ef5042ddfc8f0e6af7887b809b8e18b",
+      "cast": {
+        "triggerTick": 257,
+        "payoffTick": 281,
+        "observation": "Venom Regent released; dummy:0 health + shield 0.960 → 0.000; hit mc:204:1:finish (1.217); bank 0.267 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation:ev:244:7:hit:dummy:2=0.33 applied to dummy:2; HP 0.63; shield absorbed 0, remaining 0; mutation=hit dummy:2 0.33"
+      },
+      "arm": {
+        "triggerTick": 563,
+        "payoffTick": 832,
+        "observation": "Venom Regent released; dummy:6 health + shield 1.000 → 0.000; hit mc:504:3:finish (1.022); bank 0.072 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=567 from 0,0,0 to  for 0; venom mutation=1; hit matrix-expansion/daybreak-exposure=590 from 2.8,0,-2.4 to dummy:0 for 1.4499402942438802; cast-start matrix-expansion/mass-weft=602 from 0,0,0 to  for 0; venom mutation=2; hit matrix-expansion/mass-weft=609 from 0,0,-2 to dummy:1 for 0.35; cast-start matrix-expansion/vigil-of-embers=621 from 0,0,0 to  for 0; venom mutation=3; hit matrix-expansion/vigil-of-embers=628 from -2.81,0,-2.41 to dummy:1,dummy:2 for 0.4; mutation:ev:628:25:hit:dummy:1=0.33 applied to dummy:1; HP 0; shield absorbed 0, remaining 0; mutation=hit dummy:1 0.33; hit matrix-expansion/vigil-of-embers=664 from -2.81,0,-2.41 to dummy:2 for 0.4; hit matrix-expansion/vigil-of-embers=700 from -2.81,0,-2.41 to dummy:2 for 0.4"
+      }
+    },
+    {
+      "uid": "mechanics/stance/solar-ascendant",
+      "reviewedSheet": "solar-ascendant.jpg",
+      "reviewedSheetSha256": "9e39423f9756ba5e26777708eea9f8e9aad74ab7e1a8b5f8873ed17ab9fab6f2",
+      "replaySheetSha256": "9e39423f9756ba5e26777708eea9f8e9aad74ab7e1a8b5f8873ed17ab9fab6f2",
+      "replayTraceSha256": "05d625eff8bf27ae8fd4ee5d15939445744d10c24cd28e2ff239f85e6d1eecbf",
+      "cast": {
+        "triggerTick": 1071,
+        "payoffTick": 1121,
+        "observation": "Solar Ascendant released; dummy:0 health + shield 0.960 → 0.000; hit mc:1033:5:finish (1.741); bank 0.691 and held form consumed. Signature observations: trail endpoint=3.61,0,-2.16 from 0,0,0 at tick 1049; trail endpoint=0.62,0,-4.16 from 4.93,0,3.29 at tick 1070; cross:ev:1070:38:hit:dummy:2=0.65 applied to dummy:2; HP 0.35; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; trail endpoint=1.8,0,-1.08 from 4.93,0,3.29 at tick 1082"
+      },
+      "arm": {
+        "triggerTick": 1404,
+        "payoffTick": 1665,
+        "observation": "Solar Ascendant released; dummy:7 health + shield 1.000 → 0.000; hit mc:1345:7:finish (1.566); bank 0.516 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=1408 from 0,0,0 to  for 0; hit matrix-expansion/daybreak-exposure=1432 from 4.19,0,-0.3 to dummy:0 for 1.4495939428239686; trail endpoint=4.19,0,-0.3 from 0,0,0 at tick 1432; cast-start matrix-expansion/mass-weft=1452 from 2.58,0,2.26 to  for 0; hit matrix-expansion/mass-weft=1461 from 2.59,0,-0.54 to dummy:1,dummy:2 for 0.35; trail endpoint=2.42,0,-3.44 from 3.38,0,3.08 at tick 1461; cross:ev:1461:54:hit:dummy:2=0.65 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; hit matrix-expansion/mass-weft=1492 from 2.59,0,-0.54 to dummy:1 for 0.35; hit matrix-expansion/mass-weft=1522 from 2.59,0,-0.54 to dummy:1 for 0.35"
+      }
+    },
+    {
+      "uid": "mechanics/stance/seraphic-judgment",
+      "reviewedSheet": "seraphic-judgment.jpg",
+      "reviewedSheetSha256": "79b1e39c0dc782150b778dc64ea7ed4ec86f05032aa5721be388847076481ae3",
+      "replaySheetSha256": "f8fcd16707cd96c7dab9e31eb882cbbfc68d445902054c362ac1b4953f767c4f",
+      "replayTraceSha256": "c6e5aea22d1ce1048962b61cdba94ebcda4a4c473820efb3b8373f1c70ea203c",
+      "cast": {
+        "triggerTick": 1892,
+        "payoffTick": 1909,
+        "observation": "Seraphic Judgment released; dummy:0 health + shield 1.000 → 0.000; hit mc:1866:9:finish (1.570); bank 0.570 and held form consumed. Signature observations: wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.11; wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.24; wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.43"
+      },
+      "arm": {
+        "triggerTick": 2195,
+        "payoffTick": 2205,
+        "observation": "Seraphic Judgment released; dummy:0 health + shield 1.000 → 0.000; hit mc:2136:11:finish (1.135); bank 0.135 and held form consumed. Signature observations: wounded ally shield=dummy:2 HP 1→0.5; shield 0→0.1"
+      }
+    },
+    {
+      "uid": "mechanics/stance/astral-imperator",
+      "reviewedSheet": "astral-imperator.jpg",
+      "reviewedSheetSha256": "dc0d07471b08302064b2591d869f31a7dc1cfaaeebd228928209380ad4ad258b",
+      "replaySheetSha256": "87238a1015893cbfef6f04fbcbcb094eff13eea34870a351a8f00edc6c1c1ac2",
+      "replayTraceSha256": "9d0ed2e4e24d1f93837e8826f18aff3e9838500c6f3015d1739af6e63cc4eb0a",
+      "cast": {
+        "triggerTick": 263,
+        "payoffTick": 287,
+        "observation": "Astral Imperator released; dummy:0 health + shield 1.000 → 0.000; hit mc:210:1:finish (1.324); bank 0.374 and held form consumed. Signature observations: orbit order=120; stroke:1:hit:dummy:2=0.52 applied to dummy:2; HP 0.48; shield absorbed 0, remaining 0; orbit order=012; stroke:3:hit:dummy:2=0.52 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 569,
+        "payoffTick": 605,
+        "observation": "Astral Imperator released; dummy:0 health + shield 0.480 → 0.000; hit mc:510:3:finish (1.046); bank 0.096 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.52 applied to dummy:0; HP 0.48; shield absorbed 0, remaining 0; orbit order=120; orbit order=012"
+      }
+    },
+    {
+      "uid": "mechanics/stance/singularity-sovereign",
+      "reviewedSheet": "singularity-sovereign.jpg",
+      "reviewedSheetSha256": "c3156587be0552ac1926663e70b87f36725c24c695b3bd4d8d6c9e7cf138d7fe",
+      "replaySheetSha256": "c95711396c806c6b90c66866ffb0f60e178fe2a619d5df1c70a614ea82e36816",
+      "replayTraceSha256": "bf0be79449db513e4d31014b4875da8ac8f500482ef7069c4e754737f02e8658",
+      "cast": {
+        "triggerTick": 859,
+        "payoffTick": 885,
+        "observation": "Singularity Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:806:5:finish (1.836); bank 0.756 and held form consumed. Signature observations: mass=heavy; stroke:1:hit:dummy:2=0.88 applied to dummy:2; HP 0.12; shield absorbed 0, remaining 0; mass=light; stroke:3:hit:dummy:2=0.88 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 1165,
+        "payoffTick": 1201,
+        "observation": "Singularity Sovereign released; dummy:0 health + shield 0.120 → 0.000; hit mc:1106:7:finish (1.233); bank 0.153 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.88 applied to dummy:0; HP 0.12; shield absorbed 0, remaining 0; mass=heavy; stroke:2:hit:dummy:2=0.34 applied to dummy:2; HP 0.66; shield absorbed 0, remaining 0; mass=light"
+      }
+    },
+    {
+      "uid": "mechanics/stance/king-of-the-last-night",
+      "reviewedSheet": "king-of-the-last-night.jpg",
+      "reviewedSheetSha256": "18975d92c977c3c5e6c4760a59065a345cb3e93313b0a740a808d3fa680ef44e",
+      "replaySheetSha256": "06c064b20558100eaef1537621943af20b98489d75bf1cdbbec840c9f2809577",
+      "replayTraceSha256": "286a6df351591c08e313d36c2447929f149cb58e0b3968ffb1b511de75ab0c77",
+      "cast": {
+        "triggerTick": 1449,
+        "payoffTick": 1475,
+        "observation": "King of the Last Night released; dummy:0 health + shield 0.370 → 0.000; hit mc:1396:9:finish (1.239); bank 0.319 and held form consumed. Signature observations: delayed echo due at=1419; stroke:1:echo:hit:dummy:2=0.63 applied to dummy:2; HP 0.37; shield absorbed 0, remaining 0; delayed echo due at=1431; stroke:2:echo:hit:dummy:2=0.63 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; delayed echo due at=1443; stroke:3:echo:hit:dummy:0=0.63 applied to dummy:0; HP 0.37; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 1761,
+        "payoffTick": 1797,
+        "observation": "King of the Last Night released; dummy:2 health + shield 1.000 → 0.000; hit mc:1702:11:finish (1.004); bank 0.084 and held form consumed. Signature observations: delayed echo due at=1771; stroke:1:echo:hit:dummy:0=0.63 applied to dummy:0; HP 0.37; shield absorbed 0, remaining 0; delayed echo due at=1784; stroke:2:echo:hit:dummy:0=0.63 applied to dummy:0; HP 0; shield absorbed 0, remaining 0"
+      }
+    },
+    {
+      "uid": "mechanics/stance/the-unwritten-form",
+      "reviewedSheet": "the-unwritten-form.jpg",
+      "reviewedSheetSha256": "dfd5e74e450e052592c5ce0ae8a07851c2d95e63f3e8f4ccb3011abe9d4e93a9",
+      "replaySheetSha256": "ae07b8c2a8c9b6b9ab38eddba6a3110d15e6268c754fdb4bbdb74bffd10f151e",
+      "replayTraceSha256": "5679331bc6be1db86974de1049783b18e42dc0c1a94bb2317e556dd064b44a11",
+      "cast": {
+        "triggerTick": 268,
+        "payoffTick": 292,
+        "observation": "The Unwritten Form released; dummy:0 health + shield 0.770 → 0.000; hit mc:203:1:finish (1.461); bank 0.431 and held form consumed. Signature observations: instability=1; stroke:1:hit:dummy:2=0.55 applied to dummy:2; HP 0.45; shield absorbed 0, remaining 0.6; instability=2; stroke:2:hit:dummy:2=0.55 applied to dummy:2; HP 0; shield absorbed 0, remaining 0.6; instability=3; stroke:3:hit:dummy:0=0.55 applied to dummy:0; HP 0.45; shield absorbed 0, remaining 0.6; instability=0; stroke:4:hit:dummy:0=0.28 applied to dummy:0; HP 0.45; shield absorbed 0.28, remaining 0.32"
+      },
+      "arm": {
+        "triggerTick": 574,
+        "payoffTick": 636,
+        "observation": "The Unwritten Form released; dummy:2 health + shield 1.600 → 0.462; hit mc:515:3:finish (1.138); bank 0.108 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.55 applied to dummy:0; HP 0.45; shield absorbed 0, remaining 0.6; instability=1; stroke:2:hit:dummy:0=0.55 applied to dummy:0; HP 0; shield absorbed 0, remaining 0.6; instability=2; stroke:3:hit:dummy:1=0.55 applied to dummy:1; HP 0.45; shield absorbed 0, remaining 0.6; instability=3; stroke:4:hit:dummy:1=0.28 applied to dummy:1; HP 0.45; shield absorbed 0.28, remaining 0.32; instability=0"
+      }
+    },
+    {
+      "uid": "mechanics/stance/crimson-archon",
+      "reviewedSheet": "crimson-archon.jpg",
+      "reviewedSheetSha256": "ec2f2533b129afe2a59dd227ab6a2d059d145bc06579c77576b52047da65288b",
+      "replaySheetSha256": "8d039e97e4ed80ded0f64399f0fb40c9515dc94f5b1d67121b432dbd31bfe6c5",
+      "replayTraceSha256": "d2e36933f3f33d7cba1fffa404d7e19fefecd69bab6fa203c2ab59ea5fc9b8ba",
+      "cast": {
+        "triggerTick": 878,
+        "payoffTick": 904,
+        "observation": "Crimson Archon released; dummy:0 health + shield 0.480 → 0.000; hit mc:825:5:finish (1.550); bank 0.510 and held form consumed. Signature observations: blood forge=sabre; precision repayments 1; stroke:1:hit:dummy:2=0.52 applied to dummy:2; HP 0.48; shield absorbed 0, remaining 0; blood forge=lance; precision repayments 1; stroke:2:hit:dummy:2=0.7 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; blood forge=sabre; precision repayments 2; stroke:3:hit:dummy:0=0.52 applied to dummy:0; HP 0.48; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 1184,
+        "payoffTick": 1220,
+        "observation": "Crimson Archon released; dummy:2 health + shield 1.000 → 0.000; hit mc:1125:7:finish (1.154); bank 0.114 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.52 applied to dummy:0; HP 0.48; shield absorbed 0, remaining 0; blood forge=sabre; precision repayments 1; stroke:2:hit:dummy:0=0.7 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; blood forge=lance; precision repayments 1"
+      }
+    },
+    {
+      "uid": "mechanics/stance/archmage-unbound",
+      "reviewedSheet": "archmage-unbound.jpg",
+      "reviewedSheetSha256": "895bcf018c2bef1ecf12924b69f6bd76e24c311bf00c8c19495cb4c92e090e5c",
+      "replaySheetSha256": "08ae5c07ccea4ebd023f4ef8d6782dfd04d17ad00870872e28fff45b0c7202f5",
+      "replayTraceSha256": "1e0ed7a255765fea6907d75c3cea8d02a06c7142e109feff4bb89a5e14bc8219",
+      "cast": {
+        "triggerTick": 1468,
+        "payoffTick": 1494,
+        "observation": "Archmage Unbound released; dummy:0 health + shield 1.000 → 0.000; hit mc:1415:9:finish (1.453); bank 0.333 and held form consumed. Signature observations: rune sequence=ward; stroke:1:hit:dummy:2=0.32 applied to dummy:2; HP 0.68; shield absorbed 0, remaining 0; rune sequence=ward/bolt; rune sequence=ward/bolt/ward; stroke:3:hit:dummy:2=0.32 applied to dummy:2; HP 0.36; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 1780,
+        "payoffTick": 1816,
+        "observation": "Archmage Unbound released; dummy:0 health + shield 0.680 → 0.000; hit mc:1721:11:finish (1.207); bank 0.087 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.32 applied to dummy:0; HP 0.68; shield absorbed 0, remaining 0; rune sequence=ward; rune sequence=ward/bolt"
+      }
+    },
+    {
+      "uid": "mechanics/stance/the-thousand-faced-sovereign",
+      "reviewedSheet": "the-thousand-faced-sovereign.jpg",
+      "reviewedSheetSha256": "11598926d8dc0a0df1cd30285e7190061f11ba098bef938651d1a157d68c1be4",
+      "replaySheetSha256": "1e92e17bdc28aa60ab49e59ec7e7df5b83f18be227b7ca247617345f4ef9de24",
+      "replayTraceSha256": "87655a7b8a203a22ac0588d74de162252aad6091bf9238e63e6aeb439f79d4ff",
+      "cast": {
+        "triggerTick": 253,
+        "payoffTick": 277,
+        "observation": "The Thousand-Faced Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:200:1:finish (1.188); bank 0.258 and held form consumed. Signature observations: decoy expiry tick=258; stroke:1:hit:dummy:2=0.38 applied to dummy:2; HP 0.62; shield absorbed 0, remaining 0; decoy expiry tick=270; stroke:2:hit:dummy:2=0.38 applied to dummy:2; HP 0.24; shield absorbed 0, remaining 0; decoy expiry tick=282; stroke:3:hit:dummy:2=0.38 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; decoy intercepted=252"
+      },
+      "arm": {
+        "triggerTick": 559,
+        "payoffTick": 657,
+        "observation": "The Thousand-Faced Sovereign released; dummy:2 health + shield 1.000 → 0.000; hit mc:500:3:finish (1.044); bank 0.114 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.38 applied to dummy:0; HP 0.62; shield absorbed 0, remaining 0; decoy expiry tick=604; stroke:2:hit:dummy:0=0.38 applied to dummy:0; HP 0.24; shield absorbed 0, remaining 0; decoy expiry tick=617; stroke:3:hit:dummy:0=0.38 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; decoy expiry tick=630; decoy expiry tick=650; decoy expiry tick=670; decoy intercepted=648"
+      }
+    },
+    {
+      "uid": "mechanics/stance/eternal-second",
+      "reviewedSheet": "eternal-second.jpg",
+      "reviewedSheetSha256": "50b24af95d3e52dcbdee2a61077947583ba7ea1e7651dfd82fff9fe6c8d3fddc",
+      "replaySheetSha256": "28555bbbb55e1170ee5a67772ce06aee708c8881e940177ee76be30af9578a90",
+      "replayTraceSha256": "f2bb6f280227d4254e9244c91daa29143337f06dfc4329d005ed9728f32c5eb4",
+      "cast": {
+        "triggerTick": 899,
+        "payoffTick": 923,
+        "observation": "Eternal Second released; dummy:0 health + shield 0.600 → 0.000; hit mc:846:5:finish (1.342); bank 0.402 and held form consumed. Signature observations: recorded impacts=1; stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=2; stroke:2:hit:dummy:1=0.4 applied to dummy:1; HP 0.6; shield absorbed 0, remaining 0; stroke:3:hit:dummy:2=0.4 applied to dummy:2; HP 0.6; shield absorbed 0, remaining 0; replayed dummy:1 for 0.38, dummy:2 for 0.38"
+      },
+      "arm": {
+        "triggerTick": 1187,
+        "payoffTick": 1223,
+        "observation": "Eternal Second released; dummy:0 health + shield 0.600 → 0.000; hit mc:1128:7:finish (1.042); bank 0.102 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=1; replayed dummy:0 for 0.38"
+      }
+    },
+    {
+      "uid": "mechanics/stance/vector-ascendant",
+      "reviewedSheet": "vector-ascendant.jpg",
+      "reviewedSheetSha256": "1212df95a6d6da6160fa9564caba6653a79576332a2441e0475382f72678e97c",
+      "replaySheetSha256": "715132df81e5ebd8011c55b13caa8f81bfd28d0a86ab65f5602aa4bdad8e3a1f",
+      "replayTraceSha256": "d0edca972ff9a98780699822e2d2cc2d0b3b9683e85ba4cbb38f5aabda5cbfb7",
+      "cast": {
+        "triggerTick": 1450,
+        "payoffTick": 1503,
+        "observation": "Vector Ascendant released; dummy:0 health + shield 1.000 → 0.000; hit mc:1424:9:finish (2.970); bank 2.000 and held form consumed. Signature observations: vector chain=1; stroke:1:hit:dummy:2=0.46 applied to dummy:2; HP 0.54; shield absorbed 0, remaining 0; vector chain=2; vector chain=3; stroke:3:hit:dummy:2=1.23 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 1789,
+        "payoffTick": 1825,
+        "observation": "Vector Ascendant released; dummy:1 health + shield 1.000 → 0.000; hit mc:1730:11:finish (1.579); bank 0.609 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.47 applied to dummy:0; HP 0.53; shield absorbed 0, remaining 0; vector chain=1; stroke:2:hit:dummy:0=0.68 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; vector chain=2"
+      }
+    },
+    {
+      "uid": "mechanics/stance/warframe-overdrive",
+      "reviewedSheet": "warframe-overdrive.jpg",
+      "reviewedSheetSha256": "67e17233225c7225e15a16e411e4a0897b993581136d82b0015a4f3c1eef53f7",
+      "replaySheetSha256": "08ef87f9c70f8af4fb79bbcbdd97fb4ea05bf1a0113480e7c9cc2af95cef10bc",
+      "replayTraceSha256": "ad52cdd94e07f4915be38fd6ceaa0bd7c74c2615c82f3ab159e49eabcc4d25ac",
+      "cast": {
+        "triggerTick": 256,
+        "payoffTick": 280,
+        "observation": "Warframe Overdrive released; dummy:0 health + shield 0.340 → 0.000; hit mc:203:1:finish (1.486); bank 0.476 and held form consumed. Signature observations: servo mode=piston; stroke:1:hit:dummy:2=0.66 applied to dummy:2; HP 0.34; shield absorbed 0, remaining 0; servo mode=rail; stroke:2:hit:dummy:2=0.49 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; stroke:3:hit:dummy:0=0.66 applied to dummy:0; HP 0.34; shield absorbed 0, remaining 0"
+      },
+      "arm": {
+        "triggerTick": 544,
+        "payoffTick": 580,
+        "observation": "Warframe Overdrive released; dummy:2 health + shield 1.000 → 0.000; hit mc:485:3:finish (1.127); bank 0.117 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.66 applied to dummy:0; HP 0.34; shield absorbed 0, remaining 0; servo mode=piston; stroke:2:hit:dummy:0=0.49 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; servo mode=rail"
+      }
+    },
+    {
+      "uid": "mechanics/stance/aegis-exemplar",
+      "reviewedSheet": "aegis-exemplar.jpg",
+      "reviewedSheetSha256": "cad25dffe408b4bbf59e768957c5aa5631461c5ec4167a29aad4208e12fd6f18",
+      "replaySheetSha256": "581bc7d5275338e986001aaf0e8879688e0050ebf77828fff8c09a4836e411bc",
+      "replayTraceSha256": "f2a9e4200af0fcabfcaf5571bebce49f020952e6d94e6649323e9818f061143f",
+      "cast": {
+        "triggerTick": 795,
+        "payoffTick": 812,
+        "observation": "Aegis Exemplar released; dummy:0 health + shield 1.000 → 0.000; hit mc:769:5:finish (1.929); bank 0.929 and held form consumed. Signature observations: baseline defensive form"
+      },
+      "arm": {
+        "triggerTick": 1092,
+        "payoffTick": 1102,
+        "observation": "Aegis Exemplar released; dummy:0 health + shield 1.000 → 0.000; hit mc:1033:7:finish (1.195); bank 0.195 and held form consumed. Signature observations: baseline defensive form"
+      }
+    }
+  ],
+  "pairScenarios": [
+    {
+      "trace": "aegis-backdraft.json",
+      "moves": [
+        "mechanics/stance/aegis-exemplar",
+        "mechanics/counter/backdraft-reprisal"
+      ],
+      "phases": [
+        {
+          "label": "guard",
+          "tick": 270
+        },
+        {
+          "label": "perfect",
+          "tick": 279
+        },
+        {
+          "label": "early-guard-expired",
+          "tick": 351
+        },
+        {
+          "label": "unanswered-impact",
+          "tick": 383
+        }
+      ],
+      "replayTraceSha256": "3179e2a2679ec9cf8789d01757d31a6e479b2709986f5690f9b84828a92b90d2"
+    },
+    {
+      "trace": "aegis-ridge-stance-first.json",
+      "moves": [
+        "mechanics/stance/aegis-exemplar",
+        "mechanics/worldshape/continental-uprising"
+      ],
+      "phases": [
+        {
+          "label": "coexist",
+          "tick": 656
+        },
+        {
+          "label": "refused-recast",
+          "tick": 664
+        },
+        {
+          "label": "released",
+          "tick": 670
+        }
+      ],
+      "replayTraceSha256": "7f70ebd4ed8a55fa47c86ecf1a8d6a4322df28cd5601b6fb33f1f578db74f684"
+    },
+    {
+      "trace": "aegis-ridge-terrain-first.json",
+      "moves": [
+        "mechanics/stance/aegis-exemplar",
+        "mechanics/worldshape/continental-uprising"
+      ],
+      "phases": [
+        {
+          "label": "coexist",
+          "tick": 943
+        },
+        {
+          "label": "refused-recast",
+          "tick": 951
+        },
+        {
+          "label": "released",
+          "tick": 957
+        }
+      ],
+      "replayTraceSha256": "21dadd6be534b4e3e07c820aeec1774b8399cbcebd052db97dbb79097bfcf7b3"
+    }
+  ]
+}

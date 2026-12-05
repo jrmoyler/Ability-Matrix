@@ -189,3 +189,54 @@ test('a terrain pulse reaches ground behind its own cover while the same ridge s
     assert.equal(m.entities.get('ally').health, 20, p.name);
   }
 });
+
+test("Glacier's Dominion changes traction only inside the live shelf", () => {
+  const glacier = WORLDSHAPE_VARIANTS.find(p => p.style === 'glacier');
+  const { m, s } = setup(glacier);
+  assert.equal(s.worldshape.tractionAt([0,0,0]), 0.5);
+  assert.equal(s.worldshape.tractionAt([glacier.radius+0.01,0,0]), 1);
+  ticks(m, s.t(glacier.life)+1);
+  assert.equal(s.worldshape.tractionAt([0,0,0]), 1);
+});
+
+test('releasing the same walking input leaves a longer stopping distance on the ice shelf', async () => {
+  const { Locomotion } = await import('../packs/sandbox/src/sandbox/Locomotion.js');
+  const { PerspectiveCamera, Vector3 } = await import('three');
+  const { s } = setup(WORLDSHAPE_VARIANTS.find(p => p.style === 'glacier'));
+  const coast = x => {
+    const actor = {position:new Vector3(x,0,0),root:{visible:true},facing:0,
+      gait:{dir:new Vector3()},turnToward() {}};
+    const locomotion = new Locomotion({character:actor,camera:new PerspectiveCamera(),
+      input:{keys:new Set()},particles:{get() {return {};}}});
+    locomotion.velocity.set(0,0,-2);
+    for(let i=0;i<15;i++) {
+      locomotion.update(1/30,{traction:s.worldshape.tractionAt(actor.position.toArray())});
+    }
+    return -actor.position.z;
+  };
+  assert.ok(coast(0) > coast(7)*1.8);
+});
+
+test('floodplain relieves a ragdoll joint according to immersion and restores gravity on expiry', async () => {
+  const { Ragdoll } = await import('../packs/sandbox/src/combat/Ragdoll.js');
+  const { FLOOD_SURFACE_HEIGHT } = await import('../packs/sandbox/src/combat/ucsm/mechanics/worldshapeVariants.js');
+  const flood = WORLDSHAPE_VARIANTS.find(p=>p.style==='floodplain');
+  const { m,s }=setup(flood), terrain=s.worldshape;
+  // Integrate independent joints with no bone/floor projections. At each
+  // position, measure the production substep's actual vertical acceleration.
+  const acceleration=(x,y,carried=0)=>{
+    const body=Object.assign(Object.create(Ragdoll.prototype), {
+      px:[x],py:[y],pz:[0],vx:[0],vy:[0],vz:[0],prevX:[0],prevY:[0],prevZ:[0],grounded:[false],
+      constraints:[],pins:[],buoyancy:carried,_solveGround(){},_solveLimits(){}
+    });
+    body._step(1/60,{gravity:-10,damping:0,radius:.1,iterations:1},terrain);
+    return Math.round(body.vy[0]*60*100)/100;
+  };
+  assert.equal(acceleration(0,FLOOD_SURFACE_HEIGHT),-5);
+  assert.equal(Math.abs(acceleration(0,FLOOD_SURFACE_HEIGHT-.1)),0);
+  assert.equal(acceleration(0,FLOOD_SURFACE_HEIGHT+.2),-10);
+  assert.equal(acceleration(flood.radius+.01,FLOOD_SURFACE_HEIGHT),-10);
+  assert.equal(acceleration(0,FLOOD_SURFACE_HEIGHT,.8),-2);
+  ticks(m,s.t(flood.life)+1);
+  assert.equal(acceleration(0,FLOOD_SURFACE_HEIGHT),-10);
+});

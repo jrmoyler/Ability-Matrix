@@ -1,0 +1,217 @@
+{
+  "id": "worldshape-weave-wall-first",
+  "moves": [
+    "mechanics/worldshape/continental-uprising",
+    "mechanics/weave/infernal-circuit"
+  ],
+  "site": {
+    "x": 0,
+    "z": -6.9,
+    "dx": 0,
+    "dz": -2.3
+  },
+  "inputs": [
+    "Raise ridge",
+    "Place first anchor",
+    "Try opposite anchor through ridge",
+    "Wait for expiry and retry"
+  ],
+  "expected": "An existing pair loses its link while the ridge blocks line of sight and reconnects on expiry only if both anchors still exist. An expired anchor cannot leave a phantom link. The same ridge refuses the second anchor if built first.",
+  "log": [
+    {
+      "phase": "link-refused",
+      "file": "worldshape-weave-wall-first-link-refused.jpg",
+      "tick": 880,
+      "energy": 97.79999999999988,
+      "anchors": [
+        {
+          "id": "mc:798:8",
+          "at": [
+            0,
+            0,
+            -4.6
+          ],
+          "expires": 1170
+        }
+      ],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/continental-uprising",
+          "id": "mc:756:7",
+          "expires": 1077,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 2.5999999999998478,
+              "z": -6.900999109628862,
+              "r": 1.1
+            },
+            {
+              "kind": "disc",
+              "x": 0,
+              "z": -6.901,
+              "r": 1.1
+            },
+            {
+              "kind": "disc",
+              "x": -2.5999999999998478,
+              "z": -6.9010008903711375,
+              "r": 1.1
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:756:7:terrain-impact",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "element": "earth",
+          "expires": 1077
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/continental-uprising",
+          "id": "mc:756:7",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:798:8",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:840:9",
+          "ok": false,
+          "reason": "link blocked by terrain"
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:756:7:cast-start",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:756:7:terrain-impact",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:798:8:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:840:9:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 97 · Health 100% · link blocked by terrain"
+    },
+    {
+      "phase": "lane-restored",
+      "file": "worldshape-weave-wall-first-lane-restored.jpg",
+      "tick": 1096,
+      "energy": 93.99999999999999,
+      "anchors": [
+        {
+          "id": "mc:798:8",
+          "at": [
+            0,
+            0,
+            -4.6
+          ],
+          "expires": 1170
+        },
+        {
+          "id": "mc:1080:10",
+          "at": [
+            0,
+            0,
+            -9.201
+          ],
+          "expires": 1452
+        }
+      ],
+      "links": [
+        [
+          "mc:1080:10",
+          "mc:798:8"
+        ]
+      ],
+      "fields": [],
+      "imprints": [],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/continental-uprising",
+          "id": "mc:756:7",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:798:8",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:840:9",
+          "ok": false,
+          "reason": "link blocked by terrain"
+        },
+        {
+          "uid": "mechanics/weave/infernal-circuit",
+          "id": "mc:1080:10",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:756:7:cast-start",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:756:7:terrain-impact",
+          "uid": "mechanics/worldshape/continental-uprising",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "mc:798:8:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:840:9:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:1080:10:cast-start",
+          "uid": "mechanics/weave/infernal-circuit",
+          "type": "cast-start",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 93 · Health 100%"
+    }
+  ]
+}

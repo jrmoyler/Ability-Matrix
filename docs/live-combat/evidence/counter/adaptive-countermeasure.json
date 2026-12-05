@@ -1,0 +1,274 @@
+{
+  "uid": "mechanics/counter/adaptive-countermeasure",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/adaptive-countermeasure"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 197,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 281,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 273
+        },
+        "recoveryUntil": 224,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.925,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.37,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/adaptive-countermeasure"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "select": "mechanics/stance/aegis-exemplar"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 466,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 551,
+        "energy": 90.66666666666661,
+        "cooldowns": {
+          "counter": 572,
+          "stance": 1067
+        },
+        "recoveryUntil": 557,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.8108906250000001,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.37,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [
+          "caster"
+        ],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 205,
+      "description": "Adaptive Countermeasure guard opened; caster health 1; perfect window ends at tick 208"
+    },
+    "payoff": {
+      "tick": 210,
+      "description": "dummy:0 vitality 1 → 0.37; dummy:0 received 0.63 tech damage; fire-matched interception module deployed on caster."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 504,
+      "description": "Adaptive Countermeasure guard opened; caster health 1; perfect window ends at tick 507"
+    },
+    "payoff": {
+      "tick": 510,
+      "description": "dummy:0 vitality 1 → 0.37; dummy:0 received 0.63 tech damage; fire-matched interception module deployed on caster."
+    }
+  }
+}

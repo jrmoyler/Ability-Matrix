@@ -1,3 +1,4 @@
+import { bindGlassReflection } from './mechanics/GlassReflection.js';
 import { Color, Vector3 } from 'three';
 import { Dummy } from '../Dummy.js';
 import { DummyField } from '../DummyField.js';
@@ -195,6 +196,9 @@ export class PackAdapter {
       this._meta.set(ability, meta);
       this._tracked.add(ability);
       this._wrapUpdate(ability);
+      if (meta.isLine && element === 'light') {
+        bindGlassReflection(ability, () => this.enabled && this.mechanics.systems.worldshape, meta);
+      }
       if (this.enabled) {
         const o = ability.origin;
         this.manager.submit({ type: 'cast-start', element, abilityUid: uid, castId: meta.castId, ownerId: CASTER, teamId: PLAYER, position: [o.x, 0, o.z] });
@@ -205,6 +209,15 @@ export class PackAdapter {
   _wrapUpdate(ability) {
     if (this._wrapped.has(ability)) return;
     this._wrapped.add(ability);
+    if (typeof ability.advance === 'function') {
+      const advance = ability.advance.bind(ability);
+      ability.advance = (dt) => {
+        const draft = this.enabled && this._meta.get(ability)?.isLine
+          ? this.mechanics?.systems?.weave?.draftSpeed(ability.position.x, ability.position.z) ?? 1
+          : 1;
+        return advance(dt * draft);
+      };
+    }
     const original = ability.update.bind(ability);
     ability.update = (dt) => this._within(ability, () => original(dt));
   }

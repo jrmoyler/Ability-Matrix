@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/weave/chronometric-lattice",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/chronometric-lattice"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1895,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2009,
+        "energy": 100,
+        "cooldowns": {
+          "weave": 2579
+        },
+        "recoveryUntil": 1976,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1903:19",
+          "mc:1926:20",
+          "mc:1949:21"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/chronometric-lattice"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 2194,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2317,
+        "energy": 100,
+        "cooldowns": {
+          "weave": 2891
+        },
+        "recoveryUntil": 2288,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:2197:22",
+          "mc:2229:23",
+          "mc:2261:24"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1967,
+      "description": "Three linked anchors acquire dummy:0 at [0.6, 0.0, -2.5]"
+    },
+    "payoff": {
+      "tick": 2001,
+      "description": "dummy:0 rewound 1.10 m"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2279,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 2313,
+      "description": "dummy:0 rewound 1.10 m"
+    }
+  }
+}

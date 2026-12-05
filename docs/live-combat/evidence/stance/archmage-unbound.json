@@ -1,0 +1,234 @@
+{
+  "uid": "mechanics/stance/archmage-unbound",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/archmage-unbound"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 198,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 318,
+        "energy": 91.19999999999966,
+        "cooldowns": {
+          "stance": 740
+        },
+        "recoveryUntil": 230,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.185642425,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:200:1:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/archmage-unbound"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 503,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 603,
+        "energy": 78.66666666666629,
+        "cooldowns": {
+          "stance": 1046
+        },
+        "recoveryUntil": 536,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.787,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:506:3:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 253,
+      "description": "Archmage Unbound held; bank 0.092 from absorbed damage; caster health 0.775, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 279,
+      "description": "Archmage Unbound released; dummy:0 health + shield 1.000 → 0.000; hit mc:200:1:finish (1.453); bank 0.333 and held form consumed. Signature observations: rune sequence=ward; stroke:1:hit:dummy:2=0.32 applied to dummy:2; HP 0.68; shield absorbed 0, remaining 0; rune sequence=ward/bolt; rune sequence=ward/bolt/ward; stroke:3:hit:dummy:2=0.32 applied to dummy:2; HP 0.36; shield absorbed 0, remaining 0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 565,
+      "description": "Archmage Unbound held; bank 0.087 from absorbed damage; caster health 0.787, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 601,
+      "description": "Archmage Unbound released; dummy:0 health + shield 0.680 → 0.000; hit mc:506:3:finish (1.207); bank 0.087 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.32 applied to dummy:0; HP 0.68; shield absorbed 0, remaining 0; rune sequence=ward; rune sequence=ward/bolt"
+    }
+  }
+}

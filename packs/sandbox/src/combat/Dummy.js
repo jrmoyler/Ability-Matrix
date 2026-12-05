@@ -1921,7 +1921,7 @@ export class Dummy {
    * @param {number} dt simulation delta — the corpse freezes with the sandbox
    * @param {import('three').Vector3|null} watch where to look, while it still can
    */
-  update(dt, watch = null) {
+  update(dt, watch = null, terrain = null) {
     if (this.state === 'gone') return;
     this._clock += dt;
     // Frozen: the statue standing in for it is drawn by whoever froze it, and
@@ -1938,8 +1938,10 @@ export class Dummy {
     const config = settings.dummies;
 
     if (this.state === 'alive') {
+      const combat = this.__ucsmAdapter;
+      const mobility = combat?.enabled ? combat.mechanics?.systems?.speed?.(combat._ids.get(this)) ?? 1 : 1;
       if (this.arch && dt > 0) {
-        const step = stepArchetype(this.arch, dt, config.archetypes);
+        const step = stepArchetype(this.arch, dt, config.archetypes, mobility);
         if (step.shieldRaised) this.onBlow?.(this, 'shield');
         if (this.archetype === 'runner' && this._home) {
           const offset = runnerOffset(this.arch, config.archetypes);
@@ -1953,15 +1955,17 @@ export class Dummy {
           this.bubble.scale.set(0.62 * pulse, 1.05 * pulse, 0.62 * pulse);
         }
       }
-      if (config.watch && watch) this._turnToward(watch, dt);
-      this.mixer.timeScale = settings.global.animationSpeed;
-      this.mixer.update(dt);
+      if (mobility > 0) {
+        if (config.watch && watch) this._turnToward(watch, dt);
+        this.mixer.timeScale = settings.global.animationSpeed;
+        this.mixer.update(dt);
+      }
       return;
     }
 
     // Down: the solver owns the bones, and the clock only decides when the body
     // stops being scenery. Two solvers, if it came apart.
-    for (const part of this.parts) part.ragdoll?.update(dt);
+    for (const part of this.parts) part.ragdoll?.update(dt, terrain);
     // And two solvers that know nothing of each other, so the torso would fall
     // straight through the legs it was cut off. This is the only thing that
     // puts the halves in each other's way, and it runs here rather than inside

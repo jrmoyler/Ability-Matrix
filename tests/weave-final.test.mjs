@@ -189,3 +189,21 @@ test('one-click weaves complete in an empty arena after another recipe retires t
     assert.equal(m.entities.get('practice-attacker').alive, false, p.name);
   }
 });
+
+test('two rail riders can each board once, then must leave before boarding again', () => {
+  const { m, entity, run } = arena('vector-rail');
+  const first = entity('first-rider', -1, 0);
+  const second = entity('second-rider', 1, 0);
+  run(170);
+  assert.deepEqual(first.position, [3, 0, 0]);
+  assert.deepEqual(second.position, [-3, 0, 0]);
+  const anchors = [...m.anchors.values()];
+  const lastPayoff = Math.max(...anchors.map(a => a.lastCircuitPayoff ?? 0));
+  run(60);
+  assert.equal(Math.max(...anchors.map(a => a.lastCircuitPayoff ?? 0)), lastPayoff);
+  m.setPosition('first-rider', 0, 0, -3);
+  run(1);
+  m.setPosition('first-rider', 1, 0, 0);
+  run(40);
+  assert.deepEqual(first.position, [-3, 0, 0]);
+});

@@ -1,0 +1,268 @@
+{
+  "uid": "mechanics/stance/the-thousand-faced-sovereign",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-thousand-faced-sovereign"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 315,
+        "energy": 90.46666666666634,
+        "cooldowns": {
+          "stance": 743
+        },
+        "recoveryUntil": 233,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.15739750000000008,
+            "shield": 0,
+            "at": [
+              -0.583,
+              0,
+              -0.817
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:203:1:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-thousand-faced-sovereign"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        {
+          "arena": [
+            1,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 500,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 662,
+        "energy": 68.33333333333266,
+        "cooldowns": {
+          "stance": 1043
+        },
+        "recoveryUntil": 533,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.757,
+            "shield": 0,
+            "at": [
+              0.073,
+              0,
+              -0.483
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:503:3:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 256,
+      "description": "The Thousand-Faced Sovereign held; bank 0.060 from absorbed damage; caster health 1.000, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 280,
+      "description": "The Thousand-Faced Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:203:1:finish (1.188); bank 0.258 and held form consumed. Signature observations: decoy expiry tick=261; stroke:1:hit:dummy:2=0.38 applied to dummy:2; HP 0.62; shield absorbed 0, remaining 0; decoy expiry tick=273; stroke:2:hit:dummy:2=0.38 applied to dummy:2; HP 0.24; shield absorbed 0, remaining 0; decoy expiry tick=285; stroke:3:hit:dummy:2=0.38 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; decoy intercepted=255"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 562,
+      "description": "The Thousand-Faced Sovereign held; bank 0.057 from absorbed damage; caster health 0.757, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 660,
+      "description": "The Thousand-Faced Sovereign released; dummy:2 health + shield 1.000 → 0.000; hit mc:503:3:finish (1.044); bank 0.114 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.38 applied to dummy:0; HP 0.62; shield absorbed 0, remaining 0; decoy expiry tick=607; stroke:2:hit:dummy:0=0.38 applied to dummy:0; HP 0.24; shield absorbed 0, remaining 0; decoy expiry tick=620; stroke:3:hit:dummy:0=0.38 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; decoy expiry tick=633; decoy expiry tick=653; decoy expiry tick=673; decoy intercepted=651"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "uid": "mechanics/counter/backdraft-reprisal",
+  "cast": {
+    "trigger": {
+      "tick": 203,
+      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 206"
+    },
+    "payoff": {
+      "tick": 208,
+      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; live fire imprint rg:mc:199:1:return:footprint:terrain-impact; guard consumed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 504,
+      "description": "Backdraft Reprisal guard opened; caster health 1; perfect window ends at tick 507"
+    },
+    "payoff": {
+      "tick": 510,
+      "description": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; live fire imprint rg:mc:500:2:return:footprint:terrain-impact; guard consumed"
+    }
+  }
+}

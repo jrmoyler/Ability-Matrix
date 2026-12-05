@@ -1,0 +1,249 @@
+{
+  "uid": "mechanics/weave/jetstream-loom",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/jetstream-loom"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 753,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 831,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 1437
+        },
+        "recoveryUntil": 834,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              2.301,
+              0,
+              -2.496
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:761:7",
+          "mc:784:8",
+          "mc:807:9"
+        ],
+        "regions": [
+          "rg:mc:761:7:mc:784:8:819:terrain-impact",
+          "rg:ev:822:33",
+          "rg:ev:822:34",
+          "rg:ev:828:36"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/jetstream-loom"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1016,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1121,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 1713
+        },
+        "recoveryUntil": 1110,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.75,
+              0,
+              -2.9
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1019:10",
+          "mc:1051:11",
+          "mc:1083:12"
+        ],
+        "regions": [
+          "rg:ev:1098:48",
+          "rg:ev:1098:49",
+          "rg:ev:1104:51",
+          "rg:mc:1019:10:mc:1051:11:1113:terrain-impact",
+          "rg:mc:1019:10:mc:1083:12:1113:terrain-impact",
+          "rg:mc:1051:11:mc:1083:12:1113:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 798,
+      "description": "2 placed anchors form 1 live links; first link mc:761:7:mc:784:8"
+    },
+    "payoff": {
+      "tick": 822,
+      "description": "On-link Chain Arc traveled 1.009 m vs 0.748 m outside in 0.033 s. Caster movement ×1.35."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1065,
+      "description": "2 placed anchors form 1 live links; first link mc:1019:10:mc:1051:11"
+    },
+    "payoff": {
+      "tick": 1098,
+      "description": "On-link Chain Arc traveled 1.009 m vs 0.748 m outside in 0.033 s. Caster movement ×1.35."
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "uid": "mechanics/stance/titan-of-the-deep-strata",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/titan-of-the-deep-strata"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 273,
+        "energy": 95.26666666666655,
+        "cooldowns": {
+          "stance": 737
+        },
+        "recoveryUntil": 227,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.558725,
+            "shield": 0,
+            "at": [
+              0,
+              0.65,
+              0
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:197:1:quake:0:terrain-impact",
+          "rg:mc:197:1:quake:1:terrain-impact",
+          "rg:ev:222:9",
+          "rg:mc:197:1:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/titan-of-the-deep-strata"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 458,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 622,
+        "energy": 63.33333333333292,
+        "cooldowns": {
+          "stance": 1001
+        },
+        "recoveryUntil": 491,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.8200000000000001,
+            "shield": 0,
+            "at": [
+              0,
+              0.65,
+              0
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:461:3:quake:0:terrain-impact",
+          "rg:mc:461:3:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 223,
+      "description": "Titan of the Deep Strata held; bank 1.030 from absorbed damage; caster health 0.559, sovereignty 88.00"
+    },
+    "payoff": {
+      "tick": 239,
+      "description": "Titan of the Deep Strata released; dummy:1 health + shield 1.000 → 0.000; hit mc:197:1:finish (2.180); bank 1.030 and held form consumed. Signature observations: walkable upheaval=rg:mc:197:1:quake:0:terrain-impact peak 0.65 m; quake:0:hit:dummy:0=0.5 applied to dummy:0; HP 0.5; shield absorbed 0, remaining 0; quake:0:hit:dummy:2=0.5 applied to dummy:2; HP 0.5; shield absorbed 0, remaining 0; quake=hit dummy:0,dummy:2 0.5; quake=terrain-impact  0; walkable upheaval=rg:mc:197:1:quake:1:terrain-impact peak 0.65 m; quake:1:hit:dummy:0=0.5 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; quake:1:hit:dummy:2=0.5 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 520,
+      "description": "Titan of the Deep Strata held; bank 0.210 from absorbed damage; caster health 0.910, sovereignty 81.40"
+    },
+    "payoff": {
+      "tick": 620,
+      "description": "Titan of the Deep Strata released; dummy:0 health + shield 0.500 → 0.000; hit mc:461:3:finish (1.570); bank 0.420 and held form consumed. Signature observations: walkable upheaval=rg:mc:461:3:quake:0:terrain-impact peak 0.65 m; quake:0:hit:dummy:0=0.5 applied to dummy:0; HP 0.5; shield absorbed 0, remaining 0; quake:0:hit:dummy:2=0.5 applied to dummy:2; HP 0.5; shield absorbed 0, remaining 0; quake=hit dummy:0,dummy:2 0.5; quake=terrain-impact  0"
+    }
+  }
+}

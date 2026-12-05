@@ -1,0 +1,269 @@
+{
+  "uid": "mechanics/counter/antivenom-paradox",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/antivenom-paradox"
+        },
+        "Arm",
+        "Cast"
+      ],
+      "before": {
+        "tick": 2322,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2466,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 2444
+        },
+        "recoveryUntil": 2407,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.7,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.1299999999999999,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/antivenom-paradox"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "before": {
+        "tick": 2651,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2795,
+        "energy": 93.33333333333331,
+        "cooldowns": {
+          "counter": 2834
+        },
+        "recoveryUntil": 2797,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.7,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.1299999999999999,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 2388,
+      "description": "Antivenom Paradox guard opened; caster health 0.7; perfect window ends at tick 2391"
+    },
+    "payoff": {
+      "tick": 2393,
+      "description": "dummy:0 vitality 1 → 0.13; returned 0.87 poison damage; existing poison cleared, poison dose returned; guard consumed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2778,
+      "description": "Antivenom Paradox guard opened; caster health 0.7; perfect window ends at tick 2781"
+    },
+    "payoff": {
+      "tick": 2784,
+      "description": "dummy:0 vitality 1 → 0.13; returned 0.87 poison damage; existing poison cleared, poison dose returned; guard consumed"
+    }
+  }
+}

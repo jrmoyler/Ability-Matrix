@@ -1,3 +1,4 @@
+import { counterPracticeHit, submitCounterPracticeStrike } from './CounterWave.js';
 import { royalStrike, hasRoyalAction } from './SovereignActions.js';
 import { prepareCounterPractice } from './CounterFinale.js';
 import { circuitAim } from './WeaveFinal.js';
@@ -127,7 +128,7 @@ export class MechanicHost {
       return this.cast(family, null, [0, 0, 1], 'finish', held.uid);
     }
     this.selectedUid = uid;
-    this.drillCounterUid = family === 'counter' ? uid : null;
+    this.drillCounterUid = family === 'counter' ? (uid ?? P.counter.uid) : null;
     if (family === 'worldshape') {
       const terrainUid = uid ?? P.worldshape.uid;
       if (this.worldshapePreview?.userData.uid !== terrainUid) {
@@ -186,7 +187,7 @@ export class MechanicHost {
       this.nextThreat = m.tick + m.ticksFor(3);
       const caster = m.entities.get('caster');
       const candidates = [...m.entities.values()]
-        .filter((e) => e.id.startsWith('dummy:') && e.alive)
+        .filter((e) => e.id.startsWith('dummy:') && e.alive && e.teamId !== caster.teamId)
         .sort((a, b) => a.id.localeCompare(b.id));
       const source = candidates.find((e) => !this.systems.worldshape.blocked(e.position, caster.position));
       if (source) {
@@ -251,21 +252,19 @@ export class MechanicHost {
         return false;
       }
       if (shapeContains(shape, target.position[0], target.position[2])) {
-        const preset = MECHANIC_VARIANTS[t.counterUid];
-        if (preset?.counterEffect) this.prepareCounterThreat(preset, m.entities.get(t.ownerId), target, t.id);
-        m.submit({
+        const preset = MECHANIC_VARIANTS[t.counterUid] ?? (t.counterUid===P.counter.uid ? P.counter : null);
+        if (preset) this.prepareCounterThreat(preset, m.entities.get(t.ownerId), target, t.id);
+        submitCounterPracticeStrike(m,preset,{
           eventId: t.id,
           type: 'hit',
           ownerId: t.ownerId,
           teamId: 'targets',
           abilityUid: 'practice/telegraphed-strike',
-          element: 'fire',
+          sourcePosition: t.position,
           targetIds: ['caster'],
           position: t.position,
           shape,
-          damage: 0.3,
-          tags: ['projectile'],
-          ...preset?.practiceHit
+          ...counterPracticeHit(preset, true)
         });
       }
       return false;

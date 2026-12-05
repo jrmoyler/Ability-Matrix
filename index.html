@@ -264,6 +264,11 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
         <p id="nowHint" hidden></p>
       </div>
     </div>
+    <section id="encounter" hidden aria-label="Combat encounter">
+      <strong id="encounterTitle"></strong>
+      <p class="note" id="encounterHint"></p>
+      <div class="controls" id="encounterMoves"></div>
+    </section>
     <div class="facts" id="facts"></div>
     <div class="controls">
       <button class="btn" id="prevBtn" type="button" aria-label="Previous ability">&lsaquo; Prev</button>
@@ -308,6 +313,7 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
     </div>
     <div class="viewbar">
       <span class="count" id="count"></span>
+      <label><input type="checkbox" id="selectOnly"> Select without casting</label>
       <div class="chips">
         <button class="chip" id="groupElement" aria-pressed="true">By element</button>
         <button class="chip quiet" id="groupPack" aria-pressed="false">By pack</button>
@@ -496,7 +502,7 @@ window.addEventListener('message', (e) => {
 function markTried(a) { tried.add(a.uid); store.set('tried', [...tried]); document.querySelectorAll(`[data-uid="${CSS.escape(a.uid)}"] .dot`).forEach((n) => n.classList.add('done')); updateTally(); }
 
 /* ---------- selection ---------- */
-function select(a, { cast = false, scroll = false } = {}) {
+function select(a, { cast = false, scroll = false, browse = false } = {}) {
   current = a;
   $('presetHelp').textContent = 'The live settings for this ability, including anything you changed in the VFX editor.';
   document.documentElement.style.setProperty('--a', a.accent || 'var(--accent)');
@@ -539,7 +545,7 @@ function select(a, { cast = false, scroll = false } = {}) {
 
   const first = !livePack;
   boot(first && (a.kind === 'ability' || a.kind === 'summon') ? `&ability=${encodeURIComponent(a.uid)}${cast ? '&cast=1' : ''}` : '');
-  if (!first || (a.kind !== 'ability' && a.kind !== 'summon')) {
+  if (!browse && (!first || (a.kind !== 'ability' && a.kind !== 'summon'))) {
     if (a.kind === 'mechanic') send(cast ? { matrix: 'castMechanic', uid: a.uid } : { matrix: 'selectMechanic', uid: a.uid });
     else if (a.kind === 'ability' || a.kind === 'summon') send(cast ? { matrix: 'cast', uid: a.uid } : { matrix: 'select', uid: a.uid });
     else if (cast) castCurrent();
@@ -693,7 +699,8 @@ function render() {
   }
   list.querySelectorAll('[data-uid]').forEach((n) => n.addEventListener('click', () => {
     const a = catalog.abilities.find((x) => x.uid === n.dataset.uid);
-    select(a, { cast: castable(a) || a.kind === 'move' || a.kind === 'mechanic' });
+    const browse = $('selectOnly').checked;
+    select(a, { browse, cast: !browse && (castable(a) || a.kind === 'move' || a.kind === 'mechanic') });
   }));
   if (current) document.querySelectorAll(`[data-uid="${CSS.escape(current.uid)}"]`).forEach((n) => n.classList.add('sel'));
 }
@@ -943,6 +950,40 @@ Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets
   $('groupElement').setAttribute('aria-pressed', filters.group === 'element'); $('groupPack').setAttribute('aria-pressed', filters.group === 'pack');
   if (filters.view === 'table') $('viewTable').click(); else render();
   updateTally();
+  const encounters = {
+    'floodplain-catalyst': {
+      title: 'The Living Floodplain × Storm Catalyst',
+      hint: 'Choose Storm Catalyst and tap bare ground first. Raise The Living Floodplain on open ground, then switch back and aim Storm Catalyst at the water before it expires.',
+      moves: ['mechanics/worldshape/the-living-floodplain', 'mechanics/convergence/storm-catalyst']
+    },
+    'aegis-backdraft': {
+      title: 'Aegis Exemplar × Backdraft Reprisal',
+      hint: 'Choose Aegis and tap the arena to take the stance. Enable incoming attacks in the arena controls. Choose Backdraft and tap just before impact. Repeat early and compare the stance bank.',
+      moves: ['mechanics/stance/aegis-exemplar', 'mechanics/counter/backdraft-reprisal']
+    },
+    'ridge-circuit': {
+      title: 'Continental Uprising × Infernal Circuit',
+      hint: 'Build two anchors on opposite sides of open ground. Raise the ridge across the link. Watch the lane as the ridge forms and again when the terrain expires.',
+      moves: ['mechanics/weave/infernal-circuit', 'mechanics/worldshape/continental-uprising']
+    }
+  };
+  const encounter = encounters[new URLSearchParams(location.search).get('encounter')];
+  if (encounter?.moves) {
+    $('encounter').hidden = false;
+    $('encounterTitle').textContent = encounter.title;
+    $('encounterHint').textContent = encounter.hint;
+    for (const uid of encounter.moves) {
+      const move = c.abilities.find(row => row.uid === uid);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn';
+      button.textContent = 'Arm ' + move.label;
+      button.onclick = () => select(move);
+      $('encounterMoves').append(button);
+    }
+    select(c.abilities.find(row => row.uid === encounter.moves[0]), {browse:true});
+    return;
+  }
   const hash = location.hash.slice(1);
   const start = c.abilities.find((a) => a.uid.replace(/[^A-Za-z0-9._~-]/g, '_') === hash) || c.abilities.find((a) => a.uid === 'collective/tempest');
   select(start, { cast: true });

@@ -1,0 +1,27 @@
+{
+  "fixture": "Two overlapping player casts followed by delayed impact A on the same conductor",
+  "expectedHits": 2,
+  "trace": [
+    {
+      "castId": "A",
+      "type": "cast-start",
+      "before": 8,
+      "after": 7.66,
+      "hits": 1
+    },
+    {
+      "castId": "B",
+      "type": "cast-start",
+      "before": 7.66,
+      "after": 7.32,
+      "hits": 2
+    },
+    {
+      "castId": "A",
+      "type": "terrain-impact",
+      "before": 7.32,
+      "after": 6.98,
+      "hits": 3
+    }
+  ]
+}

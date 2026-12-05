@@ -1,0 +1,522 @@
+{
+  "crown-of-the-first-ember": {
+    "family": "stance",
+    "initialScore": "7 / 7 / 9",
+    "observation": "Both finishers consume a real bank and kill the target. The Cast trigger captures an almost bare caster, while Arm shows deployed armor. Neither trace observes the explosive-footprint passive. Requested a later trigger and combo footprint demonstration.",
+    "cast": {
+      "trigger": {
+        "tick": 213,
+        "description": "Crown of the First Ember held; bank 0.063 from absorbed damage; caster health 0.747, sovereignty 89.83"
+      },
+      "payoff": {
+        "tick": 237,
+        "description": "Crown of the First Ember released; dummy:0 health + shield 1.000 \u2192 0.000; bank 0.217 and held form consumed. Signature observations: no separate passive observed"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 519,
+        "description": "Crown of the First Ember held; bank 0.060 from absorbed damage; caster health 0.760, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 529,
+        "description": "Crown of the First Ember released; dummy:0 health + shield 1.000 \u2192 0.000; bank 0.060 and held form consumed. Signature observations: no separate passive observed"
+      }
+    },
+    "frames": "crown-of-the-first-ember.jpg"
+  },
+  "neural-thunder-grid": {
+    "family": "weave",
+    "initialScore": "8 / 9 / 9",
+    "observation": "The charged chain reaches a second target, which drops to 0.6 vitality. The earlier trace does not show an active spell interrupted.",
+    "cast": {
+      "trigger": {
+        "tick": 1358,
+        "description": "2 placed anchors form 1 live links; first link mc:1321:13:mc:1344:14"
+      },
+      "payoff": {
+        "tick": 1382,
+        "description": "mc:1321:13:mc:1344:14:1381:chain hit dummy:1: vitality 1 \u2192 0.6; exposure charged; 3 links remain."
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 1625,
+        "description": "2 placed anchors form 1 live links; first link mc:1579:16:mc:1611:17"
+      },
+      "payoff": {
+        "tick": 1658,
+        "description": "mc:1579:16:mc:1611:17:1657:chain hit dummy:1: vitality 1 \u2192 0.6; exposure charged; 3 links remain."
+      }
+    },
+    "frames": "neural-thunder-grid.jpg"
+  },
+  "hydrostatic-labyrinth": {
+    "family": "weave",
+    "initialScore": "6 / 8 / 9",
+    "observation": "The assembled water triangle wets and kills a target. Its apparent lane does not establish target or projectile deflection.",
+    "cast": {
+      "trigger": {
+        "tick": 1911,
+        "description": "2 placed anchors form 1 live links; first link mc:1874:19:mc:1897:20"
+      },
+      "payoff": {
+        "tick": 1935,
+        "description": "mc:1874:19:flood:1934 hit dummy:0: vitality 1 \u2192 0; exposure wet; 3 links remain."
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 2178,
+        "description": "2 placed anchors form 1 live links; first link mc:2132:22:mc:2164:23"
+      },
+      "payoff": {
+        "tick": 2211,
+        "description": "mc:2132:22:flood:2210 hit dummy:0: vitality 1 \u2192 0; exposure wet; 3 links remain."
+      }
+    },
+    "frames": "hydrostatic-labyrinth.jpg"
+  },
+  "tectonic-triangulation": {
+    "family": "weave",
+    "initialScore": "6 / 8 / 9",
+    "observation": "Quake damage roots the target, but no height change or restoration of the enclosed terrain is evidenced.",
+    "cast": {
+      "trigger": {
+        "tick": 2470,
+        "description": "2 placed anchors form 1 live links; first link mc:2433:25:mc:2456:26"
+      },
+      "payoff": {
+        "tick": 2494,
+        "description": "mc:2433:25:mc:2456:26:2493:quake hit dummy:1: vitality 1 \u2192 0.55; exposure rooted; 3 links remain."
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 2737,
+        "description": "2 placed anchors form 1 live links; first link mc:2691:28:mc:2723:29"
+      },
+      "payoff": {
+        "tick": 2770,
+        "description": "mc:2691:28:mc:2723:29:2769:quake hit dummy:1: vitality 1 \u2192 0.55; exposure rooted; 3 links remain."
+      }
+    },
+    "frames": "tectonic-triangulation.jpg"
+  },
+  "prismatic-cathedral": {
+    "family": "weave",
+    "initialScore": "3 / 6 / 6",
+    "observation": "Both routes cite the identical Cast shatter ID. Manual retains all three links in its claimed payoff and its image still shows intact facets. Refraction of a later spell is also unproved. Requested fresh IDs and post-fracture capture.",
+    "cast": {
+      "trigger": {
+        "tick": 3023,
+        "description": "2 placed anchors form 1 live links; first link mc:2986:31:mc:3009:32"
+      },
+      "payoff": {
+        "tick": 3052,
+        "description": "mc:2986:31:shatter:3050 hit dummy:0: vitality 0.55 \u2192 0; exposure refracting, fractured; 1 links remain."
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 3290,
+        "description": "2 placed anchors form 1 live links; first link mc:3244:34:mc:3276:35"
+      },
+      "payoff": {
+        "tick": 3323,
+        "description": "mc:2986:31:shatter:3050 hit dummy:0: vitality 1 \u2192 0.55; exposure refracting; 3 links remain."
+      }
+    },
+    "frames": "prismatic-cathedral.jpg"
+  },
+  "jetstream-loom": {
+    "family": "weave",
+    "initialScore": "7 / 8 / 9",
+    "observation": "Both traces read a 1.35\u00d7 caster speed modifier on the wind lane. No measured traversal or projectile acceleration demonstrates the whole lane effect.",
+    "cast": {
+      "trigger": {
+        "tick": 3576,
+        "description": "2 placed anchors form 1 live links; first link mc:3539:37:mc:3562:38"
+      },
+      "payoff": {
+        "tick": 3600,
+        "description": "Caster on the wind lane has measured movement multiplier 1.35\u00d7."
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 3843,
+        "description": "2 placed anchors form 1 live links; first link mc:3797:40:mc:3829:41"
+      },
+      "payoff": {
+        "tick": 3876,
+        "description": "Caster on the wind lane has measured movement multiplier 1.35\u00d7."
+      }
+    },
+    "frames": "jetstream-loom.jpg"
+  },
+  "glaciers-dominion": {
+    "family": "worldshape",
+    "initialScore": "7 / 9 / 9",
+    "observation": "Both routes form the ice shelf and damage a target for 0.12. Neither first trace measures slipping, braking, or actual cover; the owner is adding a traversal probe.",
+    "cast": {
+      "trigger": {
+        "tick": 705,
+        "description": "Glacier's Dominion legal build site at 2.52, 0, -1.91; 78.2 energy remaining"
+      },
+      "payoff": {
+        "tick": 758,
+        "description": "Glacier's Dominion dummy:0 vitality 1 \u2192 0.88 \u00b7 field persists through tick 1013"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 963,
+        "description": "Glacier's Dominion legal build site at 1, 0, -3; 78.2 energy remaining"
+      },
+      "payoff": {
+        "tick": 1016,
+        "description": "Glacier's Dominion dummy:0 vitality 1 \u2192 0.88 \u00b7 field persists through tick 1271"
+      }
+    },
+    "frames": "glaciers-dominion.jpg"
+  },
+  "stormground": {
+    "family": "worldshape",
+    "initialScore": "8 / 9 / 9",
+    "observation": "The conductive field is visible, and an occupant loses 0.25 health. Path-specific conduction has not been isolated from a generic field pulse in these first traces.",
+    "cast": {
+      "trigger": {
+        "tick": 1222,
+        "description": "Stormground legal build site at 2.523, 0, -1.906; 78.2 energy remaining"
+      },
+      "payoff": {
+        "tick": 1257,
+        "description": "Stormground dummy:0 vitality 1 \u2192 0.75 \u00b7 field persists through tick 1470"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 1462,
+        "description": "Stormground legal build site at 1, 0, -3; 78.2 energy remaining"
+      },
+      "payoff": {
+        "tick": 1497,
+        "description": "Stormground dummy:0 vitality 1 \u2192 0.75 \u00b7 field persists through tick 1710"
+      }
+    },
+    "frames": "stormground.jpg"
+  },
+  "the-scorched-kingdom": {
+    "family": "worldshape",
+    "initialScore": "7 / 9 / 9",
+    "observation": "Both routes deal 0.22 damage on the heated surface. Secondary ignition on combustible terrain and thermal airflow remain unproved.",
+    "cast": {
+      "trigger": {
+        "tick": 218,
+        "description": "The Scorched Kingdom legal build site at 2.519, 0, -1.911; 78.2 energy remaining"
+      },
+      "payoff": {
+        "tick": 259,
+        "description": "The Scorched Kingdom dummy:0 vitality 1 \u2192 0.78 \u00b7 field persists through tick 496"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 464,
+        "description": "The Scorched Kingdom legal build site at 1, 0, -3; 78.2 energy remaining"
+      },
+      "payoff": {
+        "tick": 505,
+        "description": "The Scorched Kingdom dummy:0 vitality 1 \u2192 0.78 \u00b7 field persists through tick 742"
+      }
+    },
+    "frames": "the-scorched-kingdom.jpg"
+  },
+  "the-pale-monarch": {
+    "family": "stance",
+    "initialScore": "8 / 9 / 9",
+    "observation": "Manual demonstrably stores one crystalline round and releases its 0.35 shard. Cast records just an immediate retort hit. Requested that the one-click attack also demonstrate actual capture and expenditure.",
+    "cast": {
+      "trigger": {
+        "tick": 1447,
+        "description": "The Pale Monarch held; bank 0.653 from absorbed damage; caster health 0.347, sovereignty 88.33"
+      },
+      "payoff": {
+        "tick": 1464,
+        "description": "The Pale Monarch released; dummy:0 health + shield 0.650 \u2192 0.000; bank 0.653 and held form consumed. Signature observations: retort=hit dummy:0 0.35"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 1750,
+        "description": "The Pale Monarch held; bank 0.150 from absorbed damage; caster health 0.850, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 1766,
+        "description": "The Pale Monarch released; dummy:0 health + shield 1.000 \u2192 0.000; bank 0.150 and held form consumed. Signature observations: crystalline ammo=1; released shard at dummy:0 for 0.35"
+      }
+    },
+    "frames": "the-pale-monarch.jpg"
+  },
+  "diamond-sovereign": {
+    "family": "stance",
+    "initialScore": "7 / 9 / 9",
+    "observation": "Cast reaches all three facets and a temporary shield. Arm releases a damaging finisher after only one facet and zero shield. Its second-block shielding signature still needs a manual witness.",
+    "cast": {
+      "trigger": {
+        "tick": 3529,
+        "description": "Diamond Sovereign held; bank 0.717 from absorbed damage; caster health 0.573, sovereignty 88.33"
+      },
+      "payoff": {
+        "tick": 3546,
+        "description": "Diamond Sovereign released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:3503:12:finish (1.667); bank 0.717 and held form consumed. Signature observations: facet stage=1; shield 0; facet stage=2; shield 0.15; facet stage=3; shield 0"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 3832,
+        "description": "Diamond Sovereign held; bank 0.144 from absorbed damage; caster health 0.844, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 3842,
+        "description": "Diamond Sovereign released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:3773:14:finish (1.094); bank 0.144 and held form consumed. Signature observations: facet stage=1; shield 0"
+      }
+    },
+    "frames": "diamond-sovereign.jpg"
+  },
+  "titan-of-the-deep-strata": {
+    "family": "stance",
+    "initialScore": "7 / 9 / 9",
+    "observation": "Cast creates a heavy quake and damages two targets. Manual release spends the bank and hurts a target, but no quake or separate passive was observed on that route.",
+    "cast": {
+      "trigger": {
+        "tick": 2995,
+        "description": "Titan of the Deep Strata held; bank 1.030 from absorbed damage; caster health 0.559, sovereignty 88.00"
+      },
+      "payoff": {
+        "tick": 3012,
+        "description": "Titan of the Deep Strata released; practice-attacker health + shield 50.000 \u2192 47.820; hit mc:2969:8:finish (2.180); bank 1.030 and held form consumed. Signature observations: quake=hit dummy:0,dummy:2 0.5; quake=terrain-impact  0"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 3298,
+        "description": "Titan of the Deep Strata held; bank 0.210 from absorbed damage; caster health 0.910, sovereignty 81.40"
+      },
+      "payoff": {
+        "tick": 3308,
+        "description": "Titan of the Deep Strata released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:3239:10:finish (1.360); bank 0.210 and held form consumed. Signature observations: no separate passive observed"
+      }
+    },
+    "frames": "titan-of-the-deep-strata.jpg"
+  },
+  "skybreaker-form": {
+    "family": "stance",
+    "initialScore": "7 / 9 / 9",
+    "observation": "The manual route opens an aerial step. Cast only records a finisher. Neither trace establishes the standard-hit juggle during the window.",
+    "cast": {
+      "trigger": {
+        "tick": 4075,
+        "description": "Skybreaker Form held; bank 0.181 from absorbed damage; caster health 0.118, sovereignty 88.33"
+      },
+      "payoff": {
+        "tick": 4092,
+        "description": "Skybreaker Form released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:4049:16:finish (1.031); bank 0.181 and held form consumed. Signature observations: no separate passive observed"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 4365,
+        "description": "Skybreaker Form held; bank 0.300 from absorbed damage; caster health 1.000, sovereignty 85.00"
+      },
+      "payoff": {
+        "tick": 4418,
+        "description": "Skybreaker Form released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:4319:18:finish (1.750); bank 0.900 and held form consumed. Signature observations: air step until=4387; air step until=4414; air step until=4434"
+      }
+    },
+    "frames": "skybreaker-form.jpg"
+  },
+  "resonant-amphitheater": {
+    "family": "worldshape",
+    "initialScore": "7 / 9 / 9",
+    "observation": "The outer pulse deals 0.32 on both routes and the baffles are visible. The two frames and traces do not establish reflected sound or half-strength damage in the center.",
+    "cast": {
+      "trigger": {
+        "tick": 3880,
+        "description": "Resonant Amphitheater legal build site at 2.509, 0, -1.925; 77.9 energy remaining"
+      },
+      "payoff": {
+        "tick": 3929,
+        "description": "Resonant Amphitheater dummy:0 vitality 1 \u2192 0.68 \u00b7 field persists through tick 4188"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 4132,
+        "description": "Resonant Amphitheater legal build site at 1, 0, -3; 77.9 energy remaining"
+      },
+      "payoff": {
+        "tick": 4181,
+        "description": "Resonant Amphitheater dummy:0 vitality 1 \u2192 0.68 \u00b7 field persists through tick 4440"
+      }
+    },
+    "frames": "resonant-amphitheater.jpg"
+  },
+  "seraphic-judgment": {
+    "family": "stance",
+    "initialScore": "6 / 9 / 9",
+    "observation": "Both routes release a damaging finisher. Neither demonstrates a block awarding the most injured eligible ally a ward proportional to prevented damage.",
+    "cast": {
+      "trigger": {
+        "tick": 4384,
+        "description": "Seraphic Judgment held; bank 0.570 from absorbed damage; caster health 0.303, sovereignty 88.33"
+      },
+      "payoff": {
+        "tick": 4401,
+        "description": "Seraphic Judgment released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:4358:17:finish (1.570); bank 0.570 and held form consumed. Signature observations: no separate passive observed"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 4687,
+        "description": "Seraphic Judgment held; bank 0.135 from absorbed damage; caster health 0.835, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 4697,
+        "description": "Seraphic Judgment released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:4628:19:finish (1.135); bank 0.135 and held form consumed. Signature observations: no separate passive observed"
+      }
+    },
+    "frames": "seraphic-judgment.jpg"
+  },
+  "king-of-the-last-night": {
+    "family": "stance",
+    "initialScore": "7 / 9 / 9",
+    "observation": "The evasion records future echo ticks, and the finisher defeats a target. Neither route distinguishes a delayed shadow slash that actually hit its lane.",
+    "cast": {
+      "trigger": {
+        "tick": 1448,
+        "description": "King of the Last Night held; bank 0.089 from absorbed damage; caster health 0.772, sovereignty 83.83"
+      },
+      "payoff": {
+        "tick": 1474,
+        "description": "King of the Last Night released; dummy:0 health + shield 0.370 \u2192 0.000; hit mc:1395:9:finish (1.239); bank 0.319 and held form consumed. Signature observations: delayed echo due at=1418; delayed echo due at=1430; delayed echo due at=1442"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 1760,
+        "description": "King of the Last Night held; bank 0.084 from absorbed damage; caster health 0.784, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 1796,
+        "description": "King of the Last Night released; dummy:2 health + shield 1.000 \u2192 0.000; hit mc:1701:11:finish (1.004); bank 0.084 and held form consumed. Signature observations: delayed echo due at=1770; delayed echo due at=1783"
+      }
+    },
+    "frames": "king-of-the-last-night.jpg"
+  },
+  "the-unwritten-form": {
+    "family": "stance",
+    "initialScore": "7 / 9 / 9",
+    "observation": "The trace observes instability rising to three on Cast and two on Arm. Neither records the fourth cut venting instability against a shielded target.",
+    "cast": {
+      "trigger": {
+        "tick": 2044,
+        "description": "The Unwritten Form held; bank 0.114 from absorbed damage; caster health 0.797, sovereignty 83.83"
+      },
+      "payoff": {
+        "tick": 2070,
+        "description": "The Unwritten Form released; dummy:0 health + shield 0.450 \u2192 0.000; hit mc:1991:13:finish (1.461); bank 0.431 and held form consumed. Signature observations: instability=1; instability=2; instability=3"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 2356,
+        "description": "The Unwritten Form held; bank 0.108 from absorbed damage; caster health 0.808, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 2392,
+        "description": "The Unwritten Form released; dummy:2 health + shield 1.000 \u2192 0.000; hit mc:2297:15:finish (1.138); bank 0.108 and held form consumed. Signature observations: instability=1; instability=2"
+      }
+    },
+    "frames": "the-unwritten-form.jpg"
+  },
+  "eternal-second": {
+    "family": "stance",
+    "initialScore": "8 / 9 / 9",
+    "observation": "Cast records two confirmed sites, but the listed target dies before the final stroke and no replay contact is demonstrated. Arm records one actual replay for 0.38.",
+    "cast": {
+      "trigger": {
+        "tick": 1445,
+        "description": "Eternal Second held; bank 0.108 from absorbed damage; caster health 0.791, sovereignty 83.83"
+      },
+      "payoff": {
+        "tick": 1471,
+        "description": "Eternal Second released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:1392:9:finish (1.342); bank 0.402 and held form consumed. Signature observations: recorded impacts=1; stroke:1:hit:dummy:2=0.4 applied to dummy:2; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=2; stroke:2:hit:dummy:2=0.4 applied to dummy:2; HP 0.2; shield absorbed 0, remaining 0; stroke:3:hit:dummy:2=0.4 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 1757,
+        "description": "Eternal Second held; bank 0.102 from absorbed damage; caster health 0.802, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 1793,
+        "description": "Eternal Second released; dummy:0 health + shield 0.600 \u2192 0.000; hit mc:1698:11:finish (1.042); bank 0.102 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=1; replayed dummy:0 for 0.38"
+      }
+    },
+    "frames": "eternal-second.jpg"
+  },
+  "the-thousand-faced-sovereign": {
+    "family": "stance",
+    "initialScore": "8 / 9 / 9",
+    "observation": "Cast shows a decoy intercepting an incoming hit. Manual input generates timed decoys and deals real stroke damage, but the only interaction recorded for those decoys is their expiry time.",
+    "cast": {
+      "trigger": {
+        "tick": 849,
+        "description": "The Thousand-Faced Sovereign held; bank 0.060 from absorbed damage; caster health 1.000, sovereignty 83.83"
+      },
+      "payoff": {
+        "tick": 875,
+        "description": "The Thousand-Faced Sovereign released; dummy:0 health + shield 1.000 \u2192 0.000; hit mc:796:5:finish (1.188); bank 0.258 and held form consumed. Signature observations: decoy expiry tick=854; stroke:1:hit:dummy:2=0.38 applied to dummy:2; HP 0.62; shield absorbed 0, remaining 0; decoy expiry tick=866; stroke:2:hit:dummy:2=0.38 applied to dummy:2; HP 0.24; shield absorbed 0, remaining 0; decoy expiry tick=878; stroke:3:hit:dummy:2=0.38 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; decoy intercepted=848"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 1155,
+        "description": "The Thousand-Faced Sovereign held; bank 0.057 from absorbed damage; caster health 0.757, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 1191,
+        "description": "The Thousand-Faced Sovereign released; dummy:0 health + shield 0.240 \u2192 0.000; hit mc:1096:7:finish (0.987); bank 0.057 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.38 applied to dummy:0; HP 0.62; shield absorbed 0, remaining 0; decoy expiry tick=1200; stroke:2:hit:dummy:0=0.38 applied to dummy:0; HP 0.24; shield absorbed 0, remaining 0; decoy expiry tick=1213"
+      }
+    },
+    "frames": "the-thousand-faced-sovereign.jpg"
+  },
+  "venom-regent": {
+    "family": "stance",
+    "initialScore": "9 / 7 / 9",
+    "observation": "Both three-stage bites landed. The manual payoff was obscured by bells and a purple burst from the prerequisite combo.",
+    "cast": {
+      "trigger": {
+        "tick": 924,
+        "description": "Venom Regent held; bank 0.076 from absorbed damage; caster health 0.759, sovereignty 83.83"
+      },
+      "payoff": {
+        "tick": 950,
+        "description": "Venom Regent released; dummy:0 health + shield 0.960 \u2192 0.000; hit mc:871:5:finish (1.217); bank 0.267 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation:ev:911:30:hit:dummy:2=0.33 applied to dummy:2; HP 0.63; shield absorbed 0, remaining 0; mutation=hit dummy:2 0.33"
+      }
+    },
+    "arm": {
+      "trigger": {
+        "tick": 1236,
+        "description": "Venom Regent held; bank 0.072 from absorbed damage; caster health 0.772, sovereignty 82.83"
+      },
+      "payoff": {
+        "tick": 1332,
+        "description": "Venom Regent released; dummy:7 health + shield 1.000 \u2192 0.000; hit mc:1177:7:finish (1.022); bank 0.072 and held form consumed. Signature observations: venom mutation=1; venom mutation=2; venom mutation=3; mutation=hit dummy:0 0.33; mutation:ev:1295:51:hit:dummy:2=0.33 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; mutation=hit dummy:2 0.33"
+      }
+    },
+    "frames": "venom-regent.jpg"
+  }
+}

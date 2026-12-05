@@ -194,7 +194,16 @@ export function stepFinalWeave(s, network) {
   if (links.length !== 3) {
     delete anchor.circuitLock;
     delete anchor.rail;
+    delete anchor.boarded;
     return;
+  }
+  const rider = ['delayed-coordinate', 'rail-launch'].includes(p.behavior);
+  if (rider) {
+    anchor.boarded ??= new Set();
+    for (const id of anchor.boarded) {
+      const body = s.m.entities.get(id);
+      if (!body?.alive || !links.some(l => contains(l.shape, body.position))) anchor.boarded.delete(id);
+    }
   }
   if (anchor.rail) {
     const { lock, start, from, destination } = anchor.rail;
@@ -228,21 +237,15 @@ export function stepFinalWeave(s, network) {
   }
   if (s.m.tick < (anchor.nextBeat ?? 0) || ['null-seam', 'folded-image', 'compression'].includes(p.behavior))
     return;
-  // A rider must leave a lane before boarding a second time. Historical
-  // crossings count even when a fast body traverses the capsule in one tick.
-  const rider = ['delayed-coordinate', 'rail-launch'].includes(p.behavior);
-  if (rider && anchor.lastRider) {
-    const body = s.m.entities.get(anchor.lastRider);
-    if (!body?.alive || !links.some((l) => contains(l.shape, body.position))) delete anchor.lastRider;
-  }
+  // Every rider must leave the graph before it can board again.
   for (const lane of links) {
     const target = rider
       ? [...s.m.entities.values()].find(
-          (e) => e.alive && e.id !== anchor.lastRider && contains(lane.shape, e.position)
+          (e) => e.alive && !anchor.boarded.has(e.id) && contains(lane.shape, e.position)
         )?.id
       : s.targets(anchor, lane.shape, true)[0];
     if (target) {
-      if (acquire(s, network, lane, target, s.m.entities.get(target).position) && rider) anchor.lastRider = target;
+      if (acquire(s, network, lane, target, s.m.entities.get(target).position) && rider) anchor.boarded.add(target);
       return;
     }
   }

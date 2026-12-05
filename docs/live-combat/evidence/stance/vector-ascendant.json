@@ -1,0 +1,234 @@
+{
+  "uid": "mechanics/stance/vector-ascendant",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/vector-ascendant"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1980,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2100,
+        "energy": 91.19999999999966,
+        "cooldowns": {
+          "stance": 2522
+        },
+        "recoveryUntil": 2012,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.149887275,
+            "shield": 0,
+            "at": [
+              -0.45,
+              0,
+              0.67
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1982:13:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/vector-ascendant"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 2285,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2385,
+        "energy": 78.66666666666629,
+        "cooldowns": {
+          "stance": 2828
+        },
+        "recoveryUntil": 2318,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.769,
+            "shield": 0,
+            "at": [
+              0.755,
+              0,
+              -3.273
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:2288:15:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 2008,
+      "description": "Vector Ascendant held; bank 0.170 from absorbed damage; caster health 1.000, sovereignty 88.33"
+    },
+    "payoff": {
+      "tick": 2061,
+      "description": "Vector Ascendant released; dummy:0 health + shield 1.000 → 0.000; hit mc:1982:13:finish (2.970); bank 2.000 and held form consumed. Signature observations: vector chain=1; stroke:1:hit:dummy:2=0.46 applied to dummy:2; HP 0.54; shield absorbed 0, remaining 0; vector chain=2; vector chain=3; stroke:3:hit:dummy:2=1.23 applied to dummy:2; HP 0; shield absorbed 0, remaining 0"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2347,
+      "description": "Vector Ascendant held; bank 0.069 from absorbed damage; caster health 0.769, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 2383,
+      "description": "Vector Ascendant released; dummy:1 health + shield 1.000 → 0.000; hit mc:2288:15:finish (1.579); bank 0.609 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.47 applied to dummy:0; HP 0.53; shield absorbed 0, remaining 0; vector chain=1; stroke:2:hit:dummy:0=0.68 applied to dummy:0; HP 0; shield absorbed 0, remaining 0; vector chain=2"
+    }
+  }
+}

@@ -100,7 +100,7 @@ export class Locomotion {
    * @param {number} dt simulation delta (0 while paused: nothing moves)
    * @param {object} state { aiming, aimFacing, locked }
    */
-  update(dt, { aiming = false, locked = false, abilities = [], speedMultiplier = 1 } = {}) {
+  update(dt, { aiming = false, locked = false, abilities = [], speedMultiplier = 1, traction = 1 } = {}) {
     const c = settings.move;
     const character = this.ctx.character;
     const keys = this.ctx.input.keys;
@@ -184,7 +184,7 @@ export class Locomotion {
       }
     } else {
       /* ---- walk / run ---- */
-      const rate = hasInput ? c.acceleration : c.deceleration;
+      const rate = (hasInput ? c.acceleration : c.deceleration) * traction;
       _dir.copy(_wish).sub(this.velocity);
       const gap = _dir.length();
       if (gap > 1e-5) this.velocity.addScaledVector(_dir, Math.min(1, (rate * dt) / gap));

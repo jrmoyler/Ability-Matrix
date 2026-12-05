@@ -164,3 +164,92 @@ test('round: HP, grace, reduction, the lethal blow ends it and nothing lands aft
   assert.equal(snap.player.hp, 30);
   assert.equal(snap.wizard.hitsTaken, 3);
 });
+
+test('starting a duel warms native CPU pools and shared vendor abilities with callable builders', async () => {
+  const {Duel}=await import('../packs/sandbox/src/combat/duel/Duel.js');
+  const warmed=[],built=[];
+  const opponent={
+    stop(){},_setStatus(){},_ensureWizard:async()=>({}),difficulty:DIFFICULTIES.adept,
+    _resolve:async()=>[
+      {uid:'codex/solarlash',native:true,nativeId:'solarlash'},
+      {uid:'linear/meteor',vendorId:'meteor',runtime:{prewarm:id=>built.push(id)}}
+    ],
+    app:{_prepare(key,build){warmed.push(key);build();},dummies:{addBody(){}}},
+    cpu:{prewarm:id=>built.push(id)},cpuCtx:{},_standWizard(){},_resetRoundCombat(){},_emit(){},
+    state(){return this.mode;}
+  };
+  assert.equal(await Duel.prototype._begin.call(opponent,'duel',{}),'duel');
+  assert.deepEqual(built,['solarlash','meteor']);
+  assert.deepEqual(warmed,['duel:codex/solarlash','linear/meteor']);
+});
+
+test('rematch clears the prior guard, shield, delayed hit and shared recovery', async()=>{
+  const {Duel}=await import('../packs/sandbox/src/combat/duel/Duel.js');
+  const {CombatStateManager}=await import('../packs/sandbox/src/combat/ucsm/CombatStateManager.js');
+  const {MechanicSystems}=await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicSystems.js');
+  const manager=new CombatStateManager(),systems=new MechanicSystems(manager);
+  const player=manager.upsertEntity({id:'caster',teamId:'player',health:5});
+  manager.upsertEntity({id:'wizard',teamId:'targets'});
+  player.health=1;player.shields=3;
+  systems.actor('caster').recoveryUntil=80;
+  manager.submit({type:'hit',ownerId:'wizard',targetIds:['caster'],element:'fire',damage:1,delayTicks:3});
+  const duel=Object.assign(Object.create(Duel.prototype),{
+    mode:'duel',entries:[],clock:10,counterUntil:16,difficulty:DIFFICULTIES.adept,
+    app:{combat:{manager},clearEffects(){systems.reset();manager.clearTerrainEffects();},cooldowns:new Map([['codex/solarlash',2]]),dummies:{addBody(){}}},
+    ownerId:'wizard',_clearCasts(){},_standWizard(){},_emit(){},state(){return this.mode;}
+  });
+  assert.equal(await duel.rematch(),'duel');
+  for(let i=0;i<5;i++)manager.advance();
+  assert.equal(player.shields,0);
+  assert.equal(player.health,5);
+  assert.equal(systems.actor('caster').recoveryUntil,0);
+  assert.equal(duel.counterUntil,-1);
+  assert.equal(duel.app.cooldowns.size,0);
+});
+
+test('real referee contacts settle counter timing, target shields, and round HP once', async () => {
+  const {CombatStateManager}=await import('../packs/sandbox/src/combat/ucsm/CombatStateManager.js');
+  const {MechanicSystems}=await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicSystems.js');
+  const {submitWizardContact,settledRoundDamage}=await import('../packs/sandbox/src/combat/duel/DuelReferee.js');
+  const m=new CombatStateManager(), s=new MechanicSystems(m), round=new DuelRound();
+  for(const [id,teamId,x] of [['caster','player',0],['cpu','targets',5]])
+    m.upsertEntity({id,teamId,position:[x,0,0],health:10});
+  const hit=id=>submitWizardContact(m,'cpu',{id,uid:'codex/solarlash',shape:'line'},{x:5,z:0},{x:0,z:0},'fire',10);
+  const damage=()=>m.effects.filter(e=>e.kind==='damage');
+  hit(1);m.advance();
+  assert.equal(settledRoundDamage(damage()[0],10),10);
+  assert.ok(s.command({family:'counter',uid:'mechanics/counter/backdraft-reprisal'}).ok);
+  for(let i=0;i<10&&!s.counter.windows.has('caster');i++)m.advance();
+  hit(2);m.advance();m.advance();
+  assert.equal(damage().filter(e=>e.targetId==='caster').length,1);
+  const returned=damage().find(e=>e.targetId==='cpu');
+  assert.ok(returned);
+  round.reduction.wizard=.5;
+  assert.equal(round.hit('wizard',settledRoundDamage(returned,10*returned.rawAmount),{settled:true}).dealt,10*returned.amount);
+  m.entities.get('caster').shields=1;
+  hit(3);m.advance();
+  assert.equal(settledRoundDamage(damage().at(-1),10),0);
+});
+
+test('duel damage effects update each round bar and show one return flinch', async () => {
+  const {Duel}=await import('../packs/sandbox/src/combat/duel/Duel.js');
+  const round=new DuelRound(), visuals=[], forwarded=[];
+  const duel=Object.assign(Object.create(Duel.prototype),{
+    mode:'duel',round,ownerId:'wizard',difficulty:DIFFICULTIES.apprentice,
+    app:{combat:{_applyEffect(e){forwarded.push(e);}},shake:{add(){}},flash:{trigger(){}}},
+    wizard:{position:{x:4,z:0},showSettledHit(verdict){visuals.push(verdict);}},_emit(){}
+  });
+  duel._wrapEffects();
+  const apply=duel.app.combat._applyEffect;
+  const incoming={kind:'damage',abilityUid:'codex/solarlash',targetId:'caster',castId:'duel:contact:1',rawAmount:1,amount:.5,absorbed:.25};
+  apply(incoming);
+  assert.equal(round.hp.player,97.5);
+  round.step(1);
+  apply({...incoming,absorbed:.5});
+  assert.equal(round.hits.player,1,'full absorption does not consume grace');
+  round.reduction.wizard=.5;
+  apply({...incoming,targetId:'wizard',abilityUid:'mechanics/counter/backdraft-reprisal',castId:'mc:1:return',from:[0,0]});
+  assert.equal(round.hp.wizard,117.5,'stance and shield resolution count once');
+  assert.deepEqual(visuals,['hurt']);
+  assert.deepEqual(forwarded,[]);
+});

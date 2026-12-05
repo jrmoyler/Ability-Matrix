@@ -1,0 +1,244 @@
+{
+  "uid": "mechanics/stance/astral-imperator",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/astral-imperator"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 315,
+        "energy": 91.19999999999966,
+        "cooldowns": {
+          "stance": 737
+        },
+        "recoveryUntil": 227,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.2051616,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:197:1:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/astral-imperator"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 500,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 600,
+        "energy": 78.66666666666629,
+        "cooldowns": {
+          "stance": 1043
+        },
+        "recoveryUntil": 533,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.796,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:503:3:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 250,
+      "description": "Astral Imperator held; bank 0.101 from absorbed damage; caster health 0.785, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 276,
+      "description": "Astral Imperator released; dummy:0 health + shield 1.000 → 0.000; hit mc:197:1:finish (1.324); bank 0.374 and held form consumed. Signature observations: orbit order=120; orbit order=012"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 562,
+      "description": "Astral Imperator held; bank 0.096 from absorbed damage; caster health 0.796, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 598,
+      "description": "Astral Imperator released; dummy:0 health + shield 0.480 → 0.000; hit mc:503:3:finish (1.046); bank 0.096 and held form consumed. Signature observations: orbit order=120; orbit order=012"
+    }
+  }
+}

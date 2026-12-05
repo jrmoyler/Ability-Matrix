@@ -1,0 +1,57 @@
+[
+  {
+    "uid": "mechanics/stance/crown-of-the-first-ember",
+    "setup": "Three standard cast starts, then the previous outsider enters the combo footprint.",
+    "fields": 1,
+    "before": 10,
+    "after": 9.3,
+    "stationaryFoe": 9.3,
+    "detonations": 1
+  },
+  {
+    "uid": "mechanics/stance/the-pale-monarch",
+    "setup": "Block one ranged projectile, then release while the source is alive and visible.",
+    "stored": 1,
+    "afterBlock": 10,
+    "afterRelease": 8.45,
+    "released": 1
+  },
+  {
+    "uid": "mechanics/stance/thundergod-conduction",
+    "setup": "Two live, charged foes within chain range. Aim the stance action at the farthest.",
+    "before": [
+      0,
+      0,
+      0
+    ],
+    "accepted": true,
+    "after": [
+      2.334359764529725,
+      0,
+      1.5562398430198168
+    ]
+  },
+  {
+    "uid": "mechanics/stance/leviathans-mantle",
+    "setup": "While held, issue a directed ground action at (2,0,1).",
+    "before": [
+      0,
+      0,
+      0
+    ],
+    "accepted": true,
+    "after": [
+      2,
+      0,
+      1
+    ],
+    "wakes": 1
+  },
+  {
+    "uid": "mechanics/stance/titan-of-the-deep-strata",
+    "setup": "Trigger the heavy tremor and sample its center before, during and after the terrain imprint.",
+    "before": 0,
+    "peak": 0.65,
+    "afterExpiry": 0
+  }
+]

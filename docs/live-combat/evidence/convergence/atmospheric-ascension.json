@@ -1,0 +1,301 @@
+{
+  "uid": "mechanics/convergence/atmospheric-ascension",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/atmospheric-ascension"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 255,
+        "energy": 93.39999999999995,
+        "cooldowns": {
+          "convergence": 410
+        },
+        "recoveryUntil": 230,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.35,
+            "shield": 0,
+            "at": [
+              2.503,
+              0,
+              -1.999
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.35,
+            "shield": 0,
+            "at": [
+              4.511,
+              0,
+              -3.422
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.387,
+              0,
+              -4.076
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:200:1:terrain-impact",
+          "rg:ev:215:6",
+          "rg:ev:227:8",
+          "rg:mc:200:1:response:1:terrain-impact",
+          "rg:ev:238:10",
+          "rg:mc:200:1:response:2:terrain-impact",
+          "rg:ev:250:12"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/atmospheric-ascension"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/atmospheric-ascension"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 440,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 541,
+        "energy": 78.79999999999991,
+        "cooldowns": {
+          "worldshape": 867,
+          "convergence": 697
+        },
+        "recoveryUntil": 517,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.35,
+            "shield": 0,
+            "at": [
+              0.937,
+              0,
+              -3.063
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.35,
+            "shield": 0,
+            "at": [
+              1.791,
+              0,
+              -5.372
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.494,
+              0,
+              -5.277
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:487:3:terrain-impact",
+          "rg:ev:502:19",
+          "rg:ev:514:21",
+          "rg:mc:487:3:response:1:terrain-impact",
+          "rg:ev:525:23",
+          "rg:mc:487:3:response:2:terrain-impact",
+          "rg:ev:537:25"
+        ],
+        "terrain": [
+          "mc:447:2"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 207,
+      "description": "water ingredient rg:autocast:mechanics/convergence/atmospheric-ascension:1 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 250,
+      "description": "Squall consumed rg:autocast:mechanics/convergence/atmospheric-ascension:1; dummy:0, dummy:1 hit; water traveled through 3 registered shapes: 2.52,0,-1.91 → 4.97,0,-2.65 → 5.8,0,-5.03"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 494,
+      "description": "water ingredient rg:mc:447:2:terrain-impact from mechanics/worldshape/the-living-floodplain in charge radius"
+    },
+    "payoff": {
+      "tick": 537,
+      "description": "Squall consumed rg:mc:447:2:terrain-impact; dummy:0, dummy:1 hit; water traveled through 3 registered shapes: 1,0,-3 → 2.61,0,-4.99 → 1.95,0,-7.43"
+    }
+  }
+}

@@ -236,6 +236,16 @@ export class WizardBody extends Dummy {
     return false;
   }
 
+  // The combat system has already recorded this hit. Present it once.
+  showSettledHit(verdict, x, z) {
+    if (verdict === 'hurt') this._hurt = 0.3;
+    if (verdict === 'lethal' && this.alive) {
+      this._castAction = null;
+      const length = Math.hypot(x,z) || 1;
+      super.kill(x/length,z/length,settings.dummies.hit);
+    }
+  }
+
   /** A freeze is a blow too; a lethal one fells it rather than baking a statue. */
   freeze() {
     if (!this.alive) return false;

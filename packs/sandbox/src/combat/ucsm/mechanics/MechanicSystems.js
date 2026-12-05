@@ -1,14 +1,15 @@
-import { prepareFinale, breakConvergenceRelay, isDeployedConstruct } from './ConvergenceFinale.js';
+import { prepareFinale, commitFinaleContact, breakConvergenceRelay, isDeployedConstruct } from './ConvergenceFinale.js';
 import { royalFinish } from './SovereignActions.js';
 import { applyAdaptiveModule, advanceHeartbeats, finalReward } from './CounterFinale.js';
+import { crossedWeave } from './WeaveTransit.js';
 import { prepareFinalWeaveHit, finishFinalWeaveHit } from './WeaveFinal.js';
 import { stepConvergence } from './ConvergenceWave.js';
 import { updateWeaveNetworks, interceptWeavePaths } from './WeaveNetwork.js';
 import { onSovereignBlock, onSovereignContact, stepSovereignForm } from './SovereignPassives.js';
-import { alliedWindow, attachCounterMark, counterDamage, eligibleThreat, resolveCounterMarks, rewardCounter } from './CounterWave.js';
+import { alliedWindow, attachCounterMark, counterDamage, eligibleThreat, reflectedContact, resolveCounterMarks, rewardCounter } from './CounterWave.js';
 import { domainHeight, crossedDuskGate, domainSuppressesAnchor, platformAt } from './WorldDomains.js';
 import { expandedWorldshapes, expansionTerrainPulse, chamberEcho } from './WorldshapeExpansion.js';
-import { submergedDistance, worldshapeRidgeLayout } from './worldshapeVariants.js';
+import { FLOOD_SURFACE_HEIGHT, submergedDistance, worldshapeRidgeLayout } from './worldshapeVariants.js';
 import { convergenceStrikeShapes } from './ConvergenceVariants.js';
 import { shapeContains, shapesOverlap } from '../CombatStateManager.js';
 import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS, MECHANIC_BUDGET } from './presets.js';
@@ -31,6 +32,15 @@ export class WeavingManager {
     this.hitCooldowns = new Map();
     this.floodCooldowns = new Map();
     this.floodCasts = new Map();
+  }
+  draftSpeed(x, z, team) {
+    for (const link of this.links) {
+      const preset = MECHANIC_VARIANTS[link.uid];
+      if (preset?.behavior !== 'draft') continue;
+      if (team !== undefined && this.s.m.entities.get(link.ownerId)?.teamId !== team) continue;
+      if (shapeContains(link.shape, x, z)) return preset.draftSpeed;
+    }
+    return 1;
   }
   placement(c) {
     const s = this.s, p = s.preset(c);
@@ -60,6 +70,28 @@ export class WeavingManager {
     return null;
   }
   beforeEvent(e) {
+    if (e.type === 'hit' && e.tags.includes('projectile') && !e.tags.includes('uncounterable')) {
+      const m = this.s.m;
+      const origin = e.sourcePosition ?? m.entities.get(e.ownerId)?.position;
+      if (origin) {
+        const redirected = [];
+        for (const id of e.targetIds) {
+          const target = m.entities.get(id);
+          const path = target && crossedWeave(this.links, origin, target.position);
+          if (!path) { redirected.push(id); continue; }
+          const radius = e.shape?.r ?? .9;
+          const contact = sorted(m.entities).filter(body => body.alive && body.teamId !== e.teamId &&
+            dist(path.endpoint,body.position)<=radius && !this.s.worldshape.blocked(path.kink,body.position))
+            .sort((a,b)=>dist(path.endpoint,a.position)-dist(path.endpoint,b.position))[0];
+          if (contact) redirected.push(contact.id);
+          e.weaveRoutes ??= [];
+          e.weaveRoutes.push({...path, target:id, recipient:contact?.id ?? null});
+          this.s.cue('weave-burst',{id:e.eventId+':bend:'+id,family:'weave',uid:path.uid,
+            ownerId:path.ownerId,position:path.kink,projectilePath:[origin,path.kink,path.endpoint]});
+        }
+        e.targetIds = [...new Set(redirected)];
+      }
+    }
     interceptWeavePaths(this.s, this.links, e);
     for (const link of this.links)
       for (const reservation of link.reservations)
@@ -72,6 +104,65 @@ export class WeavingManager {
         a.health -= Math.min(2, Math.max(0, e.intensity));
         if (a.health <= 0) this.breakAnchor(a);
       }
+    }
+  }
+  *tectonicFields() {
+    if (this.links.length < 3 || !this.links.some(link => link.uid === 'mechanics/weave/tectonic-triangulation')) return;
+    const byOwner = new Map();
+    for (const link of this.links) {
+      if (link.uid !== 'mechanics/weave/tectonic-triangulation') continue;
+      const group = byOwner.get(link.ownerId) ?? [];
+      group.push(link);
+      byOwner.set(link.ownerId, group);
+    }
+    for (const [ownerId, links] of byOwner) {
+      if (links.length !== 3) continue;
+      const nodes = [...new Set(links.flatMap(link => link.anchorIds))].map(id => this.anchors.get(id));
+      if (nodes.length !== 3 || nodes.some(node => !node)) continue;
+      const profile = this.s.preset(nodes[0]);
+      const tick = this.s.m.tick;
+      const formed = Math.max(...nodes.map(node => node.expiresTick)) - this.s.t(profile.life);
+      const end = Math.min(...nodes.map(node => node.expiresTick));
+      const lift = P.worldshape.height * Math.max(0,Math.min(1,(tick-formed)/this.s.t(profile.anticipation),(end-tick)/this.s.t(profile.recovery)));
+      yield {id:'tectonic:'+nodes.map(node=>node.id).join('/'),ownerId,vertices:nodes.map(node=>node.position),lift};
+    }
+  }
+  afterHit(event) {
+    if (event.type !== 'hit') return;
+    const s = this.s;
+    if (event.abilityUid === 'mechanics/weave/cryostasis-mesh') {
+      for (const id of event.targetIds) {
+        const body = s.m.entities.get(id);
+        const cold = body?.statuses.find(status => status.tag === 'chilled');
+        if (!body?.alive || !cold) continue;
+        // Other frost hits can refresh the same chilled ledger entry. Only a
+        // second committed crossing from this network upgrades its exposure.
+        const repeat = cold.meshOwner === event.ownerId && cold.meshExpires > s.m.tick;
+        cold.meshOwner = event.ownerId;
+        cold.meshExpires = s.m.tick + s.t(s.m.budget.exposure);
+        if (!repeat) continue;
+        const remaining = cold.meshExpires - s.m.tick;
+        s.m._addStatus(body, 'frozen', event, remaining).meshExpires = cold.meshExpires;
+        s.m._addStatus(body, 'brittle', event, remaining);
+      }
+    } else if (event.abilityUid === 'mechanics/weave/hydrostatic-labyrinth' && event.castId?.includes(':flood:')) {
+      const lane=this.links.find(l=>l.ownerId===event.ownerId && l.uid===event.abilityUid);
+      if (!lane) return;
+      const {ax,az,bx,bz,r}=lane.shape, length=Math.hypot(bx-ax,bz-az);
+      if (!length) return;
+      for (const id of event.targetIds) {
+        const body=s.m.entities.get(id);
+        if (!body?.alive) continue;
+        const from=body.position, to=[from[0]+r*(bx-ax)/length,from[1],from[2]+r*(bz-az)/length];
+        if (s.worldshape.movementBlocked(from,to,.4)) continue;
+        s.m.setPosition(id,...to);
+        s.m.effects.push({kind:'weave-step',targetId:id,position:to});
+      }
+    } else if (event.abilityUid === 'mechanics/weave/neural-thunder-grid' && event.castId?.endsWith(':chain')) {
+      const interrupted = s.pending.filter(cast => event.targetIds.includes(cast.ownerId));
+      if (!interrupted.length) return;
+      s.pending = s.pending.filter(cast => !interrupted.includes(cast));
+      for (const cast of interrupted) s.result(cast, 'Interrupted by Neural Thunder Grid');
     }
   }
   breakAnchor(a, { shatter = true } = {}) {
@@ -227,7 +318,7 @@ export class StanceManager {
   deferredCount() {
     let count = 0;
     for (const a of this.active.values())
-      count += a.pendingBursts + a.pendingArcs.length + a.pendingRetorts.length + a.pendingQuakes;
+      count += a.pendingBursts + a.pendingArcs.length + a.pendingRetorts.length + (a.crystalAmmo?.length ?? 0) + a.pendingQuakes;
     return count;
   }
   reserve(a, kind, c, targetId) {
@@ -254,6 +345,15 @@ export class StanceManager {
     const p = s.preset(a), c = stanceCast(a, `${a.id}:finish`, e.position);
     const release = royalFinish(s, a, e);
     const shape = disc(c.position, release.radius), ids = s.targets(c, shape);
+    // Captured projectiles retain their original target, and re-check range,
+    // allegiance, life and cover when the wearer releases the stance.
+    for (const shard of a.crystalAmmo ?? []) {
+      const foe = s.m.entities.get(shard.targetId);
+      if (!foe?.alive || foe.teamId === e.teamId || dist(e.position, foe.position) > 8 ||
+          s.worldshape.blocked(e.position, foe.position)) continue;
+      release.extra.push({cast: stanceCast(a, shard.id, e.position),
+        event:{type:'hit',targetIds:[foe.id],damage:.35,tags:['crystalline-ammunition']}});
+    }
     // Reserve both events before committing: a finisher must never lose its
     // damage or terrain while still consuming the active form.
     if (!s.canEmit(1 + Number(ids.length > 0) + release.extra.length)) {
@@ -268,7 +368,7 @@ export class StanceManager {
       intensity: 1 + a.bank
     });
     this.active.delete(ownerId);
-    s.cue('finisher', { ...c, visualRadius: release.radius, bankFraction: a.bank / p.bankCap, runes:a.runes, replayCount:release.extra.length });
+    s.cue('finisher', { ...c, visualRadius: release.radius, bankFraction: a.bank / p.bankCap, runes:a.runes, replayCount:release.extra.filter(item=>item.event.tags?.includes('bounded-replay')).length });
     return true;
   }
   modify(e) {
@@ -327,7 +427,13 @@ export class StanceManager {
           if (p.passive === 'retaliate' && source?.alive && s.m.tick >= guard.nextRetaliation &&
               dist(source.position, target.position) <= 8 && !s.worldshape.blocked(target.position, source.position)) {
             const c = stanceCast(guard, `${guard.id}:retort:${e.eventId}`, target.position);
-            if (this.reserve(guard, 'retort', c, source.id)) {
+            if (e.tags?.includes('projectile')) {
+              if (this.s.pending.length + this.deferredCount() < this.s.b.maxPending) {
+                (guard.crystalAmmo ??= []).push({ id:c.id, targetId:source.id });
+                guard.nextRetaliation = s.m.tick + s.t(1);
+                s.cue('reversal', {...c, action:'capture-projectile', from:[...source.position]});
+              }
+            } else if (this.reserve(guard, 'retort', c, source.id)) {
               guard.nextRetaliation = s.m.tick + s.t(1);
               this.flush(guard, 1);
             }
@@ -354,7 +460,11 @@ export class StanceManager {
     while (attempted++ < limit) {
       if (a.pendingBursts > 0) {
         const c = stanceCast(a, `${a.id}:combo:${a.burstSequence}`, owner.position);
-        if (!s.area(c, disc(c.position, p.passive === 'tide' ? 4 : 3), p.passive === 'ember' ? 0.7 : 0.5)) break;
+        const shape = disc(c.position, p.passive === 'tide' ? 4 : 3);
+        const ember = p.passive === 'ember';
+        if (ember && !s.canEmit(1 + Number(s.targets(c, shape).length > 0))) break;
+        if (!s.area(c, shape, ember ? 0.7 : 0.5)) break;
+        if (ember) s.emit(c, {type:'terrain-impact',shape,tags:['ember-footprint']});
         a.pendingBursts--; a.burstSequence++; s.cue('finisher', { ...c, visualRadius: p.passive === 'tide' ? 4 : 3 });
       } else if (a.pendingArcs.length) {
         const { c, targetId } = a.pendingArcs[0], target = s.m.entities.get(targetId);
@@ -371,13 +481,29 @@ export class StanceManager {
         a.pendingRetorts.shift(); s.cue('reversal', { ...c, from: [...target.position] });
       } else if (p.passive === 'quakes' && a.pendingQuakes > 0) {
         const c = stanceCast(a, `${a.id}:quake:${a.quakeSequence}`, owner.position);
-        if (!s.area(c, disc(c.position, 3.5), 0.5)) break;
+        const shape = disc(c.position,3.5);
+        if (!s.canEmit(1 + Number(s.targets(c,shape).length > 0))) break;
+        if (!s.area(c, shape, 0.5)) break;
+        s.emit(c, {type:'terrain-impact',shape,tags:['titan-uplift']});
         a.pendingQuakes--; a.quakeSequence++; s.cue('finisher', { ...c, visualRadius: 3.5 });
       } else break;
     }
   }
   update() {
     const s = this.s;
+    for (const r of s.m.regions.values()) {
+      if (!r.emberOccupants || r.expiresTick <= s.m.tick || !s.alive(r.ownerId)) continue;
+      const position = [r.shape.x, 0, r.shape.z];
+      const c = {family:'stance',uid:r.sourceUid,ownerId:r.ownerId,id:r.id+':detonate',
+        position,direction:[0,0,1]};
+      const inside = s.targets(c, r.shape);
+      const entrants = inside.filter(id => !r.emberOccupants.has(id));
+      if (entrants.length) {
+        if (!s.emit(c, {type:'hit',targetIds:entrants,damage:.7,shape:r.shape,tags:['ember-detonation']})) continue;
+        s.m.regions.delete(r.id);
+        s.cue('finisher', {...c,visualRadius:r.shape.r});
+      } else r.emberOccupants = new Set(inside);
+    }
     for (const [id, a] of this.active) {
       const state = s.actor(id);
       state.energy = Math.max(0, state.energy - s.preset(a).drain / s.m.budget.tickRate);
@@ -396,6 +522,8 @@ export class CounterManager {
     this.windows = s.m.counterWindows;
     this.adaptations = new Map();
     this.heartbeats = new Map();
+    this.ridges = new Map();
+    this.frostGrips = new Map();
   }
   activate(c) {
     const s = this.s,
@@ -410,6 +538,14 @@ export class CounterManager {
   }
   intercept(e) {
     if (e.type !== 'hit' || e.tags.includes('uncounterable') || e.tags.includes('counter-return')) return;
+    const grip=this.frostGrips.get(e.ownerId);
+    if(grip && e.tags.includes('melee')){
+      // A second limb contact cannot pass through before the riposte fractures
+      // the restraint. Projectiles already in flight and other actors survive.
+      e.targetIds=[];
+      grip.prevented++;
+      return;
+    }
     const s = this.s;
     e.targetIds = e.targetIds.filter((id) => {
       const target = s.m.entities.get(id),
@@ -435,7 +571,18 @@ export class CounterManager {
         return true;
       }
       const c = { ...w, id: `${w.id}:return`, position: [...source.position] };
-      const splashShape = p.splash ? disc(c.position, p.splash) : null;
+      const reflected = p.uid === 'mechanics/counter/facet-reprisal' && e.tags.includes('projectile');
+      const recipient = reflected ? reflectedContact(s,target,source,e,p.range) : source;
+      const backdraft = p.uid === 'mechanics/counter/backdraft-reprisal';
+      const burst = [...source.position];
+      if (backdraft) {
+        // Blow the fire disc past the attacker along the guard-to-contact axis.
+        // Its near rim meets the source, which already receives the primary hit.
+        const dx=burst[0]-target.position[0], dz=burst[2]-target.position[2];
+        const length=Math.hypot(dx,dz);
+        if(length>.001){burst[0]+=dx/length*p.footprint;burst[2]+=dz/length*p.footprint;}
+      }
+      const splashShape = backdraft ? disc(burst,p.footprint) : p.splash ? disc(c.position, p.splash) : null;
       const nearby = splashShape ? s.targets(c, splashShape).filter(other => other !== source.id) : [];
       const damage = counterDamage(p, target, e);
       const required = 1 + Number(!!nearby.length) + Number(!!p.footprint);
@@ -443,15 +590,31 @@ export class CounterManager {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
-      const outcome = finalReward(p, target, source, e, s, w.direction);
+      let outcome = finalReward(p, target, source, e, s, w.direction);
+      if(p.uid==='mechanics/counter/shatterpoint-reversal' && e.tags.includes('melee')){
+        outcome={rule:'shatterpoint',recipient:source.id,ownerId:target.id,castId:c.id,prevented:0,fractured:false,expires:s.m.tick+s.t(p.perfect)};
+        this.frostGrips.set(source.id,outcome);
+      }
+      if(p.uid==='mechanics/counter/faultline-retort' && e.tags.includes('heavy')){
+        // The ridge erupts beyond contact. Do not spawn a collider around a body.
+        const dx=source.position[0]-target.position[0],dz=source.position[2]-target.position[2];
+        const length=Math.hypot(dx,dz)||1, radius=P.worldshape.ridgeRadius;
+        const at=[source.position[0]+dx/length*p.splash,0,source.position[2]+dz/length*p.splash];
+        if(Math.hypot(at[0],at[2])+radius<s.b.arenaRadius &&
+          ![...s.m.entities.values()].some(body=>body.alive && dist(at,body.position)<=radius+.4)){
+          this.ridges.set(c.id,{id:c.id,uid:p.uid,ownerId:target.id,position:at,
+            shape:disc(at,radius),direction:[dx/length,0,dz/length],expires:s.m.tick+s.t(p.recovery)});
+        }
+      }
       if (outcome) c.position = [...source.position];
-      if (!s.emit(c, { type: 'hit', targetIds: [source.id], tags: ['counter-return'], sourcePosition: target.position,
+      if (reflected && recipient) c.position = [...recipient.position];
+      if (recipient && !s.emit(c, { type: 'hit', targetIds: [recipient.id], tags: reflected ? ['counter-return','projectile','reflected'] : ['counter-return'], sourcePosition: target.position,
         element: p.counterEffect === 'arcane' ? e.element : p.element, damage })) {
         s.cue('refused', { ...w, reason: 'event budget' });
         return true;
       }
-      if (nearby.length) s.emit({ ...c, id: `${c.id}:splash` }, { type: 'hit', targetIds: nearby, shape: splashShape, tags: ['counter-return'], damage: p.splashDamage });
-      if (p.footprint) s.emit({ ...c, id: `${c.id}:footprint` }, { type: 'terrain-impact', shape: disc(c.position, p.footprint), durationTicks: s.t(2) });
+      if (nearby.length) s.emit({ ...c, id: `${c.id}:splash` }, { type: 'hit', targetIds: nearby, shape: splashShape, tags: ['counter-return'], damage: backdraft ? damage : p.splashDamage });
+      if (p.footprint) s.emit({ ...c, id: `${c.id}:footprint` }, { type: 'terrain-impact', shape: disc(backdraft ? burst : c.position, p.footprint), durationTicks: s.t(2) });
       rewardCounter(p, target, source, s);
       if (p.shield) target.shields = Math.max(target.shields, Math.min(1, target.shields + p.shield));
       s.cue('reversal', { ...c, from: [...target.position], ...(outcome ? { counterOutcome: outcome } : {}) });
@@ -462,6 +625,8 @@ export class CounterManager {
   }
   update() {
     advanceHeartbeats(this.s);
+    for(const [id,grip] of this.frostGrips) if(grip.expires<=this.s.m.tick || !this.s.alive(id))this.frostGrips.delete(id);
+    for(const [id,ridge] of this.ridges) if(ridge.expires<=this.s.m.tick || !this.s.alive(ridge.ownerId))this.ridges.delete(id);
     for (const [id, sample] of this.adaptations)
       if (sample.until <= this.s.m.tick || !this.s.alive(id)) this.adaptations.delete(id);
     for (const [id, w] of this.windows)
@@ -510,26 +675,32 @@ export class WorldshapeManager {
     s.cue('worldshape', r);
     return null;
   }
+  *solidRidges() {
+    for (const field of this.regions.values()) yield* field.ridges;
+    for (const ridge of this.s.counter.ridges.values()) yield ridge.shape;
+  }
   blocked(a, b, radius = 0, { allowEgress = false } = {}) {
-    return sorted(this.regions).some((w) => w.ridges.some((r) => {
+    for(const r of this.solidRidges()) {
       // A ground effect originating within solid terrain may radiate outward;
       // other ridges along the path still block it. Movement and ordinary
       // projectile queries retain the default, strict collision policy.
-      if (allowEgress && shapeContains(r, a[0], a[2])) return false;
-      return shapesOverlap(r, segment(a, b, radius));
-    }));
+      if (allowEgress && shapeContains(r, a[0], a[2])) continue;
+      if(shapesOverlap(r, segment(a, b, radius)))return true;
+    }
+    return false;
   }
   /** An embedded body may leave a collider, but cannot move further into it. */
   movementBlocked(a, b, radius = 0) {
-    return sorted(this.regions).some((w) => w.ridges.some((r) => {
-      if (!shapesOverlap(r, segment(a, b, radius))) return false;
+    for(const r of this.solidRidges()) {
+      if (!shapesOverlap(r, segment(a, b, radius))) continue;
       const ax = a[0] - r.x, az = a[2] - r.z;
       const bx = b[0] - r.x, bz = b[2] - r.z;
       const startSq = ax * ax + az * az, endSq = bx * bx + bz * bz;
       const inside = startSq <= (r.r + radius) ** 2 + 1e-9;
       const movingOut = ax * (b[0] - a[0]) + az * (b[2] - a[2]) >= 0 && endSq > startSq;
-      return !(inside && movingOut);
-    }));
+      if(!(inside && movingOut))return true;
+    }
+    return false;
   }
   // Resolve a drill projectile against the fracture it actually crosses.
   // Refraction changes its endpoint, so both the visible flight and the impact miss.
@@ -587,6 +758,19 @@ export class WorldshapeManager {
           if (!this.movementBlocked(out,carried,radius)) out.splice(0,3,...carried);
         }
       }
+      // Heated air rises in the center and draws a moving body toward the
+      // fissure. Integrate only the distance walked through the live plume.
+      if (p.style === 'scorched') {
+        const plumeRadius = p.radius * 0.6;
+        const travel = submergedDistance(from, endpointX, endpointZ, r.position, plumeRadius);
+        const dx = r.position[0] - out[0], dz = r.position[2] - out[2];
+        const distance = Math.hypot(dx, dz);
+        if (travel > 0 && distance > 0.001 && distance < plumeRadius) {
+          const draft = Math.min(distance, travel * 0.35 * (1 - distance / plumeRadius));
+          const pulled = [out[0] + dx * draft / distance, out[1], out[2] + dz * draft / distance];
+          if (!this.movementBlocked(out, pulled, radius)) out.splice(0, 3, ...pulled);
+        }
+      }
       if (!p.current) continue;
       const drift = submergedDistance(from, endpointX, endpointZ, r.position, p.radius) * p.current;
       if (!drift) continue;
@@ -596,8 +780,42 @@ export class WorldshapeManager {
     out[1] = this.heightAt(out);
     return out;
   }
+  /** Fraction of a joint's diameter under a live Floodplain's waterline. */
+  buoyancyAt(x, y, z, radius) {
+    if (y - radius >= FLOOD_SURFACE_HEIGHT) return 0;
+    for (const region of this.regions.values()) {
+      const spec = this.s.preset(region);
+      if (spec.style !== 'floodplain') continue;
+      if ((x - region.position[0]) ** 2 + (z - region.position[2]) ** 2 > spec.radius ** 2) continue;
+      return Math.min(1, (FLOOD_SURFACE_HEIGHT - y + radius) / (2 * radius));
+    }
+    return 0;
+  }
+  /** Ice changes steering and braking only while the mover is on its shelf. */
+  tractionAt(position) {
+    for (const region of this.regions.values()) {
+      const spec = this.s.preset(region);
+      if (spec.style === 'glacier' && dist(position, region.position) < spec.radius) return 0.5;
+    }
+    return 1;
+  }
   heightAt(p) {
     let h = 0;
+    for (const field of this.s.weave.tectonicFields()) {
+      const [a,b,c] = field.vertices;
+      const det = (b[2]-c[2])*(a[0]-c[0]) + (c[0]-b[0])*(a[2]-c[2]);
+      if (Math.abs(det)<.001) continue;
+      const u = ((b[2]-c[2])*(p[0]-c[0])+(c[0]-b[0])*(p[2]-c[2]))/det;
+      const v = ((c[2]-a[2])*(p[0]-c[0])+(a[0]-c[0])*(p[2]-c[2]))/det;
+      h = Math.max(h, 3*Math.min(u,v,1-u-v)*field.lift);
+    }
+    for (const field of this.s.m.regions.values()) {
+      if (field.tag !== 'titan-uplift' || field.expiresTick <= this.s.m.tick) continue;
+      const distance = Math.hypot(p[0]-field.shape.x,p[2]-field.shape.z);
+      h = Math.max(h, P.worldshape.height * Math.max(0,1-distance/field.shape.r));
+    }
+    for(const ridge of this.s.counter.ridges.values())
+      h=Math.max(h,P.worldshape.height*Math.max(0,1-dist(p,ridge.position)/ridge.shape.r));
     for (const r of this.regions.values()) {
       const spec = this.s.preset(r);
       if (spec.domain) h = Math.max(h, domainHeight(r, spec, p, (this.s.m.tick-r.formedTick)/this.s.m.budget.tickRate));
@@ -894,12 +1112,24 @@ export class MechanicSystems {
     }
   }
   afterEvent(e) {
+    this.weave.afterHit(e);
+    if (e.type === 'terrain-impact' && e.tags.includes('ember-footprint')) {
+      const r = this.m.regions.get('rg:' + e.eventId);
+      if (r) r.emberOccupants = new Set(this.targets({ownerId:e.ownerId,position:e.position}, r.shape));
+    }
+    commitFinaleContact(this, e);
     finishFinalWeaveHit(this, e);
     if (e.abilityUid === 'mechanics/stance/eternal-second' && e.tags.includes('bounded-replay') && e.targetIds.length) {
       this.cue('reversal', { family:'stance', uid:e.abilityUid, ownerId:e.ownerId, id:e.castId,
         direction:[0,0,1], position:e.position, action:'bounded-replay', recordIndex:Number(e.castId.split(':').at(-1)) });
     }
     attachCounterMark(this, e);
+    if(e.abilityUid==='mechanics/counter/shatterpoint-reversal' && e.tags.includes('counter-return')){
+      for(const id of e.targetIds){
+        const grip=this.counter.frostGrips.get(id);
+        if(grip?.castId===e.castId){grip.fractured=true;this.counter.frostGrips.delete(id);}
+      }
+    }
     // Damage commits before this hook. End a defeated owner's mechanics now,
     // including events already extracted for the rest of this same tick.
     if (e.type === 'hit') for (const id of e.targetIds)
@@ -907,16 +1137,13 @@ export class MechanicSystems {
   }
   speed(id) {
     const tags = this.m.entities.get(id)?.statuses ?? [];
+    if (tags.some(s => s.tag === 'frozen' && s.meshExpires > this.m.tick)) return 0;
     const slow = tags.some((s) => ['rooted', 'chilled', 'entangled', 'heavy', 'delayed'].includes(s.tag))
       ? 0.65
       : 1;
     const entity = this.m.entities.get(id);
-    const inDraft = entity && this.weave.links.some((l) => {
-      const owner = this.m.entities.get(l.ownerId);
-      const p = MECHANIC_VARIANTS[l.uid];
-      return p?.behavior === 'draft' && owner?.teamId === entity.teamId && shapeContains(l.shape, entity.position[0], entity.position[2]);
-    });
-    return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed * (this.stance.active.get(id).heavy ? .53 : 1) : 1) * (inDraft ? 1.35 : 1);
+    const draft = entity ? this.weave.draftSpeed(entity.position[0], entity.position[2], entity.teamId) : 1;
+    return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed * (this.stance.active.get(id).heavy ? .53 : 1) : 1) * draft;
   }
   cancel(id) {
     this.convergence.responses.delete(id);
@@ -935,6 +1162,9 @@ export class MechanicSystems {
     this.counter.windows.delete(id);
     this.counter.adaptations.delete(id);
     this.counter.heartbeats.delete(id);
+    this.counter.frostGrips.delete(id);
+    for(const [target,grip] of this.counter.frostGrips)if(grip.ownerId===id)this.counter.frostGrips.delete(target);
+    for(const [key,ridge] of this.counter.ridges)if(ridge.ownerId===id)this.counter.ridges.delete(key);
     for (const [target, pulse] of this.counter.heartbeats) if (pulse.ownerId === id) this.counter.heartbeats.delete(target);
     for (const [key, a] of this.weave.anchors) if (a.ownerId === id) this.weave.anchors.delete(key);
     this.weave.links = this.weave.links.filter((link) => link.ownerId !== id);

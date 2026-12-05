@@ -224,3 +224,44 @@ test('gallery Cast stages and retires a complete rehearsal in an empty arena for
     );
   }
 });
+
+for (const [element, action, at] of [['blood','draw',0.35],['force','push',0.33]]) {
+  test('a perfect reversal prevents the ' + action + ' contact effect', () => {
+    const { s, m, run, responses } = encounter(element);
+    m.setPosition('left', -14, 0, 0);
+    m.setPosition('right', 14, 0, 0);
+    run(at - 1 / m.budget.tickRate);
+    const defender = m.entities.get('center');
+    const before = [...defender.position];
+    const paid = m.entities.get('caster').health;
+    s.counter.activate({ id:'block', family:'counter', ownerId:'center', position:before, direction:[0,0,-1] });
+    run(0.12);
+    const contact = responses().find(e => e.tags.includes(action));
+    assert.ok(contact);
+    assert.deepEqual(contact.targetIds, []);
+    assert.deepEqual(defender.position, before);
+    const afterCounter = m.entities.get('caster').health;
+    assert.ok(afterCounter < paid);
+    if (action === 'draw') {
+      run(0.9);
+      assert.equal(m.entities.get('caster').health, afterCounter);
+    }
+  });
+}
+
+test('Sacred Concordance one-click shelters the caster inside the shield arch', async () => {
+  const { MechanicAutoCast } = await import('../packs/sandbox/src/combat/ucsm/mechanics/MechanicAutoCast.js');
+  const m = new CombatStateManager(), s = new MechanicSystems(m);
+  m.upsertEntity({ id: 'caster', teamId: 'player', position: [0,0,0], health: 5 });
+  const host = {
+    systems: s, adapter: { enabled: true }, app: { character: { position: { x: 0,y: 0,z: 0 } } },
+    cast: (family, position, direction, action, uid) => s.command({family,position,direction,action,uid})
+  };
+  const auto = new MechanicAutoCast(host);
+  auto.ahead = (x,z) => [x,0,z];
+  auto._frames = async count => { for (let i=0;i<count;i++) m.advance(); };
+  const result = await auto.cast('mechanics/convergence/sacred-concordance');
+  assert.ok(result.ok);
+  await auto._frames(s.t(1));
+  assert.equal(m.entities.get('caster').shields,0.75);
+});

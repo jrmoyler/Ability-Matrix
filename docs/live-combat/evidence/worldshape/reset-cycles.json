@@ -1,0 +1,212 @@
+{
+  "moves": [
+    "mechanics/worldshape/the-living-floodplain",
+    "mechanics/convergence/storm-catalyst",
+    "mechanics/weave/infernal-circuit"
+  ],
+  "before": {
+    "geometries": 17,
+    "textures": 29,
+    "anchors": 0,
+    "links": 0,
+    "fields": 0,
+    "imprints": 0,
+    "responses": 0,
+    "queued": 0,
+    "visuals": 0
+  },
+  "cycles": [
+    {
+      "casts": [
+        {
+          "geometries": 24,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 1
+        },
+        {
+          "geometries": 34,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 2
+        },
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 3,
+          "links": 3,
+          "fields": 1,
+          "imprints": 2,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 7
+        }
+      ],
+      "cleared": {
+        "geometries": 43,
+        "textures": 29,
+        "anchors": 0,
+        "links": 0,
+        "fields": 0,
+        "imprints": 0,
+        "responses": 0,
+        "queued": 0,
+        "visuals": 0
+      }
+    },
+    {
+      "casts": [
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 1
+        },
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 2
+        },
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 3,
+          "links": 3,
+          "fields": 1,
+          "imprints": 4,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 7
+        }
+      ],
+      "cleared": {
+        "geometries": 43,
+        "textures": 29,
+        "anchors": 0,
+        "links": 0,
+        "fields": 0,
+        "imprints": 0,
+        "responses": 0,
+        "queued": 0,
+        "visuals": 0
+      }
+    },
+    {
+      "casts": [
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 1
+        },
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 2
+        },
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 3,
+          "links": 3,
+          "fields": 1,
+          "imprints": 2,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 7
+        }
+      ],
+      "cleared": {
+        "geometries": 43,
+        "textures": 29,
+        "anchors": 0,
+        "links": 0,
+        "fields": 0,
+        "imprints": 0,
+        "responses": 0,
+        "queued": 0,
+        "visuals": 0
+      }
+    },
+    {
+      "casts": [
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 1
+        },
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 0,
+          "links": 0,
+          "fields": 1,
+          "imprints": 1,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 2
+        },
+        {
+          "geometries": 43,
+          "textures": 29,
+          "anchors": 3,
+          "links": 3,
+          "fields": 1,
+          "imprints": 4,
+          "responses": 0,
+          "queued": 0,
+          "visuals": 7
+        }
+      ],
+      "cleared": {
+        "geometries": 43,
+        "textures": 29,
+        "anchors": 0,
+        "links": 0,
+        "fields": 0,
+        "imprints": 0,
+        "responses": 0,
+        "queued": 0,
+        "visuals": 0
+      }
+    }
+  ]
+}

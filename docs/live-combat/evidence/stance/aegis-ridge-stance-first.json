@@ -1,0 +1,267 @@
+{
+  "id": "aegis-ridge-stance-first",
+  "moves": [
+    "mechanics/stance/aegis-exemplar",
+    "mechanics/worldshape/continental-uprising"
+  ],
+  "order": "stance first",
+  "input": [
+    "Arm each move and click arena",
+    "Retry terrain on cooldown",
+    "Arm held Aegis again to release"
+  ],
+  "terrainPoint": [
+    3,
+    -2
+  ],
+  "expected": "Both independent effects coexist. A rapid terrain recast is refused. Releasing the form damages a target while the original terrain persists.",
+  "log": [
+    {
+      "label": "coexist",
+      "image": "aegis-ridge-stance-first-coexist.jpg",
+      "observed": {
+        "tick": 656,
+        "bank": 0,
+        "guard": null,
+        "terrain": [
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "id": "mc:614:5",
+            "ridges": 3,
+            "expires": 935
+          }
+        ],
+        "health": {
+          "caster": 1,
+          "dummy:0": 1,
+          "dummy:1": 1,
+          "dummy:2": 1
+        },
+        "threats": [],
+        "energy": 55.33333333333328,
+        "events": [
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:570:4",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "cast": "mc:614:5",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "cast": "mc:614:5",
+            "type": "terrain-impact",
+            "targets": [],
+            "damage": null
+          }
+        ],
+        "results": [
+          {
+            "id": "mc:570:4",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 585,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:614:5",
+            "ownerId": "caster",
+            "family": "worldshape",
+            "uid": "mechanics/worldshape/continental-uprising",
+            "tick": 635,
+            "ok": true,
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "refused-recast",
+      "image": "aegis-ridge-stance-first-refused-recast.jpg",
+      "observed": {
+        "tick": 664,
+        "bank": 0,
+        "guard": null,
+        "terrain": [
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "id": "mc:614:5",
+            "ridges": 3,
+            "expires": 935
+          }
+        ],
+        "health": {
+          "caster": 1,
+          "dummy:0": 1,
+          "dummy:1": 1,
+          "dummy:2": 1
+        },
+        "threats": [],
+        "energy": 53.999999999999964,
+        "events": [
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:570:4",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "cast": "mc:614:5",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "cast": "mc:614:5",
+            "type": "terrain-impact",
+            "targets": [],
+            "damage": null
+          }
+        ],
+        "results": [
+          {
+            "id": "mc:570:4",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 585,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:614:5",
+            "ownerId": "caster",
+            "family": "worldshape",
+            "uid": "mechanics/worldshape/continental-uprising",
+            "tick": 635,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:658:6",
+            "ownerId": "caster",
+            "family": "worldshape",
+            "uid": "mechanics/worldshape/continental-uprising",
+            "tick": 658,
+            "ok": false,
+            "reason": "cooldown"
+          }
+        ]
+      }
+    },
+    {
+      "label": "released",
+      "image": "aegis-ridge-stance-first-released.jpg",
+      "observed": {
+        "tick": 670,
+        "bank": null,
+        "guard": null,
+        "terrain": [
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "id": "mc:614:5",
+            "ridges": 3,
+            "expires": 935
+          }
+        ],
+        "health": {
+          "caster": 1,
+          "dummy:0": 0,
+          "dummy:1": 1,
+          "dummy:2": 1
+        },
+        "threats": [],
+        "energy": 55.16666666666663,
+        "events": [
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:570:4",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "cast": "mc:614:5",
+            "type": "cast-start",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "cast": "mc:614:5",
+            "type": "terrain-impact",
+            "targets": [],
+            "damage": null
+          },
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:570:4:finish",
+            "type": "hit",
+            "targets": [
+              "dummy:0"
+            ],
+            "damage": 1
+          },
+          {
+            "uid": "mechanics/stance/aegis-exemplar",
+            "cast": "mc:570:4:finish",
+            "type": "terrain-impact",
+            "targets": [],
+            "damage": null
+          }
+        ],
+        "results": [
+          {
+            "id": "mc:570:4",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 585,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:614:5",
+            "ownerId": "caster",
+            "family": "worldshape",
+            "uid": "mechanics/worldshape/continental-uprising",
+            "tick": 635,
+            "ok": true,
+            "reason": null
+          },
+          {
+            "id": "mc:658:6",
+            "ownerId": "caster",
+            "family": "worldshape",
+            "uid": "mechanics/worldshape/continental-uprising",
+            "tick": 658,
+            "ok": false,
+            "reason": "cooldown"
+          },
+          {
+            "id": "mc:664:7",
+            "ownerId": "caster",
+            "family": "stance",
+            "uid": "mechanics/stance/aegis-exemplar",
+            "tick": 664,
+            "ok": true,
+            "reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

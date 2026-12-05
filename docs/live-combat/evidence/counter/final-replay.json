@@ -1,0 +1,879 @@
+{
+  "runtimeCommit": "b0022a7709e0a2aae5552c4bec64072518f22c62",
+  "bundleSha256": "6b948ae8a83b9db65fd78c5f41599204694069d07443564c9f6ef42e6faa5fd8",
+  "command": "node tools/live-suite.mjs counter",
+  "successfulRoutes": 46,
+  "reviewComparison": "All fresh trigger and payoff observations matched their reviewed route. Only run-specific command IDs and absolute tick numbers were normalized for comparison.",
+  "browserBatches": [
+    {
+      "pass": 1,
+      "group": [
+        "backdraft-reprisal",
+        "shatterpoint-reversal",
+        "feedback-execution"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "undertow-reversal",
+        "faultline-retort",
+        "facet-reprisal"
+      ],
+      "code": 1,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "vacuum-riposte",
+        "dissonance-break",
+        "briar-retribution"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "antivenom-paradox",
+        "flashpoint-riposte",
+        "divine-intercession"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "stellar-return",
+        "mass-reversal",
+        "nocturne-riposte"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "null-verdict",
+        "heartbeat-reversal",
+        "sigil-interception"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "false-opening",
+        "causality-riposte",
+        "trajectory-reversal"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 1,
+      "group": [
+        "adaptive-countermeasure",
+        "newtonian-judgment"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "undertow-reversal"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "faultline-retort"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "pass": 2,
+      "group": [
+        "facet-reprisal"
+      ],
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "moves": [
+    {
+      "uid": "mechanics/counter/backdraft-reprisal",
+      "reviewedSheet": "backdraft-reprisal.jpg",
+      "reviewedSheetSha256": "d165c1f38b0a57c10351735f5ee128022bc8abb1b96ef16d7b518b373a1cb4da",
+      "replaySheetSha256": "bc2f3174a682d7e8df48ab247fc7696ca9661097a7de3ba3ab3ee3be0d678a94",
+      "cast": {
+        "triggerTick": 198,
+        "payoffTick": 203,
+        "observation": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:194:1:return:footprint:terrain-impact; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 499,
+        "payoffTick": 505,
+        "observation": "dummy:0 vitality 1 → 0.15; returned 0.85 fire damage; rear flame burst struck dummy:1 vitality 1 → 0.15; live fire imprint rg:mc:495:2:return:footprint:terrain-impact; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/shatterpoint-reversal",
+      "reviewedSheet": "shatterpoint-reversal.jpg",
+      "reviewedSheetSha256": "ec02898dd59b6928a48696f89b920717f433ebd0013f50fb73ccd4864e08fb23",
+      "replaySheetSha256": "bf9c9410ac763e9d947784161fe9b1f060dda4dbab5c704f39054e86e93e40b3",
+      "cast": {
+        "triggerTick": 707,
+        "payoffTick": 712,
+        "observation": "dummy:0 vitality 1 → 0; returned 1 frost damage; frozen limb prevented one melee follow-through; riposte fractured the restraint; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1008,
+        "payoffTick": 1014,
+        "observation": "dummy:0 vitality 1 → 0; returned 1 frost damage; frozen limb prevented one melee follow-through; riposte fractured the restraint; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/feedback-execution",
+      "reviewedSheet": "feedback-execution.jpg",
+      "reviewedSheetSha256": "3235407dfa8638bc8f6e905b03a09a6f5235fbde799eebc80624b96670d16810",
+      "replaySheetSha256": "16791860eb286506a22deaec4557f7d70ad6f07ee1c1f93c4aaf65fbaad75a24",
+      "cast": {
+        "triggerTick": 1222,
+        "payoffTick": 1227,
+        "observation": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:1222:6; dummy:1 splash vitality 1 → 0.55; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1523,
+        "payoffTick": 1529,
+        "observation": "dummy:0 vitality 1 → 0.3; returned 0.7 storm damage; interrupted hostile cast mc:1524:8; dummy:1 splash vitality 1 → 0.55; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/undertow-reversal",
+      "reviewedSheet": "undertow-reversal.jpg",
+      "reviewedSheetSha256": "f8f0018af42f3538243510c5ac25ab67cc79722ff8e11a57fa7e4fbf70c3167c",
+      "replaySheetSha256": "756cb5d66f794a6dc22800142faff592d75f45e3f336b960838fc61fad9270f4",
+      "cast": {
+        "triggerTick": 206,
+        "payoffTick": 211,
+        "observation": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.25 m sideways; live water imprint rg:mc:202:1:return:footprint:terrain-impact; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 507,
+        "payoffTick": 513,
+        "observation": "dummy:0 vitality 1 → 0.4; returned 0.6 water damage; rushing attacker diverted 1.15 m sideways; live water imprint rg:mc:503:2:return:footprint:terrain-impact; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/faultline-retort",
+      "reviewedSheet": "faultline-retort.jpg",
+      "reviewedSheetSha256": "b8795e0588869ac85be1e6036c435f290e3b3de39619e420f716838ce640e656",
+      "replaySheetSha256": "c2ede5f91cb88383d36b6f2ceb37b723b70eac955ccc6db5f7b4782b67d6bf85",
+      "cast": {
+        "triggerTick": 201,
+        "payoffTick": 206,
+        "observation": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; ridge at 0.98,0,-4.453 raised ground to 0.65 m and blocks line of sight; dummy:1 splash vitality 1 → 0.7; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 502,
+        "payoffTick": 508,
+        "observation": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; ridge at 0.98,0,-4.453 raised ground to 0.65 m and blocks line of sight; dummy:1 splash vitality 1 → 0.7; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/facet-reprisal",
+      "reviewedSheet": "facet-reprisal.jpg",
+      "reviewedSheetSha256": "68cc5f98a08d956fc7fd79749109529aa2763f6fc9ff8062f5e1c8837a046512",
+      "replaySheetSha256": "5bda7372f99b93901015cf51dba7dfde0f20170ba27798ded8e4e0e0191f7f12",
+      "cast": {
+        "triggerTick": 199,
+        "payoffTick": 204,
+        "observation": "dummy:0 vitality 1 → 0.4; returned 0.6 crystal damage; crystal-plane projectile returned from 0,0,0 to first contact; caster shield 0 → 0.15; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 500,
+        "payoffTick": 506,
+        "observation": "dummy:0 vitality 1 → 0.4; returned 0.6 crystal damage; crystal-plane projectile returned from 0,0,0 to first contact; caster shield 0 → 0.15; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/vacuum-riposte",
+      "reviewedSheet": "vacuum-riposte.jpg",
+      "reviewedSheetSha256": "b42de351fd66ac65a44015f8c28e3040503b6847c45e8e2db785753d9e6ab862",
+      "replaySheetSha256": "175b28d45216639ebc2bf73bd013405f5c75dfc98738ef2edbefb8f352ca5c95",
+      "cast": {
+        "triggerTick": 201,
+        "payoffTick": 206,
+        "observation": "dummy:0 vitality 1 → 0; returned 1.15 wind damage; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 502,
+        "payoffTick": 508,
+        "observation": "dummy:0 vitality 1 → 0; returned 1.15 wind damage; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/dissonance-break",
+      "reviewedSheet": "dissonance-break.jpg",
+      "reviewedSheetSha256": "ebef110969b32f602bbc843d3f1d595b55489f88917504493edf5fcde6b4bdbd",
+      "replaySheetSha256": "c6cf388dbe568c9330f76446996d0606e6bb88cadb16459d3732176e85bb2c81",
+      "cast": {
+        "triggerTick": 710,
+        "payoffTick": 715,
+        "observation": "dummy:0 vitality 1 → 0.25; returned 0.75 sound damage; attacker recovery locked through tick 730; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1011,
+        "payoffTick": 1017,
+        "observation": "dummy:0 vitality 1 → 0.25; returned 0.75 sound damage; attacker recovery locked through tick 1032; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/briar-retribution",
+      "reviewedSheet": "briar-retribution.jpg",
+      "reviewedSheetSha256": "6e00716490c1d1ff82cbc2ef19c0df08dac3e46417a7a6c12b6bf7130e95445f",
+      "replaySheetSha256": "110dd11f7f7da591214d737b627d0fdf3a695cecab3d9b43329c8f101bf4020f",
+      "cast": {
+        "triggerTick": 1227,
+        "payoffTick": 1232,
+        "observation": "dummy:0 vitality 1 → 0.3; returned 0.7 nature damage; entangled multiplier 0.5; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1496,
+        "payoffTick": 1502,
+        "observation": "dummy:0 vitality 1 → 0.3; returned 0.7 nature damage; entangled multiplier 0.5; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/antivenom-paradox",
+      "reviewedSheet": "antivenom-paradox.jpg",
+      "reviewedSheetSha256": "c0dafaba6767d9e013ff82183bef3c916bdaa5d4631006cb767ed2120ba62109",
+      "replaySheetSha256": "b7f6ecc421e62b94c12c40ff69d8a2aac80eea4c5e3ef0132313fcf1f8a4978b",
+      "cast": {
+        "triggerTick": 254,
+        "payoffTick": 259,
+        "observation": "dummy:0 vitality 1 → 0.13; returned 0.87 poison damage; existing poison cleared, poison dose returned; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 644,
+        "payoffTick": 650,
+        "observation": "dummy:0 vitality 1 → 0.13; returned 0.87 poison damage; existing poison cleared, poison dose returned; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/flashpoint-riposte",
+      "reviewedSheet": "flashpoint-riposte.jpg",
+      "reviewedSheetSha256": "5848b3d31779de494acac4f1826dc1535bc560c4de3cb70d61ab6b5958728ede",
+      "replaySheetSha256": "571eabc0b314f6409bbab03291767c5b76468df6d3b224f2e312f078e40c493b",
+      "cast": {
+        "triggerTick": 856,
+        "payoffTick": 861,
+        "observation": "dummy:0 vitality 1 → 0.25; returned 0.75 light damage; illuminated multiplier 1.35; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1179,
+        "payoffTick": 1185,
+        "observation": "dummy:0 vitality 1 → 0.25; returned 0.75 light damage; illuminated multiplier 1.35; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/divine-intercession",
+      "reviewedSheet": "divine-intercession.jpg",
+      "reviewedSheetSha256": "feb0d84726b40271982a8205034ec2b3b9d5fb852940ff9dba55776f5238ef16",
+      "replaySheetSha256": "2b70e6e041d8fcf6c802c6310a65cc3b8ff4616779d11c68eaba82a7bd807612",
+      "cast": {
+        "triggerTick": 1421,
+        "payoffTick": 1426,
+        "observation": "dummy:0 vitality 1 → 0.45; returned 0.55 holy damage; caster shield 0 → 0.32; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1722,
+        "payoffTick": 1728,
+        "observation": "dummy:0 vitality 1 → 0.45; returned 0.55 holy damage; caster shield 0 → 0.32; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/stellar-return",
+      "reviewedSheet": "stellar-return.jpg",
+      "reviewedSheetSha256": "3d27f4f752496c3e3f6fc72b42c6df0930855428bbe3e9b5a87bee408e0fd588",
+      "replaySheetSha256": "c1217bed5711056720cf726a875ed4636498e1792d006ee15f9c22898dd20ce1",
+      "cast": {
+        "triggerTick": 201,
+        "payoffTick": 206,
+        "observation": "dummy:0 vitality 1 → 0.22; returned 0.78 cosmic damage; ranged hit 0.4 added 0.28 stored damage; guard consumed",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 502,
+        "payoffTick": 508,
+        "observation": "dummy:0 vitality 1 → 0.29; returned 0.71 cosmic damage; ranged hit 0.3 added 0.21 stored damage; guard consumed",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/mass-reversal",
+      "reviewedSheet": "mass-reversal.jpg",
+      "reviewedSheetSha256": "de62120a6778cbf478ed412d6e4970b8a847dbf73e4be715c506dd4d319113ec",
+      "replaySheetSha256": "a6a9ee075b9cc0d9454ad301b2e578c0a41c30b212dd197e66e2e6ee7d2b46c2",
+      "cast": {
+        "triggerTick": 716,
+        "payoffTick": 721,
+        "observation": "dummy:0 vitality 1 → 0.22; dummy:0 received 0.78 gravity damage; downward slam, heavy status and 2 m impact radius.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1017,
+        "payoffTick": 1023,
+        "observation": "dummy:0 vitality 1 → 0.22; dummy:0 received 0.78 gravity damage; downward slam, heavy status and 2 m impact radius.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/nocturne-riposte",
+      "reviewedSheet": "nocturne-riposte.jpg",
+      "reviewedSheetSha256": "91ad36d3c5309b25514ed993d8520487452a356e6ba9a13870707e3b6e79378a",
+      "replaySheetSha256": "32fc67486d030295e29f15d0737aff751e3f504a143cdf47c84701b614b56f15",
+      "cast": {
+        "triggerTick": 1231,
+        "payoffTick": 1236,
+        "observation": "dummy:0 vitality 1 → 0.14; dummy:0 received 0.86 shadow damage; defender stepped 3.56 m behind the attacker.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1532,
+        "payoffTick": 1538,
+        "observation": "dummy:0 vitality 1 → 0.14; dummy:0 received 0.86 shadow damage; defender stepped 3.56 m behind the attacker.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/null-verdict",
+      "reviewedSheet": "null-verdict.jpg",
+      "reviewedSheetSha256": "4998238f369f974839beea4963f78a029c6066fd9748bc24e711d6ccaec3c1e4",
+      "replaySheetSha256": "709ffb93aae6c5909608c91191cfcc3ac1aaf890e3180ec030d4df0059c27100",
+      "cast": {
+        "triggerTick": 206,
+        "payoffTick": 211,
+        "observation": "dummy:0 vitality 1 → 0.25; dummy:0 received 0.75 void damage; one touching hostile construct dispelled.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 507,
+        "payoffTick": 513,
+        "observation": "dummy:0 vitality 1 → 0.25; dummy:0 received 0.75 void damage; one touching hostile construct dispelled.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/heartbeat-reversal",
+      "reviewedSheet": "heartbeat-reversal.jpg",
+      "reviewedSheetSha256": "62ab630ecd6e78f17909c9c11ea54b5882f9d4f6e9f1690c787b78f1a818e817",
+      "replaySheetSha256": "fa6e28541335e4a165d92b1845d8517364d9ff4569c9dd735054d9ab04a5c993",
+      "cast": {
+        "triggerTick": 715,
+        "payoffTick": 724,
+        "observation": "dummy:0 vitality 1 → 0.3; both attempted movement beats suppressed, 0.41 m then 0.41 m",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1016,
+        "payoffTick": 1026,
+        "observation": "dummy:0 vitality 1 → 0.3; both attempted movement beats suppressed, 0.41 m then 0.41 m",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/sigil-interception",
+      "reviewedSheet": "sigil-interception.jpg",
+      "reviewedSheetSha256": "7a0fb3668ccb14abdef42ab496f5aec9f2d23db2014c415c4974fe78ceb6154b",
+      "replaySheetSha256": "5f553d893a041b2bbdc71ad67140d04d9eed5c19695105b1833e987c66a50d68",
+      "cast": {
+        "triggerTick": 1230,
+        "payoffTick": 1235,
+        "observation": "dummy:0 vitality 1 → 0.46; dummy:0 received 0.54 storm damage; matched storm return for 0.54 damage.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1531,
+        "payoffTick": 1537,
+        "observation": "dummy:0 vitality 1 → 0.46; dummy:0 received 0.54 storm damage; matched storm return for 0.54 damage.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/false-opening",
+      "reviewedSheet": "false-opening.jpg",
+      "reviewedSheetSha256": "24b62aa801b79bfa73b791524e948614a5823c4d24c3d44626b5da72c186db0f",
+      "replaySheetSha256": "c10a02f21cbbd587f4f135b5d8a57f8ba653d8ccd4d008484caa783ac94bc3b1",
+      "cast": {
+        "triggerTick": 206,
+        "payoffTick": 211,
+        "observation": "dummy:0 vitality 1 → 0.32; dummy:0 received 0.68 illusion damage; defender and attacker exchanged positions.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 507,
+        "payoffTick": 513,
+        "observation": "dummy:0 vitality 1 → 0.32; dummy:0 received 0.68 illusion damage; defender and attacker exchanged positions.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/causality-riposte",
+      "reviewedSheet": "causality-riposte.jpg",
+      "reviewedSheetSha256": "6581e53c07728c9d5bdf5d473b79263bf6e4ae5d580246cf921515692379baff",
+      "replaySheetSha256": "8d00b2401052462232aad19339a33c546c8686c279c3bd0946f9acda52fb8700",
+      "cast": {
+        "triggerTick": 721,
+        "payoffTick": 726,
+        "observation": "dummy:0 vitality 1 → 0.22; dummy:0 received 0.78 time damage; defender rewound 0.85 m.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1022,
+        "payoffTick": 1028,
+        "observation": "dummy:0 vitality 1 → 0.22; dummy:0 received 0.78 time damage; defender rewound 0.85 m.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/trajectory-reversal",
+      "reviewedSheet": "trajectory-reversal.jpg",
+      "reviewedSheetSha256": "7aeab7c9f672399b575b65088c940279d4cb28a7683b5b0ed69b3c7e488fd726",
+      "replaySheetSha256": "82ab7d60beae3621581922fdd88105459471a9f2270830e6adb1575d72a39e59",
+      "cast": {
+        "triggerTick": 1242,
+        "payoffTick": 1247,
+        "observation": "dummy:0 vitality 1 → 0.16; dummy:0 received 0.84 motion damage; rush diverted 1.65 m sideways.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1543,
+        "payoffTick": 1549,
+        "observation": "dummy:0 vitality 1 → 0.16; dummy:0 received 0.84 motion damage; rush diverted 1.65 m sideways.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/adaptive-countermeasure",
+      "reviewedSheet": "adaptive-countermeasure.jpg",
+      "reviewedSheetSha256": "65c1c3a4006cb3f8dd498e127a01fb8ded06b48edf1130f257661c61d6f46b9d",
+      "replaySheetSha256": "becf9dbea1fbe9211f7bf5272de9a3e6058a967cc04c574aa07aae59b898332f",
+      "cast": {
+        "triggerTick": 200,
+        "payoffTick": 205,
+        "observation": "dummy:0 vitality 1 → 0.37; dummy:0 received 0.63 tech damage; fire-matched interception module deployed on caster.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 469,
+        "payoffTick": 475,
+        "observation": "dummy:0 vitality 1 → 0.37; dummy:0 received 0.63 tech damage; fire-matched interception module deployed on caster.",
+        "guardsAfter": []
+      }
+    },
+    {
+      "uid": "mechanics/counter/newtonian-judgment",
+      "reviewedSheet": "newtonian-judgment.jpg",
+      "reviewedSheetSha256": "72b74b30a46bfdfa8fbe3b4a2cc72216e92c5783fc3b61e359455fa85266dc9f",
+      "replaySheetSha256": "ac7163edcac6f155455ac70347e0a1f47e99b314a5c9d3c24fa904d2c89a5f6a",
+      "cast": {
+        "triggerTick": 711,
+        "payoffTick": 716,
+        "observation": "dummy:0 vitality 1 → 0.2; dummy:0 received 0.8 force damage; 1.44 m of opposing impulse.",
+        "guardsAfter": []
+      },
+      "arm": {
+        "triggerTick": 1012,
+        "payoffTick": 1018,
+        "observation": "dummy:0 vitality 1 → 0.2; dummy:0 received 0.8 force damage; 1.44 m of opposing impulse.",
+        "guardsAfter": []
+      }
+    }
+  ],
+  "followUps": [
+    {
+      "move": "mechanics/counter/adaptive-countermeasure",
+      "route": "arm",
+      "returnId": "mc:465:2:return",
+      "measured": {
+        "target": "caster",
+        "event": "ev:506:9",
+        "followUp": "sandbox/strike",
+        "raw": 0.31666666666666665,
+        "actual": 0.027708333333333328,
+        "multiplier": 0.0875,
+        "singleUseResourceConsumed": true
+      }
+    },
+    {
+      "move": "mechanics/counter/adaptive-countermeasure",
+      "route": "cast",
+      "returnId": "mc:196:1:return",
+      "measured": {
+        "target": "caster",
+        "event": "drill:0",
+        "followUp": "practice/telegraphed-strike",
+        "raw": 0.3,
+        "actual": 0.075,
+        "multiplier": 0.25,
+        "singleUseResourceConsumed": true
+      }
+    },
+    {
+      "move": "mechanics/counter/briar-retribution",
+      "route": "arm",
+      "returnId": "mc:1492:6:return",
+      "measured": {
+        "target": "caster",
+        "event": "drill:4",
+        "followUp": "practice/telegraphed-strike",
+        "raw": 0.3,
+        "actual": 0.15,
+        "multiplier": 0.5,
+        "singleUseResourceConsumed": true
+      }
+    },
+    {
+      "move": "mechanics/counter/briar-retribution",
+      "route": "cast",
+      "returnId": "mc:1223:5:return",
+      "measured": {
+        "target": "caster",
+        "event": "drill:2",
+        "followUp": "practice/telegraphed-strike",
+        "raw": 0.3,
+        "actual": 0.15,
+        "multiplier": 0.5,
+        "singleUseResourceConsumed": true
+      }
+    },
+    {
+      "move": "mechanics/counter/flashpoint-riposte",
+      "route": "arm",
+      "returnId": "mc:1175:6:return",
+      "measured": {
+        "target": "dummy:0",
+        "event": "mc:1200:7:finish:hit",
+        "followUp": "mechanics/stance/aegis-exemplar",
+        "raw": 1,
+        "actual": 1.35,
+        "multiplier": 1.35,
+        "singleUseResourceConsumed": true
+      }
+    },
+    {
+      "move": "mechanics/counter/flashpoint-riposte",
+      "route": "cast",
+      "returnId": "mc:852:3:return",
+      "measured": {
+        "target": "dummy:0",
+        "event": "mc:932:4:finish:hit",
+        "followUp": "mechanics/stance/aegis-exemplar",
+        "raw": 1,
+        "actual": 1.35,
+        "multiplier": 1.35,
+        "singleUseResourceConsumed": true
+      }
+    }
+  ],
+  "pairScenarios": [
+    {
+      "trace": "counter-convergence.json",
+      "moves": [
+        "mechanics/counter/undertow-reversal",
+        "mechanics/convergence/promethean-ignition"
+      ],
+      "steps": [
+        {
+          "tick": 940,
+          "capture": "counter-convergence-bare.jpg",
+          "energy": 100,
+          "lastCommand": {
+            "uid": "mechanics/convergence/promethean-ignition",
+            "ok": false,
+            "reason": "needs a compatible active region"
+          },
+          "hostileHealth": {
+            "dummy:0": 1,
+            "dummy:1": 1,
+            "dummy:2": 1
+          },
+          "terrain": [],
+          "waterImprints": [],
+          "imprintsSpentByLastCommand": []
+        },
+        {
+          "tick": 988,
+          "capture": "counter-convergence-imprint.jpg",
+          "energy": 91.73333333333332,
+          "lastCommand": {
+            "uid": "mechanics/counter/undertow-reversal",
+            "ok": true,
+            "reason": null
+          },
+          "hostileHealth": {
+            "dummy:0": 0.4,
+            "dummy:1": 1,
+            "dummy:2": 1
+          },
+          "terrain": [],
+          "waterImprints": [
+            "rg:mc:973:9:return:footprint:terrain-impact"
+          ],
+          "imprintsSpentByLastCommand": []
+        },
+        {
+          "tick": 1025,
+          "capture": "counter-convergence-nova.jpg",
+          "energy": 81.59999999999995,
+          "lastCommand": {
+            "uid": "mechanics/convergence/promethean-ignition",
+            "ok": true,
+            "reason": null
+          },
+          "hostileHealth": {
+            "dummy:0": 0,
+            "dummy:1": 1,
+            "dummy:2": 1
+          },
+          "terrain": [],
+          "waterImprints": [
+            "rg:ev:1021:26"
+          ],
+          "imprintsSpentByLastCommand": [
+            "rg:mc:973:9:return:footprint:terrain-impact"
+          ]
+        },
+        {
+          "tick": 1278,
+          "capture": "counter-convergence-second-imprint.jpg",
+          "energy": 91.73333333333332,
+          "lastCommand": {
+            "uid": "mechanics/counter/undertow-reversal",
+            "ok": true,
+            "reason": null
+          },
+          "hostileHealth": {
+            "dummy:0": 1,
+            "dummy:1": 0.4,
+            "dummy:2": 1
+          },
+          "terrain": [],
+          "waterImprints": [
+            "rg:mc:1263:11:return:footprint:terrain-impact"
+          ],
+          "imprintsSpentByLastCommand": []
+        },
+        {
+          "tick": 1354,
+          "capture": "counter-convergence-expired-bare.jpg",
+          "energy": 100,
+          "lastCommand": {
+            "uid": "mechanics/convergence/promethean-ignition",
+            "ok": false,
+            "reason": "needs a compatible active region"
+          },
+          "hostileHealth": {
+            "dummy:0": 1,
+            "dummy:1": 0.4,
+            "dummy:2": 1
+          },
+          "terrain": [],
+          "waterImprints": [],
+          "imprintsSpentByLastCommand": []
+        }
+      ]
+    },
+    {
+      "trace": "counter-terrain-counter-first.json",
+      "moves": [
+        "mechanics/counter/undertow-reversal",
+        "mechanics/worldshape/continental-uprising"
+      ],
+      "steps": [
+        {
+          "tick": 529,
+          "capture": "counter-terrain-counter-first-recovery.jpg",
+          "energy": 89.06666666666666,
+          "lastCommand": {
+            "uid": "mechanics/worldshape/continental-uprising",
+            "ok": false,
+            "reason": "recovering"
+          },
+          "hostileHealth": {
+            "dummy:0": 1,
+            "dummy:1": 1,
+            "dummy:2": 1
+          },
+          "terrain": [],
+          "waterImprints": [],
+          "imprintsSpentByLastCommand": []
+        },
+        {
+          "tick": 714,
+          "capture": "counter-terrain-counter-first-return.jpg",
+          "energy": 87.79999999999991,
+          "lastCommand": {
+            "uid": "mechanics/counter/undertow-reversal",
+            "ok": true,
+            "reason": null
+          },
+          "hostileHealth": {
+            "dummy:0": 0.4,
+            "dummy:1": 1,
+            "dummy:2": 1
+          },
+          "terrain": [
+            "mechanics/worldshape/continental-uprising"
+          ],
+          "waterImprints": [
+            "rg:mc:699:7:return:footprint:terrain-impact"
+          ],
+          "imprintsSpentByLastCommand": []
+        }
+      ]
+    },
+    {
+      "trace": "counter-terrain-terrain-first.json",
+      "moves": [
+        "mechanics/counter/undertow-reversal",
+        "mechanics/worldshape/continental-uprising"
+      ],
+      "steps": [
+        {
+          "tick": 200,
+          "capture": "counter-terrain-terrain-first-recovery.jpg",
+          "energy": 76.06666666666666,
+          "lastCommand": {
+            "uid": "mechanics/counter/undertow-reversal",
+            "ok": false,
+            "reason": "recovering"
+          },
+          "hostileHealth": {
+            "dummy:0": 1,
+            "dummy:1": 1,
+            "dummy:2": 1
+          },
+          "terrain": [],
+          "waterImprints": [],
+          "imprintsSpentByLastCommand": []
+        },
+        {
+          "tick": 337,
+          "capture": "counter-terrain-terrain-first-return.jpg",
+          "energy": 91.73333333333332,
+          "lastCommand": {
+            "uid": "mechanics/counter/undertow-reversal",
+            "ok": true,
+            "reason": null
+          },
+          "hostileHealth": {
+            "dummy:0": 0.4,
+            "dummy:1": 1,
+            "dummy:2": 1
+          },
+          "terrain": [
+            "mechanics/worldshape/continental-uprising"
+          ],
+          "waterImprints": [
+            "rg:mc:322:3:return:footprint:terrain-impact"
+          ],
+          "imprintsSpentByLastCommand": []
+        }
+      ]
+    }
+  ],
+  "apprenticeDuels": {
+    "cooldown": {
+      "reviewedTrace": "duel-cooldown.json",
+      "reviewedFrames": [
+        "duel-cooldown.jpg"
+      ],
+      "actions": [
+        {
+          "uid": "mechanics/convergence/promethean-ignition",
+          "tick": 41,
+          "accepted": false,
+          "reason": "needs a compatible active region",
+          "energy": 100,
+          "artificialEvents": 0
+        },
+        {
+          "uid": "mechanics/counter/backdraft-reprisal",
+          "tick": 61,
+          "accepted": true,
+          "reason": null,
+          "energy": 88.8,
+          "artificialEvents": 0
+        },
+        {
+          "uid": "mechanics/counter/backdraft-reprisal",
+          "tick": 65,
+          "accepted": false,
+          "reason": "recovering",
+          "energy": 89.86666666666666,
+          "artificialEvents": 0
+        }
+      ]
+    },
+    "realContact": {
+      "reviewedTrace": "duel-counter.json",
+      "reviewedFrames": [
+        "duel-counter-telegraph.jpg",
+        "duel-counter-guard.jpg",
+        "duel-counter-payoff.jpg"
+      ],
+      "baselinePlayerLoss": 10,
+      "before": {
+        "player": 90,
+        "wizard": 90
+      },
+      "after": {
+        "player": 90,
+        "wizard": 81.5
+      },
+      "incomingCast": "duel:contact:2",
+      "incomingTick": 274,
+      "incomingTargets": [],
+      "returnCast": "mc:269:0:return",
+      "returnDamage": 0.85,
+      "returnTick": 274,
+      "practiceHits": 0
+    }
+  }
+}

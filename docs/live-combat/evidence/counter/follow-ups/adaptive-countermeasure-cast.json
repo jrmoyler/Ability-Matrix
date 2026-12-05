@@ -1,0 +1,14 @@
+{
+  "move": "mechanics/counter/adaptive-countermeasure",
+  "route": "cast",
+  "returnId": "mc:201:1:return",
+  "measured": {
+    "target": "caster",
+    "event": "drill:0",
+    "followUp": "practice/telegraphed-strike",
+    "raw": 0.3,
+    "actual": 0.075,
+    "multiplier": 0.25,
+    "singleUseResourceConsumed": true
+  }
+}

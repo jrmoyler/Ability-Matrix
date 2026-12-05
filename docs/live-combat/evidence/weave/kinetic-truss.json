@@ -1,0 +1,287 @@
+{
+  "uid": "mechanics/weave/kinetic-truss",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/kinetic-truss"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 772,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 880,
+        "energy": 100,
+        "cooldowns": {
+          "weave": 1462
+        },
+        "recoveryUntil": 859,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.8200000000000001,
+            "shield": 0,
+            "at": [
+              1.593,
+              0,
+              -2.423
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.78,
+            "shield": 0,
+            "at": [
+              3.734,
+              0,
+              -5.418
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:786:7",
+          "mc:809:8",
+          "mc:832:9"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/kinetic-truss"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1065,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1176,
+        "energy": 98.53333333333323,
+        "cooldowns": {
+          "weave": 1762
+        },
+        "recoveryUntil": 1159,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.8200000000000001,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.78,
+            "shield": 0,
+            "at": [
+              0.03,
+              0,
+              -6.582
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1068:10",
+          "mc:1100:11",
+          "mc:1132:12"
+        ],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 852,
+      "description": "Three linked anchors acquire dummy:0 at [1.6, 0.0, -2.4]"
+    },
+    "payoff": {
+      "tick": 876,
+      "description": "0.22 force absorbed across three braces and returned to dummy:0; committed mc:786:7:lock:847:discharge reduced dummy:0 vitality 1 → 0.78. Incoming 0.4; caster vitality 1 → 0.82."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1150,
+      "description": "Three linked anchors acquire dummy:0 at [-0.1, 0.0, -2.9]"
+    },
+    "payoff": {
+      "tick": 1174,
+      "description": "0.22 force absorbed across three braces and returned to dummy:0; committed mc:1068:10:lock:1145:discharge reduced dummy:0 vitality 1 → 0.78. Incoming 0.4; caster vitality 1 → 0.82."
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "uid": "mechanics/counter/faultline-retort",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/faultline-retort"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 2255,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2351,
+        "energy": 100,
+        "cooldowns": {
+          "counter": 2314
+        },
+        "recoveryUntil": 2296,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.7,
+            "shield": 0,
+            "at": [
+              1.3,
+              0,
+              -2.6
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/faultline-retort"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "before": {
+        "tick": 2536,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 2591,
+        "energy": 93.33333333333331,
+        "cooldowns": {
+          "counter": 2615
+        },
+        "recoveryUntil": 2597,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.7,
+            "shield": 0,
+            "at": [
+              1.3,
+              0,
+              -2.6
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 2273,
+      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 2275"
+    },
+    "payoff": {
+      "tick": 2278,
+      "description": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; ridge at 0.98,0,-4.453 raised ground to 0.65 m and blocks line of sight; dummy:1 splash vitality 1 → 0.7; guard consumed"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 2574,
+      "description": "Faultline Retort guard opened; caster health 1; perfect window ends at tick 2576"
+    },
+    "payoff": {
+      "tick": 2580,
+      "description": "dummy:0 vitality 1 → 0; returned 1.1 earth damage; ridge at 0.98,0,-4.453 raised ground to 0.65 m and blocks line of sight; dummy:1 splash vitality 1 → 0.7; guard consumed"
+    }
+  }
+}

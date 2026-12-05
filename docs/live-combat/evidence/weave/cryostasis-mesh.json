@@ -1,0 +1,285 @@
+{
+  "uid": "mechanics/weave/cryostasis-mesh",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/cryostasis-mesh"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 736,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 838,
+        "energy": 100,
+        "cooldowns": {
+          "weave": 1450
+        },
+        "recoveryUntil": 817,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:6",
+            "health": 1,
+            "shield": 0.19999999999999996,
+            "at": [
+              1.975,
+              0,
+              -2.2
+            ]
+          },
+          {
+            "id": "dummy:7",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              6.803,
+              0,
+              -6.374
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:744:7",
+          "mc:767:8",
+          "mc:790:9"
+        ],
+        "regions": [
+          "rg:mc:744:7:mc:767:8:837:terrain-impact",
+          "rg:mc:744:7:mc:790:9:837:terrain-impact",
+          "rg:mc:767:8:mc:790:9:837:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/cryostasis-mesh"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1023,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:8",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:9",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1140,
+        "energy": 100,
+        "cooldowns": {
+          "weave": 1750
+        },
+        "recoveryUntil": 1117,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:10",
+            "health": 1,
+            "shield": 0.19999999999999996,
+            "at": [
+              0.389,
+              0,
+              -2.93
+            ]
+          },
+          {
+            "id": "dummy:11",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              6.644,
+              0,
+              -6.559
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1026:10",
+          "mc:1058:11",
+          "mc:1090:12"
+        ],
+        "regions": [
+          "rg:mc:1026:10:mc:1058:11:1134:terrain-impact",
+          "rg:mc:1026:10:mc:1090:12:1134:terrain-impact",
+          "rg:mc:1058:11:mc:1090:12:1134:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 781,
+      "description": "2 placed anchors form 1 live links; first link mc:744:7:mc:767:8"
+    },
+    "payoff": {
+      "tick": 838,
+      "description": "Shielded runner dummy:6 slowed to ×0.65 on tick 805, traveled 0.415 m, then stood at [1.975,0,-2.2] for 6 ticks with brittle exposure and 1.2 vitality."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1072,
+      "description": "2 placed anchors form 1 live links; first link mc:1026:10:mc:1058:11"
+    },
+    "payoff": {
+      "tick": 1138,
+      "description": "Shielded runner dummy:10 slowed to ×0.65 on tick 1105, traveled 0.415 m, then stood at [0.389,0,-2.93] for 6 ticks with brittle exposure and 1.2 vitality."
+    }
+  }
+}

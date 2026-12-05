@@ -1,0 +1,175 @@
+{
+  "setup": "Fixed 30 Hz frames after the production duel starts. No per-move fixture, reset or injected threat.",
+  "inputs": [
+    "Start apprentice duel via URL",
+    "Cast Promethean Ignition on bare ground",
+    "Cast Backdraft Reprisal",
+    "Cast Backdraft again before recovery"
+  ],
+  "actions": [
+    {
+      "uid": "mechanics/convergence/promethean-ignition",
+      "tick": 41,
+      "duel": {
+        "mode": "duel",
+        "difficulty": "apprentice",
+        "loadout": {
+          "castables": [
+            "codex/solarlash"
+          ],
+          "mechanics": []
+        },
+        "status": "Duel · Apprentice",
+        "round": {
+          "state": "fighting",
+          "winner": null,
+          "time": 0.8,
+          "player": {
+            "hp": 100,
+            "max": 100,
+            "hitsTaken": 0
+          },
+          "wizard": {
+            "hp": 90,
+            "max": 90,
+            "hitsTaken": 0
+          }
+        },
+        "wizard": {
+          "alive": true,
+          "x": 4.71,
+          "z": -8.82,
+          "state": "strafe",
+          "casting": null
+        }
+      },
+      "actor": {
+        "energy": 100,
+        "cooldowns": {
+          "convergence": 40
+        },
+        "recoveryUntil": 55
+      },
+      "result": {
+        "id": "mc:25:0",
+        "ownerId": "caster",
+        "family": "convergence",
+        "uid": "mechanics/convergence/promethean-ignition",
+        "tick": 40,
+        "ok": false,
+        "reason": "needs a compatible active region"
+      },
+      "artificial": []
+    },
+    {
+      "uid": "mechanics/counter/backdraft-reprisal",
+      "tick": 65,
+      "duel": {
+        "mode": "duel",
+        "difficulty": "apprentice",
+        "loadout": {
+          "castables": [
+            "codex/solarlash"
+          ],
+          "mechanics": []
+        },
+        "status": "Duel · Apprentice",
+        "round": {
+          "state": "fighting",
+          "winner": null,
+          "time": 1.6,
+          "player": {
+            "hp": 100,
+            "max": 100,
+            "hitsTaken": 0
+          },
+          "wizard": {
+            "hp": 90,
+            "max": 90,
+            "hitsTaken": 0
+          }
+        },
+        "wizard": {
+          "alive": true,
+          "x": 3.67,
+          "z": -9.31,
+          "state": "strafe",
+          "casting": null
+        }
+      },
+      "actor": {
+        "energy": 88.8,
+        "cooldowns": {
+          "convergence": 40,
+          "counter": 115
+        },
+        "recoveryUntil": 84
+      },
+      "result": {
+        "id": "mc:61:1",
+        "ownerId": "caster",
+        "family": "counter",
+        "uid": "mechanics/counter/backdraft-reprisal",
+        "tick": 64,
+        "ok": true,
+        "reason": null
+      },
+      "artificial": []
+    },
+    {
+      "uid": "mechanics/counter/backdraft-reprisal",
+      "tick": 71,
+      "duel": {
+        "mode": "duel",
+        "difficulty": "apprentice",
+        "loadout": {
+          "castables": [
+            "codex/solarlash"
+          ],
+          "mechanics": []
+        },
+        "status": "Duel · Apprentice",
+        "round": {
+          "state": "fighting",
+          "winner": null,
+          "time": 1.8,
+          "player": {
+            "hp": 100,
+            "max": 100,
+            "hitsTaken": 0
+          },
+          "wizard": {
+            "hp": 90,
+            "max": 90,
+            "hitsTaken": 0
+          }
+        },
+        "wizard": {
+          "alive": true,
+          "x": 3.41,
+          "z": -9.41,
+          "state": "strafe",
+          "casting": null
+        }
+      },
+      "actor": {
+        "energy": 90.39999999999999,
+        "cooldowns": {
+          "convergence": 40,
+          "counter": 115
+        },
+        "recoveryUntil": 84
+      },
+      "result": {
+        "id": "mc:69:2",
+        "ownerId": "caster",
+        "family": "counter",
+        "uid": "mechanics/counter/backdraft-reprisal",
+        "tick": 69,
+        "ok": false,
+        "reason": "recovering"
+      },
+      "artificial": []
+    }
+  ]
+}

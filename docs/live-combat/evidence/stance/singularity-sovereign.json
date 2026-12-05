@@ -1,0 +1,244 @@
+{
+  "uid": "mechanics/stance/singularity-sovereign",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/singularity-sovereign"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 785,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 911,
+        "energy": 89.59999999999967,
+        "cooldowns": {
+          "stance": 1339
+        },
+        "recoveryUntil": 829,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.5758855378000001,
+            "shield": 0,
+            "at": [
+              0.258,
+              0,
+              1.223
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:799:5:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/singularity-sovereign"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1096,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1196,
+        "energy": 78.66666666666629,
+        "cooldowns": {
+          "stance": 1639
+        },
+        "recoveryUntil": 1129,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.853,
+            "shield": 0,
+            "at": [
+              -1.092,
+              0,
+              -0.609
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1099:7:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 852,
+      "description": "Singularity Sovereign held; bank 0.162 from absorbed damage; caster health 0.909, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 878,
+      "description": "Singularity Sovereign released; dummy:0 health + shield 1.000 → 0.000; hit mc:799:5:finish (1.836); bank 0.756 and held form consumed. Signature observations: mass=heavy; mass=light"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1158,
+      "description": "Singularity Sovereign held; bank 0.153 from absorbed damage; caster health 0.853, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1194,
+      "description": "Singularity Sovereign released; dummy:0 health + shield 0.120 → 0.000; hit mc:1099:7:finish (1.233); bank 0.153 and held form consumed. Signature observations: mass=heavy; mass=light"
+    }
+  }
+}

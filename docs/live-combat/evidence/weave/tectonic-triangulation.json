@@ -1,0 +1,293 @@
+{
+  "uid": "mechanics/weave/tectonic-triangulation",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/tectonic-triangulation"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 771,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1152,
+        "energy": 100,
+        "cooldowns": {
+          "weave": 1449
+        },
+        "recoveryUntil": 846,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.962,
+              0,
+              -3.111
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              5.962,
+              0,
+              -3.111
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -2.038,
+              0,
+              -3.111
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.962,
+              0,
+              -7.111
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:796:8",
+          "mc:819:9"
+        ],
+        "regions": [
+          "rg:mc:773:7:mc:796:8:1116:terrain-impact",
+          "rg:mc:773:7:mc:819:9:1116:terrain-impact",
+          "rg:mc:796:8:mc:819:9:1116:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/tectonic-triangulation"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1337,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1719,
+        "energy": 100,
+        "cooldowns": {
+          "weave": 2034
+        },
+        "recoveryUntil": 1431,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.033,
+              0,
+              -3.667
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              3.967,
+              0,
+              -3.667
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              -4.033,
+              0,
+              -3.667
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -0.033,
+              0,
+              -7.667
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1372:11",
+          "mc:1404:12"
+        ],
+        "regions": [
+          "rg:mc:1340:10:mc:1372:11:1692:terrain-impact",
+          "rg:mc:1340:10:mc:1404:12:1692:terrain-impact",
+          "rg:mc:1372:11:mc:1404:12:1692:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 810,
+      "description": "2 placed anchors form 1 live links; first link mc:773:7:mc:796:8"
+    },
+    "payoff": {
+      "tick": 844,
+      "description": "Closed triangle lifts the caster and walkable ground to 0.65 m at 1.962, 0, -3.111. Outside remains 0 m."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1386,
+      "description": "2 placed anchors form 1 live links; first link mc:1340:10:mc:1372:11"
+    },
+    "payoff": {
+      "tick": 1429,
+      "description": "Closed triangle lifts the caster and walkable ground to 0.65 m at -0.033, 0, -3.667. Outside remains 0 m."
+    }
+  }
+}

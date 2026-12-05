@@ -1,0 +1,267 @@
+{
+  "uid": "mechanics/stance/solar-ascendant",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/solar-ascendant"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1019,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1157,
+        "energy": 88.89999999999962,
+        "cooldowns": {
+          "stance": 1573
+        },
+        "recoveryUntil": 1063,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.1443426,
+            "shield": 0,
+            "at": [
+              4.928,
+              0,
+              3.295
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.96,
+            "shield": 0,
+            "at": [
+              0.617,
+              0,
+              -4.159
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 0.31,
+            "shield": 0,
+            "at": [
+              1.804,
+              0,
+              -1.079
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1033:5:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/solar-ascendant"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "select": "matrix-expansion/daybreak-exposure"
+        },
+        "Arm",
+        {
+          "arena": [
+            4.193733866812042,
+            -0.30429632655310845
+          ]
+        },
+        {
+          "keyDown": "ShiftLeft"
+        },
+        {
+          "keyDown": "KeyD"
+        },
+        {
+          "keyUp": "KeyD"
+        },
+        {
+          "keyUp": "ShiftLeft"
+        },
+        {
+          "select": "matrix-expansion/mass-weft"
+        },
+        "Arm",
+        {
+          "arena": [
+            2.4212129842221914,
+            -3.437692203358798
+          ]
+        },
+        {
+          "select": "mechanics/stance/solar-ascendant"
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1342,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1667,
+        "energy": 41.16666666666626,
+        "cooldowns": {
+          "stance": 1885
+        },
+        "recoveryUntil": 1375,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.766,
+            "shield": 0,
+            "at": [
+              3.385,
+              0,
+              3.08
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1345:7:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1071,
+      "description": "Solar Ascendant held; bank 0.450; caster health 1.000, sovereignty 86.33"
+    },
+    "payoff": {
+      "tick": 1121,
+      "description": "Solar Ascendant released; dummy:0 health + shield 0.960 → 0.000; hit mc:1033:5:finish (1.741); bank 0.691 and held form consumed. Signature observations: trail endpoint=3.61,0,-2.16 from 0,0,0 at tick 1049; trail endpoint=0.62,0,-4.16 from 4.93,0,3.29 at tick 1070; cross:ev:1070:38:hit:dummy:2=0.65 applied to dummy:2; HP 0.35; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; trail endpoint=1.8,0,-1.08 from 4.93,0,3.29 at tick 1082"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1404,
+      "description": "Solar Ascendant held; bank 0.066; caster health 0.766, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1665,
+      "description": "Solar Ascendant released; dummy:7 health + shield 1.000 → 0.000; hit mc:1345:7:finish (1.566); bank 0.516 and held form consumed. Signature observations: cast-start matrix-expansion/daybreak-exposure=1408 from 0,0,0 to  for 0; hit matrix-expansion/daybreak-exposure=1432 from 4.19,0,-0.3 to dummy:0 for 1.4495939428239686; trail endpoint=4.19,0,-0.3 from 0,0,0 at tick 1432; cast-start matrix-expansion/mass-weft=1452 from 2.58,0,2.26 to  for 0; hit matrix-expansion/mass-weft=1461 from 2.59,0,-0.54 to dummy:1,dummy:2 for 0.35; trail endpoint=2.42,0,-3.44 from 3.38,0,3.08 at tick 1461; cross:ev:1461:54:hit:dummy:2=0.65 applied to dummy:2; HP 0; shield absorbed 0, remaining 0; cross=hit dummy:2 0.65; hit matrix-expansion/mass-weft=1492 from 2.59,0,-0.54 to dummy:1 for 0.35; hit matrix-expansion/mass-weft=1522 from 2.59,0,-0.54 to dummy:1 for 0.35"
+    }
+  }
+}

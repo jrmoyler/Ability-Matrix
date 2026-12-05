@@ -1,0 +1,293 @@
+{
+  "uid": "mechanics/convergence/umbra-convergence",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/umbra-convergence"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1220,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1274,
+        "energy": 90.19999999999996,
+        "cooldowns": {
+          "convergence": 1441
+        },
+        "recoveryUntil": 1262,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 8.79,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1231:7:terrain-impact",
+          "rg:ev:1246:27",
+          "rg:mc:1231:7:response:0:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/umbra-convergence"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/unreliable-reality"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/umbra-convergence"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1459,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1542,
+        "energy": 73.99999999999993,
+        "cooldowns": {
+          "worldshape": 1886,
+          "convergence": 1716
+        },
+        "recoveryUntil": 1537,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 8.79,
+            "shield": 0,
+            "at": [
+              0.918,
+              0,
+              -3.133
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 8.79,
+            "shield": 0,
+            "at": [
+              0.399,
+              0,
+              -4.676
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 8.79,
+            "shield": 0,
+            "at": [
+              0.399,
+              0,
+              -4.676
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1506:9:terrain-impact",
+          "rg:ev:1521:36",
+          "rg:mc:1506:9:response:0:terrain-impact"
+        ],
+        "terrain": [
+          "mc:1466:8"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1238,
+      "description": "illusion ingredient rg:autocast:mechanics/convergence/umbra-convergence:3 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 1267,
+      "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster; consumed rg:autocast:mechanics/convergence/umbra-convergence:3"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1513,
+      "description": "illusion ingredient rg:mc:1466:8:terrain-impact from mechanics/worldshape/unreliable-reality in charge radius"
+    },
+    "payoff": {
+      "tick": 1542,
+      "description": "Phantom Theatre · concealed illusion emerged from the right wing and hit · owner caster; consumed rg:mc:1466:8:terrain-impact"
+    }
+  }
+}

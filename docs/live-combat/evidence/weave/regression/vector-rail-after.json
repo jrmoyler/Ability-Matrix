@@ -1,0 +1,34 @@
+{
+  "revision": "85cb705b939d99187123a2ea47a978f2ab9c8b66",
+  "setup": "Three real UCSM anchors and two stationary opposing riders. Each rider enters once. Advance 230 ticks without additional input.",
+  "launches": [
+    {
+      "tick": 25,
+      "target": "first",
+      "from": [
+        -1,
+        0,
+        0
+      ],
+      "to": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "tick": 62,
+      "target": "second",
+      "from": [
+        1,
+        0,
+        0
+      ],
+      "to": [
+        -3,
+        0,
+        0
+      ]
+    }
+  ]
+}

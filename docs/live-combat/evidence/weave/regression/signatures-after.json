@@ -1,0 +1,61 @@
+{
+  "frost": {
+    "firstCrossing": 0.65,
+    "laterSpeed": 0,
+    "statuses": [
+      "chilled",
+      "frozen",
+      "brittle"
+    ]
+  },
+  "arc": {
+    "pending": false,
+    "refusal": "Interrupted by Neural Thunder Grid"
+  },
+  "hydrostatic-labyrinth": {
+    "originalAim": [
+      4,
+      0,
+      2
+    ],
+    "casterHealth": 10,
+    "redirectedEndpoint": [
+      4.4721359549995805,
+      0,
+      0
+    ],
+    "floodDisplacement": {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        0.42,
+        0,
+        1
+      ]
+    }
+  },
+  "prismatic-cathedral": {
+    "originalAim": [
+      4,
+      0,
+      2
+    ],
+    "casterHealth": 10,
+    "redirectedEndpoint": [
+      2.6400000000000006,
+      0,
+      3.609764535257114
+    ]
+  },
+  "tectonic": {
+    "inside": 0.65,
+    "outside": 0
+  },
+  "wind": {
+    "onLane": 1.35,
+    "offLane": 1
+  }
+}

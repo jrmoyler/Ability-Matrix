@@ -1,0 +1,255 @@
+{
+  "uid": "mechanics/weave/infernal-circuit",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/infernal-circuit"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 202,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 280,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 856
+        },
+        "recoveryUntil": 283,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:210:1",
+          "mc:233:2",
+          "mc:256:3"
+        ],
+        "regions": [
+          "rg:mc:210:1:mc:233:2:270:terrain-impact",
+          "rg:mc:210:1:mc:256:3:270:terrain-impact",
+          "rg:mc:233:2:mc:256:3:270:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/infernal-circuit"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 465,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 570,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 1132
+        },
+        "recoveryUntil": 559,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:468:4",
+          "mc:500:5",
+          "mc:532:6"
+        ],
+        "regions": [
+          "rg:mc:468:4:mc:500:5:558:terrain-impact",
+          "rg:mc:468:4:mc:532:6:558:terrain-impact",
+          "rg:mc:500:5:mc:532:6:558:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 247,
+      "description": "2 placed anchors form 1 live links; first link mc:210:1:mc:233:2"
+    },
+    "payoff": {
+      "tick": 271,
+      "description": "mc:210:1:mc:256:3:270 hit dummy:1: vitality 1 → 0; exposure burning; 3 links remain."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 514,
+      "description": "2 placed anchors form 1 live links; first link mc:468:4:mc:500:5"
+    },
+    "payoff": {
+      "tick": 547,
+      "description": "mc:500:5:mc:532:6:546 hit dummy:1: vitality 1 → 0; exposure burning; 3 links remain."
+    }
+  }
+}

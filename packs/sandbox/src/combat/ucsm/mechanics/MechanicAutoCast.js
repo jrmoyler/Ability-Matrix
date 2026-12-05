@@ -1,3 +1,4 @@
+import { counterPracticeHit, submitCounterPracticeStrike } from './CounterWave.js';
 import { stageConvergencePractice } from './ConvergencePractice.js';
 import { hasRoyalAction } from './SovereignActions.js';
 import { stageCircuitPractice, advanceClockRider } from './WeaveFinal.js';
@@ -32,8 +33,6 @@ import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from './presets.js';
 
 const ATTACKER = 'practice-attacker';
 
-/** The kind of attack each counter answers (default: a pulse). */
-const COUNTER_THREAT = { 'vacuum-riposte': 'melee', 'stellar-return': 'projectile' };
 /** The element a stance's practice blows carry (default: fire). */
 const STANCE_BLOW = { 'antivenom-paradox': 'poison', 'the-elderwild-avatar': 'nature' };
 
@@ -80,12 +79,11 @@ export class MechanicAutoCast {
     if (!this.host.adapter.enabled) this.host.adapter.enabled = true;
     app.activeAim?.cancel?.();
 
-    // A held stance of another kind, or a half-built weave, would refuse or
-    // join this one: start every mechanic from clean.
-    this.host.clear();
+    // A new recipe supersedes its own staged drill. Encounter-owned regions,
+    // imprints, guards and links keep their ordinary lifetime.
+    this.cancel();
     const session = (this._session = Symbol(uid));
     const live = () => this._session === session;
-    this._refresh();
     this.host.selected = null;
     this.host.selectedUid = null;
     await this._frames(2);
@@ -109,6 +107,10 @@ export class MechanicAutoCast {
     }
   }
 
+  get inDuel() {
+    return this.app.duel?.mode === 'duel';
+  }
+
   /* ------------------------------------------------------------------ */
   /* recipes                                                             */
   /* ------------------------------------------------------------------ */
@@ -121,9 +123,15 @@ export class MechanicAutoCast {
       if (!live()) return { ok: false, reason: 'superseded' };
       const result = await this._command(family, uid, this.ahead(x, z));
       if (!result.ok) return result;
-      await this._seconds(p?.windup && i === 2 ? 0.05 : 0.32);
+      if (this.inDuel && i < points.length - 1) {
+        const actor = this.systems.actor('caster');
+        const ready = Math.max(actor.recoveryUntil, actor.cooldowns.weave);
+        while (live() && this.systems.m.tick < ready) await this._frames(1);
+      } else {
+        await this._seconds(p?.windup && i === 2 ? 0.05 : 0.32);
+      }
     }
-    if (p?.windup && live()) {
+    if (p?.windup && live() && !this.inDuel) {
       const anchors = [...this.systems.m.anchors.values()].filter((a) => a.uid === uid && a.ownerId === 'caster');
       if (stageCircuitPractice(this.app, anchors, p)) this._practice = true;
       if (p.behavior === 'delayed-coordinate') {
@@ -151,7 +159,7 @@ export class MechanicAutoCast {
       last = await this._command(family, uid, this.ahead(x, z));
       if (last.ok) {
         const p = MECHANIC_VARIANTS[uid];
-        if (p?.domain && live()) {
+        if (p?.domain && live() && !this.inDuel) {
           const r = [...this.systems.worldshape.regions.values()].find(r => r.uid === uid && r.ownerId === 'caster');
           if (r) {
             this.practiceScene = stageWorldPractice(this,r,p);
@@ -166,7 +174,10 @@ export class MechanicAutoCast {
   }
 
   async _convergence(family, uid, preset, live) {
-    const at = this.ahead(1, -3);
+    // The sacred arch also shields its caster. Put its ordinary rehearsal
+    // within the 2.8 m shelter when no other ally is present.
+    const at = preset.element === 'holy' ? this.ahead(0, -1.8) : this.ahead(1, -3);
+    if (this.inDuel) return this._command(family, uid, at);
     const ingredient = preset.ingredientExample ?? 'water';
     // The imprint a previous cast of the right element would have left there.
     this.systems.m.submit({
@@ -194,17 +205,17 @@ export class MechanicAutoCast {
     const c = this.app.character.position;
     const issued = this._issue(family, uid, [c.x, c.y, c.z]);
     if (!issued.ok) return issued;
+    if (this.inDuel) return this._settle(issued.id);
     const manager = this.app.combat.manager;
     // Strike as the guard opens, the moment it was made for.
     for (let i = 0; i < 60 && live() && !manager.counterWindows?.has('caster'); i++) await this._frames(1);
     if (!live()) return { ok: false, reason: 'superseded' };
-    const slug = fullUid.split('/').at(-1);
     if (!manager.counterWindows?.has('caster')) return { ok: false, reason: 'guard did not open' };
     const preset = this.presetOf(fullUid);
     const attacker = this._attacker({ maxDistance: preset.meleeReach ?? 9 });
-    const practiceHit = preset.practiceHit ?? { element: preset.antidote ? 'poison' : 'fire', damage: 0.4, tags: [COUNTER_THREAT[slug] ?? 'pulse'] };
+    const practiceHit = counterPracticeHit(preset);
     this.host.prepareCounterThreat(preset, manager.entities.get(attacker), manager.entities.get('caster'), issued.id);
-    this.systems.m.submit({
+    submitCounterPracticeStrike(this.systems.m,preset,{
       type: 'hit',
       ownerId: attacker,
       teamId: 'targets',
@@ -225,6 +236,13 @@ export class MechanicAutoCast {
 
   async _stance(family, uid, fullUid, live) {
     const c = this.app.character.position;
+    if (this.inDuel) {
+      const held = this.systems.stance.active.get('caster');
+      if (!held) return this._command(family, uid, [c.x, c.y, c.z]);
+      if (held.uid !== fullUid) return {ok:false, reason:'release the active stance first'};
+      const release = this.host.cast(family, null, [0,0,1], 'finish', held.uid);
+      return release?.ok ? this._settle(release.id) : release;
+    }
     const issued = this._issue(family, uid, [c.x, c.y, c.z]);
     if (!issued.ok) return issued;
     const s = this.systems;
@@ -236,20 +254,70 @@ export class MechanicAutoCast {
     // Bank the form: three blows it can absorb.
     const preset = s.preset(held);
     const interactive = hasRoyalAction(preset);
-    const maxDistance = interactive ? preset.finisherRadius - .4 : 9;
+    const maxDistance = preset.finisherRadius - .4;
     let attacker = this._attacker({ maxDistance });
     const slug = fullUid.split('/').at(-1);
     const m = s.m;
     const caster = m.entities.get('caster');
+    if (preset.passive === 'slipstream') {
+      // Face into the encounter even if the last cast pointed away. Prefer a
+      // target near the end of the dash so the release still has a recipient.
+      const nearLanding = [...m.entities.values()]
+        .filter(e => e.alive && e.teamId !== caster.teamId && e.id !== ATTACKER &&
+          !s.worldshape.blocked(caster.position, e.position))
+        .map(e => ({ e, distance: Math.hypot(e.position[0] - c.x, e.position[2] - c.z) }))
+        .filter(({ distance }) => distance <= preset.finisherRadius)
+        .sort((a, b) => b.distance - a.distance)[0]?.e ?? m.entities.get(attacker);
+      this.app.character.setFacing(Math.atan2(nearLanding.position[0] - c.x, nearLanding.position[2] - c.z));
+      this.app.locomotion?.requestDash();
+      for (let i=0;i<30 && live() && !(held.airStepUntil>m.tick);i++) await this._frames(1);
+      if (!live()) return {ok:false,reason:'superseded'};
+      attacker = this._attacker({maxDistance});
+    }
+    if (['ember','tide','cadence','venom','horizon','chain','slipstream'].includes(preset.passive)) {
+      // Free-practice combo: animate three standard strikes. The held stance
+      // consumes the ordinary cast and contact stream, just as it does when
+      // the player supplies standard abilities during a manual activation.
+      const foes = [...m.entities.values()].filter(e => e.alive && e.teamId !== caster.teamId &&
+        !s.worldshape.blocked(caster.position,e.position) && Math.hypot(e.position[0]-c.x,e.position[2]-c.z)<=preset.range);
+      for (let i=0;i<3 && live();i++) {
+        const target=foes[i%Math.max(1,foes.length)] ?? m.entities.get(attacker);
+        if (preset.passive === 'horizon' && i === 1 && held.sunTrail) {
+          // Cross the first blade trail while moving through normal locomotion.
+          const from=held.sunTrail.start, end=held.sunTrail.end;
+          const x=from[0]+end[0]-target.position[0], z=from[2]+end[2]-target.position[2];
+          this.app.character.setFacing(Math.atan2(x-c.x,z-c.z));
+          this.app.locomotion?.requestDash();
+          await this._seconds(.28);
+          if (!live()) return {ok:false,reason:'superseded'};
+        }
+        const strike={ownerId:'caster',teamId:caster.teamId,element:preset.element,
+          abilityUid:'sandbox/practice-combo',castId:held.id+':practice:'+i,position:[...caster.position]};
+        this.app._throwBody?.(Math.atan2(target.position[0]-c.x,target.position[2]-c.z),'cast'+(i+1));
+        m.submit({...strike,type:'cast-start'});
+        if (target.alive) m.submit({...strike,type:'hit',targetIds:[target.id],damage:0.04,tags:['practice-strike']});
+        await this._seconds(.38);
+      }
+      if (!live()) return {ok:false,reason:'superseded'};
+    }
     if (interactive) {
-      for (let i = 0; i < 3 && live(); i++) {
+      const strokes = preset.passive === 'phase' ? 4 : 3;
+      for (let i = 0; i < strokes && live(); i++) {
         if (!m.entities.get(attacker)?.alive) attacker = this._attacker({ maxDistance });
+        if (preset.passive === 'replay') {
+          // Alternate recorded sites when a second enemy is in reach. Repeated
+          // strikes on a single fragile body can leave nothing to replay onto.
+          const standing=[...m.entities.values()].filter(e=>e.alive && e.teamId!==caster.teamId &&
+            Math.hypot(e.position[0]-c.x,e.position[2]-c.z)<=Math.min(preset.range,8) &&
+            !s.worldshape.blocked(caster.position,e.position));
+          if (standing.length) attacker=standing[i%standing.length].id;
+        }
         const aim = [...m.entities.get(attacker).position];
         const dx = aim[0]-caster.position[0], dz = aim[2]-caster.position[2];
         const length = Math.hypot(dx,dz) || 1;
         // Ground clicks select short and long grammar. Include the target's
         // actual position for the timed replay and precise vitality hit.
-        if (i === 1 && preset.passive !== 'replay') {
+        if (i === 1 && !['phase','replay'].includes(preset.passive)) {
           const reach = preset.passive === 'ricochet' ? -2 : length > 3.35 ? 2.7 : 4.3;
           aim[0] = caster.position[0]+reach*dx/length;
           aim[2] = caster.position[2]+reach*dz/length;
@@ -260,34 +328,31 @@ export class MechanicAutoCast {
       if (!live()) return { ok:false,reason:'superseded' };
     }
     if (interactive) attacker = this._attacker({ maxDistance });
-    if (caster) caster.shields = Math.max(caster.shields ?? 0, 50);
     for (let i = 0; i < 3 && live(); i++) {
+      // Practice blows can demonstrate mitigation without lending armor to
+      // the next encounter or exhausting a low-health player's last vitality.
+      const safeBlow = Math.max(0, caster.health - 0.05) / (3 - i);
       m.submit({
         type: 'hit',
         ownerId: attacker,
         teamId: 'targets',
         targetIds: ['caster'],
-        damage: preset ? Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02) : 0.4,
+        damage: Math.min(safeBlow, preset.bankCap / preset.reduction / 3 + 0.02),
         abilityUid: 'sandbox/strike',
         element: STANCE_BLOW[slug] ?? 'fire',
-        tags: ['pulse'],
+        tags: [preset.passive === 'retaliate' ? 'projectile' : 'pulse'],
         sourcePosition: m.entities.get(attacker).position
       });
       await this._seconds(0.12);
     }
-    // Let the bank fill, then release the finisher.
-    for (let i = 0; i < 120 && live(); i++) {
-      const now = s.stance.active.get('caster');
-      if (!now || now.bank >= preset.bankCap - 0.001) break;
-      await this._frames(1);
-    }
+    // The three practice hits have settled; a low-health actor may bank less.
     if (!live()) return { ok: false, reason: 'superseded' };
     await this._seconds(0.35);
     if (!live()) return { ok: false, reason: 'superseded' };
     const current = s.stance.active.get('caster');
     let finished = { ok: false, reason: 'stance ended before release' };
     if (current?.uid === held.uid) {
-      this._refresh();
+      this._attacker({ maxDistance });
       const command = this.host.cast(family, null, [0, 0, 1], 'finish', current.uid);
       finished = command?.ok ? await this._settle(command.id, 'finisher refused') : command ?? finished;
     }
@@ -314,27 +379,26 @@ export class MechanicAutoCast {
   }
 
   /**
-   * Full energy, no cooldown, no recovery, and standing at full health: the
+   * The free sandbox refills energy and clears the selected family cooldown. The
    * sandbox casts on demand, and the practice blows that stage a counter or a
    * stance must never leave the caster too hurt (or dead) to cast the next one.
    */
-  _refresh() {
+  _refresh(family) {
+    if (this.inDuel) return;
     const s = this.systems;
     const body = s.m.entities.get('caster');
     if (body) {
       if (!body.alive) s.m.setAlive('caster', true);
-      body.pendingKill = false;
-      body.health = body.maxHealth;
     }
     const actor = s.actor('caster');
     actor.energy = s.b.energy;
-    actor.cooldowns = {};
+    delete actor.cooldowns[family];
     actor.recoveryUntil = 0;
   }
 
   /** Issue a command toward `position` (the body turns onto it). */
   _issue(family, uid, position) {
-    this._refresh();
+    this._refresh(family);
     const c = this.app.character.position;
     const dx = position[0] - c.x;
     const dz = position[2] - c.z;
@@ -378,7 +442,7 @@ export class MechanicAutoCast {
       if (!dummy?.root?.visible) continue;
       const id = adapter._dummyId?.(dummy);
       const actor = m.entities.get(id);
-      if (!actor?.alive || actor.health <= minimumHealth) continue;
+      if (!actor?.alive || actor.teamId === m.entities.get('caster')?.teamId || actor.health <= minimumHealth) continue;
       const d = Math.hypot(dummy.position.x - c.x, dummy.position.z - c.z);
       if (d < bestD && d <= maxDistance) {
         best = id;

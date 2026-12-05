@@ -1,0 +1,307 @@
+{
+  "id": "material-the-scorched-kingdom-1",
+  "world": "mechanics/worldshape/the-scorched-kingdom",
+  "standard": "codex/downburst",
+  "reaction": "Firestorm",
+  "setup": "One visible training target enters the field 0.3 m from the aim point",
+  "participant": "dummy:0",
+  "result": {
+    "reactionId": "rx:fire|wind:ev:243:3+mc:194:1:terrain-impact",
+    "sourceEventIds": [
+      "ev:243:3",
+      "mc:194:1:terrain-impact"
+    ],
+    "participantIds": [
+      "dummy:0",
+      "dummy:1"
+    ],
+    "kind": "Firestorm",
+    "tier": 2,
+    "elements": [
+      "fire",
+      "wind"
+    ],
+    "intensity": 1,
+    "depth": 1,
+    "position": [
+      1,
+      0,
+      -3
+    ],
+    "radius": 4,
+    "statusDeltas": [
+      {
+        "entityId": "dummy:0",
+        "added": "burning"
+      },
+      {
+        "entityId": "dummy:1",
+        "added": "burning"
+      }
+    ],
+    "worldDeltas": [
+      {
+        "add": "firestorm",
+        "element": "fire",
+        "shape": {
+          "kind": "disc",
+          "x": 1,
+          "z": -3,
+          "r": 5.2
+        },
+        "ticks": 75
+      }
+    ],
+    "emittedEvents": [
+      {
+        "type": "terrain-impact",
+        "tick": 244,
+        "ownerId": "caster",
+        "teamId": "player",
+        "abilityUid": "reaction/fire|wind",
+        "element": "fire",
+        "mechanic": "convergence",
+        "position": [
+          1,
+          0,
+          -3
+        ],
+        "shape": {
+          "kind": "disc",
+          "x": 1,
+          "z": -3,
+          "r": 5.2
+        },
+        "tags": [
+          "firestorm"
+        ],
+        "intensity": 1,
+        "durationTicks": 75,
+        "parentReactionId": "rx:fire|wind:ev:243:3+mc:194:1:terrain-impact",
+        "depth": 1
+      }
+    ],
+    "presentationCues": [
+      {
+        "kind": "reaction",
+        "name": "Firestorm",
+        "tier": 2,
+        "rule": "heat + air",
+        "elements": [
+          "fire",
+          "wind"
+        ],
+        "position": [
+          1,
+          0,
+          -3
+        ],
+        "radius": 4,
+        "intensity": 1,
+        "depth": 1,
+        "reactionId": "rx:fire|wind:ev:243:3+mc:194:1:terrain-impact"
+      }
+    ]
+  },
+  "log": [
+    {
+      "phase": "terrain",
+      "file": "material-the-scorched-kingdom-1-terrain.jpg",
+      "tick": 236,
+      "energy": 85.9333333333333,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "id": "mc:194:1",
+          "expires": 485,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 3.2768334561582657,
+              "z": -2.24103398434554,
+              "r": 0.7
+            },
+            {
+              "kind": "disc",
+              "x": -1.2768334561582657,
+              "z": -3.75896601565446,
+              "r": 0.7
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:194:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "element": "fire",
+          "expires": 485
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "id": "mc:194:1",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:194:1:cast-start",
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:194:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "type": "terrain-impact",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [],
+      "visibleStatus": "Sovereignty 85 · Health 100%"
+    },
+    {
+      "phase": "reaction",
+      "file": "material-the-scorched-kingdom-1-reaction.jpg",
+      "tick": 245,
+      "energy": 88.33333333333329,
+      "anchors": [],
+      "links": [],
+      "fields": [
+        {
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "id": "mc:194:1",
+          "expires": 485,
+          "ridges": [
+            {
+              "kind": "disc",
+              "x": 3.2768334561582657,
+              "z": -2.24103398434554,
+              "r": 0.7
+            },
+            {
+              "kind": "disc",
+              "x": -1.2768334561582657,
+              "z": -3.75896601565446,
+              "r": 0.7
+            }
+          ]
+        }
+      ],
+      "imprints": [
+        {
+          "id": "rg:mc:194:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "element": "fire",
+          "expires": 485
+        },
+        {
+          "id": "rg:ev:243:3",
+          "uid": "codex/downburst",
+          "element": "wind",
+          "expires": 333
+        },
+        {
+          "id": "rg:ev:244:4",
+          "uid": "reaction/fire|wind",
+          "element": "fire",
+          "expires": 319
+        }
+      ],
+      "results": [
+        {
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "id": "mc:194:1",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "events": [
+        {
+          "id": "mc:194:1:cast-start",
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "mc:194:1:terrain-impact",
+          "uid": "mechanics/worldshape/the-scorched-kingdom",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "ev:239:2",
+          "uid": "codex/downburst",
+          "type": "cast-start",
+          "consumed": []
+        },
+        {
+          "id": "ev:243:3",
+          "uid": "codex/downburst",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "ev:244:4",
+          "uid": "reaction/fire|wind",
+          "type": "terrain-impact",
+          "consumed": []
+        },
+        {
+          "id": "ev:244:5",
+          "uid": "reaction/fire|wind",
+          "type": "hit",
+          "consumed": []
+        },
+        {
+          "id": "ev:244:6",
+          "uid": "reaction/fire|wind",
+          "type": "hit",
+          "consumed": []
+        }
+      ],
+      "reactionLog": [
+        {
+          "kind": "Firestorm",
+          "sources": [
+            "ev:243:3",
+            "mc:194:1:terrain-impact"
+          ],
+          "participants": [
+            "dummy:0",
+            "dummy:1"
+          ],
+          "terrain": [
+            {
+              "add": "firestorm",
+              "element": "fire",
+              "shape": {
+                "kind": "disc",
+                "x": 1,
+                "z": -3,
+                "r": 5.2
+              },
+              "ticks": 75
+            }
+          ],
+          "status": [
+            {
+              "entityId": "dummy:0",
+              "added": "burning"
+            },
+            {
+              "entityId": "dummy:1",
+              "added": "burning"
+            }
+          ]
+        }
+      ],
+      "visibleStatus": "Sovereignty 88 · Health 100%"
+    }
+  ]
+}

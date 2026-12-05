@@ -1,0 +1,293 @@
+{
+  "uid": "mechanics/weave/neural-thunder-grid",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/neural-thunder-grid"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 1332,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1404,
+        "energy": 96.13333333333331,
+        "cooldowns": {
+          "weave": 2010
+        },
+        "recoveryUntil": 1407,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              1.597,
+              0,
+              -2.421
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.6,
+            "shield": 0,
+            "at": [
+              1.597,
+              0,
+              -3.671
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1334:13",
+          "mc:1357:14",
+          "mc:1380:15"
+        ],
+        "regions": [
+          "rg:mc:1334:13:mc:1357:14:1380:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/neural-thunder-grid"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "before": {
+        "tick": 1589,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1694,
+        "energy": 96.93333333333324,
+        "cooldowns": {
+          "weave": 2286
+        },
+        "recoveryUntil": 1683,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.35,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.9
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.6,
+            "shield": 0,
+            "at": [
+              -0.05,
+              0,
+              -4.15
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 0.6,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [
+          "mc:1592:17",
+          "mc:1624:18",
+          "mc:1656:19"
+        ],
+        "regions": [
+          "rg:mc:1592:17:mc:1624:18:1680:terrain-impact",
+          "rg:mc:1592:17:mc:1656:19:1680:terrain-impact",
+          "rg:mc:1624:18:mc:1656:19:1680:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 1371,
+      "description": "2 placed anchors form 1 live links; first link mc:1334:13:mc:1357:14"
+    },
+    "payoff": {
+      "tick": 1395,
+      "description": "mc:1334:13:mc:1357:14:1394:chain hit dummy:1: vitality 1 → 0.6 with interrupted windup mc:1394:16; exposure charged; 3 links remain."
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1638,
+      "description": "2 placed anchors form 1 live links; first link mc:1592:17:mc:1624:18"
+    },
+    "payoff": {
+      "tick": 1671,
+      "description": "mc:1592:17:mc:1624:18:1670:chain hit dummy:1: vitality 1 → 0.6 with interrupted windup mc:1670:20; exposure charged; 3 links remain."
+    }
+  }
+}

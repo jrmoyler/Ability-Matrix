@@ -1,3 +1,4 @@
+import { ExpansionCombatAdapter } from '../packs/sandbox/src/combat/ucsm/ExpansionCombatAdapter.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Scene } from 'three';
@@ -334,4 +335,89 @@ test('finisher feedback uses the authoritative bank fraction of the equipped for
     assert.equal(cue.bankFraction, stored / form.bankCap);
     assert.equal(cue.visualRadius, form.finisherRadius);
   }
+});
+
+test('Ember footprint damages a new entrant once and remains consumable before contact', () => {
+  const {m,s}=setup(STANCE_VARIANTS[0]);
+  m.setPosition('enemy2',6,0,0);
+  cast(m,3);ticks(m,4);
+  const field=[...m.regions.values()].find(r=>r.tag==='ember-footprint');
+  assert.ok(field?.emberOccupants.has('enemy'));
+  assert.equal(m.entities.get('enemy2').health,10);
+  m.setPosition('enemy2',1,0,1);ticks(m,4);
+  assert.equal(m.entities.get('enemy2').health,9.3);
+  assert.equal(m.entities.get('enemy').health,9.3);
+  assert.equal(m.regions.has(field.id),false);
+  cast(m,3);ticks(m,4);
+  const other=[...m.regions.values()].find(r=>r.tag==='ember-footprint');
+  m.regions.delete(other.id);
+  m.setPosition('enemy2',6,0,0);ticks(m,2);m.setPosition('enemy2',1,0,1);ticks(m,4);
+  assert.equal(m.recentEvents.filter(e=>e.tags.includes('ember-detonation')).length,1);
+});
+
+test('Pale Monarch captures the incoming projectile and releases one shard at its live source', () => {
+  const {m,s}=setup(STANCE_VARIANTS[1]);
+  hit(m,{tags:['projectile']});ticks(m,3);
+  assert.equal(m.entities.get('enemy').health,10);
+  assert.equal(s.stance.active.get('caster').crystalAmmo.length,1);
+  assert.ok(s.stance.finish('caster'));ticks(m,3);
+  assert.equal(m.recentEvents.filter(e=>e.tags.includes('crystalline-ammunition')).length,1);
+  assert.ok(m.entities.get('enemy').health < m.entities.get('enemy2').health);
+  const dead=setup(STANCE_VARIANTS[1]);hit(dead.m,{tags:['projectile']});ticks(dead.m,3);
+  dead.m.setAlive('enemy',false);dead.s.stance.finish('caster');ticks(dead.m,3);
+  assert.ok(!dead.m.recentEvents.some(e=>e.tags.includes('crystalline-ammunition')));
+});
+
+test('a Titan tremor raises walkable ground and removing the imprint restores it', () => {
+  const {m,s}=setup(STANCE_VARIANTS[4]);
+  hit(m);ticks(m,3);
+  const field=[...m.regions.values()].find(r=>r.tag==='titan-uplift');
+  assert.ok(field);
+  assert.ok(s.worldshape.heightAt([0,0,0])>s.worldshape.heightAt([1,0,0]));
+  assert.equal(s.worldshape.heightAt([4,0,0]),0);
+  m.regions.delete(field.id);
+  assert.equal(s.worldshape.heightAt([0,0,0]),0);
+});
+
+test('Seraphic guard recognizes a visible target reassigned to the caster team', () => {
+  const preset = STANCE_VARIANTS.find(p => p.passive === 'intercession');
+  const {m} = setup(preset);
+  const recruit = m.entities.get('enemy2');
+  recruit.health = recruit.maxHealth * .25;
+  m.upsertEntity({id:recruit.id, teamId:'player', position:[1,0,1]});
+  m.upsertEntity({id:recruit.id, position:[1.2,0,1]});
+  assert.equal(recruit.teamId, 'player');
+  hit(m);
+  ticks(m, 2);
+  assert.ok(Math.abs(recruit.shields - .8 * preset.reduction * .75) < 1e-8);
+  assert.equal(m.entities.get('ally').shields, 0);
+  m.upsertEntity({id:recruit.id, teamId:'enemy', position:recruit.position});
+  hit(m);
+  ticks(m, 2);
+  assert.ok(Math.abs(recruit.shields - .8 * preset.reduction * .75) < 1e-8);
+  assert.ok(m.entities.get('ally').shields > 0);
+});
+
+test('Maestro counts distinct expansion casts once even when their pulses overlap', () => {
+  const { m, s } = setup(STANCE_VARIANTS.find(p => p.passive === 'cadence'));
+  const adapter = new ExpansionCombatAdapter(m);
+  const active = s.stance.active.get('caster');
+  const open = () => adapter.bind('matrix-expansion/mass-weft');
+  const pulse = scope => {
+    const event = scope.emit({type:'hit', element:'gravity', targetIds:['enemy'], damage:0.01});
+    assert.equal(event.ok, true);
+    ticks(m, 15);
+  };
+  const first = open(), second = open(), third = open();
+  pulse(first);
+  pulse(second);
+  pulse(first);
+  assert.equal(active.beats, 2);
+  pulse(third);
+  assert.equal(active.beats, 0);
+  assert.equal(active.bank, 0.85);
+  for (const oldCast of [first, second, third]) pulse(oldCast);
+  assert.equal(active.bank, 0.85);
+  assert.equal(active.beats, 0);
+  adapter.dispose();
 });

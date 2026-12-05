@@ -1,0 +1,289 @@
+{
+  "uid": "mechanics/convergence/sacred-concordance",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/sacred-concordance"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 194,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 236,
+        "energy": 88.59999999999997,
+        "cooldowns": {
+          "convergence": 409
+        },
+        "recoveryUntil": 235,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0.75,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.62,
+            "shield": 0,
+            "at": [
+              0.973,
+              0,
+              -1.564
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.62,
+            "shield": 0,
+            "at": [
+              2.428,
+              0,
+              -3.549
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 9.62,
+            "shield": 0,
+            "at": [
+              1.155,
+              0,
+              -3.814
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:199:1:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/sacred-concordance"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/blight-territory"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4.5,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/sacred-concordance"
+        },
+        "Arm",
+        {
+          "arena": [
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "before": {
+        "tick": 421,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 504,
+        "energy": 73.99999999999993,
+        "cooldowns": {
+          "worldshape": 848,
+          "convergence": 678
+        },
+        "recoveryUntil": 504,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0.75,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 9.62,
+            "shield": 0,
+            "at": [
+              -0.08,
+              0,
+              -1.84
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 9.62,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              -4.3
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 9.62,
+            "shield": 0,
+            "at": [
+              -1.2,
+              0,
+              -3.8
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:468:3:terrain-impact"
+        ],
+        "terrain": [
+          "mc:428:2"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 209,
+      "description": "poison ingredient rg:autocast:mechanics/convergence/sacred-concordance:1 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 231,
+      "description": "Purge consumed rg:autocast:mechanics/convergence/sacred-concordance:1; caster shield 0 → 0.75"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 478,
+      "description": "poison ingredient rg:mc:428:2:terrain-impact from mechanics/worldshape/blight-territory in charge radius"
+    },
+    "payoff": {
+      "tick": 500,
+      "description": "Purge consumed rg:mc:428:2:terrain-impact; caster shield 0 → 0.75"
+    }
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "uid": "mechanics/worldshape/the-scorched-kingdom",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-scorched-kingdom"
+        },
+        "Cast",
+        {
+          "arena": [
+            0,
+            -2
+          ]
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "d"
+        },
+        {
+          "keyUp": "d"
+        },
+        {
+          "keyDown": "d"
+        },
+        {
+          "keyUp": "d"
+        },
+        {
+          "keyDown": "d"
+        },
+        {
+          "keyUp": "d"
+        }
+      ],
+      "before": {
+        "tick": 195,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 261,
+        "energy": 90.73333333333328,
+        "cooldowns": {
+          "worldshape": 621
+        },
+        "recoveryUntil": 237,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              2.22,
+              0,
+              -1.58
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.78,
+            "shield": 0,
+            "at": [
+              2.671,
+              0,
+              -2.24
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              -7.5
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.5,
+              0,
+              -9.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:201:1:terrain-impact"
+        ],
+        "terrain": [
+          "mc:201:1"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-scorched-kingdom"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -2
+          ]
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "w"
+        },
+        {
+          "keyUp": "w"
+        },
+        {
+          "keyDown": "a"
+        },
+        {
+          "keyUp": "a"
+        },
+        {
+          "keyDown": "a"
+        },
+        {
+          "keyUp": "a"
+        }
+      ],
+      "before": {
+        "tick": 446,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 508,
+        "energy": 90.46666666666661,
+        "cooldowns": {
+          "worldshape": 869
+        },
+        "recoveryUntil": 485,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              1.085,
+              0,
+              -2.571
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 0.78,
+            "shield": 0,
+            "at": [
+              0.94,
+              0,
+              -3.357
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              -7.5
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.5,
+              0,
+              -9.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:449:2:terrain-impact"
+        ],
+        "terrain": [
+          "mc:449:2"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 214,
+      "description": "The Scorched Kingdom legal build site at 2.519, 0, -1.911; 78.2 energy remaining"
+    },
+    "payoff": {
+      "tick": 253,
+      "description": "WASD travelled 2.897 m through the thermal inflow; the player moved 0.302 m toward the fissure beyond requested motion; dummy:0 vitality 1 → 0.78"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 462,
+      "description": "The Scorched Kingdom legal build site at 1, 0, -3; 78.2 energy remaining"
+    },
+    "payoff": {
+      "tick": 501,
+      "description": "WASD travelled 2.758 m through the thermal inflow; the player moved 0.243 m toward the fissure beyond requested motion; dummy:0 vitality 1 → 0.78"
+    }
+  }
+}

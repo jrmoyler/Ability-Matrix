@@ -1,0 +1,244 @@
+{
+  "uid": "mechanics/stance/eternal-second",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/eternal-second"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 847,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 973,
+        "energy": 89.59999999999967,
+        "cooldowns": {
+          "stance": 1401
+        },
+        "recoveryUntil": 891,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.2187998,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 0.21999999999999997,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:861:5:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/eternal-second"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        },
+        {
+          "arena": [
+            1.1,
+            -4.8
+          ]
+        },
+        "Arm"
+      ],
+      "before": {
+        "tick": 1158,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1258,
+        "energy": 78.66666666666629,
+        "cooldowns": {
+          "stance": 1701
+        },
+        "recoveryUntil": 1191,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 0.802,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:1161:7:finish:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 914,
+      "description": "Eternal Second held; bank 0.108 from absorbed damage; caster health 0.791, sovereignty 83.83"
+    },
+    "payoff": {
+      "tick": 940,
+      "description": "Eternal Second released; dummy:0 health + shield 0.600 → 0.000; hit mc:861:5:finish (1.342); bank 0.402 and held form consumed. Signature observations: recorded impacts=1; stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=2; stroke:2:hit:dummy:1=0.4 applied to dummy:1; HP 0.6; shield absorbed 0, remaining 0; stroke:3:hit:dummy:2=0.4 applied to dummy:2; HP 0.6; shield absorbed 0, remaining 0; replayed dummy:1 for 0.38, dummy:2 for 0.38"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 1220,
+      "description": "Eternal Second held; bank 0.102 from absorbed damage; caster health 0.802, sovereignty 82.83"
+    },
+    "payoff": {
+      "tick": 1256,
+      "description": "Eternal Second released; dummy:0 health + shield 0.600 → 0.000; hit mc:1161:7:finish (1.042); bank 0.102 and held form consumed. Signature observations: stroke:1:hit:dummy:0=0.4 applied to dummy:0; HP 0.6; shield absorbed 0, remaining 0; recorded impacts=1; replayed dummy:0 for 0.38"
+    }
+  }
+}

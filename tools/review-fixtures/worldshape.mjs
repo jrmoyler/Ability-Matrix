@@ -85,7 +85,7 @@ export function observe({ s, m, p, items, state }) {
   );
   if (!pulse) return result;
   const { domainTargets: ids, domainFocus: points } = pulse.data;
-  const foe = ids.map((id) => m.entities.get(id)).find((e) => e?.id.startsWith('dummy:'));
+  const foe = ids.map((id) => m.entities.get(id)).find((e) => e?.teamId === 'targets');
   const hit = m.recentEvents.find(
     (e) =>
       e.abilityUid === p.uid && e.type === 'hit' && e.targetIds.includes(foe?.id) && e.tick >= pulse.data.tick - 1
@@ -93,7 +93,13 @@ export function observe({ s, m, p, items, state }) {
   const owner = m.entities.get('caster');
   const distance = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
   if (p.element === 'shadow') {
-    if (points.length === 2 && distance(...points) > 3 && distance(owner.position, points[1]) < 0.8)
+    const gates = [-1, 1].map(sign => [
+      region.position[0] + sign * 1.8 * region.direction[2], 0,
+      region.position[2] - sign * 1.8 * region.direction[0]
+    ]);
+    const crossed = points.length === 2 && gates.some((gate, index) =>
+      distance(points[0], gate) < 0.95 && distance(points[1], gates[1 - index]) < 0.05);
+    if (crossed && distance(owner.position, points[1]) < 0.8)
       state.domainProof = 'caster traversed linked dusk pools · ' + distance(...points).toFixed(1) + ' m';
   } else if (hit && foe) {
     if (p.element === 'force' && !ids.includes('caster')) return result;

@@ -167,6 +167,19 @@ test('spell impacts entering a leyline travel to its other arm exactly once per 
   assert.equal(safe.health, 8);
 });
 
+test('interleaved standard casts conduct once each across launch and delayed impact', () => {
+  const { m, p, actor } = field('arcane');
+  actor('foe', 0, 1);
+  for (const [type, castId] of [['cast-start', 'first'], ['cast-start', 'second'], ['terrain-impact', 'first']]) {
+    m.submit({ type, castId, ownerId: 'caster', teamId: 'players', abilityUid: 'practice/charge',
+      element: 'crystal', position: [0, 0, 1], shape: { kind: 'disc', x: 0, z: 1, r: 1 } });
+    m.advance();
+    m.advance();
+  }
+  const hits = m.recentEvents.filter(e => e.abilityUid === p.uid && e.tags.includes('conducted-spell'));
+  assert.equal(hits.length, 2, 'delayed impact must not conduct the first cast twice');
+});
+
 test('phantom gates can be crossed and deception alternates opposite halves', () => {
   const { s, p, actor, pulse } = field('illusion');
   const a = actor('left', -2.4, 0),
@@ -238,4 +251,22 @@ test('force bridge joins two ramps between three retaining walls, with independe
   assert.equal(ally.shields, 0.15);
   assert.ok(foe.health < 8);
   assert.equal(rear.health, 8);
+});
+
+test('one-click terrain preserves existing shield and spends it on real incoming hits', async () => {
+  const { stageWorldPractice } = await import('../packs/sandbox/src/combat/ucsm/mechanics/WorldDomainPractice.js');
+  const { s, m, r, p, actor } = field('force');
+  const owner = m.entities.get('caster');
+  const enemy = actor('foe', 0, 1);
+  owner.shields = 1;
+  const app = { combat: { _byId: new Map([[enemy.id, { place() {} }]]) },
+    character: { position: { fromArray() {} } } };
+  const staged = stageWorldPractice({app,systems:s,_attacker:()=>enemy.id},r,p);
+  assert.equal(owner.shields,1,'terrain setup must respect shields from other families');
+  m.submit({type:'hit',ownerId:enemy.id,teamId:'targets',targetIds:['caster'],
+    element:'fire',damage:0.3,abilityUid:'practice/attack'});
+  m.advance();
+  staged?.dispose();
+  assert.equal(owner.health,owner.maxHealth);
+  assert.equal(owner.shields,0.7,'cleanup must not restore shields spent on impact');
 });

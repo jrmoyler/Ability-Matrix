@@ -1,0 +1,233 @@
+{
+  "uid": "mechanics/convergence/stellar-synthesis",
+  "routes": {
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/stellar-synthesis"
+        },
+        "Cast"
+      ],
+      "before": {
+        "tick": 665,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 749,
+        "energy": 96.59999999999994,
+        "cooldowns": {
+          "convergence": 892
+        },
+        "recoveryUntil": 714,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:682:4:terrain-impact",
+          "rg:mc:682:4:response:2:terrain-impact",
+          "rg:mc:682:4:response:3:terrain-impact"
+        ],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/stellar-synthesis"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/epoch-overlap"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "select": "mechanics/convergence/stellar-synthesis"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "before": {
+        "tick": 934,
+        "energy": 100,
+        "cooldowns": {},
+        "recoveryUntil": 0,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dummy:0",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              0.55,
+              0,
+              -2.5
+            ]
+          },
+          {
+            "id": "dummy:1",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              3.6,
+              0,
+              -5.4
+            ]
+          },
+          {
+            "id": "dummy:2",
+            "health": 10,
+            "shield": 0,
+            "at": [
+              -3.7,
+              0,
+              -4.2
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [],
+        "terrain": [],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      },
+      "after": {
+        "tick": 1047,
+        "energy": 81.9999999999999,
+        "cooldowns": {
+          "worldshape": 1361,
+          "convergence": 1191
+        },
+        "recoveryUntil": 1013,
+        "bodies": [
+          {
+            "id": "caster",
+            "health": 1,
+            "shield": 0,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "anchors": [],
+        "regions": [
+          "rg:mc:981:6:terrain-impact",
+          "rg:mc:981:6:response:2:terrain-impact",
+          "rg:mc:981:6:response:3:terrain-impact"
+        ],
+        "terrain": [
+          "mc:941:5"
+        ],
+        "forms": [],
+        "counterWindows": [],
+        "pending": 0
+      }
+    }
+  },
+  "cast": {
+    "trigger": {
+      "tick": 690,
+      "description": "time ingredient rg:autocast:mechanics/convergence/stellar-synthesis:2 from sandbox/imprint in charge radius"
+    },
+    "payoff": {
+      "tick": 746,
+      "description": "Starfall Delay consumed rg:autocast:mechanics/convergence/stellar-synthesis:2; dummy:0, dummy:1 hit; time traveled through 4 registered shapes: 2.51,0,-1.93 → 2.24,0,-4.57 → 4.96,0,-3.82 → 4.99,0,-1"
+    }
+  },
+  "arm": {
+    "trigger": {
+      "tick": 989,
+      "description": "time ingredient rg:mc:941:5:terrain-impact from mechanics/worldshape/epoch-overlap in charge radius"
+    },
+    "payoff": {
+      "tick": 1045,
+      "description": "Starfall Delay consumed rg:mc:941:5:terrain-impact; dummy:0, dummy:1 hit; time traveled through 4 registered shapes: 1,0,-3 → -0.69,0,-5.04 → 1.98,0,-5.94 → 3.58,0,-3.62"
+    }
+  }
+}

@@ -404,6 +404,14 @@ export function buildWeaveCue(v, g, data, kind) {
     return energise(v, mesh, style, kind);
   };
 
+  if (data.projectilePath) {
+    const [from, contact, end] = data.projectilePath.map(local);
+    from[1] = contact[1] = end[1] = .85;
+    beam(from, contact, .24);
+    beam(contact, end, .36);
+    shockwave(v, g, style, kind, .65);
+    return true;
+  }
   if (kind === 'anchor-expire') {
     // Expiry unravels inward: two rings and a contracting front.
     v.ring(g, material, 0.7, 0.1);

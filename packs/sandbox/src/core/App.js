@@ -622,6 +622,7 @@ export class App {
 
   clearEffects() {
     this.combat?.mechanics.clear();
+    this.combat?.manager.clearTerrainEffects();
     this.aim.cancel();
     this.abilities.clear();
     for (const runtime of this.runtimes.values()) runtime.clear();
@@ -819,6 +820,7 @@ export class App {
     const moveFrom = this.character.position.toArray();
     this.locomotion.update(dt, {
       speedMultiplier: this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') : 1,
+      traction: this.combat?.enabled ? this.combat.mechanics.systems.worldshape.tractionAt(moveFrom) : 1,
       aiming: aim.isArmed,
       locked: this._summonOut(),
       abilities: this.abilities.active
@@ -870,7 +872,8 @@ export class App {
     this.dummies.forward.y = 0;
     if (this.dummies.forward.lengthSq() < 1e-6) this.dummies.forward.set(0, 0, -1);
     this.dummies.forward.normalize();
-    this.dummies.update(dt, this.character.position);
+    const terrain = this.combat?.enabled ? this.combat.mechanics.systems.worldshape : null;
+    this.dummies.update(dt, this.character.position, terrain?.regions.size ? terrain : null);
     this.dummies.applyHits(this.abilities.active);
     for (const runtime of this.runtimes.values()) runtime.afterBodies(dt, this.elapsed);
     // The CPU's hits on the dummies, then the referee's on the player.

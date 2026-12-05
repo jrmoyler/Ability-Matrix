@@ -20,11 +20,11 @@ test('all weave variants are selectable and unique', () => {
  assert.equal(WEAVE_VARIANTS.length,21);
  for (const p of WEAVE_VARIANTS) assert.ok(IMPLEMENTED_MECHANICS.some(x => x.uid === p.uid && x.selectable));
 });
-test('weave hints describe each variant and the player-only draft effect', () => {
+test('weave hints preserve their published catalog wording', () => {
  assert.match(weaveHint(get('chain').uid), /chains/);
  assert.match(weaveHint(get('flood').uid), /triangle/);
  assert.match(weaveHint(get('draft').uid), /your speed/);
- assert.doesNotMatch(weaveHint(get('draft').uid), /allies|teammates/);
+ assert.equal(weaveHint(get('draft').uid), 'Place wind anchors; moving along a link increases your speed.');
  assert.match(weaveHint('mechanics/weave/cryostasis-mesh'), /chill/);
  assert.match(weaveHint(), /fire/);
 });
@@ -152,4 +152,119 @@ test('distinct anchor arrangements use finite real geometry and release resource
  const {s} = setup('chain'); const v = new MechanicPresentation(new Scene(),s); const signatures=[];
  for (const p of WEAVE_VARIANTS) { const g=v.build('anchor',{uid:p.uid}); const records=[]; g.traverse(n => {if(n.isMesh) records.push([n.geometry.type,n.position.toArray(),n.scale.toArray()]);}); assert.ok(records.length >= 9,p.name); signatures.push(JSON.stringify(records)); }
  assert.equal(new Set(signatures).size,WEAVE_VARIANTS.length); v.dispose();
+});
+
+test('a repeated mesh contact freezes the chilled body only until its exposure expires', () => {
+ const {m,s} = setup('chain');
+ const uid = 'mechanics/weave/cryostasis-mesh';
+ // Place through the same activation path using the frost preset.
+ for (const [id,x] of [['a',1],['b',9]]) assert.equal(s.weave.activate({id,uid,family:'weave',ownerId:'caster',position:[x,0,0]}),null);
+ m.advance();
+ assert.equal(s.speed('enemy'),.65);
+ const enemy = m.entities.get('enemy');
+ for(let i=0;i<s.t(1);i++)m.advance();
+ assert.equal(s.speed('enemy'),0);
+ const frost = enemy.statuses.find(status=>status.tag==='frozen');
+ assert.equal(enemy.statuses.find(status=>status.tag==='brittle').expiresTick,frost.expiresTick);
+ m.setPosition('enemy',5,0,7);
+ while(m.tick<=frost.expiresTick)m.advance();
+ assert.equal(s.speed('enemy'),1);
+});
+
+test('a conducted arc interrupts a charging target without removing other actors or charging twice', () => {
+ const {m,s,place} = setup('chain');
+ const command=s.command({family:'worldshape',ownerId:'other',position:[6,0,4]});
+ m.advance();
+ assert.ok(s.pending.some(c=>c.id===command.id));
+ place('a',[1,0,0]); place('b',[9,0,0]);
+ m.advance();
+ assert.equal(s.pending.some(c=>c.id===command.id),false);
+ assert.equal(s.results.find(c=>c.id===command.id)?.reason,'Interrupted by Neural Thunder Grid');
+ assert.equal(s.weave.anchors.size,2);
+});
+
+test('tectonic ground follows its actual triangle and lowers as the first anchor expires', () => {
+ const {m,s,place,p} = setup('quake');
+ place('a',[0,0,0]); place('b',[6,0,0]); m.advance();
+ assert.equal(s.worldshape.heightAt([2,0,2]),0);
+ place('c',[0,0,6]);
+ for(let i=0;i<=s.t(p.anticipation);i++)m.advance();
+ const apex=s.worldshape.heightAt([2,0,2]);
+ assert.ok(apex>.6);
+ assert.equal(s.worldshape.heightAt([4,0,4]),0);
+ assert.equal(s.worldshape.move([2,0,1],[2,0,2])[1],apex);
+ const firstExpiry=s.weave.anchors.get('a').expiresTick;
+ while(m.tick<firstExpiry-2)m.advance();
+ assert.ok(s.worldshape.heightAt([2,0,2])<apex);
+ while(m.tick<=firstExpiry)m.advance();
+ assert.equal(s.worldshape.heightAt([2,0,2]),0);
+});
+
+for (const behavior of ['shatter','flood']) test(behavior+' redirects an incoming projectile onto a different live body', async () => {
+ const {crossedWeave}=await import('../packs/sandbox/src/combat/ucsm/mechanics/WeaveTransit.js');
+ const {m,s,place}=setup(behavior);
+ place('a',[-2,0,0]);place('b',[2,0,0]);m.advance();
+ const from=[-2,0,-1], intended=[4,0,2];
+ m.setPosition('enemy',...from);m.setPosition('caster',...intended);
+ const path=crossedWeave(s.weave.links,from,intended);
+ assert.ok(path && Math.hypot(path.endpoint[0]-intended[0],path.endpoint[2]-intended[2])>1);
+ m.setPosition('ally',...path.endpoint);
+ m.submit({type:'hit',abilityUid:'drill/projectile',ownerId:'enemy',teamId:'enemy',targetIds:['caster'],position:intended,
+  sourcePosition:from,tags:['projectile'],damage:.2,element:'force'});
+ m.advance();
+ assert.equal(m.entities.get('caster').health,10);
+ assert.equal(m.entities.get('ally').health,9.8);
+ assert.equal(m.recentEvents.at(-1).weaveRoutes[0].recipient,'ally');
+});
+
+test('flood contact carries the actual enemy body and reports its displacement for rendering', () => {
+ const {m,place}=setup('flood');
+ m.setPosition('enemy',3,0,2);
+ place('a',[1,0,0]);place('b',[7,0,0]);place('c',[4,0,6]);m.advance();
+ const moved=m.effects.find(e=>e.kind==='weave-step'&&e.targetId==='enemy');
+ assert.ok(moved?.position[0]>3);
+ assert.deepEqual(m.entities.get('enemy').position,moved.position);
+});
+
+test('Jetstream advances a traveling line front faster only while it is inside a live lane',async()=>{
+ const {registerHooks}=await import('node:module');
+ registerHooks({load(url,context,next){return url.endsWith('.css')?{format:'module',source:'',shortCircuit:true}:next(url,context);}});
+ const {PackAdapter}=await import('../packs/sandbox/src/combat/ucsm/PackAdapter.js');
+ const {m,s,place}=setup('draft'); place('a',[1,0,0]); place('b',[9,0,0]); m.advance();
+ const adapter=Object.create(PackAdapter.prototype); adapter.mechanics={systems:s};
+ adapter._meta=new WeakMap(); adapter._wrapped=new WeakSet();
+ const shot={position:{x:5,z:0},front:0,update(){},advance(dt){this.front+=dt;return this.front;}};
+ adapter._meta.set(shot,{isLine:true});adapter._wrapUpdate(shot);
+ assert.equal(shot.advance(1),1.35);
+ shot.position.z=3;assert.equal(shot.advance(1),2.35);
+ shot.position.z=0;adapter._meta.set(shot,{isLine:false});assert.equal(shot.advance(1),3.35);
+ adapter._meta.set(shot,{isLine:true});s.cancel('caster');assert.equal(shot.advance(1),4.35);
+});
+
+test('projectiles meeting two facets at the same anchor retain their trajectory in either insertion order', async () => {
+ const {crossedWeave} = await import('../packs/sandbox/src/combat/ucsm/mechanics/WeaveTransit.js');
+ const {m,s,place} = setup('shatter');
+ place('a',[0,0,0]); place('b',[3,0,0]); place('c',[0,0,3]); m.advance();
+ const from=[-1,0,-1], to=[1,0,1];
+ assert.equal(crossedWeave(s.weave.links,from,to), null);
+ assert.equal(crossedWeave([...s.weave.links].reverse(),from,to), null);
+});
+
+test('runner strafe stops on the second mesh crossing and resumes when the status expires',async()=>{
+ const {freshState,stepArchetype,runnerOffset}=await import('../packs/sandbox/src/combat/DummyArchetypes.js');
+ const {m,s}=setup('chain'), runner=freshState('runner');
+ const uid='mechanics/weave/cryostasis-mesh';
+ for (const [id,x] of [['a',1],['b',9]]) s.weave.activate({id,uid,family:'weave',ownerId:'caster',position:[x,0,0]});
+ m.advance();
+ const config={runnerSpeed:1,runnerRange:2};
+ stepArchetype(runner,.25,config,s.speed('enemy'));
+ assert.ok(Math.abs(runnerOffset(runner,config)-2*Math.sin(.25*.65))<1e-6);
+ for(let i=0;i<s.t(1);i++)m.advance();
+ const stopped=runnerOffset(runner,config);
+ stepArchetype(runner,.25,config,s.speed('enemy'));
+ assert.equal(runnerOffset(runner,config),stopped);
+ m.setPosition('enemy',10,0,10);
+ for(let i=0;i<s.t(5);i++)m.advance();
+ stepArchetype(runner,.25,config,s.speed('enemy'));
+ assert.ok(runnerOffset(runner,config)>stopped);
 });

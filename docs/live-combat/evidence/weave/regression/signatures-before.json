@@ -1,0 +1,51 @@
+{
+  "frost": {
+    "firstCrossing": 0.65,
+    "laterSpeed": 0.65,
+    "statuses": [
+      "chilled"
+    ]
+  },
+  "arc": {
+    "pending": true,
+    "refusal": null
+  },
+  "hydrostatic-labyrinth": {
+    "originalAim": [
+      4,
+      0,
+      2
+    ],
+    "casterHealth": 9.8,
+    "redirectedEndpoint": null,
+    "floodDisplacement": {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "prismatic-cathedral": {
+    "originalAim": [
+      4,
+      0,
+      2
+    ],
+    "casterHealth": 9.8,
+    "redirectedEndpoint": null
+  },
+  "tectonic": {
+    "inside": 0,
+    "outside": 0
+  },
+  "wind": {
+    "onLane": 1,
+    "offLane": 1
+  }
+}

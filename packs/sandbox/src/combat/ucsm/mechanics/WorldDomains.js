@@ -396,7 +396,7 @@ export function conductSpell(s, event) {
     const at = event.position,
       key = event.castId ?? event.eventId;
     if (
-      r.lastSpell === key ||
+      r.conductedSpells?.has(key) ||
       distance(r.position, at) > p.radius ||
       Math.min(Math.abs(forward(r, at)), Math.abs(lateral(r, at))) > 0.65
     )
@@ -423,7 +423,8 @@ export function conductSpell(s, event) {
       ids.length &&
       s.emit(c, { type: 'hit', targetIds: ids, damage: p.damage * 2, tags: ['conducted-spell'] })
     ) {
-      r.lastSpell = key;
+      r.conductedSpells ??= new Set();
+      r.conductedSpells.add(key);
       s.cue('terrain-pulse', c);
     }
   }
