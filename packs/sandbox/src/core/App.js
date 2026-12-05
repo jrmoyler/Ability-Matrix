@@ -19,6 +19,7 @@ import { AssetLoader as CharacterAssets } from '../vendor/linear-ext/loaders/Ass
 import { settings as characterSettings } from '../vendor/linear-ext/config/settings.js';
 import { VENDOR_PACKS, loadVendorRuntime } from '../sandbox/vendors.js';
 import { DummyField } from '../combat/DummyField.js';
+import { bodyLease } from '../sandbox/BodyLease.js';
 
 import { InputManager } from '../input/InputManager.js';
 import { TouchControls } from '../input/TouchControls.js';
@@ -689,6 +690,9 @@ export class App {
       console.warn(`[boot] ${name} did not load; it will retry on first use`, result.reason);
     });
 
+    // How the caster's body looks at rest; see _keepBodyVisible.
+    this._bodyRest = this.character.root?.scale.clone() ?? null;
+
     await this._precompile(0.85, 0.99);
 
     this.loading.setProgress(1, 'Ready');
@@ -874,6 +878,7 @@ export class App {
       this.character.turnToward(aim.facing, settings.character.turnRate, raw);
     }
     this.character.update(dt);
+    this._keepBodyVisible();
     if (this.combat?.enabled) {
       const systems = this.combat.mechanics.systems;
       this.character.position.y = systems.worldshape.heightAt(this.character.position.toArray()) + systems.stance.airStepHeight('caster');
@@ -953,6 +958,26 @@ export class App {
       spikes: this.abilities.active.reduce((total, ability) => total + ability.instanceCount, 0),
       abilities: this.abilities.active.length + [...this.runtimes.values()].reduce((n, r) => n + r.active.length, 0)
     }));
+  }
+
+  /**
+   * The caster is never left hidden or reshaped. A cast may hide or squeeze the
+   * body only while it holds the body lease (sandbox/BodyLease.js); when no
+   * cast holds it, the body is put back to how it loaded, whatever a cast
+   * forgot to restore. A non-finite position is put back on the spot too.
+   */
+  _keepBodyVisible() {
+    const root = this.character.root;
+    if (!root) return;
+    this._bodyRest ??= root.scale.clone();
+    const p = this.character.position;
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(p.z)) {
+      p.copy(this._lastSafeBody ?? p.set(0, 0, 0));
+    }
+    (this._lastSafeBody ??= p.clone()).copy(p);
+    if (bodyLease.owner) return;
+    if (!root.visible) root.visible = true;
+    if (!root.scale.equals(this._bodyRest)) root.scale.copy(this._bodyRest);
   }
 
   /** Hosted engines that draw on their own canvas (the WebGPU layer) draw now. */
