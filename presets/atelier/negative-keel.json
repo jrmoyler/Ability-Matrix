@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/negative-keel",
+  "pack": "matrix-atelier",
+  "id": "negative-keel",
+  "kind": "ability",
+  "label": "Negative Keel",
+  "hint": "A hull with its middle missing rolls broadside down the lane and plunges its prow through the far mark.",
+  "element": "void",
+  "accent": "#aa97ef",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.2,
+  "range": 14,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:7\"></span>",
+  "settings": {
+    "range": 14,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.2,
+    "castAnim": "cast3",
+    "lightColor": "#aa97ef",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

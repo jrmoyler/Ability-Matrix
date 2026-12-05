@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/lantern-husks",
+  "pack": "matrix-atelier",
+  "id": "lantern-husks",
+  "kind": "ability",
+  "label": "Lantern Husks",
+  "hint": "Three veined husks ripen downrange and split open to release their seeds.",
+  "element": "nature",
+  "accent": "#ffb673",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.8,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:2;--row:4\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 3.8,
+    "lifetime": 2.8,
+    "castAnim": "cast3",
+    "lightColor": "#ffb673",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

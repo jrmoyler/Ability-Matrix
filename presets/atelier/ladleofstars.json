@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/ladleofstars",
+  "pack": "matrix-atelier",
+  "id": "ladleofstars",
+  "kind": "ability",
+  "label": "Ladle of Stars",
+  "hint": "A seven-point constellation draws itself on the ground and pours starlight from its bowl.",
+  "element": "cosmic",
+  "accent": "#ac83ff",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.5,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:1;--row:6\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.45,
+    "castAnim": "cast2",
+    "lightColor": "#ac83ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

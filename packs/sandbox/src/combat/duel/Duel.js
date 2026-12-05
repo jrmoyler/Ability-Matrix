@@ -483,7 +483,7 @@ export class Duel {
         record.frontX = bx;
         record.frontZ = bz;
       }
-      if (!castTouches(cast, body)) return;
+      if (!(ability.touchesBody ? ability.touchesBody(body) : castTouches(cast, body))) return;
       record.hit = true;
       if (this.round.since.player < this.round.grace) return;
       const combat = this.app.combat;

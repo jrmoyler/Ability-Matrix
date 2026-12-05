@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/pilgrimstairs",
+  "pack": "matrix-atelier",
+  "id": "pilgrimstairs",
+  "kind": "ability",
+  "label": "Pilgrim Stair",
+  "hint": "Five votive steps rise in procession. Each landing consecrates a separate patch of ground.",
+  "element": "holy",
+  "accent": "#ffe9a0",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.5,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:5\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.45,
+    "castAnim": "cast3",
+    "lightColor": "#ffe9a0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

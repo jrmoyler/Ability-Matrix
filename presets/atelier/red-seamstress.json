@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/red-seamstress",
+  "pack": "matrix-atelier",
+  "id": "red-seamstress",
+  "kind": "ability",
+  "label": "Red Seamstress",
+  "hint": "A curved needle darts across the lane, pulling a continuous stitch behind it.",
+  "element": "blood",
+  "accent": "#f76570",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.1,
+  "range": 14,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:8\"></span>",
+  "settings": {
+    "range": 14,
+    "minRange": 0.6,
+    "cooldown": 3.1,
+    "lifetime": 2.05,
+    "castAnim": "cast3",
+    "lightColor": "#f76570",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

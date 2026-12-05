@@ -1,6 +1,6 @@
 # Collective Ability Matrix
 
-**308 castable abilities** (303 abilities, 3 buffs, 2 summons) from 12 groups: the original 230, **sorted into 23 elements, ten each**, 58 Matrix Expansion casts (every element has at least two) and the 20 cinematic **VFX Shots** (WebGPU + TSL, sorted into the same elements on top of their ten), plus 11 character moves (walk, run and dash among them) and 7 archived effects, all in **one sandbox**: one scene, one character and one set of target dummies.
+**423 castables** (418 abilities, 3 buffs, 2 summons) from 13 groups: the original 230, **sorted into 23 elements, ten each**, 58 Matrix Expansion casts, **115 Elemental Atelier casts (five per element)** and the 20 cinematic **VFX Shots** (WebGPU + TSL, sorted into the same elements on top of their ten), plus 11 character moves (walk, run and dash among them) and 7 archived effects, all in **one sandbox**: one scene, one character and one set of target dummies.
 
 Open the matrix, pick any ability, cast it, tune it, and copy its settings as a preset for your own Three.js games. Walk the caster around the arena while you do it.
 

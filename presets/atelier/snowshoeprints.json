@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/snowshoeprints",
+  "pack": "matrix-atelier",
+  "id": "snowshoeprints",
+  "kind": "ability",
+  "label": "Snowshoe Stride",
+  "hint": "Giant woven snowshoes stamp alternating sides of the lane.",
+  "element": "frost",
+  "accent": "#86d3ec",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.7,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:0\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.7,
+    "lifetime": 2.7,
+    "castAnim": "cast3",
+    "lightColor": "#86d3ec",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

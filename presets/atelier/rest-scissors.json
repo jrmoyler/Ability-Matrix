@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/rest-scissors",
+  "pack": "matrix-atelier",
+  "id": "rest-scissors",
+  "kind": "ability",
+  "label": "Rest Scissors",
+  "hint": "Two engraved blades close on crossing diagonals, opening a short silence before the second clap.",
+  "element": "sound",
+  "accent": "#e2fff6",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.2,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 3.2,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:3\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.2,
+    "castAnim": "cast2",
+    "lightColor": "#e2fff6",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.2
+  }
+}

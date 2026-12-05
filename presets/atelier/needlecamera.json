@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/needlecamera",
+  "pack": "matrix-atelier",
+  "id": "needlecamera",
+  "kind": "ability",
+  "label": "Camera Obscura",
+  "hint": "A floating pinhole gathers wide rays, then projects an inverted fan downrange.",
+  "element": "light",
+  "accent": "#ffcc56",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.8,
+  "range": 24,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:2;--row:5\"></span>",
+  "settings": {
+    "range": 24,
+    "minRange": 0.6,
+    "cooldown": 2.8,
+    "lifetime": 1.8,
+    "castAnim": "cast3",
+    "lightColor": "#ffcc56",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

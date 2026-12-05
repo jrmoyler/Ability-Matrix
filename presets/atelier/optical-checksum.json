@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/optical-checksum",
+  "pack": "matrix-atelier",
+  "id": "optical-checksum",
+  "kind": "ability",
+  "label": "Optical Checksum",
+  "hint": "Project a striped code down the lane. The reader trips a crosswise burst only when it crosses a wide bar.",
+  "element": "tech",
+  "accent": "#ff8976",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:10\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 1.95,
+    "castAnim": "cast3",
+    "lightColor": "#ff8976",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

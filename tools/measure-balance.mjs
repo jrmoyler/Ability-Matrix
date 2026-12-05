@@ -69,7 +69,13 @@ const expansion = readdirSync(join(ROOT, 'presets/expansion')).filter((f) => f.e
     uid: p.uid, pack: p.pack, id: p.id, kind: p.kind ?? 'ability', element: p.element, cast: p.cast,
     cooldown: p.settings?.cooldown, range: p.settings?.range, zoneRadius: p.settings?.zoneRadius ?? null, file: join('presets/expansion', f)
   }));
-export const CASTABLES = [...catalog.abilities.filter((a) => a.status === 'live' && a.kind !== 'move'), ...expansion];
+const atelierPath = join(ROOT, 'presets/atelier/catalog.json');
+const atelier = existsSync(atelierPath)
+  ? JSON.parse(readFileSync(atelierPath, 'utf8')).abilities
+      .filter((a) => a.status === 'live' && a.kind !== 'move')
+      .map((a) => ({ ...a, file: join('presets/atelier', a.id + '.json') }))
+  : [];
+export const CASTABLES = [...catalog.abilities.filter((a) => a.status === 'live' && a.kind !== 'move'), ...expansion, ...atelier];
 let castables = CASTABLES;
 if (flags.only) { const set = new Set(String(flags.only).split(',')); castables = castables.filter((a) => set.has(a.uid)); }
 if (flags.pack) { const set = new Set(String(flags.pack).split(',')); castables = castables.filter((a) => set.has(a.pack)); }
@@ -82,7 +88,7 @@ const presetOf = (a) => {
 // ───────────────────────────── measuring ─────────────────────────────
 
 async function measureAll(list) {
-  const { chromium } = await import('playwright').catch(() => createRequire(import.meta.url)('playwright'));
+  const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright').catch(() => createRequire(import.meta.url)('playwright'));
   const port = Number(flags.port ?? 5600 + Math.floor(Math.random() * 300));
   const server = await createServer({
     root: join(ROOT, 'packs/sandbox'),
@@ -95,6 +101,7 @@ async function measureAll(list) {
   const url = server.resolvedUrls?.local?.[0] ?? `http://127.0.0.1:${port}/`;
   const browser = await chromium.launch({
     headless: true,
+    executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-unsafe-webgpu']
   });
   process.stderr.write('browser up\n');

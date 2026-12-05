@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/rochelimit",
+  "pack": "matrix-atelier",
+  "id": "rochelimit",
+  "kind": "ability",
+  "label": "Roche Limit",
+  "hint": "A layered moon stretches and splits under tidal stress. The broken hemispheres shear into two debris lanes with a safe gap between them.",
+  "element": "gravity",
+  "accent": "#dfbb99",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.7,
+  "range": 23,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:6\"></span>",
+  "settings": {
+    "range": 23,
+    "minRange": 0.6,
+    "cooldown": 3.7,
+    "lifetime": 2.65,
+    "castAnim": "cast3",
+    "lightColor": "#dfbb99",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

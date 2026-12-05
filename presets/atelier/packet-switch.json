@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/packet-switch",
+  "pack": "matrix-atelier",
+  "id": "packet-switch",
+  "kind": "ability",
+  "label": "Packet Switch",
+  "hint": "One packet arrives at a junction and splits into two. Aim the stem between targets to catch both outbound branches.",
+  "element": "tech",
+  "accent": "#81e1ff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.3,
+  "range": 23,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:10\"></span>",
+  "settings": {
+    "range": 23,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.3,
+    "castAnim": "cast3",
+    "lightColor": "#81e1ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

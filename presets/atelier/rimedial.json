@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/rimedial",
+  "pack": "matrix-atelier",
+  "id": "rimedial",
+  "kind": "ability",
+  "label": "Rime Sundial",
+  "hint": "A frozen gnomon casts a solid ice shadow that sweeps half the dial.",
+  "element": "frost",
+  "accent": "#86d3ec",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.3,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:0\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.25,
+    "castAnim": "cast2",
+    "lightColor": "#86d3ec",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

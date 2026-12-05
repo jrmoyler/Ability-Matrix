@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/tourmaline-suture",
+  "pack": "matrix-atelier",
+  "id": "tourmaline-suture",
+  "kind": "ability",
+  "label": "Tourmaline Suture",
+  "hint": "Rose needles stitch alternating sides of the lane and cinch its center on the last pull.",
+  "element": "crystal",
+  "accent": "#ff9fca",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.5,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:2\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.45,
+    "castAnim": "cast3",
+    "lightColor": "#ff9fca",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

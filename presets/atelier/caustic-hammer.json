@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/caustic-hammer",
+  "pack": "matrix-atelier",
+  "id": "caustic-hammer",
+  "kind": "ability",
+  "label": "Caustic Hammer",
+  "hint": "Three parabolic reflectors focus thin pressure fronts into isolated blows. The focal points step left, right, then back to center.",
+  "element": "force",
+  "accent": "#ffbda1",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.2,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:1;--row:11\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.2,
+    "castAnim": "cast3",
+    "lightColor": "#ffbda1",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

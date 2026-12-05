@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/bitter-capsule",
+  "pack": "matrix-atelier",
+  "id": "bitter-capsule",
+  "kind": "ability",
+  "label": "Bitter Capsule",
+  "hint": "A seed capsule drills into the mark. Its two halves spring apart and fling a spiral of toxic kernels.",
+  "element": "poison",
+  "accent": "#cde885",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.5,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": 3.3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:4\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.45,
+    "castAnim": "cast2",
+    "lightColor": "#cde885",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.3
+  }
+}

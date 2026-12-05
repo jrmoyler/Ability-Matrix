@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/impossible-stair",
+  "pack": "matrix-atelier",
+  "id": "impossible-stair",
+  "kind": "ability",
+  "label": "Impossible Stair",
+  "hint": "Floating treads climb outward, then drop in reverse order from the far end.",
+  "element": "illusion",
+  "accent": "#eda4d3",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.6,
+  "range": 14,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:9\"></span>",
+  "settings": {
+    "range": 14,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.55,
+    "castAnim": "cast3",
+    "lightColor": "#eda4d3",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

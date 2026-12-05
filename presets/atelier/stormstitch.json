@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/stormstitch",
+  "pack": "matrix-atelier",
+  "id": "stormstitch",
+  "kind": "ability",
+  "label": "Stormstitch",
+  "hint": "A shuttle weaves an electrified seam between alternating ground pins.",
+  "element": "storm",
+  "accent": "#746ed6",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.5,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:1\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 3.5,
+    "lifetime": 2.5,
+    "castAnim": "cast3",
+    "lightColor": "#746ed6",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

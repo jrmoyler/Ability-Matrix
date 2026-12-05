@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/venetian-wink",
+  "pack": "matrix-atelier",
+  "id": "venetian-wink",
+  "kind": "ability",
+  "label": "Venetian Wink",
+  "hint": "A floating eye opens across six tilting slats and strikes when it blinks.",
+  "element": "illusion",
+  "accent": "#eda4d3",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 2.9,
+  "range": 14,
+  "minRange": 0.6,
+  "zoneRadius": 2.55,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:9\"></span>",
+  "settings": {
+    "range": 14,
+    "minRange": 0.6,
+    "cooldown": 2.9,
+    "lifetime": 1.85,
+    "castAnim": "cast2",
+    "lightColor": "#eda4d3",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.55
+  }
+}

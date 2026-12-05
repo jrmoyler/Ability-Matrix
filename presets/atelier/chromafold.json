@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/chromafold",
+  "pack": "matrix-atelier",
+  "id": "chromafold",
+  "kind": "ability",
+  "label": "Chromafold",
+  "hint": "A folded strip of spectrum opens into seven diverging blades of color.",
+  "element": "light",
+  "accent": "#ffbc54",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.9,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:5\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 2.9,
+    "lifetime": 1.85,
+    "castAnim": "cast3",
+    "lightColor": "#ffbc54",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

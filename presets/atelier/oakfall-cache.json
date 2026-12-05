@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/oakfall-cache",
+  "pack": "matrix-atelier",
+  "id": "oakfall-cache",
+  "kind": "ability",
+  "label": "Oakfall Cache",
+  "hint": "A buried acorn thrusts up an oak crown and drops three heavy nuts in a triangular spread.",
+  "element": "nature",
+  "accent": "#d5bc72",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 4,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 2.8,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:4\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 4,
+    "lifetime": 3,
+    "castAnim": "cast2",
+    "lightColor": "#d5bc72",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.8
+  }
+}

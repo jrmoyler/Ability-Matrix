@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/vaulting-spar",
+  "pack": "matrix-atelier",
+  "id": "vaulting-spar",
+  "kind": "ability",
+  "label": "Vaulting Spar",
+  "hint": "Plant a fiberglass spar short of the aim point. Its weighted shoe vaults overhead and lands in a broad heel strike.",
+  "element": "motion",
+  "accent": "#ffaa73",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.7,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:10\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 2.7,
+    "lifetime": 1.7,
+    "castAnim": "cast3",
+    "lightColor": "#ffaa73",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/upwellingsteps",
+  "pack": "matrix-atelier",
+  "id": "upwellingsteps",
+  "kind": "ability",
+  "label": "Upwelling Steps",
+  "hint": "Four suspended pools climb like steps. Water cascades back down the staircase toward the caster.",
+  "element": "water",
+  "accent": "#32a6b0",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.7,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:1\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.7,
+    "lifetime": 2.65,
+    "castAnim": "cast3",
+    "lightColor": "#32a6b0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

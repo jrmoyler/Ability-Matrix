@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/cradle-transfer",
+  "pack": "matrix-atelier",
+  "id": "cradle-transfer",
+  "kind": "ability",
+  "label": "Cradle Transfer",
+  "hint": "Suspend five steel weights. The left striker transfers its impulse across the cradle and flings the far ball outward.",
+  "element": "force",
+  "accent": "#ffd5ac",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.3,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:2;--row:11\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.25,
+    "castAnim": "cast2",
+    "lightColor": "#ffd5ac",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

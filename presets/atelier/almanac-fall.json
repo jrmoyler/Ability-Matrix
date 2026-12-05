@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/almanac-fall",
+  "pack": "matrix-atelier",
+  "id": "almanac-fall",
+  "kind": "ability",
+  "label": "Almanac Fall",
+  "hint": "Aim down a lane. Four enamel calendar leaves tear free and stamp successive dates into the floor.",
+  "element": "time",
+  "accent": "#ffdea2",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.4,
+  "range": 21,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:5;--row:9\"></span>",
+  "settings": {
+    "range": 21,
+    "minRange": 0.6,
+    "cooldown": 3.4,
+    "lifetime": 2.35,
+    "castAnim": "cast3",
+    "lightColor": "#ffdea2",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

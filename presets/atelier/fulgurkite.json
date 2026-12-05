@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/fulgurkite",
+  "pack": "matrix-atelier",
+  "id": "fulgurkite",
+  "kind": "ability",
+  "label": "Fulgur Kite",
+  "hint": "A copper-framed kite tacks across the lane. Lightning grounds through its trailing knots.",
+  "element": "storm",
+  "accent": "#746ed6",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.6,
+  "range": 22,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:1;--row:1\"></span>",
+  "settings": {
+    "range": 22,
+    "minRange": 0.6,
+    "cooldown": 3.6,
+    "lifetime": 2.55,
+    "castAnim": "cast3",
+    "lightColor": "#746ed6",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

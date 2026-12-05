@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/cellardoor",
+  "pack": "matrix-atelier",
+  "id": "cellardoor",
+  "kind": "ability",
+  "label": "Cellar Door",
+  "hint": "A dark cellar door opens under the target. Reaching fingers curl over the rim before the lid slams shut.",
+  "element": "shadow",
+  "accent": "#b090ff",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.4,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 2.3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:7\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.4,
+    "lifetime": 2.4,
+    "castAnim": "cast2",
+    "lightColor": "#b090ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.3
+  }
+}

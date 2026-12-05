@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/masscalipers",
+  "pack": "matrix-atelier",
+  "id": "masscalipers",
+  "kind": "ability",
+  "label": "Mass Calipers",
+  "hint": "Two articulated jaws converge from either side. Aim between targets to catch them in the moving tips.",
+  "element": "gravity",
+  "accent": "#dfbb99",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.2,
+  "range": 17,
+  "minRange": 0.6,
+  "zoneRadius": 3.4,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:6\"></span>",
+  "settings": {
+    "range": 17,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.15,
+    "castAnim": "cast2",
+    "lightColor": "#dfbb99",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.4
+  }
+}

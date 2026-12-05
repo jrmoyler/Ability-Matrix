@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/slug-script",
+  "pack": "matrix-atelier",
+  "id": "slug-script",
+  "kind": "ability",
+  "label": "Slug Script",
+  "hint": "A bright sea slug writes an S of caustic mucus whose spots flare behind it.",
+  "element": "poison",
+  "accent": "#d4ed72",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 4,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:4\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 4,
+    "lifetime": 3,
+    "castAnim": "cast3",
+    "lightColor": "#d4ed72",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

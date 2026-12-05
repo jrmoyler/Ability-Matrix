@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/fulcrum-flip",
+  "pack": "matrix-atelier",
+  "id": "fulcrum-flip",
+  "kind": "ability",
+  "label": "Fulcrum Flip",
+  "hint": "A counterweight falls on a lever. The short arm slams first, then its long arm flicks bodies upward across the pivot.",
+  "element": "force",
+  "accent": "#ffc799",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.6,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:3;--row:11\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3,
+    "lifetime": 1.95,
+    "castAnim": "cast2",
+    "lightColor": "#ffc799",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.6
+  }
+}

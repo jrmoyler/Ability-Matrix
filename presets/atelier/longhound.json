@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/longhound",
+  "pack": "matrix-atelier",
+  "id": "longhound",
+  "kind": "ability",
+  "label": "Long Hound",
+  "hint": "A low shadow hound runs the line before springing forward in a long final pounce.",
+  "element": "shadow",
+  "accent": "#b090ff",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.3,
+  "range": 23,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:1;--row:7\"></span>",
+  "settings": {
+    "range": 23,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.3,
+    "castAnim": "cast3",
+    "lightColor": "#b090ff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/beryl-escapement",
+  "pack": "matrix-atelier",
+  "id": "beryl-escapement",
+  "kind": "ability",
+  "label": "Beryl Escapement",
+  "hint": "Two toothed emerald wheels interlock and grind across the marked ground in opposite directions.",
+  "element": "crystal",
+  "accent": "#81efd0",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.3,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:2\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.3,
+    "castAnim": "cast2",
+    "lightColor": "#81efd0",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3
+  }
+}

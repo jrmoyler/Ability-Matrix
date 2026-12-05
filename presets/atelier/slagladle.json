@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/slagladle",
+  "pack": "matrix-atelier",
+  "id": "slagladle",
+  "kind": "ability",
+  "label": "Slag Ladle",
+  "hint": "A foundry ladle tips a glowing stream across the marked basin.",
+  "element": "fire",
+  "accent": "#d74d20",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.4,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:4;--row:0\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.4,
+    "lifetime": 2.35,
+    "castAnim": "cast2",
+    "lightColor": "#d74d20",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.3
+  }
+}

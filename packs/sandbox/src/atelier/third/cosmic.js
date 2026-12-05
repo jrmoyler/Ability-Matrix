@@ -1,0 +1,126 @@
+import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
+
+const galaxy=['#ac83ff','#fff1d8','#5ccfff','#ff83c8'];
+function cosmic(id,label,hint,cast,range,radius,duration,paint) {
+  return spell({id,label,hint,element:'cosmic',cast,range,radius,duration},galaxy,paint);
+}
+const dipX=[-2.9,-1.6,-.6,.1,2.5,2.1,-.6], dipZ=[1.8,.9,.65,-1.3,-1.45,.55,.65];
+export const cosmics=[
+  cosmic('spectralbinary','Spectral Binary','Two stars spiral toward one another at the mark and merge in a compact flare.','zone',20,3.1,2.3,(b,t,d,hit)=>{
+    const q=phase(t,.08,.69),r=2.65*(1-q),a=q*8,tint=[2,3];
+    for(let i=0;i<2;i++){
+      const f=a+i*Math.PI,x=cos(f)*r,z=sin(f)*r*.74,y=1.35+.35*sin(f);
+      const tide=.14*pulse(t,.18,.69);
+      b.put('veil',x,y,z,.86+tide,.83,.86,tint[i]);
+      b.put('orb',x,y,z,.48+tide,.48,.48,tint[i]);b.star(x,y,z,.63);
+      for(let j=1;j<=9;j++){
+        const u=Math.max(0,q-j*.014),A=u*8+i*Math.PI,R=2.65*(1-u);
+        b.put('seed',cos(A)*R,1.35+.35*sin(A),sin(A)*R*.74,.13-j*.009,.12-j*.008,.13-j*.009,tint[i]);
+      }
+      const outflow=pulse(t,.14,.67);
+      for(let j=1;j<8;j++){
+        const f=j/8,A=a+i*Math.PI+f*.72;
+        b.put('veil',x*(1-f)+.56*outflow*sin(A)*sin(f*Math.PI),y+(1.35-y)*f+.23*sin(f*Math.PI),z*(1-f),outflow*(.13+.12*f),outflow*.13,outflow*.15,tint[i]);
+      }
+      if(t>.11&&t<.68)hit('orbit',x,z,.82);
+    }
+    for(let j=0;j<16;j++){
+      const f=j/16,R=.32+(1-q)*1.95,A=f*TAU+q*7;
+      const eject=phase(t,.65,.91);
+      b.put('gem',cos(A)*(R+2.1*eject),1.35+sin(A)*.24+.53*eject*sin(j*2.4),sin(A)*(R*.7+1.54*eject),.066,.12,.066,j%2?2:3,0,A,A);
+    }
+    const flash=pulse(t,.62,.89);b.star(0,1.4,0,flash*2.7,1);
+    if(t>.66&&t<.74)hit('nova',0,0,1.62);
+  }),
+  cosmic('ladleofstars','Ladle of Stars','A seven-point constellation draws itself on the ground and pours starlight from its bowl.','zone',21,3.6,2.45,(b,t,d,hit)=>{
+    const p=phase(t,.04,.66)*6;
+    for(let i=0;i<6&&i<=p;i++){
+      const f=Math.min(1,p-i),x=dipX[i],z=dipZ[i],X=x+(dipX[i+1]-x)*f,Z=z+(dipZ[i+1]-z)*f;
+      b.stick(x,.7,z,X,.7,Z,.04,2);b.star(x,.7,z,.42);
+      b.star(X,.7,Z,.21);
+      if(f<1)hit('trace',X,Z,.8);
+    }
+    const cup=phase(t,.4,.66),tip=phase(t,.60,.79),rain=pulse(t,.62,.94);
+    if(cup>0){
+      for(let j=0;j<12;j++){
+        const a=j*TAU/12;
+        const x=1.1+1.24*cos(a),z=-.43+.91*sin(a),y=.78+.83*cup+.72*tip*cos(a);
+        b.stick(1.1,.74,-.43,x,y,z,.054,3);
+        b.star(x,y,z,.24*cup,1);
+        b.put('veil',x,y,z,.28*cup,.28*cup,.28*cup,2);
+      }
+      b.put('veil',1.1,1.29,-.43,1.19*cup,.36*cup,.89*cup,0);
+    }
+    for(let i=0;i<9;i++){
+      const x=1.15+cos(i*2.4)*.73,z=-.45+sin(i*2.4)*.74;
+      const f=(t*3.1+i/9)%1;
+      b.put('gem',x-.7+.7*f,1.59-1.47*f*f,z+.34*f,.071*rain,.27*rain,.071*rain,1,0,0,-.35*(1-f));
+    }
+    if(t>.77&&t<.9)hit('pour',1.2,-.45,1.45);
+  }),
+  cosmic('galaxywheel','Cartwheel Galaxy','A tilted spiral galaxy rolls down the lane. Its two bright arms sweep the outer edges.','line',20,2.1,2.25,(b,t,d,hit)=>{
+    const z=d*phase(t,.1,.8),theta=t*11;
+    b.put('orb',0,1.65,z,.44,.44,.44,1);
+    b.put('rim',0,1.65,z,.53,.53,.53,3,.92,theta*.22);
+    for(let k=0;k<23;k++){
+      const r=.58+1.52*(k%7)/6,a=theta+(k*2.4),size=.03+.032*(k%3);
+      b.put('gem',r*cos(a),1.65+r*.64*sin(a),z+r*.7*sin(a),size,size*1.8,size,k%2?2:3);
+    }
+    for(let arm=0;arm<2;arm++){
+      let x=0,y=1.65,Z=z;
+      for(let j=1;j<=15;j++){
+        const r=j*.135,a=theta+arm*Math.PI+j*.205,X=r*cos(a),Y=1.65+r*.65*sin(a),zz=z+r*.7*sin(a);
+        b.stick(x,y,Z,X,Y,zz,.025+j*.003,arm?0:2);
+        const cloud=.16+.23*j/15;
+        b.put('veil',X,Y,zz,cloud*1.65,cloud*.7,cloud,arm?0:2,.5,a);
+        if(j%3===0)b.star(X,Y,zz,.19);
+        x=X;y=Y;Z=zz;
+      }
+      if(t>.1&&t<.82)hit('arm',x,Z,.91);
+    }
+    if(t>.1&&t<.82)hit('bulge',0,z,.68);
+  }),
+  cosmic('heliopausesail','Heliopause Sail','A four-sided solar sail tacks left, then right. The luminous prow strikes along its curved course.','line',22,1.4,2.3,(b,t,d,hit)=>{
+    const p=phase(t,.08,.83),x=2.4*sin(p*TAU),z=p*d,h=1.5,bank=.52*cos(p*TAU);
+    const sx=cos(bank),sy=sin(bank);
+    for(const s of [-1,1]){
+      const X=x+s*1.35*sx,Y=h+s*1.35*sy;
+      b.put('panel',x,h+.29,z-.4,s*1.37,1.29,1.2,s>0?2:3,0,0,bank);
+      b.put('veil',x+s*.59,h+.36,z-.26,.69,1.02,.24,s>0?2:3,0,0,bank);
+      b.stick(X,Y,z,x,h+1.65,z-.55,.045,1);b.stick(X,Y,z,x,h-.95,z-.4,.045,1);
+      b.stick(X,Y,z,x,h,z+.9,.052,0);
+      for(let j=1;j<7;j++){
+        const u=j/7;
+        b.stick(x+(X-x)*u,h+1.65*(1-u)+(Y-h)*u,z-.55*(1-u),x+(X-x)*u,h-.95*(1-u)+(Y-h)*u,z-.4*(1-u),.048,s>0?2:3);
+      }
+    }
+    b.put('gem',x,h,z,.21,.25,.84,0);
+    for(let j=0;j<14;j++){
+      const q=Math.max(0,p-j*.012),xx=2.4*sin(q*TAU),zz=q*d;
+      for(const side of [-1,1]){
+        const scale=.10*(1-j/18);
+        b.put('gem',xx+side*.31,h-.13-j*.03,zz-.64,scale,scale,scale*2,side<0?2:3);
+      }
+    }
+    b.star(x,h,z+.9,.45);if(t>.08&&t<.86)hit('prow',x,z+.9,1.4);
+  }),
+  cosmic('violettransit','Violet Transit','A violet moon passes across a bright stellar disk. At totality a narrow shadow tracks across the target.','zone',21,2.8,2.35,(b,t,d,hit)=>{
+    const p=phase(t,.12,.83),x=-3.35+6.7*p;
+    b.put('orb',0,2.65,0,1.36,1.36,.26,2);b.ring(0,2.65,0,1.52,1,0);
+    b.put('veil',0,2.65,0,1.7,1.7,.47,2);
+    b.put('orb',x,2.55,.69,.88,.88,.42,0);
+    for(let j=0;j<9;j++){
+      const A=j*2.4,rr=(j%4+1)*.146;
+      b.put('orb',x+rr*cos(A),2.55+rr*sin(A),.69-.35*Math.sqrt(1-rr*rr),.13,.099,.06,3,0,0,A);
+    }
+    for(let i=0;i<18;i++){
+      const a=i*TAU/18+.12*t,R=1.48+.34*pulse(t,.39,.65);
+      b.stick(1.39*cos(a),2.65+1.39*sin(a),0,R*cos(a),2.65+R*sin(a),0,.038,1);
+    }
+    if(Math.abs(x)<2.45){
+      b.put('gem',x,1.22,.52,.2,1.3,.26,3);
+      b.ring(x,.06,.52,.89,0);
+      hit('umbra',x,.52,.98);
+    }
+  })
+];

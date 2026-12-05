@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/vesper-pomander",
+  "pack": "matrix-atelier",
+  "id": "vesper-pomander",
+  "kind": "ability",
+  "label": "Vesper Pomander",
+  "hint": "A suspended pomander swings over the mark and sheds scented poison in alternating pools.",
+  "element": "poison",
+  "accent": "#e9bc74",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.8,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 2.9,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:7;--row:4\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.8,
+    "lifetime": 2.8,
+    "castAnim": "cast2",
+    "lightColor": "#e9bc74",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 2.9
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/blank-monument",
+  "pack": "matrix-atelier",
+  "id": "blank-monument",
+  "kind": "ability",
+  "label": "Blank Monument",
+  "hint": "Four walls rise around a square of missing ground and fall inward together.",
+  "element": "void",
+  "accent": "#aa97ef",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.1,
+  "range": 16,
+  "minRange": 0.6,
+  "zoneRadius": 3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:9;--row:7\"></span>",
+  "settings": {
+    "range": 16,
+    "minRange": 0.6,
+    "cooldown": 3.1,
+    "lifetime": 2.05,
+    "castAnim": "cast2",
+    "lightColor": "#aa97ef",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/tidalterrace",
+  "pack": "matrix-atelier",
+  "id": "tidalterrace",
+  "kind": "ability",
+  "label": "Tidal Terrace",
+  "hint": "Floating survey plates climb in a staircase, then descend in reverse order and crush their marked landings.",
+  "element": "gravity",
+  "accent": "#dfbb99",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 3.8,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:6\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.8,
+    "lifetime": 2.75,
+    "castAnim": "cast3",
+    "lightColor": "#dfbb99",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

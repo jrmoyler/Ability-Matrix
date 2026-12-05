@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/rotarygap",
+  "pack": "matrix-atelier",
+  "id": "rotarygap",
+  "kind": "ability",
+  "label": "Rotary Spark Gap",
+  "hint": "A revolving contact connects five terminals, sending a separate discharge down each spoke.",
+  "element": "storm",
+  "accent": "#746ed6",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.7,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3.4,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:2;--row:1\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.7,
+    "lifetime": 2.65,
+    "castAnim": "cast2",
+    "lightColor": "#746ed6",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.4
+  }
+}

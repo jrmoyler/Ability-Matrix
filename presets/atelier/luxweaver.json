@@ -1,0 +1,30 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/luxweaver",
+  "pack": "matrix-atelier",
+  "id": "luxweaver",
+  "kind": "ability",
+  "label": "Luxweaver",
+  "hint": "Two banks of luminous threads weave a moving crosshatch along the aim line.",
+  "element": "light",
+  "accent": "#ffcc56",
+  "cast": "line",
+  "key": "",
+  "castAnim": "cast3",
+  "cooldown": 2.7,
+  "range": 20,
+  "minRange": 0.6,
+  "zoneRadius": null,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:1;--row:5\"></span>",
+  "settings": {
+    "range": 20,
+    "minRange": 0.6,
+    "cooldown": 2.7,
+    "lifetime": 1.65,
+    "castAnim": "cast3",
+    "lightColor": "#ffcc56",
+    "lightIntensity": 1.8,
+    "lightRadius": 5
+  }
+}

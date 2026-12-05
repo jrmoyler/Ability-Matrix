@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/meridian-divider",
+  "pack": "matrix-atelier",
+  "id": "meridian-divider",
+  "kind": "ability",
+  "label": "Meridian Divider",
+  "hint": "An oversized drafting compass plants one foot and scores a luminous arc with the other.",
+  "element": "arcane",
+  "accent": "#a5aeff",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.3,
+  "range": 15,
+  "minRange": 0.6,
+  "zoneRadius": 3.15,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:6;--row:8\"></span>",
+  "settings": {
+    "range": 15,
+    "minRange": 0.6,
+    "cooldown": 3.3,
+    "lifetime": 2.3,
+    "castAnim": "cast2",
+    "lightColor": "#a5aeff",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.15
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/skin-and-rim",
+  "pack": "matrix-atelier",
+  "id": "skin-and-rim",
+  "kind": "ability",
+  "label": "Skin and Rim",
+  "hint": "A bronze drum strikes the center, then its rim throws the reply in a circle.",
+  "element": "sound",
+  "accent": "#f8cf89",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.4,
+  "range": 18,
+  "minRange": 0.6,
+  "zoneRadius": 3.2,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:8;--row:3\"></span>",
+  "settings": {
+    "range": 18,
+    "minRange": 0.6,
+    "cooldown": 3.4,
+    "lifetime": 2.4,
+    "castAnim": "cast2",
+    "lightColor": "#f8cf89",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3.2
+  }
+}

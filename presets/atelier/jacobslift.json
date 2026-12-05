@@ -1,0 +1,31 @@
+{
+  "format": "collective-ability-preset@1",
+  "uid": "matrix-atelier/jacobslift",
+  "pack": "matrix-atelier",
+  "id": "jacobslift",
+  "kind": "ability",
+  "label": "Jacob’s Lift",
+  "hint": "An electric arc climbs between two diverging rails, then jumps from their tips to the floor.",
+  "element": "storm",
+  "accent": "#746ed6",
+  "cast": "zone",
+  "key": "",
+  "castAnim": "cast2",
+  "cooldown": 3.2,
+  "range": 19,
+  "minRange": 0.6,
+  "zoneRadius": 3,
+  "status": "live",
+  "glyph": "<span class=\"atelier-icon\" aria-hidden=\"true\" style=\"--col:0;--row:1\"></span>",
+  "settings": {
+    "range": 19,
+    "minRange": 0.6,
+    "cooldown": 3.2,
+    "lifetime": 2.15,
+    "castAnim": "cast2",
+    "lightColor": "#746ed6",
+    "lightIntensity": 1.8,
+    "lightRadius": 5,
+    "zoneRadius": 3
+  }
+}
