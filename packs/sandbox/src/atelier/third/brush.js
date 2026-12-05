@@ -1,5 +1,6 @@
+import { forgedBlock } from '../stock.js';
 import {
-  AdditiveBlending, BoxGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide,
+  AdditiveBlending, Color, ConeGeometry, CylinderGeometry, DoubleSide,
   DynamicDrawUsage, IcosahedronGeometry, InstancedMesh, Matrix4, NormalBlending,
   Object3D, OctahedronGeometry, Quaternion, ShaderMaterial, SphereGeometry,
   TorusGeometry, Vector3
@@ -19,7 +20,7 @@ const make = {
   door: doorLeaf,
   veil: () => new SphereGeometry(1,20,14),
   bar: () => new CylinderGeometry(1, 1, 1, 8),
-  slab: () => new BoxGeometry(1, 1, 1),
+  slab: () => forgedBlock(1, 1, 1),
   gem: () => new OctahedronGeometry(1),
   seed: () => new IcosahedronGeometry(1, 1),
   orb: () => new SphereGeometry(1, 16, 12),

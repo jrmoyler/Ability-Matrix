@@ -1,3 +1,4 @@
+import { forgedBlock } from './stock.js';
 import * as T from 'three';
 import {frame} from '../core/FrameUniforms.js';
 import {sculptures} from './first-solids.js';
@@ -14,7 +15,7 @@ export const arch = t => sin(Math.PI*unit(t));
 const shapes = {
   ...sculptures,
   dialEtch:()=>new T.PlaneGeometry(1,1),
-  slab: () => new T.BoxGeometry(1,1,1),
+  slab: () => forgedBlock(1,1,1),
   pebble: () => new T.IcosahedronGeometry(.5,0),
   lens: () => new T.SphereGeometry(.5,18,12),
   tooth: () => new T.ConeGeometry(.5,1,6),

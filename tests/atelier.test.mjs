@@ -76,3 +76,70 @@ test('a reflected Atelier light cast keeps its artwork and real hit discs on the
     assert.ok(!ability.touchesBody({x:0,z:7,r:0.2}));
   } finally { ability.destroy(); ability.dispose(); delete settings[spell.id]; }
 });
+
+test('all Atelier strokes have distinct paths, finite meshes and reusable contact effects', async () => {
+  const { Group } = await import('three');
+  const { paths } = await import('../packs/sandbox/src/atelier/strokes/paths.js');
+  const { Gesture } = await import('../packs/sandbox/src/atelier/strokes/Gesture.js');
+  const { ContactVolume } = await import('../packs/sandbox/src/atelier/strokes/ContactVolume.js');
+  assert.deepEqual(Object.keys(paths).sort(), spells.map(spell => spell.id).sort());
+  assert.equal(new Set(Object.values(paths).map(path => JSON.stringify(path.stations))).size, spells.length);
+  for (const spell of spells) {
+    const group = new Group();
+    const gesture = new Gesture(group, spell);
+    const volume = new ContactVolume(group, spell);
+    gesture.reset(5.4, false);
+    gesture.update(.5);
+    assert.equal(gesture.mesh.visible, true, spell.id);
+    const geometry = gesture.mesh.geometry;
+    assert.ok(geometry.attributes.position.array.every(Number.isFinite), spell.id);
+    assert.ok(geometry.index.count > 0);
+    gesture.reset(5.4, false);
+    assert.equal(gesture.mesh.geometry, geometry);
+    gesture.reset(5.4, true);
+    gesture.update(.5);
+    assert.equal(gesture.mesh.visible, false);
+    volume.strike(.25, 1.5, -2, 1);
+    volume.update(.4);
+    assert.equal(volume.mesh.visible, true);
+    assert.deepEqual(volume.mesh.position.toArray(), [1.5, .07, -2]);
+    volume.update(.8);
+    assert.equal(volume.mesh.visible, false);
+    volume.reset();
+    volume.update(0);
+    assert.equal(volume.mesh.visible, false);
+    group.traverse(node => { node.geometry?.dispose(); node.material?.dispose(); });
+  }
+});
+
+test('sustained strikes reuse terrain, distinct hit sites leave separate relief, and pooling clears it', async () => {
+  const { Group, Matrix4 } = await import('three');
+  const { ImpactRelief } = await import('../packs/sandbox/src/atelier/strokes/ImpactRelief.js');
+  const relief = new ImpactRelief(new Group(), spells.find(s => s.id === 'rochelimit'));
+  try {
+    relief.strike(.1, -2, 3, 1);
+    relief.strike(.11, -2.1, 3, 1);
+    relief.strike(.11, 2, 3, 1);
+    relief.update(.25, .4);
+    assert.equal(relief.mesh.count, 2);
+    assert.equal(relief.mesh.visible, true);
+    const transform = new Matrix4();
+    for (const [index, x] of [-2, 2].entries()) {
+      relief.mesh.getMatrixAt(index, transform);
+      const position = new Vector3().setFromMatrixPosition(transform);
+      assert.equal(position.x, x);
+      assert.equal(position.z, 3);
+    }
+    for (let i=0; i<30; i++) relief.strike(.12+i*.001, 5+i, 3, .3);
+    assert.equal(relief.mesh.count, 6);
+    relief.update(2, .95);
+    assert.equal(relief.mesh.visible, false);
+    relief.reset();
+    assert.equal(relief.mesh.count, 0);
+    relief.strike(.01, -2, 3, 1);
+    assert.equal(relief.mesh.count, 1);
+  } finally {
+    relief.mesh.geometry.dispose();
+    relief.mesh.material.dispose();
+  }
+});

@@ -1,5 +1,5 @@
+import { forgedBlock } from '../stock.js';
 import {
-  BoxGeometry,
   CylinderGeometry,
   DoubleSide,
   ExtrudeGeometry,
@@ -109,7 +109,7 @@ function put(parent, geometry, material, x, y, z) {
   return m;
 }
 export function box(g, m, x, y, z, w, h, d) {
-  return put(g, new BoxGeometry(w, h, d), m, x, y, z);
+  return put(g, forgedBlock(w, h, d), m, x, y, z);
 }
 export function disc(g, m, x, y, z, top, bottom, h, n = 32) {
   return put(g, new CylinderGeometry(top, bottom, h, n), m, x, y, z);
