@@ -171,8 +171,10 @@ async function capture(move, frames) {
       const side = banks ? heading.clone().set(-heading.z, 0, heading.x) : heading.clone().set(1, 0, 0);
       for (const [i, slot] of app.dummies.ownSlots.entries()) {
         const [right, forward] = positions[i];
-        const at = heading.clone().multiplyScalar(forward).addScaledVector(side, right);
-        slot.dummy.place(at.x, at.z, Math.atan2(-at.x, -at.z));
+        const at = heading.clone().multiplyScalar(forward);
+        const facing = Math.atan2(-at.x, -at.z);
+        at.addScaledVector(side, right);
+        slot.dummy.place(at.x, at.z, banks ? Math.atan2(-at.x, -at.z) : facing);
       }
       stepCatalog(2);
       if (move.kind === 'buff') {

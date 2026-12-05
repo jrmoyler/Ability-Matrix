@@ -4,7 +4,7 @@ Each of the 115 casts was armed and ground-confirmed in the playable sandbox at 
 
 The median visual score was 9.0/10. Scores range from 9.0 to 9.1. 115 of the 115 casts scored at least 9.0. Scoring considers the silhouette at playing distance, motion through contact and release, material depth, and the response of terrain and bodies. The matched examples in each section come from the [prior catalog review](../catalog-nine/README.md). Linear’s Meteor and Glacier also served as visual references.
 
-The **bodies** column counts distinct targets struck in a separate seven-dummy cluster test through the Cast button. The visual samples use three repositioned dummies. Tide Dippers places one dummy at the center and one on each bank to show its two lateral spills. Every cast struck at least one body in both setups. Both tests use a fixed 30 Hz simulation. Tests used desktop Chromium with software WebGL.
+The **bodies** column counts distinct targets struck in a separate seven-dummy cluster test through the Cast button. The visual samples use three repositioned dummies. Tide Dippers places one dummy at the center and one on each bank to show its two lateral spills. Every cast struck at least one body in both setups. Both tests use a fixed 30 Hz simulation. Tests used desktop Chromium with software WebGL. A separate coarse-pointer Chromium check at 390 × 640 pressed, dragged and released the on-screen Cast button for Kiln Shutters in the staged sandbox and confirmed its cooldown. Physical-device performance was outside this review.
 
 [Per-cast camera samples](captures.json) · [Scorecard with evidence hashes](scorecard.json)
 
