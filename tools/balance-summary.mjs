@@ -76,35 +76,50 @@ const sources = rows.reduce((o, r) => ((o[r.balanceSource ?? 'inferred'] = (o[r.
 const dmg = (id) => (balance.abilities[id]?.effects ?? []).filter((f) => f.op === 'damage').reduce((n, f) => n + f.amount, 0);
 const entry = (id) => balance.abilities[id];
 L.push('# Balance report — all packs', '',
-  `Inputs: \`presets/balance.json\` (${balance.generatedAt}), ${Object.keys(balance.abilities).length} live castables; sources ${Object.entries(sources).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
-  `Numbers are the sandbox's own: 10 HP per blow, one blow per body per 0.45 s, duel cooldown max(preset, 1.5) s, one cast at a standard Cluster(7) of Standard dummies (see [balance-data.md](balance-data.md)).`,
+  `Inputs: \`presets/balance.json\` (${balance.generatedAt}), ${Object.keys(balance.abilities).length} live castables; sources ${Object.entries(sources).map(([k, v]) => `${k} ${v}`).join(', ')}. Governance: \`${balance.rules.governance ?? 'none'}\`.`,
+  `Raw measurement: 10 HP per blow, one blow per body per 0.45 s, against a Cluster(7) of Standard dummies that never leave the volume, 20 s cap. That number is \`measured\` / \`governance.rawStationaryDamage\`. It is an upper bound for a target that stands still.`,
+  `What the duel spends is \`governance.stationaryDamage\` (role window; never an Archmage's 150) and the simulator's value/s is built from that. \`governance.competitiveDamage\` is the moving-target expectation (stationary × the role's movement factor). It is not a second sandbox run and it is not a win rate.`,
   `Simulator: seed ${seed}, ${trials} mirror trials per ability, mirror = head-to-head vs the ${global.baseline.length} abilities nearest the roster median (\`${global.baseline.join(', ')}\`, median value/s ${fmt(global.median.efficiency)}; trials split between them).`,
-  `Regenerate: \`node tools/measure-balance.mjs\` then \`node tools/balance-summary.mjs\`.`, '');
+  `Regenerate: \`node tools/measure-balance.mjs\` then \`node tools/rebalance-roster.mjs\` then \`node tools/balance-summary.mjs\`.`, '');
 
 const med = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
 // Key findings (computed from the table, written once here so the summary leads with them)
 {
   const ents = Object.entries(balance.abilities);
   const hp = balance.rules.wizardHp ?? { apprentice: 90, adept: 120, archmage: 150 };
-  const oneShot = (t) => ents.filter(([id]) => dmg(id) >= t).map(([id]) => id);
-  const capped = ents.filter(([, e]) => /still live at the 20 s cap/.test(e.notes ?? '') && !e.effects.some((f) => f.op === 'spawn')).map(([id]) => id);
-  const summons = ents.filter(([, e]) => e.effects.some((f) => f.op === 'spawn')).map(([id]) => `${id} (${dmg(id)})`);
-  const zeroDmg = ents.filter(([id]) => dmg(id) === 0);
-  const buffs = zeroDmg.filter(([, e]) => /self buff/.test(e.notes ?? '')).map(([id]) => id);
-  const cond = zeroDmg.filter(([, e]) => !/self buff/.test(e.notes ?? '')).map(([id]) => id);
-  const single = ents.filter(([id]) => dmg(id) === 10).length;
-  const packMed = packs.map((p) => [p, med(byDir[p].map((j) => dmg(j.uid)))]).sort((a, b) => a[1] - b[1]);
+  const gov = (id) => entry(id)?.governance ?? {};
+  const roleOf = (id) => gov(id).role ?? 'strike';
+  const rawOf = (id) => gov(id).rawStationaryDamage ?? dmg(id);
+  const statOf = (id) => gov(id).stationaryDamage ?? dmg(id);
+  const roleMed = (role) => med(ents.filter(([id]) => roleOf(id) === role).map(([id]) => statOf(id)));
+  const packMedStat = packs.map((p) => [p, med(byDir[p].map((j) => statOf(j.uid)))]).sort((a, b) => (a[1] ?? 0) - (b[1] ?? 0));
+  const packMedRaw = packs.map((p) => [p, med(byDir[p].map((j) => rawOf(j.uid)))]).sort((a, b) => (a[1] ?? 0) - (b[1] ?? 0));
+  const killers = ents.filter(([, e]) => (e.governance?.rawStationaryDamage ?? 0) >= hp.archmage).map(([id, e]) => `${id} raw ${e.governance.rawStationaryDamage} → stationary ${e.governance.stationaryDamage} / competitive ${e.governance.competitiveDamage} (${e.governance.role})`);
+  const stationaryKills = ents.filter(([id]) => statOf(id) >= hp.archmage).map(([id]) => id);
+  const stillLive = ents.filter(([, e]) => /still live at the 20 s cap/.test(e.notes ?? ''));
+  const byRole = {};
+  for (const [id] of ents) byRole[roleOf(id)] = (byRole[roleOf(id)] ?? 0) + 1;
+  const zeroStationary = ents.filter(([id]) => statOf(id) === 0);
+  const supportIds = zeroStationary.filter(([id]) => roleOf(id) === 'support' || roleOf(id) === 'defense').map(([id]) => `${id} (${roleOf(id)})`);
+  const condIds = zeroStationary.filter(([id]) => roleOf(id) === 'conditional').map(([id]) => id);
   const slowest = [...ents].filter(([, e]) => e.castTime > 0).sort((a, b) => b[1].castTime - a[1].castTime)[0];
   const longCd = packs.map((p) => [p, med(byDir[p].map((j) => entry(j.uid).cooldown))]).filter(([, c]) => c >= 4);
   let topCombo = null;
-  for (const res of Object.values(packResults)) for (const pr of res.matrix?.pairs ?? []) if (!topCombo || pr.combo.synergy > topCombo.combo.synergy) topCombo = pr;
+  let comboOver = 0;
+  let fusionOver = 0;
+  for (const res of Object.values(packResults)) for (const pr of res.matrix?.pairs ?? []) {
+    if (!topCombo || pr.combo.synergy > topCombo.combo.synergy) topCombo = pr;
+    if (pr.flags?.includes('combo-overtuned')) comboOver++;
+    if (pr.flags?.includes('fusion-over-budget')) fusionOver++;
+  }
   L.push('## Key findings', '',
-    `1. **Two damage scales share one duel.** ${single} of ${ents.length} casts land exactly one blow (10 HP) on one target per cast. Median damage per cast by pack runs from ${packMed.slice(0, 1).map(([p, v]) => `${v} (${p})`)} to ${packMed.slice(-1).map(([p, v]) => `${v} (${p})`)}: ${packMed.map(([p, v]) => `${p} ${v}`).join(', ')}. Lingering zones and capsules strike a standing body every 0.45 s for as long as they touch it, so the Linear, Linear Ext, Linear Extended, Handcast and Collective casts sit 5–13× above the Codex, Atlas, VFX Shots and Matrix casts.`,
-    `2. **One cast ends a duel.** Against the duel's wizard HP (apprentice ${hp.apprentice}, adept ${hp.adept}, archmage ${hp.archmage}), ${oneShot(hp.apprentice).length} casts take an apprentice from full in one cast, ${oneShot(hp.adept).length} an adept and ${oneShot(hp.archmage).length} an archmage (${oneShot(hp.archmage).join(', ')}). This assumes the target stands in the cast (see the limits in balance-data.md).`,
-    `3. **Casts that never end.** ${capped.join(', ')} were still live at the 20 s measurement cap, hitting 3 bodies 43 times each: their damage per cast is bounded by the cap, not by the ability. They top the roster by z. The summons ${summons.join(', ')} are also out until recalled.`,
-    `4. **${zeroDmg.length} casts deal no damage at all** on the standard target set, even on a fresh-page retry: ${cond.length} conditional or support casts (${cond.join(', ')}) that need allies, incoming attacks or a heartbeat, and ${buffs.length} self buffs (${buffs.join(', ')}) that only set a caster status. The duel AI never casts some of them (see Dead below). They need their own rule, not a damage number.`,
-    `5. **Long cooldowns starve whole packs.** Packs whose median duel cooldown is 4 s or more: ${longCd.map(([p, c]) => `${p} ${c} s`).join(', ') || 'none'}; their median value/s is the lowest in the table below. ${slowest ? `The slowest cast to land is ${slowest[0]} (${slowest[1].castTime} s from cast to first blow).` : ''}`,
-    `6. **No combo breaks the budget.** ${topCombo ? `The strongest pair is ${topCombo.a} → ${topCombo.b} (${topCombo.reaction.ab.name}), ${fmt(topCombo.combo.synergy)} × the two solos` : 'No pair was simulated'}; none passes the 1.75 × combo-overtuned threshold and no fusion is over budget. No ability is degenerate.`, '');
+    `1. **Stationary is not the duel.** Raw blow counts still use 10 HP every 0.45 s on a body that never leaves the volume. Role budgets compress that into a damage window. Roster roles: ${Object.entries(byRole).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}. Median stationary damage by role: ${Object.keys(byRole).sort().map((r) => `${r} ${fmt(roleMed(r), 0)}`).join(', ')}.`,
+    `2. **No cast deletes an Archmage.** Wizard HP is apprentice ${hp.apprentice}, adept ${hp.adept}, archmage ${hp.archmage}. Casts whose raw stationary measurement reaches ${hp.archmage}: ${killers.length ? killers.join('; ') : 'none'}. Casts whose governed stationary damage still reaches ${hp.archmage}: ${stationaryKills.length ? stationaryKills.join(', ') : 'none'}. Competitive expectations are lower still, because a moving target does not stand in the volume for the whole window.`,
+    `3. **Persistent visuals outlive the damage.** ${stillLive.length} casts were still live at the 20 s measurement cap (${stillLive.map(([id]) => id).join(', ') || 'none'}). Their meshes are not shortened. Blows after the role window add 0 HP. Summons stay out until recalled; their damage window is the summon budget.`,
+    `4. **Pack medians were a measurement artifact.** Raw median damage per target by pack: ${packMedRaw.map(([p, v]) => `${p} ${fmt(v, 0)}`).join(', ')}. After the role window, median stationary damage: ${packMedStat.map(([p, v]) => `${p} ${fmt(v, 0)}`).join(', ')}. A lingering Linear gate and a one-blow Codex strike no longer share a duel just because one of them ticks for 20 s.`,
+    `5. **Zero damage is a role, not a hole.** ${zeroStationary.length} casts have stationary damage 0. Defense and support (${supportIds.join(', ') || 'none'}) are scored by shield and heal, not by chip damage. Conditionals (${condIds.join(', ') || 'none'}) stay at 0 until primed; the mirror that never primes them will still mark them dead, which is the gate working. See [balance-data.md](balance-data.md) and [ability-ai.md](ability-ai.md).`,
+    `6. **Cooldowns follow the role.** Packs whose median duel cooldown is 4 s or more: ${longCd.map(([p, c]) => `${p} ${c} s`).join(', ') || 'none'}. ${slowest ? `The slowest cast to land is ${slowest[0]} (${slowest[1].castTime} s from cast to first blow).` : ''} Persistent, summon and ultimate roles pay the longer floors on purpose.`,
+    `7. **Fusions stay inside budget; a few combos do not.** ${topCombo ? `The strongest pair is ${topCombo.a} → ${topCombo.b} (${topCombo.reaction.ab.name}), ${fmt(topCombo.combo.synergy)} × the two solos` : 'No pair was simulated'}. ${comboOver} pairs exceed the 1.75 × combo-overtuned line. ${fusionOver} fusions are over budget. A separate check (tests/framework/role-budgets.test.mjs) stacks every cast with all 115 mechanics and requires cast + mechanic × 0.45 to stay under 150.`, '');
 }
 
 // Saturation check
@@ -120,7 +135,7 @@ L.push('## Does the mirror discriminate?', '',
   'The old baseline (a 10-damage strike kit plus the ability, against that kit) put every ability at 1.0 once real numbers were in. Two fixes went into the simulator:', '',
   '- **Median reference.** Each ability now duels, alone, a panel of the 3 abilities nearest the roster median by value/s (trials split between them), so the fair result is 0.5 and one quirky reference does not skew every row.',
   '- **No interrupts for sandbox casts.** A balance entry\'s `castTime` is the measured time to the first blow (travel, rise), not a wind-up, and the duel never cancels a cast. Compiled entries carry `extra.uninterruptible`. Before this, the faster of two equal casts knocked the other out of every wind-up and won 100 % of trials (linear-extended/quake, 170 damage a cast, lost every duel to a 10-damage zone).', '',
-  `The rest of the saturation is real. Many abilities are far from the median (finding 1), and the duel is close to deterministic, so two casts that trade 10 HP blows end 1.0 or 0.0 depending on which lands first. ${near.length} abilities deal within ±${global.thresholds.shareMargin} of an even damage share against the median, and ${nearSat} of those still show 1.0 or 0.0. The reports therefore print the **damage share** (this ability's share of all damage dealt in the mirror; 0.5 = even), which is continuous: quartiles ${fmt(q(0.25))} / ${fmt(q(0.5))} / ${fmt(q(0.75))}. A win-rate flag also needs the damage share more than ${global.thresholds.shareMargin} off even.`, '');
+  `The rest of the saturation is real. Many abilities are far from the median (finding 1), and the duel is close to deterministic, so two casts of similar value end 1.0 or 0.0 depending on which lands first. ${near.length} abilities deal within ±${global.thresholds.shareMargin} of an even damage share against the median, and ${nearSat} of those still show 1.0 or 0.0. The reports therefore print the **damage share** (this ability's share of all damage dealt in the mirror; 0.5 = even), which is continuous: quartiles ${fmt(q(0.25))} / ${fmt(q(0.5))} / ${fmt(q(0.75))}. A win-rate flag also needs the damage share more than ${global.thresholds.shareMargin} off even.`, '');
 
 // Per-pack table
 L.push('## Per pack', '', '| pack | abilities | sources | median value/s | median dmg/cast (1 target) | median cooldown | over | under | degenerate | dead | combo-overtuned pairs | report |', '|---|---|---|---|---|---|---|---|---|---|---|---|');
@@ -172,11 +187,12 @@ L.push('');
 const ents = Object.entries(balance.abilities);
 const big = [...ents].sort((a, b) => (b[1].measured?.damagePerCast ?? 0) - (a[1].measured?.damagePerCast ?? 0)).slice(0, 10);
 const slow = [...ents].filter(([, e]) => e.castTime > 0).sort((a, b) => b[1].castTime - a[1].castTime).slice(0, 8);
-L.push('## Measured extremes', '', 'Most HP-equivalent damage per cast, summed over all 7 bodies:', '');
+L.push('## Measured extremes', '',
+  'Raw stationary measurement, summed over all 7 bodies (10 HP × blows). This is not the HP the duel spends. The duel spends `governance.stationaryDamage` on the most-hit body, inside the role window.', '');
 for (const [id, e] of big) L.push(`- ${id}: ${e.measured.damagePerCast} (${e.measured.blowsPerCast} blows on ${e.targetsHit} bodies, live ${e.duration} s${e.notes ? `; ${e.notes}` : ''})`);
 L.push('', 'Slowest to land (time from cast to first blow):', '');
 for (const [id, e] of slow) L.push(`- ${id}: ${e.castTime} s`);
-L.push('', `Single-blow casts (10 HP to one target): ${ents.filter(([id]) => dmg(id) === 10).length}; casts that hit all 7 bodies: ${ents.filter(([, e]) => e.targetsHit === 7).length}.`, '');
+L.push('', `Casts whose governed stationary damage is a single raw blow scaled into a role floor (raw ≤ 10): ${ents.filter(([, e]) => (e.governance?.rawBlows ?? 99) <= 1).length}. Casts that hit all 7 bodies: ${ents.filter(([, e]) => e.targetsHit === 7).length}. No governed stationary total is 10; the old "exactly 10 HP" scale is the raw measurement only.`, '');
 
 fs.writeFileSync(out, L.join('\n'));
 process.stderr.write(`wrote ${out}\n`);

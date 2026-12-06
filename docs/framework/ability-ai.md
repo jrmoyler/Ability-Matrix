@@ -63,7 +63,8 @@ score = gates × Σ w·value × Π (1 − w·(1 − modifier))
 Each function in `CONSIDERATIONS` is pure, `(c) → { value: 0..1, reason }`.
 
 - **Gates** (a value of 0 rejects the row): `eligible` (caster kind is in `ability.casters`),
-  `inRange`, `affordability` (cannot pay), `cooldownReady`, and the host's `canCast`.
+  `inRange`, `affordability` (cannot pay), `cooldownReady`, `conditionReady`, and the host's `canCast`.
+  `conditionReady` is 0 for a conditional cast until an enemy is statused, a threat is incoming, or `ctx.primed` is set. Every other cast passes it.
 - **Values** (0 means the consideration does not apply):
   - `expectedValue`: damage compared with remaining health. Finishers score about 0.85–1 and overkill is trimmed.
   - `areaValue`: (enemies hit − 1) / 3.
@@ -74,6 +75,7 @@ Each function in `CONSIDERATIONS` is pure, `(c) → { value: 0..1, reason }`.
   - `setupValue`: this hit leaves a status that another of my ready abilities can react with.
   - `threat`: the target's power, normalised.
   - `structure`: the target is a building or vehicle (siege).
+  - `roleFit`: a guard or a heal scores when someone is hurt, and almost nothing when they are healthy. A conditional that has already passed its gate scores as a payoff. Area and summons score as commitments, not as free damage.
 - **Modifiers** (1 means no penalty):
   - `affordability`: cost relative to the pool, with a penalty for dipping into `reserve`.
   - `friendlyFire`: damage that hits allies or self, or heals that hit enemies.

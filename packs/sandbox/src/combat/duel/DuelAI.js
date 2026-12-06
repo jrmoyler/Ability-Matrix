@@ -40,7 +40,7 @@ export const RANGE_BAND = 2.2;
  * @param {{distance: number, ready: (id: string) => boolean, lastUsed?: Map<string, number>, random?: () => number}} ctx
  * @returns {object|null} the entry, or null if nothing fits
  */
-export function chooseCast(loadout, { distance, ready, lastUsed = new Map(), random = Math.random }) {
+export function chooseCast(loadout, { distance, ready, lastUsed = new Map(), random = Math.random, sense = null }) {
   const fits = loadout.filter((entry) => {
     if (!ready(entry.id)) return false;
     const max = (entry.range ?? 18) + 1;
@@ -48,17 +48,50 @@ export function chooseCast(loadout, { distance, ready, lastUsed = new Map(), ran
     return distance <= max && distance >= min;
   });
   if (!fits.length) return null;
-  // Least recently used first; a little noise so equal ones alternate.
+  // Least recently used first, with a role bias. Conditionals wait until something
+  // has primed them. Guards and heals wait until the caster is actually hurt.
+  // A little noise so equal ones alternate.
   let best = null;
   let bestScore = Infinity;
   for (const entry of fits) {
-    const score = (lastUsed.get(entry.id) ?? -1e9) + random() * 0.5;
+    let bias = 0;
+    if (entry.role === 'conditional' && !sense?.primed) bias += 6;
+    if ((entry.role === 'defense' || entry.role === 'support') && (sense?.selfHp ?? 1) > 0.62) bias += 3;
+    const score = (lastUsed.get(entry.id) ?? -1e9) + bias + random() * 0.5;
     if (score < bestScore) {
       bestScore = score;
       best = entry;
     }
   }
   return best;
+}
+
+/**
+ * Step out of volumes. Persistent casts keep their silhouette; standing in
+ * one is what the stationary measurement assumes, and a duel does not.
+ *
+ * @param {{x:number,z:number}} self
+ * @param {Array<{x:number,z:number,radius?:number}>} zones
+ * @param {number} speed
+ * @returns {{x:number,z:number}|null}
+ */
+export function fleeZones(self, zones, speed) {
+  let x = 0;
+  let z = 0;
+  for (const zone of zones ?? []) {
+    const dx = self.x - zone.x;
+    const dz = self.z - zone.z;
+    const dist = Math.hypot(dx, dz) || 0.001;
+    const reach = (zone.radius ?? 2.4) + 0.4;
+    if (dist > reach) continue;
+    const push = (reach - dist) / reach;
+    x += (dx / dist) * push;
+    z += (dz / dist) * push;
+  }
+  const len = Math.hypot(x, z);
+  if (len < 0.08) return null;
+  const pace = speed * 1.45;
+  return { x: (x / len) * pace, z: (z / len) * pace };
 }
 
 /**
@@ -162,7 +195,7 @@ export class DuelBrain {
    * this with the framework's AbilityAI; movement, telegraph and aim stay here.
    */
   pick(distance, sense) {
-    return chooseCast(this.loadout, { distance, ready: (id) => this.ready(id), lastUsed: this.lastUsed, random: this.random });
+    return chooseCast(this.loadout, { distance, ready: (id) => this.ready(id), lastUsed: this.lastUsed, random: this.random, sense });
   }
 
   _interval() {
