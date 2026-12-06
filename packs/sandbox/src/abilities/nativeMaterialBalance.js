@@ -2,6 +2,13 @@
 // these presentation ratios after that sync so live edits and pooled reuse
 // retain the authored animation and palette.
 const balances = {
+  // Reserve the near-white stop for a moving pulse. The lowered wash reveals
+  // the separate brass plates and the direction in which the lotus opens.
+  sanctuary: {
+    petalMaterial: { uCup: 1.23, uSegmentGap: 1.30, uLightGlow: 0.72, uPulseGlow: 0.80 },
+    floorMaterial: { uFill: 0.71, uRimGlow: 0.66, uVeinGlow: 0.78 },
+    orbMaterial: { uGlow: 0.62, uRayLength: 0.81 },
+  },
   ionstorm: {
     shellMaterial: { uIntensity: 0.42, uBandGlow: 0.7 },
     bodyMaterial: { uIntensity: 0.39, uCoreSharp: 1.7, uCoreGlow: 0.45, uBandGlow: 1.25 },

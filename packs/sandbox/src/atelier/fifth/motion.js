@@ -1,3 +1,5 @@
+import { sculpt } from '../sculpture/surface.js';
+import { instruments } from '../sculpture/instruments.js';
 import { BufferAttribute, BufferGeometry, DynamicDrawUsage, Mesh } from 'three';
 import {
   TAU,
@@ -19,7 +21,7 @@ import {
 const ember = () => neon('#ff8558'),
   chalk = () => neon('#fff0cf'),
   enamel = () => metal('#285969', '#123a40');
-export const motion = [
+const authored = [
   {
     id: 'vaulting-spar',
     label: 'Vaulting Spar',
@@ -104,6 +106,8 @@ export const motion = [
   },
   {
     id: 'banked-slalom',
+    panelColors: ['#394d64','#96cbd5','#fff5df'],
+    reliefScale: 0.37,
     contactScale: 0.65,
     label: 'Banked Slalom',
     element: 'motion',
@@ -309,6 +313,7 @@ export const motion = [
   },
   {
     id: 'relay-handoff',
+    reliefScale: 0.37,
     contactScale: 0.69,
     label: 'Relay Handoff',
     element: 'motion',
@@ -397,6 +402,7 @@ export const motion = [
   },
   {
     id: 'skipjack-trio',
+    reliefScale: 0.50,
     contactScale: 0.65,
     label: 'Skipjack Trio',
     element: 'motion',
@@ -493,3 +499,5 @@ function skipHeight(p) {
   return 0.18 + (1.7 - leg * 0.38) * Math.sin(Math.PI * (hops - leg));
 }
 const silkEdges = [-1, -0.83, 0.79, 1];
+
+export const motion = authored.map(spell => sculpt(spell, instruments));

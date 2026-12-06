@@ -1,3 +1,4 @@
+import { natureSurface } from '../surfaces/nature.js';
 import {stream} from './fields.js';
 import {at,cos,gem,group,loop,orb,palette,phase,pi,plaque,revolve,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
 
@@ -141,4 +142,4 @@ export const nature=[
       });
     }
   )
-];
+].map(natureSurface);

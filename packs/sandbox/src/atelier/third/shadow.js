@@ -1,3 +1,4 @@
+import { shadowSurface } from '../surfaces/shadow.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
 const dusk=['#b090ff','#eddcff','#7235bf','#b44ea8'];
@@ -158,4 +159,4 @@ export const shadows=[
       }
     }
   })
-];
+].map(shadowSurface);

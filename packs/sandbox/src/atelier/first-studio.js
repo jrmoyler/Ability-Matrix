@@ -1,6 +1,7 @@
 import { forgedBlock } from './stock.js';
 import * as T from 'three';
 import {frame} from '../core/FrameUniforms.js';
+import {quarry} from './release/quarry.js';
 import {sculptures} from './first-solids.js';
 import {opticalMaterial,dialEtching} from './first-optics.js';
 import {brandMaterial} from './first-brand.js';
@@ -14,6 +15,7 @@ export function ease(t) { t = unit(t); return t*t*(3-2*t); }
 export const arch = t => sin(Math.PI*unit(t));
 const shapes = {
   ...sculptures,
+  ...quarry,
   dialEtch:()=>new T.PlaneGeometry(1,1),
   slab: () => forgedBlock(1,1,1),
   pebble: () => new T.IcosahedronGeometry(.5,0),
@@ -66,7 +68,11 @@ function surface(element) {
       ${element==='earth'?`
       float seam=abs(sin((vP.y+vP.x*.18)*18.+sin(vP.z*5.+vP.x*4.)*1.7));
       float cleft=1.-smoothstep(.025,.095,seam);
-      col*=.79+.21*rough;
+      float bedding=.5+.5*sin(25.*vP.y+2.1*vP.x+1.4*sin(4.6*vP.z));
+      float grit=.5+.5*sin(dot(vP,vec3(18.,8.,29.))+3.8*sin(dot(vP,vec3(2.,5.,3.))));
+      float mica=pow(max(0.,dot(n,normalize(light+normalize(vEye)))),27.)*step(.91,grit);
+      col*=.69+.14*rough+.13*bedding+.09*grit;
+      col+=vec3(.18,.15,.10)*mica;
       col=mix(col,col*vec3(.3,.39,.48),cleft*.74);
       `:''}
       gl_FragColor=vec4(col,uFade);
@@ -82,7 +88,8 @@ class Studio {
     this.paint=surface(element);
     this.optics=element==='frost'?opticalMaterial(this.paint.uniforms,'ice'):
       (element==='water'&&id!=='nautiluswake')?opticalMaterial(this.paint.uniforms,'water'):null;
-    const pigments=element==='earth'?['#48423e','#9c826c','#e5c7a0','#58605a','#b34f33','#c7bfb1']:sr[element];
+    const pigments=element==='earth'?['#47443f','#927b64','#c2a68b','#59615d','#874c3d','#adad9f']:
+      element==='storm'?['#2b324a','#6474ac','#d7fbff','#b78050']:sr[element];
     this.inks=pigments.map(c=>new T.Color(c));
     if(id==='brandskipper')this.inks.push(new T.Color(1,2,0),new T.Color(.56,2,0),new T.Color(.16,2,0));
     this.batches={};

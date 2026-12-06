@@ -1,3 +1,4 @@
+import { voidSurface } from '../surfaces/void.js';
 import { forgedBlock } from '../stock.js';
 import { enamel,luminous,piece,joint,plate,hoop,wire,bead,turned,ribbon,motif,tau,ease,breathe } from './forms.js';
 
@@ -184,4 +185,4 @@ export const voidSpells = [
       walls.forEach((p,i)=>{p.scale.y=ease(.04*i,.25+.04*i,t);p.visible=p.scale.y>.001;p.rotation.x=-ease(.42+.025*i,.59+.026*i,t)*(Math.PI*.65);p.position.z=1.67+ease(.60,.76,t)*.32;});
       if(t>.57&&t<.67)hit('burial',0,0,2.85);
     }}
-].map(s=>({...s,element:'void',accent:'#aa97ef'}));
+].map(s=>({...s,element:'void',accent:'#aa97ef'})).map(voidSurface);

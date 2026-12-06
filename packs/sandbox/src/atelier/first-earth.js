@@ -3,25 +3,25 @@ const earth=(...args)=>scene('earth',...args);
 export const earthSpells=[
   earth('trilithon','Walking Trilithon','A lintel balances on two stone legs and strides forward. Each footfall pounds its own patch of ground.','line',17,1.27,3.1,(a,t,r,hit)=>{
     const u=ease(ramp(t,.055,.87)),z=r*u,cycles=u*4;
-    a.mark('lintel',1,0,2.73+.17*Math.abs(sin(cycles*Math.PI)),z,3.09,.7,1.04,0,0,.08*sin(cycles*Math.PI));
+    a.mark('bedBlock',1,0,2.73+.17*Math.abs(sin(cycles*Math.PI)),z,3.09,.7,1.04,0,0,.08*sin(cycles*Math.PI));
     const crown=2.73+.17*Math.abs(sin(cycles*Math.PI));
     for(let j=0;j<4;j++){
       const xx=(j-1.5)*.58;
-      a.mark('shale',3,xx,crown+.24,z-.27,.55,.22,.52,.03,j*.55);
+      a.mark('splitShale',3,xx,crown+.24,z-.27,.55,.22,.52,.03,j*.55);
       a.link(j%2?5:4,xx-.14,crown-.15,z-.51,xx,crown+.12,z-.51,.067);
       a.link(j%2?5:4,xx,crown+.12,z-.51,xx+.14,crown-.1,z-.51,.067);
     }
     for(const s of [-1,1]){
       const p=(cycles+(s>0?.5:0))%1,step=Math.max(0,sin(p*tau)),footZ=z+cos(p*tau)*.89,y=.23+.94*step;
-      a.link(0,s*.92,2.57,z,s*1.04,y,footZ,.81,'menhir');
-      a.mark('capstone',1,s*1.20,y,footZ,1.07,.59,1.31,0,s*.16);
+      a.link(0,s*.92,2.57,z,s*1.04,y,footZ,.81,'standingStone');
+      a.mark('bedBlock',1,s*1.20,y,footZ,1.07,.59,1.31,0,s*.16);
       const buttress=1.2+.15*sin(p*tau);
-      a.mark('shale',3,s*1.04,buttress,footZ*.44+z*.56,.74,.3,.68,0,s*.54,s*.2);
+      a.mark('splitShale',3,s*1.04,buttress,footZ*.44+z*.56,.74,.3,.68,0,s*.54,s*.2);
       for(let j=0;j<4;j++){
         const q=(p-.48)*2.7;
         if(q<=0||q>=1)continue;
         const h=(j-1.5)*.49,d=(.4+1.09*q);
-        a.mark('shale',j%3?0:2,s*(1.2+cos(h)*d),.09+.28*arch(q),footZ+sin(h)*d,.27,.15+.19*arch(q),.49,0,h,s*q);
+        a.mark('splitShale',j%3?0:2,s*(1.2+cos(h)*d),.09+.28*arch(q),footZ+sin(h)*d,.27,.15+.19*arch(q),.49,0,h,s*q);
       }
       if(t>.11&&t<.87&&p>.49&&p<.62){hit(Math.floor(cycles+(s>0?.5:0))*2+(s>0?1:0),s*1.04,footZ,1.27);fringe(a,(p-.49)/.13,s*1.04,.1,footZ,7,1.08,.52);}
     }
@@ -39,16 +39,16 @@ export const earthSpells=[
         a.link(5,middle,.19,z-.49,toothX,.19,mz,.072*p);
         a.link(0,toothX,.13,mz,next,.13,z+r/count-.49,.24*p);
       }
-      a.mark('shale',s>0?0:1,x,.27+.14*p,z,1.39,.74,Math.min(1.10,r/count*.72),0,angle,s*.21);
+      a.mark('splitShale',s>0?0:1,x,.27+.14*p,z,1.39,.74,Math.min(1.10,r/count*.72),0,angle,s*.21);
       // An iron-rich red stratum crosses the cut face, and the opposite
       // graphite tooth seats into the dark seam behind it.
-      a.mark('shale',s>0?3:2,x-.05*s,.4+.14*p,z-.05,.92,.11,.74,0,angle,s*.21);
-      a.mark('shale',s>0?4:3,x-s*.73,.27+.15*p,z+.32,.68,.42,.61,0,angle+s*.17,s*.26);
+      a.mark('splitShale',s>0?3:2,x-.05*s,.4+.14*p,z-.05,.92,.11,.74,0,angle,s*.21);
+      a.mark('splitShale',s>0?4:3,x-s*.73,.27+.15*p,z+.32,.68,.42,.61,0,angle+s*.17,s*.26);
       if(p>.32&&p<.97)hit(i,x,z,1.14);
     }
     const carrier=1.20*sin(u*count*.59-.7);
     a.mark('gnomon',0,carrier,.61,u*r,1.10,1.38,1.79,.51,0,.04);
-    a.mark('shale',2,carrier,1.03,u*r-.16,.41,.26,.72,.53);
+    a.mark('splitShale',2,carrier,1.03,u*r-.16,.41,.26,.72,.53);
   }),
   earth('cairnfall','Cantilever Cairn','A leaning stack of stones topples out from the centre. The capstone lands last and farthest.','zone',20,3.7,2.5,(a,t,r,hit)=>{
     let x=-1.35,y=.38;
@@ -61,15 +61,15 @@ export const earthSpells=[
       const zz=sin(i*2.13)*1.07*p;
       if(tumble>.03&&tumble<.98){
         const dirt=.78*tumble;
-        a.mark('shale',3,cx+.35*dirt,.16+.31*arch(tumble),zz-.56*dirt,.28,.24,.34,i,tumble*3);
-        a.mark('shale',5,cx-.65*dirt,.13+.33*arch(tumble),zz+.25*dirt,.20,.21,.24,0,-tumble*2,i);
+        a.mark('splitShale',3,cx+.35*dirt,.16+.31*arch(tumble),zz-.56*dirt,.28,.24,.34,i,tumble*3);
+        a.mark('splitShale',5,cx-.65*dirt,.13+.33*arch(tumble),zz+.25*dirt,.20,.21,.24,0,-tumble*2,i);
       }
 
-      a.mark('capstone',i===3?3:i%2,cx,cy,zz,1.56-i*.09,.89*built,1.28-i*.052,0,i*.61,-angle);
-      a.mark('shale',i%2?4:5,cx+.07,cy+.12,zz-.35,.83,.17*built,.58,.08,i*.61,-angle);
+      a.mark('bedBlock',i===3?3:i%2,cx,cy,zz,1.70-i*.085,.82*built,1.43-i*.06,0,i*.61,-angle);
+      a.mark('splitShale',i%2?4:5,cx+.07,cy+.12,zz-.35,.83,.17*built,.58,.08,i*.61,-angle);
       if(i===5){
-        a.mark('capstone',3,cx,cy+.13,zz,1.43,.95,1.19,.16,i*.61,-angle);
-        if(p>.87)fringe(a,jolt,cx,.21,zz,11,1.69,1.22,'shale');
+        a.mark('bedBlock',3,cx,cy+.13,zz,1.43,.95,1.19,.16,i*.61,-angle);
+        if(p>.87)fringe(a,jolt,cx,.21,zz,11,1.69,1.22,'splitShale');
       }
       if(p>.9 && jolt<.94)hit(i,cx,zz,i===5?1.48:.92);
       x+=sin(angle)*.72;y+=cos(angle)*.53*built;
@@ -101,19 +101,19 @@ export const earthSpells=[
         a.mark('counter',j===3?4:j===0?3:1,x,height,z,.87,.5,.85,0,0,Math.PI/2);
         for(let n=0;n<=j;n++){
           const h=-.63+n*.37;
-          a.mark('shale',j===0?2:0,x,height+sin(h)*.32,z-cos(h)*.38,.27,.074,.044,-h,0,.12);
+          a.mark('splitShale',j===0?2:0,x,height+sin(h)*.32,z-cos(h)*.38,.27,.074,.044,-h,0,.12);
         }
         if(p>.06&&p<.95)hit(i,x,z,.74);
       }
-      for(const k of [-1,1])a.mark('menhir',0,k*2.85,height*.72,z,.45,1.42*height,.73);
+      for(const k of [-1,1])a.mark('standingStone',0,k*2.85,height*.72,z,.45,1.42*height,.73);
       const strike=ramp(t,.408+i*.16,.60+i*.16);
       if(strike>0&&strike<1){
         const stopX=-s*2.66;
-        a.mark('shale',2,stopX,height+.1,z,.38,.52*(1-strike),.47);
+        a.mark('splitShale',2,stopX,height+.1,z,.38,.52*(1-strike),.47);
         for(let n=0;n<8;n++){
           const dx=-s*(.34+.91*((n*5)%9)/9)*strike,zz=z+sin(n*2.4)*.96*strike;
           const heightNow=height*(1-strike)+(.65+.66*((n*3)%7)/7)*arch(strike);
-          a.mark('shale',n%3===0?4:n%2?5:0,stopX+dx,heightNow,zz,.14+.09*(n%2),.13,.34,n,strike*5,-s*strike*4);
+          a.mark('splitShale',n%3===0?4:n%2?5:0,stopX+dx,heightNow,zz,.14+.09*(n%2),.13,.34,n,strike*5,-s*strike*4);
         }
       }
     }

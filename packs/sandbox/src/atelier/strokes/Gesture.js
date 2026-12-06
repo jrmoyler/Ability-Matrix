@@ -6,13 +6,13 @@ import { settings } from '../../config/settings.js';
 import { frame } from '../../core/FrameUniforms.js';
 import { LAYER } from '../../core/Layers.js';
 import { paths } from './paths.js';
-import { finishes, cutEdge } from './finishes.js';
+import { finishFor, cutEdge } from './finishes.js';
 
 const sections = 48;
 // A folded blade section gives the front, spine and underside different normals.
 const section = [[-1,0],[-.6,.21],[.22,.38],[1,0],[.24,-.22],[-.65,-.16],[-1,0]];
 
-function geometryFor(profile, line, reach, element) {
+function geometryFor(profile, line, reach, element, centerline) {
   const positions = [], coordinates = [], indices = [];
   const up = new Vector3(0,1,0), tangent = new Vector3(), side = new Vector3();
   const lift = new Vector3(), center = new Vector3(), vertex = new Vector3();
@@ -25,6 +25,7 @@ function geometryFor(profile, line, reach, element) {
     for (let i = 0; i <= sections; i++) {
       const s = i / sections;
       curve.getPoint(s,center);
+      if (copy === 0) center.toArray(centerline, i * 3);
       curve.getTangent(s,tangent);
       if (i === 0) {
         side.crossVectors(tangent,Math.abs(tangent.y) < .94 ? up : new Vector3(0,0,1)).normalize();
@@ -56,7 +57,9 @@ export class Gesture {
   constructor(group, spell) {
     this.spell = spell;
     this.profile = paths[spell.id];
-    const [body,lit,edge,grain] = finishes[spell.element];
+    this.centerline = new Float32Array(3 * (sections + 1));
+    this.nextPoint = new Vector3();
+    const [body,lit,edge,grain] = finishFor(spell);
     const material = new ShaderMaterial({
       transparent:true,depthWrite:false,side:DoubleSide,forceSinglePass:true,
       uniforms:{clock:{value:0},opacity:{value:1},glow:frame.uGlobalGlow,body:{value:new Color(body)},lit:{value:new Color(lit)},edge:{value:new Color(edge)}},
@@ -107,8 +110,20 @@ export class Gesture {
     const length = this.spell.cast === 'line' ? reach : 1;
     if (reduced || length === this.length) return;
     this.mesh.geometry.dispose();
-    this.mesh.geometry = geometryFor(this.profile,this.spell.cast === 'line',length,this.spell.element);
+    this.mesh.geometry = geometryFor(this.profile,this.spell.cast === 'line',length,this.spell.element,this.centerline);
     this.length = length;
+  }
+
+  // Sample the same leading edge the shader reveals, including bends and dives.
+  lightPoint(t, out) {
+    if (this.reduced || t < this.profile.start || t > this.profile.end) return false;
+    const progress = (t - this.profile.start) / (this.profile.end - this.profile.start);
+    const sample = Math.min(1, 1.62 * progress) * sections;
+    const index = Math.min(sections - 1, Math.floor(sample));
+    out.fromArray(this.centerline, index * 3);
+    this.nextPoint.fromArray(this.centerline, (index + 1) * 3);
+    out.lerp(this.nextPoint, sample - index);
+    return true;
   }
 
   update(t) {

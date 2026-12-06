@@ -1,3 +1,4 @@
+import { gravitySurface } from '../surfaces/gravity.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 const iron=['#dfbb99','#fff0b9','#a16fff','#7aa9b3'];
 function gravity(id,label,hint,cast,range,radius,duration,paint) {
@@ -157,4 +158,4 @@ export const gravities=[
       }
     }
   })
-];
+].map(gravitySurface);

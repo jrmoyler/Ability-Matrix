@@ -192,3 +192,23 @@ test('every final spellbook entry opens a distinct 96px raster glyph in the shel
   }
   assert.equal(contents.size, 9);
 });
+
+test('a reused field follows its new aim and hides the previous landing response', (t) => {
+  const { instance, advance } = cast(t, 'spatialExcision', []);
+  advance(40);
+  const field = instance.response;
+  assert.equal(field.visible, true);
+  assert.ok(field.material.uniforms.reach.value > 0.9);
+  settings.spatialExcision.zoneRadius = 2.7;
+  advance(1);
+  assert.equal(field.material.uniforms.radius.value, 2.7);
+
+  instance.destroy();
+  instance.spawn(new Vector3(3, 0, -2), new Vector3(-1, 0, 0), 4);
+  assert.equal(field.visible, false);
+  assert.deepEqual(field.position.toArray(), [-1, 0, -2]);
+  assert.equal(field.rotation.y, -Math.PI / 2);
+  advance(30);
+  assert.equal(field.visible, true);
+  assert.equal(field.material.uniforms.distanceAlong.value, 4);
+});

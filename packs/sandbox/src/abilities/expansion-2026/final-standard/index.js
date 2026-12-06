@@ -7,6 +7,7 @@ import { bindExpansionCombat } from '../StandaloneCombat.js';
 import { impactForce } from '../ImpactForce.js';
 import { engravings } from './finishes.js';
 import { createForm } from './forms.js';
+import { makeFieldResponse } from './responses.js';
 import { clearRule, rules } from './rules.js';
 
 const entries = [
@@ -216,7 +217,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
     }
     createShaders() {
       this.form = createForm(id, palette);
-      this.group.add(this.form.group);
+      this.response = makeFieldResponse(id, palette);
+      this.group.add(this.form.group, this.response);
       this.floorMaterial = new ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -460,6 +462,27 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       u.uTime.value = pace;
       u.uPulse.value = this.pulse;
       u.uColor.value.set(this.config.accent);
+      // Keep the field anchored to the destination throughout travel; the wheel
+      // cuts only the road it has reached. The zone spells unfold on arrival.
+      const field = this.response.material.uniforms;
+      this.response.position.copy(this.end);
+      this.response.rotation.y = heading;
+      const road = id === 'lithicMomentum';
+      const unfold = Math.min(1, this.impactTime / 0.42);
+      field.reach.value = road ? 1 : (0.14 + 0.86 * unfold * (2 - unfold)) * fade;
+      field.alpha.value = (road ? 1 : travel ? 0 : Math.min(1, unfold * 2.7)) * fade * settings.global.opacity;
+      this.response.visible = field.alpha.value > 0.01;
+      field.clock.value = pace;
+      field.front.value = this.u;
+      field.life.value = t;
+      field.radius.value = this.config.zoneRadius;
+      field.distanceAlong.value = this.length;
+      field.glow.value = settings.global.glow * settings.global.shaderIntensity;
+      field.tint.value.set(this.config.accent);
+      field.rotation.value = f.rotation.y - heading;
+      field.formScale.value = scale;
+      field.audience.value = this.config.audienceRadius ?? 1;
+      field.focus.value = this.config.focusPhase ?? 0.5;
       this.form.materials[1].color.set(this.config.accent);
       this.form.materials[2].emissiveIntensity = 1 + 0.8 * this.pulse;
     }
@@ -472,6 +495,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.floor.geometry.dispose();
       this.floorMaterial.dispose();
       this.form.dispose();
+      this.response.geometry.dispose();
+      this.response.material.dispose();
       super.dispose();
     }
   }

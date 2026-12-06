@@ -21,19 +21,25 @@ export const fireSpells=[
         a.mark('slab',0,cx,1.15,cz,.39,1.9,.61,0,angle,s*.1);
         a.link(1,cx,1.98,cz,x+s*.25*dx,2.35,z+s*.25*dz,.34);
       }
+      // Refractory arch blocks run radially round the actual opening.
+      for(let stone=0;stone<7;stone++){
+        const arc=(stone+.5)*Math.PI/7, along=.70*cos(arc);
+        a.mark('capstone',stone===3?4:3,x+dx*along,1.79+.69*sin(arc),z+dz*along,
+          .43,.49,.73,0,angle,Math.PI/2-arc);
+      }
       a.mark('pebble',0,x,2.33,z,.69,.54,.71,0,angle);
-      a.fields.flame(x,z,.21,.4+1.28*door,(.6+1.52*door)*breathe,angle,i+2);
+      a.fields.flame(x,z,.21,.4+1.28*door,(.6+2.17*door)*breathe,angle,i+2);
       // A furnace exhaust rolls over the lintel as the gate opens. Keep its
       // incandescent core low and let the taller tongues lean out of the flue.
       for(let j=0;j<3;j++){
-        const draft=door*(.8+.2*sin(31*t+j*2+i));
+        const draft=door*(.87+.13*sin(20*t+j*2+i));
         a.fields.flame(x+(j-1)*.28, z+.18,2.12,.93*draft,(1.8+.48*(j%2))*draft,angle,j+i*3);
       }
       for(let j=0;j<5;j++){
         const p=ramp(k,j*.07,.65+j*.07),d=1+p*(2.45+j*.12);
         const hot=arch(p)*(.92-.06*j);
         const cx=x+sin(angle)*(d-.92)+dx*(j-2)*.19,cz=z+cos(angle)*(d-.92)+dz*(j-2)*.19;
-        a.fields.flame(cx,cz,.06,hot*1.77,hot*(2.21+j*.2)*breathe,angle,j*.86+i);
+        a.fields.flame(cx,cz,.06,hot*2.36,hot*(2.83+j*.27)*breathe,angle,j*.86+i);
         if(p>.05&&p<.96)hit(i,cx,cz,1.23);
       }
       if(t>delay)fringe(a,ramp(t,delay,.78+.06*(i+1)),x,.46,z,12,1.95,2.8,'pebble');
@@ -59,6 +65,11 @@ export const fireSpells=[
         fringe(a,i===3?ramp(t,.825,1):v,cx,.12,r*i/3,11,1.45,.91);
         if(v<.2 || (i===3 && t<.86))hit(i,cx,r*i/3,1.65);
         const age=ramp(t,.06+.79*i/3,.29+.79*i/3),cool=age<.26?6:age<.68?7:8;
+        const flare=arch(ramp(t,.06+.79*i/3-.012,.06+.79*i/3+.13));
+        for(let j=0;j<3;j++){
+          const arc=tau*j/3+.33*i, radius=.49+.35*age;
+          a.fields.flame(cx+cos(arc)*radius,r*i/3+sin(arc)*radius,.08,.87*flare,(1.38+.32*j)*flare,arc,i+j);
+        }
         a.mark('brandDie',cool,cx,.088,r*i/3,1.49,1.25,.12,-Math.PI/2,0,.23*i);
         for(let n=0;n<6;n++){
           const angle=n*tau/6+.43*i,spread=.57+.69*age;
@@ -99,7 +110,7 @@ export const fireSpells=[
         for(let j=0;j<3;j++){
           const q=j/3,sweep=(.33+q*.63)*flame;
           a.fields.flame(xx+(q-.28)*.65,y*.015+q*.18,y+.16+q*.49,
-            (.52+.35*q)*sweep,1.8*sweep,tilt+q*.36,2*i+j);
+            (.90+.43*q)*sweep,2.21*sweep,tilt+q*.36,2*i+j);
         }
       }
     }
@@ -119,6 +130,17 @@ export const fireSpells=[
       a.link(2,x+s*.22,y+.23,z+.42,x+s*.91*wingSize,y+.49+sin(roll)*s*.68,z+.33,.075);
       a.mark('pebble',0,x+s*.25,y+.25,z+.92,.105,.105,.09);
       a.link(1,x+s*.12,y,z-.66,x+s*.36,y-.09,z-1.44,.13);
+      // Four swept primaries articulate past the coal carapace. Incandescent
+      // edges converge on the wrist and pull into the wing during the dive.
+      for(let j=0;j<4;j++){
+        const span=(.69+j*.39)*wingSize,tail=.17+j*.17;
+        const wristX=x+s*span, wristY=y+.17+span*sin(roll)*s;
+        a.facet(j%2?2:1,wristX,wristY,z+.15,wristX+s*.32*wingSize,wristY+.10,z-.12,
+          wristX+s*.47*wingSize,wristY-.21,z-.68-tail,.055);
+        a.link(2,wristX,wristY+.035,z+.11,wristX+s*.46*wingSize,wristY-.18,z-.68-tail,.055);
+      }
+      a.fields.flame(x+s*.32*wingSize,z-1.04,y-.23,
+        .54*wingSize,1.25*wingSize,.63*s,u+s);
     }
     }
     // Airflow strips incandescent flecks from the two forked tail feathers.
@@ -158,6 +180,12 @@ export const fireSpells=[
       a.mark('lens',i%4?1:2,x,y,-.5,size,size*(1+p),size);
     }
     const x=.1+2.7*k;
+    // The hot front blisters and vents where metal touches the basin.
+    const heat=arch(ramp(t,.29,.99));
+    for(let j=0;j<4;j++){
+      const drift=(j-1.5)*.23,step=.5+.5*cos(t*14.+2.*j);
+      a.fields.flame(x-.13*j,-.49+drift,.08,(.65+.40*step)*heat,(.86+.60*step)*heat,.62*j,j);
+    }
     for(let j=0;j<12;j++){
       const q=j/11,spread=ease(ramp(k,q*.72,q*.72+.22)),xx=-.29+3.12*q,zz=-.49+sin(q*8)*.23;
       a.mark('capstone',j%3?0:1,xx,.09,zz,.1+.73*spread,.17*spread,.12+(.44+.32*cos(j*3))*spread,0,q*.61);

@@ -69,7 +69,7 @@ export class Residue {
     if(seconds-this.epoch<.073)return;
     this.epoch=seconds;this.mesh.visible=true;
     this.anchor.value.set(x,0,z);this.mesh.position.copy(this.anchor.value);
-    const element=this.spell.element, n=element==='blood'?8:6;
+    const element=this.spell.element, n=this.spell.residueCount ?? (element==='blood'?8:6);
     for(let i=0;i<n;i++){
       const seed=(this.key*17+i*37+this.index*11)%127/127;
       const a=(i+seed*.45)*Math.PI*2/n+this.key*.91;

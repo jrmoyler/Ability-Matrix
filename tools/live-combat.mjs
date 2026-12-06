@@ -139,7 +139,9 @@ try {
     clickArm: async () => {
       inputs.push('Arm');
       const {uid,count} = await page.evaluate(()=>({uid:current.uid,count:replies.length}));
+      if (!await page.locator('#armBtn').isVisible()) await page.locator('#dockMore').click();
       await page.locator('#armBtn').click();
+      if (await page.locator('#dockClose').isVisible()) await page.locator('#dockClose').click();
       if(uid.startsWith('mechanics/')) {
         await page.waitForFunction(({uid,count})=>replies.slice(count).some(r=>r.matrix==='mechanicSelected' && r.uid===uid),{uid,count},{timeout:8000,polling:20});
       }

@@ -1,3 +1,6 @@
+import { circuitBoard } from './CircuitBoard.js';
+import { sculpt } from '../sculpture/surface.js';
+import { instruments } from '../sculpture/instruments.js';
 import { ExtrudeGeometry, Mesh, Path, Shape } from 'three';
 import {
   TAU,
@@ -19,7 +22,7 @@ const alloy = () => metal('#68949e', '#19383f'),
   pcb = () => metal('#183e48', '#0b292f'),
   cyan = () => neon('#94ffff'),
   orange = () => neon('#ff914c');
-export const tech = [
+const authored = [
   {
     id: 'pick-and-place',
     label: 'Pick and Place',
@@ -38,6 +41,7 @@ export const tech = [
         legs = orange();
       board.roughness = 0.76;
       board.metalness = 0.22;
+      const circuit = circuitBoard(g, pads);
       for (const [x, z] of pads) {
         box(g, board, x, 0.12, z, 1.69, 0.24, 1.43);
         for (const side of [-1, 1]) box(g, rail, x + side * 0.71, 0.27, z, 0.1, 0.06, 1.21);
@@ -80,13 +84,14 @@ export const tech = [
         for (let k = 0; k < 3; k++) box(chip, board, -0.15 + k * 0.15, 0.27, 0, 0.065, 0.04, 0.35);
         return chip;
       });
-      return { g, beam, head, piston, chips };
+      return { g, beam, head, piston, chips, circuit };
     },
-    update({ g, beam, head, piston, chips }, t, reach, strike) {
+    update({ g, beam, head, piston, chips, circuit }, t, reach, strike) {
       reveal(g, t, 0.88);
       const cycle = phase(t, 0.08, 0.86) * 3,
         i = Math.min(2, Math.floor(cycle)),
         u = cycle - i;
+      circuit.value = cycle;
       const prev = i ? pads[i - 1] : [-2.2, -1.9],
         dest = pads[i],
         f = ease(phase(u, 0, 0.49));
@@ -461,3 +466,5 @@ const punchX = [
   [-1.75, 0, 1.75],
   [-0.88, 0.88]
 ];
+
+export const tech = authored.map(spell => sculpt(spell, instruments));

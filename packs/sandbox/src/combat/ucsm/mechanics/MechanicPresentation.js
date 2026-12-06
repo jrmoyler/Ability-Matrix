@@ -1,3 +1,4 @@
+import { addInvocation, poseInvocation } from './MechanicInvocation.js';
 import { buildAdaptiveModule } from './CounterFinaleArt.js';
 import { addRoyalDouble, addRoyalImpact, addRoyalTools, poseRoyalTools } from './SovereignActionArt.js';
 import { poseStanceRelease } from './StanceRelease.js';
@@ -415,7 +416,7 @@ export class MechanicPresentation {
         const m = this.mesh('shield', 'force', g, Math.sin(a), 0.5, Math.cos(a), 0.5);
         m.rotation.y = a;
       }
-    } else {
+    } else if (!(kind === 'anticipation' && data.uid && ['weave', 'counter'].includes(data.family))) {
       this.ring(
         g,
         data.family === 'counter' ? 'ice' : data.family === 'worldshape' ? 'gold' : 'force',
@@ -444,6 +445,7 @@ export class MechanicPresentation {
     if (kind === 'link') g.position.set(0, 0, 0);
     this.scene.add(g);
     const item = { id, kind, data, g, start: this.s.m.tick, life };
+    addInvocation(this, item, MECHANIC_VARIANTS[data.uid] ?? P[data.family]);
     this.items.set(id, item);
     return item;
   }
@@ -539,6 +541,7 @@ export class MechanicPresentation {
     for(const ridge of s.counter.ridges.values())sync('ridge:'+ridge.id,'counter-ridge',ridge).g.position.fromArray(ridge.position);
     for (const [id, i] of this.items) {
       const age = (s.m.tick - i.start) / s.m.budget.tickRate;
+      poseInvocation(i, age);
       if (i.life !== null) {
         if (age >= i.life) {
           this.remove(id);

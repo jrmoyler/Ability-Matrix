@@ -1,3 +1,5 @@
+import { sculpt } from '../sculpture/surface.js';
+import { instruments } from '../sculpture/instruments.js';
 import {
   CatmullRomCurve3,
   TubeGeometry,
@@ -33,7 +35,7 @@ const iron = () => metal('#485066', '#24203a'),
   bronze = () => metal('#d48257', '#683724'),
   pearl = () => neon('#fff1cc'),
   stress = () => neon('#ff9f73');
-export const force = [
+const authored = [
   {
     id: 'recoil-brake',
     contactScale: 0.66,
@@ -327,6 +329,7 @@ export const force = [
   },
   {
     id: 'fulcrum-flip',
+    reliefScale: 0.51,
     contactScale: 0.64,
     label: 'Fulcrum Flip',
     element: 'force',
@@ -367,8 +370,17 @@ export const force = [
       const pin = disc(g, ivory, 0, axleY, bearingZ, 0.16, 0.16, 0.9, 16);
       pin.rotation.x = Math.PI / 2;
       const weight = node(g, -1.58, 4, 0);
-      box(weight, black, 0, 0, 0, 1.09, 1.05, 1.13);
-      for (const x of [-0.35, 0.35]) box(weight, brass, x, 0, 0, 0.13, 1.11, 1.18);
+      // A castellated drop weight presents a broad foot to the receiving pan.
+      disc(weight, black, 0, -.05, 0, .72, .54, .73, 10);
+      disc(weight, brass, 0, -.45, 0, .57, .51, .16, 10);
+      disc(weight, brass, 0, .36, 0, .45, .74, .16, 10);
+      const bail = hoop(weight, brass, 0, .62, 0, .32, .095);
+      bail.scale.y = 1.18;
+      for (let j = 0; j < 6; j++) {
+        const rib = node(weight);
+        rib.rotation.y = j * TAU / 6;
+        rod(rib, brass,[0,-.42,.54],[0,.32,.71],.074);
+      }
       const lift = many(5, (i) => {
         const rib = disc(g, i % 2 ? brass : ivory, 0, 0, 0, 0.025, 0.11, 0.91, 4);
         return rib;
@@ -380,7 +392,13 @@ export const force = [
       const drop = phase(t, 0.12, 0.44),
         flip = ease(phase(t, 0.44, 0.59));
       lever.rotation.z = -0.24 + 0.76 * flip;
-      weight.position.y = 3.04 - 1.14 * drop * drop - 0.68 * flip;
+      // After contact the weight rides the short pan. In the old animation
+      // it hovered above the pan once the lever tipped away underneath it.
+      const angle = lever.rotation.z;
+      weight.position.x = -1.6 * Math.cos(angle) - .13 * Math.sin(angle);
+      const panHeight = .85 - 1.6 * Math.sin(angle) + .13 * Math.cos(angle);
+      weight.position.y = panHeight + .54 + 1.02 * (1 - drop * drop);
+      weight.rotation.z = angle * flip;
       lift.forEach((rib, i) => {
         const takeoff = phase(t, 0.46 + i * 0.016, 0.71 + i * 0.016);
         rib.visible = takeoff > 0 && takeoff < 1;
@@ -520,3 +538,5 @@ export const force = [
     }
   }
 ];
+
+export const force = authored.map(spell => sculpt(spell, instruments));

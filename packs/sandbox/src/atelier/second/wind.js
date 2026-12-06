@@ -1,5 +1,5 @@
 import {drawField,field,stream} from './fields.js';
-import {at,cos,gem,group,loop,orb,palette,phase,pi,plaque,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
+import {at,cos,gem,group,revolve,loop,orb,palette,phase,pi,plaque,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
 
 const silk=()=>palette('wind','#32686f','#98e2d0','#efffe2',.24);
 function pennon(p,m,length,width,hand=1) {
@@ -56,13 +56,19 @@ export const wind=[
   ),
   spell('sirocco-bellows','Sirocco Bellows','wind','Pleated sails squeeze shut and expel three widening pressure fronts.','#e5f5be','line',16,2.4,2.7,
     root=>{
-      const m=palette('wind','#5e4836','#beaa73','#f4e6a1',.22),sails=group(root,-1.05,.43,.87);
+      const m=palette('wind','#3a3432','#9b6b49','#edcf96',.22),sails=group(root,-1.05,.43,.87);
       sails.rotation.y=-.62;
       const contour=[[-.18,1.54],[-.48,1.03],[-.89,.35],[-1.05,-.52],[-.81,-1.24],[-.26,-1.55],[.26,-1.55],[.81,-1.24],[1.05,-.52],[.89,.35],[.48,1.03],[.18,1.54]];
       const boards=[-1,1].map(sign=>{
         const board=group(sails);
         const cover=plaque(board,m[0],contour,.18);cover.rotation.x=pi/2;
-        const rim=wire(board,m[1],[...contour,contour[0]].map(([x,z])=>[x,sign*.10,z]),.055);
+        wire(board,m[1],[...contour,contour[0]].map(([x,z])=>[x,sign*.10,z]),.055);
+        // Across the leather cover the two brass straps terminate at
+        // the hinge. Their rivets turn with the board during compression.
+        for(const flank of [-1,1]){
+          wire(board,m[1],[[flank*.13,sign*.13,1.24],[flank*.64,sign*.13,.31],[flank*.68,sign*.13,-.50],[flank*.32,sign*.13,-1.10]],.066);
+          for(const [x,z] of [[.21,1.10],[.66,.20],[.57,-.71]])orb(board,m[2],flank*x,sign*.16,z,.073,.038,.073);
+        }
         wire(board,m[1],[[-.19,sign*.09,-1.18],[-.18,sign*.18,-1.93],[.18,sign*.18,-1.93],[.19,sign*.09,-1.18]],.098);
         at(loop(board,m[1],.35,.056),0,sign*.12,-.54);
         for(let k=-1;k<2;k++)wire(board,m[1],[[k*.11,sign*.14,-.78],[k*.11,sign*.14,-.32]],.032);
@@ -79,7 +85,7 @@ export const wind=[
         return g;
       });
       const nozzle=group(sails,0,.18,1.37);
-      at(gem(nozzle,m[1],.28,1.15),0,0,.33).rotation.x=pi/2;
+      at(revolve(nozzle,m[1],[[.31,-.32],[.34,-.25],[.19,.02],[.12,.64],[.20,.80],[.19,.89],[.12,.89],[.10,.73]],16),0,0,0).rotation.x=pi/2;
       at(loop(nozzle,m[2],.18,.045),0,0,.85).rotation.x=pi/2;
       return {sails,boards,folds,waves:series(3,i=>{
         const p=group(root);

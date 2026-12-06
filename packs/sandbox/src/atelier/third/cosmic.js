@@ -1,3 +1,4 @@
+import { cosmicSurface } from '../surfaces/cosmic.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
 const galaxy=['#ac83ff','#fff1d8','#5ccfff','#ff83c8'];
@@ -152,4 +153,4 @@ export const cosmics=[
       }
     }
   })
-];
+].map(cosmicSurface);

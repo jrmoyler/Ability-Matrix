@@ -507,7 +507,11 @@ export class App {
     if (this.warmup.running || this.warmup.finished) return this.warmup;
     if (new URLSearchParams(location.search).get('warm') === '0') return this.warmup;
     this.warmup.running = true;
-    const lowMemory = (navigator.deviceMemory ?? 8) <= 2;
+    // Safari does not expose deviceMemory. On touch devices with an unknown
+    // budget, compile on selection instead of keeping the entire catalog hot.
+    const lowMemory = navigator.deviceMemory == null
+      ? navigator.maxTouchPoints > 0
+      : navigator.deviceMemory <= 2;
     const idle = () => new Promise((resolve) => {
       const go = () => (window.requestIdleCallback ? requestIdleCallback(() => resolve(), { timeout: 250 }) : setTimeout(resolve, 16));
       // Keep out of a cast's way: wait until nothing has been cast for a moment.

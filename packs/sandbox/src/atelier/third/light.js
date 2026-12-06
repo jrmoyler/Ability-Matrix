@@ -1,3 +1,4 @@
+import { lightSurface } from '../surfaces/light.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
 const sun = ['#ffcc56','#fffbe1','#ff823b','#bbf5ff'];
@@ -120,4 +121,4 @@ export const lights = [
       if(t<.83)hit('spectrum',x,z,.72);
     }
   },rainbow)
-];
+].map(lightSurface);

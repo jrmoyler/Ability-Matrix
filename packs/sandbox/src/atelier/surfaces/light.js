@@ -1,0 +1,47 @@
+import { surfaceFamily } from './animated.js';
+
+export const lightSurface=surfaceFamily('light',['#916742','#ffd76b','#dcf9ff'],`
+  float fringe=pow(.5+.5*cos(v*13.+u*4.-t*3.),4.);
+  vec3 diffract=.55+.45*cos(vec3(.4,2.5,4.4)+i*.83+v*3.);
+  color=mix(middle*.63,trim,.23+.77*edge)+diffract*(.29+.51*fringe)+body*.19*rim;
+  density=.16+.24*fringe+.26*edge;
+`,{
+  'lanterncrossing':[9,`
+    float lamp=floor(i/3.),flute=mod(i,3.),a=lamp*TAU/3.;
+    float start=.06+lamp*.095,d=ease(t,start,.77+lamp*.045),beat=.34+lamp*.15;
+    vec2 center=radial(a)*(2.85-3.9*d)+vec2(.26*sin(t*5.+lamp),0.);
+    float h=.67+1.58*d+.53*sin(PI*d)-.72*(.23+.77*ease(t,start,start+.18));
+    float glow=pulse(t,beat,beat+.19),theta=flute*TAU/3.+v*.76+u*.16;
+    float radius=mix(.22,.82+.55*glow,u);
+    return vec4(ground(center+radial(theta)*radius,mix(h,.095,u)),gate(t,start,.95,.07)*(.36+.64*glow));
+  `],
+  'luxweaver':[12,`
+    float row=floor(i/2.),s=mod(row,2.)*2.-1.,warp=mod(i,2.);
+    float p=clamp(ease(t,.05,.82)*6.-row,0.,1.),f=u*p;
+    float x=s*1.72*(1.-2.*f)*(1.-2.*warp);
+    vec3 pt=vec3(x,.32+.24*sin(PI*f)+.13*v+.11*(2.*warp-1.)*sin(TAU*f),L*(row+f)/6.+.11*v);
+    return vec4(pt,gate(t,.035,.94,.06)*smoothstep(0.,.09,p));
+  `],
+  'needlecamera':[5,`
+    float gather=ease(t,.015,.29),fan=ease(t,.31,.73),a=i*TAU/5.+.25;
+    bool behind=u<.39;float f=behind?u/.39:(u-.39)/.61;
+    float z=behind?mix(.38,L*.32,f*gather):L*(.32+.68*f*fan);
+    float width=behind?1.-f:f*fan,r=width*(.92+.20*v);
+    vec3 pos=vec3((behind?0.:2.65*f*fan)+r*cos(a),1.37+(behind?0.:.42*f*fan)+r*sin(a)+v*.12*width,z);
+    return vec4(pos,gate(t,.02,.90,.06)*(behind?1.-ease(t,.32,.53):ease(t,.30,.46)));
+  `],
+  'heliograph':[4,`
+    float p=ease(t,.17,.81)*4.,tip=clamp(p-i,0.,1.);
+    vec2 base=i==0.?vec2(0.):i==1.?vec2(-1.8,.23):i==2.?vec2(1.7,.49):vec2(-.7,.72);
+    vec2 end=i==0.?vec2(-1.8,.23):i==1.?vec2(1.7,.49):i==2.?vec2(-.7,.72):vec2(0.,1.);
+    float f=u*tip,w=(.06+.43*pow(sin(PI*f),2.))*v;
+    vec2 pos=mix(base,end,f);
+    return vec4(pos.x+w*.71,1.45+w,pos.y*L,gate(p,i-.01,i+1.52,.14)*smoothstep(0.,.11,tip));
+  `],
+  'chromafold':[7,`
+    float a=i-3.,fan=ease(t,.275,.80),q=fan*u;
+    float fold=.16*sin(PI*u)*v;
+    return vec4(a*1.16*q+v*(.07+.15*q),1.2+q*(.30-.17*abs(a))+.21*sin(PI*u)+fold,
+      L*(.32+.68*q*(1.-.047*abs(a))),gate(t,.275,.94,.05));
+  `]
+});

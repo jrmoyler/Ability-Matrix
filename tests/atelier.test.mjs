@@ -143,3 +143,27 @@ test('sustained strikes reuse terrain, distinct hit sites leave separate relief,
     relief.mesh.material.dispose();
   }
 });
+
+test('side impacts light the struck surface without moving the combat front, including on pooled reuse', () => {
+  const spell = {
+    id: 'offset-lamp-test', element: 'water', accent: '#95f7dd', cast: 'zone', radius: 2,
+    build() { return {}; },
+    update(art, t, reach, strike) { if (t > 0.2) strike('bank', 1.5, 0, 0.5); }
+  };
+  const lamp = new Vector3();
+  const lights = { acquire: () => ({}), release() {}, set(handle, at) { lamp.copy(at); } };
+  const cast = new (abilityFor(spell))({ lights });
+  settings[spell.id] = { lifetime: 1, zoneRadius: 2, lightColor: '#95f7dd', lightRadius: 5, lightIntensity: 2 };
+  try {
+    for (const x of [2, -7]) {
+      cast.spawn(new Vector3(x, 0, -4), new Vector3(1, 0, 0), 6);
+      cast.update(0.1);
+      assert.deepEqual(lamp.toArray(), [x + 6, 0.65, -4]);
+      cast.update(0.12);
+      assert.ok(lamp.z < -5.3);
+      assert.ok(lamp.y > 0.6);
+      assert.deepEqual(cast.position.toArray(), [x + 6, 0, -4]);
+      cast.destroy();
+    }
+  } finally { cast.dispose(); delete settings[spell.id]; }
+});

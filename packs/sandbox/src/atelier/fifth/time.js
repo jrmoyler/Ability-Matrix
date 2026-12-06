@@ -1,3 +1,5 @@
+import { sculpt } from '../sculpture/surface.js';
+import { instruments } from '../sculpture/instruments.js';
 import {
   TAU,
   phase,
@@ -20,9 +22,11 @@ const brass = () => metal('#d5a352', '#51300c'),
   ink = () => metal('#272139', '#24132f');
 const ivory = () => neon('#fff0ba'),
   lavender = () => neon('#c3adff');
-export const time = [
+const authored = [
   {
     id: 'almanac-fall',
+    reliefScale: 0.37,
+    panelColors: ['#5d3b32','#e7cfa6','#fff3d2'],
     contactScale: 0.55,
     label: 'Almanac Fall',
     element: 'time',
@@ -105,6 +109,7 @@ export const time = [
   },
   {
     id: 'meridian-trial',
+    reliefScale: 0.57,
     label: 'Meridian Trial',
     element: 'time',
     accent: '#ffe294',
@@ -219,6 +224,8 @@ export const time = [
   },
   {
     id: 'exposure-strip',
+    reliefScale: 0.44,
+    panelColors: ['#15131b','#454254','#b4a0b5'],
     contactScale: 0.48,
     label: 'Long Exposure',
     element: 'time',
@@ -295,6 +302,7 @@ export const time = [
   },
   {
     id: 'escapement-bite',
+    reliefScale: 0.54,
     contactScale: 0.56,
     label: 'Escapement Bite',
     element: 'time',
@@ -379,6 +387,7 @@ export const time = [
   },
   {
     id: 'leap-second',
+    reliefScale: 0.44,
     contactScale: 0.68,
     label: 'Leap Second',
     element: 'time',
@@ -450,3 +459,5 @@ export const time = [
     }
   }
 ];
+
+export const time = authored.map(spell => sculpt(spell, instruments));

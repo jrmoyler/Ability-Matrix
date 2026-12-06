@@ -1,3 +1,5 @@
+import { Vector3 } from 'three';
+import { getColor } from '../utils/color.js';
 import { ImpactRelief } from './strokes/ImpactRelief.js';
 import { ContactVolume } from './strokes/ContactVolume.js';
 import { Gesture } from './strokes/Gesture.js';
@@ -18,6 +20,7 @@ export function abilityFor(spell) {
       this.relief = this.gesture ? new ImpactRelief(this.group, spell) : null;
       this.contactVolume = this.gesture ? new ContactVolume(this.group, spell) : null;
       this.contactLight = new ContactLight(context, spell);
+      this.lightPoint = new Vector3();
       this.struck = new Map();
       this.targets = [];
       this.contacts = [];
@@ -120,7 +123,27 @@ export function abilityFor(spell) {
       this.gesture?.update(this.age / this.duration);
       this.contactVolume?.update(this.age);
       this.relief?.update(this.age, this.age / this.duration);
-      this._updateLight(dt, Math.sin(Math.PI * this.age / this.duration));
+      // A light on the floor plane contributes almost nothing to its diffuse
+      // surface. Carry it with the visible stroke, then light the actual bank,
+      // doorway or landing site. Gameplay keeps its original horizontal front.
+      const t = this.age / this.duration;
+      if (this.gesture?.lightPoint(t, this.lightPoint)) {
+        this.lightPoint.applyMatrix4(this.group.matrix);
+      } else {
+        this.lightPoint.copy(this.position);
+      }
+      if (this.contactLight.last >= 0) {
+        const weight = Math.max(0, 1 - (this.age - this.contactLight.last) / 0.42);
+        this.lightPoint.lerp(this.contactLight.point, weight * weight);
+      }
+      this.lightPoint.y = Math.max(0.65, this.lightPoint.y);
+      if (this.light) {
+        const { lightColor, lightIntensity, lightRadius } = this.config;
+        const radiance = lightIntensity * Math.sin(Math.PI * t) * this.lightShimmer();
+        this.ctx.lights.set(this.light, this.lightPoint, getColor(lightColor),
+          radiance + this.lightBoost * Math.min(1, lightIntensity), lightRadius * (1 + this.lightBoost * 0.02), dt);
+        this.lightBoost = Math.max(0, this.lightBoost - (4.5 * this.lightBoost + 0.5) * dt);
+      }
       if (this.duration - this.age < 1e-9) this.phase = AbilityPhase.DONE;
     }
 

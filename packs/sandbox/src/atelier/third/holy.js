@@ -1,3 +1,4 @@
+import { holySurface } from '../surfaces/holy.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
 const pearl=['#ffe9a0','#fffbf0','#ffae68','#89cbd2'];
@@ -148,4 +149,4 @@ export const holies=[
       }
     }
   })
-];
+].map(holySurface);

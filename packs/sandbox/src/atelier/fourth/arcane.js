@@ -1,9 +1,11 @@
+import { sculpt } from '../sculpture/surface.js';
+import { reliquaries } from '../sculpture/reliquaries.js';
 import { forgedBlock } from '../stock.js';
 import {InstancedMesh, Matrix4, Vector3, TetrahedronGeometry} from 'three';
 import {enamel,luminous,piece,joint,plate,hoop,wire,turned,bead,ribbon,motif,tau,ease,breathe} from './forms.js';
 
 const palette=()=>[enamel('#38306c','#9080ff'),enamel('#ae8350','#f6ac77'),luminous('#a8c3ff')];
-export const arcaneSpells=[
+const authored=[
   {id:'royal-imprimatur',contactScale:.56,label:'Royal Imprimatur',hint:'A brass seal stamps the ground and leaves its glowing monogram behind.',cast:'zone',range:15,radius:2.55,duration:1.85,
     build(g){
       const [ink,brass,glow]=palette(), stamp=joint(g), mark=joint(g,0,.1);
@@ -102,7 +104,7 @@ export const arcaneSpells=[
       const rise=ease(.63,.74,t);crown.position.y=.56+rise*1.27;crown.rotation.y=t*6;crown.scale.setScalar(rise*(1-ease(.84,.98,t)));
       if(t>.69&&t<.78)hit('reading',0,0,1.69);
     }},
-  {id:'quill-of-erasure',contactScale:.23,label:'Quill of Erasure',hint:'A feather pen inscribes three broad slashes across the aimed lane.',cast:'line',range:14,radius:1.15,duration:1.95,
+  {id:'quill-of-erasure',reliefScale:.35,residueCount:3,contactScale:.23,label:'Quill of Erasure',hint:'A feather pen inscribes three broad slashes across the aimed lane.',cast:'line',range:14,radius:1.15,duration:1.95,
     build(g){
       const [ink,brass,glow]=palette(), quill=joint(g), nib=plate([[0,0],[-.17,.52],[0,.81],[.17,.52]],.07);
       piece(quill,nib,brass);piece(quill,wire([[0,.49],[.16,1.45],[.62,2.5]],.055),glow);
@@ -152,3 +154,5 @@ export const arcaneSpells=[
       if(t>.73&&t<.84)hit('dive',0,reach,2.22);
     }}
 ].map(s=>({...s,element:'arcane',accent:'#a5aeff'}));
+
+export const arcaneSpells = authored.map(spell => sculpt(spell, reliquaries));

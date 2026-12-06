@@ -49,6 +49,7 @@ import { applyFresnelAura } from '../vendor/linear-ext/materials/FresnelAura.js'
 import { LAYER } from '../vendor/linear-ext/core/Layers.js';
 import { disposeObject } from '../vendor/linear-ext/utils/dispose.js';
 import { settings } from '../config/settings.js';
+import { patchOnBeforeCompile } from '../utils/shaderPatch.js';
 
 const CHARACTER_URL = './models/Soldier.glb';
 /** The cast gestures, as Mixamo FBX exports of another rig. */
@@ -251,6 +252,18 @@ export function retargetClip(source, clip, target) {
   const tracks = order.map((bone) => new QuaternionKeyframeTrack(`${bone.name}.quaternion`, times, values.get(bone)));
   tracks.push(new VectorKeyframeTrack(`${hips.name}.position`, times, hipValues));
   return new AnimationClip(clip.name, clip.duration, tracks);
+}
+
+// The player orbits a fixed stage key. Keep the unlit side of the soldier
+// legible against the floor using its actual painted albedo and normal map.
+// Bright PBR highlights and the self-buff aura already exceed this floor.
+function keepArmorReadable(shader) {
+  shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+    float facingCamera = max(dot(normal, normalize(vViewPosition)), 0.0);
+    vec3 armorFill = diffuseColor.rgb * (0.14 + 0.14 * facingCamera);
+    outgoingLight = max(outgoingLight, armorFill);
+    #include <opaque_fragment>
+  `);
 }
 
 export class SandboxCharacter extends CharacterController {
@@ -471,6 +484,7 @@ export class SandboxCharacter extends CharacterController {
         for (const map of [material.map, material.normalMap]) if (map) map.anisotropy = 4;
         this._patched.add(material);
         applyFresnelAura(material, this.environment);
+        patchOnBeforeCompile(material, keepArmorReadable);
       }
     });
   }

@@ -1,0 +1,171 @@
+// The field is what the artifact does to the surrounding space. The same small
+// grid can describe a fractured road, a compression wave or a sheet of cloth.
+// Each section has a central crease and two banks, so grazing light catches
+// real changes of slope. No frame-time geometry uploads or particle sprites.
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, Mesh, ShaderMaterial } from 'three';
+import { LAYER } from '../../../core/Layers.js';
+import { frame } from '../../../core/FrameUniforms.js';
+
+const shapes = {
+  // Basalt sleepers heave out of the ground along the wheel's travelled path.
+  // The near slabs settle while the two foremost banks are still breaking.
+  lithicMomentum: [22, `
+    float k=floor(lane*.5), track=(k+.48)/11., side=mod(lane,2.)*2.-1.;
+    float born=smoothstep(track-.085,track,front), old=max(0.,front-track);
+    float heave=born*(.34+.72*exp(-8.*old))*(1.-.60*life);
+    float span=.25+.10*sin(k*17.4);
+    vec3 p=vec3(side*(.21+.72*s+.065*sin(k*6.3+s*8.)),.035,
+                (track-1.)*distanceAlong);
+    p.z+=w*span*clamp(distanceAlong/6.,.12,1.5)+side*s*.20;
+    p.y+=heave*(.14+.43*sin(s*2.5))*(1.-.65*abs(w));
+    p.x*=radius*.32;
+    strength=born; return p;`],
+  // Each petal splits the central ray into a bent prism spectrum with a
+  // hooked tip. Replay brings the rays back through the gem.
+  diamondRemembrance: [7, `
+    float angle=lane*TAU/7.+.17, turn=angle+.29*s;
+    vec2 radial=vec2(sin(turn),cos(turn)), tangent=vec2(radial.y,-radial.x);
+    float fan=sin(PI*s), r=mix(.17,.95,s)*radius*reach;
+    vec2 xz=radial*r+tangent*(w*.19+.11*sin(s*8.+lane))*fan;
+    float h=(.19+.49*fan+pow(s,7.)*.55)*reach;
+    h+=fan*(1.-abs(w))*.16+fan*.26*exp(-18.*abs(s-abs(2.*life-1.)));
+    return vec3(xz.x,h,xz.y);`],
+  // Curved fronts meet head-on. Each goes flat at the shared pressure node.
+  antiphase: [6, `
+    float side=mod(lane,2.)*2.-1., k=floor(lane*.5);
+    float stepPhase=fract(clock*.58+k/3.), node=sin(PI*stepPhase);
+    float bow=sin(PI*s), span=(s-.5)*radius*1.52;
+    float x=side*radius*(1.-stepPhase)*(.72+.17*bow);
+    float height=(.12+.75*bow)*node*reach;
+    return vec3(x+w*.16+.13*bow*side,.07+height*(1.-.70*abs(w)),span*reach);`],
+  // Blades of a photographic shutter throw converging shafts downrange; the
+  // cone narrows to the aperture at exposure, then reopens in the afterimage.
+  daybreakExposure: [8, `
+    float a=TAU*lane/8.+.28, shutter=1.-.73*exp(-9.*abs(life-focus));
+    float fan=.23*sin(PI*s), r=mix(.15,.94*shutter,s)*radius*reach;
+    vec2 radial=vec2(sin(a),cos(a)), tangent=vec2(radial.y,-radial.x);
+    vec2 xz=radial*r+tangent*w*(.035+fan);
+    float h=(1.-s)*(1.82+.31*reach)+.09*sin(PI*s)*(1.-abs(w));
+    return vec3(xz.x,.06+h,xz.y);`],
+  // Three ribbons spill over opposite sides of the bowl, kink at the lip,
+  // then flow along the floor. Their height comes from the chalice itself.
+  absolution: [6, `
+    float a=TAU*lane/6.+.31*s;
+    float fall=smoothstep(.07,.68,s), r=(.18+.70*s*s)*radius*reach;
+    vec2 radial=vec2(sin(a),cos(a)), tangent=vec2(radial.y,-radial.x);
+    vec2 xz=radial*r+tangent*w*(.055+.14*sin(PI*s));
+    float h=1.93*(1.-fall)+.32*sin(PI*min(1.,s/.23))+.05;
+    h+=.085*sin(16.*s-3.*clock+lane)*sin(PI*s);
+    return vec3(xz.x,h+.05*(1.-abs(w)),xz.y);`],
+  // Lobes of a figure-eight orbit cross at the captured shot's equilibrium.
+  lagrangeTrap: [2, `
+    float a=s*TAU+(lane-.5)*.24, spread=.60*radius*reach;
+    float taper=.085+.085*pow(sin(a),2.);
+    vec3 p=vec3(sin(a)*spread,1.28+.68*cos(a)*sin(clock*.84+lane*.35),
+                sin(2.*a)*spread*.63);
+    p.y+=w*taper; p.z+=(1.-abs(w))*.08;
+    return p;`],
+  // Saw-toothed basalt lips open exactly across the forbidden crossing axis.
+  // The cross-section is high at the cut, then drops to the unbroken floor.
+  spatialExcision: [2, `
+    float side=lane*2.-1., teeth=sin(37.*s)+.45*sin(61.*s);
+    float end=pow(max(0.,sin(PI*s)),.48), gap=(.18+.21*sin(PI*life))*reach;
+    float bank=(w+1.)*.5;
+    vec3 p=vec3((2.*s-1.)*.99*radius*reach,
+      .025+end*reach*(1.-bank)*(.34+.095*teeth),
+      side*(gap+bank*.44+teeth*.052)*end);
+    return p;`],
+  // Each witness leaves a pleated mantle between its mask and the next seat.
+  // A procession moves around the ring without filling its open centre.
+  paradoxAudience: [3, `
+    float a=TAU*(lane+.79*s)/3.+rotation;
+    float billow=sin(PI*s), hem=(w+1.)*.5, pleat=cos(30.*s-1.4*clock);
+    float r=audience*formScale+.35*billow+.12*pleat*hem;
+    float h=1.53*formScale-.78*billow+hem*(.12+.62*billow);
+    return vec3(sin(a)*r,h,cos(a)*r);`],
+  // Chevron wedges engage from rear to front, pulling the floor into the
+  // constraint rails. Open gaps between treads show which way movement runs.
+  inertiaVerdict: [16, `
+    float k=floor(lane*.5), side=mod(lane,2.)*2.-1.;
+    float z=((k+.5)/8.*2.-1.)*.94*radius;
+    float wave=max(0.,1.-abs(fract(clock*.39-k/8.)-.5)*3.);
+    float h=(.14+.31*wave)*reach;
+    vec3 p=vec3(side*(.22+.61*s)*radius*reach,h*(1.-.70*abs(w))*(.3+.7*s),
+                z*reach-s*.55+w*.15);
+    return p;`],
+};
+
+const SEGMENTS = 48;
+function makeGrid(lanes) {
+  const vertices = [], indices = [];
+  for (let lane = 0; lane < lanes; lane++) {
+    const start = vertices.length / 3;
+    for (let i = 0; i <= SEGMENTS; i++) {
+      for (const bank of [-1, 0, 1]) vertices.push(i / SEGMENTS, bank, lane);
+      if (!i) continue;
+      const row = start + 3 * (i - 1);
+      for (let j = row; j < row + 2; j++) indices.push(j, j + 1, j + 3, j + 3, j + 1, j + 4);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(vertices), 3));
+  geometry.setIndex(indices);
+  return geometry;
+}
+
+export function makeFieldResponse(id, palette) {
+  const [lanes, pose] = shapes[id];
+  const rock = id === 'lithicMomentum' || id === 'spatialExcision' || id === 'inertiaVerdict';
+  const uniforms = {
+    uLightDir: frame.uLightDir,
+    clock: { value: 0 }, front: { value: 0 }, life: { value: 0 }, reach: { value: 0 },
+    radius: { value: 1 }, distanceAlong: { value: 1 }, alpha: { value: 0 }, glow: { value: 0 },
+    rotation: { value: 0 }, audience: { value: 1 }, formScale: { value: 1 }, focus: { value: .5 },
+    tint: { value: new Color(palette[1]) }, deep: { value: new Color(palette[0]) }, hot: { value: new Color(palette[2]) },
+  };
+  const material = new ShaderMaterial({
+    transparent: true, depthWrite: false, side: DoubleSide, forceSinglePass: true, uniforms,
+    vertexShader: `
+      const float PI=3.14159265, TAU=6.2831853;
+      uniform float clock,front,life,reach,radius,distanceAlong,rotation,audience,formScale,focus;
+      varying vec3 vPosition, vSection;
+      varying float visiblePart;
+      vec3 shape(float s,float w,float lane,out float strength) {
+        strength=1.;
+        ${pose}
+      }
+      void main() {
+        vSection=position;
+        vec3 p=shape(position.x,position.y,position.z,visiblePart);
+        vec4 viewPos=modelViewMatrix*vec4(p,1.);
+        vPosition=(modelMatrix*vec4(p,1.)).xyz;
+        gl_Position=projectionMatrix*viewPos;
+      }`,
+    fragmentShader: `
+      uniform vec3 tint,deep,hot,uLightDir;
+      uniform float alpha,glow,clock;
+      varying vec3 vPosition,vSection;
+      varying float visiblePart;
+      void main() {
+        float s=vSection.x,w=vSection.y;
+        vec3 normal=normalize(cross(dFdx(vPosition),dFdy(vPosition)));
+        float facet=.31+.69*abs(dot(normal,uLightDir));
+        float seam=pow(1.-abs(w),5.);
+        float grain=sin(89.*s+vSection.z+1.8*sin(5.*w));
+        float moving=pow(.5+.5*cos(17.*s-3.1*clock-vSection.z),5.);
+        vec3 color=mix(deep*.55,tint,facet*(.71+.10*grain));
+        color+=hot*glow*seam*(.13+.55*moving);
+        float body=${rock ? '.91' : '.34+.30*seam+.12*moving'};
+        float a=alpha*body*visiblePart;
+        if(a<.01)discard;
+        gl_FragColor=vec4(color,a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const mesh = new Mesh(makeGrid(lanes), material);
+  mesh.name = id + ' field response';
+  mesh.frustumCulled = false;
+  mesh.layers.set(LAYER.VFX);
+  return mesh;
+}
