@@ -278,6 +278,7 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.interceptions = 0;
       this.previousFront = 0;
       this.lastCancellation = -10;
+      this.lastExposure = -10;
       this.pulse = 0;
       this.combat = bindExpansionCombat(this.ctx, uid, this.ctx.expansionOwnerId ?? 'caster');
       this.pointAt(1, this.end);
@@ -513,6 +514,18 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       field.formScale.value = scale;
       field.audience.value = this.config.audienceRadius ?? 1;
       field.focus.value = this.config.focusPhase ?? 0.5;
+      if (id === 'daybreakExposure') {
+        const destination = field.target.value;
+        destination.copy(this.queryPoint).sub(this.position);
+        const x = destination.x, z = destination.z;
+        destination.set(x*Math.cos(heading)-z*Math.sin(heading), .13, x*Math.sin(heading)+z*Math.cos(heading));
+        field.afterimage.value = Math.max(0, 1 - (this.impactTime - this.lastExposure) / .72);
+      }
+      if (id === 'paradoxAudience') {
+        const interval = this.impactTime / this.config.maskInterval;
+        field.speaker.value = Math.floor(interval) % 3;
+        field.transfer.value = interval - Math.floor(interval);
+      }
       this.form.materials[1].color.set(this.config.accent);
       this.form.materials[2].emissiveIntensity = 1 + 0.8 * this.pulse;
     }

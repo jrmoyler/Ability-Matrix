@@ -111,7 +111,7 @@ export function dressRelease(spell) {
   if(!score) return spell;
   return {
     ...spell,
-    reliefScale: {'snowshoeprints':.75,'beryl-escapement':.67,'tourmaline-suture':.72,'opal-stairwell':.75}[spell.id] ?? spell.reliefScale,
+    reliefScale: {'snowshoeprints':.46,'taluszipper':.56,'beryl-escapement':.67,'tourmaline-suture':.72,'opal-stairwell':.75}[spell.id] ?? spell.reliefScale,
     build(group) {
       const art=spell.build(group);
       const surface=new Mesh(sheetGeometry(score.sheets),materialFor(spell,score.index));

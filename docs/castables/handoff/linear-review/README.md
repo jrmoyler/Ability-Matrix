@@ -6,6 +6,8 @@ Each row in the Atelier sheets follows one cast from its first visible motion to
 
 The production tablet layout supplied a repeatable full-frame failure at about one second into Missing Carriage. Eleven invalid source pixels spread through bloom until the whole image was black. Bounding the HDR color before bloom kept the complete output finite. The head, chest and armor also keep their texture in deep shade. The coach now grows inside the first doorway, leaving space around the casting pose. [Frozen before/after comparison and measurements](../../../../evidence/arena-lighting/README.md)
 
+The [tablet spellbook replay](missing-carriage.webp) shows one frame per 100 ms of simulated action, then the recovered pose. At recovery, 964 torso pixels changed when the actor was hidden. The upper quartile of their brightest display channels was 157/255.
+
 The reported device was an iPad. The captures here use Chromium and software WebGL. The exact sequence leading to the user's screenshot and performance on physical iPad hardware remain unverified.
 
 ## Reference casts
@@ -43,3 +45,32 @@ The five columns sample 10%, 33%, 55%, 79% and 94% of each cast's lifetime. A fi
 | [Motion](atelier/motion.webp) | Vaulting Spar, Banked Slalom, Figure Eight Silk, Relay Handoff, Skipjack Trio |
 | [Tech](atelier/tech.webp) | Pick and Place, Pen Plotter, Optical Checksum, Jacquard Punch, Packet Switch |
 | [Force](atelier/force.webp) | Recoil Brake, Caustic Hammer, Cradle Transfer, Fulcrum Flip, Torsion Release |
+
+## What to look for in combat
+
+The mechanics review follows the charge and the first resolved family action from both spellbook **Cast** and manual **Arm**. Each route starts from its own encounter. The manual run supplies a practice attacker or a compatible imprint when the mechanic requires one. Each payoff is recorded only when the combat simulation reports the corresponding result.
+
+| Family | Observable payoff |
+| --- | --- |
+| Covenant Weaving | The third anchor closes all three live links. In Nullspace Topology the automated encounter also sends an incoming bolt across the seam. |
+| Sovereign Stances | The finisher hits a target and consumes the form. The armor opens around the caster's head and shoulders during release. |
+| Resonant Counters | The window consumes a hostile hit and the returned attack hits a target. |
+| Worldshaping | The terrain exists at the aimed position with its registered radius. |
+| Convergence Casting | The recorded ingredients resolve into the resulting element at contact. |
+
+## Earlier casts
+
+[Review of the 308 earlier casts](earlier-casts.md) · [First seven corrected casts](legacy/group-1-1.webp) · [Remaining six](legacy/group-1-2.webp) · [Antiphase intercept](field-contacts/antiphase.webp) · [Lagrange Trap return](field-contacts/lagrange-trap.webp)
+
+## Reproducing the review
+
+Run from the repository root after installing the root and sandbox dependencies. Set `CHROMIUM_EXECUTABLE` and `PLAYWRIGHT_MODULE` if the browser and Playwright are installed outside the project.
+
+```sh
+npm run build
+npm test
+node tools/capture-standard-catalog.mjs /tmp/linear-reference linear/meteor linear/beam linear/glacier --dist --frames=9,23,42,64
+node tools/capture-standard-catalog.mjs /tmp/atelier-review matrix-atelier --dist
+node tools/review-tablet-casts.mjs /tmp/tablet-review matrix-atelier/missing-carriage --film=missing-carriage
+MECHANICS_EVIDENCE_DIR=/tmp/mechanics-review node tools/live-combat.mjs weave --invocations
+```

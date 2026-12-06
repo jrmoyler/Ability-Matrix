@@ -2,7 +2,7 @@
 // grid can describe a fractured road, a compression wave or a sheet of cloth.
 // Each section has a central crease and two banks, so grazing light catches
 // real changes of slope. No frame-time geometry uploads or particle sprites.
-import { BufferAttribute, BufferGeometry, Color, DoubleSide, Mesh, ShaderMaterial } from 'three';
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, Mesh, ShaderMaterial, Vector3 } from 'three';
 import { LAYER } from '../../../core/Layers.js';
 import { frame } from '../../../core/FrameUniforms.js';
 
@@ -54,7 +54,24 @@ const shapes = {
     return vec3(x+w*.16+.13*bow*side,.07+height*(1.-.70*abs(w)),span*reach);`],
   // Blades of a photographic shutter throw converging shafts downrange; the
   // cone narrows to the aperture at exposure, then reopens in the afterimage.
-  daybreakExposure: [8, `
+  daybreakExposure: [16, `
+    if(lane>=8.){
+      float a=TAU*(lane-8.)/8.;
+      vec2 beam=vec2(cos(a),sin(a));
+      vec2 normal=vec2(-beam.y,beam.x);
+      // A short target-specific exposure etches an eight-spoked solar print.
+      // Its central shaft reaches the selected body's actual contact point.
+      strength=afterimage;
+      if(lane<10.) {
+        vec3 p=mix(vec3(0.,2.1*formScale,0.),target,s);
+        p.xz+=normal*w*(.10+.14*sin(PI*s))*afterimage;
+        p.xz+=beam*.055*cos(s*TAU*2.);
+        return p;
+      }
+      float r=(.10+1.34*s)*radius*(1.-.50*afterimage);
+      vec2 printPoint=target.xz+beam*r+normal*w*(.045+.24*sin(PI*s));
+      return vec3(printPoint.x,.06+.32*sin(PI*s)*afterimage,printPoint.y);
+    }
     float a=TAU*lane/8.+.28, shutter=1.-.73*exp(-9.*abs(life-focus));
     float fan=.23*sin(PI*s), r=mix(.15,.94*shutter,s)*radius*reach;
     vec2 radial=vec2(sin(a),cos(a)), tangent=vec2(radial.y,-radial.x);
@@ -98,10 +115,16 @@ const shapes = {
   // Each witness leaves a pleated mantle between its mask and the next seat.
   // A procession moves around the ring without filling its open centre.
   paradoxAudience: [3, `
-    float a=TAU*(lane+.79*s)/3.+rotation;
-    float billow=sin(PI*s), hem=(w+1.)*.5, pleat=cos(30.*s-1.4*clock);
-    float r=audience*formScale+.35*billow+.12*pleat*hem;
-    float h=1.53*formScale-.78*billow+hem*(.12+.62*billow);
+    float active=1.-step(.45,abs(lane-speaker));
+    float a=TAU*(lane+.91*s)/3.+rotation;
+    float billow=sin(PI*s), hem=(w+1.)*.5, pleat=cos(24.*s-1.4*clock);
+    // Only the current decoy raises a canopy; its light travels around the
+    // mantle to the next seat as their retargeting interval elapses.
+    float handoff=exp(-8.*abs(s-transfer));
+    float lift=active*(.83+.61*handoff)*billow;
+    float r=audience*formScale+(.55+.46*active)*billow+.20*pleat*hem;
+    float h=1.58*formScale-1.18*billow+hem*(.20+1.02*billow)+lift;
+    strength=.49+active*(.44+.52*handoff);
     return vec3(sin(a)*r,h,cos(a)*r);`],
   // Chevron wedges engage from rear to front, pulling the floor into the
   // constraint rails. Open gaps between treads show which way movement runs.
@@ -139,6 +162,7 @@ export function makeFieldResponse(id, palette) {
   const rock = id === 'lithicMomentum' || id === 'spatialExcision' || id === 'inertiaVerdict';
   const uniforms = {
     uLightDir: frame.uLightDir, contact: { value: 0 }, spent: { value: 0 },
+    target: { value: new Vector3() }, afterimage: { value: 0 }, speaker: { value: 0 }, transfer: { value: 0 },
     clock: { value: 0 }, front: { value: 0 }, life: { value: 0 }, reach: { value: 0 },
     radius: { value: 1 }, distanceAlong: { value: 1 }, alpha: { value: 0 }, glow: { value: 0 },
     rotation: { value: 0 }, audience: { value: 1 }, formScale: { value: 1 }, focus: { value: .5 },
@@ -148,7 +172,8 @@ export function makeFieldResponse(id, palette) {
     transparent: true, depthWrite: false, side: DoubleSide, forceSinglePass: true, uniforms,
     vertexShader: `
       const float PI=3.14159265, TAU=6.2831853;
-      uniform float clock,front,life,reach,radius,distanceAlong,rotation,audience,formScale,focus,contact,spent;
+      uniform float clock,front,life,reach,radius,distanceAlong,rotation,audience,formScale,focus,contact,spent,afterimage,speaker,transfer;
+      uniform vec3 target;
       varying vec3 vPosition, vSection;
       varying float visiblePart;
       vec3 shape(float s,float w,float lane,out float strength) {

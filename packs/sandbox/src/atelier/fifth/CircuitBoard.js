@@ -1,4 +1,4 @@
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, PlaneGeometry, ShaderMaterial } from 'three';
+import { BufferGeometry, CatmullRomCurve3, DoubleSide, Float32BufferAttribute, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
 
 // Coordinates are in the assembly stage's XZ plane. Each circuit leaves a
 // socket through a fan of parallel copper traces, turns 45° and reaches a via.
@@ -56,21 +56,35 @@ export function circuitBoard(group, pads) {
   return cycle;
 }
 
-// Each seated die drives its own flexible copper bus up to the gangway test
-// point. The following die keeps running the already-closed lanes.
+// Fan each die out to its own test contact on the outside edge of the gantry.
+// The bent contact rises above the support. The three working paths never
+// converge behind the body standing on the placement marker.
 function attachBusTest(group,pads,cycle) {
   const pos=[],data=[],indices=[];
+  const stations=[
+    [[-2.38,.34,-1.08],[-2.86,.56,-.67],[-2.96,1.65,-.82],[-2.79,2.65,-1.15]],
+    [[2.31,.34,-.33],[2.83,.54,-.64],[2.98,1.54,-.67],[2.69,2.49,-1.04]],
+    [[.83,.34,1.78],[.87,.69,2.34],[.47,1.70,2.54],[-.06,2.62,2.46]]
+  ];
+  const along=new Vector3(), tangent=new Vector3(), side=new Vector3(), up=new Vector3(0,1,0);
   for(const [i,[x,z]] of pads.entries()){
-    const dx=-x,dz=-z,len=Math.hypot(dx,dz);
-    for(let step=0;step<=32;step++){
-      const u=step/32;
+    const course=new CatmullRomCurve3([[x,.34,z],...stations[i]].map(p=>new Vector3(...p)));
+    for(let step=0;step<=40;step++){
+      const u=step/40;
+      course.getPointAt(u,along);
+      course.getTangentAt(u,tangent);
+      side.crossVectors(tangent,up).normalize();
+      const bell=Math.sin(Math.PI*u), terminal=Math.max(0,(u-.66)/.34);
+      const width=.12 + .13*bell + .26*terminal;
       for(let col=0;col<5;col++){
-        const s=(col-2)/2, width=.12+.16*Math.sin(Math.PI*u);
-        pos.push(x+dx*u-dz*s*width/len,.33,z+dz*u+dx*s*width/len);
+        const s=(col-2)/2;
+        pos.push(along.x+s*side.x*width,
+          along.y+.105*(1-s*s)*bell+.23*terminal*Math.abs(s),
+          along.z+s*side.z*width);
         data.push(u,s,i);
       }
-      if(step===32)continue;
-      const a=(i*33+step)*5;
+      if(step===40)continue;
+      const a=(i*41+step)*5;
       for(let k=0;k<4;k++)indices.push(a+k,a+k+5,a+k+1,a+k+1,a+k+5,a+k+6);
     }
   }
@@ -81,24 +95,28 @@ function attachBusTest(group,pads,cycle) {
     side:DoubleSide,forceSinglePass:true,transparent:true,depthWrite:false,uniforms:{cycle},
     vertexShader:`attribute vec3 bus;uniform float cycle;varying vec3 v;varying float charge;
       void main(){
-        v=bus;charge=clamp((cycle-bus.z-.70)/.24,0.,1.);
+        v=bus;charge=clamp((cycle-bus.z-.69)/.21,0.,1.);
         vec3 p=position;
-        float bend=sin(3.14159*bus.x);
-        p.y+=charge*(1.30*bus.x+.52*bend+.22*bend*(1.-bus.y*bus.y));
+        p.y=mix(.34,p.y,smoothstep(0.,.65,charge));
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
       }`,
     fragmentShader:`varying vec3 v;varying float charge;uniform float cycle;
       void main(){
         if(v.x>charge||charge<.01)discard;
-        float edge=smoothstep(.66,.96,abs(v.y));
-        float trace=smoothstep(.25,.8,cos(v.y*9.42));
-        float packet=pow(.5+.5*cos(v.x*13.-cycle*18.+v.z),5.);
-        vec3 c=mix(vec3(.028,.21,.22),vec3(.67,.35,.10),edge);
-        c+=vec3(.28,.89,.63)*packet*trace;
-        gl_FragColor=vec4(c,.52+.29*edge+.15*packet);
+        float border=smoothstep(.66,.94,abs(v.y));
+        float crown=smoothstep(.72,.88,v.x);
+        float packet=pow(.5+.5*cos(v.x*12.-cycle*15.+v.z),4.);
+        float stud=smoothstep(.15,.50,cos(19.*v.y)) * crown;
+        vec3 signal=v.z<.5 ? vec3(.18,1.18,.85) :
+          (v.z<1.5 ? vec3(1.32,.63,.14) : vec3(.48,.86,1.23));
+        vec3 c=mix(vec3(.017,.105,.11),signal,.21+.56*border+.18*stud);
+        c+=signal*(.44*packet+.32*crown);
+        gl_FragColor=vec4(c,.80+.15*border);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   });
-  const mesh=new Mesh(geo,mat);mesh.frustumCulled=false;group.add(mesh);
+  const mesh=new Mesh(geo,mat);
+  mesh.name='pick-and-place perimeter test buses';
+  mesh.frustumCulled=false;group.add(mesh);
 }

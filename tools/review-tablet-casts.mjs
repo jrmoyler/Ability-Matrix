@@ -55,6 +55,7 @@ try {
     if (!location.pathname.endsWith('/packs/sandbox/index.html')) return;
     const url = new URL(location.href);
     url.searchParams.set('warm', '0');
+    url.searchParams.set('shotBackend', 'webgl2');
     history.replaceState(null, '', url);
   });
   await applyCaptureShadowBudget(page);

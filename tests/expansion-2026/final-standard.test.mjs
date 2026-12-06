@@ -76,13 +76,16 @@ test('Antiphase intercepts two real crossing fronts, ignores a missed field and 
   assert.equal(interceptLine(ctx, 0, 0, 0, 12, 0, 12), false);
 });
 test('Daybreak Exposure can sort immutable snapshots and selects only the nearest target', (t) => {
-  const { m, advance } = cast(t, 'daybreakExposure', [
+  const { m, advance, instance } = cast(t, 'daybreakExposure', [
     ['a', 8.8],
     ['b', 6.25],
   ]);
   advance(45);
   assert.equal(m.entities.get('a').health, 5);
   assert.ok(m.entities.get('b').health < 3.8);
+  assert.ok(instance.lastExposure >= 0);
+  assert.equal(instance.response.material.uniforms.target.value.z, .25, 'exposure print lands at the selected body');
+
 });
 test('Absolution converts three hostile ailments on an ally while preserving self-applied effects', (t) => {
   const { m, advance } = cast(t, 'absolution', [], (m) => {
@@ -140,6 +143,7 @@ test('Paradox Audience draws aim to a visible mask only while the real player st
   assert.notDeepEqual(first, inside);
   advance(20);
   assert.notDeepEqual(illusionTarget(ctx, inside), first);
+  assert.equal(instance.response.material.uniforms.speaker.value, Math.floor(instance.impactTime / instance.config.maskInterval) % 3);
   instance.destroy();
   assert.equal(illusionTarget(ctx, inside), inside);
 });

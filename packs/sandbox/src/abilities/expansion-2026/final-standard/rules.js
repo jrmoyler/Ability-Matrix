@@ -71,6 +71,7 @@ export const rules = {
         precision = Math.max(0, 1 - c.distance(target) / c.config.zoneRadius);
       c.hit(target, 0.63 + precision * c.config.precisionBonus, 1 + precision * 0.7);
       c.queryPoint.fromArray(target.position);
+      c.lastExposure = c.impactTime;
       c.fx.cue(c.queryPoint, 0.7 + precision);
     },
   },

@@ -28,26 +28,31 @@ export const earthSpells=[
   }),
   earth('taluszipper','Talus Zipper','Two rows of interlocking shale teeth close behind a traveling wedge.','line',20,1.32,2.55,(a,t,r,hit)=>{
     const u=ease(ramp(t,.07,.84));
-    const count=9;
+    const count=9, spacing=r/count, seamHalf=Math.min(.49,.38*spacing);
+    const depth=Math.max(.16,Math.min(1,spacing/1.40));
     for(let i=0;i<count;i++){
       const z=(i+.65)*r/count,s=i%2?1:-1,p=ease(ramp(u,(i-.65)/count,(i+.8)/count));
-      const middle=1.20*sin((i+.65)*.59-.7),x=middle+s*(2.35-1.32*p),angle=s*(.61-.32*p);
+      const middle=1.20*sin((i+.65)*.59-.7),x=middle+s*(2.35-1.32*p),angle=s*(.61-.32*p)*depth;
       const next=1.20*sin((i+1.65)*.59-.7);
       if(p>.06){
-        const toothX=middle+s*.38,mz=z+.49;
-        a.link(0,middle,.13,z-.49,toothX,.13,mz,.27*p);
-        a.link(5,middle,.19,z-.49,toothX,.19,mz,.072*p);
-        a.link(0,toothX,.13,mz,next,.13,z+r/count-.49,.24*p);
+        const toothX=middle+s*.38,mz=z+seamHalf;
+        a.link(0,middle,.13,z-seamHalf,toothX,.13,mz,.27*p);
+        a.link(5,middle,.19,z-seamHalf,toothX,.19,mz,.072*p);
+        a.link(0,toothX,.13,mz,next,.13,z+spacing-seamHalf,.24*p);
       }
-      a.mark('splitShale',s>0?0:1,x,.27+.14*p,z,1.39,.74,Math.min(1.10,r/count*.72),0,angle,s*.21);
-      // An iron-rich red stratum crosses the cut face, and the opposite
-      // graphite tooth seats into the dark seam behind it.
-      a.mark('splitShale',s>0?3:2,x-.05*s,.4+.14*p,z-.05,.92,.11,.74,0,angle,s*.21);
-      a.mark('splitShale',s>0?4:3,x-s*.73,.27+.15*p,z+.32,.68,.42,.61,0,angle+s*.17,s*.26);
+      // Bury unloaded teeth until the front reaches them. After seating,
+      // the ridges settle flush, leaving one exposed cutting edge at short aim.
+      const arrival=ease(ramp(u,(i-2.4)/count,(i-.24)/count));
+      const crest=arch(p),lift=.06+.20*arrival+.58*crest-.16*p;
+      const height=.22+.48*arrival+.30*crest-.26*p;
+      a.mark('splitShale',s>0?0:1,x,lift,z,1.33,height,1.00*depth,0,angle,s*(.11+.32*crest));
+      a.mark('splitShale',s>0?3:2,x-.05*s,lift+.15*height,z-.05*depth,.92,.10,.67*depth,0,angle,s*.20);
+      a.mark('splitShale',s>0?4:3,x-s*.66,lift+.04,z+.26*depth,.62,.46*height,.53*depth,0,angle+s*.10*depth,s*.22);
       if(p>.32&&p<.97)hit(i,x,z,1.14);
     }
     const carrier=1.20*sin(u*count*.59-.7);
-    a.mark('gnomon',0,carrier,.61,u*r,1.10,1.38,1.79,.51,0,.04);
+    a.mark('gnomon',0,carrier,.74,u*r,1.04,1.65,1.25*depth,.39,0,.04);
+    a.mark('gnomon',4,carrier+.05,1.00,u*r-.05*depth,.59,1.34,.62*depth,.40,0,.04);
     a.mark('splitShale',2,carrier,1.03,u*r-.16,.41,.26,.72,.53);
   }),
   earth('cairnfall','Cantilever Cairn','A leaning stack of stones topples out from the centre. The capstone lands last and farthest.','zone',20,3.7,2.5,(a,t,r,hit)=>{

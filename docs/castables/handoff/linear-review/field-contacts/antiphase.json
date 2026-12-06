@@ -1,0 +1,53 @@
+{
+  "pipelineVersion": 3,
+  "uid": "matrix-expansion/antiphase",
+  "ok": true,
+  "fieldContact": true,
+  "frames": [
+    {
+      "frame": 8,
+      "phase": "travel",
+      "active": 1,
+      "intercepted": 0,
+      "cancelling": 0,
+      "dartInstances": 0,
+      "returned": 0
+    },
+    {
+      "frame": 20,
+      "phase": "impact",
+      "active": 1,
+      "intercepted": 1,
+      "cancelling": 0,
+      "dartInstances": 0,
+      "returned": 0
+    },
+    {
+      "frame": 28,
+      "phase": "impact",
+      "active": 1,
+      "intercepted": 1,
+      "cancelling": 0.4871794871794872,
+      "dartInstances": 0,
+      "returned": 0
+    },
+    {
+      "frame": 36,
+      "phase": "impact",
+      "active": 1,
+      "intercepted": 1,
+      "cancelling": 0,
+      "dartInstances": 0,
+      "returned": 0
+    },
+    {
+      "frame": 54,
+      "phase": "impact",
+      "active": 1,
+      "intercepted": 1,
+      "cancelling": 0,
+      "dartInstances": 0,
+      "returned": 0
+    }
+  ]
+}
