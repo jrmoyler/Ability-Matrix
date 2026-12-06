@@ -59,7 +59,7 @@ const shapes = {
       float a=TAU*(lane-8.)/8.;
       vec2 beam=vec2(cos(a),sin(a));
       vec2 normal=vec2(-beam.y,beam.x);
-      // A short target-specific exposure etches an eight-spoked solar print.
+      // A short target-specific exposure etches six rays beside the light shaft.
       // Its central shaft reaches the selected body's actual contact point.
       strength=afterimage;
       if(lane<10.) {
@@ -115,16 +115,16 @@ const shapes = {
   // Each witness leaves a pleated mantle between its mask and the next seat.
   // A procession moves around the ring without filling its open centre.
   paradoxAudience: [3, `
-    float active=1.-step(.45,abs(lane-speaker));
+    float speaking=1.-step(.45,abs(lane-speaker));
     float a=TAU*(lane+.91*s)/3.+rotation;
     float billow=sin(PI*s), hem=(w+1.)*.5, pleat=cos(24.*s-1.4*clock);
     // Only the current decoy raises a canopy; its light travels around the
     // mantle to the next seat as their retargeting interval elapses.
     float handoff=exp(-8.*abs(s-transfer));
-    float lift=active*(.83+.61*handoff)*billow;
-    float r=audience*formScale+(.55+.46*active)*billow+.20*pleat*hem;
+    float lift=speaking*(.83+.61*handoff)*billow;
+    float r=audience*formScale+(.55+.46*speaking)*billow+.20*pleat*hem;
     float h=1.58*formScale-1.18*billow+hem*(.20+1.02*billow)+lift;
-    strength=.49+active*(.44+.52*handoff);
+    strength=.49+speaking*(.44+.52*handoff);
     return vec3(sin(a)*r,h,cos(a)*r);`],
   // Chevron wedges engage from rear to front, pulling the floor into the
   // constraint rails. Open gaps between treads show which way movement runs.

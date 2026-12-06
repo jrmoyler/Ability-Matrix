@@ -65,6 +65,8 @@ All 115 cards were tapped in the staged production shell at the normal camera di
 
 ## What to look for in combat
 
+[Before and after in the same encounters](mechanic-corrections.jpg)
+
 The mechanics review follows the charge and the first resolved family action from both spellbook **Cast** and manual **Arm**. Each route starts from its own encounter. The manual run supplies a practice attacker or a compatible imprint when the mechanic requires one. Each payoff is recorded only when the combat simulation reports the corresponding result.
 
 | Family | Observable payoff |
