@@ -34,11 +34,22 @@ const shapes = {
     h+=fan*(1.-abs(w))*.16+fan*.26*exp(-18.*abs(s-abs(2.*life-1.)));
     return vec3(xz.x,h,xz.y);`],
   // Curved fronts meet head-on. Each goes flat at the shared pressure node.
-  antiphase: [6, `
+  antiphase: [8, `
     float side=mod(lane,2.)*2.-1., k=floor(lane*.5);
+    if(lane>=6.){
+      // A pair of tall acoustic foils springs apart at deployment and
+      // pinches into a single cancelling node when a hostile front lands.
+      float bell=sin(PI*s), pulse=.5+.5*cos(clock*5.-s*7.);
+      float gap=(1.-.92*contact)*radius*.72;
+      float y=.10+3.0*s;
+      float x=side*gap*(.12+.86*bell)*(1.+.13*pulse);
+      strength=(1.-spent*.91)*(.80+.20*pulse)+contact;
+      return vec3(x+side*.13*(1.-abs(w))*bell,y*reach,w*(.05+.58*bell));
+    }
     float stepPhase=fract(clock*.58+k/3.), node=sin(PI*stepPhase);
+    strength=(1.-spent*.87);
     float bow=sin(PI*s), span=(s-.5)*radius*1.52;
-    float x=side*radius*(1.-stepPhase)*(.72+.17*bow);
+    float x=side*radius*(1.-stepPhase)*(.72+.17*bow)*(1.-contact);
     float height=(.12+.75*bow)*node*reach;
     return vec3(x+w*.16+.13*bow*side,.07+height*(1.-.70*abs(w)),span*reach);`],
   // Blades of a photographic shutter throw converging shafts downrange; the
@@ -63,11 +74,16 @@ const shapes = {
     return vec3(xz.x,h+.05*(1.-abs(w)),xz.y);`],
   // Lobes of a figure-eight orbit cross at the captured shot's equilibrium.
   lagrangeTrap: [2, `
-    float a=s*TAU+(lane-.5)*.24, spread=.60*radius*reach;
+    // The compact meridian unfolds into a double-lobed orbital track.
+    // Held shots are visible as separate live darts on its outer orbit.
+    float deploy=smoothstep(.02,.33,life), bank=mix(1.26,.16,deploy);
+    float a=s*TAU+(lane-.5)*.24, spread=(.30+.53*deploy)*radius*reach;
     float taper=.12+.19*pow(sin(a),2.);
     vec3 p=vec3(sin(a)*spread,1.28+.68*cos(a)*sin(clock*.84+lane*.35),
                 sin(2.*a)*spread*.63);
-    p.y+=w*taper; p.z+=(1.-abs(w))*.08;
+    float lift=p.z*sin(bank);
+    p.z=p.z*cos(bank)+(1.-abs(w))*.08;
+    p.y+=w*taper+lift;
     return p;`],
   // Saw-toothed basalt lips open exactly across the forbidden crossing axis.
   // The cross-section is high at the cut, then drops to the unbroken floor.
@@ -122,7 +138,7 @@ export function makeFieldResponse(id, palette) {
   const [lanes, pose] = shapes[id];
   const rock = id === 'lithicMomentum' || id === 'spatialExcision' || id === 'inertiaVerdict';
   const uniforms = {
-    uLightDir: frame.uLightDir,
+    uLightDir: frame.uLightDir, contact: { value: 0 }, spent: { value: 0 },
     clock: { value: 0 }, front: { value: 0 }, life: { value: 0 }, reach: { value: 0 },
     radius: { value: 1 }, distanceAlong: { value: 1 }, alpha: { value: 0 }, glow: { value: 0 },
     rotation: { value: 0 }, audience: { value: 1 }, formScale: { value: 1 }, focus: { value: .5 },
@@ -132,7 +148,7 @@ export function makeFieldResponse(id, palette) {
     transparent: true, depthWrite: false, side: DoubleSide, forceSinglePass: true, uniforms,
     vertexShader: `
       const float PI=3.14159265, TAU=6.2831853;
-      uniform float clock,front,life,reach,radius,distanceAlong,rotation,audience,formScale,focus;
+      uniform float clock,front,life,reach,radius,distanceAlong,rotation,audience,formScale,focus,contact,spent;
       varying vec3 vPosition, vSection;
       varying float visiblePart;
       vec3 shape(float s,float w,float lane,out float strength) {

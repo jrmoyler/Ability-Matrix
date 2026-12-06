@@ -248,6 +248,11 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     const b = await block(uid);
     const data = patch?.settings ?? patch;
     if (!b.settings[b.id] || !data) return false;
+    // Reject the whole import before applying other fields. Zero legitimately
+    // disables a light or gives a Three point light unlimited range.
+    for (const key of ['lightIntensity', 'lightRadius']) {
+      if (Object.hasOwn(data, key) && (!Number.isFinite(data[key]) || data[key] < 0)) return false;
+    }
     b.apply({ [b.id]: data });
     app.editor?.refresh?.();
     return true;

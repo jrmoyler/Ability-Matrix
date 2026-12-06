@@ -1,5 +1,6 @@
 // Build packs/sandbox and run tools/extract-mechanics.mjs first.
-// node tools/live-combat.mjs FAMILY [slug ... | pairs]
+// node tools/live-combat.mjs FAMILY [slug ... | pairs] [--invocations]
+// --invocations captures the charge and the resolved family action from both controls.
 // PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE can point to local installations.
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
@@ -119,6 +120,7 @@ try {
     });
   });
   await page.locator('#selectOnly').check();
+  if (invocation) await page.locator('#viewTable').click();
   let inputs=[];
   const ledger = () => frame.evaluate(()=>{
     const s=app.combat.mechanics.systems, m=s.m;
@@ -260,7 +262,8 @@ try {
     );
     await writeFile(resolve(out, slug + '.jpg'), Buffer.from(sheet, 'base64'));
     for (const pair of Object.values(frames)) for (const f of Object.values(pair)) delete f.image;
-    await writeFile(resolve(out, slug + '.json'), JSON.stringify({ uid, fixture: invocation ? 'invocation' : 'live-combat', routes, ...frames }, null, 2) + '\n');
+    const build = await frame.evaluate(() => document.querySelector('script[type=module][src]')?.getAttribute('src'));
+    await writeFile(resolve(out, slug + '.json'), JSON.stringify({ uid, build, fixture: invocation ? 'invocation' : 'live-combat', routes, ...frames }, null, 2) + '\n');
     console.log('verified', uid);
   }
   if (failures.length) throw Error(JSON.stringify(failures));

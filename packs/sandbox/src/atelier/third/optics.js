@@ -44,6 +44,10 @@ export function opticalMaterial(shape,uniforms) {
       uniform float t;
       varying vec3 hue,viewDirection,vNormal,localPos;
       varying vec2 tex;
+      #if ROLE==24
+        varying vec3 moonCenter;
+        varying float moonRadius;
+      #endif
       void main(){
         vec3 posed=position;
         #if ROLE==12
@@ -52,6 +56,15 @@ export function opticalMaterial(shape,uniforms) {
           posed.z+=loose*(.51*sin(t*11.4+position.x*3.)+.23*cos(t*6.2-position.y*4.));
         #endif
         vec4 v=modelViewMatrix*instanceMatrix*vec4(posed,1.);
+        #if ROLE==24
+          float across=-3.35+6.7*smoothstep(.12,.83,t);
+          float align=max(0.,1.-abs(across)/2.45);
+          moonCenter=(modelViewMatrix*vec4(across,2.65,0.,1.)).xyz*.91;
+          moonRadius=(.88+.80*align)*.91*length(modelViewMatrix[0].xyz);
+        #elif ROLE==25
+          // Draw the near moon on the same sightline at every orbit angle.
+          v.xyz*=.91;
+        #endif
         hue=instanceColor;tex=uv;localPos=position;viewDirection=-v.xyz;
         vNormal=normalMatrix*mat3(instanceMatrix)*normal;
         gl_Position=projectionMatrix*v;
@@ -60,6 +73,10 @@ export function opticalMaterial(shape,uniforms) {
       uniform float t,alpha;
       varying vec3 hue,viewDirection,vNormal,localPos;
       varying vec2 tex;
+      #if ROLE==24
+        varying vec3 moonCenter;
+        varying float moonRadius;
+      #endif
       float band(float x,float width){return 1.-smoothstep(width,width+fwidth(x)*1.25,abs(x));}
       void main(){
         vec2 p=tex*2.-1.;
@@ -85,6 +102,13 @@ export function opticalMaterial(shape,uniforms) {
           float limb=pow(1.-abs(dot(normalize(vNormal),V)),2.1);
           color=mix(vec3(.085,.31,.47),vec3(.70,.94,.96),.15+.37*belt+.37*smoothstep(-.2,1.,granule));
           color+=vec3(.67,.86,1.)*(limb*.66+.25*pow(belt,11.));
+          // These translucent batches intentionally leave the scene depth
+          // available to VFX. Clip this emitter on the actual viewing ray
+          // through the moon, independent of transparent-object sort order.
+          float miss=length(cross(normalize(-viewDirection),moonCenter))-moonRadius;
+          intensity=smoothstep(-.025,.025,miss);
+          if(intensity<.01)discard;
+          color+=vec3(1.06,.78,.39)*exp(-17.*abs(miss));
         #elif ROLE==25
           vec3 q=normalize(localPos);
           float light=smoothstep(-.13,.44,dot(q,normalize(vec3(-.57,.32,.70))));

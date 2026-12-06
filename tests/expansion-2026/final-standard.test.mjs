@@ -69,6 +69,9 @@ test('Antiphase intercepts two real crossing fronts, ignores a missed field and 
   advance(20);
   assert.equal(interceptLine(ctx, 5, 0, 5, 12, 0, 12), false);
   for (const expected of [true, true, false]) assert.equal(interceptLine(ctx, 0, 0, 0, 12, 0, 12), expected);
+  advance(1);
+  assert.ok(instance.response.material.uniforms.contact.value > .8);
+  assert.equal(instance.response.material.uniforms.spent.value, 1);
   instance.destroy();
   assert.equal(interceptLine(ctx, 0, 0, 0, 12, 0, 12), false);
 });
@@ -97,12 +100,17 @@ test('Absolution converts three hostile ailments on an ally while preserving sel
   );
 });
 test('Lagrange Trap orbits a captured attack then strikes its real source location', (t) => {
-  const { ctx, m, advance } = cast(t, 'lagrangeTrap', [['source', 11]]);
+  const { ctx, m, advance, instance } = cast(t, 'lagrangeTrap', [['source', 11]]);
   advance(20);
   assert.ok(interceptLine(ctx, 0, 11, 0, 4, 0, 11));
   assert.equal(m.entities.get('source').health, 5);
-  advance(25);
+  advance(4);
+  assert.ok(instance.returnedShots.count > 0);
+  advance(12);
+  assert.ok(instance.returnedShots.instanceMatrix.array[14] > 9.5, 'return tip approaches the source before the hit');
+  advance(9);
   assert.ok(m.entities.get('source').health < 5);
+  assert.equal(instance.returnedShots.count, 0);
 });
 test('Spatial Excision cuts across its placement axis, blocks crossing and expires', (t) => {
   const { ctx, m, advance, instance } = cast(t, 'spatialExcision', [

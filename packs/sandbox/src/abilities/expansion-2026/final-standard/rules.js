@@ -56,6 +56,7 @@ export const rules = {
     intercept(c) {
       if (c.interceptions >= c.config.cancelLimit) return false;
       c.interceptions++;
+      c.lastCancellation = c.impactTime;
       c.punch();
       return true;
     },
@@ -102,7 +103,7 @@ export const rules = {
     intercept(c, x, z) {
       if (c.captures.length >= c.config.captureLimit || c.impactTime + c.config.orbitSeconds > c.impactDuration)
         return false;
-      c.captures.push({ x, z, release: c.impactTime + c.config.orbitSeconds });
+      c.captures.push({ x, z, start: c.impactTime, release: c.impactTime + c.config.orbitSeconds });
       c.punch();
       return true;
     },

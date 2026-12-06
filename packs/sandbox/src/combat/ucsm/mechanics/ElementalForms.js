@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
+import { InstancedBufferGeometry, InstancedBufferAttribute, Float32BufferAttribute, Vector3 } from 'three';
 
 // Cross sections are a raised ridge with two bevels and a narrow back. Every
 // stroke of a form is baked into one indexed mesh, including its accent metal.
@@ -401,7 +401,8 @@ export function makeElementalForm(element) {
   const positions = [],
     uvs = [],
     indices = [],
-    facets = [];
+    facets = [],
+    sectors = [];
   const side = new Vector3(),
     normal = new Vector3(),
     tangent = new Vector3(),
@@ -409,6 +410,10 @@ export function makeElementalForm(element) {
   function stroke(points, width, accent = false) {
     const first = positions.length / 3,
       last = points.length - 1;
+    // An entire metal rib travels together. Splitting on per-vertex angles
+    // pulls triangles across the open sectors and forms a screen-wide band.
+    const center = points.reduce((sum, point) => [sum[0]+point[0], sum[1]+point[1]], [0,0]);
+    const sector = Math.floor((Math.atan2(center[1],center[0])+Math.PI)*3/TAU) % 3;
     for (let i = 0; i <= last; i++) {
       const t = i / last;
       tangent
@@ -432,6 +437,7 @@ export function makeElementalForm(element) {
         positions.push(p.x, p.y, p.z);
         uvs.push(t, a);
         facets.push(face, accent ? 1 : 0);
+        sectors.push(sector);
       }
       if (i === last) continue;
       for (let f = 0; f < 4; f++) {
@@ -460,7 +466,27 @@ export function makeElementalForm(element) {
     line,
     loop: (x, y, width, accent) => curve((t) => point(t * TAU, x, y, 0.1), width, accent)
   });
-  const geometry = new BufferGeometry();
+  // Three tapered rails share the form's draw call. Their real endpoints are
+  // only known at casting time; the vertex shader supplies those in world space.
+  for (let strand = 0; strand < 3; strand++) {
+    const start = positions.length / 3;
+    for (let j = 0; j <= 24; j++) {
+      for (const side of [-1, 1]) {
+        positions.push(0, 0, 0);
+        uvs.push(j / 24, side);
+        facets.push(1, -1 - strand);
+        sectors.push(0);
+      }
+      if (j < 24) {
+        const n = start + j * 2;
+        indices.push(n, n + 2, n + 1, n + 1, n + 2, n + 3);
+      }
+    }
+  }
+  const geometry = new InstancedBufferGeometry();
+  geometry.instanceCount = 2;
+  geometry.setAttribute('crestSide', new InstancedBufferAttribute(new Float32Array([-1,1]),1));
+  geometry.setAttribute('sector', new Float32BufferAttribute(sectors,1));
   geometry.name = 'elemental-form:' + element;
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));

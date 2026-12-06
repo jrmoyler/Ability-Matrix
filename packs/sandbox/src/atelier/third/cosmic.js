@@ -130,13 +130,14 @@ export const cosmics=[
   cosmic('violettransit','Violet Transit','A violet moon passes across a bright stellar disk. At totality a narrow shadow tracks across the target.','zone',21,2.8,2.35,(b,t,d,hit)=>{
     const p=phase(t,.12,.83),x=-3.35+6.7*p;
     b.put('stellarDisk',0,2.65,0,1.36,1.36,.38,2);b.ring(0,2.65,0,1.52,1,0);
-    b.put('veil',0,2.65,0,1.51,1.51,.38,2);
+    const eclipse=Math.max(0,1-Math.abs(x)/2.45);
     const corona=pulse(t,.31,.66);
     for(let j=0;j<8;j++){
       const A=j*TAU/8+.32*t,spread=1.31+.24*corona;
       b.put('hoop',spread*cos(A),2.65+spread*sin(A),0,.19+.13*corona,.33+.24*corona,.19,3,0,.33,A);
     }
-    b.put('transitMoon',x,2.55,.69,.88,.88,.42,0);
+    const lunarRadius=.88+.80*eclipse;
+    b.put('transitMoon',x,2.65,0,lunarRadius,lunarRadius,lunarRadius,0);
     for(let i=0;i<18;i++){
       const a=i*TAU/18+.12*t,R=1.48+.34*pulse(t,.39,.65);
       b.stick(1.39*cos(a),2.65+1.39*sin(a),0,R*cos(a),2.65+R*sin(a),0,.038,1);

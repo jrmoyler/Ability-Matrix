@@ -8,6 +8,7 @@ import { impactForce } from '../ImpactForce.js';
 import { engravings } from './finishes.js';
 import { createForm } from './forms.js';
 import { makeFieldResponse } from './responses.js';
+import { makeReturnedShots, updateReturnedShots } from './returnedShots.js';
 import { clearRule, rules } from './rules.js';
 
 const entries = [
@@ -219,6 +220,10 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.form = createForm(id, palette);
       this.response = makeFieldResponse(id, palette);
       this.group.add(this.form.group, this.response);
+      if (id === 'lagrangeTrap') {
+        this.returnedShots = makeReturnedShots();
+        this.group.add(this.returnedShots);
+      }
       this.floorMaterial = new ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -272,6 +277,7 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.released = false;
       this.interceptions = 0;
       this.previousFront = 0;
+      this.lastCancellation = -10;
       this.pulse = 0;
       this.combat = bindExpansionCombat(this.ctx, uid, this.ctx.expansionOwnerId ?? 'caster');
       this.pointAt(1, this.end);
@@ -417,7 +423,12 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
             -0.42 + eject * 0.24 * Math.sin(4 * angle),
           );
         } else if (part.userData.fork) {
-          part.rotation.z = -part.userData.fork * (0.24 + 0.12 * Math.sin(pace * this.config.forkFrequency));
+          const cancellation = Math.max(0, 1 - (this.impactTime - this.lastCancellation) / .42);
+          const spent = this.interceptions >= this.config.cancelLimit;
+          const deploy = travel ? -.35 : .37 * Math.min(1, t * 7);
+          part.position.x = part.userData.fork * (.79 + .84 * Math.max(0, deploy) - .60 * cancellation);
+          part.rotation.z = -part.userData.fork * (deploy - .65 * cancellation +
+            (spent ? 0 : .12 * Math.sin(pace * this.config.forkFrequency)));
         } else if (part.userData.ray !== undefined) {
           const angle = (part.userData.ray * Math.PI) / 6,
             aperture = 0.19 * Math.sin(t * Math.PI * 2);
@@ -489,6 +500,11 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       field.clock.value = pace;
       field.front.value = this.u;
       field.life.value = t;
+      if (id === 'antiphase') {
+        field.contact.value = Math.max(0, 1 - (this.impactTime - this.lastCancellation) / .52);
+        field.spent.value = this.interceptions >= this.config.cancelLimit ? 1 : 0;
+      }
+      if (this.returnedShots) updateReturnedShots(this.returnedShots, this, fade);
       field.radius.value = this.config.zoneRadius;
       field.distanceAlong.value = this.length;
       field.glow.value = settings.global.glow * settings.global.shaderIntensity;
@@ -509,6 +525,11 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.floor.geometry.dispose();
       this.floorMaterial.dispose();
       this.form.dispose();
+      if (this.returnedShots) {
+        this.returnedShots.dispose();
+        this.returnedShots.geometry.dispose();
+        this.returnedShots.material.dispose();
+      }
       this.response.geometry.dispose();
       this.response.material.dispose();
       super.dispose();

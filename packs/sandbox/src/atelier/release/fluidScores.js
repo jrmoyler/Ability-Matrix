@@ -91,12 +91,28 @@ export const storm = {
     p=vec3(x+fork*(.5+1.45*u)+.25*zig+v*.105,y*(1.-u)+.35*bell(u)+v*.07,
       reach*h-.42*u+.27*zig);
     power=smoothstep(.09,.21,t)*(1.-smoothstep(.80,.94,t));`],
-  rotarygap: [5,`
-    float due=.12+lane*.142, q=phase(t,due,due+.22), a=lane*TAU/5.;
-    vec2 ray=radial(a), normal=vec2(-ray.y,ray.x);
-    float branch=sin(floor(u*17.)*4.7+floor(t*19.))*bell(u);
-    p=ground(ray*(.26+2.38*u)+normal*(branch*.32+v*.17),.45+bell(u)*(1.49+.22*branch)+v*.12);
-    power=pulse(q);`],
+  rotarygap: [10,`
+    float terminal=floor(lane*.5), a=terminal*TAU/5.;
+    float due=.12+terminal*.142, q=phase(t,due,due+.24);
+    vec2 ray=radial(a),across=vec2(-ray.y,ray.x);
+    float jitter=sin(floor(u*18.)*4.7+floor(t*19.)+lane)*bell(u);
+    if(mod(lane,2.)<.5){
+      // The collector feeds the terminal across the air gap. At the
+      // strike the charge bridges the pin in one stout, rising bow.
+      float rotor=phase(t,.12,.83)*TAU;
+      vec2 start=radial(rotor)*1.76;
+      vec2 path=mix(start,ray*2.62,u)+across*(.25*jitter+v*.17);
+      p=ground(path,mix(1.51,1.,u)+bell(u)*(.68+.42*jitter)+v*.15);
+      power=pulse(q);
+    }else{
+      // The return path floods the ground from that same pin, then
+      // fractures to one side. It persists briefly after the rotor leaves.
+      float release=phase(t,due+.025,due+.30);
+      float corner=max(0.,u-.53),spread=.47+1.03*release;
+      vec2 path=ray*(2.62+corner*spread)+across*(u*.57+.19*jitter+corner*.70+v*.15);
+      p=ground(path,max(.10,1.0-1.63*u)+bell(u)*(.22+.31*jitter)+v*.10);
+      power=pulse(release);
+    }`],
   stormstitch: [6,`
     float due=.08+lane*.80/6., q=phase(t,due,due+.29);
     float x0=lane<.5?0.:side(lane)*1.5, x1=side(lane+1.)*1.5;

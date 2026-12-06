@@ -53,7 +53,11 @@ export function installArena(app, live = false, invocation = false) {
       h.auto.cancel();
       matrix.clear();
       // A new encounter starts after all legacy reaction footprints expire.
-      for (let i = 0; i < 180; i++) await step();
+      for (let i = 0; i < 180; i++) {
+        if (invocation && i >= 6 && !waiters.length && !m.queue.length && !m.regions.size && !s.pending.length)
+          break;
+        await step();
+      }
       matrix.clear();
       app.character.position.set(0, 0, 0);
       app.dummies.reset();

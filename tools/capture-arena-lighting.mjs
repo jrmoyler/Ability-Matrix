@@ -16,7 +16,7 @@ const browser = await chromium.launch({
 });
 try {
   await mkdir(out, { recursive: true });
-  const page = await browser.newPage({ viewport: { width: 760, height: 580 } });
+  const page = await browser.newPage({ viewport: { width: 480, height: 300 } });
   const target = new URL(url);
   for (const [k, v] of Object.entries({ hud: '0', intro: '0', warm: '0' })) target.searchParams.set(k, v);
   await page.goto(target.href, { waitUntil: 'domcontentloaded' });
@@ -25,7 +25,7 @@ try {
     app.stop();
     app.time.tick = () => 1 / 30;
     const shadow = app.environment.sun.shadow;
-    shadow.mapSize.set(1024, 1024);
+    shadow.mapSize.set(512, 512);
     shadow.map?.dispose();
     shadow.map = null;
   });
@@ -97,11 +97,19 @@ try {
   }
   await advance(120);
   await capture('sequence');
-  // A malformed imported intensity is accepted by the public preset bridge.
-  // Leave the cast to retire naturally. Clear would reset the whole pool.
-  await page.evaluate(() => matrix.applyPreset('matrix-atelier/missing-carriage', { lightIntensity: 'dim' }));
-  await cast('matrix-atelier/missing-carriage');
-  await advance(240);
+  // Check the public import and independently inject a malformed producer
+  // into the pool. The latter must recover even with preset validation.
+  stats.invalidPresetAccepted = await page.evaluate(async () => {
+    const uid = 'matrix-atelier/missing-carriage';
+    const applied = await matrix.applyPreset(uid, { lightIntensity: 'dim' });
+    await matrix.resetPreset(uid);
+    const entry = app.lights.acquire();
+    if (!entry) throw new Error('No available point light');
+    app.lights.set(entry, app.character.position, entry.light.color, NaN, 5, 1 / 30);
+    app.lights.release(entry);
+    app.lights.update(1 / 30);
+    return applied;
+  });
   await capture('released-light');
   await page.evaluate(() => app.renderer.gl.forceContextLoss());
   await page.waitForFunction(() => app.renderer.contextLost);

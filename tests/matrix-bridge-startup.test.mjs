@@ -106,3 +106,27 @@ test('a canceled auto cast cannot fire or schedule itself again after a pending 
     globalThis.setTimeout = oldTimeout;
   }
 });
+
+test('invalid light parameters reject a complete preset, and numerical and unrelated changes still apply', async () => {
+  globalThis.location.search = '';
+  globalThis.window = { addEventListener() {} };
+  const original = { range: 9, lightIntensity: 1.8, lightRadius: 5 };
+  const values = { ...original };
+  const app = {
+    parse: () => ({ pack: 'linear', id: 'meteor' }),
+    loadRuntime: async () => ({
+      settings: { meteor: values },
+      applySettings: patch => Object.assign(values, patch.meteor)
+    })
+  };
+  const api = installMatrixBridge(app);
+  for (const key of ['lightIntensity', 'lightRadius']) {
+    for (const invalid of [null, 'dim', NaN, Infinity, -0.5]) {
+      assert.equal(await api.applyPreset('linear/meteor', { settings: { range: 13, [key]: invalid } }), false);
+      assert.deepEqual(values, original);
+    }
+  }
+  assert.equal(await api.applyPreset('linear/meteor', { lightIntensity: 0, lightRadius: 4.25 }), true);
+  assert.equal(await api.applyPreset('linear/meteor', { settings: { range: 16 } }), true);
+  assert.deepEqual(values, { range: 16, lightIntensity: 0, lightRadius: 4.25 });
+});

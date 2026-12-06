@@ -44,6 +44,7 @@ const contact = { weave: 'weave-burst', worldshape: 'terrain-pulse', stance: 'bl
 
 const vertexShader = /* glsl */ `
   attribute vec2 facet;
+  attribute float crestSide, sector;
   uniform vec3 source, destination;
   uniform float family, age, charge, still, reach, contactBeat, groundHeight;
   varying vec2 ridges, pathUv;
@@ -60,31 +61,38 @@ const vertexShader = /* glsl */ `
     vec3 right=normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0])+vec3(.00001,0.,0.));
     vec3 forward=vec3(-right.z,0.,right.x);
     float size=1.;
+    if(crestSide>0. && (family<.5 || family>1.5)) {
+      gl_Position=vec4(2.,2.,2.,1.);
+      return;
+    }
     if(family<.5) {
       // A drawn shuttle travels from the player's hand to this exact socket.
       if(charge>.5) {
         center=mix(source,destination,mix(enter,1.,still));
-        center.y+=1.4+.60*sin(t*3.14159);
-        size=.56+.32*enter;
+        center.y+=1.2+.36*sin(t*3.14159);
+        size=.40+.30*enter;
       } else {
-        center.y+=mix(1.5,0.78,contactBeat)+.78*t;
+        center.y+=mix(1.4,0.72,contactBeat)+.52*t;
         p.y+=contactBeat*.33*sin(3.14159*t);
         p.x*=1.+.4*t;
-        size=.93;
+        size=.77;
       }
     } else if(family<1.5) {
       // The mantle clasps around the shoulders; a banked release casts the
       // same two halves outward. Keep its centre open around the face.
-      float wing=clamp(p.x*4.,-1.,1.);
+      float spread;
+      p.x*=crestSide;
       if(charge>.5 || contactBeat>.5) {
         if(charge>.5) center=source;
-        p.x+=wing*(1.19-.61*enter);
-        center.y+=1.48; size=.94;
+        spread=1.18-.35*enter;
+        center.y+=1.54; size=.51+.12*enter;
       } else {
-        p.x+=wing*(.59+reach*.47*t);
-        p.z+=.45*sin(t*3.14159);
-        center.y+=1.6; size=1.14;
+        spread=.85+reach*.45*enter;
+        center.y+=1.06+.56*sin(t*3.14159); size=.66+.11*sin(t*3.14159);
       }
+      float cant=crestSide*(.13+.24*(1.-enter));
+      p.xy=mat2(cos(cant),-sin(cant),sin(cant),cos(cant))*p.xy;
+      center+=right*crestSide*spread;
     } else if(family<2.5) {
       // An open guard closes towards the wrist. The return only travels
       // along the defender-to-recipient segment supplied by the combat cue.
@@ -107,7 +115,6 @@ const vertexShader = /* glsl */ `
       size*=mix(1.,.67,contactBeat);
     } else {
       // Three sectors converge into one figure and separate after impact.
-      float sector=floor((atan(p.y,p.x)+3.14159)*.477465);
       float a=(sector+.5)*2.094395-3.14159;
       float gap=charge>.5 ? 1.12*(1.-enter) : .87*t*t;
       p.xy+=vec2(cos(a),sin(a))*gap;
@@ -115,12 +122,30 @@ const vertexShader = /* glsl */ `
       size=1.35;
     }
     vec3 world=center+size*(right*p.x+vec3(0.,p.y,0.)+forward*p.z);
+    if(facet.y<0.) {
+      if(family>.5) { gl_Position=vec4(2.,2.,2.,1.); return; }
+      vec3 start=charge>.5 ? source+vec3(0.,1.18,0.) : destination+vec3(0.,.13,0.);
+      vec3 line=center-start;
+      float lengthMetres=length(line);
+      vec3 direction=line/max(lengthMetres,.001);
+      vec3 radial=cross(direction,vec3(0.,1.,0.));
+      if(dot(radial,radial)<.01) radial=right;
+      radial=normalize(radial);
+      vec3 other=normalize(cross(radial,direction)+vec3(.00001));
+      float along=uv.x;
+      float a=along*9.5+facet.y*2.0944-t*3.7;
+      float taper=sin(along*3.14159);
+      float throat=min(lengthMetres*.08,.13);
+      vec3 twist=throat*taper*(radial*cos(a)+other*sin(a));
+      vec3 widthAxis=cross(direction,normalize(cameraPosition-center+vec3(.00001)));
+      world=mix(start,center,along)+twist+widthAxis*uv.y*(.008+.025*taper);
+    }
     gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
   }`;
 
 const fragmentShader = /* glsl */ `
   uniform vec3 tint, edge;
-  uniform float still, charge;
+  uniform float still, charge, family;
   varying vec2 ridges, pathUv;
   varying float progress;
   void main() {
@@ -132,6 +157,16 @@ const fragmentShader = /* glsl */ `
     vec3 metal=mix(tint*.32,tint*1.6,bevel);
     vec3 color=mix(metal,edge,(.14+.51*ridges.y)*bevel)+edge*seam*(.50+.5*bevel);
     float alpha=mix(.24,1.,edgeTravel)*(.72+.24*bevel)*end;
+    if(family<.5) {
+      float fibre=.5+.5*cos(28.*pathUv.y+3.*sin(pathUv.x*13.-t*3.));
+      float shoulder=1.-smoothstep(.10,.32,abs(abs(pathUv.y)-.72));
+      color=color*(.74+.20*fibre)+edge*.23*shoulder*bevel;
+      if(ridges.y<0.) {
+        float pulse=pow(max(0.,cos(15.*pathUv.x-10.*t+ridges.y)),6.);
+        color=mix(tint,edge,.45+.55*pulse)*(1.1+pulse);
+        alpha=(.32+.62*pulse)*(1.-.35*abs(pathUv.y))*end;
+      }
+    }
     gl_FragColor=vec4(color,alpha);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

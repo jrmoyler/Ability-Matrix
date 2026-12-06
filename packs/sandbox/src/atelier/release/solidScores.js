@@ -127,10 +127,17 @@ export const sound = {
     float lift=lane<.5?1.20+1.15*bell(q):.44+.55*bell(q);
     p=ground(radial(a)*(r+.26*v),lift+.38*wave+v*(.18+.42*bell(q)));
     power=pulse(q);`],
-  'rest-scissors': [4,`
-    float pass=floor(lane*.5),s=side(lane),due=pass<.5?.31:.76,q=phase(t,due,due+.21);
-    float a=s*(.70-.56*q),d=(2.*u-1.)*(1.68+.44*q);
-    p=ground(vec2(sin(a),cos(a))*d+vec2(cos(a),-sin(a))*v*.22+vec2(s*q*.48,-.55),
-      .24+bell(u)*bell(q)*(1.26+.70*v));
-    power=pulse(q);`]
+  'rest-scissors': [8,`
+    float pass=floor(lane*.25),leaf=mod(lane,4.),s=side(leaf);
+    float due=pass<.5?.285:.715,q=phase(t,due,due+.245),echo=step(1.5,leaf);
+    float travel=smoothstep(.10,.90,q),d=(2.*u-1.)*(1.63+.69*travel);
+    // Two curtains of pressure separate at the cutting plane. Their
+    // broken crests travel apart, opening a quiet strip down the middle.
+    float envelope=bell(u),a=s*(.68-.51*travel)+pass*.16;
+    vec2 blade=vec2(sin(a),cos(a)),across=vec2(cos(a),-sin(a));
+    float offset=s*travel*(.70+1.14*envelope+.40*echo);
+    float crest=(.28+.86*envelope+.35*cos(3.*PI*u+pass))*bell(q);
+    p=ground(blade*d+across*(offset+v*(.19+.17*envelope))+vec2(0.,-.55),
+      .24+crest*(1.+echo*.52)+v*(.15+.49*envelope*bell(q)));
+    power=pulse(q)*(1.-echo*.29);`]
 };

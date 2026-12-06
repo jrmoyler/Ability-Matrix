@@ -103,10 +103,10 @@ export const stormSpells=[
       a.mark('terminal',3,x,.36,z,.69,.58,.69);
       for(let j=0;j<3;j++)a.mark('ring',j%2?3:0,x,.44+.13*j,z,.56-.07*j,.56-.07*j,.4,Math.PI/2);
       a.link(3,cos(k)*1.07,.23,sin(k)*1.07,x,.22,z,.11);
-      a.mark('rod',1,x,.46,z,.26,.88,.26);a.mark('terminal',2,x,1,z,.46,.46,.46);
+      a.mark('rod',1,x,.46,z,.26,.88,.26);a.mark('terminal',3,x,1,z,.52,.52,.52);
       const prev=step-i,active=(prev>=0&&prev<.42)||(i===0&&step>4.83);
       if(active){
-        const midX=cos(k)*1.18,midZ=sin(k)*1.18;
+        a.mark('lens',2,x,1.13,z,.37,.30,.37);
         const px=cos(h)*1.76,pz=sin(h)*1.76,hump=1.82+.33*sin(h*2+t*16);
         spark(a,px,1.51,pz,x*.85,hump,z*.85,t,.16);
         spark(a,x*.85,hump,z*.85,x,1,z,t,.16);
