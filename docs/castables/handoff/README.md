@@ -1,5 +1,7 @@
 # Handoff: continuing the castable upgrades
 
+The [Linear pack comparison](linear-review/README.md) contains the new Atelier gameplay sheets, mechanics replays and the caster lighting investigation.
+
 The [catalog-wide review](catalog-nine/README.md) lists the current individual scores and gameplay evidence for all live castables and mechanics. Earlier passes are recorded below.
 
 ## Done

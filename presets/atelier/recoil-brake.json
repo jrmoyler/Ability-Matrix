@@ -24,7 +24,7 @@
     "lifetime": 1.9,
     "castAnim": "cast3",
     "lightColor": "#ffb18a",
-    "lightIntensity": 1.8,
-    "lightRadius": 5
+    "lightIntensity": 10,
+    "lightRadius": 12
   }
 }

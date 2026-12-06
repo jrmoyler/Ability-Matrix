@@ -23,34 +23,39 @@ const SIDES = 6;
 export function createNeedleGlassPrismGeometry() {
   const pos = [];
   const bary = [];
-  const ring = (y) => {
+  const ring = (y, radius, turn = 0) => {
     const out = [];
     for (let i = 0; i < SIDES; i++) {
-      const a = (i / SIDES) * Math.PI * 2 + Math.PI / SIDES;
-      out.push([Math.cos(a), y, Math.sin(a)]);
+      const a = (i / SIDES) * Math.PI * 2 + Math.PI / SIDES + turn;
+      out.push([radius * Math.cos(a), y, radius * Math.sin(a)]);
     }
     return out;
   };
-  const lo = ring(0);
-  const hi = ring(1);
+  // A scissor cut reflects light in two directions. The narrow bevels
+  // at the ends still meet the next section when the needle is extended.
+  const rings = [ring(0, 1), ring(.12, 1.28, .14), ring(.62, 1.40, -.24), ring(.88, 1.14, .10), ring(1, 1)];
   const tri = (a, b, c, ba, bb, bc) => {
     pos.push(...a, ...b, ...c);
     bary.push(...ba, ...bb, ...bc);
   };
+  const lo = rings[0], hi = rings[rings.length - 1];
   for (let i = 0; i < SIDES; i++) {
     const j = (i + 1) % SIDES;
-    // Quad lo[i] lo[j] hi[j] hi[i], split on the lo[i]–hi[j] diagonal; the
-    // diagonal is opposite the middle vertex of each triangle, so that
-    // component is held at 1 and never reads as an edge.
-    tri(lo[i], hi[j], lo[j], [1, 1, 0], [0, 1, 0], [0, 1, 1]);
-    tri(lo[i], hi[i], hi[j], [1, 1, 0], [0, 1, 0], [0, 1, 1]);
-    // Caps: fans from the centre, only the rim edge is real.
-    tri([0, 1, 0], hi[i], hi[j], [1, 1, 1], [0, 1, 1], [0, 1, 1]);
-    tri([0, 0, 0], lo[j], lo[i], [1, 1, 1], [0, 1, 1], [0, 1, 1]);
+    for (let band = 1; band < rings.length; band++) {
+      const a = rings[band - 1], b = rings[band];
+      // Mask the tessellation diagonal. Only the bevel and lengthwise
+      // arrises should catch a white edge.
+      tri(a[i], b[j], a[j], [1, 1, 0], [0, 1, 0], [0, 1, 1]);
+      tri(a[i], b[i], b[j], [1, 1, 0], [0, 1, 0], [0, 1, 1]);
+    }
+    tri([0, 1, 0], hi[j], hi[i], [1, 1, 1], [0, 1, 1], [0, 1, 1]);
+    tri([0, 0, 0], lo[i], lo[j], [1, 1, 1], [0, 1, 1], [0, 1, 1]);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  geometry.setAttribute('aBary', new Float32BufferAttribute(bary, 3));
+  // The tiny facets need a broader bevel highlight at the gameplay
+  // camera. Keep the masked diagonal well above the shader's edge range.
+  geometry.setAttribute('aBary', new Float32BufferAttribute(bary.map((edge) => edge * 0.54), 3));
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   return geometry;

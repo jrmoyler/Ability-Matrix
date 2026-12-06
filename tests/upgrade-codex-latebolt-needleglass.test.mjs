@@ -77,6 +77,7 @@ import { LateBoltAbility, buildEditor as buildLate } from '../packs/sandbox/src/
 import latebolt from '../packs/sandbox/src/config/codex/latebolt.js';
 import { NeedleGlassAbility, buildEditor as buildNeedle } from '../packs/sandbox/src/abilities/codex/NeedleGlassAbility.js';
 import needleglass from '../packs/sandbox/src/config/codex/needleglass.js';
+import { NeedleGlassWithCaustics } from '../packs/sandbox/src/abilities/codex/NeedleGlassCaustics.js';
 
 settings.latebolt ??= structuredClone(latebolt.settings);
 settings.needleglass ??= structuredClone(needleglass.settings);
@@ -154,6 +155,27 @@ test('needleglass: the needle runs the line, swings on its hinge, shatters into 
   assert.equal(a.sheet.visible, false);
   a.spawn(new Vector3(), new Vector3(0, 0, 1), 12);
   assert.equal(a._shattered, false);
+  a.destroy();
+  a.dispose();
+});
+
+
+test('the split spectrum lands below the current shards and clears on reuse', () => {
+  const { a } = arena(NeedleGlassWithCaustics);
+  a.spawn(new Vector3(), new Vector3(0, 0, 1), 8);
+  let maximum = 0;
+  for (let i = 0; i < 300 && a.isActive; i++) {
+    a.update(1 / 30);
+    maximum = Math.max(maximum, a.caustics.count);
+    assert.ok(a.caustics.count <= a.glass.count);
+    for (let j = 0; j < a.caustics.count; j++) {
+      assert.ok(Math.abs(a.caustics.instanceMatrix.array[16 * j + 13] - .046) < .0001);
+    }
+  }
+  assert.ok(maximum > 2);
+  a.destroy();
+  a.spawn(new Vector3(6, 0, -4), new Vector3(1, 0, 0), 3);
+  assert.equal(a.caustics.count, 0);
   a.destroy();
   a.dispose();
 });

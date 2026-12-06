@@ -1,3 +1,6 @@
+import { relayRunner } from './RelayRunner.js';
+import { sculpt } from '../sculpture/surface.js';
+import { instruments } from '../sculpture/instruments.js';
 import { BufferAttribute, BufferGeometry, DynamicDrawUsage, Mesh } from 'three';
 import {
   TAU,
@@ -19,7 +22,7 @@ import {
 const ember = () => neon('#ff8558'),
   chalk = () => neon('#fff0cf'),
   enamel = () => metal('#285969', '#123a40');
-export const motion = [
+const authored = [
   {
     id: 'vaulting-spar',
     label: 'Vaulting Spar',
@@ -104,6 +107,8 @@ export const motion = [
   },
   {
     id: 'banked-slalom',
+    panelColors: ['#394d64','#96cbd5','#fff5df'],
+    reliefScale: 0.37,
     contactScale: 0.65,
     label: 'Banked Slalom',
     element: 'motion',
@@ -309,6 +314,7 @@ export const motion = [
   },
   {
     id: 'relay-handoff',
+    reliefScale: 0.37,
     contactScale: 0.69,
     label: 'Relay Handoff',
     element: 'motion',
@@ -363,7 +369,8 @@ export const motion = [
         rod(hand, ivory, [sign * 0.38, -0.1, 0], [sign * 0.61, 0.18, 0.2], 0.105);
         const relayMark = node(arm, 0, -0.5, 0);
         for (const side of [-1, 1]) rod(relayMark, amber, [side * 0.6, 0, -0.4], [0, 0, 0.31], 0.075);
-        return { arm, hand, fingers, relayMark };
+        const runner=relayRunner(arm,-sign);
+        return { arm, hand, fingers, relayMark, runner };
       });
       return { g, baton, gates, grips };
     },
@@ -378,11 +385,14 @@ export const motion = [
       gates.forEach((gate, i) => {
         gate.position.z = (reach * (i + 1)) / 3;
       });
-      grips.forEach(({ arm, hand, fingers, relayMark }, i) => {
+      grips.forEach(({ arm, hand, fingers, relayMark, runner }, i) => {
         const side = i ? -1 : 1,
           at = (i + 1) / 3,
           clutch = Math.exp(-((p - at) ** 2) / 0.004);
         arm.position.set(side * (2.12 + 0.6 * (1 - clutch)), 0.66, at * reach);
+        hand.scale.setScalar(.62);
+        runner.rotation.z = side * .14 * clutch;
+        runner.rotation.x = .10 * Math.sin(p * TAU * 1.5 + i);
         hand.rotation.set(0.18, -side * 0.22, -side * (0.48 + 0.58 * (1 - clutch)));
         relayMark.visible = p >= at;
         relayMark.scale.setScalar(1 + 0.38 * clutch);
@@ -397,6 +407,7 @@ export const motion = [
   },
   {
     id: 'skipjack-trio',
+    reliefScale: 0.50,
     contactScale: 0.65,
     label: 'Skipjack Trio',
     element: 'motion',
@@ -493,3 +504,5 @@ function skipHeight(p) {
   return 0.18 + (1.7 - leg * 0.38) * Math.sin(Math.PI * (hops - leg));
 }
 const silkEdges = [-1, -0.83, 0.79, 1];
+
+export const motion = authored.map(spell => sculpt(spell, instruments));

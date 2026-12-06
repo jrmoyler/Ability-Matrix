@@ -1,15 +1,19 @@
 import { forgedBlock } from '../stock.js';
-import {AdditiveBlending, CylinderGeometry, DoubleSide, IcosahedronGeometry, LatheGeometry, NormalBlending, PlaneGeometry, ShaderMaterial, Vector2} from 'three';
+import {AdditiveBlending, CylinderGeometry, DoubleSide, IcosahedronGeometry, LatheGeometry, NormalBlending, PlaneGeometry, ShaderMaterial, SphereGeometry, Vector2} from 'three';
 
-import {lunarPlate, lunaWing, sailPanel} from './forms.js';
+import {houndBody, lunarPlate, lunaWing, sailPanel} from './forms.js';
 
 // The bellows are geometry: each folded paper face alternates its surface normal.
 // Six broad sides and flat top/bottom rails keep this silhouette distinct from an orb.
 function bellows() {
   const profile=[new Vector2(.67,-.94)];
-  for(let i=0;i<=12;i++)profile.push(new Vector2(i%2?.93:1,-.89+i*.146));
+  for(let i=0;i<=16;i++){
+    const u=i/16;
+    const bulge=.65+.46*Math.pow(Math.sin(Math.PI*u),.75);
+    profile.push(new Vector2(bulge*(i%2?.90:1),-.89+u*1.78));
+  }
   profile.push(new Vector2(.67,.94));
-  return new LatheGeometry(profile,6,Math.PI/6);
+  return new LatheGeometry(profile,12,Math.PI/6);
 }
 function chalice(){
   const lathe=[[.23,0],[.37,.12],[.55,.24],[.77,.45],[.94,.76],[1,.92],[.95,1],[.84,.92],[.74,.71],[.55,.49],[.26,.34],[.04,.33]];
@@ -23,9 +27,13 @@ export const opticalShapes={
   spectrumglass:()=>new CylinderGeometry(1,1,2,3).rotateX(Math.PI/2),
   prism:()=>new CylinderGeometry(1,1,2,3).rotateX(Math.PI/2),
   lanternprint:floor, wovenprint:floor, pinholeprint:floor, mirrorprint:floor, prismprint:floor,
+  houndBody,
+  stellarDisk:()=>new SphereGeometry(1,32,24),
+  transitMoon:()=>new SphereGeometry(1,32,22),
+  starbowl:()=>new SphereGeometry(1,32,14,0,Math.PI*2,Math.PI*.46,Math.PI*.54),
   bronze:()=>forgedBlock(1,1,1)
 };
-const roles=['bellows','mirror','prism','bronze','lanternprint','wovenprint','pinholeprint','mirrorprint','prismprint','manuscript','chalice','starchart','solarfilm','basalt','monolith','crust0','crust1','crust2','crust3','abyss','dialface','wing','spectrumglass','wingprint'];
+const roles=['bellows','mirror','prism','bronze','lanternprint','wovenprint','pinholeprint','mirrorprint','prismprint','manuscript','chalice','starchart','solarfilm','basalt','monolith','crust0','crust1','crust2','crust3','abyss','dialface','wing','spectrumglass','wingprint','stellarDisk','transitMoon','starbowl','houndBody'];
 export function opticalMaterial(shape,uniforms) {
   const role=roles.indexOf(shape), projected=role>=4 && role<=8;
   return new ShaderMaterial({
@@ -36,6 +44,10 @@ export function opticalMaterial(shape,uniforms) {
       uniform float t;
       varying vec3 hue,viewDirection,vNormal,localPos;
       varying vec2 tex;
+      #if ROLE==24
+        varying vec3 moonCenter;
+        varying float moonRadius;
+      #endif
       void main(){
         vec3 posed=position;
         #if ROLE==12
@@ -44,6 +56,15 @@ export function opticalMaterial(shape,uniforms) {
           posed.z+=loose*(.51*sin(t*11.4+position.x*3.)+.23*cos(t*6.2-position.y*4.));
         #endif
         vec4 v=modelViewMatrix*instanceMatrix*vec4(posed,1.);
+        #if ROLE==24
+          float across=-3.35+6.7*smoothstep(.12,.83,t);
+          float align=max(0.,1.-abs(across)/2.45);
+          moonCenter=(modelViewMatrix*vec4(across,2.65,0.,1.)).xyz*.91;
+          moonRadius=(.88+.80*align)*.91*length(modelViewMatrix[0].xyz);
+        #elif ROLE==25
+          // Draw the near moon on the same sightline at every orbit angle.
+          v.xyz*=.91;
+        #endif
         hue=instanceColor;tex=uv;localPos=position;viewDirection=-v.xyz;
         vNormal=normalMatrix*mat3(instanceMatrix)*normal;
         gl_Position=projectionMatrix*v;
@@ -52,18 +73,57 @@ export function opticalMaterial(shape,uniforms) {
       uniform float t,alpha;
       varying vec3 hue,viewDirection,vNormal,localPos;
       varying vec2 tex;
+      #if ROLE==24
+        varying vec3 moonCenter;
+        varying float moonRadius;
+      #endif
       float band(float x,float width){return 1.-smoothstep(width,width+fwidth(x)*1.25,abs(x));}
       void main(){
         vec2 p=tex*2.-1.;
         float intensity=1.;
         vec3 color=hue;
-        #if ROLE==23
+        #if ROLE==27
+          float hairs=sin(localPos.z*36.+4.*sin(localPos.x*17.+localPos.y*12.));
+          vec3 N=normalize(vNormal),V=normalize(viewDirection);
+          float glancing=pow(max(0.,1.-abs(dot(N,V))),2.8);
+          float guard=smoothstep(.54,.92,localPos.y+.16*sin(localPos.z*8.));
+          color=mix(vec3(.028,.019,.053),vec3(.19,.12,.27),.24+.33*abs(N.y)+.15*hairs);
+          color+=vec3(.33,.30,.49)*glancing+vec3(.14,.18,.24)*guard*(.6+.4*hairs);
+        #elif ROLE==26
+          float a=atan(localPos.z,localPos.x),rings=abs(sin(localPos.y*11.+2.*sin(a*3.)));
+          float etch=band(rings-.15,.035)+.41*band(sin(a*5.+localPos.y*6.),.064);
+          float lip=smoothstep(-.14,.04,localPos.y);
+          color=mix(vec3(.038,.031,.11),vec3(.25,.20,.53),.36+.36*cos(a+localPos.y*3.2));
+          color+=vec3(.61,.57,.86)*etch+.64*lip*vec3(.52,.82,.95);
+        #elif ROLE==24
+          vec3 q=normalize(localPos),V=normalize(viewDirection);
+          float granule=sin(q.x*26.+sin(q.y*12.+t*4.)*2.)*sin(q.y*30.+sin(q.z*19.-t*3.)*2.);
+          float belt=.5+.5*sin(q.y*12.+2.3*sin(q.x*4.+q.z*3.+t*2.));
+          float limb=pow(max(0.,1.-abs(dot(normalize(vNormal),V))),2.1);
+          color=mix(vec3(.085,.31,.47),vec3(.70,.94,.96),.15+.37*belt+.37*smoothstep(-.2,1.,granule));
+          color+=vec3(.67,.86,1.)*(limb*.66+.25*pow(belt,11.));
+          // These translucent batches intentionally leave the scene depth
+          // available to VFX. Clip this emitter on the actual viewing ray
+          // through the moon, independent of transparent-object sort order.
+          float miss=length(cross(normalize(-viewDirection),moonCenter))-moonRadius;
+          intensity=smoothstep(-.025,.025,miss);
+          if(intensity<.01)discard;
+          color+=vec3(1.06,.78,.39)*exp(-17.*abs(miss));
+        #elif ROLE==25
+          vec3 q=normalize(localPos);
+          float light=smoothstep(-.13,.44,dot(q,normalize(vec3(-.57,.32,.70))));
+          float crater=length(q.xy-vec2(.24,.33));
+          float scar=band(crater-.24,.022)+band(length(q.xy-vec2(-.31,-.14))-.17,.027);
+          float rock=.5+.5*sin(q.x*25.+q.z*18.)*cos(q.y*29.+2.*sin(q.z*12.));
+          color=mix(vec3(.022,.014,.061),vec3(.31,.13,.37),light*(.68+.32*rock));
+          color+=vec3(.44,.30,.57)*scar*(.26+.74*light)+vec3(.18,.12,.30)*pow(max(0.,1.-abs(dot(normalize(vNormal),normalize(viewDirection)))),3.);
+        #elif ROLE==23
           float vein=pow(.5+.5*sin(atan(localPos.z,localPos.x)*18.),12.);
           color=mix(vec3(.017,.009,.027),vec3(.30,.16,.41),vein*.55);
           intensity=.85;
         #elif ROLE==22
           vec3 N=normalize(vNormal),V=normalize(viewDirection);
-          float edge=pow(1.-abs(dot(N,V)),1.5);
+          float edge=pow(max(0.,1.-abs(dot(N,V))),1.5);
           float strip=band(abs(localPos.z)-.89,.075);
           color=hue*(.26+.53*abs(N.x)+.57*edge+.36*strip)+vec3(.022,.034,.041);
           intensity=.59+.32*edge;
@@ -81,7 +141,7 @@ export function opticalMaterial(shape,uniforms) {
           color=mix(vec3(.046,.049,.073),vec3(.26,.17,.11),.22+.56*grain);
           color*=.65+.77*abs(dot(N,normalize(vec3(-.5,.8,.4))));
           color+=vec3(.25,.18,.10)*smoothstep(.78,1.,bed);
-          color+=vec3(.39,.29,.24)*pow(1.-abs(dot(N,V)),3.);
+          color+=vec3(.39,.29,.24)*pow(max(0.,1.-abs(dot(N,V))),3.);
         #elif ROLE==19
           float depth=max(abs(p.x),abs(p.y));
           float steps=fract(-log(max(depth,.07))*3.3);
@@ -108,7 +168,7 @@ export function opticalMaterial(shape,uniforms) {
           float facing=abs(dot(N,V)),crease=pow(.5+.5*cos(localPos.y*30.+localPos.x*13.),8.);
           float lobe=pow(.5+.5*sin(localPos.x*5.2+localPos.y*2.+t*4.),3.);
           color=mix(hue*.52,vec3(.11,.32,.52),.23)+mix(vec3(.07,.06,.15),hue*.63,lobe);
-          color+=vec3(.39,.54,.67)*crease*.48+vec3(.71,.57,.41)*pow(1.-facing,2.);
+          color+=vec3(.39,.54,.67)*crease*.48+vec3(.71,.57,.41)*pow(max(0.,1.-facing),2.);
           intensity=.61+.25*crease;
         #elif ROLE==9
           float lineY=fract(tex.y*11.);
@@ -129,7 +189,7 @@ export function opticalMaterial(shape,uniforms) {
           color+=vec3(.86,.66,.27)*(shine+.22*rim);
         #elif ROLE < 4
           vec3 N=normalize(vNormal),V=normalize(viewDirection),R=reflect(-V,N);
-          float edge=pow(1.-abs(dot(N,V)),2.2);
+          float edge=pow(max(0.,1.-abs(dot(N,V))),2.2);
           #if ROLE==0
             float paper=.5+.5*sin(localPos.y*43.0);
             float fiber=.5+.5*sin(localPos.y*84.+sin(localPos.x*35.+localPos.z*27.)*2.);
@@ -139,7 +199,9 @@ export function opticalMaterial(shape,uniforms) {
             float horizon=smoothstep(-.18,.31,R.y+.24*sin(R.x*5.+t*2.));
             color=mix(vec3(.023,.071,.105),vec3(.13,.43,.51),horizon);
             color+=vec3(.48,.67,.70)*band(R.y+.13*sin(R.x*4.)-.09,.036);
-            color+=vec3(.94,.66,.31)*edge*.65;
+            float silver=band(R.x*.53+R.y+localPos.x*.42+.14*sin(t*6.)-.11,.105);
+            float bevel=band(length(localPos.xy)-.90,.056);
+            color+=vec3(.48,.68,.72)*(.63*silver+.47*bevel)+vec3(.94,.66,.31)*edge*.65;
           #elif ROLE==2
             color=mix(hue*.42,vec3(.3,.68,.76),.27);
             color+=edge*mix(hue,vec3(1.),.34);

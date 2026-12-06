@@ -7,6 +7,8 @@ import { bindExpansionCombat } from '../StandaloneCombat.js';
 import { impactForce } from '../ImpactForce.js';
 import { engravings } from './finishes.js';
 import { createForm } from './forms.js';
+import { makeFieldResponse } from './responses.js';
+import { makeReturnedShots, updateReturnedShots } from './returnedShots.js';
 import { clearRule, rules } from './rules.js';
 
 const entries = [
@@ -216,7 +218,12 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
     }
     createShaders() {
       this.form = createForm(id, palette);
-      this.group.add(this.form.group);
+      this.response = makeFieldResponse(id, palette);
+      this.group.add(this.form.group, this.response);
+      if (id === 'lagrangeTrap') {
+        this.returnedShots = makeReturnedShots();
+        this.group.add(this.returnedShots);
+      }
       this.floorMaterial = new ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -243,12 +250,19 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.captures = [];
     }
     createParticles() {
+      const contact = {
+        earth: ['CHIP', .20, 2.2], crystal: ['CHIP', .15, 1.8],
+        sound: ['RING', .14, 1.2], light: ['STREAK', .18, 2.6],
+        holy: ['DROPLET', .14, 1.0], gravity: ['STREAK', .13, 1.6],
+        void: ['CHIP', .13, 1.3], illusion: ['LEAF', .16, 1.1],
+        force: ['STREAK', .15, 2.2],
+      }[element];
       this.fx = new ExpansionAtmosphere(this.ctx, id, {
         colors: [palette[2], palette[1], palette[0], palette[0]],
-        shape: index === 0 ? 'CHIP' : 'SOFT',
+        shape: contact[0],
         rate: 25,
-        speed: 1.2,
-        size: 0.11,
+        speed: contact[2],
+        size: contact[1],
         life: 0.76,
         radius: 0.25,
       });
@@ -263,6 +277,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.released = false;
       this.interceptions = 0;
       this.previousFront = 0;
+      this.lastCancellation = -10;
+      this.lastExposure = -10;
       this.pulse = 0;
       this.combat = bindExpansionCombat(this.ctx, uid, this.ctx.expansionOwnerId ?? 'caster');
       this.pointAt(1, this.end);
@@ -295,6 +311,10 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.pulse = 1;
       this.lightBoost = 3.2;
       this.fx.cue(this.position, this.config.zoneRadius * 0.7);
+      this.fx.burst(this.position, 30, {
+        radius: this.config.zoneRadius * 0.38, speed: this.fx.speed * 2.7,
+        size: this.fx.size, life: 0.72, spread: 1.10,
+      });
     }
     intercept(x, z) {
       return this.phase === 'impact' && !!this.rule.intercept?.(this, x, z);
@@ -404,7 +424,12 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
             -0.42 + eject * 0.24 * Math.sin(4 * angle),
           );
         } else if (part.userData.fork) {
-          part.rotation.z = -part.userData.fork * (0.24 + 0.12 * Math.sin(pace * this.config.forkFrequency));
+          const cancellation = Math.max(0, 1 - (this.impactTime - this.lastCancellation) / .42);
+          const spent = this.interceptions >= this.config.cancelLimit;
+          const deploy = travel ? -.35 : .37 * Math.min(1, t * 7);
+          part.position.x = part.userData.fork * (.79 + .84 * Math.max(0, deploy) - .60 * cancellation);
+          part.rotation.z = -part.userData.fork * (deploy - .65 * cancellation +
+            (spent ? 0 : .12 * Math.sin(pace * this.config.forkFrequency)));
         } else if (part.userData.ray !== undefined) {
           const angle = (part.userData.ray * Math.PI) / 6,
             aperture = 0.19 * Math.sin(t * Math.PI * 2);
@@ -444,7 +469,10 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
           part.rotation.z = i + pace * (i % 2 ? 1 : -1);
           part.scale.setScalar(0.3 + 0.7 * Math.sin(u * Math.PI));
         } else if (part.userData.rift) {
-          part.position.x = part.userData.rift * (0.46 + 0.24 * Math.sin(t * Math.PI) + 0.12 * this.pulse);
+          const side = part.userData.rift;
+          part.position.x = side * (0.39 + 0.24 * Math.sin(t * Math.PI) + 0.14 * this.pulse);
+          part.rotation.y = side * (0.11 + 0.33 * Math.sin(Math.PI * t));
+          part.rotation.z = -side * 0.10 * (1 - this.pulse);
         } else if (part.userData.jaw) {
           part.rotation.z = part.userData.jaw * (0.15 + 0.32 * Math.sin((part.position.z + 2) * 2.1 - pace * 4));
         }
@@ -460,6 +488,44 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       u.uTime.value = pace;
       u.uPulse.value = this.pulse;
       u.uColor.value.set(this.config.accent);
+      // Keep the field anchored to the destination throughout travel; the wheel
+      // cuts only the road it has reached. The zone spells unfold on arrival.
+      const field = this.response.material.uniforms;
+      this.response.position.copy(this.end);
+      this.response.rotation.y = heading;
+      const road = id === 'lithicMomentum';
+      const unfold = Math.min(1, this.impactTime / 0.42);
+      field.reach.value = road ? 1 : (0.14 + 0.86 * unfold * (2 - unfold)) * fade;
+      field.alpha.value = (road ? 1 : travel ? 0 : Math.min(1, unfold * 2.7)) * fade * settings.global.opacity;
+      this.response.visible = field.alpha.value > 0.01;
+      field.clock.value = pace;
+      field.front.value = this.u;
+      field.life.value = t;
+      if (id === 'antiphase') {
+        field.contact.value = Math.max(0, 1 - (this.impactTime - this.lastCancellation) / .52);
+        field.spent.value = this.interceptions >= this.config.cancelLimit ? 1 : 0;
+      }
+      if (this.returnedShots) updateReturnedShots(this.returnedShots, this, fade);
+      field.radius.value = this.config.zoneRadius;
+      field.distanceAlong.value = this.length;
+      field.glow.value = settings.global.glow * settings.global.shaderIntensity;
+      field.tint.value.set(this.config.accent);
+      field.rotation.value = f.rotation.y - heading;
+      field.formScale.value = scale;
+      field.audience.value = this.config.audienceRadius ?? 1;
+      field.focus.value = this.config.focusPhase ?? 0.5;
+      if (id === 'daybreakExposure') {
+        const destination = field.target.value;
+        destination.copy(this.queryPoint).sub(this.position);
+        const x = destination.x, z = destination.z;
+        destination.set(x*Math.cos(heading)-z*Math.sin(heading), .13, x*Math.sin(heading)+z*Math.cos(heading));
+        field.afterimage.value = Math.max(0, 1 - (this.impactTime - this.lastExposure) / .72);
+      }
+      if (id === 'paradoxAudience') {
+        const interval = this.impactTime / this.config.maskInterval;
+        field.speaker.value = Math.floor(interval) % 3;
+        field.transfer.value = interval - Math.floor(interval);
+      }
       this.form.materials[1].color.set(this.config.accent);
       this.form.materials[2].emissiveIntensity = 1 + 0.8 * this.pulse;
     }
@@ -472,6 +538,13 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.floor.geometry.dispose();
       this.floorMaterial.dispose();
       this.form.dispose();
+      if (this.returnedShots) {
+        this.returnedShots.dispose();
+        this.returnedShots.geometry.dispose();
+        this.returnedShots.material.dispose();
+      }
+      this.response.geometry.dispose();
+      this.response.material.dispose();
       super.dispose();
     }
   }

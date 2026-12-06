@@ -80,7 +80,7 @@ function createMaterial(element, mist = false) {
       varying vec3 hue,n,sight,uvw;
       void main(){
         vec3 N=normalize(n), V=normalize(sight);
-        float edge=pow(1.-abs(dot(N,V)),2.4);
+        float edge=pow(max(0.,1.-abs(dot(N,V))),2.4);
         vec3 L=normalize(vec3(-.42,.85,.59));
         float light=.5+.5*dot(N,L);
         float shine=pow(abs(dot(reflect(-L,N),V)),15.);
@@ -131,6 +131,7 @@ class Brush {
         material=this.mistMaterial;
       }
       batch = new InstancedMesh(geometry.get(shape),material,96);
+      batch.userData.sharedAtelierGeometry = true;
       batch.instanceMatrix.setUsage(DynamicDrawUsage);
       batch.count=0;
       batch.frustumCulled=false;

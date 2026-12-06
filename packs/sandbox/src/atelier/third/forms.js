@@ -73,3 +73,30 @@ export function lunarPlate(row) {
   const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(positions,3));
   g.setIndex(indices);g.computeVertexNormals();return g;
 }
+
+// Connected silhouette of a running sighthound, sculpted through the hips,
+// tucked loin, deep brisket, arched neck, brow and long narrow muzzle.
+export function houndBody(){
+  const sections=[
+    [-1.02,.12,.045,.09],[-.87,.12,.25,.29],[-.66,.11,.35,.43],
+    [-.39,.16,.28,.31],[-.13,.16,.24,.24],[.09,.11,.28,.30],
+    [.32,.08,.38,.50],[.53,.15,.40,.54],[.67,.32,.31,.44],
+    [.79,.51,.25,.35],[.91,.65,.24,.29],[1.06,.66,.25,.25],
+    [1.17,.60,.19,.19],[1.32,.55,.14,.15],[1.56,.53,.085,.10],[1.62,.53,.04,.065]
+  ];
+  const points=[],indices=[],sides=16;
+  for(let j=0;j<sections.length;j++){
+    const [z,y,rx,ry]=sections[j];
+    for(let k=0;k<sides;k++){
+      const a=2*Math.PI*k/sides;
+      points.push(rx*Math.cos(a),y+ry*Math.sin(a),z);
+      if(j===0)continue;
+      const next=(k+1)%sides,near=(j-1)*sides,far=j*sides;
+      indices.push(near+k,near+next,far+k,near+next,far+next,far+k);
+    }
+  }
+  const geometry=new BufferGeometry();
+  geometry.setAttribute('position',new Float32BufferAttribute(points,3));
+  geometry.setIndex(indices);geometry.computeVertexNormals();
+  return geometry;
+}

@@ -262,4 +262,64 @@ export function poseStanceRelease(mesh, age, reducedMotion) {
   if (element === 'wind' || element === 'light') mesh.rotation.y += (rise-.4)*.54 + follow*.12;
   if (element === 'nature' || element === 'holy') mesh.rotation.z = (index%2 ? -1:1) * .25 * (1-rise);
   if (element === 'sound') mesh.scale.y *= reducedMotion ? 1 : 1+.05*Math.sin(age*29+index);
+  const side = index % 2 ? -1 : 1;
+  // The later sovereigns previously shared one straight vertical expansion.
+  // All secondary travel stays inside the release's authoritative disc.
+  const recoil = reducedMotion ? 0 : Math.sin(Math.PI * follow);
+  switch (element) {
+    case 'crystal':
+      // A splayed facet locks upright, catching the rim light in sequence.
+      mesh.rotation.z = side * .46 * (1 - rise);
+      mesh.scale.y *= 1 + .21 * recoil;
+      break;
+    case 'poison':
+      mesh.rotation.x = .56 * (1 - rise) - .30 * recoil;
+      mesh.rotation.z = side * .20 * recoil;
+      break;
+    case 'cosmic':
+      mesh.rotation.y += .49 * rise + .20 * follow;
+      mesh.position.y = .25 * recoil * (1 + .3 * side);
+      break;
+    case 'gravity':
+      mesh.scale.x *= 1 - .32 * recoil;
+      mesh.scale.z *= 1 - .15 * recoil;
+      mesh.scale.y *= 1 + .67 * recoil;
+      break;
+    case 'shadow':
+      mesh.rotation.y += side * (.53 * (1 - rise) - .22 * follow);
+      mesh.scale.y *= 1 - .27 * follow;
+      break;
+    case 'void':
+      mesh.rotation.z = side * (.52 * rise - .22 * follow);
+      mesh.scale.x *= 1 - .29 * follow;
+      break;
+    case 'blood': {
+      const pulse = reducedMotion ? 0 : Math.sin(Math.PI * Math.min(1, follow * 2.4)) +
+        .60 * Math.sin(Math.PI * Math.max(0, Math.min(1, (follow - .54) * 3.15)));
+      mesh.scale.y *= 1 + .33 * pulse;
+      break;
+    }
+    case 'arcane':
+      mesh.rotation.y += side * (.36 * rise + .19 * follow);
+      mesh.rotation.x = .20 * recoil;
+      break;
+    case 'illusion':
+      mesh.position.y = .23 * recoil * (1 + side);
+      mesh.rotation.z = side * (.31 * (1 - rise) + .17 * recoil);
+      break;
+    case 'time': {
+      const ratchet = Math.min(1, follow * 4.7) + Math.max(0, Math.min(1, (follow - .52) * 5.1));
+      mesh.rotation.y += ratchet * .18;
+      break;
+    }
+    case 'motion':
+      mesh.rotation.y += .75 * rise + .24 * follow;
+      mesh.scale.x *= .74 + .26 * follow;
+      mesh.rotation.z = -.39 * recoil;
+      break;
+    case 'tech':
+      mesh.scale.y *= 1 + .46 * Math.max(0, 1 - Math.abs(2 * follow - 1) * 2);
+      mesh.rotation.z = side * .18 * (1 - rise);
+      break;
+  }
 }

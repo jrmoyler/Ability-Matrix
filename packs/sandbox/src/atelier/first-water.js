@@ -133,9 +133,20 @@ export const waterSpells=[
         a.mark('lens',j%4?1:2,xx,h*(1-drop*spent),zz,.18*(1-.45*spent),.24+.13*spent,.23*(1-.45*spent));
         if(j===8&&p<1)hit(i,xx,zz,.84);
       }
-      a.mark('lens',2,x,.59+p*.17,z,1.03*p,.24,1.03*p);
+      // The receiving cup fills from the bottom. Its last meniscus catches
+      // the light of the bridge before the next arc leaves its lip.
+      a.mark('lens',1,x,.34+p*.41,z,(.27+.88*p)*p,.22+.20*p,(.27+.88*p)*p);
+      a.mark('ring',2,x,.37+.47*p,z,1.11*p,1.11*p,.23,Math.PI/2);
       if(i===4&&p>=1){
         const flood=ease(ramp(t,.8,.96));a.mark('lens',1,x,.1,z,4.15*flood,.21,4.15*flood);
+        for(let j=0;j<5;j++){
+          const a0=tau*j/5,fall=arch(flood),span=.71+.82*flood;
+          const dx=cos(a0),dz=sin(a0);
+          a.facet(1,x+dx*.54-dz*.16,.84,z+dz*.54+dx*.16,
+            x+dx*.54+dz*.16,.84,z+dz*.54-dx*.16,
+            x+dx*span,.13+.32*fall,z+dz*span,.04);
+          a.link(2,x+dx*.54,.85,z+dz*.54,x+dx*span,.14+.30*fall,z+dz*span,.047);
+        }
         hit(5,x,z,.72+1.43*flood);
       }
     }

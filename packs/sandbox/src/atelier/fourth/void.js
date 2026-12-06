@@ -1,3 +1,4 @@
+import { voidSurface } from '../surfaces/void.js';
 import { forgedBlock } from '../stock.js';
 import { enamel,luminous,piece,joint,plate,hoop,wire,bead,turned,ribbon,motif,tau,ease,breathe } from './forms.js';
 
@@ -58,29 +59,55 @@ export const voidSpells = [
         const glass=piece(p,sliver,shell,0,.13,-.1);glass.rotation.z=i%2?.13:-.13;
         piece(glass,wire([[-.61,.39],[-.16,.65],[.1,.54],[.54,.94]],.032),mint,0,0,.078);return p;});
       const coach=joint(g), wheels=[];
+      coach.name='Missing Carriage coach';
+      const trim=enamel('#383044','#806f8d'),brass=enamel('#9c693e','#d2a16c'),amber=luminous('#ffbd70');
       const coachWall=plate([[-.79,.51],[-.93,1.37],[-.72,1.72],[.70,1.72],[.93,1.37],[.77,.51]],.08);
       for(const side of [-1,1]){
         const face=piece(coach,coachWall,shell,side*.56,0);face.rotation.y=Math.PI/2;
         piece(face,wire([[-.72,1.53],[-.64,1.07],[0,.91],[.63,1.07],[.74,1.54]],.052),mint,0,0,side*.08);
         for(const end of [-1,1]){
-          const wheel=piece(coach,hoop(.36,.093),seam,side*.61,.39,end*.67);wheel.rotation.y=Math.PI/2;
-          piece(wheel,forgedBlock(.58,.047,.055),mint);piece(wheel,forgedBlock(.047,.58,.055),mint);wheels.push(wheel);
+          const axle=joint(coach,side*.64,.39,end*.67);axle.rotation.y=Math.PI/2;
+          const wheel=piece(axle,hoop(.36,.073),trim);
+          piece(wheel,hoop(.28,.027),brass);
+          for(let spoke=0;spoke<4;spoke++)
+            piece(wheel,forgedBlock(.59,.033,.049),brass).rotation.z=spoke*Math.PI/4;
+          piece(wheel,bead(),mint).scale.set(.073,.073,.063);
+          wheels.push(wheel);
         }
       }
       const roof=piece(coach,turned([[.70,0],[.86,.10],[.78,.22],[.46,.32],[0,.38]],8),shell,0,1.67);roof.scale.z=1.25;
+      for(const end of [-1,1]){
+        const vestibule=joint(coach,0,0,end*.81);
+        piece(vestibule,plate([[-.55,.57],[.55,.57],[.53,.94],[.38,1.01],[-.38,1.01],[-.53,.94]],.072),trim);
+        piece(vestibule,wire([[-.52,.87],[-.52,1.45],[-.34,1.62],[.34,1.62],[.52,1.45],[.52,.87]],.048),brass);
+        for(const side of [-1,1]){
+          piece(vestibule,wire([[side*.52,1.34,0],[side*.69,1.42,0],[side*.74,1.32,0]],.035),trim);
+          const lamp=piece(vestibule,turned([[.035,0],[.104,.06],[.087,.21],[.035,.245]],6),amber,side*.74,1.08,0);
+          piece(lamp,hoop(.105,.022),brass,0,.075).rotation.x=Math.PI/2;
+        }
+        piece(vestibule,forgedBlock(.66,.075,.27),brass,0,.46,end*.07);
+      }
       const passenger=piece(coach,bead(),seam,0,1.41,-.52);passenger.scale.set(.25,.34,.18);
       piece(coach,forgedBlock(1.31,.20,1.63),shell,0,.60);
       return {frames,coach,wheels};
     },
     update({frames,coach,wheels},t,reach,hit){
       const passage=Math.max(0,Math.min(1,(t-.1)/.60));
-      coach.visible=t<.91;coach.position.set(0,.09*Math.abs(Math.sin(passage*19)),reach*passage);
-      coach.scale.setScalar(breathe(t)*(1-ease(.73,.91,t)));coach.rotation.z=.12*Math.sin(passage*17);
-      wheels.forEach(w=>w.rotation.x=passage*15);
+      // Materialise inside the first doorway. Spawning a full-size coach
+      // at the player's feet obscures the actor during the initial cast pose.
+      const firstDoor=reach/frames.length;
+      coach.visible=t<.91;
+      coach.position.set(0,.09*Math.abs(Math.sin(passage*19)),firstDoor+(reach-firstDoor)*passage);
+      const arrive=.18+.82*ease(.055,.22,t);
+      coach.scale.setScalar(breathe(t)*arrive*(1-ease(.73,.91,t)));
+      coach.rotation.z=.12*Math.sin(passage*17);
+      wheels.forEach(w=>w.rotation.z=passage*15);
       frames.forEach((p,i)=>{
         const u=t-i*.077, z=reach*(i+1)/frames.length;
-        p.position.z=z; p.visible=u>=0&&u<.45;
-        p.scale.set(1-ease(.27,.39,u)*.9,ease(0,.10,u)*(1-ease(.28,.43,u)),1);
+        const height=ease(0,.10,u)*(1-ease(.28,.43,u));
+        // A collapsed jamb has a singular normal matrix and casts no visible shadow.
+        p.position.z=z; p.visible=height>.001;
+        p.scale.set(1-ease(.27,.39,u)*.9,height,1);
         p.rotation.x=-ease(.2,.35,u)*1.05;
         if(u>.20&&u<.31)hit('passage',0,z,1.55);
       });
@@ -184,4 +211,4 @@ export const voidSpells = [
       walls.forEach((p,i)=>{p.scale.y=ease(.04*i,.25+.04*i,t);p.visible=p.scale.y>.001;p.rotation.x=-ease(.42+.025*i,.59+.026*i,t)*(Math.PI*.65);p.position.z=1.67+ease(.60,.76,t)*.32;});
       if(t>.57&&t<.67)hit('burial',0,0,2.85);
     }}
-].map(s=>({...s,element:'void',accent:'#aa97ef'}));
+].map(s=>({...s,element:'void',accent:'#aa97ef'})).map(voidSurface);

@@ -1,0 +1,5706 @@
+[
+  {
+    "uid": "mechanics/weave/infernal-circuit",
+    "name": "Infernal Circuit",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/infernal-circuit"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 174,
+        "description": "Infernal Circuit at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 235,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/infernal-circuit"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 258,
+        "description": "Infernal Circuit at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 337,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/cryostasis-mesh",
+    "name": "Cryostasis Mesh",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/cryostasis-mesh"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 373,
+        "description": "Cryostasis Mesh at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 434,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/cryostasis-mesh"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 457,
+        "description": "Cryostasis Mesh at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 536,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/neural-thunder-grid",
+    "name": "Neural Thunder Grid",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/neural-thunder-grid"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 584,
+        "description": "Neural Thunder Grid at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 645,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/neural-thunder-grid"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 668,
+        "description": "Neural Thunder Grid at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 747,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/hydrostatic-labyrinth",
+    "name": "Hydrostatic Labyrinth",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/hydrostatic-labyrinth"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 783,
+        "description": "Hydrostatic Labyrinth at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 844,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/hydrostatic-labyrinth"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 867,
+        "description": "Hydrostatic Labyrinth at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 946,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/tectonic-triangulation",
+    "name": "Tectonic Triangulation",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/tectonic-triangulation"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 994,
+        "description": "Tectonic Triangulation at 33% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 1055,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/tectonic-triangulation"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1078,
+        "description": "Tectonic Triangulation at 33% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 1157,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/prismatic-cathedral",
+    "name": "Prismatic Cathedral",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/prismatic-cathedral"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1205,
+        "description": "Prismatic Cathedral at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 1266,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/prismatic-cathedral"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1289,
+        "description": "Prismatic Cathedral at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 1368,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/jetstream-loom",
+    "name": "Jetstream Loom",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/jetstream-loom"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 173,
+        "description": "Jetstream Loom at 33% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 234,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/jetstream-loom"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 257,
+        "description": "Jetstream Loom at 33% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 336,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/harmonic-interference",
+    "name": "Harmonic Interference",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/harmonic-interference"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 384,
+        "description": "Harmonic Interference at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 445,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/harmonic-interference"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 468,
+        "description": "Harmonic Interference at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 547,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/worldroot-network",
+    "name": "Worldroot Network",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/worldroot-network"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 589,
+        "description": "Worldroot Network at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 650,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/worldroot-network"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 673,
+        "description": "Worldroot Network at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 752,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/plague-circuit",
+    "name": "Plague Circuit",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/plague-circuit"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 181,
+        "description": "Plague Circuit at 33% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 242,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/plague-circuit"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 265,
+        "description": "Plague Circuit at 33% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 344,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/helios-array",
+    "name": "Helios Array",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/helios-array"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 386,
+        "description": "Helios Array at 33% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 447,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/helios-array"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 470,
+        "description": "Helios Array at 33% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 549,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/sanctum-concord",
+    "name": "Sanctum Concord",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/sanctum-concord"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 597,
+        "description": "Sanctum Concord at 33% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 658,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/sanctum-concord"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 681,
+        "description": "Sanctum Concord at 33% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 760,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/constellation-engine",
+    "name": "Constellation Engine",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/constellation-engine"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 174,
+        "description": "Constellation Engine at 33% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 235,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/constellation-engine"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 258,
+        "description": "Constellation Engine at 33% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 337,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/lagrangian-architecture",
+    "name": "Lagrangian Architecture",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/lagrangian-architecture"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 385,
+        "description": "Lagrangian Architecture at 33% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 446,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/lagrangian-architecture"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 469,
+        "description": "Lagrangian Architecture at 33% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 548,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/penumbra-web",
+    "name": "Penumbra Web",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/penumbra-web"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 596,
+        "description": "Penumbra Web at 33% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 657,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/penumbra-web"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 680,
+        "description": "Penumbra Web at 33% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 759,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/nullspace-topology",
+    "name": "Nullspace Topology",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/nullspace-topology"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 173,
+        "description": "Nullspace Topology at 33% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 234,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/nullspace-topology"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 269,
+        "description": "Nullspace Topology at 33% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 348,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/hemodynamic-conduit",
+    "name": "Hemodynamic Conduit",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/hemodynamic-conduit"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 390,
+        "description": "Hemodynamic Conduit at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 451,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/hemodynamic-conduit"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 492,
+        "description": "Hemodynamic Conduit at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 571,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/runic-compiler",
+    "name": "Runic Compiler",
+    "family": "weave",
+    "build": "./assets/index-BDq8LJYz.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/runic-compiler"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 619,
+        "description": "Runic Compiler at 33% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 680,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/runic-compiler"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 709,
+        "description": "Runic Compiler at 33% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 788,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/impossible-geometry",
+    "name": "Impossible Geometry",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/impossible-geometry"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 180,
+        "description": "Impossible Geometry at 33% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 241,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/impossible-geometry"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 282,
+        "description": "Impossible Geometry at 33% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 361,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/chronometric-lattice",
+    "name": "Chronometric Lattice",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/chronometric-lattice"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 409,
+        "description": "Chronometric Lattice at 33% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 470,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/chronometric-lattice"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 529,
+        "description": "Chronometric Lattice at 33% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 608,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/vector-rail",
+    "name": "Vector Rail",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/vector-rail"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 656,
+        "description": "Vector Rail at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 717,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/vector-rail"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 758,
+        "description": "Vector Rail at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 837,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/distributed-combat-network",
+    "name": "Distributed Combat Network",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/distributed-combat-network"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 180,
+        "description": "Distributed Combat Network at 33% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 241,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/distributed-combat-network"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 282,
+        "description": "Distributed Combat Network at 33% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 361,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/weave/kinetic-truss",
+    "name": "Kinetic Truss",
+    "family": "weave",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/kinetic-truss"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 403,
+        "description": "Kinetic Truss at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 464,
+        "description": "Final anchor at 2.94, 0.00, -4.29 closed all three live links"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/weave/kinetic-truss"
+        },
+        "Arm",
+        {
+          "arena": [
+            -1.5,
+            -2.8
+          ]
+        },
+        {
+          "arena": [
+            1.4,
+            -3
+          ]
+        },
+        {
+          "arena": [
+            0,
+            -5.2
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 505,
+        "description": "Kinetic Truss at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 584,
+        "description": "Final anchor at 0.00, 0.00, -5.20 closed all three live links"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/crown-of-the-first-ember",
+    "name": "Crown of the First Ember",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/crown-of-the-first-ember"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 173,
+        "description": "Crown of the First Ember at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 250,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.3 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/crown-of-the-first-ember"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 305,
+        "description": "Crown of the First Ember at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 342,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.3 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/the-pale-monarch",
+    "name": "The Pale Monarch",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-pale-monarch"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 377,
+        "description": "The Pale Monarch at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 418,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.5 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-pale-monarch"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 473,
+        "description": "The Pale Monarch at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 510,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.5 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/thundergod-conduction",
+    "name": "Thundergod Conduction",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/thundergod-conduction"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 545,
+        "description": "Thundergod Conduction at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 658,
+        "description": "Spent the form; finisher hit dummy:0 inside 3.8 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/thundergod-conduction"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 707,
+        "description": "Thundergod Conduction at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 744,
+        "description": "Spent the form; finisher hit dummy:0 inside 3.8 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/leviathans-mantle",
+    "name": "Leviathan's Mantle",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/leviathans-mantle"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 779,
+        "description": "Leviathan's Mantle at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 892,
+        "description": "Spent the form; finisher hit dummy:0, dummy:1, dummy:2 inside 5.4 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/leviathans-mantle"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 941,
+        "description": "Leviathan's Mantle at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 978,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.4 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/titan-of-the-deep-strata",
+    "name": "Titan of the Deep Strata",
+    "family": "stance",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/titan-of-the-deep-strata"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 181,
+        "description": "Titan of the Deep Strata at 33% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 215,
+        "description": "Spent the form; finisher hit dummy:0 inside 3.5 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/titan-of-the-deep-strata"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 277,
+        "description": "Titan of the Deep Strata at 33% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 314,
+        "description": "Spent the form; finisher hit dummy:0, dummy:2 inside 5.8 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/diamond-sovereign",
+    "name": "Diamond Sovereign",
+    "family": "stance",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/diamond-sovereign"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 349,
+        "description": "Diamond Sovereign at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 390,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.8 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/diamond-sovereign"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 445,
+        "description": "Diamond Sovereign at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 482,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.8 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/skybreaker-form",
+    "name": "Skybreaker Form",
+    "family": "stance",
+    "build": "./assets/index-CIMB-lRC.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/skybreaker-form"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 517,
+        "description": "Skybreaker Form at 33% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 597,
+        "description": "Spent the form; finisher hit dummy:0, dummy:1 inside 5.2 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/skybreaker-form"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 649,
+        "description": "Skybreaker Form at 33% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 686,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.2 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/maestro-of-ruin",
+    "name": "Maestro of Ruin",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/maestro-of-ruin"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1007,
+        "description": "Maestro of Ruin at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 1084,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.9 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/maestro-of-ruin"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1139,
+        "description": "Maestro of Ruin at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 1176,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.9 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/the-elderwild-avatar",
+    "name": "The Elderwild Avatar",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-elderwild-avatar"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1205,
+        "description": "The Elderwild Avatar at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 1246,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.3 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-elderwild-avatar"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1301,
+        "description": "The Elderwild Avatar at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 1338,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.3 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/venom-regent",
+    "name": "Venom Regent",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/venom-regent"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1361,
+        "description": "Venom Regent at 33% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 1438,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.1 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/venom-regent"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1493,
+        "description": "Venom Regent at 33% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 1530,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.1 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/solar-ascendant",
+    "name": "Solar Ascendant",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/solar-ascendant"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1559,
+        "description": "Solar Ascendant at 33% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 1645,
+        "description": "Spent the form; finisher hit practice-attacker inside 4.6 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/solar-ascendant"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1697,
+        "description": "Solar Ascendant at 33% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 1734,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.6 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/seraphic-judgment",
+    "name": "Seraphic Judgment",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/seraphic-judgment"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1763,
+        "description": "Seraphic Judgment at 33% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 1804,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.1 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/seraphic-judgment"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1859,
+        "description": "Seraphic Judgment at 33% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 1896,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.1 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/astral-imperator",
+    "name": "Astral Imperator",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/astral-imperator"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 178,
+        "description": "Astral Imperator at 33% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 255,
+        "description": "Spent the form; finisher hit practice-attacker inside 5.3 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/astral-imperator"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 310,
+        "description": "Astral Imperator at 33% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 347,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.3 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/singularity-sovereign",
+    "name": "Singularity Sovereign",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/singularity-sovereign"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 376,
+        "description": "Singularity Sovereign at 33% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 453,
+        "description": "Spent the form; finisher hit dummy:2, practice-attacker inside 4.7 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/singularity-sovereign"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 502,
+        "description": "Singularity Sovereign at 33% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 539,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.7 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/king-of-the-last-night",
+    "name": "King of the Last Night",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/king-of-the-last-night"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 568,
+        "description": "King of the Last Night at 33% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 645,
+        "description": "Spent the form; finisher hit dummy:2, practice-attacker inside 4.4 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/king-of-the-last-night"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 694,
+        "description": "King of the Last Night at 33% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 731,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.4 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/the-unwritten-form",
+    "name": "The Unwritten Form",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-unwritten-form"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 766,
+        "description": "The Unwritten Form at 33% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 855,
+        "description": "Spent the form; finisher hit practice-attacker inside 4.9 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-unwritten-form"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 904,
+        "description": "The Unwritten Form at 33% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 941,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.9 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/crimson-archon",
+    "name": "Crimson Archon",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/crimson-archon"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 976,
+        "description": "Crimson Archon at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 1053,
+        "description": "Spent the form; finisher hit practice-attacker inside 4.3 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/crimson-archon"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1108,
+        "description": "Crimson Archon at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 1145,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.3 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/archmage-unbound",
+    "name": "Archmage Unbound",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/archmage-unbound"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1180,
+        "description": "Archmage Unbound at 33% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 1257,
+        "description": "Spent the form; finisher hit dummy:0, dummy:1, dummy:2 inside 6.6 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/archmage-unbound"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1312,
+        "description": "Archmage Unbound at 33% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 1349,
+        "description": "Spent the form; finisher hit dummy:0, dummy:2 inside 5.6 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/the-thousand-faced-sovereign",
+    "name": "The Thousand-Faced Sovereign",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-thousand-faced-sovereign"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1378,
+        "description": "The Thousand-Faced Sovereign at 33% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 1455,
+        "description": "Spent the form; finisher hit practice-attacker inside 4.6 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/the-thousand-faced-sovereign"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1510,
+        "description": "The Thousand-Faced Sovereign at 33% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 1547,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.6 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/eternal-second",
+    "name": "Eternal Second",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/eternal-second"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1582,
+        "description": "Eternal Second at 33% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 1659,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.8 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/eternal-second"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1714,
+        "description": "Eternal Second at 33% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 1751,
+        "description": "Spent the form; finisher hit dummy:0 inside 4.8 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/vector-ascendant",
+    "name": "Vector Ascendant",
+    "family": "stance",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/vector-ascendant"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1780,
+        "description": "Vector Ascendant at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 1857,
+        "description": "Spent the form; finisher hit dummy:2, practice-attacker inside 5 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/vector-ascendant"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 1912,
+        "description": "Vector Ascendant at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 1949,
+        "description": "Spent the form; finisher hit dummy:0 inside 5 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/warframe-overdrive",
+    "name": "Warframe Overdrive",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/warframe-overdrive"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 182,
+        "description": "Warframe Overdrive at 33% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 259,
+        "description": "Spent the form; finisher hit practice-attacker inside 5.2 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/warframe-overdrive"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 314,
+        "description": "Warframe Overdrive at 33% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 351,
+        "description": "Spent the form; finisher hit dummy:0 inside 5.2 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/stance/aegis-exemplar",
+    "name": "Aegis Exemplar",
+    "family": "stance",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/aegis-exemplar"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 386,
+        "description": "Aegis Exemplar at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 427,
+        "description": "Spent the form; finisher hit dummy:0 inside 5 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/stance/aegis-exemplar"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.5,
+            -2.5
+          ]
+        },
+        "Arm"
+      ],
+      "trigger": {
+        "tick": 482,
+        "description": "Aegis Exemplar at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 519,
+        "description": "Spent the form; finisher hit dummy:0 inside 5 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/backdraft-reprisal",
+    "name": "Backdraft Reprisal",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/backdraft-reprisal"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 171,
+        "description": "Backdraft Reprisal at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 182,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/backdraft-reprisal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 298,
+        "description": "Backdraft Reprisal at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 310,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/shatterpoint-reversal",
+    "name": "Shatterpoint Reversal",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/shatterpoint-reversal"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 344,
+        "description": "Shatterpoint Reversal at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 355,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/shatterpoint-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 471,
+        "description": "Shatterpoint Reversal at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 483,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/feedback-execution",
+    "name": "Feedback Execution",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/feedback-execution"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 511,
+        "description": "Feedback Execution at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 522,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/feedback-execution"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 638,
+        "description": "Feedback Execution at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 650,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/undertow-reversal",
+    "name": "Undertow Reversal",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/undertow-reversal"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 672,
+        "description": "Undertow Reversal at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 683,
+        "description": "Consumed guard; return hit dummy:0 at 1.77, 0.00, -2.23"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/undertow-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 799,
+        "description": "Undertow Reversal at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 811,
+        "description": "Consumed guard; return hit dummy:0 at 1.67, 0.00, -2.25"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/faultline-retort",
+    "name": "Faultline Retort",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/faultline-retort"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 839,
+        "description": "Faultline Retort at 33% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 850,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/faultline-retort"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 966,
+        "description": "Faultline Retort at 33% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 978,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/facet-reprisal",
+    "name": "Facet Reprisal",
+    "family": "counter",
+    "build": "./assets/index-DdEeTgth.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/facet-reprisal"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 173,
+        "description": "Facet Reprisal at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 184,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50; beveled plate on caster as shield rose 0.00 → 0.15"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/facet-reprisal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 300,
+        "description": "Facet Reprisal at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 312,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50; beveled plate on caster as shield rose 0.00 → 0.15"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/vacuum-riposte",
+    "name": "Vacuum Riposte",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/vacuum-riposte"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 345,
+        "description": "Vacuum Riposte at 33% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 356,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/vacuum-riposte"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 454,
+        "description": "Vacuum Riposte at 33% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 466,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/dissonance-break",
+    "name": "Dissonance Break",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/dissonance-break"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 500,
+        "description": "Dissonance Break at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 511,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/dissonance-break"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 627,
+        "description": "Dissonance Break at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 639,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/briar-retribution",
+    "name": "Briar Retribution",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/briar-retribution"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 667,
+        "description": "Briar Retribution at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 678,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/briar-retribution"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 794,
+        "description": "Briar Retribution at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 806,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/antivenom-paradox",
+    "name": "Antivenom Paradox",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/antivenom-paradox"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 840,
+        "description": "Antivenom Paradox at 33% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 851,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/antivenom-paradox"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 967,
+        "description": "Antivenom Paradox at 33% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 979,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/flashpoint-riposte",
+    "name": "Flashpoint Riposte",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/flashpoint-riposte"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1007,
+        "description": "Flashpoint Riposte at 33% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 1018,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/flashpoint-riposte"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1134,
+        "description": "Flashpoint Riposte at 33% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 1146,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/divine-intercession",
+    "name": "Divine Intercession",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/divine-intercession"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1174,
+        "description": "Divine Intercession at 33% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 1185,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/divine-intercession"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1301,
+        "description": "Divine Intercession at 33% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 1313,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/stellar-return",
+    "name": "Stellar Return",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/stellar-return"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1347,
+        "description": "Stellar Return at 33% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 1358,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/stellar-return"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1474,
+        "description": "Stellar Return at 33% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 1486,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/mass-reversal",
+    "name": "Mass Reversal",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/mass-reversal"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1514,
+        "description": "Mass Reversal at 33% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 1525,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/mass-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1641,
+        "description": "Mass Reversal at 33% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 1653,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/nocturne-riposte",
+    "name": "Nocturne Riposte",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/nocturne-riposte"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 177,
+        "description": "Nocturne Riposte at 33% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 188,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/nocturne-riposte"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 304,
+        "description": "Nocturne Riposte at 33% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 316,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/null-verdict",
+    "name": "Null Verdict",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/null-verdict"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 344,
+        "description": "Null Verdict at 33% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 355,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/null-verdict"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 471,
+        "description": "Null Verdict at 33% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 483,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/heartbeat-reversal",
+    "name": "Heartbeat Reversal",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/heartbeat-reversal"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 511,
+        "description": "Heartbeat Reversal at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 522,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/heartbeat-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 638,
+        "description": "Heartbeat Reversal at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 650,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/sigil-interception",
+    "name": "Sigil Interception",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/sigil-interception"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 684,
+        "description": "Sigil Interception at 33% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 695,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/sigil-interception"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 811,
+        "description": "Sigil Interception at 33% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 823,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/false-opening",
+    "name": "False Opening",
+    "family": "counter",
+    "build": "./assets/index-DTAWyMWo.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/false-opening"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 177,
+        "description": "False Opening at 33% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 188,
+        "description": "Consumed guard; return hit dummy:0 at 0.00, 0.00, 0.00"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/false-opening"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 304,
+        "description": "False Opening at 33% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 316,
+        "description": "Consumed guard; return hit dummy:0 at 0.00, 0.00, 0.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/causality-riposte",
+    "name": "Causality Riposte",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/causality-riposte"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1018,
+        "description": "Causality Riposte at 33% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 1029,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/causality-riposte"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1145,
+        "description": "Causality Riposte at 33% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 1157,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/trajectory-reversal",
+    "name": "Trajectory Reversal",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/trajectory-reversal"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1191,
+        "description": "Trajectory Reversal at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 1202,
+        "description": "Consumed guard; return hit dummy:0 at 2.16, 0.00, -2.15"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/trajectory-reversal"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1318,
+        "description": "Trajectory Reversal at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 1330,
+        "description": "Consumed guard; return hit dummy:0 at 2.16, 0.00, -2.15"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/adaptive-countermeasure",
+    "name": "Adaptive Countermeasure",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/adaptive-countermeasure"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1358,
+        "description": "Adaptive Countermeasure at 33% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 1369,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/adaptive-countermeasure"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1485,
+        "description": "Adaptive Countermeasure at 33% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 1497,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/counter/newtonian-judgment",
+    "name": "Newtonian Judgment",
+    "family": "counter",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/newtonian-judgment"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1519,
+        "description": "Newtonian Judgment at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 1530,
+        "description": "Consumed guard; return hit dummy:0 at 0.86, 0.00, -3.91"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/counter/newtonian-judgment"
+        },
+        "Arm",
+        {
+          "arena": [
+            0.55,
+            -2.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1646,
+        "description": "Newtonian Judgment at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 1658,
+        "description": "Consumed guard; return hit dummy:0 at 0.86, 0.00, -3.91"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/the-scorched-kingdom",
+    "name": "The Scorched Kingdom",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-scorched-kingdom"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 174,
+        "description": "The Scorched Kingdom at 29% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 196,
+        "description": "Active fire terrain mc:167:1 at 2.52, 0.00, -1.91, radius 4.2 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-scorched-kingdom"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 222,
+        "description": "The Scorched Kingdom at 29% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 244,
+        "description": "Active fire terrain mc:215:2 at 1.00, 0.00, -3.00, radius 4.2 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/glaciers-dominion",
+    "name": "Glacier's Dominion",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/glaciers-dominion"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 271,
+        "description": "Glacier's Dominion at 29% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 337,
+        "description": "Active frost terrain mc:308:5 at 0.86, 0.00, -3.04, radius 4.3 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/glaciers-dominion"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 361,
+        "description": "Glacier's Dominion at 29% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 383,
+        "description": "Active frost terrain mc:354:6 at 1.00, 0.00, -3.00, radius 4.3 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/stormground",
+    "name": "Stormground",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/stormground"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 410,
+        "description": "Stormground at 29% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 432,
+        "description": "Active storm terrain mc:403:7 at 2.51, 0.00, -1.92, radius 4 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/stormground"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 458,
+        "description": "Stormground at 29% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 480,
+        "description": "Active storm terrain mc:451:8 at 1.00, 0.00, -3.00, radius 4 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/the-living-floodplain",
+    "name": "The Living Floodplain",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 507,
+        "description": "The Living Floodplain at 29% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 529,
+        "description": "Active water terrain mc:500:9 at 2.51, 0.00, -1.93, radius 4.4 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 555,
+        "description": "The Living Floodplain at 29% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 577,
+        "description": "Active water terrain mc:548:10 at 1.00, 0.00, -3.00, radius 4.4 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/continental-uprising",
+    "name": "Continental Uprising",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/continental-uprising"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 610,
+        "description": "Continental Uprising at 29% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 786,
+        "description": "Active earth terrain mc:757:18 at 3.22, 0.00, -0.48, radius 4.2 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/continental-uprising"
+        },
+        "Arm",
+        {
+          "arena": [
+            -2,
+            -3.5
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 808,
+        "description": "Continental Uprising at 29% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 830,
+        "description": "Active earth terrain mc:801:19 at -2.00, 0.00, -3.50, radius 4.2 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/the-glass-labyrinth",
+    "name": "The Glass Labyrinth",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-glass-labyrinth"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 857,
+        "description": "The Glass Labyrinth at 29% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 901,
+        "description": "Active crystal terrain mc:872:21 at 1.95, 0.00, -2.90, radius 4.5 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-glass-labyrinth"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 923,
+        "description": "The Glass Labyrinth at 29% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 945,
+        "description": "Active crystal terrain mc:916:22 at 1.00, 0.00, -3.00, radius 4.5 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/jetstream-province",
+    "name": "Jetstream Province",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/jetstream-province"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 972,
+        "description": "Jetstream Province at 31% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 993,
+        "description": "Active wind terrain mc:965:23 at 2.51, 0.00, -1.93, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/jetstream-province"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1014,
+        "description": "Jetstream Province at 31% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 1035,
+        "description": "Active wind terrain mc:1007:24 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/resonant-amphitheater",
+    "name": "Resonant Amphitheater",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/resonant-amphitheater"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1063,
+        "description": "Resonant Amphitheater at 31% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 1084,
+        "description": "Active sound terrain mc:1056:25 at 2.51, 0.00, -1.93, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/resonant-amphitheater"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1105,
+        "description": "Resonant Amphitheater at 31% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 1126,
+        "description": "Active sound terrain mc:1098:26 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/primeval-reclamation",
+    "name": "Primeval Reclamation",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/primeval-reclamation"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1148,
+        "description": "Primeval Reclamation at 31% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 1169,
+        "description": "Active nature terrain mc:1141:27 at 2.51, 0.00, -1.93, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/primeval-reclamation"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1190,
+        "description": "Primeval Reclamation at 31% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 1211,
+        "description": "Active nature terrain mc:1183:28 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/blight-territory",
+    "name": "Blight Territory",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/blight-territory"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 176,
+        "description": "Blight Territory at 31% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 197,
+        "description": "Active poison terrain mc:169:1 at 2.52, 0.00, -1.91, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/blight-territory"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 218,
+        "description": "Blight Territory at 31% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 239,
+        "description": "Active poison terrain mc:211:2 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/solar-meridian",
+    "name": "Solar Meridian",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/solar-meridian"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 261,
+        "description": "Solar Meridian at 31% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 282,
+        "description": "Active light terrain mc:254:3 at 2.52, 0.00, -1.91, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/solar-meridian"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 303,
+        "description": "Solar Meridian at 31% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 324,
+        "description": "Active light terrain mc:296:4 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/consecrated-ground",
+    "name": "Consecrated Ground",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/consecrated-ground"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 364,
+        "description": "Consecrated Ground at 31% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 385,
+        "description": "Active holy terrain mc:357:5 at 2.52, 0.00, -1.91, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/consecrated-ground"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 406,
+        "description": "Consecrated Ground at 31% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 427,
+        "description": "Active holy terrain mc:399:6 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/celestial-fracture",
+    "name": "Celestial Fracture",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/celestial-fracture"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 455,
+        "description": "Celestial Fracture at 31% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 476,
+        "description": "Active cosmic terrain mc:448:7 at 2.52, 0.00, -1.90, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/celestial-fracture"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 497,
+        "description": "Celestial Fracture at 31% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 518,
+        "description": "Active cosmic terrain mc:490:8 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/the-inverted-expanse",
+    "name": "The Inverted Expanse",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-inverted-expanse"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 546,
+        "description": "The Inverted Expanse at 31% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 567,
+        "description": "Active gravity terrain mc:539:9 at 2.53, 0.00, -1.90, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-inverted-expanse"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 648,
+        "description": "The Inverted Expanse at 31% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 669,
+        "description": "Active gravity terrain mc:641:10 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/the-endless-dusk",
+    "name": "The Endless Dusk",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-endless-dusk"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 703,
+        "description": "The Endless Dusk at 31% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 745,
+        "description": "Active shadow terrain mc:717:12 at 1.98, 0.00, -2.88, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-endless-dusk"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 823,
+        "description": "The Endless Dusk at 31% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 844,
+        "description": "Active shadow terrain mc:816:13 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/the-hollow-frontier",
+    "name": "The Hollow Frontier",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-hollow-frontier"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 878,
+        "description": "The Hollow Frontier at 31% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 899,
+        "description": "Active void terrain mc:871:14 at 2.54, 0.00, -1.89, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-hollow-frontier"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 986,
+        "description": "The Hollow Frontier at 31% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 1007,
+        "description": "Active void terrain mc:979:15 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/the-crimson-biome",
+    "name": "The Crimson Biome",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-crimson-biome"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1041,
+        "description": "The Crimson Biome at 31% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 1062,
+        "description": "Active blood terrain mc:1034:16 at 2.54, 0.00, -1.89, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/the-crimson-biome"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1143,
+        "description": "The Crimson Biome at 31% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 1164,
+        "description": "Active blood terrain mc:1136:17 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/leyline-dominion",
+    "name": "Leyline Dominion",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/leyline-dominion"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1192,
+        "description": "Leyline Dominion at 31% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 1255,
+        "description": "Active arcane terrain mc:1227:20 at 0.89, 0.00, -3.03, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/leyline-dominion"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1330,
+        "description": "Leyline Dominion at 31% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 1351,
+        "description": "Active arcane terrain mc:1323:21 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/unreliable-reality",
+    "name": "Unreliable Reality",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/unreliable-reality"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 183,
+        "description": "Unreliable Reality at 31% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 204,
+        "description": "Active illusion terrain mc:176:1 at 2.52, 0.00, -1.91, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/unreliable-reality"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 285,
+        "description": "Unreliable Reality at 31% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 306,
+        "description": "Active illusion terrain mc:278:2 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/epoch-overlap",
+    "name": "Epoch Overlap",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/epoch-overlap"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 177,
+        "description": "Epoch Overlap at 31% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 198,
+        "description": "Active time terrain mc:170:1 at 2.52, 0.00, -1.91, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/epoch-overlap"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 273,
+        "description": "Epoch Overlap at 31% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 294,
+        "description": "Active time terrain mc:266:2 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/kinetic-landscape",
+    "name": "Kinetic Landscape",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/kinetic-landscape"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 322,
+        "description": "Kinetic Landscape at 31% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 343,
+        "description": "Active motion terrain mc:315:3 at 2.52, 0.00, -1.91, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/kinetic-landscape"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 418,
+        "description": "Kinetic Landscape at 31% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 439,
+        "description": "Active motion terrain mc:411:4 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/nanoforge-territory",
+    "name": "Nanoforge Territory",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/nanoforge-territory"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 467,
+        "description": "Nanoforge Territory at 31% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 488,
+        "description": "Active tech terrain mc:460:5 at 2.52, 0.00, -1.91, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/nanoforge-territory"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 557,
+        "description": "Nanoforge Territory at 31% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 578,
+        "description": "Active tech terrain mc:550:6 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/worldshape/bastion-geometry",
+    "name": "Bastion Geometry",
+    "family": "worldshape",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/bastion-geometry"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 612,
+        "description": "Bastion Geometry at 31% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 654,
+        "description": "Active force terrain mc:626:8 at 1.99, 0.00, -2.88, radius 4.35 m"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/worldshape/bastion-geometry"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 738,
+        "description": "Bastion Geometry at 31% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 759,
+        "description": "Active force terrain mc:731:9 at 1.00, 0.00, -3.00, radius 4.35 m"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/promethean-ignition",
+    "name": "Promethean Ignition",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/promethean-ignition"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 169,
+        "description": "Promethean Ignition at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 187,
+        "description": "Consumed water (rg:autocast:mechanics/convergence/promethean-ignition:1) into fire at 2.52, 0.00, -1.91"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/promethean-ignition"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/promethean-ignition"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 252,
+        "description": "Promethean Ignition at 33% charge, elemental-form:fire"
+      },
+      "payoff": {
+        "tick": 270,
+        "description": "Consumed water (rg:mc:206:2:terrain-impact) into fire at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/absolute-crystallization",
+    "name": "Absolute Crystallization",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/absolute-crystallization"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 298,
+        "description": "Absolute Crystallization at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 316,
+        "description": "Consumed water (rg:autocast:mechanics/convergence/absolute-crystallization:2) into frost at 2.49, 0.00, -1.95"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/absolute-crystallization"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/absolute-crystallization"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 381,
+        "description": "Absolute Crystallization at 33% charge, elemental-form:frost"
+      },
+      "payoff": {
+        "tick": 399,
+        "description": "Consumed water (rg:mc:335:5:terrain-impact) into frost at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/storm-catalyst",
+    "name": "Storm Catalyst",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/storm-catalyst"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 427,
+        "description": "Storm Catalyst at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 445,
+        "description": "Consumed water (rg:autocast:mechanics/convergence/storm-catalyst:3) into storm at 2.44, 0.00, -2.01"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/storm-catalyst"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/storm-catalyst"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 510,
+        "description": "Storm Catalyst at 33% charge, elemental-form:storm"
+      },
+      "payoff": {
+        "tick": 528,
+        "description": "Consumed water (rg:mc:464:8:terrain-impact) into storm at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/hydrodynamic-synthesis",
+    "name": "Hydrodynamic Synthesis",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/hydrodynamic-synthesis"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 562,
+        "description": "Hydrodynamic Synthesis at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 580,
+        "description": "Consumed fire (rg:autocast:mechanics/convergence/hydrodynamic-synthesis:4) into water at 2.50, 0.00, -1.94"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/hydrodynamic-synthesis"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-scorched-kingdom"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/hydrodynamic-synthesis"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 645,
+        "description": "Hydrodynamic Synthesis at 33% charge, elemental-form:water"
+      },
+      "payoff": {
+        "tick": 663,
+        "description": "Consumed fire (rg:mc:599:11:terrain-impact) into water at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/elemental-lithification",
+    "name": "Elemental Lithification",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/elemental-lithification"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 692,
+        "description": "Elemental Lithification at 31% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 714,
+        "description": "Consumed frost (rg:autocast:mechanics/convergence/elemental-lithification:5) into earth at 2.58, 0.00, -1.83"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/elemental-lithification"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/glaciers-dominion"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/elemental-lithification"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 781,
+        "description": "Elemental Lithification at 31% charge, elemental-form:earth"
+      },
+      "payoff": {
+        "tick": 803,
+        "description": "Consumed frost (rg:mc:734:14:terrain-impact) into earth at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/prismatic-multiplication",
+    "name": "Prismatic Multiplication",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/prismatic-multiplication"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 832,
+        "description": "Prismatic Multiplication at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 850,
+        "description": "Consumed storm (rg:autocast:mechanics/convergence/prismatic-multiplication:6) into crystal at 2.57, 0.00, -1.84"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/prismatic-multiplication"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/stormground"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/prismatic-multiplication"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 915,
+        "description": "Prismatic Multiplication at 33% charge, elemental-form:crystal"
+      },
+      "payoff": {
+        "tick": 933,
+        "description": "Consumed storm (rg:mc:869:17:terrain-impact) into crystal at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/atmospheric-ascension",
+    "name": "Atmospheric Ascension",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/atmospheric-ascension"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 960,
+        "description": "Atmospheric Ascension at 30% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 978,
+        "description": "Consumed water (rg:autocast:mechanics/convergence/atmospheric-ascension:7) into wind at 2.66, 0.00, -1.72"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/atmospheric-ascension"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/atmospheric-ascension"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1043,
+        "description": "Atmospheric Ascension at 30% charge, elemental-form:wind"
+      },
+      "payoff": {
+        "tick": 1061,
+        "description": "Consumed water (rg:mc:998:20:terrain-impact) into wind at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/harmonic-amplification",
+    "name": "Harmonic Amplification",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/harmonic-amplification"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1089,
+        "description": "Harmonic Amplification at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 1105,
+        "description": "Consumed earth (rg:autocast:mechanics/convergence/harmonic-amplification:8) into sound at 2.58, 0.00, -1.82"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/harmonic-amplification"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/continental-uprising"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/harmonic-amplification"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1172,
+        "description": "Harmonic Amplification at 33% charge, elemental-form:sound"
+      },
+      "payoff": {
+        "tick": 1188,
+        "description": "Consumed earth (rg:mc:1127:23:terrain-impact) into sound at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/symbiotic-bloom",
+    "name": "Symbiotic Bloom",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/symbiotic-bloom"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1226,
+        "description": "Symbiotic Bloom at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 1246,
+        "description": "Consumed water (rg:autocast:mechanics/convergence/symbiotic-bloom:9) into nature at 2.61, 0.00, -1.79"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/symbiotic-bloom"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/symbiotic-bloom"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1315,
+        "description": "Symbiotic Bloom at 33% charge, elemental-form:nature"
+      },
+      "payoff": {
+        "tick": 1335,
+        "description": "Consumed water (rg:mc:1268:26:terrain-impact) into nature at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/mutagenic-confluence",
+    "name": "Mutagenic Confluence",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/mutagenic-confluence"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 185,
+        "description": "Mutagenic Confluence at 30% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 205,
+        "description": "Consumed water (rg:autocast:mechanics/convergence/mutagenic-confluence:1) into poison at 2.52, 0.00, -1.91"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/mutagenic-confluence"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/mutagenic-confluence"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 274,
+        "description": "Mutagenic Confluence at 30% charge, elemental-form:poison"
+      },
+      "payoff": {
+        "tick": 294,
+        "description": "Consumed water (rg:mc:228:2:terrain-impact) into poison at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/photonic-transmutation",
+    "name": "Photonic Transmutation",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/photonic-transmutation"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 319,
+        "description": "Photonic Transmutation at 29% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 337,
+        "description": "Consumed illusion (rg:autocast:mechanics/convergence/photonic-transmutation:2) into light at 2.47, 0.00, -1.97"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/photonic-transmutation"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/unreliable-reality"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/photonic-transmutation"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 402,
+        "description": "Photonic Transmutation at 29% charge, elemental-form:light"
+      },
+      "payoff": {
+        "tick": 420,
+        "description": "Consumed illusion (rg:mc:357:5:terrain-impact) into light at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/sacred-concordance",
+    "name": "Sacred Concordance",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/sacred-concordance"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 456,
+        "description": "Sacred Concordance at 31% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 477,
+        "description": "Consumed poison (rg:autocast:mechanics/convergence/sacred-concordance:3) into holy at 1.03, 0.00, -1.47"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/sacred-concordance"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/blight-territory"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            3,
+            -3
+          ]
+        },
+        {
+          "select": "mechanics/convergence/sacred-concordance"
+        },
+        "Arm",
+        {
+          "arena": [
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 545,
+        "description": "Sacred Concordance at 31% charge, elemental-form:holy"
+      },
+      "payoff": {
+        "tick": 566,
+        "description": "Consumed poison (rg:mc:498:8:terrain-impact) into holy at 0.00, 0.00, -1.80"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/stellar-synthesis",
+    "name": "Stellar Synthesis",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/stellar-synthesis"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 596,
+        "description": "Stellar Synthesis at 32% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 615,
+        "description": "Consumed time (rg:autocast:mechanics/convergence/stellar-synthesis:4) into cosmic at 2.57, 0.00, -1.84"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/stellar-synthesis"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/epoch-overlap"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/stellar-synthesis"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 679,
+        "description": "Stellar Synthesis at 32% charge, elemental-form:cosmic"
+      },
+      "payoff": {
+        "tick": 698,
+        "description": "Consumed time (rg:mc:633:11:terrain-impact) into cosmic at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/singularity-infusion",
+    "name": "Singularity Infusion",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/singularity-infusion"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 744,
+        "description": "Singularity Infusion at 32% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 765,
+        "description": "Consumed water (rg:autocast:mechanics/convergence/singularity-infusion:5) into gravity at 2.49, 0.00, -1.95"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/singularity-infusion"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-living-floodplain"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/singularity-infusion"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 863,
+        "description": "Singularity Infusion at 32% charge, elemental-form:gravity"
+      },
+      "payoff": {
+        "tick": 884,
+        "description": "Consumed water (rg:mc:816:14:terrain-impact) into gravity at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/umbra-convergence",
+    "name": "Umbra Convergence",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/umbra-convergence"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 925,
+        "description": "Umbra Convergence at 28% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 943,
+        "description": "Consumed illusion (rg:autocast:mechanics/convergence/umbra-convergence:6) into shadow at 2.41, 0.00, -2.05"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/umbra-convergence"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/unreliable-reality"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/umbra-convergence"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1026,
+        "description": "Umbra Convergence at 28% charge, elemental-form:shadow"
+      },
+      "payoff": {
+        "tick": 1044,
+        "description": "Consumed illusion (rg:mc:981:17:terrain-impact) into shadow at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/annihilation-interface",
+    "name": "Annihilation Interface",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/annihilation-interface"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1079,
+        "description": "Annihilation Interface at 29% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 1099,
+        "description": "Consumed arcane (rg:autocast:mechanics/convergence/annihilation-interface:7) into void at 2.37, 0.00, -2.09"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/annihilation-interface"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/leyline-dominion"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -1,
+            -4
+          ]
+        },
+        {
+          "select": "mechanics/convergence/annihilation-interface"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1180,
+        "description": "Annihilation Interface at 29% charge, elemental-form:void"
+      },
+      "payoff": {
+        "tick": 1200,
+        "description": "Consumed arcane (rg:mc:1134:20:terrain-impact) into void at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/vital-covenant",
+    "name": "Vital Covenant",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/vital-covenant"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1238,
+        "description": "Vital Covenant at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 1256,
+        "description": "Consumed holy (rg:autocast:mechanics/convergence/vital-covenant:8) into blood at 2.41, 0.00, -2.04"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/vital-covenant"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/consecrated-ground"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            3,
+            -3
+          ]
+        },
+        {
+          "select": "mechanics/convergence/vital-covenant"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1351,
+        "description": "Vital Covenant at 33% charge, elemental-form:blood"
+      },
+      "payoff": {
+        "tick": 1369,
+        "description": "Consumed holy (rg:mc:1305:23:terrain-impact) into blood at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/universal-spellforge",
+    "name": "Universal Spellforge",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/universal-spellforge"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 1404,
+        "description": "Universal Spellforge at 30% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 1426,
+        "description": "Consumed crystal (rg:autocast:mechanics/convergence/universal-spellforge:9) into arcane at 2.40, 0.00, -2.06"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/universal-spellforge"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-glass-labyrinth"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "select": "mechanics/convergence/universal-spellforge"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 1529,
+        "description": "Universal Spellforge at 30% charge, elemental-form:arcane"
+      },
+      "payoff": {
+        "tick": 1551,
+        "description": "Consumed crystal (rg:mc:1482:26:terrain-impact) into arcane at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/phantasmal-synthesis",
+    "name": "Phantasmal Synthesis",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/phantasmal-synthesis"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 184,
+        "description": "Phantasmal Synthesis at 32% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 203,
+        "description": "Consumed shadow (rg:autocast:mechanics/convergence/phantasmal-synthesis:1) into illusion at 2.52, 0.00, -1.91"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/phantasmal-synthesis"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/the-endless-dusk"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -1,
+            -4
+          ]
+        },
+        {
+          "select": "mechanics/convergence/phantasmal-synthesis"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 291,
+        "description": "Phantasmal Synthesis at 32% charge, elemental-form:illusion"
+      },
+      "payoff": {
+        "tick": 310,
+        "description": "Consumed shadow (rg:mc:245:2:terrain-impact) into illusion at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/chrono-convergence",
+    "name": "Chrono Convergence",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/chrono-convergence"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 349,
+        "description": "Chrono Convergence at 31% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 368,
+        "description": "Consumed motion (rg:autocast:mechanics/convergence/chrono-convergence:2) into time at 2.53, 0.00, -1.90"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/chrono-convergence"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/kinetic-landscape"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/chrono-convergence"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 468,
+        "description": "Chrono Convergence at 31% charge, elemental-form:time"
+      },
+      "payoff": {
+        "tick": 487,
+        "description": "Consumed motion (rg:mc:422:5:terrain-impact) into time at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/vector-fusion",
+    "name": "Vector Fusion",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/vector-fusion"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 513,
+        "description": "Vector Fusion at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 529,
+        "description": "Consumed time (rg:autocast:mechanics/convergence/vector-fusion:3) into motion at 2.62, 0.00, -1.77"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/vector-fusion"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/epoch-overlap"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/vector-fusion"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 614,
+        "description": "Vector Fusion at 33% charge, elemental-form:motion"
+      },
+      "payoff": {
+        "tick": 630,
+        "description": "Consumed time (rg:mc:569:8:terrain-impact) into motion at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/cybernetic-integration",
+    "name": "Cybernetic Integration",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/cybernetic-integration"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 661,
+        "description": "Cybernetic Integration at 34% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 679,
+        "description": "Consumed force (rg:autocast:mechanics/convergence/cybernetic-integration:4) into tech at 2.65, 0.00, -1.72"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/cybernetic-integration"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/bastion-geometry"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "select": "mechanics/convergence/cybernetic-integration"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 768,
+        "description": "Cybernetic Integration at 34% charge, elemental-form:tech"
+      },
+      "payoff": {
+        "tick": 786,
+        "description": "Consumed force (rg:mc:722:11:terrain-impact) into tech at 1.00, 0.00, -3.00"
+      }
+    }
+  },
+  {
+    "uid": "mechanics/convergence/kinetic-convergence",
+    "name": "Kinetic Convergence",
+    "family": "convergence",
+    "build": "./assets/index-i5bUhBT6.js",
+    "cast": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/kinetic-convergence"
+        },
+        "Cast"
+      ],
+      "trigger": {
+        "tick": 821,
+        "description": "Kinetic Convergence at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 841,
+        "description": "Consumed tech (rg:autocast:mechanics/convergence/kinetic-convergence:5) into force at 2.73, 0.00, -1.60"
+      }
+    },
+    "arm": {
+      "inputs": [
+        {
+          "select": "mechanics/convergence/kinetic-convergence"
+        },
+        "Arm",
+        {
+          "select": "mechanics/worldshape/nanoforge-territory"
+        },
+        "Arm",
+        "Arm",
+        {
+          "arena": [
+            3,
+            -3
+          ]
+        },
+        {
+          "select": "mechanics/convergence/kinetic-convergence"
+        },
+        "Arm",
+        {
+          "arena": [
+            1,
+            -3
+          ]
+        }
+      ],
+      "trigger": {
+        "tick": 940,
+        "description": "Kinetic Convergence at 33% charge, elemental-form:force"
+      },
+      "payoff": {
+        "tick": 960,
+        "description": "Consumed tech (rg:mc:893:14:terrain-impact) into force at 1.00, 0.00, -3.00"
+      }
+    }
+  }
+]

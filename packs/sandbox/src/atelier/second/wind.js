@@ -1,5 +1,5 @@
 import {drawField,field,stream} from './fields.js';
-import {at,cos,gem,group,loop,orb,palette,phase,pi,plaque,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
+import {at,cos,gem,group,revolve,loop,orb,palette,phase,pi,plaque,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
 
 const silk=()=>palette('wind','#32686f','#98e2d0','#efffe2',.24);
 function pennon(p,m,length,width,hand=1) {
@@ -56,13 +56,24 @@ export const wind=[
   ),
   spell('sirocco-bellows','Sirocco Bellows','wind','Pleated sails squeeze shut and expel three widening pressure fronts.','#e5f5be','line',16,2.4,2.7,
     root=>{
-      const m=palette('wind','#5e4836','#beaa73','#f4e6a1',.22),sails=group(root,-1.05,.43,.87);
-      sails.rotation.y=-.62;
+      const m=palette('wind','#3a3432','#9b6b49','#edcf96',.22);
+      // Hinge the whole instrument around its lip. It opens beside the
+      // caster, with the handles pointing back and the outlet facing the lane.
+      const yaw=.79,lipDistance=2.65;
+      const mouth=group(root,-.78,.70,0);
+      const sails=group(mouth,-sin(yaw)*lipDistance,-.18,-cos(yaw)*lipDistance);
+      sails.rotation.y=yaw;
       const contour=[[-.18,1.54],[-.48,1.03],[-.89,.35],[-1.05,-.52],[-.81,-1.24],[-.26,-1.55],[.26,-1.55],[.81,-1.24],[1.05,-.52],[.89,.35],[.48,1.03],[.18,1.54]];
       const boards=[-1,1].map(sign=>{
         const board=group(sails);
         const cover=plaque(board,m[0],contour,.18);cover.rotation.x=pi/2;
-        const rim=wire(board,m[1],[...contour,contour[0]].map(([x,z])=>[x,sign*.10,z]),.055);
+        wire(board,m[1],[...contour,contour[0]].map(([x,z])=>[x,sign*.10,z]),.055);
+        // Across the leather cover the two brass straps terminate at
+        // the hinge. Their rivets turn with the board during compression.
+        for(const flank of [-1,1]){
+          wire(board,m[1],[[flank*.13,sign*.13,1.24],[flank*.64,sign*.13,.31],[flank*.68,sign*.13,-.50],[flank*.32,sign*.13,-1.10]],.066);
+          for(const [x,z] of [[.21,1.10],[.66,.20],[.57,-.71]])orb(board,m[2],flank*x,sign*.16,z,.073,.038,.073);
+        }
         wire(board,m[1],[[-.19,sign*.09,-1.18],[-.18,sign*.18,-1.93],[.18,sign*.18,-1.93],[.19,sign*.09,-1.18]],.098);
         at(loop(board,m[1],.35,.056),0,sign*.12,-.54);
         for(let k=-1;k<2;k++)wire(board,m[1],[[k*.11,sign*.14,-.78],[k*.11,sign*.14,-.32]],.032);
@@ -79,9 +90,16 @@ export const wind=[
         return g;
       });
       const nozzle=group(sails,0,.18,1.37);
-      at(gem(nozzle,m[1],.28,1.15),0,0,.33).rotation.x=pi/2;
-      at(loop(nozzle,m[2],.18,.045),0,0,.85).rotation.x=pi/2;
-      return {sails,boards,folds,waves:series(3,i=>{
+      at(revolve(nozzle,m[1],[[.31,-.32],[.36,-.25],[.22,.02],[.18,.66],[.27,.94],
+        [.43,1.18],[.44,1.28],[.36,1.28],[.30,1.13],[.15,.66]],20),0,0,0).rotation.x=pi/2;
+      at(loop(nozzle,m[2],.41,.053),0,0,1.27).rotation.x=pi/2;
+      const airJet=group(root,mouth.position.x,mouth.position.y,0);
+      // The first tangent matches the brass outlet. At the far end the
+      // jet has turned parallel to the pressure fronts on the lane center.
+      for(const hand of [-1,1])stream(airJet,u=>[
+        -mouth.position.x*sin(pi*u/2),hand*.105*sin(TAU*u)+.10*sin(pi*u),1.21*u
+      ],.18,'#e2f7ce',1.8);
+      return {mouth,boards,folds,airJet,waves:series(3,i=>{
         const p=group(root);
         for(const side of [-1,1]){
           for(let j=0;j<2;j++)stream(p,u=>[
@@ -96,8 +114,13 @@ export const wind=[
         return p;
       })};
     },
-    ({sails,boards,folds,waves},t,L,strike)=>{
-      const breath=sin(phase(t,.08,.68)*3*pi)**2;show(sails,window(t,0,.84));
+    ({mouth,boards,folds,airJet,waves},t,L,strike)=>{
+      const breath=sin(phase(t,.08,.68)*3*pi)**2;
+      mouth.position.z=airJet.position.z=Math.min(.68,.15*L);
+      show(mouth,.57*window(t,0,.84));
+      const current=Math.min(2,Math.max(0,Math.floor((t-.15)/.19)));
+      const jet=sin(pi*phase(t,.15+current*.19,.33+current*.19));
+      show(airJet,jet);airJet.scale.z*=Math.min(1,L/4);
       boards.forEach((o,i)=>{o.position.y=.075+i*(.27+1.11*breath);o.rotation.x=i*(.08+.32*breath);});
       folds.forEach((o,i)=>{const height=.24+1.07*breath;o.position.y=.11+i*height/6;o.scale.y=height;o.rotation.x=(i/6)*.25*breath;});
       waves.forEach((p,i)=>{
@@ -161,13 +184,26 @@ export const wind=[
       return series(8,(i)=>{
         const bird=group(root);
         stream(bird,u=>[.35*sin(1.7*pi*u+i),.16*sin(pi*u)-.24*u,-.15-1.7*u],.25,'#e3ce8f',1.6);
-        const wings=[-1,1].map(s=>plaque(bird,m[(i+(s+1)/2)%2],[[0,0],[s*.38,.49],[s*.88,.4],[s*.59,.16],[s*.15,-.13]],.05));
-        for(let j=0;j<2;j++){
-          const wing=wings[j],side=j?1:-1;
-          for(let k=0;k<3;k++){
-            const plume=plaque(wing,m[k%2?1:0],[[0,0],[side*.05,.13],[side*.19,.23],[side*.42,.22],[side*.22,.10]],.035);
-            at(plume,side*(.12+k*.16),.08+k*.045,.07);
-          }
+        const wings=[-1,1].map(side=>{
+          const hinge=group(bird,side*.07,.10,.04);
+          // Fold the paper on a raised spar. The two cambers meet at the
+          // same crease so the wing stays connected during the downstroke.
+          const profile=(u)=>{
+            const span=side*(.02+1.08*u),height=.26*sin(pi*u)-.095*u;
+            const leading=.17+.23*sin(pi*u)-.50*u*u;
+            const width=(.30+.28*sin(pi*u))*(1-u);
+            return [span,height,leading,width];
+          };
+          for(const forward of [true,false])sheet(hinge,m[forward?1:0],u=>{
+            const [x,y,z,w]=profile(u),spar=[x,y,z-.33*w];
+            return forward?[[x,y-.12*w,z],spar]:[spar,[x,y-.40*w,z-w]];
+          },12);
+          wire(hinge,m[2],[[0,.02,.06],[side*.34,.22,.17],[side*.71,.20,.10],[side*1.10,-.094,-.33]],.033);
+          return hinge;
+        });
+        for(const side of [-1,1]){
+          const tail=at(gem(bird,m[side<0?0:1],.105,.62,.12,4),side*.09,.015,-.42);
+          tail.rotation.set(pi/2,0,side*.23);
         }
         const beak=at(gem(bird,m[0],.083,.27),0,.08,.33);
         beak.rotation.x=pi/2;
@@ -176,8 +212,12 @@ export const wind=[
     },
     (flock,t,L,strike)=>flock.forEach(({bird,wings},i)=>{
       const u=phase(t,i*.016,.87),a=i*TAU/8+u*3.3,r=.15+3.1*sin(pi*u),x=r*cos(a),z=r*sin(a);
-      at(bird,x,.52+1.35*sin(u*pi)+.18*sin(u*TAU*3+i),z);bird.rotation.y=-a+pi/2-u*pi;
-      wings.forEach((w,j)=>w.rotation.y=(j*2-1)*.62*sin(u*TAU*6+i));show(bird,window(t,i*.016,.98));
+      const radialSpeed=3.1*pi*cos(pi*u),tangentSpeed=3.3*r;
+      const dx=radialSpeed*cos(a)-tangentSpeed*sin(a), dz=radialSpeed*sin(a)+tangentSpeed*cos(a);
+      at(bird,x,.52+1.35*sin(u*pi)+.18*sin(u*TAU*3+i),z);
+      bird.rotation.set(-.22*cos(pi*u),Math.atan2(dx,dz),-.20*sin(pi*u),'YXZ');
+      wings.forEach((w,j)=>w.rotation.z=(j*2-1)*(.20+.69*sin(u*TAU*4+i)));
+      show(bird,window(t,i*.016,.98));
       if(u>.12&&u<.96)strike(u<.5?'outwind':'homewind',x,z,.74);
     })
   )

@@ -448,20 +448,23 @@ const motifs = {
       );
       blade.userData.rift = side;
       blade.position.set(side * 0.49, 0, 0);
-      blade.scale.x = side;
-      add(
+      // The lips peel away from the centre rather than intersecting
+      // into one opaque plaque when viewed down the cast axis.
+      blade.scale.x = -side;
+      const cut = add(
         cord(
           [
-            [side * 0.37, 0.16, 0.32],
-            [side * 0.59, 1.02, 0.31],
-            [side * 0.43, 1.59, 0.32],
-            [side * 0.83, 2.13, 0.31],
-            [side * 0.61, 2.64, 0.3],
+            [0.27, 0.42, 0.36],
+            [0.07, 1.01, 0.36],
+            [0.22, 1.63, 0.36],
+            [-0.09, 2.18, 0.36],
+            [-0.17, 3.05, 0.36],
           ],
-          0.065,
+          0.061,
         ),
         2,
       );
+      blade.add(cut);
     }
   },
   paradoxAudience(add) {

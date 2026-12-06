@@ -1,3 +1,6 @@
+import { chronophotograph } from './Chronophotograph.js';
+import { sculpt } from '../sculpture/surface.js';
+import { instruments } from '../sculpture/instruments.js';
 import {
   TAU,
   phase,
@@ -20,9 +23,11 @@ const brass = () => metal('#d5a352', '#51300c'),
   ink = () => metal('#272139', '#24132f');
 const ivory = () => neon('#fff0ba'),
   lavender = () => neon('#c3adff');
-export const time = [
+const authored = [
   {
     id: 'almanac-fall',
+    reliefScale: 0.37,
+    panelColors: ['#5d3b32','#e7cfa6','#fff3d2'],
     contactScale: 0.55,
     label: 'Almanac Fall',
     element: 'time',
@@ -105,6 +110,7 @@ export const time = [
   },
   {
     id: 'meridian-trial',
+    reliefScale: 0.57,
     label: 'Meridian Trial',
     element: 'time',
     accent: '#ffe294',
@@ -219,6 +225,8 @@ export const time = [
   },
   {
     id: 'exposure-strip',
+    reliefScale: 0.44,
+    panelColors: ['#15131b','#454254','#b4a0b5'],
     contactScale: 0.48,
     label: 'Long Exposure',
     element: 'time',
@@ -232,7 +240,7 @@ export const time = [
       const frame = ink(),
         perfs = ivory(),
         shutter = metal('#8377b8', '#412673');
-      return many(5, () => {
+      return many(5, (i) => {
         const g = node(group);
         for (const x of [-1.32, 1.32]) {
           box(g, frame, x, 1.55, 0, 0.32, 2.7, 0.28);
@@ -257,18 +265,13 @@ export const time = [
             rod(p, perfs, [-0.41, -0.8 + j * 0.4, -0.04], [-0.03, -0.58 + j * 0.4, -0.04], 0.045);
           return p;
         });
-        const ghost = node(group, 0, 1.24, -0.17);
-        orb(ghost, perfs, 0, 0.62, 0, 0.195);
-        for (const s of [-1, 1]) {
-          rod(ghost, perfs, [s * 0.08, 0.37, 0], [s * 0.42, 0.06, 0], 0.067);
-          rod(ghost, perfs, [0, -0.08, 0], [s * 0.24, -0.61, 0], 0.08);
-        }
-        box(ghost, perfs, 0, 0.13, 0, 0.255, 0.6, 0.075);
-        return { g, blades, ghost };
+        const ghost = node(group);
+        const emulsion = chronophotograph(ghost,i);
+        return { g, blades, ghost, emulsion };
       });
     },
     update(rows, t, reach, strike) {
-      rows.forEach(({ g, blades, ghost }, i) => {
+      rows.forEach(({ g, blades, ghost, emulsion }, i) => {
         const z = (reach * (i + 1)) / 5,
           p = phase(t, 0.4 + (4 - i) * 0.085, 0.47 + (4 - i) * 0.085);
         const develop = phase(t, i * 0.055, i * 0.055 + 0.18),
@@ -279,9 +282,14 @@ export const time = [
           (i - 2) * 0.14 * (1 - roll),
           0.17 * (i % 2 ? 1 : -1) * (1 - roll)
         );
-        ghost.visible = p > 0.85 && (i === 1 || p < 1);
-        ghost.position.set(0, 1.15, z - 0.27);
-        ghost.scale.setScalar(i === 1 ? (1 + 0.28 * roll) * (1 - ease(phase(t, 0.9, 1))) : 1);
+        // Each negative stays exposed through the shutter's recoil; a
+        // one-frame flash in four of the five gates erased the motion study.
+        emulsion.value = p;
+        ghost.visible = p > .05 && t < .985;
+        ghost.position.set((i-2)*.16*roll, 1.40 + .29*roll, z - .41 - .23*roll);
+        ghost.scale.setScalar((1 + .20*roll) * (1 - ease(phase(t,.86,.99))));
+        ghost.rotation.y = (i-2)*.12;
+
         g.scale.setScalar(
           Math.max(0.001, ease(phase(t, i * 0.055, i * 0.055 + 0.11)) * (1 - ease(phase(t, 0.86, 1))))
         );
@@ -295,6 +303,7 @@ export const time = [
   },
   {
     id: 'escapement-bite',
+    reliefScale: 0.54,
     contactScale: 0.56,
     label: 'Escapement Bite',
     element: 'time',
@@ -379,6 +388,7 @@ export const time = [
   },
   {
     id: 'leap-second',
+    reliefScale: 0.44,
     contactScale: 0.68,
     label: 'Leap Second',
     element: 'time',
@@ -450,3 +460,5 @@ export const time = [
     }
   }
 ];
+
+export const time = authored.map(spell => sculpt(spell, instruments));

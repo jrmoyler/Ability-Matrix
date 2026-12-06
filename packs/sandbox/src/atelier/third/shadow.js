@@ -1,3 +1,4 @@
+import { shadowSurface } from '../surfaces/shadow.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
 const dusk=['#b090ff','#eddcff','#7235bf','#b44ea8'];
@@ -38,25 +39,17 @@ export const shadows=[
       const f=j/10,tail=z-.85-j*.155,puff=.18*(1-f);
       b.put('seed',sin(j*.85+t*7)*f*.25,y+.18+.45*f,tail,puff,puff*1.3,puff*1.6,j%2?0:2);
     }
-    b.put('seed',0,y,z,.37,.42,1.02,2,0,0,-.12);
-    b.put('gem',0,y+.54,z+.84,.38,.45,.56,0,-.34);
-    b.put('gem',0,y+.44,z+1.22,.23,.21,.41,2);
-    b.put('gem',0,y+.27,z+1.16,.19,.11,.35,0,-.1);
-    b.put('veil',0,y+.02,z-.48,.36,.28,.74,0);
-    b.put('basalt',0,y-.01,z-.42,.33,.37,.65,0,0,0,-.21);
-    b.put('orb',0,y+.21,z+.46,.39,.47,.56,2,-.38);
-    b.put('gem',0,y+.39,z+1.48,.19,.14,.27,0);
-    for(let j=0;j<7;j++){
-      const f=j/7;
-      b.put('gem',0,y+.42+.21*(1-f),z+.48-f*1.37,.20*(1-.4*f),.25,.27,0,-.63);
-    }
+    b.put('houndBody',0,y,z,1.,1.,1.,2);
+    b.put('gem',0,y+.53,z+1.60,.088,.073,.067,2);
+    b.put('gem',0,y+.37,z+1.24,.116,.074,.28,2,-.15);
+    b.put('veil',0,y+.12,z-.85,.23,.18,.59,2);
     b.stick(0,y+.04,z-.84,0,y+.64,z-1.55,.13,2);
     for(const s of [-1,1]){
-      b.put('bronze',s*.22,y+.88,z+.76,.15,.30,.15,0,-.53);
-      b.put('cone',s*.21,y+1.05,z+.76,.19,.64,.19,2,-.32);
+      b.put('gem',s*.18,y+.90,z+.90,.12,.22,.15,2,-.40);
+      b.put('cone',s*.17,y+1.08,z+.84,.13,.48,.15,2,-.47,s*.26);
       b.put('cone',s*.17,y+.34,z+1.34,.049,.15,.049,1,Math.PI);
-      b.put('orb',s*.31,y+.28,z+.53,.15,.3,.29,0,-.49);
-      b.star(s*.29,y+.63,z+1.03,.11,1);
+      b.put('gem',s*.25,y+.31,z+.55,.12,.22,.19,2,-.49);
+      b.star(s*.228,y+.72,z+1.10,.075,1);
       for(const end of [-1,1]){
         const stride=.43*sin(t*29+s*2+end*2)*(1-leap)+.54*end*leap,hip=z+end*.62;
         b.stick(s*.26,y,hip,s*.29,y-.44,hip+stride,.095,0);
@@ -158,4 +151,4 @@ export const shadows=[
       }
     }
   })
-];
+].map(shadowSurface);

@@ -140,8 +140,13 @@ test('all six terrain plans show the collision discs at cast heading during the 
       position: [1, 0, -1], direction: [0.6, 0, 0.8] };
     const aim = view.build('terrain-aim', c);
     assert.equal(aim.userData.blocked.visible, false);
-    assert.equal(aim.getObjectByName('field-boundary').scale.x, p.radius);
+    const boundary = aim.getObjectByName('field-boundary');
+    assert.equal(boundary.scale.x, p.radius);
+    assert.equal(boundary.geometry.type, 'RingGeometry');
+    assert.equal(boundary.castShadow, false);
     const plan = view.add('charge', 'anticipation', c, p.anticipation);
+    assert.equal(plan.g.getObjectByName('field-boundary').geometry, boundary.geometry);
+    assert.equal(plan.g.getObjectByName('field-boundary').material, boundary.material);
     for (let i = 0; i < s.t(p.anticipation); i++) {
       view.update();
       assert.deepEqual(plan.g.scale.toArray(), [1, 1, 1], p.name);

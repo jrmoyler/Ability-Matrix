@@ -2,14 +2,14 @@ import { Color, Mesh, PlaneGeometry, ShaderMaterial } from 'three';
 import { LAYER } from '../../core/Layers.js';
 import { frame } from '../../core/FrameUniforms.js';
 import { settings } from '../../config/settings.js';
-import { finishes } from './finishes.js';
+import { finishFor } from './finishes.js';
 import { impactMedia } from './impactMedia.js';
 
 // The camera-facing slice stack integrates a material-specific density field.
 // Its foot stays at the reported hit disc. It never participates in collision.
 export class ContactVolume {
   constructor(group,spell) {
-    const [base,lit,edge] = finishes[spell.element];
+    const [base,lit,edge] = finishFor(spell);
     this.mesh = new Mesh(new PlaneGeometry(1,1),new ShaderMaterial({
       transparent:true,depthWrite:false,
       uniforms:{

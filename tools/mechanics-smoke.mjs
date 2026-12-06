@@ -14,7 +14,8 @@ await server.listen();
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
-  args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader']
+  args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--enable-webgl',
+    '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--js-flags=--expose-gc']
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.75 });
 const errors = [],
@@ -28,17 +29,20 @@ mkdirSync(output, { recursive: true });
 const ticks = async (n) =>
   page.evaluate((n) => {
     const render = app.post.render,
-      shadows = app.contactShadows.render;
+      shadows = app.contactShadows.render,
+      layers = app.renderLayers;
     try {
       app.post.render = () => {};
-      app.contactShadows.render = () => {};
+      app.contactShadows.render = app.renderLayers = () => {};
       for (let i = 0; i < n; i++) app.frame();
     } finally {
       app.post.render = render;
       app.contactShadows.render = shadows;
+      app.renderLayers = layers;
     }
     app.contactShadows.render(app.scene);
     app.post.render();
+    app.renderLayers();
   }, n);
 const wait = async (fn) => {
   for (let i = 0; i < 100; i++) {
@@ -79,10 +83,19 @@ const reset = async () => {
   await ticks(2);
 };
 try {
-  await page.goto(server.resolvedUrls.local[0], { waitUntil: 'domcontentloaded' });
+  // Start at the same shadow budget used for the screenshots. Allocating a
+  // 4096px map and warming the entire spell library first can exhaust a
+  // software renderer before the first mechanics control is clicked.
+  await page.route('**/src/world/Environment.js*', async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace('mapSize.set(4096, 4096)', 'mapSize.set(1024, 1024)');
+    await route.fulfill({response, body});
+  });
+  await page.goto(server.resolvedUrls.local[0]+'?warm=0&shotBackend=webgl2', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.matrix?.combat && window.app?.combat, null, { timeout: 120000 });
   await page.evaluate(() => {
     app.stop();
+    window.gc?.();
     app.time.tick = () => 1 / 30;
     app.environment.sun.shadow.mapSize.set(1024, 1024);
     app.environment.sun.shadow.map?.dispose();

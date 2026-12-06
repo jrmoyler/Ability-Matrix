@@ -20,14 +20,28 @@ const profile={
      float grit=fb(p*14.);col=mix(vec3(.19,.092,.048),vec3(1.95,.94,.24),crack*(.48+.52*grit));alpha=edge*(.22+.74*crack);`,
 };
 const flameBody=`
- float h=vUV.y, drift=fb(vec2(h*3.+seed,clock*4.));
- float axis=(drift-.5)*(.23+.77*h);
- float x=(vUV.x-.5-axis)*2.;
- float curl=fb(vec2(x*3.+h*3.8+seed,h*6.-clock*13.));
- float body=1.-abs(x)/max(.025,.88-.62*h)-h*.8+(curl-.5)*1.5;
- float strength=smoothstep(.02,.56,body)*(1.-smoothstep(.63,1.,h));
- col=mix(vec3(.94,.078,.004),vec3(3.8,1.2,.07),smoothstep(.22,.72,body));col=mix(col,vec3(4.,3.,.83),smoothstep(.62,.97,body)*(1.-h));
- alpha=strength*smoothstep(0.,.09,h);
+ float h=vUV.y;
+ // Integrate through the folded mantle: the interior goes incandescent
+ // while the outside breaks up into cooler, semi-transparent tongues.
+ float x=(vUV.x-.5)*2., scroll=clock*6.4;
+ float axis=(fb(vec2(h*2.8+seed,scroll))-.5)*(.19+.71*h);
+ float ember=fb(vec2((x-axis)*3.4+seed,h*5.4-scroll));
+ vec3 radiance=vec3(0.);float mass=0.;
+ for(int i=0;i<6;i++){
+   float z=(float(i)-2.5)*.32;
+   vec2 f=vec2((x-axis)*2.7+z*1.36+seed,h*4.5-scroll);
+   float twist=.57*ember+.43*n(f+vec2(.74*sin(h*4.+seed),z*1.8));
+   float ridge=.5-abs(twist-.51);
+   float radius=.85*(1.-h*.76)+.62*(twist-.5)-.16*h*h;
+   float density=smoothstep(-.12,.21,radius-length(vec2(x-axis,z)))*smoothstep(.09,.35,ridge);
+   float heat=clamp((radius-length(vec2(x-axis,z*.8)))*1.78+.32*twist-.22*h,0.,1.);
+   vec3 fire=mix(vec3(1.34,.075,.006),vec3(3.1,.68,.024),smoothstep(.12,.56,heat));
+   fire=mix(fire,vec3(3.85,2.70,.87),smoothstep(.48,.90,heat));
+   float sampleAlpha=.42*density;
+   radiance+=fire*sampleAlpha*(1.-mass);mass+=sampleAlpha*(1.-mass);
+ }
+ col=radiance/max(.001,mass);
+ alpha=mass*smoothstep(0.,.085,h)*(1.-smoothstep(.71,1.,h));
 `;
 // Vertical contact layers have different internal motion and silhouettes. Their bases
 // coincide with the sampled strike so a moving hit leaves a visible wake.

@@ -79,7 +79,9 @@ export function stage({ app, s, m, p, state, mode }) {
   // from the production region and ordinary target filtering.
   if (p.passive === 'ember') {
     const field = [...m.regions.values()].find((r) => r.sourceUid === p.uid && r.tag === 'ember-footprint');
-    const runner = app.dummies.ownSlots[1].dummy;
+    // The combo can knock out the dummy originally earmarked for the
+    // crossing. The manual drill already holds a fourth foe clear of it.
+    const runner = state.reinforcement ?? app.dummies.ownSlots[1].dummy;
     if (field && runner.alive) {
       const dx = field.shape.x - runner.position.x,
         dz = field.shape.z - runner.position.z;

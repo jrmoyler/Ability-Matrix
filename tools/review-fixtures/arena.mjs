@@ -1,6 +1,6 @@
 // Deterministic replay of normal sandbox frames. The game clock and render
 // cadence are separated so the browser can save the precise contact frame.
-export function installArena(app, live = false) {
+export function installArena(app, live = false, invocation = false) {
   const h = app.combat.mechanics,
     s = h.systems,
     m = s.m;
@@ -53,7 +53,11 @@ export function installArena(app, live = false) {
       h.auto.cancel();
       matrix.clear();
       // A new encounter starts after all legacy reaction footprints expire.
-      for (let i = 0; i < 180; i++) await step();
+      for (let i = 0; i < 180; i++) {
+        if (invocation && i >= 6 && !waiters.length && !m.queue.length && !m.regions.size && !s.pending.length)
+          break;
+        await step();
+      }
       matrix.clear();
       app.character.position.set(0, 0, 0);
       app.dummies.reset();
@@ -80,7 +84,7 @@ export function installArena(app, live = false) {
       for (let i = 0; i < 5; i++) await step();
       const p = h.auto.presetOf(uid);
       if (!p) throw Error('Unregistered ' + uid);
-      fixture = mode === 'pair' ? {observe: () => ({})} : await import((live ? '/tools/live/' : '/tools/review-fixtures/') + p.family + '.mjs');
+      fixture = invocation ? await import('/tools/review-fixtures/invocation.mjs') : mode === 'pair' ? {observe: () => ({})} : await import((live ? '/tools/live/' : '/tools/review-fixtures/') + p.family + '.mjs');
       phases = {};
       ctx = { app, h, s, m, p, mode, started: app.elapsed, elapsed: 0, tick: m.tick, state: {}, items: [] };
     },

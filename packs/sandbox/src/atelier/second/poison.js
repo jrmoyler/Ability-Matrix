@@ -1,3 +1,4 @@
+import { poisonSurface } from '../surfaces/poison.js';
 import {stream} from './fields.js';
 import {at,cos,gem,group,loop,orb,palette,phase,pi,plaque,revolve,series,sheet,show,sin,smooth,spell,TAU,window,wire} from './workshop.js';
 
@@ -70,6 +71,13 @@ export const poison=[
   spell('vesper-pomander','Vesper Pomander','poison','A suspended pomander swings over the mark and sheds scented poison in alternating pools.','#e9bc74','zone',18,2.9,2.8,
     root=>{
       const m=palette('poison','#574137','#d7a153','#d6ed79',.57),pivot=group(root,0,3.7,0);
+      // The censer swings from a fixed hook. Its counterweighted arm gives
+      // the pendulum a visible origin even at the two ends of the swing.
+      const stand=group(root);
+      at(revolve(stand,m[0],[[.52,0],[.51,.12],[.27,.24],[.18,.40]],12),0,0,-1.38);
+      wire(stand,m[1],[[0,.29,-1.38],[0,2.72,-1.38],[0,3.41,-1.23],[0,3.88,-.84],[0,3.93,-.28],[0,3.70,0]],.10);
+      wire(stand,m[0],[[0,2.51,-1.38],[0,2.95,-.92],[0,3.45,-.80],[0,3.85,-.72]],.062);
+      at(loop(stand,m[1],.15,.032),0,3.72,.005).rotation.y=pi/2;
       wire(pivot,m[1],[[0,0,0],[0,-.8,.03],[0,-1.62,0]],.048);
       const fruit=group(pivot,0,-2.07,0);orb(fruit,m[0],0,0,0,.51,.62,.51);
       series(8,(_,a)=>wire(fruit,m[1],[[0,-.61,0],[.43*cos(a),-.36,.43*sin(a)],[.52*cos(a),.08,.52*sin(a)],[.33*cos(a),.5,.33*sin(a)],[0,.62,0]],.052));
@@ -93,9 +101,10 @@ export const poison=[
         wire(pour,m[1],[[0,0,0],[.055,.32,.02],[-.02,.68,0],[0,1,0]],.029);
         return {fog,curls,pour};
       });
-      return {pivot,pools};
+      return {pivot,pools,stand};
     },
-    ({pivot,pools},t,L,strike)=>{
+    ({pivot,pools,stand},t,L,strike)=>{
+      show(stand,window(t,0,.98));
       const swing=phase(t,.08,.8);pivot.rotation.z=.99*cos(swing*TAU);show(pivot,window(t,0,.98));
       pools.forEach(({fog:p,curls,pour},i)=>{
         const due=.08+.36*i,x=i%2?-1.74:1.74;
@@ -184,4 +193,5 @@ export const poison=[
       });
     }
   )
-];
+// Keep the slug's back and the moving droplets clear of earlier floor splashes.
+].map(spell => poisonSurface({...spell,reliefScale:({'slug-script':.29,'gall-retort':.65,'bitter-capsule':.70})[spell.id]}));

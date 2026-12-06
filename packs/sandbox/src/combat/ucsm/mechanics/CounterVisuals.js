@@ -1,5 +1,5 @@
 import { buildWaveGuard, counterPalettes, counterStyles } from './CounterWaveArt.js';
-import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, MeshStandardMaterial, Shape, Vector2, Vector3 } from 'three';
+import { BufferGeometry, EdgesGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, LineBasicMaterial, LineSegments, MeshStandardMaterial, Shape, Vector2, Vector3 } from 'three';
 import { buildCounterImpact, poseCounterImpact, returnPath } from './CounterReturns.js';
 import { createCounterHeroGeometry, COUNTER_HERO_SLUGS } from './CounterHeroGeometry.js';
 import {
@@ -450,6 +450,38 @@ export function buildCounterGuard(v, g, uid) {
 /* Return                                                                   */
 /* ------------------------------------------------------------------------ */
 
+function addRestoredFacet(v, root, data) {
+  const outcome = data.facetReturn;
+  if (!outcome || outcome.restored <= 0) return;
+  const glass = poolMaterial(v, 'facet-restored-glass', () => new MeshStandardMaterial({
+    color: 0x59dce1, emissive: 0x287f97, emissiveIntensity: .70,
+    roughness: .23, metalness: .28, transparent: true, opacity: .58, depthWrite: false
+  }));
+  const outline = poolMaterial(v, 'facet-restored-rim', () => new LineBasicMaterial({ color: 0xc4ffff }));
+  const edges = poolGeometry(v, 'facet-restored-edges', () => new EdgesGeometry(v.geo.shield, 35));
+  const panel = v.mesh('shield', glass, root, 0, 0, 0, .84, .81, .75);
+  panel.name = 'facet-restored-armour';
+  panel.castShadow = panel.receiveShadow = false;
+  panel.rotation.set(-.14, Math.atan2(data.direction[0], data.direction[2]) + .43, -.12, 'YXZ');
+  panel.add(new LineSegments(v.geo[edges], v.mat[outline]));
+  v.mesh('shard', 'ice', panel, 0, .04, -.13, .10, .32, .09).castShadow = false;
+  root.userData.facetArmour = { panel, outcome, direction: data.direction };
+}
+
+function poseRestoredFacet(root) {
+  const armour = root.userData.facetArmour;
+  if (!armour) return;
+  const { panel, outcome, direction } = armour;
+  const wearer = rigView(root).s.m.entities.get(outcome.defenderId);
+  panel.visible = !!wearer?.alive && wearer.shields > outcome.shieldBefore;
+  if (!panel.visible) return;
+  // Offset a short distance onto the outside of the forearm. The reversal
+  // root remains on the reflected target, even if either combatant moves.
+  const [x, y, z] = wearer.position, [dx, , dz] = direction;
+  panel.position.set(x - .40*dz - .09*dx, y + 1.02, z + .40*dx - .09*dz)
+    .sub(root.position).divide(root.scale);
+}
+
 /** Coordinates are relative to the attacker (the cue's impact position). */
 export function buildCounterReversal(v, g, data, profile) {
   const slug = slugOf(data.uid);
@@ -467,6 +499,11 @@ export function buildCounterReversal(v, g, data, profile) {
   g.userData.counterSlug = slug;
   g.userData.counterLanded = false;
   registerRig(v, g);
+  addRestoredFacet(v, g, data);
+  if (data.facetReturn && !data.facetReturn.recipientId) {
+    g.userData.counterLanded = true;
+    return true;
+  }
   const r = resources(v, slug);
   const seed = COUNTER_HERO_SLUGS.indexOf(slug);
 
@@ -568,6 +605,7 @@ function animateNode(node) {
  * presentation every update; allocation-free and a pure function of `age`.
  */
 export function animateCounterVisual(root, age, reducedMotion = false, perfectOpen = age < root.userData.counterPerfect) {
+  poseRestoredFacet(root);
   _age = age;
   _reduced = reducedMotion;
   _travel = root.userData.counterTravel ?? 0;

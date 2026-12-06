@@ -70,9 +70,10 @@ export function palette(finish, base, trim, light, metal=.32) {
       material.onBeforeCompile = shader => {
         finishShader(shader);
         shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
-          vec3 faceN=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
+          vec3 areaNormal=cross(dFdx(vViewPosition),dFdy(vViewPosition));
+          vec3 faceN=areaNormal*inversesqrt(max(dot(areaNormal,areaNormal),1.e-20));
           vec3 sight=normalize(vViewPosition);
-          float grazing=pow(1.-abs(dot(faceN,sight)),2.1);
+          float grazing=pow(max(0.,1.-abs(dot(faceN,sight))),2.1);
           float strata=dot(atelierP,vec3(4.2,-2.8,3.1))+.30*dot(faceN,vec3(1.,2.,3.));
           float seam=abs(fract(strata)-.5);
           float sparkle=1.-smoothstep(.018,.046+fwidth(strata)*.35,seam);
@@ -91,17 +92,19 @@ export function palette(finish, base, trim, light, metal=.32) {
       material.onBeforeCompile=shader=>{
         baseShader(shader);
         const finishCode=varnish ? `
-          vec3 n=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
+          vec3 areaNormal=cross(dFdx(vViewPosition),dFdy(vViewPosition));
+          vec3 n=areaNormal*inversesqrt(max(dot(areaNormal,areaNormal),1.e-20));
           vec3 eye=normalize(vViewPosition);
-          float rim=pow(1.-abs(dot(n,eye)),2.1);
+          float rim=pow(max(0.,1.-abs(dot(n,eye))),2.1);
           float coating=.5+.5*cos(13.*atelierP.y+1.5*sin(6.*atelierP.x-atelierP.z));
           float fleck=pow(smoothstep(.54,.95,coating),4.);
           outgoingLight*=.74+.23*coating;
           outgoingLight+=mix(vec3(.20,.56,.045),atelierTrim,.77)*rim*(.27+.66*coating);
           outgoingLight+=vec3(.39,.49,.20)*fleck*pow(max(n.y,.0),3.);
         ` : `
-          vec3 n=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
-          float leafEdge=pow(1.-abs(dot(n,normalize(vViewPosition))),2.4);
+          vec3 areaNormal=cross(dFdx(vViewPosition),dFdy(vViewPosition));
+          vec3 n=areaNormal*inversesqrt(max(dot(areaNormal,areaNormal),1.e-20));
+          float leafEdge=pow(max(0.,1.-abs(dot(n,normalize(vViewPosition)))),2.4);
           float midrib=1.-smoothstep(.015,.046,abs(atelierP.x));
           float veins=1.-smoothstep(.018,.065,abs(fract(atelierP.y*3.3-2.7*abs(atelierP.x))-.5));
           float fibers=.5+.5*sin(26.*atelierP.x+2.*sin(4.*atelierP.y));

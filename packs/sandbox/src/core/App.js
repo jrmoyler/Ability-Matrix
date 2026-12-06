@@ -1,3 +1,4 @@
+import { AtelierCache, hasLimitedGraphicsMemory } from '../atelier/AtelierCache.js';
 import { Vector3, MathUtils } from 'three';
 
 import { Renderer } from './Renderer.js';
@@ -104,6 +105,7 @@ export class App {
     this.freeCast = new URLSearchParams(location.search).get('cooldowns') !== '1';
     /** uids whose first instance has been built and drawn once. */
     this._warmed = new Set();
+    this.atelierCache = hasLimitedGraphicsMemory(navigator) ? new AtelierCache() : null;
     /** Background warm-up state (see `warmEverything`). */
     this.warmup = { done: 0, total: 0, running: false, finished: false };
     /** Real time (ms) of the last player cast; the warm-up keeps out of its way. */
@@ -443,6 +445,7 @@ export class App {
 
     if (ref.native) {
       if (!this.abilities.elements.includes(ref.id)) throw new Error(`Unknown ability ${uid}`);
+      if (ref.pack === 'matrix-atelier') this.atelierCache?.select(ref.id, this.abilities, this._warmed);
       this.slot = { ...ref, runtime: null };
       this.abilities.select(ref.id);
       this.aim.setElement(ref.id);
@@ -507,7 +510,9 @@ export class App {
     if (this.warmup.running || this.warmup.finished) return this.warmup;
     if (new URLSearchParams(location.search).get('warm') === '0') return this.warmup;
     this.warmup.running = true;
-    const lowMemory = (navigator.deviceMemory ?? 8) <= 2;
+    // Safari does not expose deviceMemory. On touch devices with an unknown
+    // budget, compile on selection instead of keeping the entire catalog hot.
+    const lowMemory = hasLimitedGraphicsMemory(navigator);
     const idle = () => new Promise((resolve) => {
       const go = () => (window.requestIdleCallback ? requestIdleCallback(() => resolve(), { timeout: 250 }) : setTimeout(resolve, 16));
       // Keep out of a cast's way: wait until nothing has been cast for a moment.

@@ -6,12 +6,18 @@ export const sound=[
   spell('hammered-interval','Hammered Interval','sound','A dulcimer lays four strings across the marked ground. Its mallets alternate from bass to treble.','#ffd68d','zone',16,3.3,2.85,
     root=>{
       const m=brass(),stand=group(root);
-      const board=at(plaque(stand,m[0],[[-2.96,-1.55],[-1.78,1.57],[1.78,1.57],[2.96,-1.55]],.22),0,.19,0);
+      const timber=palette('sound','#572e22','#a7734a','#e7be80',.08);
+      const board=at(plaque(stand,timber[1],[[-2.96,-1.55],[-1.78,1.57],[1.78,1.57],[2.96,-1.55]],.46),0,.14,0);
       board.rotation.x=pi/2;
       for(const side of [-1,1]){
-        const rosette=at(loop(stand,m[1],.37,.052),side*1.08,.338,-.02);
+        // A recessed dark sound hole contrasts with the cut brass grille.
+        const aperture=at(revolve(stand,timber[0],[[0,.01],[.34,.01],[.39,.0]],20),side*1.08,.389,-.02);
+        wire(stand,timber[2],[[side*2.78,.40,-1.37],[side*2.26,.40,-.08],[side*1.69,.40,1.38]],.075);
+        const rosette=at(loop(stand,m[1],.37,.052),aperture.position.x,.41,-.02);
+        const bridge=at(plaque(stand,timber[0],[[-.14,0],[.15,0],[.12,.20],[0,.30],[-.12,.20]],2.10),side*1.37,.32,0);
+        bridge.rotation.y=side*.08;
         for(let j=0;j<3;j++){
-          const a=j*pi/3,petal=at(loop(stand,m[1],.25,.025),side*1.08,.345,-.02);
+          const a=j*pi/3,petal=at(loop(stand,m[1],.25,.025),side*1.08,.423,-.02);
           petal.rotation.y=a;petal.scale.z=.39;
         }
         wire(stand,m[1],[[side*2.76,.36,-1.36],[side*2.41,.36,-.45],[side*1.64,.36,1.39]],.045);
@@ -35,7 +41,7 @@ export const sound=[
       return {stand,strings,hammers,notes,waves:series(4,()=>field(root,'pluck','#ffda7e'))};
     },
     ({stand,strings,hammers,notes,waves},t,L,strike)=>{
-      show(stand,window(t,0,1));stand.rotation.x=-.20;
+      show(stand,window(t,0,1));stand.rotation.x=-.15;stand.position.y=.25;
       strings.forEach((w,i)=>{
         const due=.19+i*.16,v=phase(t,due,due+.17);
         const wave=phase(t,due-.015,due+.30),zLine=-1.2+i*.8;
@@ -144,6 +150,7 @@ export const sound=[
       wire(mallet,m[0],[[0,.28,-.69],[0,.13,.10],[0,0,.88]],.09);
       orb(mallet,m[1],0,-.05,1.04,.25,.24,.26);
       for(let k=0;k<3;k++)at(loop(head,m[0],.31+.21*k,.021),0,.075,0);
+      for(let j=0;j<3;j++)at(loop(p,m[1],.82+j*.14,.043),0,.35+.27*j,0);
       const rods=series(10,(i,a)=>{
         const s=group(p);s.rotation.y=a;wire(s,m[1],[[.82,.33,0],[.91,.45,0],[1.16,1.18,0]],.046);
         return at(orb(s,m[2],0,0,0,.105),1.17,1.25,0);

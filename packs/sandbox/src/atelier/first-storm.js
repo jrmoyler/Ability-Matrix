@@ -17,6 +17,9 @@ export const stormSpells=[
     for(const s of [-1,1]){
       a.link(1,s*.38,.18,0,s*1.6,3.08,0,.22);
       a.mark('terminal',0,s*1.6,3.08,0,.51,.51,.51);
+      a.mark('capstone',0,s*.55,.24,0,.97,.44,.91);
+      a.mark('terminal',3,s*.55,.57,0,.67,.82,.67);
+      a.link(3,s*.65,.31,-.35,s*1.57,2.97,-.11,.084);
       for(let j=0;j<7;j++){
         const q=j/7;
         a.mark('ring',j%2?3:0,s*(.4+.43*q),.28+q*.93,0,.7-.14*q,.7-.14*q,.53,Math.PI/2);
@@ -56,7 +59,16 @@ export const stormSpells=[
       const apexX=x-sin(yaw)*bow,apexZ=z-cos(yaw)*bow;
       a.facet(j===0||j===4?3:j%2?0:1,lx,ly,lz,xx,yy,zz,apexX,y+.1,apexZ,.03);
       a.link(3,lx,ly,lz,xx,yy,zz,.065);
-      if(j%2===0)a.link(j===0?2:1,lx,ly,lz,apexX,y+.1,apexZ,.045);
+      // The copper mesh is stitched into the silk at two courses. The
+      // current follows the seam of the panel rotating into the wind.
+      const charged=(j+Math.floor(u*8))%8<=1;
+      for(const fraction of [.36,.71]){
+        const inverse=1-fraction,wire=charged?2:3;
+        a.link(wire,apexX*inverse+lx*fraction,(y+.1)*inverse+ly*fraction,apexZ*inverse+lz*fraction,
+          apexX*inverse+xx*fraction,(y+.1)*inverse+yy*fraction,apexZ*inverse+zz*fraction,.036);
+      }
+      a.link(charged?2:3,lx,ly,lz,apexX,y+.1,apexZ,.045);
+      if(j%2===0)a.mark('terminal',3,lx,ly,lz,.145,.21,.145);
     }
     let lx=x,ly=y-1.42,lz=z;
     for(let j=1;j<=5;j++){
@@ -87,10 +99,14 @@ export const stormSpells=[
     a.mark('terminal',1,cos(h)*1.76,1.47,sin(h)*1.76,.43,.45,.43);
     for(let i=0;i<5;i++){
       const k=i*tau/5,x=cos(k)*2.62,z=sin(k)*2.62;
-      a.mark('rod',1,x,.46,z,.26,.88,.26);a.mark('terminal',2,x,1,z,.46,.46,.46);
+      a.mark('capstone',0,x,.16,z,.94,.40,.87,0,-k);
+      a.mark('terminal',3,x,.36,z,.69,.58,.69);
+      for(let j=0;j<3;j++)a.mark('ring',j%2?3:0,x,.44+.13*j,z,.56-.07*j,.56-.07*j,.4,Math.PI/2);
+      a.link(3,cos(k)*1.07,.23,sin(k)*1.07,x,.22,z,.11);
+      a.mark('rod',1,x,.46,z,.26,.88,.26);a.mark('terminal',3,x,1,z,.52,.52,.52);
       const prev=step-i,active=(prev>=0&&prev<.42)||(i===0&&step>4.83);
       if(active){
-        const midX=cos(k)*1.18,midZ=sin(k)*1.18;
+        a.mark('lens',2,x,1.13,z,.37,.30,.37);
         const px=cos(h)*1.76,pz=sin(h)*1.76,hump=1.82+.33*sin(h*2+t*16);
         spark(a,px,1.51,pz,x*.85,hump,z*.85,t,.16);
         spark(a,x*.85,hump,z*.85,x,1,z,t,.16);
@@ -135,7 +151,16 @@ export const stormSpells=[
       const da=2.78*(1-ease(ramp(age,.14,.76))),db=2.78*(1-ease(ramp(earlier,.14,.76)));
       a.link(j<5?2:3,cos(aa)*da,.46,sin(aa)*da,cos(ab)*db,.46,sin(ab)*db,.061+(1-j/18)*.05);
     }
-    a.link(1,-2.8,2.3,-1.9,x,1.36,z,.12);
+    // A hinged copper counterweight carries the pickup from the outer
+    // groove to the spindle. Its support gives the arm a visible fulcrum.
+    a.mark('capstone',0,-2.8,.22,-1.9,1.12,.40,.91);
+    a.mark('terminal',3,-2.8,.96,-1.9,.58,1.62,.58);
+    a.mark('ring',3,-2.8,1.76,-1.9,.77,.77,.64,Math.PI/2);
+    a.link(3,-2.8,1.72,-1.9,-2.8,2.17,-1.9,.29);
+    const elbowX=-2.8+(x+2.8)*.67,elbowZ=-1.9+(z+1.9)*.67;
+    a.link(1,-2.8,2.17,-1.9,elbowX,1.99,elbowZ,.20);
+    a.link(3,elbowX,1.99,elbowZ,x,1.36,z,.125);
+    a.mark('terminal',0,x,1.37,z,.47,.34,.56);
     a.mark('needle',2,x,1,z,.39,.86,.39);
     spark(a,x,.68,z,x,.28,z,t);
     if(t>.14&&t<.75)hit(0,x,z,.82);

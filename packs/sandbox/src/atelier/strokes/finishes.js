@@ -57,3 +57,14 @@ export function cutEdge(element,s) {
     case 'force': return .42+.58*scallop(1.25);
   }
 }
+
+// The stone cut in the hero and the splinters it leaves behind share one
+// mineral. Keep emerald, rose and opal identifiable through the afterimage.
+const gemstoneFinishes = {
+  'beryl-escapement': ['#16493d','#58bb95','#dcfce0',finishes.crystal[3]],
+  'tourmaline-suture': ['#652d50','#d382a1','#ffddd5',finishes.crystal[3]],
+  'opal-stairwell': ['#67475b','#d49e98','#fff2c9',finishes.crystal[3]]
+};
+export function finishFor(spell) {
+  return gemstoneFinishes[spell.id] ?? finishes[spell.element];
+}

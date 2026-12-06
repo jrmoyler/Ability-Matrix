@@ -17,6 +17,10 @@ const frameOption = args.find((arg) => arg.startsWith('--frames='));
 const requestedFrames = frameOption?.slice(9).split(',').map(Number);
 if (requestedFrames?.some((f, i) => !Number.isInteger(f) || f < 1 || f <= (requestedFrames[i - 1] ?? 0)))
   throw Error('Expected ascending positive frame numbers');
+const fieldContact = args.includes('--field-contact');
+const contactFields = ['matrix-expansion/antiphase', 'matrix-expansion/lagrange-trap'];
+if (fieldContact && (!filter.length || filter.some((uid) => !contactFields.includes(uid))))
+  throw Error('--field-contact supports Antiphase and Lagrange Trap only');
 const catalog = ['presets/catalog.json', 'presets/expansion/catalog.json', 'presets/atelier/catalog.json']
   .filter(existsSync)
   .flatMap((file) => JSON.parse(readFileSync(file)).abilities)
@@ -148,7 +152,7 @@ async function openPage() {
 }
 async function capture(move, frames) {
   return await page.evaluate(
-    async ({move, frames}) => {
+    async ({move, frames, fieldContact}) => {
       const {settings} = app._vendorHost;
       matrix.clear();
       window.gc?.();
@@ -166,8 +170,15 @@ async function capture(move, frames) {
       stepCatalog(2);
       const heading = app.character.position.clone().set(0.36, 0, -1).normalize();
       // The paired dippers discharge on the two banks around the marker.
+      if (fieldContact) {
+        app.combat.mechanics.drill = false;
+        app.combat.mechanics.nextThreat = Infinity;
+      }
       const banks = move.uid === 'matrix-atelier/scooptide';
       const positions = banks ? [[0, 5.4], [-3, 5.4], [3, 5.4]] : [[0, 3], [-0.55, 4.8], [0.72, 5.7]];
+      // The first live dummy operates the incoming drill. Put it beyond
+      // the field; ordinary near-target casts begin with a body inside it.
+      if (fieldContact) positions[0] = [0, 10];
       const side = banks ? heading.clone().set(-heading.z, 0, heading.x) : heading.clone().set(1, 0, 0);
       for (const [i, slot] of app.dummies.ownSlots.entries()) {
         const [right, forward] = positions[i];
@@ -208,6 +219,12 @@ async function capture(move, frames) {
       const states = [];
       let tick = 0;
       for (const [i, f] of frames.entries()) {
+        if (fieldContact && tick < 15 && f >= 15) {
+          stepCatalog(15 - tick);
+          tick = 15;
+          app.combat.mechanics.nextThreat = app.combat.manager.tick;
+          document.querySelector('[data-drill="toggle"]').click();
+        }
         stepCatalog(f - tick);
         tick = f;
         // Three's WebGPU node frame advances on animation frames, including on
@@ -250,6 +267,13 @@ async function capture(move, frames) {
             state.struckBodies = new Set([...ability.struck.values()].flatMap((bodies) => [...bodies])).size;
           }
         }
+        if (fieldContact) {
+          const field = app.abilities.active.find((cast) => cast.uid === move.uid);
+          state.intercepted = field?.interceptions || field?.captures.length || 0;
+          state.cancelling = field?.response.material.uniforms.contact.value ?? 0;
+          state.dartInstances = field?.returnedShots?.count ?? 0;
+          state.returned = field?.captures.filter((shot) => shot.spent).length ?? 0;
+        }
         states.push(state);
         const ctx = sheet.getContext('2d');
         ctx.fillStyle = '#142331';
@@ -268,9 +292,15 @@ async function capture(move, frames) {
         if (app.abilities.active.some((ability) => ability.element === app.slot.id))
           throw Error('Cast failed to finish within its configured lifetime');
       }
+      if (fieldContact) {
+        const seen = (key) => states.some((state) => state[key] > 0);
+        if (!(move.id === 'antiphase' ? seen('cancelling') : seen('dartInstances') && seen('returned')))
+          throw Error('No visible interception and payoff in the requested frames: ' + JSON.stringify(states));
+        app.combat.mechanics.drill = false;
+      }
       return {jpeg: sheet.toDataURL('image/jpeg', 0.87).split(',')[1], states};
     },
-    {move, frames}
+    {move, frames, fieldContact}
   );
 }
 try {
@@ -285,7 +315,7 @@ try {
       ? [0.1, 0.33, 0.55, 0.79, 0.94].map((fraction) => Math.max(1, Math.round(atelierDuration * fraction * 30)))
       : null;
     const frames =
-      requestedFrames ?? choreography ??
+      requestedFrames ?? (fieldContact ? [8, 20, 28, 36, 54] : null) ?? choreography ??
       (move.pack.startsWith('vfx-shots')
         ? [18, 60, 98, 142]
         : longPerformance
@@ -296,7 +326,7 @@ try {
     if (args.includes('--resume') && existsSync(base + '.jpg') && existsSync(record)) {
       const previous = JSON.parse(readFileSync(record));
       if (
-        previous.ok &&
+        previous.ok && Boolean(previous.fieldContact) === fieldContact &&
         previous.frames.map((item) => item.frame).join(',') === frames.join(',') &&
         (!move.pack.startsWith('vfx-shots') || previous.pipelineVersion === 3)
       )
@@ -339,7 +369,7 @@ try {
     writeFileSync(
       record + '.part',
       JSON.stringify(
-        {pipelineVersion: 3, uid: move.uid, ok: !issue, frames: states ?? [], ...(issue ? {issue} : {})},
+        {pipelineVersion: 3, uid: move.uid, ok: !issue, ...(fieldContact ? {fieldContact: true} : {}), frames: states ?? [], ...(issue ? {issue} : {})},
         null,
         2
       ) + '\n'

@@ -56,6 +56,56 @@ test('counter reversal travels from defender to attacker and resolves a bounded 
   }
 });
 
+test('False Opening frames the exchanged fighters between translucent mirror leaves', () => {
+  const { v } = rig();
+  const uid = 'mechanics/counter/false-opening';
+  const impact = v.build('reversal', {
+    uid, id: 'swap', family: 'counter', ownerId: 'caster',
+    position: [0, 0, 0], from: [0.55, 0, -2.5], direction: [0, 0, -1]
+  });
+  const panels = [];
+  impact.traverse(node => {
+    if (node.geometry?.name === 'counter-cut:false-opening' &&
+        node.material?.name === 'counter-mirror:false-opening') panels.push(node);
+  });
+  assert.equal(panels.length, 6);
+  for (const panel of panels) {
+    assert.ok(Math.abs(panel.position.x) >= 1.7);
+    assert.ok(panel.material.opacity < 0.5);
+    assert.equal(panel.material.depthWrite, false);
+  }
+  v.dispose();
+});
+
+test('Facet cracks at the recipient and its awarded armour follows only the defender', () => {
+  const { m, v } = rig();
+  const data = { kind: 'mechanic', phase: 'reversal', family: 'counter', id: 'facet-hit',
+    uid: 'mechanics/counter/facet-reprisal', ownerId: 'caster', direction: [0, 0, -1],
+    from: [0, 0, 0], position: [2, 0, -3],
+    facetReturn: { defenderId: 'caster', recipientId: 'foe', shieldBefore: .2, restored: .15 } };
+  const caster = m.entities.get('caster');
+  caster.shields = .35;
+  v.cue(data); m.tick = 7; v.update();
+  const item = [...v.items.values()][0];
+  const armour = item.g.getObjectByName('facet-restored-armour');
+  const fragments = item.g.getObjectsByProperty('name', 'facet-impact-splinter');
+  assert.equal(fragments.length, 7);
+  assert.ok(fragments.every(n => n.userData.counterImpactMotion.spread > 1));
+  assert.equal(armour.visible, true);
+  assert.equal(armour.material.transparent, true);
+  const before = armour.position.clone();
+  m.setPosition('caster', 1, 0, 2); v.update();
+  assert.deepEqual(armour.position.clone().sub(before).toArray(), [1, 0, 2]);
+  assert.deepEqual(item.g.position.toArray(), data.position);
+  caster.shields = .2; v.update();
+  assert.equal(armour.visible, false);
+  const capped = v.build('reversal', { ...data, facetReturn: { ...data.facetReturn, restored: 0 } });
+  assert.equal(capped.getObjectByName('facet-restored-armour'), undefined);
+  const missed = v.build('reversal', { ...data, facetReturn: { ...data.facetReturn, recipientId: null } });
+  assert.equal(missed.getObjectByName('counter-impact'), undefined);
+  v.dispose();
+});
+
 test('effect pool remains capped and reduced motion leaves guard poses stable', () => {
   const { m, s, v } = rig();
   const p = COUNTER_VARIANTS[0];

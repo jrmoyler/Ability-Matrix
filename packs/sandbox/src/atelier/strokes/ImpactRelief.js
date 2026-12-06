@@ -3,16 +3,16 @@ import { LAYER } from '../../core/Layers.js';
 import { settings } from '../../config/settings.js';
 import { frame } from '../../core/FrameUniforms.js';
 import { reliefGeometry } from './ReliefGeometry.js';
-import { finishes } from './finishes.js';
+import { finishFor } from './finishes.js';
 
 const capacity=6, life=1.15;
 export class ImpactRelief {
   constructor(group,spell) {
-    const [crust,face,tip]=finishes[spell.element];
+    const [crust,face,tip]=finishFor(spell);
     const geometry=reliefGeometry(spell.element);
     // These moving foreground subjects repeatedly cross their own contact trail.
     // Leave space around the maple wings, husks and lamprey head.
-    this.footprintScale=({'samara-return':.65,'lantern-husks':.73,'marrow-lamprey':.74})[spell.id] ?? 1;
+    this.footprintScale=spell.reliefScale ?? ({'samara-return':.65,'lantern-husks':.73})[spell.id] ?? 1;
     this.birth=new InstancedBufferAttribute(new Float32Array(capacity),1);
     geometry.setAttribute('birth',this.birth);
     this.mesh=new InstancedMesh(geometry,new ShaderMaterial({

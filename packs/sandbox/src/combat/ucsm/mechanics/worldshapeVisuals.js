@@ -3,7 +3,7 @@ import { FIELD_PALETTES, ensureTerrainPaint, buildExpandedTerrain } from './Worl
 import { addStormgroundDischarge } from './StormgroundDischarge.js';
 import { addFormation, floodChannel } from './WorldshapeFormations.js';
 import { FLOOD_SURFACE_HEIGHT, worldshapeRidgeLayout } from './worldshapeVariants.js';
-import { Group, Mesh } from 'three';
+import { DoubleSide, Group, Mesh, RingGeometry, ShaderMaterial } from 'three';
 import { LAYER } from '../../../core/Layers.js';
 import { WORLDSHAPE_TERRAINS } from './WorldshapeLook.js';
 import { attachWorldshapeFx, createWorldshapeShockMaterial } from './WorldshapeShaders.js';
@@ -41,9 +41,50 @@ function motion(node, type, phase = 0, extra = {}) {
 }
 
 /** Unscaled ground plan, in cast-local coordinates (+Z is forward). */
+// A narrow graduated boundary keeps the true placement radius visible without
+// drawing a solid tube in front of the smaller terrain and collision plans.
+function addSurveyBoundary(view, group, material, radius) {
+  if (!view.geo.surveyBoundary) {
+    view.geo.surveyBoundary = new RingGeometry(.92, 1.007, 144);
+    view.mat.surveyBoundary = new ShaderMaterial({
+      uniforms: { ink: { value: view.mat[material].color.clone() } },
+      transparent: true, depthWrite: false, side: DoubleSide, forceSinglePass: true,
+      vertexShader: `varying vec2 plan;
+        void main() {
+          plan=position.xy;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        }`,
+      fragmentShader: `uniform vec3 ink; varying vec2 plan;
+        void main() {
+          float r=length(plan), aa=max(fwidth(r),.001);
+          float turn=atan(plan.y,plan.x)/6.2831853+.5;
+          float sector=turn*24., tick=abs(fract(sector+.5)-.5);
+          float major=step(abs(mod(floor(sector+.5)+3.,6.)-3.),.01);
+          float radiusLine=1.-smoothstep(.003,.003+aa,abs(r-.995));
+          float marks=(1.-smoothstep(.024,.042+fwidth(sector),tick))
+                      *smoothstep(.963-.035*major,.974-.035*major,r);
+          float notch=smoothstep(.055,.115,tick);
+          float alpha=max(.68*radiusLine*notch,.86*marks)*(1.-smoothstep(.999,1.+aa,r));
+          gl_FragColor=vec4(mix(ink,vec3(.88),.17)*1.38,alpha);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`
+    });
+    view.resources.push(view.geo.surveyBoundary, view.mat.surveyBoundary);
+  }
+  const boundary = view.mesh('surveyBoundary', 'surveyBoundary', group, 0, .06, 0, radius);
+  boundary.name = 'field-boundary';
+  boundary.rotation.x = -Math.PI / 2;
+  boundary.castShadow = boundary.receiveShadow = false;
+  boundary.onBeforeRender = () => {
+    boundary.material.uniforms.ink.value.copy(view.mat[material].color);
+    boundary.material.uniformsNeedUpdate = true;
+  };
+}
+
 export function buildWorldshapeTelegraph(view, group, spec, aiming) {
   const material = FIELD_PALETTES[spec.style] ? ensureTerrainPaint(view,spec.style) : { fire: 'fire', frost: 'ice', storm: 'storm', water: 'water', crystal: 'ice', earth: 'bronze' }[spec.element];
-  view.ring(group, material, spec.radius, 0.06).name = 'field-boundary';
+  addSurveyBoundary(view, group, material, spec.radius);
   if (spec.domain) {
     const key = 'worldshapeHero:'+spec.style;
     if (!view.geo[key]) {view.geo[key]=createWorldshapeHero(spec.style);view.resources.push(view.geo[key]);}

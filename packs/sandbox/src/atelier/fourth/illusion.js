@@ -1,10 +1,14 @@
+import { theatreMask } from './TheatreMask.js';
+import { courtCard } from './courtCards.js';
+import { sculpt } from '../sculpture/surface.js';
+import { reliquaries } from '../sculpture/reliquaries.js';
 import { forgedBlock } from '../stock.js';
 import {PlaneGeometry, ShaderMaterial, DoubleSide} from 'three';
 import {LAYER} from '../../core/Layers.js';
 import {enamel,luminous,piece,joint,plate,hoop,wire,bead,motif,tau,ease,breathe} from './forms.js';
 
 const palette=()=>[enamel('#365864','#87d2d6'),enamel('#af7797','#ffc0d9'),luminous('#a5f7e6'),luminous('#ffc2db')];
-export const illusionSpells=[
+const authored=[
   {id:'venetian-wink',contactScale:.41,label:'Venetian Wink',hint:'Layered mirror slats part around a wandering iris. Its eyelids snap together at the mark.',cast:'zone',range:14,radius:2.55,duration:1.85,
     build(g){
       const [teal,rose,mint,pink]=palette(),root=joint(g), iris=joint(root,0,0,.35);
@@ -49,7 +53,7 @@ export const illusionSpells=[
       }
       if(t>.57&&t<.68)hit('blink',0,0,2.55);
     }},
-  {id:'painted-ladies',contactScale:.64,label:'Painted Ladies',hint:'Three mirrored butterflies drift into separate lanes and fold into slicing profiles.',cast:'line',range:15,radius:1.1,duration:2.2,
+  {id:'painted-ladies',reliefScale:.43,residueCount:4,contactScale:.52,label:'Painted Ladies',hint:'Three mirrored butterflies drift into separate lanes and fold into slicing profiles.',cast:'line',range:15,radius:1.1,duration:2.2,
     build(g){
       const [teal,rose,mint,pink]=palette(),upper=plate([[0,0],[.27,.34],[.99,.56],[1.22,.38],[1.06,-.14],[.61,-.32],[.19,-.28]],.045),
       lower=plate([[.07,-.23],[.64,-.28],[.82,-.64],[.57,-.91],[.25,-.77],[.05,-.41]],.045);
@@ -79,16 +83,12 @@ export const illusionSpells=[
         if(u>.03&&u<.99)hit('wing'+i,x,u*reach,1.04);
       });
     }},
-  {id:'three-card-omen',contactScale:.69,label:'Three-Card Omen',hint:'Watch the crowned card as three cards trade places. Its final landing strikes.',cast:'zone',range:13,radius:2.6,duration:2.35,
+  {id:'three-card-omen',reliefScale:.52,contactScale:.69,label:'Three-Card Omen',hint:'Watch the crowned card as three cards trade places. Its final landing strikes.',cast:'zone',range:13,radius:2.6,duration:2.35,
     build(g){
       const [teal,rose,mint,pink]=palette(), card=plate([[-.43,-.73],[.43,-.73],[.51,-.62],[.51,.62],[.43,.73],[-.43,.73],[-.51,.62],[-.51,-.62]],.085);
-      const crown=plate([[-.32,.19],[-.14,.04],[0,.29],[.14,.04],[.32,.19],[.23,-.2],[-.23,-.2]],.045);
       const cards=motif(g,3,(p,i)=>{piece(p,card,i===0?rose:teal);
-        const jewel=i===0?crown:plate([[0,.3],[.23,0],[0,-.3],[-.23,0]],.04);
-        piece(p,jewel,i===0?pink:mint,0,0,.085);
+        courtCard(p,i);
         const back=piece(p,hoop(.23,.042),i===0?pink:mint,0,0,-.099);back.scale.y=1.65;
-        piece(p,wire([[-.31,-.49],[0,-.31],[.31,-.49]],.024),i===0?pink:mint,0,0,.107);
-        for(const s of [-1,1])piece(p,forgedBlock(.18,.04,.04),mint,s*.29,s*.52,.09);
         return p;});
       const royal=joint(g), tines=motif(royal,5,(p,i)=>{
         const a=tau*i/5;p.position.set(.53*Math.sin(a),0,.53*Math.cos(a));p.rotation.y=a;
@@ -101,7 +101,7 @@ export const illusionSpells=[
       cards.forEach((p,i)=>{const x=(left[i]+(middle[i]-left[i])*a+(right[i]-middle[i])*b)*1.55;
         p.position.set(x,1.34+.52*Math.sin((a+b)*Math.PI)*(i===1?-1:1)-drop*(i?0:1.11),.38*Math.sin((a+b)*Math.PI)*(i===1?1:-1));
         p.rotation.y=Math.PI+(a+b)*Math.PI*2;p.rotation.x=i?0:-drop*Math.PI/2;p.rotation.z=(i-1)*.08*(1-a);
-        p.scale.setScalar(breathe(t)*(i?1-ease(.61,.78,t):1+.48*drop));
+        p.scale.setScalar(1.23*breathe(t)*(i?1-ease(.61,.78,t):1+.48*drop));
       });
       const pop=ease(.71,.82,t);royal.visible=pop>.001;royal.position.set(cards[0].position.x,.18,0);
       royal.scale.setScalar(pop*(1-ease(.9,1,t))*1.28);royal.rotation.y=pop*.78;
@@ -137,21 +137,21 @@ export const illusionSpells=[
     }},
   {id:'borrowed-faces',label:'Borrowed Faces',hint:'Two theatrical masks circle the mark, then meet face to face at its center.',cast:'zone',range:16,radius:2.4,duration:2.05,
     build(g){
-      const [teal,rose,mint,pink]=palette(), mask=plate([[-.73,.65],[-.47,.89],[.45,.88],[.74,.61],[.61,-.27],[.30,-.69],[0,-.84],[-.32,-.65],[-.65,-.26]],.16);
-      const masks=motif(g,2,(p,i)=>{piece(p,mask,i?teal:rose);
-        for(const s of [-1,1]){const eye=piece(p,plate([[-.20,0],[.01,.105],[.2,.04],[.03,-.07]],.04),i?pink:mint,s*.34,.23,.124);eye.scale.x=s;
-          piece(p,wire([[s*.18,.38],[s*.36,.48],[s*.57,.44]],.035),i?pink:mint,0,0,.13);}
-        piece(p,wire([[-.29,-.26],[0,i?-.16:-.44],[.29,-.26]],.055),i?mint:pink,0,0,.13);
-        const back=piece(p,wire([[-.62,.42],[-.44,.63],[0,.73],[.44,.63],[.62,.42]],.046),i?mint:pink,0,0,-.14);
-        for(const side of [-1,1]){const plume=piece(p,plate([[0,0],[.10,.52],[.37,.76],[.29,.22]],.09),i?rose:teal,side*.52,.62);plume.scale.x=side;}
-        const nose=piece(p,plate([[0,.23],[-.094,-.11],[.12,-.12]],.095),i?rose:teal,0,0,.14);
-        return p;});
-      const composite=joint(g);for(const sign of [-1,1]){
-        const cheek=piece(composite,plate([[0,.87],[.44,.85],[.75,.52],[.61,-.27],[.28,-.68],[0,-.84]],.21),sign>0?rose:teal);
-        cheek.scale.x=sign;
-        piece(cheek,wire([[.13,.22],[.34,.34],[.58,.18]],.074),sign>0?pink:mint,0,0,.16);
-        piece(cheek,wire([[0,-.28],[.20,sign>0?-.44:-.16],[.38,-.28]],.056),sign>0?mint:pink,0,0,.16);
-        const plume=piece(cheek,plate([[0,0],[.1,.55],[.39,.84],[.28,.26]],.10),sign>0?teal:rose,.49,.61);
+      const [teal,rose]=palette();
+      const plume=plate([[0,0],[.12,.52],[.38,.76],[.29,.22]],.09);
+      const masks=motif(g,2,(p,i)=>{
+        theatreMask(p,i?1:-1);
+        for(const side of [-1,1]){
+          const leaf=piece(p,plume,i?rose:teal,side*.49,.65);
+          leaf.scale.x=side;
+        }
+        return p;
+      });
+      const composite=joint(g);
+      theatreMask(composite,0);
+      for(const side of [-1,1]){
+        const leaf=piece(composite,plume,side>0?teal:rose,side*.49,.65);
+        leaf.scale.x=side;
       }
       return {masks,composite};
     },
@@ -170,3 +170,5 @@ export const illusionSpells=[
       if(t>.64&&t<.72)hit('kiss',0,0,2.4);
     }}
 ].map(s=>({...s,element:'illusion',accent:'#eda4d3'}));
+
+export const illusionSpells = authored.map(spell => sculpt(spell, reliquaries));

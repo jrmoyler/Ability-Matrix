@@ -36,6 +36,31 @@ function swiftWing(s){
   }
   g.computeVertexNormals();return g;
 }
+// Four narrow feather shafts sit on the cambered wing surface. Sharing its
+// coordinates keeps the gold inlay attached through the bank and dive.
+function swiftQuills(hand) {
+  const vertices=[];
+  const point=(span,chord)=>{
+    const u=span/2.65;
+    return [hand*span,.085+.72*Math.sin(u*Math.PI)-.27*u,chord];
+  };
+  for(let i=0;i<4;i++){
+    const wrist=.33+i*.34, tip=1.09+i*.39;
+    const rootChord=.17-i*.088,tipChord=-.45-i*.102;
+    for(let j=0;j<8;j++){
+      const a=j/8,b=(j+1)/8;
+      const rail=(t,edge)=>point(wrist+(tip-wrist)*t,
+        rootChord+(tipChord-rootChord)*t+Math.sin(t*Math.PI)*.105+edge*.043*(1-.87*t));
+      const v0=rail(a,-1),v1=rail(a,1),v2=rail(b,-1),v3=rail(b,1);
+      if(hand>0) vertices.push(...v0,...v1,...v2,...v2,...v1,...v3);
+      else vertices.push(...v0,...v2,...v1,...v2,...v3,...v1);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  g.computeVertexNormals();
+  return g;
+}
 function nautilus(){
   // Successive whorls widen toward an open flared mouth; the raised ridges
   // cross the whorl instead of floating off the surface as separate beads.
@@ -74,6 +99,7 @@ export const sculptures={
     g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.computeVertexNormals();return g;
   },
   wingLeft:()=>swiftWing(-1),wingRight:()=>swiftWing(1),
+  quillsLeft:()=>swiftQuills(-1),quillsRight:()=>swiftQuills(1),
   crucible:()=>turn([[.08,-.5],[.29,-.46],[.42,-.21],[.48,.18],[.55,.36],[.54,.48],[.44,.48],[.4,.27],[.31,-.2],[.13,-.32],[.08,-.32]],16),
   brandDie:()=>silhouette([[-.49,-.19],[-.32,-.40],[.31,-.40],[.5,-.19],[.5,.19],[.32,.40],[-.32,.40],[-.5,.19]],.54),
   flint:()=>silhouette([[-.53,-.14],[-.29,-.41],[.31,-.31],[.54,.02],[.3,.27],[-.14,.43],[-.42,.28]],.58),

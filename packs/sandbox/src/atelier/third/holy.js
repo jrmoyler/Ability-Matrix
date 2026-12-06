@@ -1,3 +1,4 @@
+import { holySurface } from '../surfaces/holy.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
 const pearl=['#ffe9a0','#fffbf0','#ffae68','#89cbd2'];
@@ -5,6 +6,14 @@ function holy(id,label,hint,cast,range,radius,duration,paint) {
   return spell({id,label,hint,element:'holy',contactScale:.61,cast,range,radius,duration},pearl,paint);
 }
 
+// FIAT rises from the manuscript one capital at a time. Coordinates are a
+// pen path in the letter plane, tilted toward the reading edge of the scroll.
+const capitals = [
+  [[[-.46,0],[-.46,1],[.49,1]],[[-.46,.54],[.30,.54]]],
+  [[[-.34,0],[.34,0]],[[0,0],[0,1]],[[-.34,1],[.34,1]]],
+  [[[-.50,0],[0,1],[.50,0]],[[-.30,.41],[.30,.41]]],
+  [[[-.53,1],[.53,1]],[[0,1],[0,0]]]
+];
 export const holies=[
   holy('pilgrimstairs','Pilgrim Stair','Five votive steps rise in procession. Each landing consecrates a separate patch of ground.','line',18,1.65,2.45,(b,t,d,hit)=>{
     for(let i=0;i<5;i++){
@@ -57,6 +66,19 @@ export const holies=[
       }
       b.put('gem',x,h*.52,z-.14,.11,.23,.11,0);
     }
+    // Two nested pointed arches and a pierced quatrefoil crown the tympanum.
+    if(h>.1){
+      for(const side of [-1,1])for(let j=0;j<5;j++){
+        const u=j/5,v=(j+1)/5,x=side*w*(1.-u),xx=side*w*(1.-v);
+        const y=h+.73*u+.18*sin(Math.PI*u),yy=h+.73*v+.18*sin(Math.PI*v);
+        b.stick(x,y,-.08,xx,yy,-.08,.075,0);
+        b.stick(x*.84,y-.17,-.08,xx*.84,yy-.17,-.08,.045,3);
+      }
+      for(let j=0;j<4;j++){
+        const a=j*TAU/4;
+        b.put('hoop',.14*cos(a),h+.17+.14*sin(a),-.12,.17,.17,.17,3);
+      }
+    }
     b.ring(0,.04,0,1+1.65*phase(t,.59,.79),0);
     const ray=pulse(t,.58,.83);
     b.put('pinholeprint',0,.066,.35,1.52*open,1,1.42*open,3);
@@ -82,11 +104,13 @@ export const holies=[
     for(let i=0;i<4;i++){
       const z=d*(i+1)/4-.5;if(z>len)continue;
       const k=.24+i*.13,glow=pulse(t,k,k+.29),h=.17+glow*1.45;
-      b.stick(-.52,.17,z-.45,0,h,z+.54,.08,2);
-      b.stick(0,h,z+.54,.52,.17,z-.45,.08,2);
-      b.stick(-.37,.18,z-.12,.37,.18,z-.12,.06,3);
-      if(i%2===0)b.stick(-.31,.2,z+.26,.51,.2,z+.26,.048,3);
-      if(i>1)b.ring(0,h+.07,z,.28,2);
+      for(const stroke of capitals[i]){
+        for(let j=1;j<stroke.length;j++){
+          const [x,v]=stroke[j-1],[X,V]=stroke[j];
+          b.stick(x*1.30,.19+v*(h-.17),z-.48+v*.98,
+            X*1.30,.19+V*(h-.17),z-.48+V*.98,.078,2);
+        }
+      }
       for(const side of [-1,1]){
         b.put('gem',side*.89,.18,z,.13,.036,.28,2);
         b.stick(side*.83,.185,z+.48,side*.96,.185,z+.68,.032,3);
@@ -148,4 +172,4 @@ export const holies=[
       }
     }
   })
-];
+ ].map(spell => holySurface({...spell,reliefScale:({pilgrimstairs:.42,livingrubric:.38,mercydoors:.56})[spell.id]}));

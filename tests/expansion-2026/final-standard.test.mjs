@@ -69,17 +69,23 @@ test('Antiphase intercepts two real crossing fronts, ignores a missed field and 
   advance(20);
   assert.equal(interceptLine(ctx, 5, 0, 5, 12, 0, 12), false);
   for (const expected of [true, true, false]) assert.equal(interceptLine(ctx, 0, 0, 0, 12, 0, 12), expected);
+  advance(1);
+  assert.ok(instance.response.material.uniforms.contact.value > .8);
+  assert.equal(instance.response.material.uniforms.spent.value, 1);
   instance.destroy();
   assert.equal(interceptLine(ctx, 0, 0, 0, 12, 0, 12), false);
 });
 test('Daybreak Exposure can sort immutable snapshots and selects only the nearest target', (t) => {
-  const { m, advance } = cast(t, 'daybreakExposure', [
+  const { m, advance, instance } = cast(t, 'daybreakExposure', [
     ['a', 8.8],
     ['b', 6.25],
   ]);
   advance(45);
   assert.equal(m.entities.get('a').health, 5);
   assert.ok(m.entities.get('b').health < 3.8);
+  assert.ok(instance.lastExposure >= 0);
+  assert.equal(instance.response.material.uniforms.target.value.z, .25, 'exposure print lands at the selected body');
+
 });
 test('Absolution converts three hostile ailments on an ally while preserving self-applied effects', (t) => {
   const { m, advance } = cast(t, 'absolution', [], (m) => {
@@ -97,12 +103,17 @@ test('Absolution converts three hostile ailments on an ally while preserving sel
   );
 });
 test('Lagrange Trap orbits a captured attack then strikes its real source location', (t) => {
-  const { ctx, m, advance } = cast(t, 'lagrangeTrap', [['source', 11]]);
+  const { ctx, m, advance, instance } = cast(t, 'lagrangeTrap', [['source', 11]]);
   advance(20);
   assert.ok(interceptLine(ctx, 0, 11, 0, 4, 0, 11));
   assert.equal(m.entities.get('source').health, 5);
-  advance(25);
+  advance(4);
+  assert.ok(instance.returnedShots.count > 0);
+  advance(12);
+  assert.ok(instance.returnedShots.instanceMatrix.array[14] > 9.5, 'return tip approaches the source before the hit');
+  advance(9);
   assert.ok(m.entities.get('source').health < 5);
+  assert.equal(instance.returnedShots.count, 0);
 });
 test('Spatial Excision cuts across its placement axis, blocks crossing and expires', (t) => {
   const { ctx, m, advance, instance } = cast(t, 'spatialExcision', [
@@ -132,6 +143,7 @@ test('Paradox Audience draws aim to a visible mask only while the real player st
   assert.notDeepEqual(first, inside);
   advance(20);
   assert.notDeepEqual(illusionTarget(ctx, inside), first);
+  assert.equal(instance.response.material.uniforms.speaker.value, Math.floor(instance.impactTime / instance.config.maskInterval) % 3);
   instance.destroy();
   assert.equal(illusionTarget(ctx, inside), inside);
 });
@@ -191,4 +203,24 @@ test('every final spellbook entry opens a distinct 96px raster glyph in the shel
     contents.add(png.toString('base64'));
   }
   assert.equal(contents.size, 9);
+});
+
+test('a reused field follows its new aim and hides the previous landing response', (t) => {
+  const { instance, advance } = cast(t, 'spatialExcision', []);
+  advance(40);
+  const field = instance.response;
+  assert.equal(field.visible, true);
+  assert.ok(field.material.uniforms.reach.value > 0.9);
+  settings.spatialExcision.zoneRadius = 2.7;
+  advance(1);
+  assert.equal(field.material.uniforms.radius.value, 2.7);
+
+  instance.destroy();
+  instance.spawn(new Vector3(3, 0, -2), new Vector3(-1, 0, 0), 4);
+  assert.equal(field.visible, false);
+  assert.deepEqual(field.position.toArray(), [-1, 0, -2]);
+  assert.equal(field.rotation.y, -Math.PI / 2);
+  advance(30);
+  assert.equal(field.visible, true);
+  assert.equal(field.material.uniforms.distanceAlong.value, 4);
 });

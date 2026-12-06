@@ -1,0 +1,6327 @@
+[
+  {
+    "uid": "matrix-atelier/kilnshutters",
+    "name": "Kiln Shutters",
+    "element": "fire",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 1
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/kilnshutters",
+      "peakFrame": 35,
+      "calls": 128,
+      "triangles": 408024,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/brandskipper",
+    "name": "Skipping Brand",
+    "element": "fire",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 21,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.7,
+        "duration": 2.15,
+        "struckBodies": 1
+      },
+      {
+        "frame": 35,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.167,
+        "duration": 2.15,
+        "struckBodies": 1
+      },
+      {
+        "frame": 51,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.7,
+        "duration": 2.15,
+        "struckBodies": 2
+      },
+      {
+        "frame": 61,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.033,
+        "duration": 2.15,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/brandskipper",
+      "peakFrame": 34,
+      "calls": 115,
+      "triangles": 390295,
+      "changedTorsoPixels": 945,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/matchbook",
+    "name": "Matchbook Requiem",
+    "element": "fire",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 1
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 2
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 2
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/matchbook",
+      "peakFrame": 38,
+      "calls": 126,
+      "triangles": 396861,
+      "changedTorsoPixels": 948,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/chimneycoil",
+    "name": "Chimney Swift",
+    "element": "fire",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 32,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/chimneycoil",
+      "peakFrame": 30,
+      "calls": 126,
+      "triangles": 391844,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/slagladle",
+    "name": "Slag Ladle",
+    "element": "fire",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.35,
+        "struckBodies": 2
+      },
+      {
+        "frame": 39,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.3,
+        "duration": 2.35,
+        "struckBodies": 2
+      },
+      {
+        "frame": 56,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2.35,
+        "struckBodies": 2
+      },
+      {
+        "frame": 66,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.35,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/slagladle",
+      "peakFrame": 37,
+      "calls": 128,
+      "triangles": 409972,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/rimedial",
+    "name": "Rime Sundial",
+    "element": "frost",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 2
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/rimedial",
+      "peakFrame": 35,
+      "calls": 121,
+      "triangles": 391152,
+      "changedTorsoPixels": 948,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/snowshoeprints",
+    "name": "Snowshoe Stride",
+    "element": "frost",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 45,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.7,
+        "struckBodies": 2
+      },
+      {
+        "frame": 64,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.133,
+        "duration": 2.7,
+        "struckBodies": 2
+      },
+      {
+        "frame": 76,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.533,
+        "duration": 2.7,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/snowshoeprints",
+      "peakFrame": 42,
+      "calls": 124,
+      "triangles": 404497,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/iceauger",
+    "name": "Glacial Auger",
+    "element": "frost",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.35,
+        "struckBodies": 2
+      },
+      {
+        "frame": 39,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.3,
+        "duration": 2.35,
+        "struckBodies": 3
+      },
+      {
+        "frame": 56,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2.35,
+        "struckBodies": 3
+      },
+      {
+        "frame": 66,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.35,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/iceauger",
+      "peakFrame": 37,
+      "calls": 126,
+      "triangles": 397470,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/coldpleat",
+    "name": "Concertina Glacier",
+    "element": "frost",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 36,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.2,
+        "duration": 2.2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 52,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 2.2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 62,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.2,
+        "struckBodies": 1
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/coldpleat",
+      "peakFrame": 34,
+      "calls": 121,
+      "triangles": 391678,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/brinicles",
+    "name": "Brinicle Buoy",
+    "element": "frost",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 3
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/brinicles",
+      "peakFrame": 40,
+      "calls": 125,
+      "triangles": 447821,
+      "changedTorsoPixels": 950,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/jacobslift",
+    "name": "Jacob’s Lift",
+    "element": "storm",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 21,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.7,
+        "duration": 2.15,
+        "struckBodies": 2
+      },
+      {
+        "frame": 35,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.167,
+        "duration": 2.15,
+        "struckBodies": 2
+      },
+      {
+        "frame": 51,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.7,
+        "duration": 2.15,
+        "struckBodies": 2
+      },
+      {
+        "frame": 61,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.033,
+        "duration": 2.15,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/jacobslift",
+      "peakFrame": 34,
+      "calls": 127,
+      "triangles": 434442,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/fulgurkite",
+    "name": "Fulgur Kite",
+    "element": "storm",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 2
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/fulgurkite",
+      "peakFrame": 40,
+      "calls": 125,
+      "triangles": 396632,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/rotarygap",
+    "name": "Rotary Spark Gap",
+    "element": "storm",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 2.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 63,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.65,
+        "struckBodies": 1
+      },
+      {
+        "frame": 75,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.5,
+        "duration": 2.65,
+        "struckBodies": 1
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/rotarygap",
+      "peakFrame": 41,
+      "calls": 126,
+      "triangles": 427924,
+      "changedTorsoPixels": 949,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/stormstitch",
+    "name": "Stormstitch",
+    "element": "storm",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 41,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.367,
+        "duration": 2.5,
+        "struckBodies": 1
+      },
+      {
+        "frame": 59,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.967,
+        "duration": 2.5,
+        "struckBodies": 2
+      },
+      {
+        "frame": 70,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.333,
+        "duration": 2.5,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/stormstitch",
+      "peakFrame": 39,
+      "calls": 126,
+      "triangles": 408276,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/thunderstylus",
+    "name": "Thunder Stylus",
+    "element": "storm",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 1
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 2
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/thunderstylus",
+      "peakFrame": 38,
+      "calls": 132,
+      "triangles": 405036,
+      "changedTorsoPixels": 963,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/scooptide",
+    "name": "Tide Dippers",
+    "element": "water",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.75,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.75,
+        "struckBodies": 1
+      },
+      {
+        "frame": 45,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.75,
+        "struckBodies": 1
+      },
+      {
+        "frame": 65,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.75,
+        "struckBodies": 2
+      },
+      {
+        "frame": 78,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.6,
+        "duration": 2.75,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/scooptide",
+      "peakFrame": 43,
+      "calls": 129,
+      "triangles": 424010,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/nautiluswake",
+    "name": "Nautilus Wake",
+    "element": "water",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 41,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.367,
+        "duration": 2.5,
+        "struckBodies": 1
+      },
+      {
+        "frame": 59,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.967,
+        "duration": 2.5,
+        "struckBodies": 3
+      },
+      {
+        "frame": 70,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.333,
+        "duration": 2.5,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/nautiluswake",
+      "peakFrame": 39,
+      "calls": 126,
+      "triangles": 412624,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/upwellingsteps",
+    "name": "Upwelling Steps",
+    "element": "water",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 2.65,
+        "struckBodies": 3
+      },
+      {
+        "frame": 63,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.65,
+        "struckBodies": 3
+      },
+      {
+        "frame": 75,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.5,
+        "duration": 2.65,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/upwellingsteps",
+      "peakFrame": 41,
+      "calls": 122,
+      "triangles": 437296,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/raincomb",
+    "name": "Rain Comb",
+    "element": "water",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.1,
+        "struckBodies": 0
+      },
+      {
+        "frame": 21,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.7,
+        "duration": 2.1,
+        "struckBodies": 2
+      },
+      {
+        "frame": 35,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.167,
+        "duration": 2.1,
+        "struckBodies": 3
+      },
+      {
+        "frame": 50,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.667,
+        "duration": 2.1,
+        "struckBodies": 3
+      },
+      {
+        "frame": 59,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.967,
+        "duration": 2.1,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/raincomb",
+      "peakFrame": 33,
+      "calls": 125,
+      "triangles": 410046,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/beadchain",
+    "name": "Capillary Chain",
+    "element": "water",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 45,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.7,
+        "struckBodies": 1
+      },
+      {
+        "frame": 64,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.133,
+        "duration": 2.7,
+        "struckBodies": 2
+      },
+      {
+        "frame": 76,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.533,
+        "duration": 2.7,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/beadchain",
+      "peakFrame": 42,
+      "calls": 126,
+      "triangles": 444638,
+      "changedTorsoPixels": 965,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/trilithon",
+    "name": "Walking Trilithon",
+    "element": "earth",
+    "frames": [
+      {
+        "frame": 9,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.3,
+        "duration": 3.1,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 3.1,
+        "struckBodies": 0
+      },
+      {
+        "frame": 51,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.7,
+        "duration": 3.1,
+        "struckBodies": 1
+      },
+      {
+        "frame": 73,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.433,
+        "duration": 3.1,
+        "struckBodies": 2
+      },
+      {
+        "frame": 87,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.9,
+        "duration": 3.1,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/trilithon",
+      "peakFrame": 48,
+      "calls": 124,
+      "triangles": 394926,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/taluszipper",
+    "name": "Talus Zipper",
+    "element": "earth",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 2
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/taluszipper",
+      "peakFrame": 40,
+      "calls": 124,
+      "triangles": 400712,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/cairnfall",
+    "name": "Cantilever Cairn",
+    "element": "earth",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 41,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.367,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 59,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.967,
+        "duration": 2.5,
+        "struckBodies": 2
+      },
+      {
+        "frame": 70,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.333,
+        "duration": 2.5,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/cairnfall",
+      "peakFrame": 39,
+      "calls": 111,
+      "triangles": 393250,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/mortarwheel",
+    "name": "Quern and Runner",
+    "element": "earth",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 2
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 3
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/mortarwheel",
+      "peakFrame": 40,
+      "calls": 131,
+      "triangles": 400840,
+      "changedTorsoPixels": 965,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/screeabacus",
+    "name": "Scree Abacus",
+    "element": "earth",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.6,
+        "struckBodies": 2
+      },
+      {
+        "frame": 43,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.433,
+        "duration": 2.6,
+        "struckBodies": 3
+      },
+      {
+        "frame": 62,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.6,
+        "struckBodies": 3
+      },
+      {
+        "frame": 73,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.433,
+        "duration": 2.6,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/screeabacus",
+      "peakFrame": 41,
+      "calls": 130,
+      "triangles": 414890,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/cleavage-keel",
+    "name": "Cleavage Keel",
+    "element": "crystal",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 21,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.7,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 35,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.167,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 51,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.7,
+        "duration": 2.15,
+        "struckBodies": 2
+      },
+      {
+        "frame": 61,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.033,
+        "duration": 2.15,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/cleavage-keel",
+      "peakFrame": 34,
+      "calls": 150,
+      "triangles": 394282,
+      "changedTorsoPixels": 965,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/amethyst-carillon",
+    "name": "Amethyst Carillon",
+    "element": "crystal",
+    "frames": [
+      {
+        "frame": 9,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.3,
+        "duration": 2.9,
+        "struckBodies": 0
+      },
+      {
+        "frame": 29,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.967,
+        "duration": 2.9,
+        "struckBodies": 2
+      },
+      {
+        "frame": 48,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.6,
+        "duration": 2.9,
+        "struckBodies": 3
+      },
+      {
+        "frame": 69,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.9,
+        "struckBodies": 3
+      },
+      {
+        "frame": 82,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.733,
+        "duration": 2.9,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/amethyst-carillon",
+      "peakFrame": 45,
+      "calls": 264,
+      "triangles": 412290,
+      "changedTorsoPixels": 964,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/tourmaline-suture",
+    "name": "Tourmaline Suture",
+    "element": "crystal",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 1
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/tourmaline-suture",
+      "peakFrame": 38,
+      "calls": 236,
+      "triangles": 419328,
+      "changedTorsoPixels": 967,
+      "upperQuartile": 161
+    }
+  },
+  {
+    "uid": "matrix-atelier/beryl-escapement",
+    "name": "Beryl Escapement",
+    "element": "crystal",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 38,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.267,
+        "duration": 2.3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 2.3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 65,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.3,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/beryl-escapement",
+      "peakFrame": 36,
+      "calls": 178,
+      "triangles": 406458,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 161
+    }
+  },
+  {
+    "uid": "matrix-atelier/opal-stairwell",
+    "name": "Opal Stairwell",
+    "element": "crystal",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.75,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.75,
+        "struckBodies": 2
+      },
+      {
+        "frame": 45,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.75,
+        "struckBodies": 3
+      },
+      {
+        "frame": 65,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.75,
+        "struckBodies": 3
+      },
+      {
+        "frame": 78,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.6,
+        "duration": 2.75,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/opal-stairwell",
+      "peakFrame": 43,
+      "calls": 208,
+      "triangles": 407634,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/swallowtail-tack",
+    "name": "Swallowtail Tack",
+    "element": "wind",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 2
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 3
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/swallowtail-tack",
+      "peakFrame": 35,
+      "calls": 142,
+      "triangles": 395056,
+      "changedTorsoPixels": 995,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/sirocco-bellows",
+    "name": "Sirocco Bellows",
+    "element": "wind",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.7,
+        "struckBodies": 1
+      },
+      {
+        "frame": 45,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.7,
+        "struckBodies": 3
+      },
+      {
+        "frame": 64,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.133,
+        "duration": 2.7,
+        "struckBodies": 3
+      },
+      {
+        "frame": 76,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.533,
+        "duration": 2.7,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/sirocco-bellows",
+      "peakFrame": 42,
+      "calls": 446,
+      "triangles": 798448,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/eyewall-iris",
+    "name": "Eyewall Iris",
+    "element": "wind",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 3
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 3
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/eyewall-iris",
+      "peakFrame": 35,
+      "calls": 188,
+      "triangles": 400996,
+      "changedTorsoPixels": 993,
+      "upperQuartile": 161
+    }
+  },
+  {
+    "uid": "matrix-atelier/leeward-ladder",
+    "name": "Leeward Ladder",
+    "element": "wind",
+    "frames": [
+      {
+        "frame": 9,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.3,
+        "duration": 2.85,
+        "struckBodies": 1
+      },
+      {
+        "frame": 28,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.933,
+        "duration": 2.85,
+        "struckBodies": 2
+      },
+      {
+        "frame": 47,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.567,
+        "duration": 2.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 68,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.267,
+        "duration": 2.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 80,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.667,
+        "duration": 2.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/leeward-ladder",
+      "peakFrame": 44,
+      "calls": 213,
+      "triangles": 402610,
+      "changedTorsoPixels": 994,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/dustwing-migration",
+    "name": "Dustwing Migration",
+    "element": "wind",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.65,
+        "struckBodies": 3
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 2.65,
+        "struckBodies": 3
+      },
+      {
+        "frame": 63,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.65,
+        "struckBodies": 3
+      },
+      {
+        "frame": 75,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.5,
+        "duration": 2.65,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/dustwing-migration",
+      "peakFrame": 41,
+      "calls": 292,
+      "triangles": 404816,
+      "changedTorsoPixels": 1001,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/hammered-interval",
+    "name": "Hammered Interval",
+    "element": "sound",
+    "frames": [
+      {
+        "frame": 9,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.3,
+        "duration": 2.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 28,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.933,
+        "duration": 2.85,
+        "struckBodies": 1
+      },
+      {
+        "frame": 47,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.567,
+        "duration": 2.85,
+        "struckBodies": 2
+      },
+      {
+        "frame": 68,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.267,
+        "duration": 2.85,
+        "struckBodies": 2
+      },
+      {
+        "frame": 80,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.667,
+        "duration": 2.85,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/hammered-interval",
+      "peakFrame": 44,
+      "calls": 177,
+      "triangles": 437836,
+      "changedTorsoPixels": 1002,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/bent-note",
+    "name": "Bent Note",
+    "element": "sound",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 21,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.7,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 35,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.167,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 51,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.7,
+        "duration": 2.15,
+        "struckBodies": 3
+      },
+      {
+        "frame": 61,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.033,
+        "duration": 2.15,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/bent-note",
+      "peakFrame": 34,
+      "calls": 146,
+      "triangles": 408798,
+      "changedTorsoPixels": 993,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/pedal-reeds",
+    "name": "Pedal Reeds",
+    "element": "sound",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 2
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 2
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 3
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/pedal-reeds",
+      "peakFrame": 40,
+      "calls": 316,
+      "triangles": 495086,
+      "changedTorsoPixels": 995,
+      "upperQuartile": 161
+    }
+  },
+  {
+    "uid": "matrix-atelier/skin-and-rim",
+    "name": "Skin and Rim",
+    "element": "sound",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.4,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.4,
+        "struckBodies": 2
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.4,
+        "struckBodies": 3
+      },
+      {
+        "frame": 57,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.9,
+        "duration": 2.4,
+        "struckBodies": 3
+      },
+      {
+        "frame": 68,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.267,
+        "duration": 2.4,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/skin-and-rim",
+      "peakFrame": 37,
+      "calls": 186,
+      "triangles": 434562,
+      "changedTorsoPixels": 999,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/rest-scissors",
+    "name": "Rest Scissors",
+    "element": "sound",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 36,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.2,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 52,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 62,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.2,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/rest-scissors",
+      "peakFrame": 34,
+      "calls": 157,
+      "triangles": 416328,
+      "changedTorsoPixels": 1000,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/samara-return",
+    "name": "Samara Return",
+    "element": "nature",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 1
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/samara-return",
+      "peakFrame": 38,
+      "calls": 162,
+      "triangles": 401560,
+      "changedTorsoPixels": 997,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/sundew-palms",
+    "name": "Sundew Palms",
+    "element": "nature",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 2
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 3
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/sundew-palms",
+      "peakFrame": 40,
+      "calls": 273,
+      "triangles": 432126,
+      "changedTorsoPixels": 995,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/lantern-husks",
+    "name": "Lantern Husks",
+    "element": "nature",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.8,
+        "struckBodies": 0
+      },
+      {
+        "frame": 28,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.933,
+        "duration": 2.8,
+        "struckBodies": 1
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 2.8,
+        "struckBodies": 2
+      },
+      {
+        "frame": 66,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.8,
+        "struckBodies": 3
+      },
+      {
+        "frame": 79,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.633,
+        "duration": 2.8,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/lantern-husks",
+      "peakFrame": 44,
+      "calls": 197,
+      "triangles": 408502,
+      "changedTorsoPixels": 996,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/bramble-shuttle",
+    "name": "Bramble Shuttle",
+    "element": "nature",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.6,
+        "struckBodies": 1
+      },
+      {
+        "frame": 43,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.433,
+        "duration": 2.6,
+        "struckBodies": 2
+      },
+      {
+        "frame": 62,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.6,
+        "struckBodies": 3
+      },
+      {
+        "frame": 73,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.433,
+        "duration": 2.6,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/bramble-shuttle",
+      "peakFrame": 41,
+      "calls": 194,
+      "triangles": 408092,
+      "changedTorsoPixels": 1001,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/oakfall-cache",
+    "name": "Oakfall Cache",
+    "element": "nature",
+    "frames": [
+      {
+        "frame": 9,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.3,
+        "duration": 3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 30,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1,
+        "duration": 3,
+        "struckBodies": 2
+      },
+      {
+        "frame": 50,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.667,
+        "duration": 3,
+        "struckBodies": 2
+      },
+      {
+        "frame": 71,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.367,
+        "duration": 3,
+        "struckBodies": 2
+      },
+      {
+        "frame": 85,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.833,
+        "duration": 3,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/oakfall-cache",
+      "peakFrame": 47,
+      "calls": 190,
+      "triangles": 413428,
+      "changedTorsoPixels": 998,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/gall-retort",
+    "name": "Gall Retort",
+    "element": "poison",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.8,
+        "struckBodies": 0
+      },
+      {
+        "frame": 28,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.933,
+        "duration": 2.8,
+        "struckBodies": 0
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 2.8,
+        "struckBodies": 1
+      },
+      {
+        "frame": 66,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.8,
+        "struckBodies": 3
+      },
+      {
+        "frame": 79,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.633,
+        "duration": 2.8,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/gall-retort",
+      "peakFrame": 44,
+      "calls": 165,
+      "triangles": 408914,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/adder-fan",
+    "name": "Adder Fan",
+    "element": "poison",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 36,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.2,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 52,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 62,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.2,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/adder-fan",
+      "peakFrame": 34,
+      "calls": 241,
+      "triangles": 420500,
+      "changedTorsoPixels": 1003,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/vesper-pomander",
+    "name": "Vesper Pomander",
+    "element": "poison",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.8,
+        "struckBodies": 0
+      },
+      {
+        "frame": 28,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.933,
+        "duration": 2.8,
+        "struckBodies": 1
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 2.8,
+        "struckBodies": 2
+      },
+      {
+        "frame": 66,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.8,
+        "struckBodies": 2
+      },
+      {
+        "frame": 79,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.633,
+        "duration": 2.8,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/vesper-pomander",
+      "peakFrame": 44,
+      "calls": 170,
+      "triangles": 409810,
+      "changedTorsoPixels": 996,
+      "upperQuartile": 160
+    }
+  },
+  {
+    "uid": "matrix-atelier/slug-script",
+    "name": "Slug Script",
+    "element": "poison",
+    "frames": [
+      {
+        "frame": 9,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.3,
+        "duration": 3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 30,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1,
+        "duration": 3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 50,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.667,
+        "duration": 3,
+        "struckBodies": 1
+      },
+      {
+        "frame": 71,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.367,
+        "duration": 3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 85,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.833,
+        "duration": 3,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/slug-script",
+      "peakFrame": 47,
+      "calls": 201,
+      "triangles": 411440,
+      "changedTorsoPixels": 1019,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/bitter-capsule",
+    "name": "Bitter Capsule",
+    "element": "poison",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 2
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 2
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/bitter-capsule",
+      "peakFrame": 38,
+      "calls": 136,
+      "triangles": 401656,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/lanterncrossing",
+    "name": "Lantern Crossing",
+    "element": "light",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 45,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.7,
+        "struckBodies": 2
+      },
+      {
+        "frame": 64,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.133,
+        "duration": 2.7,
+        "struckBodies": 2
+      },
+      {
+        "frame": 76,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.533,
+        "duration": 2.7,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/lanterncrossing",
+      "peakFrame": 42,
+      "calls": 120,
+      "triangles": 403098,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/luxweaver",
+    "name": "Luxweaver",
+    "element": "light",
+    "frames": [
+      {
+        "frame": 5,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.167,
+        "duration": 1.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 16,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.533,
+        "duration": 1.65,
+        "struckBodies": 1
+      },
+      {
+        "frame": 27,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 1.65,
+        "struckBodies": 2
+      },
+      {
+        "frame": 39,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.3,
+        "duration": 1.65,
+        "struckBodies": 3
+      },
+      {
+        "frame": 47,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.567,
+        "duration": 1.65,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/luxweaver",
+      "peakFrame": 26,
+      "calls": 124,
+      "triangles": 401196,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/needlecamera",
+    "name": "Camera Obscura",
+    "element": "light",
+    "frames": [
+      {
+        "frame": 5,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.167,
+        "duration": 1.8,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.8,
+        "struckBodies": 1
+      },
+      {
+        "frame": 30,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1,
+        "duration": 1.8,
+        "struckBodies": 2
+      },
+      {
+        "frame": 43,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.433,
+        "duration": 1.8,
+        "struckBodies": 2
+      },
+      {
+        "frame": 51,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.7,
+        "duration": 1.8,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/needlecamera",
+      "peakFrame": 28,
+      "calls": 122,
+      "triangles": 403314,
+      "changedTorsoPixels": 1012,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/heliograph",
+    "name": "Heliograph Relay",
+    "element": "light",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 33,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.1,
+        "duration": 2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 47,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.567,
+        "duration": 2,
+        "struckBodies": 3
+      },
+      {
+        "frame": 56,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/heliograph",
+      "peakFrame": 31,
+      "calls": 126,
+      "triangles": 400576,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/chromafold",
+    "name": "Chromafold",
+    "element": "light",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 2
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/chromafold",
+      "peakFrame": 29,
+      "calls": 121,
+      "triangles": 398960,
+      "changedTorsoPixels": 1012,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/pilgrimstairs",
+    "name": "Pilgrim Stair",
+    "element": "holy",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 1
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 2
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/pilgrimstairs",
+      "peakFrame": 38,
+      "calls": 125,
+      "triangles": 410920,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/mercydoors",
+    "name": "Doors of Mercy",
+    "element": "holy",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 45,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 64,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.133,
+        "duration": 2.7,
+        "struckBodies": 3
+      },
+      {
+        "frame": 76,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.533,
+        "duration": 2.7,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/mercydoors",
+      "peakFrame": 42,
+      "calls": 119,
+      "triangles": 404026,
+      "changedTorsoPixels": 1016,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/livingrubric",
+    "name": "Living Rubric",
+    "element": "holy",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.5,
+        "struckBodies": 1
+      },
+      {
+        "frame": 41,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.367,
+        "duration": 2.5,
+        "struckBodies": 2
+      },
+      {
+        "frame": 59,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.967,
+        "duration": 2.5,
+        "struckBodies": 3
+      },
+      {
+        "frame": 70,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.333,
+        "duration": 2.5,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/livingrubric",
+      "peakFrame": 39,
+      "calls": 120,
+      "triangles": 401522,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/vesperscales",
+    "name": "Vesper Scales",
+    "element": "holy",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.6,
+        "struckBodies": 1
+      },
+      {
+        "frame": 43,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.433,
+        "duration": 2.6,
+        "struckBodies": 1
+      },
+      {
+        "frame": 62,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.6,
+        "struckBodies": 2
+      },
+      {
+        "frame": 73,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.433,
+        "duration": 2.6,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/vesperscales",
+      "peakFrame": 41,
+      "calls": 121,
+      "triangles": 407178,
+      "changedTorsoPixels": 1014,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/brimminggrail",
+    "name": "Brimming Grail",
+    "element": "holy",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 43,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.433,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 62,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.6,
+        "struckBodies": 3
+      },
+      {
+        "frame": 73,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.433,
+        "duration": 2.6,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/brimminggrail",
+      "peakFrame": 41,
+      "calls": 117,
+      "triangles": 402864,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/spectralbinary",
+    "name": "Spectral Binary",
+    "element": "cosmic",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 38,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.267,
+        "duration": 2.3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 2.3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 65,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.3,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/spectralbinary",
+      "peakFrame": 36,
+      "calls": 127,
+      "triangles": 414526,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/ladleofstars",
+    "name": "Ladle of Stars",
+    "element": "cosmic",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/ladleofstars",
+      "peakFrame": 38,
+      "calls": 127,
+      "triangles": 406704,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/galaxywheel",
+    "name": "Cartwheel Galaxy",
+    "element": "cosmic",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 2
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 3
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/galaxywheel",
+      "peakFrame": 35,
+      "calls": 127,
+      "triangles": 417190,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/heliopausesail",
+    "name": "Heliopause Sail",
+    "element": "cosmic",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 38,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.267,
+        "duration": 2.3,
+        "struckBodies": 2
+      },
+      {
+        "frame": 55,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 2.3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 65,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.3,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/heliopausesail",
+      "peakFrame": 36,
+      "calls": 126,
+      "triangles": 399150,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/violettransit",
+    "name": "Violet Transit",
+    "element": "cosmic",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 39,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.3,
+        "duration": 2.35,
+        "struckBodies": 1
+      },
+      {
+        "frame": 56,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2.35,
+        "struckBodies": 1
+      },
+      {
+        "frame": 66,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.35,
+        "struckBodies": 1
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/violettransit",
+      "peakFrame": 37,
+      "calls": 124,
+      "triangles": 413607,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/rochelimit",
+    "name": "Roche Limit",
+    "element": "gravity",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.65,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.65,
+        "struckBodies": 1
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 2.65,
+        "struckBodies": 1
+      },
+      {
+        "frame": 63,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.65,
+        "struckBodies": 2
+      },
+      {
+        "frame": 75,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.5,
+        "duration": 2.65,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/rochelimit",
+      "peakFrame": 41,
+      "calls": 130,
+      "triangles": 413536,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/tidalterrace",
+    "name": "Tidal Terrace",
+    "element": "gravity",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.75,
+        "struckBodies": 0
+      },
+      {
+        "frame": 27,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.9,
+        "duration": 2.75,
+        "struckBodies": 0
+      },
+      {
+        "frame": 45,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 2.75,
+        "struckBodies": 0
+      },
+      {
+        "frame": 65,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.75,
+        "struckBodies": 3
+      },
+      {
+        "frame": 78,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.6,
+        "duration": 2.75,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/tidalterrace",
+      "peakFrame": 43,
+      "calls": 119,
+      "triangles": 408160,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/inversionrain",
+    "name": "Inversion Rain",
+    "element": "gravity",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 43,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.433,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 62,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.6,
+        "struckBodies": 2
+      },
+      {
+        "frame": 73,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.433,
+        "duration": 2.6,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/inversionrain",
+      "peakFrame": 41,
+      "calls": 121,
+      "triangles": 411682,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/masscalipers",
+    "name": "Mass Calipers",
+    "element": "gravity",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 21,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.7,
+        "duration": 2.15,
+        "struckBodies": 0
+      },
+      {
+        "frame": 35,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.167,
+        "duration": 2.15,
+        "struckBodies": 2
+      },
+      {
+        "frame": 51,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.7,
+        "duration": 2.15,
+        "struckBodies": 2
+      },
+      {
+        "frame": 61,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.033,
+        "duration": 2.15,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/masscalipers",
+      "peakFrame": 34,
+      "calls": 129,
+      "triangles": 410208,
+      "changedTorsoPixels": 1019,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/monolithcascade",
+    "name": "Monolith Cascade",
+    "element": "gravity",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/monolithcascade",
+      "peakFrame": 40,
+      "calls": 124,
+      "triangles": 404946,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/gloammoth",
+    "name": "Gloam Moth",
+    "element": "shadow",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2.05,
+        "struckBodies": 1
+      },
+      {
+        "frame": 34,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.133,
+        "duration": 2.05,
+        "struckBodies": 2
+      },
+      {
+        "frame": 49,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.633,
+        "duration": 2.05,
+        "struckBodies": 3
+      },
+      {
+        "frame": 58,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.05,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/gloammoth",
+      "peakFrame": 32,
+      "calls": 130,
+      "triangles": 408000,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/longhound",
+    "name": "Long Hound",
+    "element": "shadow",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.3,
+        "struckBodies": 1
+      },
+      {
+        "frame": 38,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.267,
+        "duration": 2.3,
+        "struckBodies": 1
+      },
+      {
+        "frame": 55,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 2.3,
+        "struckBodies": 3
+      },
+      {
+        "frame": 65,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.3,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/longhound",
+      "peakFrame": 36,
+      "calls": 131,
+      "triangles": 403464,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/nightgnomon",
+    "name": "Night Gnomon",
+    "element": "shadow",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.45,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.45,
+        "struckBodies": 1
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.45,
+        "struckBodies": 2
+      },
+      {
+        "frame": 58,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.45,
+        "struckBodies": 3
+      },
+      {
+        "frame": 69,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.3,
+        "duration": 2.45,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/nightgnomon",
+      "peakFrame": 38,
+      "calls": 128,
+      "triangles": 402324,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/cellardoor",
+    "name": "Cellar Door",
+    "element": "shadow",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.4,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.4,
+        "struckBodies": 0
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.4,
+        "struckBodies": 2
+      },
+      {
+        "frame": 57,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.9,
+        "duration": 2.4,
+        "struckBodies": 3
+      },
+      {
+        "frame": 68,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.267,
+        "duration": 2.4,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/cellardoor",
+      "peakFrame": 37,
+      "calls": 127,
+      "triangles": 405614,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/thornstitch",
+    "name": "Thornstitch",
+    "element": "shadow",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 2
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 3
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/thornstitch",
+      "peakFrame": 35,
+      "calls": 127,
+      "triangles": 404472,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/oubliette-reel",
+    "name": "Oubliette Reel",
+    "element": "void",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.35,
+        "struckBodies": 3
+      },
+      {
+        "frame": 39,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.3,
+        "duration": 2.35,
+        "struckBodies": 3
+      },
+      {
+        "frame": 56,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2.35,
+        "struckBodies": 3
+      },
+      {
+        "frame": 66,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.35,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/oubliette-reel",
+      "peakFrame": 37,
+      "calls": 157,
+      "triangles": 420140,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/missing-carriage",
+    "name": "Missing Carriage",
+    "element": "void",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 1
+      },
+      {
+        "frame": 32,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 2
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/missing-carriage",
+      "peakFrame": 30,
+      "calls": 700,
+      "triangles": 888676,
+      "changedTorsoPixels": 964,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/negative-keel",
+    "name": "Negative Keel",
+    "element": "void",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 36,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.2,
+        "duration": 2.2,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 2.2,
+        "struckBodies": 3
+      },
+      {
+        "frame": 62,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.2,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/negative-keel",
+      "peakFrame": 34,
+      "calls": 185,
+      "triangles": 419270,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/hollow-spindle",
+    "name": "Hollow Spindle",
+    "element": "void",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 1
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 1
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/hollow-spindle",
+      "peakFrame": 35,
+      "calls": 170,
+      "triangles": 420406,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/blank-monument",
+    "name": "Blank Monument",
+    "element": "void",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 34,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.133,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 49,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.633,
+        "duration": 2.05,
+        "struckBodies": 3
+      },
+      {
+        "frame": 58,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.05,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/blank-monument",
+      "peakFrame": 32,
+      "calls": 219,
+      "triangles": 411864,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/red-seamstress",
+    "name": "Red Seamstress",
+    "element": "blood",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2.05,
+        "struckBodies": 1
+      },
+      {
+        "frame": 34,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.133,
+        "duration": 2.05,
+        "struckBodies": 2
+      },
+      {
+        "frame": 49,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.633,
+        "duration": 2.05,
+        "struckBodies": 3
+      },
+      {
+        "frame": 58,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.05,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/red-seamstress",
+      "peakFrame": 32,
+      "calls": 203,
+      "triangles": 421116,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/marrow-lamprey",
+    "name": "Marrow Lamprey",
+    "element": "blood",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 1
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 2
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/marrow-lamprey",
+      "peakFrame": 29,
+      "calls": 205,
+      "triangles": 414992,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/ventricle-bellows",
+    "name": "Ventricle Bellows",
+    "element": "blood",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.4,
+        "struckBodies": 0
+      },
+      {
+        "frame": 24,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.8,
+        "duration": 2.4,
+        "struckBodies": 2
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 2.4,
+        "struckBodies": 3
+      },
+      {
+        "frame": 57,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.9,
+        "duration": 2.4,
+        "struckBodies": 3
+      },
+      {
+        "frame": 68,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.267,
+        "duration": 2.4,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/ventricle-bellows",
+      "peakFrame": 37,
+      "calls": 171,
+      "triangles": 416492,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/carmine-pennon",
+    "name": "Carmine Pennon",
+    "element": "blood",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 1
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 2
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/carmine-pennon",
+      "peakFrame": 29,
+      "calls": 177,
+      "triangles": 411974,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/ruby-diving-bell",
+    "name": "Ruby Diving Bell",
+    "element": "blood",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 32,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 3
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/ruby-diving-bell",
+      "peakFrame": 30,
+      "calls": 191,
+      "triangles": 423464,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/royal-imprimatur",
+    "name": "Royal Imprimatur",
+    "element": "arcane",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/royal-imprimatur",
+      "peakFrame": 29,
+      "calls": 179,
+      "triangles": 413098,
+      "changedTorsoPixels": 1015,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/meridian-divider",
+    "name": "Meridian Divider",
+    "element": "arcane",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 38,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.267,
+        "duration": 2.3,
+        "struckBodies": 1
+      },
+      {
+        "frame": 55,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 2.3,
+        "struckBodies": 1
+      },
+      {
+        "frame": 65,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.3,
+        "struckBodies": 1
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/meridian-divider",
+      "peakFrame": 36,
+      "calls": 170,
+      "triangles": 415974,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/casting-bones",
+    "name": "Casting Bones",
+    "element": "arcane",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 26,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.867,
+        "duration": 2.6,
+        "struckBodies": 0
+      },
+      {
+        "frame": 43,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.433,
+        "duration": 2.6,
+        "struckBodies": 1
+      },
+      {
+        "frame": 62,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.6,
+        "struckBodies": 3
+      },
+      {
+        "frame": 73,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.433,
+        "duration": 2.6,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/casting-bones",
+      "peakFrame": 41,
+      "calls": 238,
+      "triangles": 418406,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/quill-of-erasure",
+    "name": "Quill of Erasure",
+    "element": "arcane",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 1
+      },
+      {
+        "frame": 32,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 2
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/quill-of-erasure",
+      "peakFrame": 30,
+      "calls": 209,
+      "triangles": 415696,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/folio-falcon",
+    "name": "Folio Falcon",
+    "element": "arcane",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/folio-falcon",
+      "peakFrame": 29,
+      "calls": 159,
+      "triangles": 407884,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/venetian-wink",
+    "name": "Venetian Wink",
+    "element": "illusion",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/venetian-wink",
+      "peakFrame": 29,
+      "calls": 193,
+      "triangles": 414206,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/painted-ladies",
+    "name": "Painted Ladies",
+    "element": "illusion",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 36,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.2,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 52,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 2.2,
+        "struckBodies": 3
+      },
+      {
+        "frame": 62,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.2,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/painted-ladies",
+      "peakFrame": 34,
+      "calls": 260,
+      "triangles": 429992,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/three-card-omen",
+    "name": "Three-Card Omen",
+    "element": "illusion",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 39,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.3,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 56,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2.35,
+        "struckBodies": 2
+      },
+      {
+        "frame": 66,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.35,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/three-card-omen",
+      "peakFrame": 37,
+      "calls": 139,
+      "triangles": 404056,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/impossible-stair",
+    "name": "Impossible Stair",
+    "element": "illusion",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 2
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 3
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/impossible-stair",
+      "peakFrame": 40,
+      "calls": 241,
+      "triangles": 414828,
+      "changedTorsoPixels": 1019,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/borrowed-faces",
+    "name": "Borrowed Faces",
+    "element": "illusion",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 34,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 1.133,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 49,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.633,
+        "duration": 2.05,
+        "struckBodies": 3
+      },
+      {
+        "frame": 58,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.05,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/borrowed-faces",
+      "peakFrame": 32,
+      "calls": 136,
+      "triangles": 411664,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/almanac-fall",
+    "name": "Almanac Fall",
+    "element": "time",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.35,
+        "struckBodies": 0
+      },
+      {
+        "frame": 39,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.3,
+        "duration": 2.35,
+        "struckBodies": 2
+      },
+      {
+        "frame": 56,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2.35,
+        "struckBodies": 3
+      },
+      {
+        "frame": 66,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.2,
+        "duration": 2.35,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/almanac-fall",
+      "peakFrame": 37,
+      "calls": 433,
+      "triangles": 453966,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 156
+    }
+  },
+  {
+    "uid": "matrix-atelier/meridian-trial",
+    "name": "Meridian Trial",
+    "element": "time",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 2
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 3
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 3
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/meridian-trial",
+      "peakFrame": 35,
+      "calls": 255,
+      "triangles": 424020,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/exposure-strip",
+    "name": "Long Exposure",
+    "element": "time",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/exposure-strip",
+      "peakFrame": 29,
+      "calls": 361,
+      "triangles": 427612,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/escapement-bite",
+    "name": "Escapement Bite",
+    "element": "time",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 33,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.1,
+        "duration": 2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 47,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.567,
+        "duration": 2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 56,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/escapement-bite",
+      "peakFrame": 31,
+      "calls": 231,
+      "triangles": 419740,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/leap-second",
+    "name": "Leap Second",
+    "element": "time",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 1
+      },
+      {
+        "frame": 32,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 1
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/leap-second",
+      "peakFrame": 30,
+      "calls": 347,
+      "triangles": 427060,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 159
+    }
+  },
+  {
+    "uid": "matrix-atelier/vaulting-spar",
+    "name": "Vaulting Spar",
+    "element": "motion",
+    "frames": [
+      {
+        "frame": 5,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.167,
+        "duration": 1.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 17,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.567,
+        "duration": 1.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 28,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.933,
+        "duration": 1.7,
+        "struckBodies": 0
+      },
+      {
+        "frame": 40,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.333,
+        "duration": 1.7,
+        "struckBodies": 3
+      },
+      {
+        "frame": 48,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.6,
+        "duration": 1.7,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/vaulting-spar",
+      "peakFrame": 27,
+      "calls": 179,
+      "triangles": 409684,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/banked-slalom",
+    "name": "Banked Slalom",
+    "element": "motion",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 32,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 2
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 3
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/banked-slalom",
+      "peakFrame": 30,
+      "calls": 263,
+      "triangles": 415716,
+      "changedTorsoPixels": 1026,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/lemniscate-silk",
+    "name": "Figure Eight Silk",
+    "element": "motion",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 36,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.2,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 52,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 62,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.2,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/lemniscate-silk",
+      "peakFrame": 34,
+      "calls": 209,
+      "triangles": 409384,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/relay-handoff",
+    "name": "Relay Handoff",
+    "element": "motion",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 18,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.6,
+        "duration": 1.85,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.85,
+        "struckBodies": 1
+      },
+      {
+        "frame": 44,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.467,
+        "duration": 1.85,
+        "struckBodies": 3
+      },
+      {
+        "frame": 52,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 1.85,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/relay-handoff",
+      "peakFrame": 29,
+      "calls": 234,
+      "triangles": 415912,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/skipjack-trio",
+    "name": "Skipjack Trio",
+    "element": "motion",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 33,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.1,
+        "duration": 2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 47,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.567,
+        "duration": 2,
+        "struckBodies": 3
+      },
+      {
+        "frame": 56,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/skipjack-trio",
+      "peakFrame": 31,
+      "calls": 262,
+      "triangles": 419358,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/pick-and-place",
+    "name": "Pick and Place",
+    "element": "tech",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.55,
+        "struckBodies": 0
+      },
+      {
+        "frame": 42,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.4,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 60,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 2,
+        "duration": 2.55,
+        "struckBodies": 1
+      },
+      {
+        "frame": 72,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.4,
+        "duration": 2.55,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/pick-and-place",
+      "peakFrame": 40,
+      "calls": 297,
+      "triangles": 432038,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/pen-plotter",
+    "name": "Pen Plotter",
+    "element": "tech",
+    "frames": [
+      {
+        "frame": 8,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.267,
+        "duration": 2.5,
+        "struckBodies": 0
+      },
+      {
+        "frame": 25,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.833,
+        "duration": 2.5,
+        "struckBodies": 3
+      },
+      {
+        "frame": 41,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.367,
+        "duration": 2.5,
+        "struckBodies": 3
+      },
+      {
+        "frame": 59,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.967,
+        "duration": 2.5,
+        "struckBodies": 3
+      },
+      {
+        "frame": 70,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.333,
+        "duration": 2.5,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/pen-plotter",
+      "peakFrame": 39,
+      "calls": 182,
+      "triangles": 413244,
+      "changedTorsoPixels": 1014,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/optical-checksum",
+    "name": "Optical Checksum",
+    "element": "tech",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 32,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 1
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 2
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/optical-checksum",
+      "peakFrame": 30,
+      "calls": 192,
+      "triangles": 412776,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/perforator-bed",
+    "name": "Jacquard Punch",
+    "element": "tech",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 33,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.1,
+        "duration": 2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 47,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.567,
+        "duration": 2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 56,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.867,
+        "duration": 2,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/perforator-bed",
+      "peakFrame": 31,
+      "calls": 291,
+      "triangles": 430040,
+      "changedTorsoPixels": 1015,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/packet-switch",
+    "name": "Packet Switch",
+    "element": "tech",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.3,
+        "struckBodies": 0
+      },
+      {
+        "frame": 23,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.767,
+        "duration": 2.3,
+        "struckBodies": 1
+      },
+      {
+        "frame": 38,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.267,
+        "duration": 2.3,
+        "struckBodies": 1
+      },
+      {
+        "frame": 55,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 2.3,
+        "struckBodies": 2
+      },
+      {
+        "frame": 65,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.167,
+        "duration": 2.3,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/packet-switch",
+      "peakFrame": 36,
+      "calls": 219,
+      "triangles": 416202,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/recoil-brake",
+    "name": "Recoil Brake",
+    "element": "force",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.9,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.9,
+        "struckBodies": 0
+      },
+      {
+        "frame": 31,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.033,
+        "duration": 1.9,
+        "struckBodies": 1
+      },
+      {
+        "frame": 45,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.5,
+        "duration": 1.9,
+        "struckBodies": 3
+      },
+      {
+        "frame": 54,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.8,
+        "duration": 1.9,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/recoil-brake",
+      "peakFrame": 30,
+      "calls": 223,
+      "triangles": 436942,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/caustic-hammer",
+    "name": "Caustic Hammer",
+    "element": "force",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.2,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.2,
+        "struckBodies": 1
+      },
+      {
+        "frame": 36,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.2,
+        "duration": 2.2,
+        "struckBodies": 2
+      },
+      {
+        "frame": 52,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.733,
+        "duration": 2.2,
+        "struckBodies": 3
+      },
+      {
+        "frame": 62,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.067,
+        "duration": 2.2,
+        "struckBodies": 3
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/caustic-hammer",
+      "peakFrame": 34,
+      "calls": 268,
+      "triangles": 435406,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/cradle-transfer",
+    "name": "Cradle Transfer",
+    "element": "force",
+    "frames": [
+      {
+        "frame": 7,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.233,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 22,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.733,
+        "duration": 2.25,
+        "struckBodies": 0
+      },
+      {
+        "frame": 37,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.233,
+        "duration": 2.25,
+        "struckBodies": 2
+      },
+      {
+        "frame": 53,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.767,
+        "duration": 2.25,
+        "struckBodies": 2
+      },
+      {
+        "frame": 63,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 2.1,
+        "duration": 2.25,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/cradle-transfer",
+      "peakFrame": 35,
+      "calls": 227,
+      "triangles": 445640,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
+  },
+  {
+    "uid": "matrix-atelier/fulcrum-flip",
+    "name": "Fulcrum Flip",
+    "element": "force",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 19,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.633,
+        "duration": 1.95,
+        "struckBodies": 0
+      },
+      {
+        "frame": 32,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.067,
+        "duration": 1.95,
+        "struckBodies": 2
+      },
+      {
+        "frame": 46,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.533,
+        "duration": 1.95,
+        "struckBodies": 2
+      },
+      {
+        "frame": 55,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.833,
+        "duration": 1.95,
+        "struckBodies": 2
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/fulcrum-flip",
+      "peakFrame": 30,
+      "calls": 230,
+      "triangles": 417150,
+      "changedTorsoPixels": 1015,
+      "upperQuartile": 158
+    }
+  },
+  {
+    "uid": "matrix-atelier/torsion-release",
+    "name": "Torsion Release",
+    "element": "force",
+    "frames": [
+      {
+        "frame": 6,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.2,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 20,
+        "phase": "travel",
+        "active": 1,
+        "elapsed": 0.667,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 34,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.133,
+        "duration": 2.05,
+        "struckBodies": 0
+      },
+      {
+        "frame": 49,
+        "phase": "impact",
+        "active": 1,
+        "elapsed": 1.633,
+        "duration": 2.05,
+        "struckBodies": 1
+      },
+      {
+        "frame": 58,
+        "phase": "fade",
+        "active": 1,
+        "elapsed": 1.933,
+        "duration": 2.05,
+        "struckBodies": 1
+      }
+    ],
+    "tablet": {
+      "uid": "matrix-atelier/torsion-release",
+      "peakFrame": 32,
+      "calls": 259,
+      "triangles": 415884,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
+  }
+]

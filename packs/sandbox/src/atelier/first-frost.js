@@ -30,15 +30,22 @@ export const frostSpells=[
   frost('snowshoeprints','Snowshoe Stride','Giant woven snowshoes stamp alternating sides of the lane.','line',19,1.55,2.7,(a,t,r,hit)=>{
     for(let i=0;i<5;i++){
       const p=ramp(t,.035+i*.145,.34+i*.145),s=i%2?1:-1,z=(i+1)*r/5,x=s*.8;
-      const size=ease(p/.23),y=.11+2.3*(1-ease(ramp(p,.2,.65)));
-      a.mark('sled',1,x,y,z,1.36*size,size,1.23*size,0,s*.14);
-      a.mark('fanrib',0,x,y+.11,z+.35*size,.59*size,.17*size,.58*size,0,s*.14);
-      a.link(2,x-.29*size,y+.1,z+.25*size,x,y+.46*size,z+.44*size,.09*size);
-      a.link(1,x,y+.46*size,z+.44*size,x+.29*size,y+.1,z+.25*size,.09*size);
-      for(let j=-2;j<=2;j++){
-        const d=j*.28, half=(.55-Math.abs(j)*.09)*size;
-        a.link(0,x-half,y,z+d-.22*size,x+half,y,z+d+.22*size,.096*size);
-        a.link(1,x-half,y,z+d+.22*size,x+half,y,z+d-.22*size,.066*size);
+      // Only the descending frame and the lifting heel occupy the air.
+      // The settled cast leaves its patterned print at the actual strike.
+      const stride=Math.max(.24,Math.min(1,r/9.2));
+      const toeOff=ease(ramp(p,.66,.99)),size=ease(p/.23)*(1-toeOff);
+      const y=.11+2.30*(1-ease(ramp(p,.2,.65)))+1.14*toeOff;
+      const shoeZ=z-.33*toeOff,depth=size*stride;
+      if(size>.015){
+        a.mark('sled',1,x,y,shoeZ,1.24*size,size,1.14*depth,0,s*.14);
+        a.mark('fanrib',0,x,y+.11*size,shoeZ+.35*depth,.59*size,.17*size,.58*depth,0,s*.14);
+        a.link(2,x-.29*size,y+.1*size,shoeZ+.25*depth,x,y+.46*size,shoeZ+.44*depth,.09*size);
+        a.link(1,x,y+.46*size,shoeZ+.44*depth,x+.29*size,y+.1*size,shoeZ+.25*depth,.09*size);
+        for(let j=-2;j<=2;j++){
+          const d=j*.28*depth,half=(.55-Math.abs(j)*.09)*size;
+          a.link(0,x-half,y,shoeZ+d-.22*depth,x+half,y,shoeZ+d+.22*depth,.096*size);
+          a.link(1,x-half,y,shoeZ+d+.22*depth,x+half,y,shoeZ+d-.22*depth,.066*size);
+        }
       }
       if(p>.63){
         if(t<.27+i*.145)hit(i,x,z,1.55);
@@ -47,7 +54,8 @@ export const frostSpells=[
         for(let j=0;j<7;j++){
           const q=j/6,coat=ease(ramp(freezing,q*.62,q*.62+.33));
           const w=Math.sin((q*.84+.06)*Math.PI);
-          a.mark('floe',j%3===0?1:4,x+.055*cos(i+j),settle,z-.99+1.99*q,1.31*w*coat,.16*coat,.57*coat,0,s*.14);
+          a.mark('floe',j%3===0?3:4,x+.055*cos(i+j),settle,z+(-.99+1.99*q)*stride,
+            1.07*w*coat,.12*coat,.49*coat*stride,0,s*.14);
         }
         fringe(a,ramp(p,.63,1),x,.1,z,8,1.35,.6);
       }

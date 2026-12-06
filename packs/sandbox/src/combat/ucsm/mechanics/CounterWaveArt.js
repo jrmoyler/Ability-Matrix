@@ -396,7 +396,16 @@ function pieces(v, root, slug, mark, impact) {
     g.computeVertexNormals();
     return g;
   });
-  const body = poolMaterial(v, 'counter-metal:' + slug, () => engravedMetal(slug, m));
+  const mirrorReturn = impact && slug === 'false-opening';
+  const body = poolMaterial(v, (mirrorReturn ? 'counter-mirror:' : 'counter-metal:') + slug, () => {
+    const surface = engravedMetal(slug, m);
+    if (mirrorReturn) {
+      surface.transparent = true;
+      surface.opacity = 0.48;
+      surface.depthWrite = false;
+    }
+    return surface;
+  });
   const edge = poolMaterial(
     v,
     'counter-inlay:' + slug,
