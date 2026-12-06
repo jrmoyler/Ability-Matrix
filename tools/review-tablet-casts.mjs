@@ -6,7 +6,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
 
-const [output, ...filter] = process.argv.slice(2);
+const [output, ...options] = process.argv.slice(2);
+const film = options.find(option => option.startsWith('--film='))?.slice(7);
+const filter = options.filter(option => !option.startsWith('--'));
 if (!output) throw Error('Usage: node tools/review-tablet-casts.mjs OUTPUT [uid ...]');
 const rows = JSON.parse(await readFile('presets/atelier/catalog.json')).abilities;
 const moves = filter.length ? rows.filter(row => filter.includes(row.uid)) : rows;
@@ -31,6 +33,9 @@ try {
   page.on('console', message => {
     if (message.type() === 'error' && /shader error|validate_status|context lost/i.test(message.text())) errors.push(message.text());
   });
+  // WebKit on the reported tablet omits deviceMemory. Exercise that warm-up
+  // branch even though this Chromium build reports a desktop RAM budget.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'deviceMemory', { get: () => undefined }));
   await applyCaptureShadowBudget(page);
   await page.goto(server.resolvedUrls.local[0], { waitUntil: 'domcontentloaded' });
   const stage = await (await page.locator('#stage').elementHandle()).contentFrame();
@@ -67,7 +72,12 @@ try {
             return buffer.toDataURL('image/jpeg', 0.82).split(',')[1];
         }
       }
-      throw Error('Empty stage during gameplay capture');
+      throw Error('Empty stage during playback ' + JSON.stringify({
+        uid: app.slot.uid, camera: app.camera.position.toArray(), target: app.rig.controls.target.toArray(),
+        glError: app.renderer.gl.getContext().getError(), contextLost: app.renderer.contextLost,
+        active: app.abilities.active.map(effect => [effect.element, effect.age]),
+        exposure: app.renderer.gl.toneMappingExposure, size: [buffer.width, buffer.height]
+      }));
     };
     window.measureActor = () => {
       // Compare the exact same camera, lighting and pose twice. The narrow
@@ -102,18 +112,39 @@ try {
   for (const move of moves) {
     await page.locator('[data-uid="' + move.uid + '"]').first().tap();
     await page.waitForFunction(uid => window.lastCast?.uid === uid && lastCast.fired, move.uid, { timeout: 30000 });
-    const sample = await stage.evaluate(async uid => {
+    const sample = await stage.evaluate(async ({ uid, film }) => {
       const effect = app.abilities.active.find(a => a.element === app.slot.id);
       if (!effect || app.slot.uid !== uid) throw Error('Wrong active spell ' + uid);
       const peakFrame = Math.round(effect.duration * 0.52 * 30);
-      advance(peakFrame);
+      const motion = [];
+      let frame = 0;
+      async function advanceTo(target) {
+        if (film) {
+          for (let tick = frame + (3 - frame % 3); tick <= target; tick += 3) {
+            advance(tick - frame);
+            frame = tick;
+            motion.push(await draw());
+          }
+        }
+        advance(target - frame);
+        frame = target;
+      }
+      await advanceTo(peakFrame);
       const impact = await draw();
-      advance(Math.ceil(effect.duration * 30) + 90);
+      const { calls, triangles } = app.renderer.gl.info.render;
+      await advanceTo(Math.ceil(effect.duration * 30));
+      advance(90);
       if (app.abilities.active.includes(effect)) throw Error('Spell failed to retire ' + uid);
       const recovery = await draw();
-      return { impact, recovery, peakFrame, ...measureActor() };
-    }, move.uid);
-    const { impact, recovery, ...measurements } = sample;
+      return { impact, recovery, motion, peakFrame, calls, triangles, ...measureActor() };
+    }, { uid: move.uid, film: film === move.id });
+    const { impact, recovery, motion, ...measurements } = sample;
+    if (motion.length) {
+      const directory = join(output, move.id + '-motion');
+      await mkdir(directory, { recursive: true });
+      for (const [i, image] of motion.entries())
+        await writeFile(join(directory, String(i).padStart(3, '0') + '.jpg'), Buffer.from(image, 'base64'));
+    }
     await writeFile(join(output, move.id + '.jpg'), Buffer.from(impact, 'base64'));
     if (move.id === 'missing-carriage') await writeFile(join(output, 'caster-recovered.jpg'), Buffer.from(recovery, 'base64'));
     await writeFile(join(output, move.id + '.json'), JSON.stringify({ uid: move.uid, ...measurements }) + '\n');

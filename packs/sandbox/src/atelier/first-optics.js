@@ -29,17 +29,25 @@ const water=`
  vec3 col=ink*(.46+.52*day)+reflection(R)*(.2+.72*rim)+vec3(.045,.25,.33)*caustic;
  col+=vec3(.55,.90,.91)*pow(max(dot(N,normalize(V+lightDir)),0.),56.)+vec3(.21,.53,.61)*rim;
 `;
+const glass=`
+ float flute=cos(atan(p.z,p.x)*12.+p.y*.45);
+ float ridge=smoothstep(.76,.98,flute);
+ float border=smoothstep(.24,.43,p.y);
+ float absorption=.23+.32*rim+.16*ridge+.18*border;
+ vec3 col=ink*.16+reflection(R)*(.22+.62*rim)+vec3(.08,.38,.39)*(.12+.58*ridge);
+ col+=vec3(.55,.91,.95)*(rim+spec*(.6+.36*ridge));
+`;
 export function opticalMaterial(shared,medium){
   return new T.ShaderMaterial({
     uniforms:{clock:shared.uClock,fade:shared.uFade,lightDir:frame.uLightDir,envMapTexture:frame.uEnvMap},vertexShader:vert,
     fragmentShader:`varying vec3 p,n,w,ink;uniform float clock,fade;uniform vec3 lightDir;uniform sampler2D envMapTexture;${noise}
     void main(){vec3 V=normalize(cameraPosition-w),N=normalize(n),R=reflect(-V,N);
       float rim=pow(1.-abs(dot(N,V)),2.8),day=max(0.,dot(lightDir,N)),spec=pow(max(0.,dot(N,normalize(V+lightDir))),31.);
-      ${medium==='ice'?ice:water}
-      gl_FragColor=vec4(col,fade);
+      ${medium==='ice'?ice:medium==='glass'?glass:water}
+      gl_FragColor=vec4(col,fade*${medium==='glass'?'absorption':'1.'});
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
-    }`,transparent:true,depthWrite:true,
+    }`,transparent:true,depthWrite:medium!=='glass',
   });
 }
 export function dialEtching(shared){

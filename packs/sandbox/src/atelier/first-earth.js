@@ -79,16 +79,31 @@ export const earthSpells=[
     const p=ease(ramp(t,.18,.83)),h=p*tau*1.72,d=1.58+1.18*p,x=cos(h)*d,z=sin(h)*d;
     a.mark('rod',0,0,.18,0,2.12,.33,2.12);a.mark('quern',3,0,.52,0,1.96,.51,1.96);
     a.mark('ring',2,0,.86,0,1.41,1.41,.35,Math.PI/2);
-    a.link(0,0,.88,0,x,1.13,z,.21);
-    a.mark('quern',1,x,.87,z,1.69,.78,1.69,Math.PI/2,h);
-    for(let j=0;j<8;j++){
-      const k=j*tau/8-h*1.81,xx=x+cos(k)*.55,yy=.88+sin(k)*.55;
-      a.link(j%2?4:0,xx,yy,z-.37,x+cos(k+.23)*.76,.88+sin(k+.23)*.76,z-.37,.084);
+    // Seat the runner on a radial axle. Its furrows rotate in the
+    // vertical wheel plane while the wheel itself tracks the spiral.
+    const axisX=cos(h),axisZ=sin(h),tangentX=-axisZ,tangentZ=axisX;
+    a.link(0,0,.94,0,x+.51*axisX,.88,z+.51*axisZ,.24);
+    a.mark('quern',1,x,.87,z,1.72,.82,1.72,0,-h,-Math.PI/2);
+    for(const side of [-1,1]){
+      const faceX=x+side*.35*axisX,faceZ=z+side*.35*axisZ;
+      for(let j=0;j<8;j++){
+        const angle=j*tau/8-h*2.48;
+        const inner=.30*cos(angle),outer=.69*cos(angle+.26);
+        a.link(j%2?4:0,faceX+tangentX*inner,.87+sin(angle)*.30,faceZ+tangentZ*inner,
+          faceX+tangentX*outer,.87+sin(angle+.26)*.69,faceZ+tangentZ*outer,.083);
+      }
     }
-    for(let j=0;j<18;j++){
-      const q=p*j/17,k=q*tau*1.72,reach=1.58+1.18*q;
-      a.mark('pebble',j%2,cos(k)*reach,.13,sin(k)*reach,.33,.21,.39,0,k);
+    for(let j=1;j<=22;j++){
+      const q=p*j/22,last=p*(j-1)/22,theta=q*tau*1.72,previous=last*tau*1.72;
+      const radius=1.58+1.18*q,from=1.58+1.18*last;
+      const inner=radius-.17,outer=radius+.25;
+      a.facet(0,from*cos(previous),.085,from*sin(previous),inner*cos(theta),.09,inner*sin(theta),
+        outer*cos(theta),.17,outer*sin(theta),.06);
+      a.mark('splitShale',j%3?1:3,outer*cos(theta),.12,outer*sin(theta),.42,.25,.31,0,-theta,.15);
     }
+    const grind=arch(ramp(t,.17,.88));
+    for(let j=0;j<3;j++)a.fields.flame(x-j*.21*tangentX,z-j*.21*tangentZ,.10,
+      grind*(1.15+j*.23),grind*(.68+j*.31),h+j,j+.3);
     if(t>.14&&t<.32)hit(0,0,0,1.4);
     if(t>.2&&t<.84)hit(1,x,z,1.02);
   }),
@@ -105,10 +120,25 @@ export const earthSpells=[
         }
         if(p>.06&&p<.95)hit(i,x,z,.74);
       }
-      for(const k of [-1,1])a.mark('standingStone',0,k*2.85,height*.72,z,.45,1.42*height,.73);
+      // A loaded stop drives five bedding planes backward under the rail.
+      // Each slate rises on its fractured edge, then drops into the groove.
+      const impact=.408+i*.16,fracture=ease(ramp(t,impact,impact+.19));
+      for(let bed=0;bed<5;bed++){
+        const age=ramp(t,impact+.014*bed,impact+.24+.011*bed);
+        const slope=arch(age)*(1-bed*.11),cx=-s*(2.29-bed*.92);
+        a.mark('bedBlock',bed%2?0:3,cx,.10+.54*slope,z,.97,.24,.97,0,.07*bed,-s*.91*slope);
+        if(age>0)a.mark('splitShale',1,cx-s*.26,.13+.75*slope,z-.31,.59,.18,.38,0,bed*.24,-s*.96*slope);
+      }
+      for(const k of [-1,1]){
+        const load=k===-s?fracture:0;
+        a.mark('standingStone',0,k*2.85,height*.57,z,.54,1.14*height,.80,0,0,k*.07*load);
+        a.mark('bedBlock',3,k*(2.85+.67*load),height*(1.30-.31*load)+.74*arch(load),z+.43*load,
+          .78,.54,.89,load*.92,0,-k*.81*load);
+      }
       const strike=ramp(t,.408+i*.16,.60+i*.16);
       if(strike>0&&strike<1){
         const stopX=-s*2.66;
+        a.fields.flame(stopX,z,.11,2.14*arch(strike),1.72*arch(strike),i*.76,i);
         a.mark('splitShale',2,stopX,height+.1,z,.38,.52*(1-strike),.47);
         for(let n=0;n<8;n++){
           const dx=-s*(.34+.91*((n*5)%9)/9)*strike,zz=z+sin(n*2.4)*.96*strike;

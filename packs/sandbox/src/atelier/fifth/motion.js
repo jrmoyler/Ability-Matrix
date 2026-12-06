@@ -1,3 +1,4 @@
+import { relayRunner } from './RelayRunner.js';
 import { sculpt } from '../sculpture/surface.js';
 import { instruments } from '../sculpture/instruments.js';
 import { BufferAttribute, BufferGeometry, DynamicDrawUsage, Mesh } from 'three';
@@ -368,7 +369,8 @@ const authored = [
         rod(hand, ivory, [sign * 0.38, -0.1, 0], [sign * 0.61, 0.18, 0.2], 0.105);
         const relayMark = node(arm, 0, -0.5, 0);
         for (const side of [-1, 1]) rod(relayMark, amber, [side * 0.6, 0, -0.4], [0, 0, 0.31], 0.075);
-        return { arm, hand, fingers, relayMark };
+        const runner=relayRunner(arm,-sign);
+        return { arm, hand, fingers, relayMark, runner };
       });
       return { g, baton, gates, grips };
     },
@@ -383,11 +385,14 @@ const authored = [
       gates.forEach((gate, i) => {
         gate.position.z = (reach * (i + 1)) / 3;
       });
-      grips.forEach(({ arm, hand, fingers, relayMark }, i) => {
+      grips.forEach(({ arm, hand, fingers, relayMark, runner }, i) => {
         const side = i ? -1 : 1,
           at = (i + 1) / 3,
           clutch = Math.exp(-((p - at) ** 2) / 0.004);
         arm.position.set(side * (2.12 + 0.6 * (1 - clutch)), 0.66, at * reach);
+        hand.scale.setScalar(.62);
+        runner.rotation.z = side * .14 * clutch;
+        runner.rotation.x = .10 * Math.sin(p * TAU * 1.5 + i);
         hand.rotation.set(0.18, -side * 0.22, -side * (0.48 + 0.58 * (1 - clutch)));
         relayMark.visible = p >= at;
         relayMark.scale.setScalar(1 + 0.38 * clutch);

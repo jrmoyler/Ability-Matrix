@@ -33,7 +33,7 @@ export function createNeedleGlassPrismGeometry() {
   };
   // A scissor cut reflects light in two directions. The narrow bevels
   // at the ends still meet the next section when the needle is extended.
-  const rings = [ring(0, 1), ring(.12, 1.09, .09), ring(.62, 1.12, -.16), ring(.88, 1.06, .06), ring(1, 1)];
+  const rings = [ring(0, 1), ring(.12, 1.28, .14), ring(.62, 1.40, -.24), ring(.88, 1.14, .10), ring(1, 1)];
   const tri = (a, b, c, ba, bb, bc) => {
     pos.push(...a, ...b, ...c);
     bary.push(...ba, ...bb, ...bc);
@@ -53,7 +53,9 @@ export function createNeedleGlassPrismGeometry() {
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  geometry.setAttribute('aBary', new Float32BufferAttribute(bary, 3));
+  // The tiny facets need a broader bevel highlight at the gameplay
+  // camera. Keep the masked diagonal well above the shader's edge range.
+  geometry.setAttribute('aBary', new Float32BufferAttribute(bary.map((edge) => edge * 0.54), 3));
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   return geometry;

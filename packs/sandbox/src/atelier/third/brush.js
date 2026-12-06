@@ -131,6 +131,7 @@ class Brush {
         material=this.mistMaterial;
       }
       batch = new InstancedMesh(geometry.get(shape),material,96);
+      batch.userData.sharedAtelierGeometry = true;
       batch.instanceMatrix.setUsage(DynamicDrawUsage);
       batch.count=0;
       batch.frustumCulled=false;

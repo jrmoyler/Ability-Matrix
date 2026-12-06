@@ -1,4 +1,4 @@
-import { Mesh, PlaneGeometry, ShaderMaterial } from 'three';
+import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, PlaneGeometry, ShaderMaterial } from 'three';
 
 // Coordinates are in the assembly stage's XZ plane. Each circuit leaves a
 // socket through a fan of parallel copper traces, turns 45° and reaches a via.
@@ -51,5 +51,54 @@ export function circuitBoard(group, pads) {
   board.rotation.x=-Math.PI/2;
   board.position.y=.079;
   group.add(board);
-  return material.uniforms.cycle;
+  const cycle=material.uniforms.cycle;
+  attachBusTest(group,pads,cycle);
+  return cycle;
+}
+
+// Each seated die drives its own flexible copper bus up to the gangway test
+// point. The following die keeps running the already-closed lanes.
+function attachBusTest(group,pads,cycle) {
+  const pos=[],data=[],indices=[];
+  for(const [i,[x,z]] of pads.entries()){
+    const dx=-x,dz=-z,len=Math.hypot(dx,dz);
+    for(let step=0;step<=32;step++){
+      const u=step/32;
+      for(let col=0;col<5;col++){
+        const s=(col-2)/2, width=.12+.16*Math.sin(Math.PI*u);
+        pos.push(x+dx*u-dz*s*width/len,.33,z+dz*u+dx*s*width/len);
+        data.push(u,s,i);
+      }
+      if(step===32)continue;
+      const a=(i*33+step)*5;
+      for(let k=0;k<4;k++)indices.push(a+k,a+k+5,a+k+1,a+k+1,a+k+5,a+k+6);
+    }
+  }
+  const geo=new BufferGeometry();
+  geo.setAttribute('position',new Float32BufferAttribute(pos,3));
+  geo.setAttribute('bus',new Float32BufferAttribute(data,3));geo.setIndex(indices);
+  const mat=new ShaderMaterial({
+    side:DoubleSide,forceSinglePass:true,transparent:true,depthWrite:false,uniforms:{cycle},
+    vertexShader:`attribute vec3 bus;uniform float cycle;varying vec3 v;varying float charge;
+      void main(){
+        v=bus;charge=clamp((cycle-bus.z-.70)/.24,0.,1.);
+        vec3 p=position;
+        float bend=sin(3.14159*bus.x);
+        p.y+=charge*(1.30*bus.x+.52*bend+.22*bend*(1.-bus.y*bus.y));
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:`varying vec3 v;varying float charge;uniform float cycle;
+      void main(){
+        if(v.x>charge||charge<.01)discard;
+        float edge=smoothstep(.66,.96,abs(v.y));
+        float trace=smoothstep(.25,.8,cos(v.y*9.42));
+        float packet=pow(.5+.5*cos(v.x*13.-cycle*18.+v.z),5.);
+        vec3 c=mix(vec3(.028,.21,.22),vec3(.67,.35,.10),edge);
+        c+=vec3(.28,.89,.63)*packet*trace;
+        gl_FragColor=vec4(c,.52+.29*edge+.15*packet);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const mesh=new Mesh(geo,mat);mesh.frustumCulled=false;group.add(mesh);
 }

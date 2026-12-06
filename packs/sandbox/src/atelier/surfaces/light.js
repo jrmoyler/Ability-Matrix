@@ -5,6 +5,15 @@ export const lightSurface=surfaceFamily('light',['#916742','#ffd76b','#dcf9ff'],
   vec3 diffract=.55+.45*cos(vec3(.4,2.5,4.4)+i*.83+v*3.);
   color=mix(middle*.63,trim,.23+.77*edge)+diffract*(.29+.51*fringe)+body*.19*rim;
   density=.16+.24*fringe+.26*edge;
+  if(variant==0){
+    float ray=.5+.5*cos(7.*v+2.*u+i);
+    color=mix(vec3(.97,.21,.025),vec3(1.6,1.22,.62),(.42+.57*ray)*(1.-u*.49));
+    density=(.34+.37*ray)*(1.-.35*u);
+  }
+  if(variant==2 && i>=5.){
+    color=mix(vec3(.10,.47,.56),vec3(.85,1.15,1.13),.34*fringe+.54*edge+.26*u);
+    density=.85;
+  }
 `,{
   'lanterncrossing':[9,`
     float lamp=floor(i/3.),flute=mod(i,3.),a=lamp*TAU/3.;
@@ -22,8 +31,18 @@ export const lightSurface=surfaceFamily('light',['#916742','#ffd76b','#dcf9ff'],
     vec3 pt=vec3(x,.32+.24*sin(PI*f)+.13*v+.11*(2.*warp-1.)*sin(TAU*f),L*(row+f)/6.+.11*v);
     return vec4(pt,gate(t,.035,.94,.06)*smoothstep(0.,.09,p));
   `],
-  'needlecamera':[5,`
+  'needlecamera':[15,`
     float gather=ease(t,.015,.29),fan=ease(t,.31,.73),a=i*TAU/5.+.25;
+    if(i>=5.){
+      bool image=i>=10.;
+      float blade=mod(i,5.),ratio=image?fan:1.,r=.14+.93*u;
+      float theta=blade*TAU/5.+.23+(1.-u)*1.22+v*(.37+.20*sin(PI*u));
+      vec2 petal=radial(theta)*r*ratio;
+      vec2 center=image?vec2(2.65*fan,1.25+.54*fan):vec2(0.,1.37);
+      vec2 plane=center+petal*(image?-1.:.51);
+      float z=image?L*(.32+.68*fan):L*.32-.32;
+      return vec4(plane,z+.16*sin(PI*u)*(1.-v*v),image?gate(t,.31,.89,.08):gate(t,.005,.76,.07));
+    }
     bool behind=u<.39;float f=behind?u/.39:(u-.39)/.61;
     float z=behind?mix(.38,L*.32,f*gather):L*(.32+.68*f*fan);
     float width=behind?1.-f:f*fan,r=width*(.92+.20*v);

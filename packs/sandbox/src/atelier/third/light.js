@@ -18,8 +18,15 @@ export const lights = [
       const yaw=.27*sin(t*6+i);
       b.put('bellows',x,y,z,.49,h,.49,i===1?2:0,0,yaw);
       for(const end of [-1,1]){
-        b.put('bronze',x,y+end*h*.98,z,.92,.14,.83,0,0,yaw);
-        b.put('bronze',x,y+end*h*1.06,z,.65,.092,.64,0,0,yaw);
+        b.put('bar',x,y+end*h*.98,z,.36,.15,.36,2,0,yaw);
+        b.put('bar',x,y+end*h*1.07,z,.22,.09,.22,0,0,yaw);
+      }
+      // A dark meridian between each pair of paper panels gives the
+      // glowing globe a frame even when the burner is at peak brightness.
+      for(let j=0;j<6;j++){
+        const az=yaw+j*TAU/6,dx=cos(az),dz=sin(az);
+        b.stick(x+.34*dx,y-.96*h,z+.34*dz,x+.52*dx,y,z+.52*dz,.026,2);
+        b.stick(x+.52*dx,y,z+.52*dz,x+.34*dx,y+.96*h,z+.34*dz,.026,2);
       }
       for(const side of [-1,1]){
         b.stick(x+side*.39,y+h,z,x+side*.17,y+h+.41,z,.052,2);
@@ -67,6 +74,18 @@ export const lights = [
       b.stick(x,1.37+y,focus-.72,X,1.37+Y,focus-.72,.087,2);
       b.stick(x,1.37+y,focus-.72,.31*x,1.37+.31*y,focus,.063,0);
     }
+    // Lacquered bellows narrow towards the aperture. Each rail connects
+    // two successive leather folds around the same optical axis as the rays.
+    for(let ring=0;ring<4;ring++){
+      const f=ring/3,r=.72-.36*f,z=focus-.71+.51*f;
+      for(let j=0;j<4;j++){
+        const x=(j===0||j===3?-1:1)*r,y=(j<2?-1:1)*r;
+        const xx=(j===3||j===2?-1:1)*r,yy=(j===0||j===3?-1:1)*r;
+        b.stick(x,1.37+y,z,xx,1.37+yy,z,.082,j%2?2:3);
+      }
+    }
+    b.put('bronze',-.74,.63,focus-.65,.16,.18,.36,2);
+    b.put('bronze',.74,.63,focus-.65,.16,.18,.36,2);
     if(t<.43){
       const gather=phase(t,.015,.29);
       for(let n=-1;n<=1;n++){
@@ -75,10 +94,7 @@ export const lights = [
     }
     if(fan>0){
       b.stick(.32,1.37,focus+.22,cx-.47*fan,cy,cz,.044,3);
-      for(let k=0;k<5;k++){
-        const a=TAU*k/5+.25,aa=a+TAU*2/5;
-        b.stick(cx+cos(a)*1.03*fan,cy+sin(a)*1.03*fan,cz,cx+cos(aa)*1.03*fan,cy+sin(aa)*1.03*fan,cz,.057,3);
-      }
+      b.put('veil',cx,cy,cz,fan*.54,fan*.54,.16,3);
       b.put('pinholeprint',cx,.058,cz,1.42*fan,1,1.09*fan,3,0,-.19);
       if(t<.76)hit('image',cx,cz,1.08);
     }
@@ -121,4 +137,6 @@ export const lights = [
       if(t<.83)hit('spectrum',x,z,.72);
     }
   },rainbow)
-].map(lightSurface);
+// Optical projections already mark the floor. Keep the solid strike
+// underneath the instruments so reflected beams and woven thread stay legible.
+].map(spell => lightSurface({...spell,reliefScale:({luxweaver:.28,needlecamera:.32,heliograph:.34,chromafold:.35,lanterncrossing:.48})[spell.id]}));

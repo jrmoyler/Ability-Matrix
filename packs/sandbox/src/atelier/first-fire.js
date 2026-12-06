@@ -130,15 +130,8 @@ export const fireSpells=[
       a.link(2,x+s*.22,y+.23,z+.42,x+s*.91*wingSize,y+.49+sin(roll)*s*.68,z+.33,.075);
       a.mark('pebble',0,x+s*.25,y+.25,z+.92,.105,.105,.09);
       a.link(1,x+s*.12,y,z-.66,x+s*.36,y-.09,z-1.44,.13);
-      // Four swept primaries articulate past the coal carapace. Incandescent
-      // edges converge on the wrist and pull into the wing during the dive.
-      for(let j=0;j<4;j++){
-        const span=(.69+j*.39)*wingSize,tail=.17+j*.17;
-        const wristX=x+s*span, wristY=y+.17+span*sin(roll)*s;
-        a.facet(j%2?2:1,wristX,wristY,z+.15,wristX+s*.32*wingSize,wristY+.10,z-.12,
-          wristX+s*.47*wingSize,wristY-.21,z-.68-tail,.055);
-        a.link(2,wristX,wristY+.035,z+.11,wristX+s*.46*wingSize,wristY-.18,z-.68-tail,.055);
-      }
+      a.mark(s<0?'quillsLeft':'quillsRight',2,x+s*.17,y+.17,z+.17,
+        wingSize,.95*wingSize,1.45*wingSize,.83+dive*.42,0,roll);
       a.fields.flame(x+s*.32*wingSize,z-1.04,y-.23,
         .54*wingSize,1.25*wingSize,.63*s,u+s);
     }

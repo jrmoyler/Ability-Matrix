@@ -152,10 +152,11 @@ export function abilityFor(spell) {
       this.targets.length = this.contactCount = 0;
     }
 
-    dispose() {
+    dispose({ keepSharedGeometry = false } = {}) {
       const resources = new Set();
       this.group.traverse(o => {
-        if (o.geometry) resources.add(o.geometry);
+        if (o.isInstancedMesh) o.dispose(); // Release per-instance buffers too.
+        if (o.geometry && !(keepSharedGeometry && o.userData.sharedAtelierGeometry)) resources.add(o.geometry);
         for (const material of [].concat(o.material ?? [])) resources.add(material);
       });
       for (const resource of resources) resource.dispose();

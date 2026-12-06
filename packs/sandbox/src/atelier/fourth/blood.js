@@ -1,3 +1,4 @@
+import { LampreyBody } from './LampreyBody.js';
 import { sculpt } from '../sculpture/surface.js';
 import { reliquaries } from '../sculpture/reliquaries.js';
 import { enamel,luminous,piece,joint,plate,hoop,wire,turned,bead,ribbon,motif,tau,ease,breathe } from './forms.js';
@@ -8,14 +9,15 @@ const authored=[
   {id:'red-seamstress',reliefScale:.28,residueCount:3,contactScale:.31,label:'Red Seamstress',hint:'A curved needle darts across the lane, pulling a continuous stitch behind it.',cast:'line',range:14,radius:1.35,duration:2.05,
     build(g){
       const [red,iron,glow]=palette(), needle=joint(g), arc=[];
+      const steel=enamel('#bbc5d1','#94c9e1'),polish=luminous('#fff3c9');
       for(let i=0;i<=12;i++){const a=-1.18+i*.19;arc.push([Math.sin(a)*.94,Math.cos(a)*.84,0]);}
-      piece(needle,wire(arc,.115),iron);
-      piece(needle,plate([[-.89,.28],[-.52,.85],[.03,1.11],[.68,.75],[.94,.13],[.52,.61],[.01,.82],[-.48,.62]],.095),iron);
-      piece(needle,wire([[-.80,.38],[-.48,.82],[.05,.98],[.53,.76],[.85,.27]],.056),glow,0,0,-.13);
-      const eye=piece(needle,hoop(.16,.047),glow,-.86,.31);eye.scale.x=.74;
+      piece(needle,wire(arc,.115),steel);
+      piece(needle,plate([[-.89,.28],[-.52,.85],[.03,1.11],[.68,.75],[.94,.13],[.52,.61],[.01,.82],[-.48,.62]],.095),steel);
+      piece(needle,wire([[-.80,.38],[-.48,.82],[.05,.98],[.53,.76],[.85,.27]],.056),polish,0,0,-.13);
+      const eye=piece(needle,hoop(.19,.055),polish,-.86,.31);eye.scale.x=.74;
       const thread=motif(g,9,(p,i)=>{const sign=i%2?1:-1,shaft=joint(p),needlework=joint(p,sign*1.18,0,1);
         const route=[[-sign*1.18,.04,0],[-sign*.73,.48,.18],[sign*.38,.85,.61],[sign*1.18,.04,1]];
-        piece(shaft,wire(route,.049),glow);
+        piece(shaft,wire(route,.053),red);
         const loop=piece(needlework,hoop(.15,.045),iron,0,.17);loop.scale.z=.9;
         piece(needlework,wire([[0,-.03],[0,-.24],[sign*.08,-.37]],.065),red);
         return {p,shaft,needlework};});
@@ -39,7 +41,7 @@ const authored=[
     build(g){
       const [red,iron,glow]=palette(), body=bead(),group=joint(g);
       const chain=motif(group,12,(p,i)=>{const size=.44*(1-i/15);
-        const flesh=piece(p,body,i%3?red:iron);flesh.scale.set(size,size*.88,size*1.38);
+        if (i===0) {const head=piece(p,body,red);head.scale.set(size,size*.88,size*1.38);}
         if(i>0&&i<9)piece(p,plate([[-.08,0],[.04,.4],[.15,0]],.12),glow,0,size*.66);
         return p;});
       for(let j=0;j<2;j++){
@@ -56,9 +58,9 @@ const authored=[
         cheek.rotation.y=side*.95;
         for(let j=0;j<3;j++)piece(cheek,plate([[-.04,0],[.09,0],[.04,.19]],.055),glow,.28+j*.2,.10+j*.012);
         return p;});
-      return {group,chain,jaw};
+      return {group,chain,jaw,skin:new LampreyBody(group,chain)};
     },
-    update({group,chain,jaw},t,reach,hit){
+    update({group,chain,jaw,skin},t,reach,hit){
       const gape=ease(.47,.71,t)*(1-ease(.71,.80,t));
       jaw.forEach((p,i)=>{const side=i?1:-1;p.scale.x=side;p.rotation.y=side*(.73+gape*.91);p.rotation.z=side*gape*.21;});
       const f=ease(.04,.78,t);
@@ -75,6 +77,7 @@ const authored=[
       // Pitch the oral disc up during anticipation, then bite down at the target.
       const rise=ease(.25,.65,t), bite=ease(.71,.79,t);
       chain[0].rotation.x=-.76*rise + .94*bite;
+      skin.follow(breathe(t));
       if(t>.05&&t<.78)hit('body',path(f),f*reach,1.23);
       if(t>.77&&t<.83)hit('bite',0,reach,1.55);
     }},

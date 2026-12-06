@@ -104,11 +104,21 @@ export const storm = {
     p=vec3(mix(x0,x1,run)+v*.21+.17*zig,.58+bell(run)*(1.28+.31*zig)+.10*v,reach*(lane+run)/6.);
     power=pulse(q);`],
   thunderstylus: [5,`
-    float q=phase(t,.71,.99), a=lane*TAU/5.+1.7*u;
-    float jerk=sin(floor(18.*u)*9.11+floor(t*19.)+lane)*bell(u);
-    p=ground(radial(a+.11*jerk)*(.20+u*(.44+2.28*q)+.13*v),
-      .12+(1.-u)*(1.-u)*(1.2+1.65*bell(q))+bell(u)*.33*jerk+v*.12);
-    power=pulse(q);`]
+    if(t<.73){
+      // Excite the groove immediately behind the pickup; its waveform
+      // narrows as the spiral runs into the spindle.
+      float lag=u*.16, readAge=max(.14,t-lag), head=t*TAU*1.43;
+      float a=readAge*TAU*1.43, r=2.78*(1.-smoothstep(.14,.76,readAge))+(lane-2.)*.075;
+      float tooth=abs(sin(9.*PI*u+lane*.35)),amp=(.37+.84*tooth)*bell(u);
+      p=ground(radial(a)*(r+.09*v),.46+amp*(1.+v*.62)+.15*cos(head+lane)*bell(u));
+      power=smoothstep(.13,.23,t)*(1.-smoothstep(.65,.73,t));
+    }else{
+      float q=phase(t,.71,.99), a=lane*TAU/5.+1.7*u;
+      float jerk=sin(floor(18.*u)*9.11+floor(t*19.)+lane)*bell(u);
+      p=ground(radial(a+.11*jerk)*(.20+u*(.44+2.28*q)+.13*v),
+        .12+(1.-u)*(1.-u)*(1.2+1.65*bell(q))+bell(u)*.33*jerk+v*.12);
+      power=pulse(q);
+    }`]
 };
 
 export const water = {

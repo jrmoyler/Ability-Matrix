@@ -88,6 +88,7 @@ class Studio {
     this.paint=surface(element);
     this.optics=element==='frost'?opticalMaterial(this.paint.uniforms,'ice'):
       (element==='water'&&id!=='nautiluswake')?opticalMaterial(this.paint.uniforms,'water'):null;
+    this.cupGlass=id==='beadchain'?opticalMaterial(this.paint.uniforms,'glass'):null;
     const pigments=element==='earth'?['#47443f','#927b64','#c2a68b','#59615d','#874c3d','#adad9f']:
       element==='storm'?['#2b324a','#6474ac','#d7fbff','#b78050']:sr[element];
     this.inks=pigments.map(c=>new T.Color(c));
@@ -129,8 +130,10 @@ class Studio {
     let batch=this.batches[shape];
     if(!batch){
       if(!geometries.has(shape)) geometries.set(shape,shapes[shape]());
-      const material=shape==='brandDie'?brandMaterial(this.paint.uniforms):shape==='dialEtch'?dialEtching(this.paint.uniforms):(this.optics??this.paint);
+      const material=shape==='brandDie'?brandMaterial(this.paint.uniforms):shape==='dialEtch'?dialEtching(this.paint.uniforms):
+        shape==='basin'&&this.cupGlass?this.cupGlass:(this.optics??this.paint);
       batch=new T.InstancedMesh(geometries.get(shape),material,100);
+      batch.userData.sharedAtelierGeometry = true;
       batch.frustumCulled=false;batch.castShadow=true;batch.count=0;batch.layers.set(LAYER.WORLD);
       batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
       this.batches[shape]=batch;if(shape==='dialEtch'){batch.castShadow=false;batch.layers.set(LAYER.VFX);}

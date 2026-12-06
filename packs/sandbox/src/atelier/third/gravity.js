@@ -99,7 +99,17 @@ export const gravities=[
   gravity('masscalipers','Mass Calipers','Two articulated jaws converge from either side. Aim between targets to catch them in the moving tips.','zone',17,3.4,2.15,(b,t,d,hit)=>{
     const close=phase(t,.35,.61),spread=3.02*(1-close)+.27;
     b.put('bronze',0,3.65,0,3.78,.35,.58);
-    for(let k=-4;k<=4;k++)b.put('hoop',k*.36,3.69,.11,.22,.23,.23,0,0,1.25);
+    // Rack and involute-like pinion read through the open centre. The
+    // opposing bevelled jaws remain visible around the target at closure.
+    for(let k=-6;k<=6;k++){
+      b.put('bronze',k*.24,3.81,.23,.105,.16,.12,0,0,0,.19);
+      b.put('slab',k*.24,3.62,.305,.035,k%2?.08:.16,.045,1);
+    }
+    b.put('mirror',0,3.68,.35,.41,.41,.57,3,0,0,-close*2.7);
+    for(let k=0;k<10;k++){
+      const a=TAU*k/10-close*2.7;
+      b.put('bronze',.43*cos(a),3.68+.43*sin(a),.36,.18,.12,.14,2,0,0,a);
+    }
     b.put('rim',0,3.68,-.37,.48,.48,.48,0,0,0,close*3);
     for(let k=0;k<4;k++){
       const q=TAU*k/4+close*3;
@@ -116,7 +126,10 @@ export const gravities=[
       b.stick(s*1.41,3.6,.21,joint-s*.19,y+.12,.21,.065,3);
       b.ring(s*1.56,3.69,0,.28,0,0);
       b.put('veil',x,.54,0,.61,.72,.55,2);
-      b.put('gem',x,.61,0,.28,.58,.36,1);
+      b.put('gem',x,.61,0,.22,.46,.30,1);
+      b.segment('monolith',x+s*.11,.89,0,x-s*.26,.39,0,.14,.23,0);
+      for(let tooth=0;tooth<3;tooth++)
+        b.put('cone',x-s*(.22+.045*tooth),.40+.14*tooth,0,.072,.24,.10,1,0,0,-s*Math.PI/2);
       b.ring(x,.06,0,.78,2);
       if(t>.51&&t<.67){
         b.stick(x,.61,0,0,.61,0,.061,1);

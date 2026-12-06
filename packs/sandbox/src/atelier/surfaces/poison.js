@@ -4,6 +4,12 @@ export const poisonSurface=surfaceFamily('poison',['#403349','#91a746','#f2ed85'
   float foam=pow(max(0.,sin(30.*u+4.*sin(v*5.+i)-t*9.)),5.);
   float slick=.5+.5*sin(v*6.+u*14.-t*5.);
   color=mix(body,middle,.26+.50*lambert+.17*slick)+trim*(.42*foam+.48*rim+.14*edge);
+  if(variant==3 && i>=2.) {
+    float stripe=smoothstep(.1,.85,sin(u*24.+v*2.3+i*1.17));
+    color=mix(vec3(.15,.042,.20),vec3(.79,.17,.12),.29+.55*lambert);
+    color=mix(color,vec3(.97,.66,.37),stripe*.43+.44*edge);
+  }
+  if(variant==4 && i>=9.) color=mix(vec3(.18,.026,.036),vec3(.77,.25,.085),lambert)+trim*.29*edge;
   density=.57+.31*foam+.09*edge;
 `,{
   'gall-retort':[9,`
@@ -30,14 +36,33 @@ export const poisonSurface=surfaceFamily('poison',['#403349','#91a746','#f2ed85'
     vec2 pos=vec2(side*1.74,0.)+radial(a)*r;
     return vec4(ground(pos,.10+u*2.16*rise+.08*v),gate(t,beat-.02,beat+.39,.04)*(.93-.52*u));
   `],
-  'slug-script':[2,`
-    float head=ease(t,.045,.78),s=2.*i-1.,path=u*head;
+  'slug-script':[4,`
+    float head=ease(t,.045,.78),s=2.*mod(i,2.)-1.,path=u*head;
+    if(i>=2.){
+      float yaw=atan(1.62*TAU*cos(TAU*head),max(L,.01));
+      // Two fleshy, rippling mantle folds frame the pale rhinophores.
+      float taper=sin(PI*u),frill=sin(7.*PI*u-t*9.);
+      float x=s*(.19+.34*taper+(.22+.10*frill)*taper*v);
+      float z=(u-.49)*1.88;
+      float height=.23+.34*taper+.23*(1.-v*v)*taper+.15*frill*v*taper;
+      return vec4(1.62*sin(TAU*head)+x*cos(yaw)+z*sin(yaw),height,L*head-x*sin(yaw)+z*cos(yaw),
+        gate(t,.01,.88,.055));
+    }
     float boil=pulse(t,.74,.95)*(.5+.5*cos(PI*path*16.));
     float w=(.26+.51*boil)*sin(PI*u)*(.74+.26*cos(24.*path));
     vec3 p=vec3(1.62*sin(TAU*path)+s*(.15+w*(v*.5+.5)),.094+.15*(1.-v*v)+boil*(.57+.14*v),L*path);
     return vec4(p,gate(t,.04,.98,.05));
   `],
-  'bitter-capsule':[9,`
+  'bitter-capsule':[15,`
+    if(i>=9.){
+      float rib=i-9.,s=2.*mod(rib,2.)-1.,split=ease(t,.38,.67),fall=ease(t,.05,.31);
+      float angle=(floor(rib*.5)-1.)*.67,r=.43*sin(PI*u);
+      float lateral=.33*s*sin(PI*u)*cos(angle),h=2.03*u;
+      float turn=-s*1.05*split;
+      return vec4(s*.52*split+lateral*cos(turn)-h*sin(turn)+v*.13*sin(PI*u),
+        (1.-fall)*2.28+.13+lateral*sin(turn)+h*cos(turn),r*sin(angle)+v*.06,
+        gate(t,.28,.85,.07)*split);
+    }
     float beat=.40+i*.027,f=phase(t-.12*u,beat,beat+.28);
     float a=i*TAU/9.+.85*f,r=.2+2.55*f;
     vec2 dir=radial(a),position=dir*r+vec2(-dir.y,dir.x)*(.04+.16*u)*v;

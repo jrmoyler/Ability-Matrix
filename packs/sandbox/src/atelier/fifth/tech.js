@@ -1,3 +1,4 @@
+import { solderTrace } from './SolderTrace.js';
 import { circuitBoard } from './CircuitBoard.js';
 import { sculpt } from '../sculpture/surface.js';
 import { instruments } from '../sculpture/instruments.js';
@@ -161,12 +162,14 @@ const authored = [
         carriage,
         pen,
         solder,
+        trace: solderTrace(g,star),
         strokes: many(5, () => box(g, light, 0, 0.13, 0, 0.12, 0.065, 1))
       };
     },
-    update({ g, carriage, pen, solder, strokes }, t, reach, strike) {
+    update({ g, carriage, pen, solder, strokes, trace }, t, reach, strike) {
       reveal(g, t, 0.88);
       const p = phase(t, 0.08, 0.85) * 5;
+      trace.value = p;
       solder.forEach((bead, i) => {
         bead.visible = p >= i;
         bead.scale.setScalar(1 + 0.35 * Math.max(0, 1 - (p - i) * 6));

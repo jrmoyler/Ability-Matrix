@@ -10,14 +10,17 @@ const shapes = {
   // Basalt sleepers heave out of the ground along the wheel's travelled path.
   // The near slabs settle while the two foremost banks are still breaking.
   lithicMomentum: [22, `
-    float k=floor(lane*.5), track=(k+.48)/11., side=mod(lane,2.)*2.-1.;
+    float k=floor(lane*.5), side=mod(lane,2.)*2.-1.;
+    float seed=fract(sin(lane*12.83+.73)*437.36);
+    float track=(k+.28+.35*seed)/11.;
     float born=smoothstep(track-.085,track,front), old=max(0.,front-track);
     float heave=born*(.34+.72*exp(-8.*old))*(1.-.60*life);
-    float span=.25+.10*sin(k*17.4);
-    vec3 p=vec3(side*(.21+.72*s+.065*sin(k*6.3+s*8.)),.035,
+    float footprint=pow(max(.001,sin(PI*s)),.46);
+    float span=(.13+.16*seed)*footprint;
+    vec3 p=vec3(side*(.19+.17*seed+(.39+.83*seed)*s+.10*sin(k*6.3+s*8.)),.035,
                 (track-1.)*distanceAlong);
-    p.z+=w*span*clamp(distanceAlong/6.,.12,1.5)+side*s*.20;
-    p.y+=heave*(.14+.43*sin(s*2.5))*(1.-.65*abs(w));
+    p.z+=w*span*clamp(distanceAlong/6.,.12,1.5)+(seed-.48)*s*.73;
+    p.y+=heave*(.18+.65*footprint)*(.72+.45*seed)*(1.-.85*abs(w));
     p.x*=radius*.32;
     strength=born; return p;`],
   // Each petal splits the central ray into a bent prism spectrum with a
@@ -26,8 +29,8 @@ const shapes = {
     float angle=lane*TAU/7.+.17, turn=angle+.29*s;
     vec2 radial=vec2(sin(turn),cos(turn)), tangent=vec2(radial.y,-radial.x);
     float fan=sin(PI*s), r=mix(.17,.95,s)*radius*reach;
-    vec2 xz=radial*r+tangent*(w*.19+.11*sin(s*8.+lane))*fan;
-    float h=(.19+.49*fan+pow(s,7.)*.55)*reach;
+    vec2 xz=radial*r+tangent*(w*.35+.13*sin(s*8.+lane))*fan;
+    float h=(.19+.67*fan+pow(s,7.)*.91)*reach;
     h+=fan*(1.-abs(w))*.16+fan*.26*exp(-18.*abs(s-abs(2.*life-1.)));
     return vec3(xz.x,h,xz.y);`],
   // Curved fronts meet head-on. Each goes flat at the shared pressure node.
@@ -50,17 +53,18 @@ const shapes = {
   // Three ribbons spill over opposite sides of the bowl, kink at the lip,
   // then flow along the floor. Their height comes from the chalice itself.
   absolution: [6, `
-    float a=TAU*lane/6.+.31*s;
-    float fall=smoothstep(.07,.68,s), r=(.18+.70*s*s)*radius*reach;
+    float a=TAU*lane/6.+.48*s+.06*sin(4.*s-clock)*s;
+    float fall=smoothstep(.10,.68,s);
+    float r=(1.02*formScale+(.80*radius-1.02*formScale)*s)*reach;
     vec2 radial=vec2(sin(a),cos(a)), tangent=vec2(radial.y,-radial.x);
-    vec2 xz=radial*r+tangent*w*(.055+.14*sin(PI*s));
-    float h=1.93*(1.-fall)+.32*sin(PI*min(1.,s/.23))+.05;
+    vec2 xz=radial*r+tangent*w*(.07+.29*sin(PI*s));
+    float h=2.04*formScale*(1.-fall)+.32*sin(PI*min(1.,s/.23))+.05;
     h+=.085*sin(16.*s-3.*clock+lane)*sin(PI*s);
     return vec3(xz.x,h+.05*(1.-abs(w)),xz.y);`],
   // Lobes of a figure-eight orbit cross at the captured shot's equilibrium.
   lagrangeTrap: [2, `
     float a=s*TAU+(lane-.5)*.24, spread=.60*radius*reach;
-    float taper=.085+.085*pow(sin(a),2.);
+    float taper=.12+.19*pow(sin(a),2.);
     vec3 p=vec3(sin(a)*spread,1.28+.68*cos(a)*sin(clock*.84+lane*.35),
                 sin(2.*a)*spread*.63);
     p.y+=w*taper; p.z+=(1.-abs(w))*.08;
@@ -89,9 +93,10 @@ const shapes = {
     float k=floor(lane*.5), side=mod(lane,2.)*2.-1.;
     float z=((k+.5)/8.*2.-1.)*.94*radius;
     float wave=max(0.,1.-abs(fract(clock*.39-k/8.)-.5)*3.);
-    float h=(.14+.31*wave)*reach;
-    vec3 p=vec3(side*(.22+.61*s)*radius*reach,h*(1.-.70*abs(w))*(.3+.7*s),
-                z*reach-s*.55+w*.15);
+    float cam=sin(PI*s);
+    float h=(.16+.65*wave)*reach;
+    vec3 p=vec3(side*(.22+.61*s)*radius*reach,h*(1.-.75*abs(w))*(.28+cam),
+                z*reach-cam*(.62+.17*wave)+w*(.04+.18*cam));
     return p;`],
 };
 
@@ -155,6 +160,9 @@ export function makeFieldResponse(id, palette) {
         float moving=pow(.5+.5*cos(17.*s-3.1*clock-vSection.z),5.);
         vec3 color=mix(deep*.55,tint,facet*(.71+.10*grain));
         color+=hot*glow*seam*(.13+.55*moving);
+        ${rock
+          ? 'color*=.71+.18*grain+.16*facet;'
+          : 'color+=hot*glow*pow(abs(w),6.)*(.38+.65*moving);'}
         float body=${rock ? '.91' : '.34+.30*seam+.12*moving'};
         float a=alpha*body*visiblePart;
         if(a<.01)discard;

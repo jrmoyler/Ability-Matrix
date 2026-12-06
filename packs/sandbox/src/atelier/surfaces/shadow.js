@@ -5,6 +5,10 @@ export const shadowSurface=surfaceFamily('shadow',['#251630','#796a98','#bfd0ef'
   float silver=pow(barbs,13.)*(.36+.64*abs(v));
   color=mix(body,middle,.14+.36*lambert)+trim*(.18*silver+.24*edge+.22*rim);
   density=.65+.28*barbs;
+  if(variant==2){
+    color=mix(vec3(.05,.025,.10),vec3(.29,.19,.44),.28+.31*lambert)+vec3(.38,.75,.82)*edge*.74;
+    density=.90;
+  }
 `,{
   // Scales loft from the moving wing edge and settle in its projected shadow.
   'gloammoth':[6,`
@@ -24,9 +28,9 @@ export const shadowSurface=surfaceFamily('shadow',['#251630','#796a98','#bfd0ef'
   `],
   'nightgnomon':[2,`
     float q=ease(t,.16,.8),a=q*TAU-.84-.41*u,r=.32+2.46*u;
-    float wide=(.095+.22*u)*v,offset=(i-.5)*.10;
+    float wide=(.13+.43*u)*v,offset=(i-.5)*.13;
     vec2 dir=radial(a+offset),pos=dir*r+vec2(-dir.y,dir.x)*wide;
-    float y=.12+(1.-u)*(.93+.16*i)+.17*(1.-v*v)*sin(PI*u);
+    float y=.14+(1.-u)*(1.31+.16*i)+.29*(1.-v*v)*sin(PI*u);
     return vec4(ground(pos,y),gate(t,.135,.88,.078)*(.84-.25*i));
   `],
   'cellardoor':[5,`

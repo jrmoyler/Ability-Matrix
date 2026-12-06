@@ -1,5 +1,6 @@
 import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Mesh, ShaderMaterial } from 'three';
 import { prefersReducedMotion } from '../../abilities/expansion-2026/ExpansionAtmosphere.js';
+import { settings } from '../../config/settings.js';
 
 // Each surface has its own choreography in local metres. A row is sampled
 // along its spine (u), across the section (v), and over the copies (i).
@@ -41,9 +42,9 @@ const common = `
 // texture fetch, scene capture or new material is needed during animation.
 export function surfaceFamily(element, colors, finish, designs) {
   const entries = Object.entries(designs);
-  const kernels = entries.map(([, [count, shape]], index) =>
+  const kernels = entries.map(([, [, shape]], index) =>
     `vec4 shape${index}(float u,float v,float i,float t,float L){
-      const float count=${count.toFixed(1)}; ${shape}
+      ${shape}
     }`
   ).join('\n');
   const select = entries.map((_, i) => `if (variant==${i}) p=shape${i}(u,v,i,clock,reach);`).join('\n');
@@ -66,7 +67,8 @@ export function surfaceFamily(element, colors, finish, designs) {
     }
   `;
   const fragmentShader = `
-    uniform float clock;
+    uniform float clock, opacity;
+    uniform int variant;
     uniform vec3 body, middle, trim;
     varying vec3 surfaceCoord, viewPosition;
     varying float coverage;
@@ -81,7 +83,7 @@ export function surfaceFamily(element, colors, finish, designs) {
       vec3 color=middle;
       float density=1.;
       ${finish}
-      gl_FragColor=vec4(color,clamp(coverage*density,0.,1.));
+      gl_FragColor=vec4(color,clamp(coverage*density*opacity,0.,1.));
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }
@@ -95,7 +97,7 @@ export function surfaceFamily(element, colors, finish, designs) {
       build(group) {
         const art = spell.build(group);
         const material = new ShaderMaterial({
-          uniforms: { clock:{value:0}, reach:{value:1}, variant:{value:variant},
+          uniforms: { clock:{value:0}, reach:{value:1}, opacity:{value:1}, variant:{value:variant},
             body:{value:new Color(colors[0])}, middle:{value:new Color(colors[1])}, trim:{value:new Color(colors[2])} },
           vertexShader, fragmentShader, side:DoubleSide, transparent:true, depthWrite:false
         });
@@ -111,7 +113,8 @@ export function surfaceFamily(element, colors, finish, designs) {
       update(state,t,reach,strike) {
         spell.update(state.art,t,reach,strike);
         if(t===0) state.reduced=prefersReducedMotion();
-        state.surface.visible=!state.reduced && t>0 && t<1;
+        state.surface.visible=!state.reduced && settings.global.opacity>0 && t>0 && t<1;
+        state.surface.material.uniforms.opacity.value=settings.global.opacity;
         state.surface.material.uniforms.clock.value=t;
         state.surface.material.uniforms.reach.value=reach;
       }

@@ -1,6 +1,6 @@
 // Deterministic replay of normal sandbox frames. The game clock and render
 // cadence are separated so the browser can save the precise contact frame.
-export function installArena(app, live = false) {
+export function installArena(app, live = false, invocation = false) {
   const h = app.combat.mechanics,
     s = h.systems,
     m = s.m;
@@ -80,7 +80,7 @@ export function installArena(app, live = false) {
       for (let i = 0; i < 5; i++) await step();
       const p = h.auto.presetOf(uid);
       if (!p) throw Error('Unregistered ' + uid);
-      fixture = mode === 'pair' ? {observe: () => ({})} : await import((live ? '/tools/live/' : '/tools/review-fixtures/') + p.family + '.mjs');
+      fixture = invocation ? await import('/tools/review-fixtures/invocation.mjs') : mode === 'pair' ? {observe: () => ({})} : await import((live ? '/tools/live/' : '/tools/review-fixtures/') + p.family + '.mjs');
       phases = {};
       ctx = { app, h, s, m, p, mode, started: app.elapsed, elapsed: 0, tick: m.tick, state: {}, items: [] };
     },

@@ -8,6 +8,8 @@ function leaf(parent,mat,len,width,bend=.35){
     return [[-w,y,z+w*.17],[w,y,z-w*.17]];
   });
 }
+// Moving wings, paper husks and flowers need unoccupied space above the contact.
+const footprint = {'samara-return':.42,'lantern-husks':.49,'bramble-shuttle':.35,'sundew-palms':.60};
 export const nature=[
   spell('samara-return','Samara Return','nature','A paired maple seed sails to the aim point and glides home along a second curve.','#edaa6f','line',19,1.3,2.45,
     root=>{
@@ -142,4 +144,4 @@ export const nature=[
       });
     }
   )
-].map(natureSurface);
+].map(spell => natureSurface({...spell,reliefScale:footprint[spell.id]}));

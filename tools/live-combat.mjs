@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(await readFile(resolve(root, 'presets/mechanics/catalog.json'))).abilities;
-const [family, ...filters] = process.argv.slice(2);
+const invocation = process.argv.includes('--invocations');
+const [family, ...filters] = process.argv.slice(2).filter(arg => arg !== '--invocations');
 const moves = catalog.filter(m => m.family === family && (!filters.length || filters.includes(m.id))).map(m=>m.uid);
 const duel = filters.find(key => ['duel', 'duel-counter'].includes(key));
 const retention = filters.find(key => ['retention-base','retention-fixed'].includes(key));
@@ -58,9 +59,9 @@ let browser;
 try {
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--renderer-process-limit=2', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--js-flags=--expose-gc', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.75, serviceWorkers: 'block' });
+  const page = await browser.newPage({ viewport: { width: 1120, height: 720 }, deviceScaleFactor: 0.65, serviceWorkers: 'block' });
   const errors = [];
   page.on('crash', () => {
     console.error('Chromium renderer crashed');
@@ -82,6 +83,7 @@ try {
     if (!location.pathname.endsWith('/packs/sandbox/index.html')) return;
     const url = new URL(location.href);
     url.searchParams.set('warm', '0');
+    url.searchParams.set('shotBackend', 'webgl2');
     history.replaceState(null, '', url);
   });
   const location = duel ? '/?duel=1&cpu=codex/solarlash&difficulty=apprentice&encounter=aegis-backdraft' : '/#mechanics_worldshape_continental-uprising';
@@ -106,10 +108,10 @@ try {
     const encounter = duel === 'duel-counter' ? await import('./live/duel-counter.mjs') : await import('./live/duel.mjs');
     await encounter.run(page, frame, out);
   } else {
-  await frame.evaluate(async () => {
+  await frame.evaluate(async invocation => {
     const { installArena } = await import('/tools/review-fixtures/arena.mjs');
-    window.review = installArena(app, true);
-  });
+    window.review = installArena(app, true, invocation);
+  }, invocation);
   await page.evaluate(() => {
     window.replies = [];
     window.addEventListener('message', (e) => {
@@ -158,7 +160,7 @@ try {
   if (resetCycles) await (await import('./live/reset-cycles.mjs')).run(d);
   if (retention) await (await import('./live/retention.mjs')).run(d,retention);
   if (filters.includes('pairs')) await (await import('./live/'+family+'-pairs.mjs')).pairs(d);
-  const familyModule=await import('./live/'+family+'.mjs');
+  const familyModule=invocation ? await import('./review-fixtures/invocation.mjs') : await import('./live/'+family+'.mjs');
   const failures=[];
   let watchdog;
   function deadline(uid,mode) {
@@ -178,6 +180,7 @@ try {
       try {
         deadline(uid,mode);
         inputs=[];
+        await frame.evaluate(() => window.gc?.());
         await d.reset(uid,mode);
         const before=await ledger();
         await d.select(uid);
@@ -257,7 +260,7 @@ try {
     );
     await writeFile(resolve(out, slug + '.jpg'), Buffer.from(sheet, 'base64'));
     for (const pair of Object.values(frames)) for (const f of Object.values(pair)) delete f.image;
-    await writeFile(resolve(out, slug + '.json'), JSON.stringify({ uid, routes, ...frames }, null, 2) + '\n');
+    await writeFile(resolve(out, slug + '.json'), JSON.stringify({ uid, fixture: invocation ? 'invocation' : 'live-combat', routes, ...frames }, null, 2) + '\n');
     console.log('verified', uid);
   }
   if (failures.length) throw Error(JSON.stringify(failures));

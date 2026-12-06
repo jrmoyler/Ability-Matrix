@@ -1,3 +1,4 @@
+import { strainBeam } from './StrainBeam.js';
 import { sculpt } from '../sculpture/surface.js';
 import { instruments } from '../sculpture/instruments.js';
 import {
@@ -385,9 +386,10 @@ const authored = [
         const rib = disc(g, i % 2 ? brass : ivory, 0, 0, 0, 0.025, 0.11, 0.91, 4);
         return rib;
       });
-      return { g, lever, weight, lift };
+      return { g, lever, weight, lift, strain: strainBeam(lever) };
     },
-    update({ g, lever, weight, lift }, t, reach, strike) {
+    update({ g, lever, weight, lift, strain }, t, reach, strike) {
+      strain.value=t;
       reveal(g, t, 0.9);
       const drop = phase(t, 0.12, 0.44),
         flip = ease(phase(t, 0.44, 0.59));

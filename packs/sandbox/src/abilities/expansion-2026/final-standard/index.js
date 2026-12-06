@@ -245,12 +245,19 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.captures = [];
     }
     createParticles() {
+      const contact = {
+        earth: ['CHIP', .20, 2.2], crystal: ['CHIP', .15, 1.8],
+        sound: ['RING', .14, 1.2], light: ['STREAK', .18, 2.6],
+        holy: ['DROPLET', .14, 1.0], gravity: ['STREAK', .13, 1.6],
+        void: ['CHIP', .13, 1.3], illusion: ['LEAF', .16, 1.1],
+        force: ['STREAK', .15, 2.2],
+      }[element];
       this.fx = new ExpansionAtmosphere(this.ctx, id, {
         colors: [palette[2], palette[1], palette[0], palette[0]],
-        shape: index === 0 ? 'CHIP' : 'SOFT',
+        shape: contact[0],
         rate: 25,
-        speed: 1.2,
-        size: 0.11,
+        speed: contact[2],
+        size: contact[1],
         life: 0.76,
         radius: 0.25,
       });
@@ -297,6 +304,10 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.pulse = 1;
       this.lightBoost = 3.2;
       this.fx.cue(this.position, this.config.zoneRadius * 0.7);
+      this.fx.burst(this.position, 30, {
+        radius: this.config.zoneRadius * 0.38, speed: this.fx.speed * 2.7,
+        size: this.fx.size, life: 0.72, spread: 1.10,
+      });
     }
     intercept(x, z) {
       return this.phase === 'impact' && !!this.rule.intercept?.(this, x, z);
@@ -446,7 +457,10 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
           part.rotation.z = i + pace * (i % 2 ? 1 : -1);
           part.scale.setScalar(0.3 + 0.7 * Math.sin(u * Math.PI));
         } else if (part.userData.rift) {
-          part.position.x = part.userData.rift * (0.46 + 0.24 * Math.sin(t * Math.PI) + 0.12 * this.pulse);
+          const side = part.userData.rift;
+          part.position.x = side * (0.39 + 0.24 * Math.sin(t * Math.PI) + 0.14 * this.pulse);
+          part.rotation.y = side * (0.11 + 0.33 * Math.sin(Math.PI * t));
+          part.rotation.z = -side * 0.10 * (1 - this.pulse);
         } else if (part.userData.jaw) {
           part.rotation.z = part.userData.jaw * (0.15 + 0.32 * Math.sin((part.position.z + 2) * 2.1 - pace * 4));
         }

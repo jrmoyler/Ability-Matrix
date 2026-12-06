@@ -167,13 +167,26 @@ export const wind=[
       return series(8,(i)=>{
         const bird=group(root);
         stream(bird,u=>[.35*sin(1.7*pi*u+i),.16*sin(pi*u)-.24*u,-.15-1.7*u],.25,'#e3ce8f',1.6);
-        const wings=[-1,1].map(s=>plaque(bird,m[(i+(s+1)/2)%2],[[0,0],[s*.38,.49],[s*.88,.4],[s*.59,.16],[s*.15,-.13]],.05));
-        for(let j=0;j<2;j++){
-          const wing=wings[j],side=j?1:-1;
-          for(let k=0;k<3;k++){
-            const plume=plaque(wing,m[k%2?1:0],[[0,0],[side*.05,.13],[side*.19,.23],[side*.42,.22],[side*.22,.10]],.035);
-            at(plume,side*(.12+k*.16),.08+k*.045,.07);
-          }
+        const wings=[-1,1].map(side=>{
+          const hinge=group(bird,side*.07,.10,.04);
+          // Fold the paper on a raised spar. The two cambers meet at the
+          // same crease so the wing stays connected during the downstroke.
+          const profile=(u)=>{
+            const span=side*(.02+1.08*u),height=.26*sin(pi*u)-.095*u;
+            const leading=.17+.23*sin(pi*u)-.50*u*u;
+            const width=(.30+.28*sin(pi*u))*(1-u);
+            return [span,height,leading,width];
+          };
+          for(const forward of [true,false])sheet(hinge,m[forward?1:0],u=>{
+            const [x,y,z,w]=profile(u),spar=[x,y,z-.33*w];
+            return forward?[[x,y-.12*w,z],spar]:[spar,[x,y-.40*w,z-w]];
+          },12);
+          wire(hinge,m[2],[[0,.02,.06],[side*.34,.22,.17],[side*.71,.20,.10],[side*1.10,-.094,-.33]],.033);
+          return hinge;
+        });
+        for(const side of [-1,1]){
+          const tail=at(gem(bird,m[side<0?0:1],.105,.62,.12,4),side*.09,.015,-.42);
+          tail.rotation.set(pi/2,0,side*.23);
         }
         const beak=at(gem(bird,m[0],.083,.27),0,.08,.33);
         beak.rotation.x=pi/2;
@@ -182,8 +195,12 @@ export const wind=[
     },
     (flock,t,L,strike)=>flock.forEach(({bird,wings},i)=>{
       const u=phase(t,i*.016,.87),a=i*TAU/8+u*3.3,r=.15+3.1*sin(pi*u),x=r*cos(a),z=r*sin(a);
-      at(bird,x,.52+1.35*sin(u*pi)+.18*sin(u*TAU*3+i),z);bird.rotation.y=-a+pi/2-u*pi;
-      wings.forEach((w,j)=>w.rotation.y=(j*2-1)*.62*sin(u*TAU*6+i));show(bird,window(t,i*.016,.98));
+      const radialSpeed=3.1*pi*cos(pi*u),tangentSpeed=3.3*r;
+      const dx=radialSpeed*cos(a)-tangentSpeed*sin(a), dz=radialSpeed*sin(a)+tangentSpeed*cos(a);
+      at(bird,x,.52+1.35*sin(u*pi)+.18*sin(u*TAU*3+i),z);
+      bird.rotation.set(-.22*cos(pi*u),Math.atan2(dx,dz),-.20*sin(pi*u),'YXZ');
+      wings.forEach((w,j)=>w.rotation.z=(j*2-1)*(.20+.69*sin(u*TAU*4+i)));
+      show(bird,window(t,i*.016,.98));
       if(u>.12&&u<.96)strike(u<.5?'outwind':'homewind',x,z,.74);
     })
   )

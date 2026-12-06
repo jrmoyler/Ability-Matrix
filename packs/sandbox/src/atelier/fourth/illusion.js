@@ -1,3 +1,4 @@
+import { theatreMask } from './TheatreMask.js';
 import { courtCard } from './courtCards.js';
 import { sculpt } from '../sculpture/surface.js';
 import { reliquaries } from '../sculpture/reliquaries.js';
@@ -136,21 +137,21 @@ const authored=[
     }},
   {id:'borrowed-faces',label:'Borrowed Faces',hint:'Two theatrical masks circle the mark, then meet face to face at its center.',cast:'zone',range:16,radius:2.4,duration:2.05,
     build(g){
-      const [teal,rose,mint,pink]=palette(), mask=plate([[-.73,.65],[-.47,.89],[.45,.88],[.74,.61],[.61,-.27],[.30,-.69],[0,-.84],[-.32,-.65],[-.65,-.26]],.16);
-      const masks=motif(g,2,(p,i)=>{piece(p,mask,i?teal:rose);
-        for(const s of [-1,1]){const eye=piece(p,plate([[-.20,0],[.01,.105],[.2,.04],[.03,-.07]],.04),i?pink:mint,s*.34,.23,.124);eye.scale.x=s;
-          piece(p,wire([[s*.18,.38],[s*.36,.48],[s*.57,.44]],.035),i?pink:mint,0,0,.13);}
-        piece(p,wire([[-.29,-.26],[0,i?-.16:-.44],[.29,-.26]],.055),i?mint:pink,0,0,.13);
-        const back=piece(p,wire([[-.62,.42],[-.44,.63],[0,.73],[.44,.63],[.62,.42]],.046),i?mint:pink,0,0,-.14);
-        for(const side of [-1,1]){const plume=piece(p,plate([[0,0],[.10,.52],[.37,.76],[.29,.22]],.09),i?rose:teal,side*.52,.62);plume.scale.x=side;}
-        const nose=piece(p,plate([[0,.23],[-.094,-.11],[.12,-.12]],.095),i?rose:teal,0,0,.14);
-        return p;});
-      const composite=joint(g);for(const sign of [-1,1]){
-        const cheek=piece(composite,plate([[0,.87],[.44,.85],[.75,.52],[.61,-.27],[.28,-.68],[0,-.84]],.21),sign>0?rose:teal);
-        cheek.scale.x=sign;
-        piece(cheek,wire([[.13,.22],[.34,.34],[.58,.18]],.074),sign>0?pink:mint,0,0,.16);
-        piece(cheek,wire([[0,-.28],[.20,sign>0?-.44:-.16],[.38,-.28]],.056),sign>0?mint:pink,0,0,.16);
-        const plume=piece(cheek,plate([[0,0],[.1,.55],[.39,.84],[.28,.26]],.10),sign>0?teal:rose,.49,.61);
+      const [teal,rose]=palette();
+      const plume=plate([[0,0],[.12,.52],[.38,.76],[.29,.22]],.09);
+      const masks=motif(g,2,(p,i)=>{
+        theatreMask(p,i?1:-1);
+        for(const side of [-1,1]){
+          const leaf=piece(p,plume,i?rose:teal,side*.49,.65);
+          leaf.scale.x=side;
+        }
+        return p;
+      });
+      const composite=joint(g);
+      theatreMask(composite,0);
+      for(const side of [-1,1]){
+        const leaf=piece(composite,plume,side>0?teal:rose,side*.49,.65);
+        leaf.scale.x=side;
       }
       return {masks,composite};
     },
