@@ -40,20 +40,31 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* The range gets the screen: a one-line top bar, the stage filling everything
+   else, and the spellbook as a side column that can be put away. Secondary
+   actions live in the More panel, which floats over the stage instead of
+   pushing it smaller. */
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
-  gap: 14px;
-  padding: 14px 16px;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 420px);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "top top" "stage book";
+  gap: 10px 12px;
+  padding: 10px 14px 12px;
   height: 100%;
   height: 100dvh;
   min-height: 0;
 }
+body.book-closed .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage"; }
+body.book-closed .book { display: none; }
+.topbar { grid-area: top; align-items: center; min-width: 0; }
+.book { grid-area: book; }
 
 /* ---------- stage ---------- */
-.stage { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.stage { grid-area: stage; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.brand h1 { margin: 0; font: 800 30px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+.brand h1 { margin: 0; font: 800 26px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.brand .tally { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand .tally { font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .screen {
   position: relative;
@@ -70,6 +81,49 @@ button { cursor: pointer; }
 .screen .loading { position: absolute; top: 10px; left: 10px; z-index: 1; max-width: calc(100% - 20px); padding: 5px 8px; border-radius: 6px; background: rgba(5, 6, 10, .82); color: var(--fg); font: 12px var(--mono); pointer-events: none; }
 .screen .loading[hidden] { display: none; }
 .now { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.now-text { min-width: 0; flex: 1; }
+.now-line { display: flex; align-items: center; gap: 4px 12px; min-width: 0; flex-wrap: wrap; }
+.now-line .facts { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+.now-line .facts span { white-space: nowrap; }
+.now #nowHint { max-height: 4.4em; overflow: auto; max-width: 72ch; }
+
+/* ---------- dock: one bar under the stage ---------- */
+.stage-dock { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: none; }
+.dock-bar { display: flex; align-items: center; gap: 8px 14px; min-width: 0; }
+.dock-bar .now { flex: 1 1 auto; }
+.main-controls { flex: none; flex-wrap: nowrap; align-items: center; }
+.main-controls .btn.primary { min-width: 84px; }
+.dock-more[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.dock-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  width: min(560px, 100%);
+  max-height: calc(var(--screen-h, 420px) - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(18, 21, 31, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 18px 50px #000b;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body.dock-open .dock-panel { display: flex; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.panel-head .row-label { margin: 0; }
+.panel-close { border: 0; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; width: 32px; height: 32px; border-radius: 8px; }
+.panel-close:hover { color: var(--fg); background: var(--panel-2); }
+.controls-extra { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.controls-extra .btn { text-align: left; }
+#moves:empty { display: none; }
+#moves { align-items: center; }
+.dock-panel .note b { color: var(--fg); }
 .now .sigil { width: 46px; height: 46px; flex: none; color: var(--a, var(--accent)); border: 1px solid var(--line); border-radius: 10px; display: grid; place-items: center; background: var(--panel); }
 .atelier-icon { display: inline-block; width: 100%; height: 100%; background: url("icons/elemental-atelier.webp") no-repeat; background-size: 1000% 1200%; background-position: calc(var(--col) * 100% / 9) calc(var(--row) * 100% / 11); }
 .now .sigil :is(svg, .cast-icon, .atelier-icon) { width: 30px; height: 30px; }
@@ -100,7 +154,14 @@ body:not(.advanced) #groupPack { display: none; }
 .chip.tone { color: var(--chip); border-color: var(--chip); }
 .chip.tone[aria-pressed="true"] { color: var(--ink); background: var(--chip); border-color: var(--chip); }
 .extra-filters { display: flex; flex-direction: column; gap: 8px; }
-.filters-toggle { display: none; align-self: flex-start; }
+.filters-toggle { align-self: flex-start; }
+.filters-toggle b { margin-left: 4px; font: 600 11px var(--mono); color: var(--accent); }
+.filters-toggle[aria-expanded="true"] b { color: inherit; }
+body:not(.filters-open) .extra-filters { display: none; }
+.filter-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.filter-row .search { flex: 1; min-width: 0; }
+.filter-row .filters-toggle { align-self: stretch; }
+.select-only { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .viewbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .count { font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .list { overflow: auto; min-height: 0; flex: 1; }
@@ -137,56 +198,59 @@ td .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; mar
 .note { color: var(--muted); font-size: 12px; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media (max-width: 900px) {
+  /* Phone and narrow tablet: top bar, stage, then the spellbook as a short
+     sheet under it. Hiding the spellbook gives the whole height to the stage. */
   .app {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) minmax(200px, 42dvh);
-    gap: 8px;
-    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
-  }
-  .stage { overflow: hidden; gap: 6px; }
-  .brand h1 { font-size: 22px; }
-  .screen { min-height: 0; }
-  .stage-dock {
-    display: flex;
-    flex-direction: column;
+    grid-template-rows: auto minmax(0, 1fr) minmax(170px, 36dvh);
+    grid-template-areas: "top" "stage" "book";
     gap: 6px;
-    flex: 0 1 auto;
-    min-height: 0;
-    max-height: min(42%, 196px);
-    overflow: auto;
-    overscroll-behavior: contain;
+    padding: max(6px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
   }
+  body.book-closed .app { grid-template-rows: auto minmax(0, 1fr); }
+  .stage { overflow: visible; gap: 6px; }
+  .brand h1 { font-size: 20px; }
+  .brand { flex-wrap: nowrap; gap: 8px; }
+  .screen { min-height: 0; }
+  .dock-bar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .now { gap: 10px; }
   .now h2 { font-size: 13px; }
   .now .sigil { width: 34px; height: 34px; }
-  .stage .note { display: none; }
-  .filters-toggle { display: inline-block; }
-  body:not(.filters-open) .extra-filters { display: none; }
-  /* The spellbook scrolls as one column on a phone, and every chip group is a
-     single swipeable row, so the filters can never squeeze the list to nothing. */
+  .now .sigil :is(svg, .cast-icon, .atelier-icon) { width: 24px; height: 24px; }
+  .now:not(.open) .facts { display: none; }
+  .now-line .facts { flex-basis: 100%; flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
+  .main-controls { display: grid; grid-template-columns: 1fr 1.4fr 1fr auto auto; gap: 6px; }
+  .main-controls .btn { padding-left: 8px; padding-right: 8px; min-width: 0; }
+  .dock-panel { width: 100%; padding: 10px; }
+  .controls-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters-toggle { display: inline-flex; }
   .book { overflow-y: auto; overscroll-behavior: contain; padding: 10px; gap: 8px; }
   .filters { gap: 6px; }
   .chips, .viewbar { flex-wrap: nowrap; }
   #elementChips, .extra-filters .chips, .viewbar .chips { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   #elementChips::-webkit-scrollbar, .extra-filters .chips::-webkit-scrollbar, .viewbar .chips::-webkit-scrollbar { display: none; }
+  .viewbar .select-only { display: none; }
   .chip { flex: none; min-height: 32px; }
   .list { flex: none; overflow: visible; min-height: 0; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .card { min-height: 48px; }
   .btn { min-height: 40px; flex: none; }
-  .controls { gap: 6px; flex-wrap: nowrap; overflow-x: auto; }
-  body:not(.dock-open) .controls-extra,
-  body:not(.dock-open) #moves,
-  body:not(.dock-open) #facts,
-  body:not(.dock-open) #preset { display: none !important; }
+  .controls { gap: 6px; }
+  #moves { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .brand .tally { display: none; }
 }
 @media (max-width: 900px) and (max-height: 520px) {
-  .app { grid-template-rows: minmax(0, 1fr) minmax(120px, 40dvh); }
-  .brand h1 { font-size: 18px; }
-  .stage-dock { max-height: min(46%, 132px); }
-}
-@media (min-width: 901px) {
-  .stage-dock { display: contents; }
-  .dock-more { display: none; }
+  /* Phone on its side: spellbook beside the stage, not under it. */
+  .app { grid-template-columns: minmax(0, 1fr) minmax(220px, 34vw); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top" "stage book"; }
+  body.book-closed .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage"; }
+  .brand h1 { font-size: 16px; }
+  .brand-tools .btn { min-height: 28px; }
+  .dock-bar { flex-direction: row; align-items: center; }
+  .now .details-toggle, .now-line .facts { display: none; }
+  .main-controls { display: flex; }
+  .btn { min-height: 34px; }
 }
 
 /* ---------- app shell: install, guide, offline ---------- */
@@ -232,9 +296,7 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
   .guide-body { padding: 16px 16px 6px; min-height: 0; }
   .guide-foot { padding-left: 16px; padding-right: 16px; }
   .brand-tools .btn { min-height: 32px; }
-  .brand { flex-wrap: wrap; row-gap: 2px; }
-  .brand-tools { order: 2; }
-  .brand .tally { order: 3; flex-basis: 100%; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand .tally { font-size: 10px; flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .meter > i { transition: none; } }
 </style>
@@ -242,70 +304,84 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
 <body>
 
 <div class="app">
-  <section class="stage" aria-label="Casting range">
-    <div class="brand">
-      <h1>Ability Matrix</h1>
-      <span class="tally" id="tally">loading spellbook&hellip;</span>
-      <div class="brand-tools">
-        <span class="net-pill" id="netPill" role="status">Offline</span>
-        <button class="btn" id="installBtn" type="button" hidden>Install app</button>
-        <button class="btn" id="helpBtn" type="button" aria-haspopup="dialog">Guide</button>
-      </div>
+  <header class="brand topbar">
+    <h1>Ability Matrix</h1>
+    <span class="tally" id="tally">loading spellbook&hellip;</span>
+    <div class="brand-tools">
+      <span class="net-pill" id="netPill" role="status">Offline</span>
+      <button class="btn" id="installBtn" type="button" hidden>Install app</button>
+      <button class="btn" id="bookToggle" type="button" aria-expanded="true" aria-controls="book" title="Show or hide the spellbook">Spellbook</button>
+      <button class="btn" id="helpBtn" type="button" aria-haspopup="dialog">Guide</button>
     </div>
-    <div class="screen">
+  </header>
+
+  <section class="stage" aria-label="Casting range">
+    <div class="screen" id="screen">
       <div class="loading" id="loading" role="status">Preparing the range &mdash; compiling shaders&hellip;</div>
       <iframe id="stage" title="Casting range" allow="autoplay; fullscreen"></iframe>
     </div>
     <div class="stage-dock">
-    <div class="now" id="now">
-      <div class="sigil" id="nowSigil"></div>
-      <div style="min-width:0">
-        <h2 id="nowName">&mdash;</h2>
-        <button type="button" class="details-toggle" id="descriptionToggle" aria-expanded="false" aria-controls="nowHint">Details</button>
-        <p id="nowHint" hidden></p>
+    <div class="dock-panel" id="dockPanel" role="region" aria-label="More actions">
+      <div class="panel-head">
+        <span class="row-label">Actions</span>
+        <button class="panel-close" id="dockClose" type="button" aria-label="Close more actions">&times;</button>
       </div>
+      <div class="controls controls-extra">
+        <button class="btn" id="armBtn">Arm (aim it yourself)</button>
+        <button class="btn" id="autoBtn">Auto-cast</button>
+        <button class="btn" id="gauntletBtn">Run gauntlet</button>
+        <button class="btn" id="dummyBtn">Reset targets</button>
+        <button class="btn" id="pauseBtn">Pause</button>
+        <button class="btn" id="editorBtn">VFX editor</button>
+        <button class="btn" id="presetBtn">Preset JSON</button>
+      </div>
+      <div class="controls" id="moves"></div>
+      <div class="preset" id="preset">
+        <p class="note" id="presetHelp">The live settings for this ability, including anything you changed in the VFX editor.</p>
+        <textarea id="presetText" readonly></textarea>
+        <div class="controls">
+          <button class="btn" id="copyPreset">Copy preset</button>
+          <button class="btn" id="applyPreset">Apply edited JSON</button>
+          <button class="btn" id="resetPreset">Reset to shipped defaults</button>
+        </div>
+      </div>
+      <p class="note">Click the stage, then <b>W A S D</b> to walk, <b>Shift</b> to run, <b>Space</b> to dash. <b>[</b> and <b>]</b> step through the spellbook. On a phone use the stick, drag the right side to look, and tap to cast. The full scene renders on every screen &mdash; nothing is stripped.</p>
     </div>
     <section id="encounter" hidden aria-label="Combat encounter">
       <strong id="encounterTitle"></strong>
       <p class="note" id="encounterHint"></p>
       <div class="controls" id="encounterMoves"></div>
     </section>
-    <div class="facts" id="facts"></div>
-    <div class="controls">
-      <button class="btn" id="prevBtn" type="button" aria-label="Previous ability">&lsaquo; Prev</button>
-      <button class="btn primary" id="castBtn">Cast</button>
-      <button class="btn" id="nextBtn" type="button" aria-label="Next ability">Next &rsaquo;</button>
-      <button class="btn" id="clearBtn">Clear</button>
-      <button class="btn dock-more" id="dockMore" type="button" aria-expanded="false">More</button>
-    </div>
-    <div class="controls controls-extra">
-      <button class="btn" id="armBtn">Arm (aim it yourself)</button>
-      <button class="btn" id="autoBtn">Auto-cast</button>
-      <button class="btn" id="gauntletBtn">Run gauntlet</button>
-      <button class="btn" id="dummyBtn">Reset targets</button>
-      <button class="btn" id="pauseBtn">Pause</button>
-      <button class="btn" id="editorBtn">VFX editor</button>
-      <button class="btn" id="presetBtn">Preset JSON</button>
-    </div>
-    <div class="controls" id="moves"></div>
-    <p class="note">Click the stage, then <b>W A S D</b> to walk, <b>Shift</b> to run, <b>Space</b> to dash. On a phone use the stick, drag the right side to look, and tap to cast. The full scene renders on every screen — nothing is stripped.</p>
-    <div class="preset" id="preset">
-      <p class="note" id="presetHelp">The live settings for this ability, including anything you changed in the VFX editor.</p>
-      <textarea id="presetText" readonly></textarea>
-      <div class="controls">
-        <button class="btn" id="copyPreset">Copy preset</button>
-        <button class="btn" id="applyPreset">Apply edited JSON</button>
-        <button class="btn" id="resetPreset">Reset to shipped defaults</button>
+    <div class="dock-bar">
+      <div class="now" id="now">
+        <div class="sigil" id="nowSigil"></div>
+        <div class="now-text">
+          <div class="now-line">
+            <h2 id="nowName">&mdash;</h2>
+            <button type="button" class="details-toggle" id="descriptionToggle" aria-expanded="false" aria-controls="nowHint">Details</button>
+            <div class="facts" id="facts"></div>
+          </div>
+          <p id="nowHint" hidden></p>
+        </div>
+      </div>
+      <div class="controls main-controls">
+        <button class="btn" id="prevBtn" type="button" aria-label="Previous ability">&lsaquo; Prev</button>
+        <button class="btn primary" id="castBtn">Cast</button>
+        <button class="btn" id="nextBtn" type="button" aria-label="Next ability">Next &rsaquo;</button>
+        <button class="btn" id="clearBtn">Clear</button>
+        <button class="btn dock-more" id="dockMore" type="button" aria-expanded="false" aria-controls="dockPanel">More</button>
       </div>
     </div>
     </div>
   </section>
 
-  <section class="book" aria-label="Spellbook">
+  <section class="book" id="book" aria-label="Spellbook">
     <div class="filters">
-      <input class="search" id="q" type="search" placeholder="Search &mdash; fire, frost, summon, chain, cast3&hellip;" aria-label="Search abilities">
+      <div class="filter-row">
+        <input class="search" id="q" type="search" placeholder="Search &mdash; fire, frost, summon, chain, cast3&hellip;" aria-label="Search abilities">
+        <button type="button" class="chip filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="extraFilters">Filters<b id="filterCount" hidden></b></button>
+      </div>
       <div class="chips" id="elementChips" aria-label="Elements"></div>
-      <button type="button" class="chip filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="extraFilters">Filters</button>
       <div class="extra-filters" id="extraFilters">
         <div class="chips" id="kindChips" aria-label="Ability types"></div>
         <div class="chips" id="castChips" aria-label="Cast aim"></div>
@@ -314,7 +390,7 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
     </div>
     <div class="viewbar">
       <span class="count" id="count"></span>
-      <label><input type="checkbox" id="selectOnly"> Select without casting</label>
+      <label class="select-only"><input type="checkbox" id="selectOnly"> Select without casting</label>
       <div class="chips">
         <button class="chip" id="groupElement" aria-pressed="true">By element</button>
         <button class="chip quiet" id="groupPack" aria-pressed="false">By pack</button>
@@ -598,20 +674,35 @@ $('presetBtn').onclick = () => {
   if (open) openDock();
   if (open) { $('presetText').readOnly = false; send({ matrix: 'getPreset', uid: current.uid }); }
 };
-function openDock() {
-  document.body.classList.add('dock-open');
-  const more = $('dockMore');
-  if (!more) return;
-  more.classList.add('on');
-  more.setAttribute('aria-expanded', 'true');
-  more.textContent = 'Less';
-}
-$('dockMore').onclick = () => {
-  const open = document.body.classList.toggle('dock-open');
-  $('dockMore').classList.toggle('on', open);
+/** The More panel floats over the bottom of the stage; it never resizes it. */
+function setDock(open) {
+  document.body.classList.toggle('dock-open', open);
   $('dockMore').setAttribute('aria-expanded', open ? 'true' : 'false');
-  $('dockMore').textContent = open ? 'Less' : 'More';
-};
+}
+function openDock() { setDock(true); }
+$('dockMore').onclick = () => setDock(!document.body.classList.contains('dock-open'));
+$('dockClose').onclick = () => { setDock(false); $('dockMore').focus(); };
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('dock-open') && !$('guide').open) { setDock(false); $('dockMore').focus(); }
+});
+// Clicking into the stage (the frame takes focus) puts the panel away, unless
+// the preset editor is open: that is work in progress, not a passing glance.
+window.addEventListener('blur', () => {
+  setTimeout(() => {
+    if (document.activeElement === frame && !$('preset').classList.contains('open')) setDock(false);
+  }, 0);
+});
+/** The spellbook column can be put away to give the stage the whole window. */
+function setBook(open, save = true) {
+  document.body.classList.toggle('book-closed', !open);
+  $('bookToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('bookToggle').classList.toggle('on', open);
+  if (save) store.set('bookOpen', open);
+}
+setBook(store.get('bookOpen', true), false);
+$('bookToggle').onclick = () => setBook(document.body.classList.contains('book-closed'));
+// The More panel may be as tall as the stage it covers, and no taller.
+new ResizeObserver(([entry]) => document.documentElement.style.setProperty('--screen-h', `${Math.round(entry.contentRect.height)}px`)).observe($('screen'));
 $('copyPreset').onclick = async () => {
   const text = $('presetText').value;
   try { await navigator.clipboard.writeText(text); toast('Preset copied'); }
@@ -672,6 +763,9 @@ function emptyCopy() {
 function render() {
   const items = visible();
   $('count').textContent = `${items.length} shown`;
+  const narrowed = (Object.keys(KINDS).length - filters.kind.size) + filters.cast.size + filters.pack.size;
+  $('filterCount').hidden = !narrowed;
+  $('filterCount').textContent = narrowed ? String(narrowed) : '';
   const list = $('list');
   if (!items.length) { list.innerHTML = `<p class="note">${emptyCopy()}</p>`; return; }
   if (filters.view === 'table') {
@@ -733,6 +827,7 @@ $('descriptionToggle').onclick = () => {
   hint.hidden = !hint.hidden;
   $('descriptionToggle').setAttribute('aria-expanded', String(!hint.hidden));
   $('descriptionToggle').textContent = hint.hidden ? 'Details' : 'Hide details';
+  $('now').classList.toggle('open', !hint.hidden);
 };
 $('filtersToggle').onclick = () => {
   const open = document.body.classList.toggle('filters-open');
