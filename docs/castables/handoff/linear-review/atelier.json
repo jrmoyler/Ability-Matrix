@@ -45,7 +45,14 @@
         "struckBodies": 1
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/kilnshutters",
+      "peakFrame": 35,
+      "calls": 128,
+      "triangles": 408024,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/brandskipper",
@@ -93,7 +100,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/brandskipper",
+      "peakFrame": 34,
+      "calls": 115,
+      "triangles": 390295,
+      "changedTorsoPixels": 945,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/matchbook",
@@ -141,7 +155,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/matchbook",
+      "peakFrame": 38,
+      "calls": 126,
+      "triangles": 396861,
+      "changedTorsoPixels": 948,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/chimneycoil",
@@ -189,7 +210,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/chimneycoil",
+      "peakFrame": 30,
+      "calls": 126,
+      "triangles": 391844,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/slagladle",
@@ -237,7 +265,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/slagladle",
+      "peakFrame": 37,
+      "calls": 128,
+      "triangles": 409972,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/rimedial",
@@ -285,7 +320,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/rimedial",
+      "peakFrame": 35,
+      "calls": 121,
+      "triangles": 391152,
+      "changedTorsoPixels": 948,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/snowshoeprints",
@@ -333,7 +375,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/snowshoeprints",
+      "peakFrame": 42,
+      "calls": 124,
+      "triangles": 404497,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/iceauger",
@@ -381,7 +430,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/iceauger",
+      "peakFrame": 37,
+      "calls": 126,
+      "triangles": 397470,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/coldpleat",
@@ -429,7 +485,14 @@
         "struckBodies": 1
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/coldpleat",
+      "peakFrame": 34,
+      "calls": 121,
+      "triangles": 391678,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/brinicles",
@@ -477,7 +540,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/brinicles",
+      "peakFrame": 40,
+      "calls": 125,
+      "triangles": 447821,
+      "changedTorsoPixels": 950,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/jacobslift",
@@ -525,7 +595,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/jacobslift",
+      "peakFrame": 34,
+      "calls": 127,
+      "triangles": 434442,
+      "changedTorsoPixels": 946,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/fulgurkite",
@@ -573,7 +650,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/fulgurkite",
+      "peakFrame": 40,
+      "calls": 125,
+      "triangles": 396632,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/rotarygap",
@@ -621,7 +705,14 @@
         "struckBodies": 1
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/rotarygap",
+      "peakFrame": 41,
+      "calls": 126,
+      "triangles": 427924,
+      "changedTorsoPixels": 949,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/stormstitch",
@@ -669,7 +760,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/stormstitch",
+      "peakFrame": 39,
+      "calls": 126,
+      "triangles": 408276,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/thunderstylus",
@@ -717,7 +815,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/thunderstylus",
+      "peakFrame": 38,
+      "calls": 132,
+      "triangles": 405036,
+      "changedTorsoPixels": 963,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/scooptide",
@@ -765,7 +870,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/scooptide",
+      "peakFrame": 43,
+      "calls": 129,
+      "triangles": 424010,
+      "changedTorsoPixels": 947,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/nautiluswake",
@@ -813,7 +925,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/nautiluswake",
+      "peakFrame": 39,
+      "calls": 126,
+      "triangles": 412624,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/upwellingsteps",
@@ -861,7 +980,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/upwellingsteps",
+      "peakFrame": 41,
+      "calls": 122,
+      "triangles": 437296,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/raincomb",
@@ -909,7 +1035,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/raincomb",
+      "peakFrame": 33,
+      "calls": 125,
+      "triangles": 410046,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/beadchain",
@@ -957,7 +1090,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/beadchain",
+      "peakFrame": 42,
+      "calls": 126,
+      "triangles": 444638,
+      "changedTorsoPixels": 965,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/trilithon",
@@ -1005,7 +1145,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/trilithon",
+      "peakFrame": 48,
+      "calls": 124,
+      "triangles": 394926,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/taluszipper",
@@ -1053,7 +1200,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/taluszipper",
+      "peakFrame": 40,
+      "calls": 124,
+      "triangles": 400712,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/cairnfall",
@@ -1101,7 +1255,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/cairnfall",
+      "peakFrame": 39,
+      "calls": 111,
+      "triangles": 393250,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/mortarwheel",
@@ -1149,7 +1310,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/mortarwheel",
+      "peakFrame": 40,
+      "calls": 131,
+      "triangles": 400840,
+      "changedTorsoPixels": 965,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/screeabacus",
@@ -1197,7 +1365,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/screeabacus",
+      "peakFrame": 41,
+      "calls": 130,
+      "triangles": 414890,
+      "changedTorsoPixels": 962,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/cleavage-keel",
@@ -1245,7 +1420,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/cleavage-keel",
+      "peakFrame": 34,
+      "calls": 150,
+      "triangles": 394282,
+      "changedTorsoPixels": 965,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/amethyst-carillon",
@@ -1293,7 +1475,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/amethyst-carillon",
+      "peakFrame": 45,
+      "calls": 264,
+      "triangles": 412290,
+      "changedTorsoPixels": 964,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/tourmaline-suture",
@@ -1341,7 +1530,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/tourmaline-suture",
+      "peakFrame": 38,
+      "calls": 236,
+      "triangles": 419328,
+      "changedTorsoPixels": 967,
+      "upperQuartile": 161
+    }
   },
   {
     "uid": "matrix-atelier/beryl-escapement",
@@ -1389,7 +1585,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/beryl-escapement",
+      "peakFrame": 36,
+      "calls": 178,
+      "triangles": 406458,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 161
+    }
   },
   {
     "uid": "matrix-atelier/opal-stairwell",
@@ -1437,7 +1640,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/opal-stairwell",
+      "peakFrame": 43,
+      "calls": 208,
+      "triangles": 407634,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/swallowtail-tack",
@@ -1485,7 +1695,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/swallowtail-tack",
+      "peakFrame": 35,
+      "calls": 142,
+      "triangles": 395056,
+      "changedTorsoPixels": 995,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/sirocco-bellows",
@@ -1533,7 +1750,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/sirocco-bellows",
+      "peakFrame": 42,
+      "calls": 228,
+      "triangles": 421520,
+      "changedTorsoPixels": 996,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/eyewall-iris",
@@ -1581,7 +1805,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/eyewall-iris",
+      "peakFrame": 35,
+      "calls": 188,
+      "triangles": 400996,
+      "changedTorsoPixels": 993,
+      "upperQuartile": 161
+    }
   },
   {
     "uid": "matrix-atelier/leeward-ladder",
@@ -1629,7 +1860,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/leeward-ladder",
+      "peakFrame": 44,
+      "calls": 213,
+      "triangles": 402610,
+      "changedTorsoPixels": 994,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/dustwing-migration",
@@ -1677,7 +1915,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/dustwing-migration",
+      "peakFrame": 41,
+      "calls": 292,
+      "triangles": 404816,
+      "changedTorsoPixels": 1001,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/hammered-interval",
@@ -1725,7 +1970,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/hammered-interval",
+      "peakFrame": 44,
+      "calls": 177,
+      "triangles": 437836,
+      "changedTorsoPixels": 1002,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/bent-note",
@@ -1773,7 +2025,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/bent-note",
+      "peakFrame": 34,
+      "calls": 146,
+      "triangles": 408798,
+      "changedTorsoPixels": 993,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/pedal-reeds",
@@ -1821,7 +2080,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/pedal-reeds",
+      "peakFrame": 40,
+      "calls": 316,
+      "triangles": 495086,
+      "changedTorsoPixels": 995,
+      "upperQuartile": 161
+    }
   },
   {
     "uid": "matrix-atelier/skin-and-rim",
@@ -1869,7 +2135,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/skin-and-rim",
+      "peakFrame": 37,
+      "calls": 186,
+      "triangles": 434562,
+      "changedTorsoPixels": 999,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/rest-scissors",
@@ -1917,7 +2190,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/rest-scissors",
+      "peakFrame": 34,
+      "calls": 157,
+      "triangles": 416328,
+      "changedTorsoPixels": 1000,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/samara-return",
@@ -1965,7 +2245,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/samara-return",
+      "peakFrame": 38,
+      "calls": 162,
+      "triangles": 401560,
+      "changedTorsoPixels": 997,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/sundew-palms",
@@ -2013,7 +2300,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/sundew-palms",
+      "peakFrame": 40,
+      "calls": 273,
+      "triangles": 432126,
+      "changedTorsoPixels": 995,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/lantern-husks",
@@ -2061,7 +2355,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/lantern-husks",
+      "peakFrame": 44,
+      "calls": 197,
+      "triangles": 408502,
+      "changedTorsoPixels": 996,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/bramble-shuttle",
@@ -2109,7 +2410,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/bramble-shuttle",
+      "peakFrame": 41,
+      "calls": 194,
+      "triangles": 408092,
+      "changedTorsoPixels": 1001,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/oakfall-cache",
@@ -2157,7 +2465,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/oakfall-cache",
+      "peakFrame": 47,
+      "calls": 190,
+      "triangles": 413428,
+      "changedTorsoPixels": 998,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/gall-retort",
@@ -2205,7 +2520,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/gall-retort",
+      "peakFrame": 44,
+      "calls": 165,
+      "triangles": 408914,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/adder-fan",
@@ -2253,7 +2575,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/adder-fan",
+      "peakFrame": 34,
+      "calls": 241,
+      "triangles": 420500,
+      "changedTorsoPixels": 1003,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/vesper-pomander",
@@ -2301,7 +2630,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/vesper-pomander",
+      "peakFrame": 44,
+      "calls": 170,
+      "triangles": 409810,
+      "changedTorsoPixels": 996,
+      "upperQuartile": 160
+    }
   },
   {
     "uid": "matrix-atelier/slug-script",
@@ -2349,7 +2685,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/slug-script",
+      "peakFrame": 47,
+      "calls": 201,
+      "triangles": 411440,
+      "changedTorsoPixels": 1019,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/bitter-capsule",
@@ -2397,7 +2740,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/bitter-capsule",
+      "peakFrame": 38,
+      "calls": 136,
+      "triangles": 401656,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/lanterncrossing",
@@ -2445,7 +2795,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/lanterncrossing",
+      "peakFrame": 42,
+      "calls": 120,
+      "triangles": 403098,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/luxweaver",
@@ -2493,7 +2850,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/luxweaver",
+      "peakFrame": 26,
+      "calls": 124,
+      "triangles": 401196,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/needlecamera",
@@ -2541,7 +2905,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/needlecamera",
+      "peakFrame": 28,
+      "calls": 122,
+      "triangles": 403314,
+      "changedTorsoPixels": 1012,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/heliograph",
@@ -2589,7 +2960,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/heliograph",
+      "peakFrame": 31,
+      "calls": 126,
+      "triangles": 400576,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/chromafold",
@@ -2637,7 +3015,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/chromafold",
+      "peakFrame": 29,
+      "calls": 121,
+      "triangles": 398960,
+      "changedTorsoPixels": 1012,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/pilgrimstairs",
@@ -2685,7 +3070,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/pilgrimstairs",
+      "peakFrame": 38,
+      "calls": 125,
+      "triangles": 410920,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/mercydoors",
@@ -2733,7 +3125,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/mercydoors",
+      "peakFrame": 42,
+      "calls": 119,
+      "triangles": 404026,
+      "changedTorsoPixels": 1016,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/livingrubric",
@@ -2781,7 +3180,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/livingrubric",
+      "peakFrame": 39,
+      "calls": 120,
+      "triangles": 401522,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/vesperscales",
@@ -2829,7 +3235,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/vesperscales",
+      "peakFrame": 41,
+      "calls": 121,
+      "triangles": 407178,
+      "changedTorsoPixels": 1014,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/brimminggrail",
@@ -2877,7 +3290,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/brimminggrail",
+      "peakFrame": 41,
+      "calls": 117,
+      "triangles": 402864,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/spectralbinary",
@@ -2925,7 +3345,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/spectralbinary",
+      "peakFrame": 36,
+      "calls": 127,
+      "triangles": 414526,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/ladleofstars",
@@ -2973,7 +3400,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/ladleofstars",
+      "peakFrame": 38,
+      "calls": 127,
+      "triangles": 406704,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/galaxywheel",
@@ -3021,7 +3455,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/galaxywheel",
+      "peakFrame": 35,
+      "calls": 127,
+      "triangles": 417190,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/heliopausesail",
@@ -3069,7 +3510,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/heliopausesail",
+      "peakFrame": 36,
+      "calls": 126,
+      "triangles": 399150,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/violettransit",
@@ -3117,7 +3565,14 @@
         "struckBodies": 1
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/violettransit",
+      "peakFrame": 37,
+      "calls": 124,
+      "triangles": 413607,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/rochelimit",
@@ -3165,7 +3620,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/rochelimit",
+      "peakFrame": 41,
+      "calls": 130,
+      "triangles": 413536,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/tidalterrace",
@@ -3213,7 +3675,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/tidalterrace",
+      "peakFrame": 43,
+      "calls": 119,
+      "triangles": 408160,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/inversionrain",
@@ -3261,7 +3730,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/inversionrain",
+      "peakFrame": 41,
+      "calls": 121,
+      "triangles": 411682,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/masscalipers",
@@ -3309,7 +3785,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/masscalipers",
+      "peakFrame": 34,
+      "calls": 129,
+      "triangles": 410208,
+      "changedTorsoPixels": 1019,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/monolithcascade",
@@ -3357,7 +3840,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/monolithcascade",
+      "peakFrame": 40,
+      "calls": 124,
+      "triangles": 404946,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/gloammoth",
@@ -3405,7 +3895,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/gloammoth",
+      "peakFrame": 32,
+      "calls": 130,
+      "triangles": 408000,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/longhound",
@@ -3453,7 +3950,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/longhound",
+      "peakFrame": 36,
+      "calls": 131,
+      "triangles": 403464,
+      "changedTorsoPixels": 1017,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/nightgnomon",
@@ -3501,7 +4005,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/nightgnomon",
+      "peakFrame": 38,
+      "calls": 128,
+      "triangles": 402324,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/cellardoor",
@@ -3549,7 +4060,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/cellardoor",
+      "peakFrame": 37,
+      "calls": 127,
+      "triangles": 405614,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/thornstitch",
@@ -3597,7 +4115,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/thornstitch",
+      "peakFrame": 35,
+      "calls": 127,
+      "triangles": 404472,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/oubliette-reel",
@@ -3645,7 +4170,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/oubliette-reel",
+      "peakFrame": 37,
+      "calls": 157,
+      "triangles": 420140,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/missing-carriage",
@@ -3693,7 +4225,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/missing-carriage",
+      "peakFrame": 30,
+      "calls": 700,
+      "triangles": 888676,
+      "changedTorsoPixels": 964,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/negative-keel",
@@ -3741,7 +4280,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/negative-keel",
+      "peakFrame": 34,
+      "calls": 185,
+      "triangles": 419270,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/hollow-spindle",
@@ -3789,7 +4335,14 @@
         "struckBodies": 1
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/hollow-spindle",
+      "peakFrame": 35,
+      "calls": 170,
+      "triangles": 420406,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/blank-monument",
@@ -3837,7 +4390,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/blank-monument",
+      "peakFrame": 32,
+      "calls": 219,
+      "triangles": 411864,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/red-seamstress",
@@ -3885,7 +4445,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/red-seamstress",
+      "peakFrame": 32,
+      "calls": 203,
+      "triangles": 421116,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/marrow-lamprey",
@@ -3933,7 +4500,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/marrow-lamprey",
+      "peakFrame": 29,
+      "calls": 205,
+      "triangles": 414992,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/ventricle-bellows",
@@ -3981,7 +4555,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/ventricle-bellows",
+      "peakFrame": 37,
+      "calls": 171,
+      "triangles": 416492,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/carmine-pennon",
@@ -4029,7 +4610,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/carmine-pennon",
+      "peakFrame": 29,
+      "calls": 177,
+      "triangles": 411974,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/ruby-diving-bell",
@@ -4077,7 +4665,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/ruby-diving-bell",
+      "peakFrame": 30,
+      "calls": 191,
+      "triangles": 423464,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/royal-imprimatur",
@@ -4125,7 +4720,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/royal-imprimatur",
+      "peakFrame": 29,
+      "calls": 179,
+      "triangles": 413098,
+      "changedTorsoPixels": 1015,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/meridian-divider",
@@ -4173,7 +4775,14 @@
         "struckBodies": 1
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/meridian-divider",
+      "peakFrame": 36,
+      "calls": 170,
+      "triangles": 415974,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/casting-bones",
@@ -4221,7 +4830,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/casting-bones",
+      "peakFrame": 41,
+      "calls": 238,
+      "triangles": 418406,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/quill-of-erasure",
@@ -4269,7 +4885,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/quill-of-erasure",
+      "peakFrame": 30,
+      "calls": 209,
+      "triangles": 415696,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/folio-falcon",
@@ -4317,7 +4940,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/folio-falcon",
+      "peakFrame": 29,
+      "calls": 159,
+      "triangles": 407884,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/venetian-wink",
@@ -4365,7 +4995,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/venetian-wink",
+      "peakFrame": 29,
+      "calls": 193,
+      "triangles": 414206,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/painted-ladies",
@@ -4413,7 +5050,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/painted-ladies",
+      "peakFrame": 34,
+      "calls": 260,
+      "triangles": 429992,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/three-card-omen",
@@ -4461,7 +5105,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/three-card-omen",
+      "peakFrame": 37,
+      "calls": 139,
+      "triangles": 404056,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/impossible-stair",
@@ -4509,7 +5160,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/impossible-stair",
+      "peakFrame": 40,
+      "calls": 241,
+      "triangles": 414828,
+      "changedTorsoPixels": 1019,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/borrowed-faces",
@@ -4557,7 +5215,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/borrowed-faces",
+      "peakFrame": 32,
+      "calls": 136,
+      "triangles": 411664,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/almanac-fall",
@@ -4605,7 +5270,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/almanac-fall",
+      "peakFrame": 37,
+      "calls": 433,
+      "triangles": 453966,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 156
+    }
   },
   {
     "uid": "matrix-atelier/meridian-trial",
@@ -4653,7 +5325,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/meridian-trial",
+      "peakFrame": 35,
+      "calls": 255,
+      "triangles": 424020,
+      "changedTorsoPixels": 1018,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/exposure-strip",
@@ -4701,7 +5380,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/exposure-strip",
+      "peakFrame": 29,
+      "calls": 361,
+      "triangles": 427612,
+      "changedTorsoPixels": 1020,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/escapement-bite",
@@ -4749,7 +5435,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/escapement-bite",
+      "peakFrame": 31,
+      "calls": 231,
+      "triangles": 419740,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/leap-second",
@@ -4797,7 +5490,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/leap-second",
+      "peakFrame": 30,
+      "calls": 347,
+      "triangles": 427060,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 159
+    }
   },
   {
     "uid": "matrix-atelier/vaulting-spar",
@@ -4845,7 +5545,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/vaulting-spar",
+      "peakFrame": 27,
+      "calls": 179,
+      "triangles": 409684,
+      "changedTorsoPixels": 1025,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/banked-slalom",
@@ -4893,7 +5600,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/banked-slalom",
+      "peakFrame": 30,
+      "calls": 263,
+      "triangles": 415716,
+      "changedTorsoPixels": 1026,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/lemniscate-silk",
@@ -4941,7 +5655,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/lemniscate-silk",
+      "peakFrame": 34,
+      "calls": 209,
+      "triangles": 409384,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/relay-handoff",
@@ -4989,7 +5710,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/relay-handoff",
+      "peakFrame": 29,
+      "calls": 234,
+      "triangles": 415912,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/skipjack-trio",
@@ -5037,7 +5765,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/skipjack-trio",
+      "peakFrame": 31,
+      "calls": 262,
+      "triangles": 419358,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/pick-and-place",
@@ -5085,7 +5820,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/pick-and-place",
+      "peakFrame": 40,
+      "calls": 297,
+      "triangles": 432038,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/pen-plotter",
@@ -5133,7 +5875,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/pen-plotter",
+      "peakFrame": 39,
+      "calls": 182,
+      "triangles": 413244,
+      "changedTorsoPixels": 1014,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/optical-checksum",
@@ -5181,7 +5930,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/optical-checksum",
+      "peakFrame": 30,
+      "calls": 192,
+      "triangles": 412776,
+      "changedTorsoPixels": 1021,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/perforator-bed",
@@ -5229,7 +5985,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/perforator-bed",
+      "peakFrame": 31,
+      "calls": 291,
+      "triangles": 430040,
+      "changedTorsoPixels": 1015,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/packet-switch",
@@ -5277,7 +6040,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/packet-switch",
+      "peakFrame": 36,
+      "calls": 219,
+      "triangles": 416202,
+      "changedTorsoPixels": 1023,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/recoil-brake",
@@ -5325,7 +6095,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/recoil-brake",
+      "peakFrame": 30,
+      "calls": 223,
+      "triangles": 436942,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/caustic-hammer",
@@ -5373,7 +6150,14 @@
         "struckBodies": 3
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/caustic-hammer",
+      "peakFrame": 34,
+      "calls": 268,
+      "triangles": 435406,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/cradle-transfer",
@@ -5421,7 +6205,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/cradle-transfer",
+      "peakFrame": 35,
+      "calls": 227,
+      "triangles": 445640,
+      "changedTorsoPixels": 1024,
+      "upperQuartile": 157
+    }
   },
   {
     "uid": "matrix-atelier/fulcrum-flip",
@@ -5469,7 +6260,14 @@
         "struckBodies": 2
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/fulcrum-flip",
+      "peakFrame": 30,
+      "calls": 230,
+      "triangles": 417150,
+      "changedTorsoPixels": 1015,
+      "upperQuartile": 158
+    }
   },
   {
     "uid": "matrix-atelier/torsion-release",
@@ -5517,6 +6315,13 @@
         "struckBodies": 1
       }
     ],
-    "tablet": null
+    "tablet": {
+      "uid": "matrix-atelier/torsion-release",
+      "peakFrame": 32,
+      "calls": 259,
+      "triangles": 415884,
+      "changedTorsoPixels": 1022,
+      "upperQuartile": 158
+    }
   }
 ]

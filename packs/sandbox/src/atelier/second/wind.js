@@ -57,10 +57,11 @@ export const wind=[
   spell('sirocco-bellows','Sirocco Bellows','wind','Pleated sails squeeze shut and expel three widening pressure fronts.','#e5f5be','line',16,2.4,2.7,
     root=>{
       const m=palette('wind','#3a3432','#9b6b49','#edcf96',.22);
-      // Present the outlet in profile. The brass lip sits on the start
-      // of the damage lane when the bellows is fully open.
-      const yaw=1.24,lipDistance=2.65;
-      const sails=group(root,-sin(yaw)*lipDistance,.52,-cos(yaw)*lipDistance);
+      // Hinge the whole instrument around its lip. It opens beside the
+      // caster, with the handles pointing back and the outlet facing the lane.
+      const yaw=.79,lipDistance=2.65;
+      const mouth=group(root,-.78,.70,0);
+      const sails=group(mouth,-sin(yaw)*lipDistance,-.18,-cos(yaw)*lipDistance);
       sails.rotation.y=yaw;
       const contour=[[-.18,1.54],[-.48,1.03],[-.89,.35],[-1.05,-.52],[-.81,-1.24],[-.26,-1.55],[.26,-1.55],[.81,-1.24],[1.05,-.52],[.89,.35],[.48,1.03],[.18,1.54]];
       const boards=[-1,1].map(sign=>{
@@ -92,11 +93,13 @@ export const wind=[
       at(revolve(nozzle,m[1],[[.31,-.32],[.36,-.25],[.22,.02],[.18,.66],[.27,.94],
         [.43,1.18],[.44,1.28],[.36,1.28],[.30,1.13],[.15,.66]],20),0,0,0).rotation.x=pi/2;
       at(loop(nozzle,m[2],.41,.053),0,0,1.27).rotation.x=pi/2;
-      const airJet=group(root,0,.69,0);
+      const airJet=group(root,mouth.position.x,mouth.position.y,0);
+      // The first tangent matches the brass outlet. At the far end the
+      // jet has turned parallel to the pressure fronts on the lane center.
       for(const hand of [-1,1])stream(airJet,u=>[
-        .92*sin(pi*u*.75),hand*.17*sin(TAU*u)+.17*sin(pi*u),u*1.37
-      ],.24,'#e2f7ce',1.8);
-      return {sails,boards,folds,airJet,waves:series(3,i=>{
+        -mouth.position.x*sin(pi*u/2),hand*.105*sin(TAU*u)+.10*sin(pi*u),1.21*u
+      ],.18,'#e2f7ce',1.8);
+      return {mouth,boards,folds,airJet,waves:series(3,i=>{
         const p=group(root);
         for(const side of [-1,1]){
           for(let j=0;j<2;j++)stream(p,u=>[
@@ -111,8 +114,10 @@ export const wind=[
         return p;
       })};
     },
-    ({sails,boards,folds,airJet,waves},t,L,strike)=>{
-      const breath=sin(phase(t,.08,.68)*3*pi)**2;show(sails,window(t,0,.84));
+    ({mouth,boards,folds,airJet,waves},t,L,strike)=>{
+      const breath=sin(phase(t,.08,.68)*3*pi)**2;
+      mouth.position.z=airJet.position.z=Math.min(.68,.15*L);
+      show(mouth,.57*window(t,0,.84));
       const current=Math.min(2,Math.max(0,Math.floor((t-.15)/.19)));
       const jet=sin(pi*phase(t,.15+current*.19,.33+current*.19));
       show(airJet,jet);airJet.scale.z*=Math.min(1,L/4);

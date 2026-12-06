@@ -60,9 +60,13 @@ let browser;
 try {
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--js-flags=--expose-gc', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', invocation ? '--js-flags=--expose-gc' : '--renderer-process-limit=2', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
-  const page = await browser.newPage({ viewport: { width: 1120, height: 720 }, deviceScaleFactor: 0.65, serviceWorkers: 'block' });
+  const page = await browser.newPage({
+    viewport: invocation ? { width: 1120, height: 720 } : { width: 1440, height: 900 },
+    deviceScaleFactor: invocation ? 0.65 : 0.75,
+    serviceWorkers: 'block'
+  });
   const errors = [];
   page.on('crash', () => {
     console.error('Chromium renderer crashed');
@@ -80,13 +84,13 @@ try {
     }
   });
   await applyCaptureShadowBudget(page);
-  await page.addInitScript(() => {
+  await page.addInitScript(invocation => {
     if (!location.pathname.endsWith('/packs/sandbox/index.html')) return;
     const url = new URL(location.href);
     url.searchParams.set('warm', '0');
-    url.searchParams.set('shotBackend', 'webgl2');
+    if (invocation) url.searchParams.set('shotBackend', 'webgl2');
     history.replaceState(null, '', url);
-  });
+  }, invocation);
   const location = duel ? '/?duel=1&cpu=codex/solarlash&difficulty=apprentice&encounter=aegis-backdraft' : '/#mechanics_worldshape_continental-uprising';
   await page.goto('http://127.0.0.1:' + server.address().port + location, {
     waitUntil: 'domcontentloaded'
@@ -182,7 +186,7 @@ try {
       try {
         deadline(uid,mode);
         inputs=[];
-        await frame.evaluate(() => window.gc?.());
+        if (invocation) await frame.evaluate(() => window.gc?.());
         await d.reset(uid,mode);
         const before=await ledger();
         await d.select(uid);

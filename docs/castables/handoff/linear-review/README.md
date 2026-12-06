@@ -18,6 +18,8 @@ Cinder Fall lights the ground before the rock lands and leaves dark, raised fiss
 
 ## Elemental Atelier
 
+[Fire through Sound review](atelier-notes-a.md) · [Nature through Void review](atelier-notes-b.md) · [Blood through Force, per-cast notes](atelier-notes-c.tsv)
+
 The five columns sample 10%, 33%, 55%, 79% and 94% of each cast's lifetime. A fixed 30 Hz simulation advances the normal movement, animation and combat systems. The manual route arms the selected spell, points the ground indicator at 5.4 m and confirms. Each sheet uses the same 8 m camera. Its frames are ordered by elapsed simulation time, so the precise contact column varies with the spell.
 
 | Element | Five casts in display order |
@@ -45,6 +47,21 @@ The five columns sample 10%, 33%, 55%, 79% and 94% of each cast's lifetime. A fi
 | [Motion](atelier/motion.webp) | Vaulting Spar, Banked Slalom, Figure Eight Silk, Relay Handoff, Skipjack Trio |
 | [Tech](atelier/tech.webp) | Pick and Place, Pen Plotter, Optical Checksum, Jacquard Punch, Packet Switch |
 | [Force](atelier/force.webp) | Recoil Brake, Caustic Hammer, Cradle Transfer, Fulcrum Flip, Torsion Release |
+
+## Tablet spellbook captures
+
+All 115 cards were tapped in the staged production shell at the normal camera distance. Each page shows the cast at 52% of its lifetime. After each cast retired, the replay hid and restored the actor at a fixed camera and sampled the torso. The upper-quartile channel value ranged from 156 to 161 out of 255, with at least 945 changed torso pixels per cast. The touch sweep used software WebGL and reduced shadow resolution. [Per-cast measurements and manual gameplay frames](atelier.json)
+
+- [Kiln Shutters through Fulgur Kite](tablet/page-01.webp)
+- [Rotary Spark Gap through Quern and Runner](tablet/page-02.webp)
+- [Scree Abacus through Hammered Interval](tablet/page-03.webp)
+- [Bent Note through Vesper Pomander](tablet/page-04.webp)
+- [Slug Script through Brimming Grail](tablet/page-05.webp)
+- [Spectral Binary through Long Hound](tablet/page-06.webp)
+- [Night Gnomon through Carmine Pennon](tablet/page-07.webp)
+- [Ruby Diving Bell through Almanac Fall](tablet/page-08.webp)
+- [Meridian Trial through Optical Checksum](tablet/page-09.webp)
+- [Jacquard Punch through Torsion Release](tablet/page-10.webp)
 
 ## What to look for in combat
 
