@@ -10,6 +10,7 @@ import { BurstMode } from '../../../effects/BurstSphere.js';
 import { getColor } from '../../../utils/color.js';
 import { saturate, Easing } from '../../../utils/math.js';
 import { prefersReducedMotion } from '../ExpansionAtmosphere.js';
+import { ForkBolts, STORM_VIOLET, STORM_CYAN } from '../../storm-identity/ForkBolts.js';
 import { createCloudGeometry, createGroundQuad, createStrandGeometry, createWarpQuad } from './ThunderheadParasiteGeometry.js';
 import {
   createBoltMaterial,
@@ -392,6 +393,9 @@ export class ThunderheadParasiteAbility extends Ability {
     this.warp.frustumCulled = false;
     this.group.add(this.warp);
 
+    /* ---- forked lightning: leader strands, the retaliation fork, sheet flashes ---- */
+    this.forks = new ForkBolts(this.group, { capacity: 1500, name: 'ThunderheadForks', renderOrder: 17 });
+
     /* ---- gameplay state (original) ---- */
     this.targetId = null;
     this.bridge = null;
@@ -773,6 +777,7 @@ export class ThunderheadParasiteAbility extends Ability {
     this._writeTether(attached, height, scale, strike, fade);
     if (travelling) this._writeLeash(height, scale);
     this._writeStrike(strike, height, scale);
+    this._writeForks(attached, travelling, height, scale, strike, fade);
 
     /* --- ground and warp --- */
     this.shadow.position.set(this.cloudPosition.x, 0, this.cloudPosition.z);
@@ -835,6 +840,60 @@ export class ThunderheadParasiteAbility extends Ability {
     // Idle crackle, swelling to full on a strike.
     const flicker = 0.6 + 0.4 * Math.sin(this.age * 37 + Math.sin(this.age * 11) * 3);
     this.strandMaterial.userData.sync(c, (c.strandOpacity * flicker + strike) * fade);
+  }
+
+  /**
+   * Forked lightning over the ribbons: stepped leaders feeling down from the
+   * belly onto the host while attached, a big forking bolt on every strike, and
+   * cloud-to-cloud sheet flashes that light the crown from inside.
+   */
+  _writeForks(attached, travelling, height, scale, strike, fade) {
+    const c = this.config;
+    const fb = this.forks;
+    fb.begin();
+    const rate = this._reduced ? 3 : Math.max(8, c.strandFlicker);
+    const tick = Math.floor(this.age * rate);
+    const belly = height - 0.35 * scale * c.cloudFlatten;
+    if (travelling) {
+      _a.set(this.origin.x + this.direction.x * 0.5, 1.4, this.origin.z + this.direction.z * 0.5);
+      fb.bolt(_a.x, _a.y, _a.z, this.cloudPosition.x, belly, this.cloudPosition.z, {
+        seed: tick, width: 0.04, jag: 0.12, segs: 10, forks: 2, forkLen: 0.2, intensity: 1.5 * (1 - this.u * 0.4) * fade, color: STORM_VIOLET
+      });
+    } else if (fade > 0.01) {
+      // Idle leaders: a couple of thin forked channels always searching down.
+      if (attached) {
+        const n = Math.min(3, Math.max(0, Math.floor(c.strandCount)));
+        for (let i = 0; i < n; i++) {
+          const a = (i / Math.max(1, n)) * TAU + this._spin;
+          const hot = 0.5 + 0.5 * Math.sin(this.age * 23 + i * 2.1);
+          fb.bolt(
+            this.cloudPosition.x + Math.cos(a) * c.strandSpread * scale, belly, this.cloudPosition.z + Math.sin(a) * c.strandSpread * scale,
+            this.attachPosition.x + Math.cos(a) * 0.12, c.strandReach, this.attachPosition.z + Math.sin(a) * 0.12,
+            { seed: tick * 7 + i * 43, width: 0.026, jag: 0.14, segs: 8, forks: 2, forkLen: 0.3, intensity: (0.7 + 1.0 * hot + strike * 1.6) * fade, color: STORM_CYAN }
+          );
+        }
+      }
+      // The retaliation: a thick forking bolt belly to feet.
+      if (strike > 0.02) {
+        fb.bolt(this.cloudPosition.x, belly, this.cloudPosition.z, this.attachPosition.x, 0.05, this.attachPosition.z, {
+          seed: this._strikeRoll * 3 + Math.floor(this.age * 30), width: 0.085, jag: 0.11, segs: 12, forks: 5, forkLen: 0.42,
+          intensity: (1.4 + 2.4 * strike) * fade, color: STORM_VIOLET, taper: 0.7, flash: 0.7
+        });
+        fb.blob(this.attachPosition.x, 0.25, this.attachPosition.z, 1.1 * (0.5 + strike), 2.4 * strike * fade, 0.55, 0.5, 1);
+        fb.blob(this.cloudPosition.x, belly, this.cloudPosition.z, 1.2 * scale, 1.8 * strike * fade, 0.5, 0.5, 1);
+      }
+      // Sheet / intra-cloud lightning: a forked flash across the belly and a glow.
+      if (this._sheet > 0.18) {
+        const sx = this.cloudPosition.x + this._sheetPos.x * scale;
+        const sz = this.cloudPosition.z + this._sheetPos.z * scale;
+        const sy = height + (this._sheetPos.y - 0.15) * scale;
+        fb.bolt(sx - 0.9 * scale, sy, sz - 0.2 * scale, sx + 0.9 * scale, sy - 0.15 * scale, sz + 0.25 * scale, {
+          seed: tick * 5 + 11, width: 0.05 * scale, jag: 0.16, segs: 11, forks: 4, forkLen: 0.3, intensity: 2.2 * this._sheet * fade, color: STORM_VIOLET
+        });
+        fb.blob(sx, sy, sz, 1.5 * scale, 1.4 * this._sheet * fade, 0.5, 0.5, 1);
+      }
+    }
+    fb.end();
   }
 
   /** In flight: one crackling strand from the caster's hand to the stormlet. */
@@ -1066,6 +1125,8 @@ export class ThunderheadParasiteAbility extends Ability {
     this.strike.visible = false;
     for (const mesh of this.strikeBranches) mesh.visible = false;
     this.flare.visible = false;
+    this.forks.begin();
+    this.forks.end();
   }
 
   dispose() {
@@ -1081,6 +1142,7 @@ export class ThunderheadParasiteAbility extends Ability {
     this.strikeMaterial.dispose();
     this.flareGeometry.dispose();
     this.flareMaterial.dispose();
+    this.forks.dispose();
     this.shadowGeometry.dispose();
     this.shadowMaterial.dispose();
     this.warpGeometry.dispose();

@@ -1,5 +1,6 @@
 import { TorusGeometry, Vector3 } from 'three';
 import { assembly, sculpture, surface, turned } from './Sculpture.js';
+import { createHolyRadiance } from '../../holy/HolyRadiance.js';
 
 const first = new Vector3(),
   last = new Vector3(),
@@ -84,5 +85,8 @@ export function createSignature() {
     p.rotation.set(0.59 + s.beat * 0.55, cast.age * 2.8, 0.36 * Math.sin(cast.age * 4.1));
     p.scale.setScalar(0.85);
   });
-  return assembly(chain, seal);
+  return assembly(
+    assembly(chain, seal),
+    createHolyRadiance({ zone: false, radius: () => 2.1, pillars: 4, haloSize: 0.5, height: 1.35, glyph: 0.85, motes: 60 })
+  );
 }

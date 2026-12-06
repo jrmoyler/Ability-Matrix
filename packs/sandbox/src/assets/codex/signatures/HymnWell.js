@@ -2,6 +2,7 @@ import { plate, lathe, chased, polar, clamp, tau } from './ChasedMetal.js';
 import { veil } from './Veil.js';
 import { assembly } from './Sculpture.js';
 import { sinceImpact } from './Profiles.js';
+import { createHolyRadiance } from '../../holy/HolyRadiance.js';
 
 const [deep, body, trim, light] = ['#342e32', '#775846', '#c7a775', '#f7e0aa'];
 
@@ -114,5 +115,5 @@ export function createSignature() {
       return clamp(t * 5) * Math.exp(-0.65 * t);
     }
   });
-  return assembly(assembly(pipe, reed), breath);
+  return assembly(assembly(assembly(pipe, reed), breath), createHolyRadiance({ pillars: 7, haloSize: 0.55 }));
 }

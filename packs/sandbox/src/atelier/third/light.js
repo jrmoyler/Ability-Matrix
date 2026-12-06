@@ -39,6 +39,14 @@ export const lights = [
       }
       const pool=.54+glint*.98;
       b.put('lanternprint',x,.055,z,pool,1,pool,0,0,yaw);
+      // Radiance: each lamp is a small sun. A halo of light stands round the
+      // paper, a lens star burns at the burner, and a soft shaft falls from
+      // the lamp to the patch of floor it is lighting.
+      const bloom=fold*(.62+.38*glint);
+      b.put('veil',x,y,z,.95*bloom,1.25*h*bloom+.2,.95*bloom,1);
+      b.put('veil',x,y,z,.5*bloom,.62*h*bloom+.1,.5*bloom,3);
+      b.star(x,y,z,.58*bloom+.1*glint,1);
+      b.put('veil',x,(y-h)*.5,z,.3+.3*glint,(y-h)*.5,.3+.3*glint,0);
       if(glint>.01)b.put('veil',x,y-h-.11,z,.22,.29,.22,0);
       if(t>beat+.045&&t<beat+.16)hit(i,x,z,1.43);
     }
@@ -53,6 +61,13 @@ export const lights = [
       b.stick(s*w,.30,begin,s*w*(1-2*f),i<row?.30:.91,z,.052,i===row?1:0);
       b.put('bronze',s*w,.19,begin,.17,.30,.21);
       if(i<row)b.stick(-s*w,.30,begin+d/steps*.68,s*w,.30,begin+d/steps*.32,.031,2);
+      // The threads are light: each laid strand glows along its length and
+      // crosses its neighbours in additive white, so the weave brightens at
+      // every crossing instead of reading as orange cord.
+      const x1=s*w*(1-2*f),zm=(begin+z)/2;
+      b.put('veil',(s*w+x1)/2,i<row?.31:.6,zm,Math.max(.05,Math.abs(s*w-x1)/2),.1,.11+.05*sin(t*9+i),i===row?3:1);
+      if(i<row)b.put('veil',0,.32,begin+d/steps*.5,w,.07,.07,3);
+      if(i<row)b.star(s*w*(1-2*f),.31,z,.2+.06*sin(t*8+i*2),1);
     }
     for(const s of [-1,1]){
       b.stick(s*w,.27,0,s*w,.27,Math.max(.01,head),.035,2);
@@ -61,6 +76,10 @@ export const lights = [
     }
     b.put('bronze',shuttle,.96,head,.60,.37,.44);
     b.put('prism',shuttle,1.09,head,.22,.23,.38,3,0,Math.PI/2);
+    // The shuttle is the light's source: a flare, a halo and a beam leading the strand.
+    b.star(shuttle,1.05,head,.95,1);
+    b.put('veil',shuttle,1.05,head,.75,.6,.75,1);
+    b.put('veil',shuttle,.9,head+.9,.12,.12,.9,3);
     b.put('gem',shuttle+side*.32,.96,head,.24,.11,.14,3);
     if(rowZ>.4)b.put('wovenprint',0,.042,rowZ*.50,1.28,1,rowZ*.48,2);
     if(t>.07&&t<.83)hit('warp',0,p*d,1.6);
@@ -86,6 +105,10 @@ export const lights = [
     }
     b.put('bronze',-.74,.63,focus-.65,.16,.18,.36,2);
     b.put('bronze',.74,.63,focus-.65,.16,.18,.36,2);
+    // The pinhole is a point of white light: a lens star burns in the aperture
+    // and a cone of light leaves it toward the projected image.
+    b.star(0,1.37,focus,.5+.35*phase(t,.2,.4),1);
+    b.put('veil',0,1.37,focus,.42,.42,.42,1);
     if(t<.43){
       const gather=phase(t,.015,.29);
       for(let n=-1;n<=1;n++){
@@ -94,6 +117,8 @@ export const lights = [
     }
     if(fan>0){
       b.stick(.32,1.37,focus+.22,cx-.47*fan,cy,cz,.044,3);
+      b.put('veil',(cx*.5)*.9,(1.37+cy)/2,(focus+cz)/2,.5*fan+.05,.34*fan+.05,(cz-focus)*.5,1);
+      b.star(cx,cy,cz,.5*fan,1);
       b.put('veil',cx,cy,cz,fan*.54,fan*.54,.16,3);
       b.put('pinholeprint',cx,.058,cz,1.42*fan,1,1.09*fan,3,0,-.19);
       if(t<.76)hit('image',cx,cz,1.08);

@@ -133,8 +133,8 @@ export const ROYAL_REGALIA = {
   // The lower crescent holds a pointed, three-towered skyline.
   shadow: relief(
     'king-of-the-last-night',
-    ['#22243a', '#55576d', '#bfa9de'],
-    ['#77739a', '#d1b9e8'],
+    ['#07040e', '#1c1430', '#8a68ff'],
+    ['#2c2050', '#8a70e0'],
     5,
     0.69,
     0.33,

@@ -1,6 +1,6 @@
 import { surfaceFamily } from './animated.js';
 
-export const holySurface=surfaceFamily('holy',['#81492c','#efc285','#fff3c3'],`
+export const holySurface=surfaceFamily('holy',['#a8741f','#f7d487','#fffbe6'],`
   float tessera=pow(.5+.5*cos(27.*u+3.*abs(v)+i),9.);
   float inset=exp(-abs(abs(v)-.53)*15.);
   color=mix(body,middle,.26+.63*lambert)+trim*(.18*inset+.44*edge+.25*rim+.15*tessera);

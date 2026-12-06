@@ -1,6 +1,6 @@
 import { surfaceFamily } from './animated.js';
 
-export const shadowSurface=surfaceFamily('shadow',['#251630','#796a98','#bfd0ef'],`
+export const shadowSurface=surfaceFamily('shadow',['#07040e','#2a1b46','#8a76d6'],`
   float barbs=.5+.5*cos(27.*u-3.*abs(v)+i);
   float silver=pow(barbs,13.)*(.36+.64*abs(v));
   color=mix(body,middle,.14+.36*lambert)+trim*(.18*silver+.24*edge+.22*rim);

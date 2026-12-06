@@ -26,9 +26,9 @@ export const FIELD_PALETTES = {
   'jetstream-province': ['#effffa', '#60d7ba', '#207b78', '#123845'],
   'resonant-amphitheater': ['#fff4dc', '#f3ac73', '#8c4f59', '#30223c'],
   'primeval-reclamation': ['#efffb4', '#97cd60', '#40804a', '#202e1e'],
-  'blight-territory': ['#ffea9d', '#dac440', '#944876', '#391b38'],
+  'blight-territory': ['#efffa0', '#a2d233', '#5d2a72', '#1a1124'],
   'solar-meridian': ['#ffffd8', '#ffce69', '#d18431', '#523124'],
-  'consecrated-ground': ['#ffffff', '#dfdbc0', '#759ea7', '#31474c'],
+  'consecrated-ground': ['#fffbe6', '#ffe08a', '#d99a2e', '#4a3010'],
   'celestial-fracture': ['#e8f0ff', '#c6a0ff', '#6264ad', '#211f49'],
   ...DOMAIN_PALETTES,
 };
@@ -259,47 +259,113 @@ function sculpture(style, variation) {
       );
     }
   } else if (style === 'blight-territory') {
+    // Toxic bloat-glands rather than forest mushrooms: a necrotic violet stalk carries an
+    // acid-green bulb armoured in ivory thorns and pustules; ropes of slime hang from its
+    // rim and gather in a black glossy pool at the foot.
     for (let i = 0; i < 6; i++) {
       const a = i * 2.399,
         r = i ? 0.67 : 0,
         x = Math.cos(a) * r,
         z = Math.sin(a) * r,
         h = i ? 0.51 + 0.39 * ((i + variation) % 3) : 1.85,
-        w = i ? 0.46 : 0.83;
+        w = i ? 0.46 : 0.83,
+        acid = i % 2 ? '#74a82c' : '#98c734';
       lathe(
         [
-          [0.21, 0],
-          [0.27, 0.12],
-          [0.12, 0.65 * h],
-          [0.17, h],
+          [0.0, 0.0],
+          [0.9, 0.012],
+          [1.06, 0.035],
+          [1.1, 0.075],
+          [0.74, 0.1],
+          [0.0, 0.11],
         ],
-        '#bd9b94',
+        '#16210f',
+        [x, 0, z],
+        [w * 1.35, 1, w * 1.35],
+      );
+      lathe(
+        [
+          [0.3, 0],
+          [0.34, 0.1],
+          [0.19, 0.5 * h],
+          [0.14, 0.82 * h],
+          [0.2, h],
+        ],
+        '#352044',
         [x, 0, z],
       );
       lathe(
         [
-          [0.08, -0.06],
-          [0.62, -0.13],
-          [1, -0.05],
-          [1.05, 0.02],
-          [0.84, 0.16],
-          [0.55, 0.29],
-          [0.03, 0.35],
+          [0.08, 0],
+          [0.5, 0.1],
+          [0.92, 0.4],
+          [1.0, 0.78],
+          [0.8, 1.16],
+          [0.42, 1.44],
+          [0.12, 1.56],
+          [0, 1.6],
         ],
-        i % 2 ? '#ad7157' : '#915573',
-        [x, h, z],
-        [w, w, w],
+        acid,
+        [x, h - 0.04, z],
+        [w * 0.92, w * 0.92, w * 0.92],
       );
-      for (let j = 0; j < 7; j++) {
-        const b = (TAU * j) / 7;
+      lathe(
+        [
+          [0.0, 0],
+          [0.4, 0.05],
+          [0.55, 0.3],
+          [0.3, 0.62],
+          [0.0, 0.72],
+        ],
+        '#d6f067',
+        [x, h + 1.12 * w, z],
+        [w * 0.62, w * 0.62, w * 0.62],
+      );
+      for (let j = 0; j < 9; j++) {
+        const b = (TAU * j) / 9 + i,
+          cb = Math.cos(b),
+          sb = Math.sin(b),
+          y = h + w * (0.4 + 0.5 * ((j * 0.37) % 1)),
+          rr = w * (0.95 - 0.28 * ((y - h) / (1.4 * w)));
+        blade(
+          [
+            [x + rr * 0.9 * cb, y, z + rr * 0.9 * sb],
+            [x + (rr + 0.2 * w) * cb, y + 0.1 * w, z + (rr + 0.2 * w) * sb],
+            [x + (rr + 0.5 * w) * cb, y + 0.42 * w, z + (rr + 0.5 * w) * sb],
+          ],
+          0.06 * (0.5 + w),
+          '#ece6aa',
+          b,
+        );
+      }
+      for (let j = 0; j < 4; j++) {
+        const b = (TAU * j) / 4 + 0.7 * i,
+          cb = Math.cos(b),
+          sb = Math.sin(b),
+          rim = w * 0.86,
+          end = 0.2 * h + 0.14 * ((i + j) % 3),
+          px = x + (rim + 0.08) * cb,
+          pz = z + (rim + 0.08) * sb;
         pipe(
           [
-            [x + 0.1 * Math.cos(b), h - 0.02, z + 0.1 * Math.sin(b)],
-            [x + 0.6 * w * Math.cos(b), h - 0.105 * w, z + 0.6 * w * Math.sin(b)],
-            [x + w * Math.cos(b), h - 0.035 * w, z + w * Math.sin(b)],
+            [x + rim * cb, h + 0.18 * w, z + rim * sb],
+            [px, h * 0.72, pz],
+            [px, end + 0.24, pz],
           ],
-          0.023,
-          '#eac578',
+          0.03,
+          '#a9d93c',
+        );
+        lathe(
+          [
+            [0, -0.12],
+            [0.08, -0.07],
+            [0.115, 0.02],
+            [0.07, 0.14],
+            [0.0, 0.3],
+          ],
+          '#dff56b',
+          [px, end, pz],
+          [1.1, 1.1, 1.1],
         );
       }
     }
@@ -352,7 +418,7 @@ function sculpture(style, variation) {
         [0.62, 0.45],
         [0.48, 0.48],
       ],
-      '#89999b',
+      '#cdb98a',
     );
     for (const axis of [0, Math.PI / 2])
       for (const side of [-1, 1]) {
@@ -370,9 +436,14 @@ function sculpture(style, variation) {
           brass,
         );
       }
-    add(new IcosahedronGeometry(0.27, 1), '#9cd2ca', [0, 1.34, 0], [0.68, 1.7, 0.68]);
+    add(new IcosahedronGeometry(0.27, 1), '#ffe9ad', [0, 1.34, 0], [0.68, 1.7, 0.68]);
+    // A nimbus over the lancet and a small cross finial: reverence before ornament.
+    hoop(0.5, 0.035, '#ffe9ad', [0, 2.62, 0], [Math.PI / 2, 0, 0]);
+    hoop(0.42, 0.02, brass, [0, 2.62, 0], [Math.PI / 2, 0, 0]);
+    add(new IcosahedronGeometry(0.1, 0), '#fff6d0', [0, 2.34, 0], [0.55, 2.4, 0.55]);
+    add(new IcosahedronGeometry(0.1, 0), '#fff6d0', [0, 2.42, 0], [1.6, 0.5, 0.55]);
     hoop(0.74, 0.046, brass, [0, 0.62, 0], [Math.PI / 2, 0, 0]);
-    const jewels = variation ? ['#9fb4cc', '#846aa1'] : ['#559c9d', '#a5d6af'];
+    const jewels = variation ? ['#ffd47a', '#f0a8a0'] : ['#ffcf66', '#fff0b8'];
     for (let i = 0; i < 8; i++) {
       const angle = (TAU * i) / 8,
         x = 0.35 * Math.cos(angle),

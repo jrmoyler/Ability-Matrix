@@ -20,6 +20,7 @@ export default {
     glyph: '<path d="M32 86V40L40 28V86"/><path d="M46 86V22L54 12L62 22V86"/><path d="M68 86V40L76 30V86"/><path d="M18 86H82"/><path d="M78 62V74M72 68H84M73 63L83 73M83 63L73 73"/>'
   },
   settings: {
+    radiance: 1, // gain of the additive light shafts, spokes and lens flares (0 = off)
     /* --- the cast itself --- */
     range: 18, // maximum cast distance, metres
     minRange: 2, // closer than this and the cast is refused

@@ -1,5 +1,4 @@
-import { poseSignature } from './poseSignature.js';
-import { createSignature } from '../../assets/codex/signatures/RotorStack.js';
+import { createSignature } from '../../assets/codex/signatures/RotorStackWind.js';
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
@@ -362,7 +361,14 @@ export class RotorStackAbility extends Ability {
     this.voiceMaterial.userData.sync(st);
     this.detailMaterial.userData.sync(st);
     this.heroMaterial.userData.sync(st);
-    poseSignature(this, TWIST, ZONE, st, c, g);
+    // Wind has no solid mass: the authored form is the swept-ribbon signature; the old metal pieces stay hidden
+    // and the energy layers breathe round it as a faint pressure envelope.
+    this.detail.hide();
+    this.rig.hide();
+    this.signature.update(this, st, c, g);
+    this.bodyMaterial.uniforms.uOpacity.value *= 0.5;
+    this.voiceMaterial.uniforms.uOpacity.value *= 0.55;
+    this.lensMaterial.uniforms.uWarp.value *= 0.7;
     this.groundMaterial.uniforms.uOpacity.value *= 2.15;
     const show = fade > 0.02 && (grow > 0.02 || open > 0.02);
     this.body.visible = show;

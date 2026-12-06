@@ -547,7 +547,7 @@ function sculptWaveInstruments(v, group, preset) {
       mesh('base','iron',side*2,0.11,z,0.44,0.9,0.52);
       mesh('shaft','bronze',side*2,0.32,z,0.87,0.48,0.87);
     }
-    const center=mesh('shard','storm',0,2.46,0,0.17,0.38,0.17);
+    const center=mesh('shard','gold',0,2.46,0,0.17,0.38,0.17);
     moving(center,'wave-votive',0);
   } else {
     preset.localShapes.forEach((area,i)=>{

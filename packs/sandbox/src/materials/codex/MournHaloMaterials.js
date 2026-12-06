@@ -845,11 +845,15 @@ const FLAME_FRAGMENT = /* glsl */ `
   varying float vRim;
   varying float vLife;
   void main() {
-    vec3 color = mix(uCore, uBody, smoothstep(0.08, 0.55, vH));
-    color = mix(color, uTip, smoothstep(0.55, 1.0, vH));
-    // Brighter through the middle of the flame than at its skin.
-    float a = pow(vRim, 1.3) * (1.0 - smoothstep(0.7, 1.0, vH)) * smoothstep(0.0, 0.06, vH);
-    gl_FragColor = vec4(color * a * uGlow * uGlobalGlow * vLife, 1.0);
+    // Shadow-flame: a body of ink (uTip) that eats the light behind it, with
+    // the colour carried only on its rim and licking tip, not through the middle.
+    float edge = pow(1.0 - vRim, 1.4);
+    vec3 ink = uTip;
+    vec3 lit = mix(uBody, uCore, smoothstep(0.35, 1.0, edge) * (1.0 - smoothstep(0.0, 0.7, vH)));
+    vec3 color = mix(ink, lit * uGlow * uGlobalGlow, clamp(edge * 1.4 + smoothstep(0.55, 1.0, vH) * 0.5, 0.0, 1.0));
+    float a = (1.0 - smoothstep(0.62, 1.0, vH)) * smoothstep(0.0, 0.05, vH) * vLife;
+    a *= 0.72 + 0.28 * edge;
+    gl_FragColor = vec4(color, a);
   }
 `;
 
@@ -858,7 +862,7 @@ export function createMournHaloFlameMaterial() {
     transparent: true,
     depthWrite: false,
     depthTest: true,
-    blending: AdditiveBlending,
+    blending: NormalBlending,
     toneMapped: false,
     uniforms: sharedUniforms({
       uFlicker: { value: 0.3 },

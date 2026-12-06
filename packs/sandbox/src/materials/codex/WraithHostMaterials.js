@@ -389,7 +389,10 @@ const WRAITH_FRAGMENT = /* glsl */ `
     if (mask < 0.003) discard;
     vec2 screenUV = gl_FragCoord.xy / uResolution;
     mask *= softFade(uSceneDepth, screenUV, vViewZ, uCameraNear, uCameraFar, uSoftFade);
-    gl_FragColor = vec4(color, clamp(mask, 0.0, 1.0));
+    // Shade, not ghost: drawn over the scene (not added to it) so the cloak
+    // is a body of darkness with only its rim, eyes and fray carrying light.
+    float cover = clamp(max(haze * 1.7, fres * 0.9) + eye * 0.5 + fray, 0.0, 1.0);
+    gl_FragColor = vec4(color, clamp(mask * cover, 0.0, 1.0));
   }
 `;
 
@@ -399,7 +402,7 @@ export function createWraithMaterial() {
     transparent: true,
     depthWrite: false,
     depthTest: true,
-    blending: AdditiveBlending,
+    blending: NormalBlending,
     side: DoubleSide,
     toneMapped: false,
     uniforms: sharedUniforms({

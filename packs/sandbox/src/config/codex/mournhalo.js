@@ -32,7 +32,7 @@ export default {
     zoneRadius: 4.2, // circle radius for zone casts, metres
 
     /* --- light --- */
-    lightColor: '#ff9a40',
+    lightColor: '#7a5cff',
     lightIntensity: 3.6, // the glow riding the cast (the flames; it drops as they are snuffed)
     lightRadius: 11,
     lightFlicker: 0.4, // 0..1 how much it shimmers
@@ -225,20 +225,20 @@ export default {
     colorHaloDeep: '#030204', // deep: iron in shadow
     colorHaloBody: '#131116', // body: iron in the sun
     colorHaloRim: '#4a3a78', // tint: the rim light
-    colorHaloEmber: '#ffa850', // core: the ember
+    colorHaloEmber: '#9d84ff', // core: the ember
 
     /* --- 13 · the candles --- */
-    flameSize: 0.4, // flame height, metres
+    flameSize: 0.62, // flame height, metres
     flameWidth: 0.15, // flame width, metres
     flameGlow: 1.0, // flame brightness
-    flameFlicker: 0.35, // 0..1 how much they flicker
+    flameFlicker: 0.7, // 0..1 how much they flicker
     flameLean: 0.55, // radians they lean in as they gutter before the snuff
     flameTrail: 160, // sparks per second the flames shed in flight
     snuffAt: 0.5, // seconds after the beat the snuff starts
     snuffSpan: 0.3, // seconds the snuff takes to run round the crown
-    colorFlameCore: '#fff0c8',
-    colorFlameBody: '#ff962a',
-    colorFlameTip: '#4a1606',
+    colorFlameCore: '#efe6ff',
+    colorFlameBody: '#7a4cff',
+    colorFlameTip: '#07040e',
 
     /* --- 14 · smoke --- */
     smokePuff: 16, // smoke puffs off each wick as it is snuffed
@@ -258,7 +258,7 @@ export default {
     poolBurn: 1, // the ring burned where the crown lies
     poolShade: 0.45, // the shade inside the crown
     poolOpacity: 1, // 0 hides the pool
-    colorPoolLight: '#9a6230',
+    colorPoolLight: '#4a3aa0',
     colorPoolSoot: '#09080b',
     colorPoolAsh: '#2c2932'
   }

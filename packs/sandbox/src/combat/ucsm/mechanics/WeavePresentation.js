@@ -1,5 +1,6 @@
 import { buildCircuitBeat } from './WeaveFinalArt.js';
 import { buildNetworkSculpture, sculptMaterial } from './WeaveSculptures.js';
+import { buildHydrostaticFountain } from './HydrostaticFountain.js';
 import { WAVE_STYLE } from './weave-wave.js';
 import { Group, Mesh, Points } from 'three';
 import { carvedWeaveMesh, weaveMetalwork } from './WeaveMetalwork.js';
@@ -200,16 +201,11 @@ export function buildWeaveAnchor(v, g, data) {
       v.mesh('sphere', 'storm', g, 0.38 * Math.cos(angle), 2.11, -0.38 * Math.sin(angle), 0.095);
     }
   } else if (form === 'water') {
-    // Water: a teardrop reservoir cradled by tilted bronze hoops.
-    v.mesh(pylon, color, g, 0, 0.05, 0, 1, 1, 1);
-    for (let i = 0; i < 3; i++) {
-      const angle = (i * TAU) / 3;
-      const spillway = carvedWeaveMesh(v, style, frame, g);
-      spillway.rotation.y = angle;
-      const droplet = v.mesh('sphere', 'water', g, .76 * Math.cos(angle), 1.42, -.76 * Math.sin(angle), .055, .11, .055);
-      droplet.userData.weaveSlide = { a: [droplet.position.x, 1.43, droplet.position.z],
-        b: [.62 * Math.cos(angle), .42, -.62 * Math.sin(angle)], phase: i / 3, speed: 1.4 };
-    }
+    // Water: a bronze cistern, a rippling surface and six arches thrown out of
+    // the spout (see HydrostaticFountain). It replaces the old teardrop egg in
+    // bronze fins, which read as a caged crystal rather than water.
+    buildHydrostaticFountain(v, g);
+    return true;
   } else if (form === 'stone') {
     // Two fault faces tilt away from the seam. Displaced bedding planes
     // expose their broken ends instead of wrapping the column in hoops.

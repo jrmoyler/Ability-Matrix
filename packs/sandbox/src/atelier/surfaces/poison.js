@@ -27,7 +27,8 @@ export const poisonSurface=surfaceFamily('poison',['#403349','#91a746','#f2ed85'
     float a=end-.45*u*f,r=.43+2.52*u+v*.32*sin(PI*u);
     vec3 p=vec3(r*sin(a),.75+.23*i/4.+.40*sin(PI*u)-.43*abs(v)*u,
       r*cos(a)*.93-.78);
-    return vec4(p,gate(t,beat-.025,beat+.31,.05)*(.88-.31*u));
+    // The authored enamel fangs carry this cast now; the swept ribbon stays compiled but unseen.
+    return vec4(p,0.);
   `],
   'vesper-pomander':[6,`
     float bowl=floor(i/2.),s=mod(i,2.)*2.-1.,beat=.08+.36*bowl;
@@ -61,7 +62,7 @@ export const poisonSurface=surfaceFamily('poison',['#403349','#91a746','#f2ed85'
       float turn=-s*1.05*split;
       return vec4(s*.52*split+lateral*cos(turn)-h*sin(turn)+v*.13*sin(PI*u),
         (1.-fall)*2.28+.13+lateral*sin(turn)+h*cos(turn),r*sin(angle)+v*.06,
-        gate(t,.28,.85,.07)*split);
+        0.*gate(t,.28,.85,.07)*split); // the authored spined halves carry the shell
     }
     float beat=.40+i*.027,f=phase(t-.12*u,beat,beat+.28);
     float a=i*TAU/9.+.85*f,r=.2+2.55*f;

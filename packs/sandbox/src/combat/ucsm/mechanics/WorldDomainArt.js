@@ -8,14 +8,16 @@ import {
   BufferGeometry,
   Float32BufferAttribute,
   Color,
+  SphereGeometry,
 } from 'three';
 import { platformAt } from './WorldDomains.js';
 
 export const DOMAIN_PALETTES = {
   'the-inverted-expanse': ['#f9ebff', '#d6a0ea', '#825dba', '#382c56'],
-  'the-endless-dusk': ['#dbc9fc', '#ad83c8', '#70507d', '#281f37'],
+  'the-endless-dusk': ['#b79cff', '#5a3aa8', '#1b0f38', '#06030c'],
   'the-hollow-frontier': ['#ceffff', '#67e3d6', '#327874', '#182c39'],
-  'the-crimson-biome': ['#ffe0ca', '#e87778', '#a02b4b', '#451c31'],
+  // Arterial blood: bright oxygenated rim, saturated body, clotted deep tone.
+  'the-crimson-biome': ['#ff7480', '#d4203d', '#7e1027', '#2b0710'],
   'leyline-dominion': ['#ffeeaf', '#e8ad68', '#a15a88', '#3d3053'],
   'unreliable-reality': ['#e9ffed', '#72decb', '#7b83d2', '#40375f'],
   'epoch-overlap': ['#fff0d1', '#d2ae77', '#578e91', '#343d49'],
@@ -99,17 +101,52 @@ export function sculptDomain(style, variant, { add, lathe, hoop, blade, pipe }) 
       block([0.58, 1.39, 0.42], [0.08, 2.14, 0.13], lit);
       gem([0.3, 2.34, 0], [0.27, 0.49, 0.2], mid);
       break;
-    case 'the-crimson-biome':
+    case 'the-crimson-biome': {
+      // A living arterial growth, not a crystal: a pooled foot, tapering vessels
+      // with varicose swellings, cross-linking capillaries and a drip hanging
+      // from every tip. The tallest vessel ends in a beating, glossy heart-bulb.
+      const bulb = (p, scale, colour) => add(new SphereGeometry(1, 14, 10), colour, p, scale, [0, 0, 0]);
+      lathe(
+        [
+          [1.06, 0],
+          [1.02, 0.07],
+          [0.86, 0.15],
+          [0.62, 0.2],
+          [0.42, 0.26],
+        ],
+        base,
+      );
+      const tips = [];
       for (let j = 0; j < 8; j++) {
         const a = j * 2.399,
-          d = j ? 0.59 : 0,
-          h = j ? 1 + 0.55 * Math.sin(a * 3) : 2.35;
-        const path = [arc(a, 0.98, 0.05), arc(a, 0.43, 0.23), arc(a, d, h * 0.7), arc(a, d + 0.22, h)];
-        pipe(path, 0.115, j % 3 ? base : metal);
-        gem(arc(a, d, h * 0.73), [0.2, h * 0.42, 0.22], j % 2 ? mid : metal);
-        blade(path, 0.11, lit, a);
+          d = j ? 0.5 : 0,
+          h = j ? 0.95 + 0.5 * Math.sin(a * 3) : 2.2;
+        const lean = j ? 0.22 : 0.08;
+        const trunk = [arc(a, 0.98, 0.06), arc(a, 0.62, 0.3), arc(a, d + 0.3, h * 0.45)];
+        const stem = [arc(a, d + 0.3, h * 0.45), arc(a + lean, d + 0.12, h * 0.78), arc(a + 2 * lean, d, h)];
+        pipe(trunk, 0.16, j % 3 ? base : metal);
+        pipe(stem, 0.1, j % 3 ? metal : mid);
+        bulb(arc(a, 0.62, 0.32), [0.23, 0.2, 0.23], metal);
+        bulb(arc(a, d + 0.3, h * 0.47), [0.2, 0.17, 0.2], base);
+        const tip = arc(a + 2 * lean, d, h);
+        tips.push(tip);
+        // The drip: a bead gathering on the tip and the strand under it.
+        pipe([[tip[0], tip[1] - 0.02, tip[2]], [tip[0], tip[1] - 0.17, tip[2]]], 0.03, lit);
+        bulb([tip[0], tip[1] - 0.24, tip[2]], [0.065, 0.1, 0.065], lit);
+        if (j === 0) {
+          bulb([tip[0], tip[1] + 0.18, tip[2]], [0.34, 0.46, 0.3], metal);
+          bulb([tip[0] - 0.08, tip[1] + 0.3, tip[2] + 0.1], [0.12, 0.14, 0.09], lit);
+          pipe([arc(0.6, 0.1, h + 0.5), arc(0.9, 0.4, h + 0.85), arc(1.4, 0.55, h + 0.62)], 0.07, metal);
+        }
+      }
+      // Capillary bridges tie the outer vessels together.
+      for (let j = 1; j < 8; j++) {
+        const A = tips[j],
+          B = tips[j === 7 ? 1 : j + 1];
+        pipe([[A[0], A[1] * 0.62, A[2]], [(A[0] + B[0]) / 2, A[1] * 0.5 + 0.1, (A[2] + B[2]) / 2], [B[0], B[1] * 0.62, B[2]]], 0.028, mid);
       }
       break;
+    }
     case 'leyline-dominion':
       foot();
       for (let j = 0; j < 3; j++) {

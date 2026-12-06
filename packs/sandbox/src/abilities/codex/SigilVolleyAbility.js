@@ -1,5 +1,6 @@
 import { poseSignature } from './poseSignature.js';
 import { createSignature } from '../../assets/codex/signatures/SigilVolley.js';
+import { wearSeal } from '../../assets/arcane/wearSeal.js';
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
@@ -108,7 +109,7 @@ export class SigilVolleyAbility extends Ability {
     this.group.add(this.detail.mesh);
     this.rig = new RigHero(createSigilVolleyHeroGeometry(), this.heroMaterial, ARCH, ZONE);
     this.group.add(this.rig.mesh);
-    this.signature = createSignature();
+    this.signature = wearSeal(createSignature(), { rings: 2 }, (cast, st, c, g, o) => { o.x = st.center.x; o.z = st.center.z; o.radius = 2.7; o.ringRadius = 0.6; o.ringLift = 1.1; });
     this.group.add(this.signature.mesh);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);

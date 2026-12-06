@@ -1,7 +1,9 @@
 import { shadowSurface } from '../surfaces/shadow.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
-const dusk=['#b090ff','#eddcff','#7235bf','#b44ea8'];
+// Ink, not lilac: bodies are near-black violet that eat the light, with a pale
+// violet kept only for the small accents (stars, thorn tips) that catch it.
+const dusk=['#3a2270','#9a7ee0','#1c0f3a','#4a1a58'];
 function shadow(id,label,hint,cast,range,radius,duration,paint) {
   return spell({id,label,hint,element:'shadow',contactScale:.48,cast,range,radius,duration},dusk,paint);
 }
@@ -68,7 +70,7 @@ export const shadows=[
     b.put('orb',-1.30*cos(a),1.37,-1.30*sin(a),.105,.105,.105,0);
     for(let i=0;i<12;i++){
       const u=i*TAU/12,alignment=Math.max(0,1-Math.abs(Math.atan2(sin(a-u),cos(a-u)))*4.2);
-      b.put('bronze',2.56*cos(u),.12,2.56*sin(u),.11,.09,.47,0,0,Math.PI/2-u);
+      b.put('slab',2.56*cos(u),.12,2.56*sin(u),.11,.09,.47,0,0,Math.PI/2-u);
       if(alignment>0){
         b.put('gem',2.55*cos(u),.18,2.55*sin(u),.12,.09+.31*alignment,.25,1,0,Math.PI/2-u);
         b.put('pinholeprint',2.55*cos(u),.14,2.55*sin(u),.66*alignment,1,.55*alignment,3);
@@ -76,7 +78,7 @@ export const shadows=[
     }
     for(let i=1;i<=5;i++){
       const r=.57*i,x=r*cos(a),z=r*sin(a);
-      b.put('bronze',(r-.285)*cos(a),.112,(r-.285)*sin(a),.32-i*.020,.027,.65,0,0,Math.PI/2-a);
+      b.put('slab',(r-.285)*cos(a),.112,(r-.285)*sin(a),.32-i*.020,.027,.65,0,0,Math.PI/2-a);
       b.put('gem',x,.146,z,.11,.019,.20,3,0,Math.PI/2-a);
       if(t>.16&&t<.82&&Math.abs(sin(a*6))<.56)hit('hand',x,z,.59);
     }
@@ -88,17 +90,17 @@ export const shadows=[
     b.put('abyss',0,.083,0,1.64,1,1.29,2);
     const cave=phase(t,.17,.43)*(1-phase(t,.63,.72)),lip=.43;
     for(const side of [-1,1]){
-      b.put('bronze',side*1.56,lip*.5,0,.21,lip,2.75,0);
+      b.put('slab',side*1.56,lip*.5,0,.21,lip,2.75,0);
       b.segment('monolith',side*1.48,lip, -1.22,side*(1.43-.54*cave),lip-.32*cave,-.61,.15,.23);
       b.segment('monolith',side*1.48,lip,.88,side*(1.42-.52*cave),lip-.31*cave,1.24,.16,.17);
     }
     // Do not send a singular instance normal matrix when the recess is closed.
     for(let j=1;j<=4&&cave>.001;j++){
       const deep=j/5;
-      b.put('bronze',0,.13+(1-deep)*.18,-.87+.27*j,(1.82-.28*j)*cave,.06,.085,0);
+      b.put('slab',0,.13+(1-deep)*.18,-.87+.27*j,(1.82-.28*j)*cave,.06,.085,0);
     }
     for(let k=-2;k<=2;k++){
-      b.put('bronze',k*.615,.14+1.25*sin(a),-1.25+1.25*cos(a),.59,.14,2.5,0,-a);
+      b.put('slab',k*.615,.14+1.25*sin(a),-1.25+1.25*cos(a),.59,.14,2.5,0,-a);
     }
     for(const along of [.46,1.99]){
       b.put('slab',0,.22+along*sin(a),-1.25+along*cos(a),3.12,.13,.18,1,-a);

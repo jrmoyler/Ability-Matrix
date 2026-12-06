@@ -43,7 +43,7 @@ export const SOVEREIGN_ART = {
         [side*.161,h+.34,z+.092,.004,.004],[side*.19,h+.43,z+.062,.002,.002]],2);
     }
   },'rel.y*2.+abs(sin(rel.x*9.+rel.y*5.))*1.5','FRACTURE'),
-  poison: profile('venom-regent', ['#302641','#4b8a50','#d9b88a'], ['#7baa58','#b498b3'], 5,.38,.25, add => {
+  poison: profile('venom-regent', ['#2a1838','#8cb932','#f1ead0'], ['#a5cf3f','#b48fc9'], 5,.3,.2, add => {
     // Dark jawbone and paired, swollen venom glands above two ivory
     // recurved fangs. The tooth tips bend inward below the gum line.
     add([[0,.012,.42,.044,.055],[-.04,.23,.46,.069,.057],[.007,.46,.52,.093,.049],[.013,.64,.56,.076,.033]],0);
@@ -81,8 +81,13 @@ export function sculptMantle(b, el) {
   const feather = (side,x,y,z,w,h,sweep) => b.facet(side*x,y,z,w,h,.06,side*sweep,side*.3);
   for (const side of [-1,1]) {
     if(el==='crystal') {
-      for(let j=0;j<5;j++) feather(side,.42+j*.115,1.17+j*.20,-.16-j*.05,.13,.33+j*.026,.12);
-      for(let j=0;j<3;j++) feather(side,.26+j*.065,2.13+j*.09,-.09,.048,.24,.04);
+      // A quartz cluster grown out of each shoulder: thick, uneven, tall
+      // prisms that lean apart from one root, not a fan of feathers.
+      for(const [x,y,h,w,lean,z] of [[.40,1.52,.64,.105,.17,-.16],[.55,1.42,.47,.095,.24,-.2],[.29,1.80,.56,.09,.07,-.13],
+        [.70,1.27,.37,.085,.27,-.23],[.82,1.14,.27,.075,.22,-.26],[.19,2.04,.42,.075,.03,-.1],[.50,1.05,.30,.08,.2,-.12]])
+        b.facet(side*x,y,z,w,h,w*1.15,side*lean,side*(.2+x*.5));
+      // A jagged crown of shards over the head.
+      for(let j=0;j<3;j++) b.facet(side*(.1+j*.11),2.34+.04*(j%2),-.04,.045,.2+.07*(2-j),.05,side*.02,side*.4);
     } else if(el==='wind') {
       for(let j=0;j<5;j++){
         const trail=[];
