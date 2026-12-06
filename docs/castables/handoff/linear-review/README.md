@@ -77,6 +77,18 @@ The mechanics review follows the charge and the first resolved family action fro
 | Worldshaping | The terrain exists at the aimed position with its registered radius. |
 | Convergence Casting | The recorded ingredients resolve into the resulting element at contact. |
 
+### Gameplay sheets by family
+
+Each sheet contains up to eight mechanics in catalog order. The four columns show the trigger and payoff for each of the two controls. [All input sequences, event ticks and observed outcomes](mechanics.json) · [Independent visual review](mechanic-art-review.md)
+
+| Family | Entries 1–8 | Entries 9–16 | Entries 17–23 |
+| --- | --- | --- | --- |
+| Covenant Weaving | [Sheet 1](mechanics/weave-1.webp) | [Sheet 2](mechanics/weave-2.webp) | [Sheet 3](mechanics/weave-3.webp) |
+| Sovereign Stances | [Sheet 1](mechanics/stance-1.webp) | [Sheet 2](mechanics/stance-2.webp) | [Sheet 3](mechanics/stance-3.webp) |
+| Resonant Counters | [Sheet 1](mechanics/counter-1.webp) | [Sheet 2](mechanics/counter-2.webp) | [Sheet 3](mechanics/counter-3.webp) |
+| Worldshaping | [Sheet 1](mechanics/worldshape-1.webp) | [Sheet 2](mechanics/worldshape-2.webp) | [Sheet 3](mechanics/worldshape-3.webp) |
+| Convergence Casting | [Sheet 1](mechanics/convergence-1.webp) | [Sheet 2](mechanics/convergence-2.webp) | [Sheet 3](mechanics/convergence-3.webp) |
+
 ## Earlier casts
 
 [Review of the 308 earlier casts](earlier-casts.md) · [First seven corrected casts](legacy/group-1-1.webp) · [Remaining six](legacy/group-1-2.webp) · [Antiphase intercept](field-contacts/antiphase.webp) · [Lagrange Trap return](field-contacts/lagrange-trap.webp)

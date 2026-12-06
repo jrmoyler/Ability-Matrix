@@ -1753,10 +1753,10 @@
     "tablet": {
       "uid": "matrix-atelier/sirocco-bellows",
       "peakFrame": 42,
-      "calls": 228,
-      "triangles": 421520,
-      "changedTorsoPixels": 996,
-      "upperQuartile": 160
+      "calls": 446,
+      "triangles": 798448,
+      "changedTorsoPixels": 966,
+      "upperQuartile": 159
     }
   },
   {

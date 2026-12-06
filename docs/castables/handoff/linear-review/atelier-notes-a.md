@@ -1,6 +1,10 @@
 # Fire through Sound art review
 
-I reviewed five frames for each of these 40 casts in the production sandbox. The camera was 8 m from the action. I compared the same camera views of Frost Lance, Storm Lance, Cinder Fall, Nova Beam and Voltaic Snare. I looked for a recognizable source, a release whose direction could be followed, and an impact whose shape or material changed on contact. A successful target strike was checked separately. [Original Linear reference sheet](../standard-review/linear-01.jpg) · [Fresh Linear captures](linear.webp)
+I reviewed five frames for each of these 40 casts in the production sandbox. The camera was 8 m from the action. I compared them with the original Linear reference sheet and the fresh 8 m captures of Cinder Fall, Nova Beam and Glacial Crown. I looked for a recognizable source, a release whose direction could be followed, and an impact whose shape or material changed on contact. A successful target strike was checked separately. [Original Linear reference sheet](../standard-review/linear-01.jpg) · [Fresh Linear captures](linear.webp)
+
+I would sign off on all 40 at 9/10 for the sampled gameplay views. Concertina Glacier has the clearest build to impact, and Chimney Swift keeps its silhouette through a sharp bank and a fiery landing. Scree Abacus sits closest to the threshold because its rail separation is subtle. Talus Zipper has the densest silhouette at short range, but the one raised working tooth makes the direction of travel visible.
+
+Snowshoe Stride, Talus Zipper and Sirocco Bellows warranted a second check at 2.5 m. The woven shoe lifts away from the previous print, the zipper carries one high tooth between low banks, and the bellows keeps a visible brass throat as its waves spread. Each registered a hit in that shorter lane. A separate full-range spellbook tap in the tablet layout showed both bellows handles in frame and the mouth clear of the caster. At peak, the brass and leather ended 115 pixels inside the 613-pixel-wide stage. The replays used Chromium with software WebGL. [Short-aim comparison](short-aim.webp)
 
 | Element | What the final captures show |
 | --- | --- |

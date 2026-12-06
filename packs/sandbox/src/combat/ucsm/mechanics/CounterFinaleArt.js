@@ -179,7 +179,7 @@ export const finalCounterArt = {
     'min(abs(p.x+0.04),abs(abs(p.y)-0.50))-0.035',
     (t, e) => [e * Math.sin(3 * t * Math.PI) * 0.49, e * 0.33]
   ),
-  // Three fractured mirror pairs form a doorway, then fold into a false face.
+  // The mirror leaves swing out after the swap, framing the two fighters.
   'false-opening': plate(
     part([
       [-0.42, -0.58],
@@ -199,10 +199,10 @@ export const finalCounterArt = {
       const side = i % 2 ? 1 : -1,
         k = i >> 1;
       return [
-        side * (impact ? 0.35 + 0.2 * k : 0.69 + 0.1 * k),
+        side * (impact ? 1.1 + 0.26 * k : 0.69 + 0.1 * k),
         0.53 + k * 0.44,
         side * (0.17 + k * 0.12),
-        0.73 + k * 0.05
+        impact ? 0.46 + k * 0.04 : 0.73 + k * 0.05
       ];
     },
     (x, y) => 0.41 * Math.abs(x + 0.24 * y),
@@ -390,9 +390,10 @@ export function buildFinalCore(v, origin, slug, metal, edge, impact) {
     }
     case 'false-opening':
       for (const side of [-1, 1]) {
-        const cheek = part('shard', metal, side * 0.29, -0.08, -0.08, 0.35, 0.66, 0.2);
+        const offset = impact ? 1.12 : 0.29;
+        const cheek = part('shard', metal, side * offset, -0.08, -0.08, impact ? 0.19 : 0.35, 0.66, 0.2);
         cheek.rotation.z = -side * 0.38;
-        const eye = part('shard', edge, side * 0.28, 0.12, -0.21, 0.17, 0.054, 0.12);
+        const eye = part('shard', edge, side * (offset - 0.01), 0.12, -0.21, 0.17, 0.054, 0.12);
         eye.rotation.z = side * 0.28;
       }
       break;

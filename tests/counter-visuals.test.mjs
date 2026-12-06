@@ -56,6 +56,27 @@ test('counter reversal travels from defender to attacker and resolves a bounded 
   }
 });
 
+test('False Opening frames the exchanged fighters between translucent mirror leaves', () => {
+  const { v } = rig();
+  const uid = 'mechanics/counter/false-opening';
+  const impact = v.build('reversal', {
+    uid, id: 'swap', family: 'counter', ownerId: 'caster',
+    position: [0, 0, 0], from: [0.55, 0, -2.5], direction: [0, 0, -1]
+  });
+  const panels = [];
+  impact.traverse(node => {
+    if (node.geometry?.name === 'counter-cut:false-opening' &&
+        node.material?.name === 'counter-mirror:false-opening') panels.push(node);
+  });
+  assert.equal(panels.length, 6);
+  for (const panel of panels) {
+    assert.ok(Math.abs(panel.position.x) >= 1.7);
+    assert.ok(panel.material.opacity < 0.5);
+    assert.equal(panel.material.depthWrite, false);
+  }
+  v.dispose();
+});
+
 test('effect pool remains capped and reduced motion leaves guard poses stable', () => {
   const { m, s, v } = rig();
   const p = COUNTER_VARIANTS[0];
