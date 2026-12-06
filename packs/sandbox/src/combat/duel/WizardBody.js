@@ -221,7 +221,8 @@ export class WizardBody extends Dummy {
    */
   kill(x, z, force, slice = false) {
     if (!this.alive) return false;
-    const verdict = this.onStruck?.(this, { x, z, kind: 'kill' }) ?? 'ignore';
+    const scope = this.__ucsmAdapter?.scope;
+    const verdict = this.onStruck?.(this, { x, z, kind: 'kill', uid: scope?.uid ?? null, castId: scope?.castId ?? null }) ?? 'ignore';
     if (verdict === 'lethal') {
       this._castAction = null;
       return super.kill(x, z, force, slice);
@@ -249,7 +250,8 @@ export class WizardBody extends Dummy {
   /** A freeze is a blow too; a lethal one fells it rather than baking a statue. */
   freeze() {
     if (!this.alive) return false;
-    const verdict = this.onStruck?.(this, { x: 0, z: 1, kind: 'freeze' }) ?? 'ignore';
+    const scope = this.__ucsmAdapter?.scope;
+    const verdict = this.onStruck?.(this, { x: 0, z: 1, kind: 'freeze', uid: scope?.uid ?? null, castId: scope?.castId ?? null }) ?? 'ignore';
     if (verdict === 'lethal') super.kill(0, 1, settings.dummies.hit);
     else if (verdict === 'hurt') this._hurt = 0.3;
     return false;

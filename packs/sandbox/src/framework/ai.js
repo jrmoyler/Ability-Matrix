@@ -46,37 +46,37 @@ export const PROFILES = Object.freeze({
   balanced: Object.freeze({
     expectedValue: 1, areaValue: 0.6, healNeed: 1, selfPreservation: 1, controlValue: 0.6,
     comboValue: 0.6, setupValue: 0.4, threat: 0.3, structure: 0,
-    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1,
+    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1, roleFit: 0.45,
     reserve: 0.15, healThreshold: 0.6, lowHealth: 0.35
   }),
   aggressive: Object.freeze({
     expectedValue: 1.4, areaValue: 0.7, healNeed: 0.5, selfPreservation: 0.5, controlValue: 0.4,
     comboValue: 1, setupValue: 0.3, threat: 0.5, structure: 0,
-    affordability: 0.6, friendlyFire: 0.7, compatibility: 1, castTimeRisk: 0.5,
+    affordability: 0.6, friendlyFire: 0.7, compatibility: 1, castTimeRisk: 0.5, roleFit: 0.35,
     reserve: 0.05, healThreshold: 0.4, lowHealth: 0.2
   }),
   defensive: Object.freeze({
     expectedValue: 0.7, areaValue: 0.5, healNeed: 1.3, selfPreservation: 1.6, controlValue: 0.8,
     comboValue: 0.6, setupValue: 0.3, threat: 0.3, structure: 0,
-    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1,
+    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1, roleFit: 0.45,
     reserve: 0.3, healThreshold: 0.7, lowHealth: 0.5
   }),
   support: Object.freeze({
     expectedValue: 0.5, areaValue: 0.5, healNeed: 1.8, selfPreservation: 1, controlValue: 0.6,
     comboValue: 0.6, setupValue: 0.5, threat: 0.3, structure: 0,
-    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1,
+    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1, roleFit: 0.45,
     reserve: 0.2, healThreshold: 0.8, lowHealth: 0.35
   }),
   controller: Object.freeze({
     expectedValue: 0.7, areaValue: 0.6, healNeed: 0.8, selfPreservation: 1, controlValue: 1.6,
     comboValue: 1.2, setupValue: 0.8, threat: 0.5, structure: 0,
-    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1,
+    affordability: 1, friendlyFire: 1, compatibility: 1, castTimeRisk: 1, roleFit: 0.45,
     reserve: 0.15, healThreshold: 0.6, lowHealth: 0.35
   }),
   siege: Object.freeze({
     expectedValue: 0.8, areaValue: 1.6, healNeed: 0.3, selfPreservation: 0.4, controlValue: 0.3,
     comboValue: 0.6, setupValue: 0.2, threat: 0.2, structure: 0.8,
-    affordability: 0.8, friendlyFire: 1, compatibility: 0.8, castTimeRisk: 0.2,
+    affordability: 0.8, friendlyFire: 1, compatibility: 0.8, castTimeRisk: 0.2, roleFit: 0.25,
     reserve: 0.05, healThreshold: 0.5, lowHealth: 0.2
   })
 });
@@ -93,9 +93,9 @@ export const DIFFICULTIES = Object.freeze({
   archmage: Object.freeze({ id: 'archmage', noise: 0, topK: 1, comboAwareness: 1, lookahead: 8 })
 });
 
-const VALUE_KEYS = ['expectedValue', 'areaValue', 'healNeed', 'selfPreservation', 'controlValue', 'comboValue', 'setupValue', 'threat', 'structure'];
+const VALUE_KEYS = ['expectedValue', 'areaValue', 'healNeed', 'selfPreservation', 'controlValue', 'comboValue', 'setupValue', 'threat', 'structure', 'roleFit'];
 const MODIFIER_KEYS = ['affordability', 'friendlyFire', 'compatibility', 'castTimeRisk'];
-const GATE_KEYS = ['eligible', 'inRange', 'cooldownReady'];
+const GATE_KEYS = ['eligible', 'inRange', 'cooldownReady', 'conditionReady'];
 
 /** Below this a row means "hold / reposition" and choose() returns null. */
 export const MIN_SCORE = 0.05;
@@ -521,6 +521,33 @@ export const CONSIDERATIONS = Object.freeze({
   structure(c) {
     const n = c.hits.enemies.filter((u) => STRUCTURE_KINDS.has(u.kind) || (u.tags ?? []).includes('structure')).length;
     return n ? R(Math.min(1, 0.6 + 0.2 * n), `${n} structure${n > 1 ? 's' : ''}`) : R(0, 'no structures');
+  },
+
+  /** Gate: a conditional cast stays in the pocket until something primes it. */
+  conditionReady(c) {
+    const role = c.ability?.def?.extra?.balance?.role;
+    if (role !== 'conditional') return R(1, 'not conditional');
+    const statuses = (c.ctx.enemies ?? []).some((u) => (u.statuses?.length ?? 0) > 0);
+    const primed = !!(c.ctx.primed || (c.ctx.threats?.length ?? 0) > 0 || statuses);
+    return primed ? R(1, 'condition is primed') : R(0, 'condition is not primed');
+  },
+
+  /**
+   * Value: role fit. Guards and heals matter when someone is hurt. Everything
+   * else is a modest preference so a finisher still wins a race.
+   */
+  roleFit(c) {
+    const role = c.ability?.def?.extra?.balance?.role;
+    if (!role) return R(0, 'no role');
+    const hp = (c.self.health ?? 1) / Math.max(1, c.self.maxHealth ?? c.self.health ?? 1);
+    if (role === 'defense' || role === 'support') {
+      return hp < (c.profile.lowHealth ?? 0.4) ? R(0.9, `${role} while hurt`) : R(0.12, `${role} while healthy`);
+    }
+    if (role === 'conditional') return R(0.85, 'condition paid');
+    if (role === 'persistent' || role === 'zone') return R(0.4, 'area, leave it to beat it');
+    if (role === 'summon') return R(0.5, 'summon window');
+    if (role === 'ultimate') return R(0.55, 'committed cast');
+    return R(0.3, role);
   },
 
   /** Modifier: long wind-up while enemies are close. */

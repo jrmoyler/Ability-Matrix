@@ -37,6 +37,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STATUS_OF } from '../packs/sandbox/src/combat/ucsm/ontology.js';
+import { governEntry } from '../packs/sandbox/src/combat/balance/budgets.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -112,21 +113,30 @@ async function measureAll(list) {
   if (!flags.dist) await server.listen();
   process.stderr.write('server up\n');
   const url = server.resolvedUrls?.local?.[0] ?? `http://127.0.0.1:${port}/`;
-  const browser = await chromium.launch({
+  const checkpoint = resolve(String(flags.raw ?? join(tmpdir(), 'measure-balance-raw.json')));
+  const results = {};
+  if (flags.resume && existsSync(checkpoint)) {
+    try { Object.assign(results, JSON.parse(readFileSync(checkpoint, 'utf8'))); } catch { /* start clean */ }
+  }
+  const queue = list.filter((a) => {
+    const prev = results[a.uid];
+    return !prev || prev.error;
+  });
+  const launchBrowser = () => chromium.launch({
     headless: true,
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-unsafe-webgpu']
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--single-process', '--disable-features=Vulkan']
   });
+  let browser = await launchBrowser();
   process.stderr.write('browser up\n');
   const workers = Math.max(1, Number(flags.workers ?? 2));
-  const queue = [...list];
-  const results = {};
   const t0 = Date.now();
-  let done = 0;
+  let done = list.length - queue.length;
+  const total = list.length;
   async function worker(w) {
     let page = null;
     const open = async () => {
-      page = await browser.newPage({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 0.5 });
+      page = await browser.newPage({ viewport: { width: 640, height: 360 }, deviceScaleFactor: 1 });
       if (flags.dist) await applyCaptureShadowBudget(page);
       page.on('pageerror', (e) => { page.__errors?.push(String(e.message)); });
       page.__errors = [];
@@ -148,25 +158,43 @@ async function measureAll(list) {
         ]);
         if (page.__errors.length) r.pageErrors = page.__errors.slice(0, 3);
       } catch (e) {
-        r = { uid: a.uid, error: String(e?.message ?? e) };
+        r = { uid: a.uid, error: String(e?.message ?? e).slice(0, 500) };
         try { await page.close(); } catch {}
-        await open().catch((err) => { r.error += ` / reopen: ${err.message}`; });
+        page = null;
+        try { await open(); } catch (err) {
+          try { await browser.close(); } catch {}
+          browser = await launchBrowser();
+          await open();
+          r.error += ` / reopened browser: ${err.message}`;
+        }
       }
-      // A cast that landed nothing gets one more try on a fresh page, so state
-      // left by an earlier cast (terrain, a lingering mechanic) cannot zero it.
+      // A cast that landed nothing gets one more try. Prefer another pass on
+      // the same page (measureOne already clears). A full navigation is the
+      // fallback, and a crash there must not drop the rest of the roster.
       if (!r.error && !a.action && !(r.blowsTotal > 0) && !r.retried) {
-        try { await page.close(); } catch {}
-        await open();
         try {
           const again = await page.evaluate(measureOne, { uid: a.uid, action: null, pack: a.pack, rules: RULES });
           again.retried = true;
           again.firstAttempt = { blowsTotal: r.blowsTotal, fired: r.fired };
-          r = again;
-        } catch (e) { r.retryError = String(e?.message ?? e); }
+          if ((again.blowsTotal ?? 0) > 0 || again.fired) r = again;
+        } catch (e) {
+          r.retryError = String(e?.message ?? e).slice(0, 300);
+          try { await page.close(); } catch {}
+          page = null;
+          try { await open(); }
+          catch (err) {
+            try { await browser.close(); } catch {}
+            browser = await launchBrowser();
+            await open();
+            r.retryError += ` / reopened browser`;
+          }
+        }
       }
       results[a.uid] = r;
       done++;
-      process.stderr.write(`[w${w}] ${done}/${list.length} ${a.uid} blows=${r.blowsTotal ?? '-'} bodies=${r.bodiesHit ?? '-'} ${r.error ? 'ERR ' + r.error : ''} (${((Date.now() - t0) / 1000).toFixed(0)} s)\n`);
+      mkdirSync(dirname(checkpoint), { recursive: true });
+      writeFileSync(checkpoint, JSON.stringify(results));
+      process.stderr.write(`[w${w}] ${done}/${total} ${a.uid} blows=${r.blowsTotal ?? '-'} bodies=${r.bodiesHit ?? '-'} ${r.error ? 'ERR ' + r.error : ''} (${((Date.now() - t0) / 1000).toFixed(0)} s)\n`);
     }
     await page.close().catch(() => {});
   }
@@ -495,15 +523,36 @@ async function main() {
   const outPath = resolve(String(flags.out ?? join(ROOT, 'presets/balance.json')));
   const prior = existsSync(outPath) && (flags.only || flags.pack) ? JSON.parse(readFileSync(outPath, 'utf8')) : null;
   const abilities = { ...(prior?.abilities ?? {}) };
-  for (const a of castables) abilities[a.uid] = buildEntry(a, presetOf(a), raw[a.uid]);
+  for (const a of castables) {
+    const preset = presetOf(a);
+    const measured = buildEntry(a, preset, raw[a.uid]);
+    abilities[a.uid] = governEntry({
+      uid: a.uid,
+      kind: a.kind ?? preset?.kind,
+      cast: a.cast ?? preset?.cast,
+      label: preset?.label,
+      hint: preset?.hint ?? a.hint,
+      presetCooldown: preset?.settings?.cooldown ?? a.cooldown
+    }, measured);
+  }
   const sorted = Object.fromEntries(Object.entries(abilities).sort(([x], [y]) => (x < y ? -1 : 1)));
   const counts = Object.values(sorted).reduce((o, e) => ((o[e.source] = (o[e.source] ?? 0) + 1), o), {});
+  const roleCounts = {};
+  for (const entry of Object.values(sorted)) {
+    const role = entry.governance?.role;
+    if (role) roleCounts[role] = (roleCounts[role] ?? 0) + 1;
+  }
   const doc = {
     format: 'collective-ability-balance@1',
     generatedAt: new Date().toISOString(),
     generator: 'node tools/measure-balance.mjs',
-    rules: { ...RULES },
-    counts,
+    rules: {
+      ...RULES,
+      governance: 'role-budgets@1',
+      archmageHp: 150,
+      note: 'hpPerBlow and blowInterval are the raw stationary measurement. governance.stationaryDamage is the upper bound after the role window. governance.competitiveDamage is the moving-target expectation, not a second measurement.'
+    },
+    counts: { ...counts, roles: roleCounts },
     abilities: sorted
   };
   writeFileSync(outPath, JSON.stringify(doc, null, 1) + '\n');

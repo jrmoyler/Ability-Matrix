@@ -58,7 +58,8 @@ export function duelContext({ entries, abilities, self, enemies, allies = [], re
     health: u.health ?? 100,
     maxHealth: u.maxHealth ?? 100,
     statuses: [...(u.statuses ?? [])],
-    resources: {},
+    resources: { mana: 100, ...(u.resources ?? {}) },
+    maxResources: { mana: 100, ...(u.maxResources ?? {}) },
     power: u.power
   });
   const me = unit(self, 'cpu');

@@ -1,6 +1,6 @@
 # Balance data (`presets/balance.json`)
 
-Presets carry visual settings, not gameplay numbers. `presets/balance.json` supplies the numbers. Every live castable has an entry: those in `presets/catalog.json` (status `live`, kind other than `move`) and the 58 Matrix Expansion casts in `presets/expansion/` (status `live`), 308 in all. `fromPreset` reads the entry instead of inventing effects.
+Presets carry visual settings, not gameplay numbers. `presets/balance.json` supplies the numbers. Every live castable has an entry: the catalog, the Matrix Expansion casts, and the 115 Elemental Atelier casts, 423 in all. `fromPreset` reads the entry instead of inventing effects. Raw blow counts are the stationary measurement. `governance` is the role budget applied on top.
 
 ## How it is made
 
@@ -30,11 +30,12 @@ VFX Shots (WebGPU) also run headless: their hit pass reads the cast's `origin/po
 
 | field | rule |
 |---|---|
-| `effects[damage]` | blows on the most-hit body × `hpPerBlow` (10), i.e. what one target (the Arch-Wizard) loses per cast |
+| `effects[damage]` | governed stationary damage on the most-hit body. Raw blows × 10 stay in `measured.damage` / `governance.rawStationaryDamage`. The duel spends the governed number, not the raw count. |
 | `effects[knockback]` | the `hit.impulse` the field threw bodies with |
 | `effects[status]` | each status UCSM left on the hit bodies, lasting UCSM's status life (`budget.exposure`) |
 | `effects[spawn]` | summons only, for as long as the summon was out |
-| `cooldown` | the duel's cooldown: `max(preset cooldown ?? 3, 1.5)` (`Duel#_entryFor`). The sandbox ignores cooldowns; the duel does not. |
+| `effects[heal]` / `effects[shield]` | support and defense. These casts do not invent damage. |
+| `cooldown` | the duel's cooldown for the cast's role (`cooldownFor`). Floors: strike 1.5, zone 2, persistent 4.5, summon 7, defense 2.4, support 2.2, conditional 2.8, ultimate 8. The sandbox ignores cooldowns; the duel does not. |
 | `castTime` | time from the cast to its first blow (travel, rise, wind-up). `fromPreset` marks the def `extra.uninterruptible`: the duel never cancels a cast, so the simulator does not let a stun or knockback break this delay. |
 | `duration` | how long the cast stayed live |
 | `targetsHit` | Standard bodies of the Cluster(7) that took at least one blow |
@@ -64,9 +65,30 @@ fromPreset(preset, { balance: table });  // one call with another table; { balan
 
 `setBalanceData` clears the compile cache. `tools/balance-sim.mjs` loads the file by default; pass `--balance none` to get the old inferred numbers.
 
+## Role budgets (2026-12-06)
+
+`node tools/rebalance-roster.mjs` keeps every raw blow count and writes `governance` on each entry. `node tools/measure-balance.mjs` applies the same function after a fresh measurement.
+
+A stationary number is what one target loses if it never leaves the volume. A competitive number is that upper bound times the role's movement factor (dodge, telegraph, stepping out). They are not two measurements of the same thing, and neither is a duel win rate.
+
+| role | stationary band | damage window | what it is for |
+|---|---|---|---|
+| strike | 22–44 | 1.35 s | one contact, or a short cluster of them |
+| zone | 18–58 | 2.4 s | a disc that several bodies can share |
+| persistent | 16–68 | 3.6 s | a volume that keeps its visual life; damage stops at the window |
+| summon | 18–76 | 6 s | fire held, then the window ends even if the body is not recalled |
+| defense | 0 | — | shield. Not a damage cast |
+| support | 0 | — | heal. Not a damage cast |
+| conditional | 0 until primed | 1.8 s | nothing on an empty field |
+| ultimate | 36–96 | 2.25 s | a committed cast. Still short of 150 |
+
+No role's stationary total reaches an Archmage (150). The old one-casts (430 from a gate that was still live at 20 s, 190 from a summon) keep their meshes and their ids. The extra blows after the window no longer move the HP bar. Shape — targets, impulse, radius, travel — keeps two casts with the same raw blow count from coming out identical.
+
 ## Limits
 
-- One cast at one standard formation. A real duel opponent moves and dodges, so measured blows are an upper bound for a target that stands still in the cast.
-- Lingering casts hit a standing body once per 0.45 s for as long as they touch it. That is the duel rule, and it is why long-lived zones and capsules measure high.
-- Summons stay out until recalled, so their numbers cover the 20 s window with fire held.
-- Self buffs (Linear Ext boost/magic/fire) are visual auras. They land no blow and record only their caster status.
+- One cast at one standard formation. A real duel opponent moves and dodges, so measured blows are an upper bound for a target that stands still in the cast. `governance.competitiveDamage` is the moving-target expectation, not a second sandbox run.
+- Lingering casts used to hit a standing body once per 0.45 s for as long as they touched it. That raw count is still in `measured`. The HP that lands is the role window.
+- Summons stay out until recalled. Their damage does not. The window is 6 s.
+- Self buffs (Linear Ext boost/magic/fire) are visual auras. They land no blow and record a heal-side value instead of invented damage.
+- Conditional casts (antiphase, lagrange-trap, and the others that need an incoming attack) deal 0 on the standard cluster. Their primed value is a scenario, labeled as such.
+

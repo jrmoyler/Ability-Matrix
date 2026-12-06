@@ -8,6 +8,7 @@ import {
 } from '../../packs/sandbox/src/framework/compiler.js';
 import { EFFECT_OPS } from '../../packs/sandbox/src/framework/schema.js';
 import { loadBalanceData } from '../../tools/balance-data.mjs';
+import { cooldownFor, ARCHMAGE_HP } from '../../packs/sandbox/src/combat/balance/budgets.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PRESETS = path.join(ROOT, 'presets');
@@ -32,6 +33,7 @@ test('balance.json has the expected header and rules from the sandbox', () => {
   assert.equal(BALANCE.rules.hpPerBlow, 10);
   assert.equal(BALANCE.rules.blowInterval, 0.45);
   assert.equal(BALANCE.rules.duelMinCooldown, 1.5);
+  assert.equal(BALANCE.rules.governance, 'role-budgets@1');
 });
 
 test('every live castable in the catalog has a balance entry with a source', () => {
@@ -66,17 +68,26 @@ test('no entry is the old placeholder; numbers vary across abilities', () => {
   assert.ok(cooldowns.size >= 6, `distinct cooldowns ${[...cooldowns]}`);
   assert.ok(targets.size >= 4, `distinct targetsHit ${[...targets]}`);
   assert.ok(durations.size >= 10, `distinct durations ${durations.size}`);
-  // Damage follows the duel's rule: whole blows of hpPerBlow.
-  for (const e of entries) assert.equal(damageOf(e) % BALANCE.rules.hpPerBlow, 0);
+  // Stationary damage is the governed upper bound, not a string of raw 10 HP blows.
+  for (const e of entries) {
+    const g = e.governance;
+    assert.ok(g?.role, 'governance.role');
+    assert.ok(g.stationaryDamage < ARCHMAGE_HP, `stationary ${g.stationaryDamage}`);
+    assert.ok(g.competitiveDamage <= g.stationaryDamage + 1);
+    assert.ok(g.competitiveDamage < ARCHMAGE_HP);
+  }
   // The duel never casts faster than its floor.
   for (const e of entries) assert.ok(e.cooldown >= BALANCE.rules.duelMinCooldown);
 });
 
-test('measured cooldowns follow the duel rule max(preset cooldown, 1.5)', () => {
+test('measured cooldowns follow the role floor, never under the duel minimum', () => {
   for (const a of LIVE) {
     const e = BALANCE.abilities[a.uid];
-    const cd = Number.isFinite(a.cooldown) ? a.cooldown : 3;
-    assert.equal(e.cooldown, Math.round(Math.max(cd, 1.5) * 100) / 100, a.uid);
+    const cd = Number.isFinite(e.measured?.presetCooldown)
+      ? e.measured.presetCooldown
+      : (Number.isFinite(a.cooldown) ? a.cooldown : 3);
+    const role = e.governance?.role ?? 'strike';
+    assert.equal(e.cooldown, cooldownFor(role, cd), a.uid);
   }
 });
 

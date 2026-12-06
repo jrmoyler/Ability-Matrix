@@ -10,7 +10,10 @@ import { AssetLoader } from '../../loaders/AssetLoader.js';
 import { VENDOR_PACKS } from '../../sandbox/vendors.js';
 import { MECHANIC_PRESETS, MECHANIC_VARIANTS, PLAYABLE_MECHANICS } from '../ucsm/mechanics/presets.js';
 import { WizardBody, loadWizardAssets } from './WizardBody.js';
-import { DuelBrain, difficultyOf, DIFFICULTIES } from './DuelAI.js';
+import { DuelBrain, difficultyOf, DIFFICULTIES, fleeZones } from './DuelAI.js';
+import { ROLE_BY_UID } from '../balance/role-table.js';
+import { cooldownFor, marginalBlow } from '../balance/budgets.js';
+import { mechanicBudget } from '../balance/mechanics.js';
 import { BRAINS } from './FrameworkBrain.js';
 import { DuelRound, beforeBody, castTouches, submitWizardContact, settledRoundDamage } from './DuelReferee.js';
 import { DuelTelegraph } from './DuelTelegraph.js';
@@ -125,6 +128,8 @@ export class Duel {
     this.clock = 0;
     this.recent = [];
     this._lastSlot = null;
+    /** Per-ability blow index while a target stands in a volume. Resets after a gap. */
+    this._blowLedger = new Map();
 
     // A second pool for the CPU's native casts: the player's context with the
     // wizard as its caster (see the header).
@@ -206,7 +211,7 @@ export class Duel {
         variant: MECHANIC_VARIANTS[uid] ? uid : null,
         range: ['stance', 'counter'].includes(preset.family) ? 40 : Math.min(preset.range ?? 18, 16),
         minRange: 0,
-        cooldown: Math.max(preset.cooldown ?? 6, 3),
+        cooldown: mechanicBudget(preset).cooldown,
         shape: 'zone',
         radius: preset.radius ?? preset.finisherRadius ?? 2.5,
         castAnim: preset.castAnim ?? 'cast2'
@@ -214,6 +219,12 @@ export class Duel {
     }
     this.loadout = { castables: entries.filter((e) => e.kind === 'cast').map((e) => e.uid), mechanics: mechanicUids };
     return entries;
+  }
+
+  /** Duel cooldown: the preset, raised to the role floor. Never under 1.5 s. */
+  _cooldown(uid, presetCooldown) {
+    const role = ROLE_BY_UID[uid]?.role ?? 'strike';
+    return cooldownFor(role, Number.isFinite(presetCooldown) ? presetCooldown : undefined);
   }
 
   /** One castable, ready to cast: its pack loaded, its reach and shape read. */
@@ -236,7 +247,8 @@ export class Duel {
         nativeId: ref.id,
         range: block.range ?? 16,
         minRange: block.minRange ?? 1,
-        cooldown: Math.max(block.cooldown ?? 3, 1.5),
+        cooldown: this._cooldown(uid, block.cooldown),
+        role: ROLE_BY_UID[uid]?.role ?? 'strike',
         shape: castShapeOf(ref.id) === 'zone' ? 'zone' : 'line',
         radius: castShapeOf(ref.id) === 'zone' ? zoneRadiusOf(ref.id) || 3 : settings.dummies.hit.radius,
         castAnim: block.castAnim ?? 'cast1'
@@ -257,7 +269,8 @@ export class Duel {
       vendorId: ref.id,
       range: meta.range ?? 16,
       minRange: meta.minRange ?? 1,
-      cooldown: Math.max(meta.cooldown ?? 3, 1.5),
+      cooldown: this._cooldown(uid, meta.cooldown),
+      role: ROLE_BY_UID[uid]?.role ?? 'strike',
       shape: meta.cast === 'zone' ? 'zone' : 'line',
       radius: meta.cast === 'zone' ? meta.zoneRadius || 3 : settings.dummies.hit.radius,
       castAnim: meta.castAnim ?? 'cast1'
@@ -520,6 +533,14 @@ export class Duel {
       this._dodge = { x: act.dodge.x * 9, z: act.dodge.z * 9, t: 0.28 };
       this._setStatus(`${this._modeLabel()} · Arch-Wizard sidesteps`);
     }
+    // Persistent and zone casts keep their look. The wizard does not stand in them.
+    if (this.brain.state !== 'windup') {
+      const flee = fleeZones(sense.self, this._playerZones(), this.difficulty.speed);
+      if (flee) {
+        vx += flee.x;
+        vz += flee.z;
+      }
+    }
     if (this._dodge?.t > 0) {
       vx += this._dodge.x;
       vz += this._dodge.z;
@@ -574,6 +595,21 @@ export class Duel {
 
   _modeLabel() {
     return this.mode === 'duel' ? `Duel · ${this.difficulty.label}` : `Watching · ${this.difficulty.label}`;
+  }
+
+  /** Player volumes the wizard should step out of. Positions only; radii are the cast footprint. */
+  _playerZones() {
+    const zones = [];
+    const take = (ability) => {
+      if (!ability?.isActive || !ability.position) return;
+      const radius = ability.zoneRadius || ability.radius || 3;
+      zones.push({ x: ability.position.x, z: ability.position.z, radius });
+    };
+    for (const ability of this.app.abilities?.active ?? []) take(ability);
+    for (const runtime of this.app.runtimes?.values?.() ?? []) {
+      for (const ability of runtime.active ?? []) take(ability);
+    }
+    return zones;
   }
 
   /** What the wizard is fighting: the player, or (watching) the nearest dummy. */
@@ -720,7 +756,23 @@ export class Duel {
       this._hitPlayer(this.difficulty.damage * 0.5, 'Parry');
       return 'ignore';
     }
-    return this._hitWizard(10);
+    const uid = blow?.uid ?? null;
+    const known = uid ? ROLE_BY_UID[uid] : null;
+    const role = known?.role ?? 'strike';
+    const shape = known?.shape ?? 0.4;
+    // A guard or a buff does not chip. A conditional only reaches kill() when
+    // its condition has already been met, so that one contact is a real hit.
+    if (role === 'defense' || role === 'support') return 'ignore';
+    const payRole = role === 'conditional' ? 'strike' : role;
+    const key = uid ?? 'unknown';
+    let state = this._blowLedger.get(key);
+    if (!state || this.clock - state.last > 0.8) state = { index: 0, last: this.clock };
+    const hp = marginalBlow(payRole, state.index, shape);
+    state.index += 1;
+    state.last = this.clock;
+    this._blowLedger.set(key, state);
+    if (!(hp > 0)) return 'ignore';
+    return this._hitWizard(hp);
   }
 
   _hitWizard(amount, settled = false) {
@@ -771,7 +823,9 @@ export class Duel {
           return;
         }
         if (effect.targetId === this.ownerId && mechanic && this.round && !this.round.over) {
-          const amount = settledRoundDamage(effect, 10 * effect.rawAmount);
+          const uid = String(effect.abilityUid ?? '');
+          const cap = mechanicBudget({ uid, family: uid.split('/')[1], cooldown: 6 }).stationaryDamage;
+          const amount = Math.min(cap, settledRoundDamage(effect, 10 * effect.rawAmount));
           if (amount > 0) {
             const verdict = this._hitWizard(amount, true);
             const p = this.wizard.position;
@@ -788,6 +842,7 @@ export class Duel {
   _resetRoundCombat() {
     this.clock = 0;
     this.counterUntil = -1;
+    this._blowLedger?.clear();
     this.app.clearEffects();
     this.app.cooldowns.clear();
     const manager = this.app.combat?.manager;

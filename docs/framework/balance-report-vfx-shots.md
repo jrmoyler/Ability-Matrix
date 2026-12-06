@@ -4,41 +4,38 @@
 - **presets**: 10
 - **sampled**: 10
 - **skipped**: 0
-- **balance**: presets/balance.json (2026-12-05T19:51:09.098Z)
+- **balance**: presets/balance.json (2026-12-06T05:10:27.938Z)
 - **sources**: measured 10
-- **trials**: 30
+- **trials**: 4
 - **seed**: 1
 - **mode**: realtime
-- **command**: node tools/balance-sim.mjs --pack vfx-shots --limit 1000 --trials 30 --seed 1
+- **command**: node tools/balance-sim.mjs --pack vfx-shots --limit 1000 --trials 4 --seed 1
 
 ## Per-ability metrics
 
-Seed 1, realtime mode, 30 mirror trials per ability, policy `ability-ai`, mirror = the ability alone vs the 3 abilities nearest the set's median `vfx-shots/banshee, vfx-shots/orbital, vfx-shots/cryo` (by dummy value/s, trials split between them), so ~0.5 is typical. The duel is close to deterministic, so a near-tie still ends 1.0 or 0.0; damage share (this ability's share of all damage dealt, 0.5 = even) is the continuous reading.
-Median value/s 5.47 (spread used for z: 2.36), median mirror win 0.5.
+Seed 1, realtime mode, 4 mirror trials per ability, policy `ability-ai`, mirror = the ability alone vs the 3 abilities nearest the set's median `vfx-shots/cryo, vfx-shots/banshee, vfx-shots/spore` (by dummy value/s, trials split between them), so ~0.5 is typical. The duel is close to deterministic, so a near-tie still ends 1.0 or 0.0; damage share (this ability's share of all damage dealt, 0.5 = even) is the continuous reading.
+Median value/s 13.99 (spread used for z: 3.05), median mirror win 0.63.
 
 | ability | element | est. power | dummy dps | value/s | 1v3 value/s | AoE × | control uptime | mirror win (CI) | mirror dmg share | z | flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| vfx-shots/solar | fire | 28.5 | 9.1 | 9.7 | 28.81 | 2.97 | 0 | 1 (0.89–1) | 0.82 | 1.79 | overtuned |
-| vfx-shots/chrono | time | 28.5 | 4.02 | 8.04 | 24.08 | 3 | 0 | 0.5 (0.33–0.67) | 0.59 | 1.09 | — |
-| vfx-shots/djinn | earth | 28.5 | 2.98 | 6.84 | 20.65 | 3.02 | 0 | 0.5 (0.33–0.67) | 0.5 | 0.58 | — |
-| vfx-shots/spore | nature | 28.5 | 2.96 | 6.72 | 20.46 | 3.04 | 0 | 0.5 (0.33–0.67) | 0.43 | 0.53 | — |
-| vfx-shots/cryo | frost | 28.5 | 2.41 | 6.03 | 18.27 | 3.03 | 0 | 0.5 (0.33–0.67) | 0.47 | 0.24 | — |
-| vfx-shots/orbital | tech | 28.5 | 4.11 | 4.91 | 14.36 | 2.93 | 0 | 0.5 (0.33–0.67) | 0.58 | -0.24 | — |
-| vfx-shots/banshee | shadow | 28.5 | 3.57 | 4.27 | 12.61 | 2.95 | 0 | 0.5 (0.33–0.67) | 0.45 | -0.51 | — |
-| vfx-shots/mercury | water | 28.5 | 3.05 | 3.65 | 10.69 | 2.93 | 0 | 0.5 (0.33–0.67) | 0.51 | -0.77 | — |
-| vfx-shots/aurora | cosmic | 28.5 | 2.58 | 3.08 | 8.95 | 2.91 | 0 | 0.5 (0.33–0.67) | 0.37 | -1.01 | — |
-| vfx-shots/prism | light | 28.5 | 2.5 | 3 | 8.93 | 2.98 | 0 | 0.5 (0.33–0.67) | 0.57 | -1.04 | — |
+| vfx-shots/chrono | time | 79.4 | 14.06 | 18.08 | 54.11 | 2.99 | 0 | 1 (0.51–1) | 0.69 | 1.34 | — |
+| vfx-shots/solar | fire | 81.4 | 17.07 | 17.67 | 52.02 | 2.94 | 0 | 0.75 (0.3–0.95) | 0.63 | 1.2 | — |
+| vfx-shots/orbital | tech | 81.4 | 14.78 | 15.58 | 45.47 | 2.92 | 0 | 1 (0.51–1) | 0.67 | 0.52 | — |
+| vfx-shots/djinn | earth | 81.4 | 10.71 | 14.57 | 44.23 | 3.04 | 0 | 0.5 (0.15–0.85) | 0.55 | 0.19 | — |
+| vfx-shots/spore | nature | 81.4 | 10.67 | 14.43 | 44.32 | 3.07 | 0 | 0.75 (0.3–0.95) | 0.48 | 0.14 | — |
+| vfx-shots/banshee | shadow | 81.4 | 12.86 | 13.56 | 39.95 | 2.95 | 0 | 0.75 (0.3–0.95) | 0.65 | -0.14 | — |
+| vfx-shots/cryo | frost | 81.4 | 8.67 | 12.29 | 37.55 | 3.06 | 0 | 0.25 (0.05–0.7) | 0.42 | -0.56 | — |
+| vfx-shots/mercury | water | 81.4 | 10.98 | 11.58 | 33.8 | 2.92 | 0 | 0.5 (0.15–0.85) | 0.52 | -0.79 | — |
+| vfx-shots/aurora | cosmic | 81.4 | 9.27 | 9.77 | 28.32 | 2.9 | 0 | 0 (0–0.49) | 0.43 | -1.38 | — |
+| vfx-shots/prism | light | 81.4 | 9 | 9.5 | 28.26 | 2.97 | 0 | 0.5 (0.15–0.85) | 0.61 | -1.47 | — |
 
 ### Flags
 
-- **vfx-shots/solar** — overtuned: mirror win 1 (CI 0.8865–1, damage share 0.8185) is 0.5 above 0.5
+No ability crosses a threshold.
 
 ## Tuning suggestions (not applied)
 
-| ability | field | from | to | reason |
-|---|---|---|---|---|
-| vfx-shots/solar | cooldown | 1.5 | 2.65 | overtuned: mirror win 1 (CI 0.8865–1, damage share 0.8185) is 0.5 above 0.5 |
-| vfx-shots/solar | effects[0].amount | 10 | 5.5 | overtuned: mirror win 1 (CI 0.8865–1, damage share 0.8185) is 0.5 above 0.5 |
+None: no ability is flagged.
 
 ## Interaction matrix
 
@@ -50,20 +47,20 @@ Reactions seen in combo sims: Bloomlight ×2, Glacial Bloom ×2, Living Bastion 
 
 | A | B | reaction A→B | reaction B→A | fusion | fused power ÷ parent | solo A | solo B | A→B | B→A | synergy | flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| vfx-shots/cryo | vfx-shots/mercury | Glacial Bloom (authored) | Glacial Bloom (authored) | Glacial Bloom (authored, scaled) | 1.6 | 26 | 13 | 49.8 | 55.3 | 1.42 | — |
-| vfx-shots/solar | vfx-shots/spore | Wildfire (authored) | Wildfire (authored) | Wildfire (authored, scaled) | 1.6 | 35.4 | 25.4 | 72.2 | 76.1 | 1.25 | — |
-| vfx-shots/prism | vfx-shots/spore | Bloomlight (rule) | Bloomlight (rule) | Bloomlight (rule) | 1.6 | 12.4 | 25.4 | 46.7 | 44.6 | 1.24 | — |
-| vfx-shots/cryo | vfx-shots/solar | Thermal Shock (authored) | Thermal Shock (authored) | Thermal Shock (authored, scaled) | 1.6 | 26 | 35.4 | 70.9 | 74.1 | 1.21 | — |
-| vfx-shots/prism | vfx-shots/solar | Searing Light (rule) | Searing Light (rule) | Searing Light (rule, scaled) | 1.6 | 12.4 | 35.4 | 54.1 | 57 | 1.19 | — |
-| vfx-shots/aurora | vfx-shots/chrono | Starfall Delay (rule) | Starfall Delay (rule) | Starfall Delay (rule, scaled) | 1.6 | 12.5 | 25.1 | 44.3 | 43.6 | 1.18 | — |
-| vfx-shots/djinn | vfx-shots/spore | Living Bastion (authored) | Living Bastion (authored) | Living Bastion (authored) | 1.6 | 25.9 | 25.4 | 59 | 56.7 | 1.15 | — |
-| vfx-shots/djinn | vfx-shots/solar | Magma Seam (rule) | Magma Seam (rule) | Magma Seam (rule) | 1.6 | 25.9 | 35.4 | 67.5 | 69.5 | 1.13 | — |
-| vfx-shots/mercury | vfx-shots/solar | Vapor Dominion (authored) | Vapor Dominion (authored) | Vapor Dominion (authored) | 1.6 | 13 | 35.4 | 53.7 | 50.9 | 1.11 | — |
-| vfx-shots/mercury | vfx-shots/spore | Overgrowth (rule) | Overgrowth (rule) | Overgrowth (rule) | 1.6 | 13 | 25.4 | 39.6 | 41 | 1.07 | — |
-| vfx-shots/djinn | vfx-shots/mercury | Mire (rule) | Mire (rule) | Mire (rule) | 1.6 | 25.9 | 13 | 41.1 | 41 | 1.06 | — |
-| vfx-shots/chrono | vfx-shots/solar | Independent lawful effects (generic) | Independent lawful effects (generic) | refused (generic) | — | 25.1 | 35.4 | 59.9 | 63.2 | 1.05 | — |
-| vfx-shots/banshee | vfx-shots/solar | Independent lawful effects (generic) | Independent lawful effects (generic) | refused (generic) | — | 12.1 | 35.4 | 49.5 | 49.4 | 1.04 | — |
-| vfx-shots/chrono | vfx-shots/orbital | Independent lawful effects (generic) | Independent lawful effects (generic) | refused (generic) | — | 25.1 | 11.4 | 37.3 | 38 | 1.04 | — |
-| vfx-shots/mercury | vfx-shots/orbital | Independent lawful effects (generic) | Independent lawful effects (generic) | refused (generic) | — | 13 | 11.4 | 25.3 | 23.8 | 1.04 | — |
+| vfx-shots/cryo | vfx-shots/solar | Thermal Shock (authored) | Thermal Shock (authored) | Thermal Shock (authored, scaled) | 1.6 | 52.1 | 59.8 | 143 | 155.5 | 1.39 | — |
+| vfx-shots/cryo | vfx-shots/mercury | Glacial Bloom (authored) | Glacial Bloom (authored) | Glacial Bloom (authored, scaled) | 1.6 | 52.1 | 41.5 | 119.9 | 126.3 | 1.35 | — |
+| vfx-shots/solar | vfx-shots/spore | Wildfire (authored) | Wildfire (authored) | Wildfire (authored, scaled) | 1.6 | 59.8 | 49.9 | 139.4 | 145.8 | 1.33 | — |
+| vfx-shots/aurora | vfx-shots/chrono | Starfall Delay (rule) | Starfall Delay (rule) | Starfall Delay (rule, scaled) | 1.6 | 39.7 | 47.9 | 111 | 106 | 1.27 | — |
+| vfx-shots/prism | vfx-shots/solar | Searing Light (rule) | Searing Light (rule) | Searing Light (rule, scaled) | 1.6 | 39.4 | 59.8 | 111.5 | 122 | 1.23 | — |
+| vfx-shots/djinn | vfx-shots/spore | Living Bastion (authored) | Living Bastion (authored) | Living Bastion (authored) | 1.6 | 51.7 | 49.9 | 121.8 | 119.1 | 1.2 | — |
+| vfx-shots/mercury | vfx-shots/solar | Vapor Dominion (authored) | Vapor Dominion (authored) | Vapor Dominion (authored) | 1.6 | 41.5 | 59.8 | 120.6 | 110.6 | 1.19 | — |
+| vfx-shots/prism | vfx-shots/spore | Bloomlight (rule) | Bloomlight (rule) | Bloomlight (rule) | 1.6 | 39.4 | 49.9 | 104.7 | 102.4 | 1.17 | — |
+| vfx-shots/djinn | vfx-shots/solar | Magma Seam (rule) | Magma Seam (rule) | Magma Seam (rule) | 1.6 | 51.7 | 59.8 | 123.5 | 125.5 | 1.13 | — |
+| vfx-shots/chrono | vfx-shots/orbital | Independent lawful effects (generic) | Independent lawful effects (generic) | refused (generic) | — | 47.9 | 35.9 | 91.6 | 89 | 1.09 | — |
+| vfx-shots/chrono | vfx-shots/solar | Independent lawful effects (generic) | Independent lawful effects (generic) | refused (generic) | — | 47.9 | 59.8 | 110.7 | 117.4 | 1.09 | — |
+| vfx-shots/djinn | vfx-shots/mercury | Mire (rule) | Mire (rule) | Mire (rule) | 1.6 | 51.7 | 41.5 | 98.1 | 101 | 1.08 | — |
+| vfx-shots/banshee | vfx-shots/solar | Independent lawful effects (generic) | Independent lawful effects (generic) | refused (generic) | — | 38.5 | 59.8 | 105.4 | 105.2 | 1.07 | — |
+| vfx-shots/cryo | vfx-shots/djinn | Permafrost (rule) | Permafrost (rule) | Permafrost (rule) | 1.6 | 52.1 | 51.7 | 106.7 | 111.3 | 1.07 | — |
+| vfx-shots/mercury | vfx-shots/spore | Overgrowth (rule) | Overgrowth (rule) | Overgrowth (rule) | 1.6 | 41.5 | 49.9 | 95.9 | 97.6 | 1.07 | — |
 
 _Generated by the Balance Simulator (packs/sandbox/src/framework/simulator.js). Same seed → same report._

@@ -333,7 +333,15 @@ export function fromPreset(preset, opts = {}) {
         uninterruptible: true,
         balance: {
           ...(Number.isFinite(bal.targetsHit) ? { targetsHit: bal.targetsHit } : {}),
-          ...(typeof bal.notes === 'string' ? { notes: bal.notes } : {})
+          ...(typeof bal.notes === 'string' ? { notes: bal.notes } : {}),
+          ...(bal.governance ? {
+            role: bal.governance.role,
+            shape: bal.governance.shape,
+            stationaryDamage: bal.governance.stationaryDamage,
+            competitiveDamage: bal.governance.competitiveDamage,
+            rawStationaryDamage: bal.governance.rawStationaryDamage,
+            damageWindow: bal.governance.damageWindow
+          } : {})
         }
       }
     : { balanceSource: 'inferred' };
@@ -350,7 +358,9 @@ export function fromPreset(preset, opts = {}) {
     duration,
     cooldown: (bal ? firstNum(bal.cooldown) : undefined) ?? firstNum(preset.cooldown, s.cooldown) ?? 1,
     castTime: (bal ? firstNum(bal.castTime) : undefined) ?? firstNum(s.castTime) ?? 0,
-    cost: { resource: 'none', amount: 0 },
+    cost: bal?.governance?.cost?.resource
+      ? { resource: bal.governance.cost.resource, amount: bal.governance.cost.amount }
+      : { resource: 'none', amount: 0 },
     effects: bal ? cleanEffects(bal.effects) : inferEffects(preset, s, duration),
     tags,
     modifiers: [],
