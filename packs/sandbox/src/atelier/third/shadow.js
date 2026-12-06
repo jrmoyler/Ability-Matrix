@@ -1,9 +1,9 @@
 import { shadowSurface } from '../surfaces/shadow.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
-// Ink, not lilac: bodies are near-black violet that eat the light, with a pale
-// violet kept only for the small accents (stars, thorn tips) that catch it.
-const dusk=['#3a2270','#9a7ee0','#1c0f3a','#4a1a58'];
+// The palette keeps its lilac values (they are the cast's preset accent); the
+// brush's shadow branch darkens them to ink and keeps colour for the rim light.
+const dusk=['#b090ff','#eddcff','#7235bf','#b44ea8'];
 function shadow(id,label,hint,cast,range,radius,duration,paint) {
   return spell({id,label,hint,element:'shadow',contactScale:.48,cast,range,radius,duration},dusk,paint);
 }

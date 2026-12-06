@@ -74,7 +74,7 @@ export const poison=[
         const rib=group(hinge),len=1+.04*Math.sin(i*2.1);
         // A recurved adder fang: heavy base, long taper, hooked tip, ivory enamel.
         const fang=[[0,.14,0],[0,.34,.8*len],[-.05,.44,1.75*len],[-.09,.28,2.55*len],[-.07,-.14,3.1*len],[-.02,-.62,3.3*len]];
-        taper(rib,m[2],fang,.27,.012,{radial:9,steps:26,power:1.25});
+        taper(rib,m[2],fang,.4,.014,{radial:9,steps:26,power:1.1});
         orb(rib,m[0],0,.14,.12,.34,.31,.46);
         // The hollow venom channel glows along the fang's upper edge.
         wire(rib,m[1],fang.slice(0,5).map(([x,y,z],j)=>[x,y+.2-.035*j,z]),.032);

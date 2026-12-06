@@ -1,6 +1,6 @@
 {
   "format": "collective-ability-catalog@1",
-  "generated": "2026-12-03T21:26:32.482Z",
+  "generated": "2026-12-06T23:59:12.590Z",
   "elements": [
     {
       "id": "fire",
@@ -558,7 +558,7 @@
       "range": 17,
       "minRange": 3,
       "zoneRadius": null,
-      "controls": 77,
+      "controls": 80,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M8 92H92\"/>\n  <path d=\"M20 92V46C20 30 33 18 50 18C67 18 80 30 80 46V92\"/>\n  <path d=\"M32 92V47C32 37 40 29 50 29C60 29 68 37 68 47V92\"/>\n  <path d=\"M20 62H32M20 78H32M68 62H80M68 78H80\"/>\n  <path d=\"M27 33L36 40M50 18V29M73 33L64 40\"/>\n  <path d=\"M52 43C59 44 63 50 62 57C61 66 53 71 45 69C36 67 32 58 34 50\"\n        stroke-width=\"3.2\"/>\n</svg>"
     },
@@ -1409,7 +1409,7 @@
       "label": "Abyssal Spore Bloom",
       "hint": "Abyssal Spore Bloom",
       "key": "8",
-      "accent": "#df4fff",
+      "accent": "#c8d83a",
       "cast": "zone",
       "castAnim": "cast2",
       "cooldown": 0.5,
@@ -2247,9 +2247,9 @@
       "kind": "ability",
       "element": "holy",
       "label": "Dawn Sanctuary",
-      "hint": "Support — a brass lotus blooms at the circle and pulses green-gold healing waves through a living floor; fallen bodies rise",
+      "hint": "Support — a brass lotus blooms at the circle and pulses gold dawn-light healing waves through a consecrated floor under a halo and pillars of light; fallen bodies rise",
       "key": "",
-      "accent": "#85ffc3",
+      "accent": "#ffd877",
       "cast": "zone",
       "castAnim": "cast3",
       "cooldown": 0.6,
@@ -3768,7 +3768,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": null,
-      "controls": 143,
+      "controls": 147,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 10L60 26V74L50 90L40 74V26Z\"/><path d=\"M24 30L30 40V66L24 76L18 66V40Z\"/><path d=\"M76 30L82 40V66L76 76L70 66V40Z\"/></svg>"
     },
@@ -3810,7 +3810,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.5,
-      "controls": 98,
+      "controls": 102,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 30H64V68H26Z\"/><path d=\"M38 20H76V58H38Z\"/><path d=\"M26 30L38 20M64 30L76 20M64 68L76 58M26 68L38 58\"/></svg>"
     },
@@ -4335,7 +4335,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 163,
+      "controls": 164,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 50H70\"/><path d=\"M62 38L86 50L62 62\"/><path d=\"M22 40V60\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4356,7 +4356,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 197,
+      "controls": 198,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"28\"/><circle cx=\"50\" cy=\"50\" r=\"10\"/><path d=\"M50 8V18M50 82V92M8 50H18M82 50H92\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4377,7 +4377,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.7,
-      "controls": 149,
+      "controls": 150,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"54\" r=\"22\"/><path d=\"M50 54V18\"/><path d=\"M40 28L50 16L60 28\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4398,7 +4398,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 209,
+      "controls": 210,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 70Q34 30 50 70\"/><path d=\"M34 70Q50 24 66 70\"/><path d=\"M50 70Q66 30 82 70\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4419,7 +4419,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 163,
+      "controls": 164,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16V28\"/><path d=\"M18 78L50 28L82 70\"/><circle cx=\"50\" cy=\"18\" r=\"5\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4440,7 +4440,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 198,
+      "controls": 199,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 86V40L40 28V86\"/><path d=\"M46 86V22L54 12L62 22V86\"/><path d=\"M68 86V40L76 30V86\"/><path d=\"M18 86H82\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4692,7 +4692,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 215,
+      "controls": 242,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 50H70\"/><path d=\"M62 38L86 50L62 62\"/><path d=\"M22 40V60\"/><path d=\"M30 50H70\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/><path d=\"M78 60V66M78 78V84M66 72H72M84 72H90\"/></svg>"
     },
@@ -5049,7 +5049,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 209,
+      "controls": 213,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 50H70\"/><path d=\"M62 38L86 50L62 62\"/><path d=\"M22 40V60\"/><path d=\"M30 50H70\"/><path d=\"M66 72Q78 60 90 72Q78 84 66 72Z\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/></svg>"
     },
@@ -5070,7 +5070,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 188,
+      "controls": 192,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"54\" r=\"22\"/><path d=\"M50 54V18\"/><path d=\"M40 28L50 16L60 28\"/><path d=\"M66 72Q78 60 90 72Q78 84 66 72Z\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/></svg>"
     },
@@ -5133,7 +5133,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 212,
+      "controls": 216,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 62C30 28 48 78 64 36C74 18 80 48 88 30\"/><path d=\"M30 50H70\"/><path d=\"M66 72Q78 60 90 72Q78 84 66 72Z\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/></svg>"
     },

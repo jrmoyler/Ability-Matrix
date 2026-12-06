@@ -5,6 +5,7 @@ import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
 import { LineTrail } from './LineTrail.js';
 import { createLateBoltPieceGeometry, createLateBoltHeroGeometry } from '../../assets/codex/LateBoltGeometry.js';
+import { createTimeDial } from '../../assets/codex/signatures/TimeKit.js';
 import { createLateBoltBoltGeometry, createLateBoltDialGeometry } from '../../assets/codex/LateBoltSignatureGeometry.js';
 import {
   createLateBoltBodyMaterial,
@@ -237,6 +238,13 @@ export class LateBoltAbility extends Ability {
     this.dials.frustumCulled = false;
     this.dials.visible = false;
     this.group.add(this.dials);
+    // Each lodged bolt keeps a brass clock face under it: bezel, hour blocks, hands that run to the end of the cast.
+    this.brassDials = [];
+    for (let i = 0; i < MAX_BOLTS; i++) {
+      const dial = createTimeDial({ ticks: 24, gearTeeth: 12, emissiveIntensity: 0.3 });
+      this.group.add(dial.group);
+      this.brassDials.push(dial);
+    }
     /** Per bolt (by strike order): seconds since it struck, −1 while it waits or flies. Dice only. */
     this._struckAge = new Float32Array(MAX_BOLTS).fill(-1);
     this._boltEmitter = new RateEmitter();
@@ -399,9 +407,11 @@ export class LateBoltAbility extends Ability {
     let bolts = 0;
     let dials = 0;
     let launched = 0;
+    for (let k = n; k < MAX_BOLTS; k++) this.brassDials[k].hide();
     for (let k = 0; k < n; k++) {
       const age = this._struckAge[k];
       if (age >= 0) this._struckAge[k] += dt;
+      if (age < 0) this.brassDials[k].hide();
       const u0 = this._launchU(k, n);
       if (age < 0) {
         if (committed) continue;
@@ -479,6 +489,21 @@ export class LateBoltAbility extends Ability {
       if (strength > 0.01 && c.dialRadius > 0.01) {
         this._dial(dials, _pos, _q, c.dialRadius * (0.85 + 0.3 * Easing.outBack(saturate(since / Math.max(0.02, c.dialIn)))), saturate(since / left), strength, fresh, dice(this._seed, k, 4));
         dials++;
+        const run = saturate(since / left);
+        this.brassDials[k].pose(
+          _pos.x,
+          _pos.y + 0.012,
+          _pos.z,
+          c.dialRadius * (0.85 + 0.3 * Easing.outBack(saturate(since / Math.max(0.02, c.dialIn)))) * 0.92,
+          0,
+          dice(this._seed, k, 4) * TAU,
+          -run * TAU * 3,
+          -run * TAU * 0.25,
+          run * TAU * 2,
+          strength * 3
+        );
+      } else {
+        this.brassDials[k].hide();
       }
     }
     // The hub dial behind the caster: its hand counts the bolts away, then it closes.
@@ -602,6 +627,7 @@ export class LateBoltAbility extends Ability {
     this.dials.count = 0;
     this.bolts.visible = false;
     this.dials.visible = false;
+    for (const d of this.brassDials) d.hide();
     this.detail.hide();
     this.rig.hide();
     this.body.visible = false;
@@ -1210,9 +1236,11 @@ export class LateBoltAbility extends Ability {
     this.trail.hide();
     this.bolts.visible = false;
     this.dials.visible = false;
+    for (const d of this.brassDials) d.hide();
   }
 
   dispose() {
+    for (const d of this.brassDials) d.dispose();
     this.bolts.dispose();
     this.dials.dispose();
     this.boltGeometry.dispose();

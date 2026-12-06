@@ -106,7 +106,7 @@ const MATTER_FRAG = /* glsl */ `
     if (n < t) discard;
     float band = 1.0 - smoothstep(t, t + 0.085, n);
     band *= step(0.001, uErode);
-    float rim = pow(1.0 - ndv, 2.4);
+    float rim = pow(1.0 - ndv, 3.2);
     float sun = max(dot(N, uLightDir), 0.0);
     // dark body with faint lit facets so the form reads as solid, not a hole in the screen
     vec3 col = vec3(0.006, 0.0, 0.018) + vec3(0.05, 0.018, 0.12) * sun * 0.6 * uSolid;
@@ -126,10 +126,10 @@ export function createVoidMatterMaterial(options = {}) {
       uErode: { value: 0 },
       uSeed: { value: options.seed ?? 0 },
       uNoiseScale: { value: options.noiseScale ?? 2.4 },
-      uRimGain: { value: options.rimGain ?? 1.0 },
+      uRimGain: { value: options.rimGain ?? (options.offset ? 0 : 0.62) },
       uLipGain: { value: options.lipGain ?? 1.0 },
       uOpacity: { value: 1 },
-      uSolid: { value: options.solid ?? 1 },
+      uSolid: { value: options.solid ?? (options.offset ? 0 : 1) },
       uRim: { value: VOID_PALETTE.rim.clone() },
       uLip: { value: VOID_PALETTE.lip.clone() },
       uHot: { value: VOID_PALETTE.hot.clone() }
@@ -232,8 +232,9 @@ export function createBiteGeometry(radius = 1, seed = 1, jag = 0.3, segs = 48) {
   const edge = [0];
   for (let i = 0; i < segs; i++) {
     const a = (i / segs) * Math.PI * 2;
-    pos.push(Math.cos(a) * radius * 0.6, 0, Math.sin(a) * radius * 0.6);
-    edge.push(0.1);
+    const r = radius * (0.84 - jag * 0.2 * rnd(seed, i + 90));
+    pos.push(Math.cos(a) * r, 0, Math.sin(a) * r);
+    edge.push(0);
   }
   for (let i = 0; i < segs; i++) {
     const a = (i / segs) * Math.PI * 2;

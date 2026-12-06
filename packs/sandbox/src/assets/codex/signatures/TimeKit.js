@@ -43,9 +43,10 @@ function ring(inner, outer, y0, y1, color, sides = 64) {
 }
 
 /** The dial plate: dark face, brass bezel, hour blocks, minute ticks, boss. Unit radius, in XZ, y up. */
-function faceGeometry({ hourBlocks = 12, ticks = 48 } = {}) {
+function faceGeometry({ hourBlocks = 12, ticks = 48, face = true } = {}) {
   const parts = [];
-  parts.push(surface(new CylinderGeometry(0.97, 0.97, 0.05, 64), DEEP, 0, 0.025, 0));
+  if (face) parts.push(surface(new CylinderGeometry(0.97, 0.97, 0.05, 64), DEEP, 0, 0.025, 0));
+  else parts.push(ring(0.9, 0.97, 0, 0.05, DEEP));
   // bezel: a rolled brass lip
   parts.push(
     surface(
@@ -137,6 +138,24 @@ function handGeometry(length, width, color, tail = 0.16) {
   return surface(g, color);
 }
 
+// Geometry is identical for every dial of a given build, so casts share it for the
+// life of the page (a few thousand vertices) and only the material is per dial.
+const shared = new Map();
+function geometries(options) {
+  const key = `${options.hourBlocks ?? 12}|${options.ticks ?? 48}|${options.face !== false}|${options.gearTeeth ?? 16}`;
+  let set = shared.get(key);
+  if (!set) {
+    set = {
+      face: faceGeometry(options),
+      gear: gearGeometry(options.gearTeeth ?? 16),
+      minute: handGeometry(0.84, 0.05, CREAM),
+      hour: handGeometry(0.55, 0.08, GOLD)
+    };
+    shared.set(key, set);
+  }
+  return set;
+}
+
 export function createTimeDial(options = {}) {
   const material = new MeshStandardMaterial({
     vertexColors: true,
@@ -146,10 +165,7 @@ export function createTimeDial(options = {}) {
     emissiveIntensity: options.emissiveIntensity ?? 0.22,
     transparent: true
   });
-  const faceGeo = faceGeometry(options);
-  const gearGeo = gearGeometry(options.gearTeeth ?? 16);
-  const minuteGeo = handGeometry(0.84, 0.05, CREAM);
-  const hourGeo = handGeometry(0.55, 0.08, GOLD);
+  const { face: faceGeo, gear: gearGeo, minute: minuteGeo, hour: hourGeo } = geometries(options);
 
   const group = new Group();
   group.visible = false;
@@ -181,7 +197,7 @@ export function createTimeDial(options = {}) {
     /**
      * @param {number} x,y,z   dial centre in the group's space
      * @param {number} radius  metres
-     * @param {number} tilt    0 flat on the floor … π/2 standing upright
+     * @param {number} tilt    0 flat on the floor … -π/2 standing upright (face toward -Z before yaw)
      * @param {number} yaw     rotation about Y (faces the direction an upright dial looks)
      * @param {number} minuteA minute-hand angle, radians clockwise from 12
      * @param {number} hourA   hour-hand angle
@@ -195,18 +211,17 @@ export function createTimeDial(options = {}) {
       group.rotation.set(tilt, yaw, 0, 'YXZ');
       group.scale.setScalar(radius);
       material.opacity = alpha > 1 ? 1 : alpha;
-      minute.rotation.y = minuteA;
-      hour.rotation.y = hourA;
+      // An upright dial is read from its front, where +X runs right-to-left: mirror the hands.
+      const m = tilt < -0.7 ? -1 : 1;
+      minute.rotation.y = minuteA * m;
+      hour.rotation.y = hourA * m;
       gear.rotation.y = gearA;
     },
     hide() {
       group.visible = false;
     },
     dispose() {
-      faceGeo.dispose();
-      gearGeo.dispose();
-      minuteGeo.dispose();
-      hourGeo.dispose();
+      // geometry is shared across dials; only this dial's material is its own
       material.dispose();
     }
   };

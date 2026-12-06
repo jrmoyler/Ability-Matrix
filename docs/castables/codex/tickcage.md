@@ -1,10 +1,8 @@
-# Tick Cage
+# Tick Cage — `codex/tickcage` (time identity pass)
+Time · zone. Presentation only; hit timing, radii and damage are unchanged.
 
-`codex/tickcage` · Time
+## Read in one line
+A brass clock face lies under the circle (dark dial, rolled bezel, twelve cream hour blocks, minute ticks, a toothed escapement wheel and two hands). Brass teeth hinge up around it and close like bars while the hands tick; the cage locks when both hands meet at twelve.
 
-| Beat | Gameplay camera at 8 m |
-|---|---|
-| Anticipation and travel | Tall hour teeth and shorter brass teeth form a clock around two moving hands. |
-| Impact and linger | The teeth lock in succession as the hands tick around the centre. The resulting crown encloses the target. |
-
-[Motion preview](../motion/tickcage.webp) · [Six labelled frames](../sheets/codex__tickcage-sheet.jpg)
+## Added layer
+`assets/codex/signatures/TimeKit.js` `createTimeDial` (lit brass, `LAYER.WORLD`), posed each frame by `TickCageAbility._poseDial`: hands tick on the way in, converge to twelve on the lock beat, the wheel stops, the dial scales out with the fade.

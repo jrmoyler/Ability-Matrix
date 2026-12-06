@@ -240,10 +240,15 @@ export const finalCounterArt = {
     '#9e784c',
     'gold',
     'ARC',
-    7,
+    14,
+    // Two hands share one pivot like a clock at ten past ten (the second
+    // dial piece of the guard); twelve short arrow ticks ring the dial. On the
+    // return the hands are wound backward and meet, the dial opening around them.
     (i, n, impact) => {
-      const a = (i * tau) / n;
-      return [0.22 * Math.sin(a), 1.05 + 0.22 * Math.cos(a), -a + (impact ? 0.66 : 0), i % 2 ? 0.84 : 1.11];
+      if (i === 0) return [0, 1.05, impact ? 2.1 : -1.05, 0.8];
+      if (i === 1) return [0, 1.05, impact ? 2.4 : 1.05, 0.5];
+      const a = ((i - 2) * tau) / 12;
+      return [0.6 * Math.sin(a), 1.05 + 0.6 * Math.cos(a), -a, i % 3 === 2 ? 0.26 : 0.19];
     },
     (x, y) => 0.21 * y * y + 0.1 * x,
     'min(abs(p.x),abs(length(p.xy-vec2(0.,-0.34))-0.085))',

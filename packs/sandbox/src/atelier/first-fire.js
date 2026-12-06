@@ -50,6 +50,15 @@ export const fireSpells=[
     const y=.24+arch(v)*(2.9-b*.65),x=sin(tau*u)*.72;
     const spin=.38+u*9.17;
     a.mark('brandDie',2,x,y+.51,z,1.60,1.42,.91,.17+.42*arch(v),.15*sin(u*9),spin);
+    // The white-hot iron burns as it flies: a flame mantle on the die and a dragging tongue
+    // that lies back along the arc it just flew.
+    if(u<.995){
+      a.fields.flame(x,z,y+.18,1.15,1.7+.35*sin(t*31),spin,.4);
+      for(let f=1;f<=3;f++){
+        const q=Math.max(0,u-f*.026),hop=Math.min(2,Math.floor(q*3)),hy=.24+arch(q*3-hop)*(2.9-hop*.65),fade=1-f*.27;
+        a.fields.flame(sin(tau*q)*.72,r*q,hy+.12,.95*fade,1.5*fade,spin+f,f+.7);
+      }
+    }
     // Hot chips peel off the forward corner and cool behind the die.
     for(let k=0;k<4;k++){
       const flight=(u*5+k*.25)%1,h=k*1.8+u*9;
@@ -135,6 +144,15 @@ export const fireSpells=[
       a.fields.flame(x+s*.32*wingSize,z-1.04,y-.23,
         .54*wingSize,1.25*wingSize,.63*s,u+s);
     }
+    }
+    // The whole swift is alight: a flame mantle on the body and a long fire tail streaming back
+    // along the path it banked through.
+    if(t<.84){
+      a.fields.flame(x,z-.2,y-.2,1.1,1.9+.3*sin(t*37),bank,.2);
+      for(let f=1;f<=4;f++){
+        const q=Math.max(0,u-f*.045),fade=1-f*.19;
+        a.fields.flame(sin(tau*q)*1.7,r*q-.9,.43+1.12*arch(q)+.67*(1-q)-.2,1.0*fade,1.8*fade,bank+f*.5,f+.3);
+      }
     }
     // Airflow strips incandescent flecks from the two forked tail feathers.
     for(let j=0;j<8;j++){

@@ -1,3 +1,4 @@
+import { createSignature } from '../../assets/codex/signatures/ShearWallWind.js';
 import { BufferAttribute, BufferGeometry, Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability, AbilityPhase } from '../Ability.js';
 import {
@@ -169,6 +170,10 @@ export class ShearWallAbility extends Ability {
     this.lensMaterial = createShearLensMaterial();
     this.lens = this._mesh(this.wallGeometry, this.lensMaterial, LAYER.DISTORTION, 0);
 
+    // Lateral streamlines: what makes the wall read as moving air rather than a pleated slab.
+    this.signature = createSignature();
+    this.group.add(this.signature.mesh);
+
     /** Scratch state handed to the materials — reused. */
     this._wallState = {
       center: new Vector3(),
@@ -315,6 +320,7 @@ export class ShearWallAbility extends Ability {
     this.body.visible = false;
     this.lens.visible = false;
     this.ground.visible = false;
+    this.signature.mesh.visible = false;
   }
 
   /** Metres down the line the wall's foot stands. */
@@ -369,6 +375,7 @@ export class ShearWallAbility extends Ability {
     this.wallMaterial.userData.sync(st);
     this.bodyMaterial.userData.sync(st);
     this.lensMaterial.userData.sync(st);
+    this.signature.update(this, st, c, g, this.age);
 
     const gs = this._groundState;
     gs.start.copy(this.origin);
@@ -633,6 +640,7 @@ export class ShearWallAbility extends Ability {
 
   onDestroy() {
     this._thrown.length = 0;
+    this.signature.mesh.visible = false;
     this.wall.visible = false;
     this.body.visible = false;
     this.lens.visible = false;
@@ -640,6 +648,7 @@ export class ShearWallAbility extends Ability {
   }
 
   dispose() {
+    this.signature.dispose();
     this.wallGeometry.dispose();
     this.bodyBase.dispose();
     this.bodyGeometry.dispose();

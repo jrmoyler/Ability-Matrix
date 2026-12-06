@@ -114,7 +114,7 @@ export class MechanicPresentation {
       mat.customProgramCacheKey = () => `worldshape-detail-${name}-v1`;
     }
     material('terrainFoam', 0x9bcbc4, 0x072421, 0.06);
-    for (const [name, color] of [['continentalGround', 0x625044], ['glacialGround', 0x386271]]) {
+    for (const [name, color] of [['continentalGround', 0x625044], ['glacialGround', 0x7db3d8]]) {
       material(name, color, 0, 0.08);
       const ground = this.mat[name];
       ground.transparent = true;

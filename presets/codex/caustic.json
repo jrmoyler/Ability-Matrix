@@ -16,9 +16,10 @@
   "range": 18,
   "minRange": 2,
   "zoneRadius": 0,
-  "controls": 163,
+  "controls": 164,
   "status": "live",
   "settings": {
+    "radiance": 1,
     "range": 18,
     "minRange": 2,
     "speed": 42,
