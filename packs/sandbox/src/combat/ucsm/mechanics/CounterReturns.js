@@ -98,19 +98,18 @@ function faultline(v, root, r) {
 
 function facet(v, root, r) {
   const stone = returnSurface(v, 'amethyst');
-  // Suspended gem with six detached pavilion facets. The petals open to
-  // expose the pale central stone, then revolve around its vertical axis.
-  const iris = new Group();
-  root.add(iris);
-  animatePiece(iris, { yaw: 0.68 });
-  const gem = v.mesh(stone.geo, stone.mat, iris, 0, 1.05, 0, 1.14, 1.7, 1.14);
-  animatePiece(gem, { rise: 0.3, yaw: -1.6 });
-  for (let i = 0; i < 6; i++) {
-    const angle = i * turn / 6;
-    const petal = v.mesh(stone.geo, stone.mat, iris, Math.sin(angle) * r * 0.52,
-      0.62, Math.cos(angle) * r * 0.52, 0.63, 1.2, 0.48);
-    petal.rotation.set(0.46, angle, 0, 'YXZ');
-    animatePiece(petal, { rise: 0.18, pitch: 0.9, spread: 0.55 });
+  // The returning crystal breaks at torso height. Each spur travels away
+  // from the struck body, with one pale sliver following the fractured edge.
+  for (let i = 0; i < 7; i++) {
+    const angle = i * turn / 7 + .19;
+    const reach = r * (.40 + .09 * (i % 3));
+    const spur = v.mesh(stone.geo, stone.mat, root, reach * Math.sin(angle),
+      .8 + .16 * (i % 3), reach * Math.cos(angle), .37, .76 + .12 * (i % 2), .32);
+    spur.name = 'facet-impact-splinter';
+    spur.rotation.set(1.12 + .14 * (i % 3), angle, 0, 'YXZ');
+    animatePiece(spur, { rise: .12 + .13 * (i % 2), pitch: .29, spread: 2.4 });
+    const sliver = v.mesh('shard', 'terrainIce', spur, .19, -.21, .14, .11, .6, .11);
+    sliver.rotation.z = -.18;
   }
 }
 

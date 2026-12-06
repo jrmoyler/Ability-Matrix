@@ -51,8 +51,17 @@ export function observe({ m, s, p, items }) {
         e.tags?.includes('counter-return') &&
         e.targetIds.length
     );
-    if (hit && !s.counter.windows.has(actor))
+    if (hit && !s.counter.windows.has(actor)) {
       result.payoff = 'Consumed guard; return hit ' + hit.targetIds.join(', ') + ' at ' + at;
+      if (p.uid === 'mechanics/counter/facet-reprisal') {
+        const outcome = event.data.facetReturn;
+        const wearer = m.entities.get(outcome?.defenderId);
+        if (!hit.targetIds.includes(outcome?.recipientId) || !event.g.userData.facetArmour?.panel.visible ||
+            !outcome.restored || wearer.shields <= outcome.shieldBefore) return { trigger: result.trigger };
+        result.payoff += '; beveled plate on ' + wearer.id + ' as shield rose ' +
+          outcome.shieldBefore.toFixed(2) + ' → ' + wearer.shields.toFixed(2);
+      }
+    }
   }
   if (p.family === 'worldshape' && s.worldshape.regions.has(event.id))
     result.payoff =

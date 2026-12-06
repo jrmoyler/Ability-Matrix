@@ -2,6 +2,10 @@
 
 Each row in the Atelier sheets follows one cast from its first visible motion to its exit. Read across the row to see what travels, where it hits, how the target responds, and what remains after contact.
 
+The final visual review puts the **115 Atelier casts, 115 mechanics and 13 revised earlier casts at the 9/10 threshold for readability in the sampled gameplay views**. That judgment uses the original Linear pack's silhouette, direction of travel, contact and visible aftermath. All 115 Atelier casts hit a target through manual aim and retired through the touch spellbook. Both control routes produced a distinct trigger and an observed combat outcome for every mechanic. The 295 other earlier casts were screened from historical gameplay footage. Their existing grades stand.
+
+Facet Reprisal was the final hold. Its initial capture showed the violet guard twice and made the restored shield hard to see. The revised payoff throws crystal fragments around the struck attacker and fits a separate turquoise plate to the caster's forearm. Both control routes recorded a returned hit and a shield increase from 0.00 to 0.15. [Counter before and after](mechanic-corrections.jpg) · [Final gameplay sheet](mechanics/counter-1.webp)
+
 ## Missing Carriage and the caster
 
 The production tablet layout supplied a repeatable full-frame failure at about one second into Missing Carriage. Eleven invalid source pixels spread through bloom until the whole image was black. Bounding the HDR color before bloom kept the complete output finite. The head, chest and armor also keep their texture in deep shade. The coach now grows inside the first doorway, leaving space around the casting pose. [Frozen before/after comparison and measurements](../../../../evidence/arena-lighting/README.md)

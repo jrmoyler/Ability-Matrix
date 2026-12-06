@@ -161,6 +161,25 @@ test('Facet returns along the original projectile line and strikes a new first c
   assert.equal(entity('foe').health,20);
   assert.equal(entity('interposer').health,19.4);
   assert.equal(entity('caster').shields,.15);
+  assert.deepEqual(m.cues.find(cue => cue.phase === 'reversal').facetReturn, {
+    defenderId: 'caster', recipientId: 'interposer', shieldBefore: 0, restored: 0.15
+  });
+});
+
+test('Facet reports the shield actually gained, including a capped or missed return', () => {
+  for (const shieldBefore of [.95, 1]) {
+    const { m, entity } = arena('facet-reprisal');
+    entity('caster').shields = shieldBefore;
+    m.setPosition('foe', 4, 0, 2);
+    m.submit({ type: 'hit', ownerId: 'foe', teamId: 'red', targetIds: ['caster'],
+      sourcePosition: [4, 0, 0], element: 'fire', tags: ['projectile'], damage: 1,
+      abilityUid: 'practice/projectile' });
+    m.advance(); m.advance();
+    assert.deepEqual(m.cues.find(cue => cue.phase === 'reversal').facetReturn, {
+      defenderId: 'caster', recipientId: null, shieldBefore, restored: 1 - shieldBefore
+    });
+    assert.equal(entity('caster').shields, 1);
+  }
 });
 
 test('Backdraft burns through the rear lane, resolving the primary source only once',()=>{

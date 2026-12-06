@@ -2546,7 +2546,7 @@
     "uid": "mechanics/counter/facet-reprisal",
     "name": "Facet Reprisal",
     "family": "counter",
-    "build": "./assets/index-DTAWyMWo.js",
+    "build": "./assets/index-DdEeTgth.js",
     "cast": {
       "inputs": [
         {
@@ -2555,12 +2555,12 @@
         "Cast"
       ],
       "trigger": {
-        "tick": 172,
+        "tick": 173,
         "description": "Facet Reprisal at 33% charge, elemental-form:crystal"
       },
       "payoff": {
-        "tick": 183,
-        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+        "tick": 184,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50; beveled plate on caster as shield rose 0.00 → 0.15"
       }
     },
     "arm": {
@@ -2577,12 +2577,12 @@
         }
       ],
       "trigger": {
-        "tick": 299,
+        "tick": 300,
         "description": "Facet Reprisal at 33% charge, elemental-form:crystal"
       },
       "payoff": {
-        "tick": 311,
-        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50"
+        "tick": 312,
+        "description": "Consumed guard; return hit dummy:0 at 0.55, 0.00, -2.50; beveled plate on caster as shield rose 0.00 → 0.15"
       }
     }
   },

@@ -641,7 +641,14 @@ export class CounterManager {
       if (nearby.length) s.emit({ ...c, id: `${c.id}:splash` }, { type: 'hit', targetIds: nearby, shape: splashShape, tags: ['counter-return'], damage: backdraft ? damage : p.splashDamage });
       if (p.footprint) s.emit({ ...c, id: `${c.id}:footprint` }, { type: 'terrain-impact', shape: disc(backdraft ? burst : c.position, p.footprint), durationTicks: s.t(2) });
       rewardCounter(p, target, source, s);
-      if (p.shield) target.shields = Math.max(target.shields, Math.min(1, target.shields + p.shield));
+      if (p.shield) {
+        const before = target.shields;
+        target.shields = Math.max(before, Math.min(1, before + p.shield));
+        if (p.uid === 'mechanics/counter/facet-reprisal') {
+          c.facetReturn = { defenderId: target.id, recipientId: recipient?.id ?? null,
+            shieldBefore: before, restored: target.shields - before };
+        }
+      }
       s.cue('reversal', { ...c, from: [...target.position], ...(outcome ? { counterOutcome: outcome } : {}) });
       return false;
     });

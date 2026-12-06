@@ -20,6 +20,8 @@ At trigger, the small element guard sits between the caster and the incoming att
 
 The initial False Opening return placed three banks of striped mirrors over both participants. The position ledger recorded the exchange, but the image hid where the player went. In the revised return the mirrors stand to either side. The outlined attacker now occupies the pink floor disk while the gold caster is visible behind it at the attacker’s former position in both controls.
 
+Facet Reprisal was the last entry I scored below the Linear reference at these two beats. Its upright violet fan repeated at the return, and the restored shield was difficult to see. In the revised Cast and Arm, violet splinters open outward from the attacker while a separate turquoise crystal plate covers the caster’s outside arm. The two colors, positions and silhouettes communicate both outcomes in the same frame. Both traces record the caster’s shield rising from 0 to 0.15. I score the revised composition 9/10.
+
 ## Worldshaping
 
 In the first review of Glacier's Dominion, the broad solid ring at full placement radius drew the eye away from the forming frost. The revised opening uses a broken line with compass marks. In Epoch Overlap, the thinner edge leaves the hourglass, clock marks and caster's legs readable against the ground. At payoff, Epoch Overlap, Kinetic Landscape and Nanoforge Territory share a perforated platform, but their surroundings give three distinct landmarks. The hourglass hangs above the causeway, the chevrons point along the runway, and the twin sensor towers flank the deck.

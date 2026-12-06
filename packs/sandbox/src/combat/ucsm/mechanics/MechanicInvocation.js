@@ -46,7 +46,7 @@ const vertexShader = /* glsl */ `
   attribute vec2 facet;
   attribute float crestSide, sector;
   uniform vec3 source, destination;
-  uniform float family, age, charge, still, reach, contactBeat, groundHeight;
+  uniform float family, age, charge, still, reach, contactBeat, groundHeight, fracture;
   varying vec2 ridges, pathUv;
   varying float progress;
   void main() {
@@ -104,6 +104,12 @@ const vertexShader = /* glsl */ `
         center=mix(source,destination,mix(smoothstep(0.,.55,t),1.,still));
         center.y+=1.20+.31*sin(t*3.14159);
         p.x*=.79+.42*enter; size=1.05;
+        if(fracture>.5) {
+          // The compact returning prism separates at the real hit point.
+          vec2 ray=vec2(cos(sector*2.0944+.26),sin(sector*2.0944+.26));
+          p.xy=ray*(p.y*.38)+vec2(-ray.y,ray.x)*(p.x*.22)+ray*(.15+1.38*enter);
+          p.z*=.45;
+        }
       }
     } else if(family<3.5) {
       // A survey cut is flat on the ground, then the near edge hinges up
@@ -192,6 +198,7 @@ function sharedMaterial(view) {
       reach: { value: 1 },
       contactBeat: { value: 0 },
       groundHeight: { value: 0 },
+      fracture: { value: 0 },
       tint: { value: new Color() },
       edge: { value: new Color() }
     }
@@ -207,7 +214,7 @@ export function addInvocation(view, item, preset) {
   if (!family || (kind !== 'anticipation' && kind !== resolution[family] && kind !== contact[family]))
     return;
   const colors = enamel[preset.element];
-  if (!colors || !data.position) return;
+  if (!colors || !data.position || (data.facetReturn && !data.facetReturn.recipientId)) return;
   const key = 'invocation:' + preset.element;
   if (!view.geo[key]) {
     view.geo[key] = makeElementalForm(preset.element);
@@ -238,6 +245,7 @@ export function addInvocation(view, item, preset) {
     u.reach.value = reach;
     u.contactBeat.value = kind === contact[family] ? 1 : 0;
     u.groundHeight.value = preset.height ?? 0;
+    u.fracture.value = kind === 'reversal' && preset.uid === 'mechanics/counter/facet-reprisal' ? 1 : 0;
     u.tint.value.setHex(colors[0]);
     u.edge.value.setHex(colors[1]);
     material.uniformsNeedUpdate = true;
