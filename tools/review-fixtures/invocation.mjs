@@ -46,6 +46,7 @@ export function observe({ m, s, p, items }) {
     const hit = m.recentEvents.find(
       (e) =>
         e.abilityUid === p.uid &&
+        e.castId === event.data.id &&
         e.type === 'hit' &&
         e.tags?.includes('counter-return') &&
         e.targetIds.length
@@ -56,14 +57,17 @@ export function observe({ m, s, p, items }) {
   if (p.family === 'worldshape' && s.worldshape.regions.has(event.id))
     result.payoff =
       'Active ' + p.element + ' terrain ' + event.id + ' at ' + at + ', radius ' + p.radius + ' m';
-  if (p.family === 'convergence' && event.data.ingredients?.length)
-    result.payoff =
-      'Resolved ' +
-      event.data.ingredients.map((i) => i.element).join(', ') +
-      ' into ' +
-      p.element +
-      ' at ' +
-      at;
+  if (p.family === 'convergence' && event.data.ingredients?.length) {
+    const ingredients = event.data.ingredients;
+    const impact = m.recentEvents.find(
+      (e) => e.castId === event.data.id && e.type === 'terrain-impact' &&
+        ingredients.every((i) => e.consumeRegions.includes(i.id) && !m.regions.has(i.id))
+    );
+    if (impact)
+      result.payoff =
+        'Consumed ' + ingredients.map((i) => i.element + ' (' + i.id + ')').join(', ') +
+        ' into ' + p.element + ' at ' + at;
+  }
   return result;
 }
 
