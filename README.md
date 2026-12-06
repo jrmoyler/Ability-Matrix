@@ -68,6 +68,17 @@ The two VFX Shots repos ([VFXPlaygroundGen2ThreeJS](https://github.com/achrefelo
 
 Every shot is a far cast on its own 5 m zone circle, as in the packs' caster mode. The pack's editor folders are its own spell panels (every key of the spell, grouped into shape, glow and colour). The packs' showcase camera, timeline scrubbing and capture harness stay in their own repos (`packs/vfx-shots`, `packs/vfx-shots-2`).
 
+### Staying on screen
+
+The caster and the targets are never left undrawn by a cast. Each way that used to happen has a guard (`tests/arena-visibility-guards.test.mjs`):
+
+- **Camera.** A cast that hands the camera a non-finite focus point or weight is ignored (`CameraRig#lookAt`); before, one NaN turned the orbit target NaN for good and nothing in the arena was drawn again. A rig that still goes non-finite is put back on the caster, and a cast flying off down range pulls the look-at no further than 14 m from the caster.
+- **Lost GPU context.** When the GPU takes the WebGL context away (memory pressure from heavy casts on top of the WebGPU layer, a backgrounded phone tab), the sandbox canvas goes blank while the layer above keeps drawing spells. The renderer now asks for the context back itself, with backoff, veils the arena with *Restoring graphics…* meanwhile, and offers a reload if the browser never returns it.
+- **Caster.** A cast may hide or reshape the body only while it holds the body lease, and for at most 6 s; past that the frame loop hands the body back. A non-finite height from terrain or stance is never written.
+- **Targets.** A body frozen into a statue whose cast was cleared before it sent `vanish` is let go after 20 s and stands back up. A body flung to a non-finite place, or far off the stage, is stood back up at once.
+
+Two touches of polish ride along: respawned targets burn in through their own dissolve, run backwards, with a pressure ring at their feet (`settings.dummies.materializeTime`, 0 turns it off), and the arena opens on an establishing shot that glides down onto the caster as the veil lifts (`?intro=0`, reduced motion and automation skip it).
+
 ### Pack-only features
 
 Two features stay in their original packs and are not in the hosted sandbox:

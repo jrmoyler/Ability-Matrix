@@ -44,7 +44,13 @@ test('the frame loop restores a body no cast holds', () => {
   const app = readFileSync(new URL('../packs/sandbox/src/core/App.js', import.meta.url), 'utf8');
   assert.match(app, /this\._keepBodyVisible\(\);/);
   const keep = app.slice(app.indexOf('  _keepBodyVisible() {'));
-  assert.match(keep, /if \(bodyLease\.owner\) return;/);
+  // A holder keeps the body only for BODY_LEASE_LIMIT seconds; past that the
+  // loop hands it back itself, so a cast that is never stepped again (cleared,
+  // pooled) cannot leave the caster hidden.
+  assert.match(keep, /if \(bodyLease\.owner\) \{/);
+  assert.match(keep, /BODY_LEASE_LIMIT\) return;/);
+  assert.match(keep, /bodyLease\.owner\._releaseCharacter\?\.\(\)/);
+  assert.match(keep, /bodyLease\.owner = null;/);
   assert.match(keep, /root\.visible = true/);
   assert.match(keep, /root\.scale\.copy\(this\._bodyRest\)/);
 });

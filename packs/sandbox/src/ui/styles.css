@@ -131,6 +131,38 @@ body {
   transition: width 0.25s ease;
 }
 
+/* Back over a running arena (lost GPU context): see-through, no sigil or bar. */
+.loader.is-veil {
+  background: radial-gradient(120% 120% at 50% 30%, rgba(22, 32, 44, 0.72) 0%, rgba(5, 7, 10, 0.88) 70%);
+  backdrop-filter: blur(6px);
+}
+
+.loader.is-veil .loader__bar,
+.loader.is-veil .loader__title {
+  display: none;
+}
+
+.loader__reload {
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgba(127, 214, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(127, 214, 255, 0.12);
+  color: #e8f6ff;
+  font: 600 13px/1 inherit;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.loader__reload:hover,
+.loader__reload:focus-visible {
+  background: rgba(127, 214, 255, 0.24);
+  outline: 2px solid #7fd6ff;
+  outline-offset: 2px;
+}
+
 .loader__status {
   margin: 14px 0 0;
   font-size: 12px;
