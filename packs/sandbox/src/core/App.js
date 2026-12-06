@@ -41,6 +41,9 @@ import { Editor } from '../ui/Editor.js';
 import { settings, ELEMENTS, ELEMENT_META } from '../config/settings.js';
 import { NATIVE_GROUPS } from '../config/sandbox.js';
 
+/** Seconds a cast may hold the caster's body hidden or reshaped. */
+const BODY_LEASE_LIMIT = 6;
+
 const HDR_URL = './hdri/spruit_sunrise.hdr';
 const SERPENT_URL = './models/snake.glb';
 
@@ -230,6 +233,13 @@ export class App {
       this.post.setSize(width, height, pixelRatio);
       this.dust.setPixelRatio(pixelRatio);
     });
+    // The GPU took the context away (see Renderer#_onLost): veil the arena with
+    // a plain word on what is happening rather than leaving it black, and lift
+    // the veil once every body can be drawn again.
+    this.renderer.onContextChange = (lost) => {
+      if (lost) this.loading.veil('Restoring graphics…', { reloadAfter: 12000 });
+      else this.loading.unveil();
+    };
 
     this.input.on('pointer:move', (pointer) => {
       this.aim.point(pointer);
@@ -697,10 +707,42 @@ export class App {
     await this._precompile(0.85, 0.99);
 
     this.loading.setProgress(1, 'Ready');
+    this._introShot();
     this.loading.hide();
     this.hud.reveal();
 
     this.start();
+  }
+
+  /**
+   * The establishing shot: as the veil fades, the camera starts high and wide
+   * and glides down and round onto the caster, so the arena arrives rather
+   * than appears. It is the rig's own zoom easing and orbit damping doing the
+   * move, so any input takes over at once. Off for reduced motion, under
+   * automation (captures expect the resting frame) and with `?intro=0`.
+   */
+  _introShot() {
+    const params = new URLSearchParams(location.search);
+    if (params.get('intro') === '0' || navigator.webdriver) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const { camera, controls } = this.rig;
+    const SWING = 0.55; // radians round the caster the shot starts from
+    const RISE = 0.2; // radians higher than the resting angle
+    // Start off to one side and above the resting framing…
+    const offset = camera.position.clone().sub(controls.target);
+    const radius = offset.length();
+    const theta = Math.atan2(offset.x, offset.z) + SWING;
+    const phi = MathUtils.clamp(Math.acos(MathUtils.clamp(offset.y / radius, -1, 1)) - RISE, 0.15, Math.PI / 2);
+    camera.position.set(
+      controls.target.x + radius * Math.sin(phi) * Math.sin(theta),
+      controls.target.y + radius * Math.cos(phi),
+      controls.target.z + radius * Math.sin(phi) * Math.cos(theta)
+    );
+    controls.update();
+    // …and let the orbit's own damping carry it back, while the zoom eases in.
+    controls.rotateLeft(SWING);
+    controls.rotateUp(-RISE);
+    this.rig.distance = settings.camera.distance * 2.3;
   }
 
   /**
@@ -882,7 +924,9 @@ export class App {
     this._keepBodyVisible();
     if (this.combat?.enabled) {
       const systems = this.combat.mechanics.systems;
-      this.character.position.y = systems.worldshape.heightAt(this.character.position.toArray()) + systems.stance.airStepHeight('caster');
+      const y = systems.worldshape.heightAt(this.character.position.toArray()) + systems.stance.airStepHeight('caster');
+      // Never write a height that is not a number: the body would not be drawn.
+      if (Number.isFinite(y)) this.character.position.y = y;
     }
 
     for (const [element, remaining] of this.cooldowns) {
@@ -931,7 +975,7 @@ export class App {
 
     /* ---- camera ---- */
     const focus = this.slot?.runtime?.focus ?? this.abilities.focus;
-    if (focus) this.rig.lookAt(focus.position, MathUtils.clamp(1 - focus.u * 0.4, 0, 1));
+    if (focus?.position) this.rig.lookAt(focus.position, MathUtils.clamp(1 - (focus.u ?? 0) * 0.4, 0, 1));
     this.rig.setAnchor(this.character.position.x, 0, this.character.position.z);
     this.shake.update(raw);
     this.flash.update(raw);
@@ -978,7 +1022,19 @@ export class App {
       p.copy(this._lastSafeBody ?? p.set(0, 0, 0));
     }
     (this._lastSafeBody ??= p.clone()).copy(p);
-    if (bodyLease.owner) return;
+    if (bodyLease.owner) {
+      // No cast keeps the body for more than a second or two. One that is
+      // never stepped again (cleared, pooled, its engine swapped) would keep
+      // it hidden for good, so the lease runs out.
+      if (this._leaseOwner !== bodyLease.owner) {
+        this._leaseOwner = bodyLease.owner;
+        this._leaseSince = this.elapsed;
+      }
+      if (this.elapsed - this._leaseSince < BODY_LEASE_LIMIT) return;
+      try { bodyLease.owner._releaseCharacter?.(); } catch (error) { console.warn('[body] lease release failed', error); }
+      bodyLease.owner = null;
+    }
+    this._leaseOwner = null;
     if (!root.visible) root.visible = true;
     if (!root.scale.equals(this._bodyRest)) root.scale.copy(this._bodyRest);
   }
