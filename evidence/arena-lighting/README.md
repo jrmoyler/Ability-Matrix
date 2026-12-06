@@ -1,5 +1,24 @@
 # Arena lighting recovery
 
+## Missing Carriage at the tablet camera distance
+
+![Missing Carriage at the point where unguarded bloom blacked out the stage](missing-carriage-impact.jpg)
+
+Tapping the Missing Carriage card in the staged production shell reproduced an entirely black stage at 1.00 seconds on the default tablet camera. The camera and WebGL context remained valid. Reading the half-float render targets showed how a small patch of invalid RGB reached the whole image. The comparison froze the simulation and camera in a single run, then switched only the pre-bloom fragment shader. It used the older spell geometry, a 613 × 525 drawing buffer, touch emulation, the normal camera and enabled bloom.
+
+| Stage | Non-finite pixels before | Non-finite pixels with guarded HDR |
+| --- | ---: | ---: |
+| Raw scene | 11 | 11 |
+| Input to bloom | 23 | 0 |
+| Brightness extraction | 10 | 0 |
+| Vertical blur levels 1–3 | 238, 756, 1,722 | 0, 0, 0 |
+| Vertical blur levels 4–5 | 1,287, 340 (both full) | 0, 0 |
+| Composited scene | 321,825 of 321,825 | 0 of 321,825 |
+
+Both draws contained the same eleven invalid raw pixels and the same peak finite channel value of 52.625. Sanitizing the samples kept the bloom chain finite. The unguarded final image had zero pixels above display level 30. The fixed image had 204,740. A dedicated WebGL2 test injects NaN and Infinity into actual floating-point textures and checks the shader output, including a finite neighboring highlight and disabled distortion.
+
+## Caster lighting and recovery
+
 ![Frozen camera captures of the caster under lighting faults and after recovery](comparison.jpg)
 
 An unmodified baseline run showed a normally lit soldier through Missing Carriage and 150 recovery frames. The specific preceding cast or GPU event on the reported iPad remains unknown.
