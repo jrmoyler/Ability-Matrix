@@ -44,3 +44,26 @@ test('the 40 animated surfaces reuse their mesh on replay and respect a changed 
     else delete globalThis.matchMedia;
   }
 });
+
+test('Missing Carriage enters ahead of the caster before reaching full size, even on a short cast', () => {
+  const carriage=spells.find(spell => spell.id==='missing-carriage');
+  const group=new Group(),state=carriage.build(group);
+  const coach=group.getObjectByName('Missing Carriage coach');
+  const strike=()=>{};
+  for(const reach of [.6,5.4,16]){
+    carriage.update(state,0,reach,strike);
+    carriage.update(state,.1,reach,strike);
+    assert.ok(coach.position.z>0 && coach.position.z<reach);
+    assert.ok(coach.scale.x<.5);
+    carriage.update(state,.30,reach,strike);
+    assert.ok(coach.scale.x>.9);
+    carriage.update(state,.73,reach,strike);
+    assert.ok(Math.abs(coach.position.z-reach)<1e-9);
+  }
+  const resources=new Set();
+  group.traverse(node=>{
+    if(node.geometry)resources.add(node.geometry);
+    if(node.material)resources.add(node.material);
+  });
+  for(const resource of resources)resource.dispose();
+});

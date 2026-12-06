@@ -58,6 +58,15 @@ test('all 115 mechanics draw their elemental form from the resolved actor and st
     [...shapes].map((g) => Buffer.from(g.attributes.position.array.buffer).toString('base64'))
   );
   assert.equal(silhouettes.size, 23);
+  for (const g of shapes) {
+    assert.deepEqual([...g.attributes.crestSide.array], [-1, 1]);
+    const sectors = g.attributes.sector.array,
+      indices = g.index.array;
+    for (let i = 0; i < indices.length; i += 3) {
+      assert.equal(sectors[indices[i]], sectors[indices[i + 1]], 'a triangle crosses a moving sector');
+      assert.equal(sectors[indices[i]], sectors[indices[i + 2]], 'a triangle crosses a moving sector');
+    }
+  }
   for (const resource of view.resources) resource.dispose();
 });
 

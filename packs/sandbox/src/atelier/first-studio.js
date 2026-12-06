@@ -57,7 +57,7 @@ function surface(element) {
       vN=normalize(normalMatrix*mat3(instanceMatrix)*(normal/max(s,vec3(.000001))));
       vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.0);vEye=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
     fragmentShader:`uniform float uClock,uFade,uGlow; uniform vec3 uLightDir;varying vec3 vN,vP,vColour,vEye;
-    void main(){vec3 n=normalize(vN);float rim=pow(1.0-abs(dot(n,normalize(vEye))),2.4);
+    void main(){vec3 n=normalize(vN);float rim=pow(max(0.,1.0-abs(dot(n,normalize(vEye)))),2.4);
       float vein=smoothstep(.55,.98,${grain[element]});
       vec3 light=normalize(mat3(viewMatrix)*uLightDir);
       float diffuse=.47+.70*max(dot(n,light),0.);

@@ -11,8 +11,21 @@ const film = options.find(option => option.startsWith('--film='))?.slice(7);
 const filter = options.filter(option => !option.startsWith('--'));
 if (!output) throw Error('Usage: node tools/review-tablet-casts.mjs OUTPUT [uid ...]');
 const rows = JSON.parse(await readFile('presets/atelier/catalog.json')).abilities;
-const moves = filter.length ? rows.filter(row => filter.includes(row.uid)) : rows;
-if (!moves.length) throw Error('No matching Atelier spell');
+const selected = filter.length ? rows.filter(row => filter.includes(row.uid)) : rows;
+if (!selected.length) throw Error('No matching Atelier spell');
+const moves = [];
+for (const move of selected) {
+  if (options.includes('--resume')) {
+    try {
+      const previous = JSON.parse(await readFile(join(output, move.id + '.json')));
+      if (previous.uid === move.uid && previous.changedTorsoPixels >= 8 && previous.upperQuartile >= 24) continue;
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  moves.push(move);
+}
+if (!moves.length) process.exit(0);
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 await mkdir(output, { recursive: true });
 const server = await preview({
@@ -23,7 +36,7 @@ let browser;
 try {
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
   const page = await browser.newPage({
     viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 0.75, serviceWorkers: 'block'
@@ -36,6 +49,14 @@ try {
   // WebKit on the reported tablet omits deviceMemory. Exercise that warm-up
   // branch even though this Chromium build reports a desktop RAM budget.
   await page.addInitScript(() => Object.defineProperty(navigator, 'deviceMemory', { get: () => undefined }));
+  // The fault replay uses normal startup. A long catalogue sweep can skip
+  // preloading unrelated packs to reduce memory on software WebGL runners.
+  if (options.includes('--skip-warm')) await page.addInitScript(() => {
+    if (!location.pathname.endsWith('/packs/sandbox/index.html')) return;
+    const url = new URL(location.href);
+    url.searchParams.set('warm', '0');
+    history.replaceState(null, '', url);
+  });
   await applyCaptureShadowBudget(page);
   await page.goto(server.resolvedUrls.local[0], { waitUntil: 'domcontentloaded' });
   const stage = await (await page.locator('#stage').elementHandle()).contentFrame();

@@ -85,12 +85,13 @@ export class Gesture {
           float grain=.5+.5*(${grain});
           float spine=1.-smoothstep(.015,.1,abs(a-.33));
           float fissure=smoothstep(.72,.96,grain);
-          vec3 n=normalize(cross(dFdx(eye),dFdy(eye)));
+          vec3 areaNormal=cross(dFdx(eye),dFdy(eye));
+          vec3 n=areaNormal*inversesqrt(max(dot(areaNormal,areaNormal),1.e-20));
           float facing=abs(dot(n,normalize(eye)));
           float bevel=.5+.5*dot(n,normalize(vec3(-.3,.78,.5)));
           vec3 ink=mix(body,lit,.14+.45*bevel+.28*grain);
           ink=mix(ink,edge,.54*spine+.21*fissure);
-          ink+=edge*glow*(.24*pow(1.-facing,2.)+.36*spine)*(1.-smoothstep(.03,.22,age));
+          ink+=edge*glow*(.24*pow(max(0.,1.-facing),2.)+.36*spine)*(1.-smoothstep(.03,.22,age));
           float alpha=opacity*envelope*(.48+.34*grain+.18*spine);
           if(alpha<.015) discard;
           gl_FragColor=vec4(ink,alpha);

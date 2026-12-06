@@ -59,6 +59,7 @@ export const voidSpells = [
         const glass=piece(p,sliver,shell,0,.13,-.1);glass.rotation.z=i%2?.13:-.13;
         piece(glass,wire([[-.61,.39],[-.16,.65],[.1,.54],[.54,.94]],.032),mint,0,0,.078);return p;});
       const coach=joint(g), wheels=[];
+      coach.name='Missing Carriage coach';
       const trim=enamel('#383044','#806f8d'),brass=enamel('#9c693e','#d2a16c'),amber=luminous('#ffbd70');
       const coachWall=plate([[-.79,.51],[-.93,1.37],[-.72,1.72],[.70,1.72],[.93,1.37],[.77,.51]],.08);
       for(const side of [-1,1]){
@@ -92,13 +93,21 @@ export const voidSpells = [
     },
     update({frames,coach,wheels},t,reach,hit){
       const passage=Math.max(0,Math.min(1,(t-.1)/.60));
-      coach.visible=t<.91;coach.position.set(0,.09*Math.abs(Math.sin(passage*19)),reach*passage);
-      coach.scale.setScalar(breathe(t)*(1-ease(.73,.91,t)));coach.rotation.z=.12*Math.sin(passage*17);
+      // Materialise inside the first doorway. Spawning a full-size coach
+      // at the player's feet obscures the actor during the initial cast pose.
+      const firstDoor=reach/frames.length;
+      coach.visible=t<.91;
+      coach.position.set(0,.09*Math.abs(Math.sin(passage*19)),firstDoor+(reach-firstDoor)*passage);
+      const arrive=.18+.82*ease(.055,.22,t);
+      coach.scale.setScalar(breathe(t)*arrive*(1-ease(.73,.91,t)));
+      coach.rotation.z=.12*Math.sin(passage*17);
       wheels.forEach(w=>w.rotation.z=passage*15);
       frames.forEach((p,i)=>{
         const u=t-i*.077, z=reach*(i+1)/frames.length;
-        p.position.z=z; p.visible=u>=0&&u<.45;
-        p.scale.set(1-ease(.27,.39,u)*.9,ease(0,.10,u)*(1-ease(.28,.43,u)),1);
+        const height=ease(0,.10,u)*(1-ease(.28,.43,u));
+        // A collapsed jamb has a singular normal matrix and casts no visible shadow.
+        p.position.z=z; p.visible=height>.001;
+        p.scale.set(1-ease(.27,.39,u)*.9,height,1);
         p.rotation.x=-ease(.2,.35,u)*1.05;
         if(u>.20&&u<.31)hit('passage',0,z,1.55);
       });

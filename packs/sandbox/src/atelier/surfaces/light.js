@@ -9,18 +9,31 @@ export const lightSurface=surfaceFamily('light',['#916742','#ffd76b','#dcf9ff'],
     float ray=.5+.5*cos(7.*v+2.*u+i);
     color=mix(vec3(.97,.21,.025),vec3(1.6,1.22,.62),(.42+.57*ray)*(1.-u*.49));
     density=(.34+.37*ray)*(1.-.35*u);
+    if(i>=9.){
+      float r=v*.5+.5,theta=u*TAU;
+      float lattice=.5+.5*cos(theta*6.-t*2.4+i+.5*r);
+      float transmission=.69+.24*lattice+.13*cos(r*19.-lattice);
+      color=mix(vec3(1.25,.61,.14),vec3(.93,.30,.035),r);
+      density=(1.-smoothstep(.12,1.,r))*.78*transmission;
+    }
   }
   if(variant==2 && i>=5.){
     color=mix(vec3(.10,.47,.56),vec3(.85,1.15,1.13),.34*fringe+.54*edge+.26*u);
     density=.85;
   }
 `,{
-  'lanterncrossing':[9,`
-    float lamp=floor(i/3.),flute=mod(i,3.),a=lamp*TAU/3.;
+  'lanterncrossing':[12,`
+    bool groundPool=i>=9.;
+    float lamp=groundPool?i-9.:floor(i/3.),flute=mod(i,3.),a=lamp*TAU/3.;
     float start=.06+lamp*.095,d=ease(t,start,.77+lamp*.045),beat=.34+lamp*.15;
     vec2 center=radial(a)*(2.85-3.9*d)+vec2(.26*sin(t*5.+lamp),0.);
     float h=.67+1.58*d+.53*sin(PI*d)-.72*(.23+.77*ease(t,start,start+.18));
     float glow=pulse(t,beat,beat+.19),theta=flute*TAU/3.+v*.76+u*.16;
+    if(groundPool){
+      float radius=(.5+.5*v)*(.68+.83*d+.73*glow);
+      return vec4(ground(center+radial(u*TAU)*radius,.064+.006*lamp),
+        gate(t,start,.98,.065)*(.61+.39*glow));
+    }
     float radius=mix(.22,.82+.55*glow,u);
     return vec4(ground(center+radial(theta)*radius,mix(h,.095,u)),gate(t,start,.95,.07)*(.36+.64*glow));
   `],

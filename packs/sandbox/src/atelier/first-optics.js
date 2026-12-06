@@ -42,7 +42,7 @@ export function opticalMaterial(shared,medium){
     uniforms:{clock:shared.uClock,fade:shared.uFade,lightDir:frame.uLightDir,envMapTexture:frame.uEnvMap},vertexShader:vert,
     fragmentShader:`varying vec3 p,n,w,ink;uniform float clock,fade;uniform vec3 lightDir;uniform sampler2D envMapTexture;${noise}
     void main(){vec3 V=normalize(cameraPosition-w),N=normalize(n),R=reflect(-V,N);
-      float rim=pow(1.-abs(dot(N,V)),2.8),day=max(0.,dot(lightDir,N)),spec=pow(max(0.,dot(N,normalize(V+lightDir))),31.);
+      float rim=pow(max(0.,1.-abs(dot(N,V))),2.8),day=max(0.,dot(lightDir,N)),spec=pow(max(0.,dot(N,normalize(V+lightDir))),31.);
       ${medium==='ice'?ice:medium==='glass'?glass:water}
       gl_FragColor=vec4(col,fade*${medium==='glass'?'absorption':'1.'});
       #include <tonemapping_fragment>

@@ -76,9 +76,10 @@ export function surfaceFamily(element, colors, finish, designs) {
     void main(){
       if(coverage<.015) discard;
       float u=surfaceCoord.x,v=surfaceCoord.y,i=surfaceCoord.z,t=clock;
-      vec3 n=normalize(cross(dFdx(viewPosition),dFdy(viewPosition)));
+      vec3 areaNormal=cross(dFdx(viewPosition),dFdy(viewPosition));
+      vec3 n=areaNormal*inversesqrt(max(dot(areaNormal,areaNormal),1.e-20));
       float lambert=.32+.68*abs(dot(n,normalize(vec3(-.42,.77,.47))));
-      float rim=pow(1.-abs(dot(n,normalize(-viewPosition))),2.);
+      float rim=pow(max(0.,1.-abs(dot(n,normalize(-viewPosition)))),2.);
       float edge=smoothstep(.71,.97,abs(v));
       vec3 color=middle;
       float density=1.;

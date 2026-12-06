@@ -1,4 +1,9 @@
-import { InstancedBufferGeometry, InstancedBufferAttribute, Float32BufferAttribute, Vector3 } from 'three';
+import {
+  InstancedBufferGeometry,
+  InstancedBufferAttribute,
+  Float32BufferAttribute,
+  Vector3
+} from 'three';
 
 // Cross sections are a raised ridge with two bevels and a narrow back. Every
 // stroke of a form is baked into one indexed mesh, including its accent metal.
@@ -412,8 +417,8 @@ export function makeElementalForm(element) {
       last = points.length - 1;
     // An entire metal rib travels together. Splitting on per-vertex angles
     // pulls triangles across the open sectors and forms a screen-wide band.
-    const center = points.reduce((sum, point) => [sum[0]+point[0], sum[1]+point[1]], [0,0]);
-    const sector = Math.floor((Math.atan2(center[1],center[0])+Math.PI)*3/TAU) % 3;
+    const center = points.reduce((sum, point) => [sum[0] + point[0], sum[1] + point[1]], [0, 0]);
+    const sector = Math.floor(((Math.atan2(center[1], center[0]) + Math.PI) * 3) / TAU) % 3;
     for (let i = 0; i <= last; i++) {
       const t = i / last;
       tangent
@@ -485,8 +490,8 @@ export function makeElementalForm(element) {
   }
   const geometry = new InstancedBufferGeometry();
   geometry.instanceCount = 2;
-  geometry.setAttribute('crestSide', new InstancedBufferAttribute(new Float32Array([-1,1]),1));
-  geometry.setAttribute('sector', new Float32BufferAttribute(sectors,1));
+  geometry.setAttribute('crestSide', new InstancedBufferAttribute(new Float32Array([-1, 1]), 1));
+  geometry.setAttribute('sector', new Float32BufferAttribute(sectors, 1));
   geometry.name = 'elemental-form:' + element;
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));

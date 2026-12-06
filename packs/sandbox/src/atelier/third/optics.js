@@ -85,7 +85,7 @@ export function opticalMaterial(shape,uniforms) {
         #if ROLE==27
           float hairs=sin(localPos.z*36.+4.*sin(localPos.x*17.+localPos.y*12.));
           vec3 N=normalize(vNormal),V=normalize(viewDirection);
-          float glancing=pow(1.-abs(dot(N,V)),2.8);
+          float glancing=pow(max(0.,1.-abs(dot(N,V))),2.8);
           float guard=smoothstep(.54,.92,localPos.y+.16*sin(localPos.z*8.));
           color=mix(vec3(.028,.019,.053),vec3(.19,.12,.27),.24+.33*abs(N.y)+.15*hairs);
           color+=vec3(.33,.30,.49)*glancing+vec3(.14,.18,.24)*guard*(.6+.4*hairs);
@@ -99,7 +99,7 @@ export function opticalMaterial(shape,uniforms) {
           vec3 q=normalize(localPos),V=normalize(viewDirection);
           float granule=sin(q.x*26.+sin(q.y*12.+t*4.)*2.)*sin(q.y*30.+sin(q.z*19.-t*3.)*2.);
           float belt=.5+.5*sin(q.y*12.+2.3*sin(q.x*4.+q.z*3.+t*2.));
-          float limb=pow(1.-abs(dot(normalize(vNormal),V)),2.1);
+          float limb=pow(max(0.,1.-abs(dot(normalize(vNormal),V))),2.1);
           color=mix(vec3(.085,.31,.47),vec3(.70,.94,.96),.15+.37*belt+.37*smoothstep(-.2,1.,granule));
           color+=vec3(.67,.86,1.)*(limb*.66+.25*pow(belt,11.));
           // These translucent batches intentionally leave the scene depth
@@ -116,14 +116,14 @@ export function opticalMaterial(shape,uniforms) {
           float scar=band(crater-.24,.022)+band(length(q.xy-vec2(-.31,-.14))-.17,.027);
           float rock=.5+.5*sin(q.x*25.+q.z*18.)*cos(q.y*29.+2.*sin(q.z*12.));
           color=mix(vec3(.022,.014,.061),vec3(.31,.13,.37),light*(.68+.32*rock));
-          color+=vec3(.44,.30,.57)*scar*(.26+.74*light)+vec3(.18,.12,.30)*pow(1.-abs(dot(normalize(vNormal),normalize(viewDirection))),3.);
+          color+=vec3(.44,.30,.57)*scar*(.26+.74*light)+vec3(.18,.12,.30)*pow(max(0.,1.-abs(dot(normalize(vNormal),normalize(viewDirection)))),3.);
         #elif ROLE==23
           float vein=pow(.5+.5*sin(atan(localPos.z,localPos.x)*18.),12.);
           color=mix(vec3(.017,.009,.027),vec3(.30,.16,.41),vein*.55);
           intensity=.85;
         #elif ROLE==22
           vec3 N=normalize(vNormal),V=normalize(viewDirection);
-          float edge=pow(1.-abs(dot(N,V)),1.5);
+          float edge=pow(max(0.,1.-abs(dot(N,V))),1.5);
           float strip=band(abs(localPos.z)-.89,.075);
           color=hue*(.26+.53*abs(N.x)+.57*edge+.36*strip)+vec3(.022,.034,.041);
           intensity=.59+.32*edge;
@@ -141,7 +141,7 @@ export function opticalMaterial(shape,uniforms) {
           color=mix(vec3(.046,.049,.073),vec3(.26,.17,.11),.22+.56*grain);
           color*=.65+.77*abs(dot(N,normalize(vec3(-.5,.8,.4))));
           color+=vec3(.25,.18,.10)*smoothstep(.78,1.,bed);
-          color+=vec3(.39,.29,.24)*pow(1.-abs(dot(N,V)),3.);
+          color+=vec3(.39,.29,.24)*pow(max(0.,1.-abs(dot(N,V))),3.);
         #elif ROLE==19
           float depth=max(abs(p.x),abs(p.y));
           float steps=fract(-log(max(depth,.07))*3.3);
@@ -168,7 +168,7 @@ export function opticalMaterial(shape,uniforms) {
           float facing=abs(dot(N,V)),crease=pow(.5+.5*cos(localPos.y*30.+localPos.x*13.),8.);
           float lobe=pow(.5+.5*sin(localPos.x*5.2+localPos.y*2.+t*4.),3.);
           color=mix(hue*.52,vec3(.11,.32,.52),.23)+mix(vec3(.07,.06,.15),hue*.63,lobe);
-          color+=vec3(.39,.54,.67)*crease*.48+vec3(.71,.57,.41)*pow(1.-facing,2.);
+          color+=vec3(.39,.54,.67)*crease*.48+vec3(.71,.57,.41)*pow(max(0.,1.-facing),2.);
           intensity=.61+.25*crease;
         #elif ROLE==9
           float lineY=fract(tex.y*11.);
@@ -189,7 +189,7 @@ export function opticalMaterial(shape,uniforms) {
           color+=vec3(.86,.66,.27)*(shine+.22*rim);
         #elif ROLE < 4
           vec3 N=normalize(vNormal),V=normalize(viewDirection),R=reflect(-V,N);
-          float edge=pow(1.-abs(dot(N,V)),2.2);
+          float edge=pow(max(0.,1.-abs(dot(N,V))),2.2);
           #if ROLE==0
             float paper=.5+.5*sin(localPos.y*43.0);
             float fiber=.5+.5*sin(localPos.y*84.+sin(localPos.x*35.+localPos.z*27.)*2.);

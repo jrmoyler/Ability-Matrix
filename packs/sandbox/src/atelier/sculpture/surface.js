@@ -68,7 +68,8 @@ function finish(spell, time) {
       void main() {
         float u=coord.x,s=coord.y,id=coord.z,t=time*3.0;
         float ink=smoothstep(.58,.94,${pattern});
-        vec3 n=normalize(cross(dFdx(eye),dFdy(eye)));
+        vec3 areaNormal=cross(dFdx(eye),dFdy(eye));
+        vec3 n=areaNormal*inversesqrt(max(dot(areaNormal,areaNormal),1.e-20));
         float rim=1.-abs(dot(n,normalize(eye)));
         float lip=smoothstep(.72,.97,abs(s));
         float live=.5+.5*cos(6.28*u-1.9*t+.8*id);
