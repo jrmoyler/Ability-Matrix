@@ -370,18 +370,16 @@ export function domainLines(style, ribbon) {
     }
   } else if (style === 'leyline-dominion') {
     // Arcane ground: collar rings, a counter-set heptagram, scribed rune ticks and a leyline cross.
-    for (const r of [0.82, 0.76, 0.56, 0.3]) polar(65, (t) => [r, t * tau], r > 0.8 ? 0.024 : 0.016);
+    for (const r of [0.82, 0.56, 0.3]) polar(33, (t) => [r, t * tau], r > 0.8 ? 0.024 : 0.016);
     for (let k = 0; k < 7; k++) {
       const a0 = (k * tau) / 7 + 0.2,
         a1 = ((k + 3) * tau) / 7 + 0.2;
       line([0.74 * Math.cos(a0), 0.74 * Math.sin(a0)], [0.74 * Math.cos(a1), 0.74 * Math.sin(a1)], 0.014);
     }
-    for (let k = 0; k < 36; k++) {
-      const a = (k * tau) / 36,
-        a2 = a + 0.045,
+    for (let k = 0; k < 24; k++) {
+      const a = (k * tau) / 24,
         up = k % 3 === 0;
-      polar(4, (t) => [0.6 + (up ? 0.14 : 0.07) * t, a + (k % 2 ? 0.045 * t : 0)], 0.012);
-      if (k % 2) polar(3, (t) => [0.64 + 0.1 * t, a2 - 0.05 * t * (k % 4 ? 1 : -1)], 0.01);
+      polar(3, (t) => [0.6 + (up ? 0.14 : 0.07) * t, a + (k % 2 ? 0.045 * t : 0)], 0.012);
     }
     for (let k = 0; k < 4; k++) {
       const a = (k * tau) / 4;

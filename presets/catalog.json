@@ -1,6 +1,6 @@
 {
   "format": "collective-ability-catalog@1",
-  "generated": "2026-12-07T05:00:38.315Z",
+  "generated": "2026-12-07T05:16:59.250Z",
   "elements": [
     {
       "id": "fire",
@@ -2102,7 +2102,7 @@
       "label": "Obsidian Wall",
       "hint": "Earth — a black-glass wall erupts down the line, stands, then fans out as spinning shards",
       "key": "N",
-      "accent": "#c4703c",
+      "accent": "#8a8f9c",
       "cast": "line",
       "castAnim": "cast1",
       "cooldown": 0.5,

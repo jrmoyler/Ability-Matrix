@@ -7,7 +7,7 @@
   "element": "earth",
   "label": "Lithic Momentum",
   "hint": "A basalt wheel gathers mass with each metre. The rolling edge hits once per body.",
-  "accent": "#a47d61",
+  "accent": "#5a544d",
   "key": "",
   "cast": "line",
   "castAnim": "cast2",
@@ -25,7 +25,7 @@
     "castAnim": "cast2",
     "lifetime": 1.65,
     "zoneRadius": 4.4,
-    "lightColor": "#a47d61",
+    "lightColor": "#5a544d",
     "lightIntensity": 3.2,
     "lightRadius": 8.5,
     "hitImpulse": 6.4,
@@ -36,6 +36,6 @@
     "floorStrength": 1,
     "wheelWidth": 0.52,
     "massGain": 0.07,
-    "accent": "#a47d61"
+    "accent": "#5a544d"
   }
 }

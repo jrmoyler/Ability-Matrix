@@ -234,7 +234,7 @@ export default {
     nearScale: 0.7, // size of the first magnetar, × (the last is × 1)
     jetLength: 3.6, // length of each of the paired flares, metres
     jetWidth: 0.34, // width of a flare at its mouth, metres
-    jetTilt: 0.14, // radians the flare axis leans off vertical
+    jetTilt: 0.45, // radians the flare axis leans off vertical
     jetFlicker: 0.15, // 0..1 how much the flares pulse in length
     jetGlow: 2.1, // brightness of the flares
     jetOpacity: 0.9, // strength of the flares (their dark edges carry the deep tone)
