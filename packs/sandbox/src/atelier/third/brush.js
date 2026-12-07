@@ -3,10 +3,10 @@ import {
   AdditiveBlending, Color, ConeGeometry, CylinderGeometry, DoubleSide,
   DynamicDrawUsage, IcosahedronGeometry, InstancedMesh, Matrix4, NormalBlending,
   Object3D, OctahedronGeometry, Quaternion, ShaderMaterial, SphereGeometry,
-  TorusGeometry, Vector3
+  PlaneGeometry, TorusGeometry, Vector3
 } from 'three';
 
-import {doorLeaf, lunarPlate, lunaWing, sailPanel} from './forms.js';
+import {doorLeaf, houndBody, lunarPlate, lunaWing, sailPanel} from './forms.js';
 
 import {opticalMaterial, opticalShapes} from './optics.js';
 
@@ -17,6 +17,11 @@ const make = {
   crust2: () => lunarPlate(2), crust3: () => lunarPlate(3),
   panel: sailPanel,
   wing: lunaWing,
+  // Shadow's own bodies: the same authored forms drawn in the brush's ink
+  // shading (near-black, rim-lit) instead of the shared optical roles.
+  shadeHound: houndBody,
+  shadeWing: lunaWing,
+  shadeDial: () => new PlaneGeometry(2,2).rotateX(-Math.PI/2),
   door: doorLeaf,
   veil: () => new SphereGeometry(1,20,14),
   bar: () => new CylinderGeometry(1, 1, 1, 8),
@@ -50,7 +55,7 @@ function ink(hex) {
 function createMaterial(element, mist = false) {
   return new ShaderMaterial({
     transparent: true, depthWrite: false, side: DoubleSide,
-    blending: mist ? AdditiveBlending : NormalBlending, toneMapped: false,
+    blending: mist && element!=='shadow' ? AdditiveBlending : NormalBlending, toneMapped: false,
     uniforms: { t: {value: 0}, alpha: {value: 1}, dark: {value: element==='shadow' ? 1 : element==='gravity' ? .67 : 0} },
     vertexShader: `
       varying vec3 hue;
@@ -68,13 +73,15 @@ function createMaterial(element, mist = false) {
         gl_Position=projectionMatrix*p;
       }`,
     fragmentShader: mist ? `
-      uniform float t, alpha;
+      uniform float t, alpha, dark;
       varying vec3 hue,n,sight,uvw;
       void main(){
         float facing=abs(dot(normalize(n),normalize(sight)));
         float filaments=.5+.5*sin(uvw.y*16.+sin(uvw.x*9.+uvw.z*5.-t*6.)*2.+t*4.);
         float density=pow(facing,1.6)*(.09+.23*pow(filaments,3.));
-        gl_FragColor=vec4(hue*2.,alpha*density);
+        // Shadow's mist is smoke, not light: ink drawn over the scene, not added to it.
+        float ink=step(.95,dark);
+        gl_FragColor=vec4(hue*mix(2.,.8,ink),alpha*density*mix(1.,3.2,ink));
       }` : `
       uniform float t, alpha, dark;
       varying vec3 hue,n,sight,uvw;
@@ -86,10 +93,11 @@ function createMaterial(element, mist = false) {
         float shine=pow(abs(dot(reflect(-L,N),V)),15.);
         float silk=.5+.5*sin(uvw.y*23.+sin(uvw.x*12.)*1.4+uvw.z*8.);
         float glint=pow(.5+.5*sin(uvw.y*12.-uvw.x*7.-t*5.),12.);
-        vec3 body=hue*(.12+.64*light)+mix(vec3(.055,.025,.012),vec3(.072,.043,.13),dark);
+        float ink=step(.95,dark);
+        vec3 body=hue*mix(.12+.64*light,.03+.24*light,ink)+mix(vec3(.055,.025,.012),vec3(.072,.043,.13),dark)*(1.-.6*ink);
         body+=hue*(.07*silk+.09*glint);
         vec3 rim=mix(vec3(1.1,.88,.65),vec3(.68,.47,1.),dark);
-        vec3 finished=body+rim*(shine*.64+edge*(.82+.2*glint));
+        vec3 finished=body+rim*(shine*mix(.64,.25,ink)+edge*mix(.82+.2*glint,.62+.2*glint,ink));
         gl_FragColor=vec4(finished,alpha);
       }`
   });
@@ -189,7 +197,7 @@ class Brush {
 export function spell(meta,tints,paint) {
   return {
     ...meta, accent: tints[0],
-    build(group) { return new Brush(group,tints,meta.element); },
+    build(group) { return new Brush(group,meta.inkTints||tints,meta.element); },
     update(b,t,reach,strike) {
       b.start(t);
       paint(b,t,reach,strike);

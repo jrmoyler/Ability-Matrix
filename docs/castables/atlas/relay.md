@@ -35,3 +35,9 @@ core #ffffff, tint #82e9ff, body #2f6bff / #5b3cff, deep #070b1c
 
 ## What the capture shows (upgrade C)
 `/tmp/claude-0/-home-user-Ability-Matrix/8cc56224-c22f-51ae-821d-6da7489331c5/scratchpad/up-C/r2/atlas__relay-sheet.jpg` (frames 8/20/32/45/70): f32 dark steel cages with hot points round every held body, filled plates under them; f45 the cages white-hot and opened; f70 rods blown outward blue-cooling over dark scorched plates, bodies thrown. Before: no solid form, white outline rings (7). After: honest 8. Short: the rods are thin at 8 m when a body stands in front of them.
+
+## Storm identity pass
+
+Forked discharge bolts now run between the rising cages and from the caster; blobs flash at each node.
+
+ForkBolts (packs/sandbox/src/abilities/storm-identity/ForkBolts.js) adds jagged, forked bolts re-seeded ~14 Hz, a white core inside a coloured sheath, and ionised blob flashes. Presentation only; hit timing, damage and targets are unchanged. After-sheet: handoff/element-identity/storm/atlas__relay-after.jpg

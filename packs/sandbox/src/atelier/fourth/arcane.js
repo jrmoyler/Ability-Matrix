@@ -2,6 +2,7 @@ import { sculpt } from '../sculpture/surface.js';
 import { reliquaries } from '../sculpture/reliquaries.js';
 import { forgedBlock } from '../stock.js';
 import {InstancedMesh, Matrix4, Vector3, TetrahedronGeometry} from 'three';
+import {withArcaneSeal} from '../../assets/arcane/atelierSeal.js';
 import {enamel,luminous,piece,joint,plate,hoop,wire,turned,bead,ribbon,motif,tau,ease,breathe} from './forms.js';
 
 const palette=()=>[enamel('#38306c','#9080ff'),enamel('#ae8350','#f6ac77'),luminous('#a8c3ff')];
@@ -155,4 +156,12 @@ const authored=[
     }}
 ].map(s=>({...s,element:'arcane',accent:'#a5aeff'}));
 
-export const arcaneSpells = authored.map(spell => sculpt(spell, reliquaries));
+// Every arcane cast also stands on a filled rune circle (the element's own noun).
+const seals = {
+  'royal-imprimatur': { radius: 2.75, ringRadius: .96, ringLift: .35, ringHeight: .6, appear: [.04, .32] },
+  'meridian-divider': { radius: 3.3, ringRadius: .97, ringLift: .35, ringHeight: .6, appear: [.04, .3] },
+  'casting-bones': { radius: 3.1, ringRadius: .97, ringLift: .35, ringHeight: .6, appear: [.03, .3] },
+  'quill-of-erasure': { z: r => r * .55, radius: 2.3, ringRadius: .98, ringLift: .3, ringHeight: .5, appear: [.02, .28] },
+  'folio-falcon': { z: r => r * .96, radius: 2.5, ringRadius: .98, ringLift: .3, ringHeight: .5, appear: [.02, .3] }
+};
+export const arcaneSpells = authored.map(spell => sculpt(withArcaneSeal(spell, seals[spell.id]), reliquaries));

@@ -32,3 +32,21 @@ Unchanged. Hits are the template's `late` strike, the side blow and the mark. Th
 
 ## Honest status
 8/10. The blade in flight, the dim broken false copy, and a large steel-edged crescent biting the floor over a wide dark gouge all read at 8 m. The weakest part is the exit, where the peeling blade lies low.
+
+## Illusion element pass (identity review)
+
+An illusion is a thing seen twice, wrongly. Glamour Sweep now carries the Illusion
+signature (`abilities/illusion/IllusionEcho.js`): the steel crescent and the false-image rig is drawn three times
+in one frame.
+
+- **Hero** — the original lit geometry, unchanged.
+- **Cyan lead image** — the same shader and uniforms, re-graded toward cyan, pushed one way along the cast's lateral axis.
+- **Magenta afterimage** — the same again, pushed the other way and (for plain meshes) trailing the hero by six frames.
+- **Misregistration, not glow** — the ghosts are desaturated, crossed by a rolling scanline, flicker on a hashed clock and are *torn*: bands of the picture slide sideways a few centimetres, like a bad signal.
+- **Breathing split** — the split opens and closes (`echoSplit`) and spikes in short glitch bursts (`echoGlitch`), so reality visibly slips and re-registers.
+
+Beats are untouched: anticipation, travel, impact, linger and exit, hit timing,
+damage and targets are exactly as before. Settings added (all live sliders in
+the cast's editor, "Illusion echo" folder): `echoSplit` (m), `echoAlpha`,
+`echoTear`, `echoGlitch`. Ghosts are built once, hidden with the hero, freed on
+dispose.

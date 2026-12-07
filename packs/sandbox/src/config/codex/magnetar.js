@@ -224,7 +224,7 @@ export default {
     seedSparks: 90, // sparks per second off each seed in flight
 
     /* --- 16 · the magnetars --- */
-    coreRadius: 0.42, // radius of each landed magnetar's dense core, metres
+    coreRadius: 0.55, // radius of each landed magnetar's dense core, metres
     coreHeight: 1.35, // how high the core hangs, metres
     coreGrow: 0.12, // seconds the core takes to swell on landing
     coreSpin: 2.2, // radians/second the crust turns
@@ -232,17 +232,17 @@ export default {
     coreRimGlow: 1.2, // hot fresnel rim round the core
     coreSpecular: 1.1, // sun highlight on the crust
     nearScale: 0.7, // size of the first magnetar, × (the last is × 1)
-    jetLength: 2.0, // length of each of the paired flares, metres
-    jetWidth: 0.26, // width of a flare at its mouth, metres
+    jetLength: 3.6, // length of each of the paired flares, metres
+    jetWidth: 0.34, // width of a flare at its mouth, metres
     jetTilt: 0.45, // radians the flare axis leans off vertical
     jetFlicker: 0.15, // 0..1 how much the flares pulse in length
     jetGlow: 2.1, // brightness of the flares
     jetOpacity: 0.9, // strength of the flares (their dark edges carry the deep tone)
     precessRate: 1.8, // radians/second of the flare axis's sweep (the pulsar lighthouse)
     precessSwing: 1.1, // radians the axis sweeps either side of its outward lean
-    fieldSize: 1.0, // reach of the magnetic field loops, metres
-    fieldThickness: 0.016, // thickness of a field line, metres
-    fieldGlow: 0.35, // brightness of the field lines
+    fieldSize: 1.7, // reach of the magnetic field loops, metres
+    fieldThickness: 0.032, // thickness of a field line, metres
+    fieldGlow: 1.0, // brightness of the field lines
     fieldFlow: 1.4, // how fast light runs along the field lines
     landBurst: 0.55, // size of the burst as a pair lands, metres
     landSparks: 24, // sparks fired along the flare axis on landing

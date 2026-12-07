@@ -31,3 +31,11 @@ core #ffffff, tint #ff8cc6, body #ff7ab8 (quartz #9a2e64), deep #2a0616
 
 ## Gameplay
 Unchanged: `handlesOwnHits`; the shatter throws every dummy within `killReach × zoneRadius` outward with `killImpulse`/`killLift`/`killSpin`.
+
+## Element-identity pass (crystal)
+
+The cage ribs were smooth curved blades (they read as bent pink fins). Each rib is now a
+stack of six spear-shaped prism growths, each starting narrow, swelling to a faceted
+shoulder and tapering to its own point, turned against its neighbour so the facets break;
+the last one closes to the tip. Rose quartz albedo lightened (`colorRib`), rougher
+glass finish (`ribRoughness` 0.1). The faceted heart gem and floor are unchanged.

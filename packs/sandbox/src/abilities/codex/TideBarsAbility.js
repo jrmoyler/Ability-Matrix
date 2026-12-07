@@ -1,7 +1,7 @@
 import { poseSignature } from './poseSignature.js';
 import { createSignature } from '../../assets/codex/signatures/TideBars.js';
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
-import { Ability } from '../Ability.js';
+import { Ability as BaseAbility } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
@@ -23,7 +23,11 @@ import { settings } from '../../config/settings.js';
 import { getColor } from '../../utils/color.js';
 import { saturate, Easing } from '../../utils/math.js';
 
+import { withGravitySignature, buildGravitySignatureEditor } from '../gravity/GravitySignature.js';
 export const ID = 'tidebar';
+
+/** The cast's own class, with the gravity signature (sheet, lens, warp, infall) layered under it. */
+const Ability = withGravitySignature(BaseAbility, ID, {});
 
 const TWIST = 'crush';
 const ARCH = 'cage';
@@ -824,6 +828,7 @@ export class TideBarsAbility extends Ability {
 
 export function buildEditor(gui, c, Editor) {
   const folder = gui.addFolder('Tide Bars');
+  buildGravitySignatureEditor(folder, c, Editor);
   const R = Editor.range;
 
   const cast = folder.addFolder('The cast');

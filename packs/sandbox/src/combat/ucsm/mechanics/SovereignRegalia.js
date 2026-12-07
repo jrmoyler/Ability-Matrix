@@ -133,8 +133,8 @@ export const ROYAL_REGALIA = {
   // The lower crescent holds a pointed, three-towered skyline.
   shadow: relief(
     'king-of-the-last-night',
-    ['#22243a', '#55576d', '#bfa9de'],
-    ['#77739a', '#d1b9e8'],
+    ['#07040e', '#1c1430', '#8a68ff'],
+    ['#2c2050', '#8a70e0'],
     5,
     0.69,
     0.33,
@@ -194,8 +194,8 @@ export const ROYAL_REGALIA = {
   // A torn cartouche, sheared across a deliberate band of empty space.
   void: relief(
     'the-unwritten-form',
-    ['#20252d', '#75958d', '#dcf4d8'],
-    ['#88ab9f', '#e1f5ce'],
+    ['#040208', '#190f2e', '#d2c4ff'],
+    ['#2a1a50', '#ddd0ff'],
     4,
     0.38,
     0.26,
@@ -309,7 +309,7 @@ export const ROYAL_REGALIA = {
     5,
     0.43,
     0.42,
-    'WARD',
+    'ARCANE',
     'rel.y*13.+abs(rel.x)*3.+rel.z*2.',
     [0.52, 1.18, 2.25, 0.98, 0.18],
     'stanceBasaltPlate',

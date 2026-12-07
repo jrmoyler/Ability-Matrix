@@ -47,6 +47,12 @@ export default {
     hitLift: 4.2,
     hitSpin: 2.2,
 
+    /* --- illusion echo: the staged crowning is seen twice, misregistered --- */
+    echoSplit: 0.45, // ghost split (m)
+    echoAlpha: 0.34, // ghost opacity
+    echoTear: 0.16, // fraction of scanline bands that slide sideways
+    echoGlitch: 1, // strength of the short glitch bursts
+
     /* --- light --- */
     lightColor: '#9a4dff',
     lightIntensity: 4.5,

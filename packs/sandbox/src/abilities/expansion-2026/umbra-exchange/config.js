@@ -76,7 +76,7 @@ export default {
     obsidianColor: '#33233f',
     obsidianMetalness: 0.35,
     obsidianRoughness: 0.16,
-    veinGlow: 2.2, // the violet veins in the obsidian
+    veinGlow: 1.7, // the violet veins in the obsidian
     veinScale: 3.2, // vein noise frequency
     rimGlow: 1.69, // fresnel sheen on the vein shell
     humRate: 2.6, // the veins pulse during the linger (Hz)
@@ -96,7 +96,7 @@ export default {
     poolScale: 1.12, // pool radius (× zoneRadius)
     poolSpread: 0.35, // the pool runs out over (s)
     poolDarkness: 0.79, // how much light it eats (0..1)
-    crackGlow: 1.13, // violet fissures radiating from the anchor
+    crackGlow: 0.55, // violet fissures radiating from the anchor
     crackCount: 9, // fissure spokes
     puddleSize: 0.9, // shadow puddle under a hooked body (m)
     umbraSize: 0.75, // the crawling umbra (m)

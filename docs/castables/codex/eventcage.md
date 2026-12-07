@@ -32,3 +32,10 @@ core #f0ecff · tint #9a8cff · body #7a6cff / #1a1248 veins · deep #06040f / #
 
 ## Gameplay
 Unchanged. `handlesOwnHits`: everything within max(zoneRadius, hitRadius) is taken once on the beat and dragged inward. The closing, the hole and the erase are presentation only.
+
+
+## Void identity pass
+
+Anticipation: a seed singularity falls from the hand. Travel: eight inverted black fangs drop around the zone with a hollow torus above. Impact: fangs close in steps on a growing core singularity (black sphere, photon ring, accretion disc). Linger: motes are pulled in. Exit: the cage is erased by noise from the edges, the floor bite closes.
+
+Rig: packs/sandbox/src/abilities/void-identity (VoidKit materials: black unlit matter, thin lit lip, noise-eaten edges). Gameplay, hit timing, damage and settings are unchanged.

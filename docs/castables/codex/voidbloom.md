@@ -32,3 +32,10 @@ hot #c6b4ff (thin rim only), tint #7a4cff, body #3a1a86, deep #05020c / #140828;
 
 ## Gameplay
 `handlesOwnHits`: bodies in the circle are taken while the bloom is open (> half), dragged to the throat and consumed; still inside at the snap → crushed and taken down. Unchanged by the upgrade.
+
+
+## Void identity pass
+
+Anticipation: a bud singularity swells in a floor bite. Travel: seven upright black petals open, nine flat outer petals spread. Impact: the bloom is fully open, motes rise. Linger: lips hold. Exit: petals erode, bud collapses.
+
+Rig: packs/sandbox/src/abilities/void-identity (VoidKit materials: black unlit matter, thin lit lip, noise-eaten edges). Gameplay, hit timing, damage and settings are unchanged.

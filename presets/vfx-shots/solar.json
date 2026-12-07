@@ -5,7 +5,7 @@
   "id": "solar",
   "slot": 2,
   "kind": "ability",
-  "element": "fire",
+  "element": "light",
   "label": "Solar Lotus",
   "hint": "Solar Lotus",
   "key": "3",

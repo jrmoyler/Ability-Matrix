@@ -22,12 +22,20 @@ const ice=`
  col+=reflection(R)*(.12+.61*rim)+vec3(.31,.61,.85)*rim+spec*vec3(.88,1.06,1.27);
 `;
 const water=`
+ // Wet, not glassy: a deep absorbing body, streaks sliding down the faces,
+ // churned white caps on the upward-facing crests and a hard sun glint.
  vec3 ripple=vec3(sin(w.z*4.+clock*12.)+cos(w.x*3.-clock*9.),.0,cos(w.z*5.-clock*10.)-sin(w.x*4.+clock*8.))*.11;
  N=normalize(N+ripple);R=reflect(-V,N);
  float bands=abs(sin(w.x*4.8+w.z*3.1+sin(w.z*3.3-clock*12.)*1.7+clock*8.));
  float caustic=pow(1.-bands,7.);
- vec3 col=ink*(.46+.52*day)+reflection(R)*(.2+.72*rim)+vec3(.045,.25,.33)*caustic;
- col+=vec3(.55,.90,.91)*pow(max(dot(N,normalize(V+lightDir)),0.),56.)+vec3(.21,.53,.61)*rim;
+ float run=smoothstep(.56,.9,noise3(vec3(w.x*7.,w.y*1.9+clock*6.5,w.z*7.)))*(.3+.7*(1.-abs(N.y)));
+ float cap=smoothstep(.6,.82,noise3(w*9.+vec3(0.,clock*2.2,0.)))*smoothstep(.1,.7,N.y);
+ vec3 deep=vec3(.012,.09,.17);
+ vec3 col=mix(deep,ink*.66,.24+.5*rim+.3*day)+reflection(R)*(.14+.78*rim)+vec3(.04,.30,.40)*caustic;
+ col+=vec3(.78,.98,1.)*run*.5;
+ col=mix(col,vec3(.94,1.,1.),cap*.78);
+ col+=vec3(.72,.96,.98)*pow(max(dot(N,normalize(V+lightDir)),0.),90.)*1.35+vec3(.16,.48,.6)*rim;
+ float absorption=.9+.1*rim;
 `;
 const glass=`
  float flute=cos(atan(p.z,p.x)*12.+p.y*.45);
@@ -44,7 +52,7 @@ export function opticalMaterial(shared,medium){
     void main(){vec3 V=normalize(cameraPosition-w),N=normalize(n),R=reflect(-V,N);
       float rim=pow(max(0.,1.-abs(dot(N,V))),2.8),day=max(0.,dot(lightDir,N)),spec=pow(max(0.,dot(N,normalize(V+lightDir))),31.);
       ${medium==='ice'?ice:medium==='glass'?glass:water}
-      gl_FragColor=vec4(col,fade*${medium==='glass'?'absorption':'1.'});
+      gl_FragColor=vec4(col,fade*${medium==='ice'?'1.':'absorption'});
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`,transparent:true,depthWrite:medium!=='glass',

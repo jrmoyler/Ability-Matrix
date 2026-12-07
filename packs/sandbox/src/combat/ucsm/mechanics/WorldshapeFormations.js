@@ -4,7 +4,7 @@ const TAU = 2 * Math.PI;
 const palette = {
   continental: [0x735844, 0x846650, 0x967a60, 0xac9274],
   scorched: [0x241e25, 0x302832, 0x493431, 0xdc5820],
-  glacier: [0x134b60, 0x23788b, 0x569fa9, 0xa0c6cb],
+  glacier: [0x1a4f86, 0x4f9fd6, 0xa6dcf4, 0xf0faff],
   stormground: [0x242337, 0x41394f, 0x61536f, 0xb5a2d8],
   glass: [0x20283f, 0x3f456b, 0x647997, 0xc591ab],
   floodplain: [0x164454, 0x205c6b, 0x4f8a8b, 0xb0c9b8]
@@ -118,6 +118,21 @@ function sculpture(style, variation) {
       }
       loft(sections, ice ? 7 : 5, a + 0.8, i * 16, (l, side) =>
         swatches[l === 4 ? (ice ? 3 : 2) : (side + i + (l === 2 ? 1 : 0)) % (ice ? 3 : 4)]);
+      if (ice) {
+        // Frost spires: slim, sharp icicle-spears crowd each pressure plate and
+        // lean outward; their pale tips carry rime so the ridge reads as ice
+        // (not as green-teal crystal) at play distance.
+        for (let s = 0; s < 4; s++) {
+          const sa = a + (s - 1.5) * 0.55 + noise(seed + i * 9 + s) * 0.3;
+          const sx = x + Math.cos(sa) * w * 0.55, sz = z + Math.sin(sa) * d * 1.1;
+          const sh = h * (0.55 + 0.6 * noise(seed + i * 5 + s * 3)) + 0.18;
+          const lean2 = 0.10 + 0.14 * noise(seed + s + i);
+          loft([[sx, -0.03, sz, 0.11, 0.09, 0],
+            [sx + Math.cos(sa) * lean2 * 0.4, sh * 0.5, sz + Math.sin(sa) * lean2 * 0.4, 0.075, 0.06, 0.02],
+            [sx + Math.cos(sa) * lean2, sh, sz + Math.sin(sa) * lean2, 0.012, 0.01, 0.02]],
+          5, sa, 31 * (i * 4 + s), (l, side) => swatches[l >= 2 ? 3 : (side + s) % 2 ? 2 : 1]);
+        }
+      }
     }
   } else if (style === 'stormground') {
     // Forked fulgurite, rooted in splashes of fused earth.
@@ -176,7 +191,7 @@ function sculpture(style, variation) {
     const groundColors = {
       continental: [0x4f453b,0x8d7760,0xad9477],
       scorched: [0x302427,0x543132,0xf07836],
-      glacier: [0x22505a,0x3f8a9a,0x91bfc0],
+      glacier: [0x2a6aa4,0x7cc0e8,0xe4f6ff],
       stormground: [0x343039,0x4d4459,0x8e8ca5],
       glass: [0x353745,0x596076,0xa4a6b0]
     }[style];

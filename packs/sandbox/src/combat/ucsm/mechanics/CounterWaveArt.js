@@ -9,6 +9,7 @@ import {
   TubeGeometry,
   Vector3
 } from 'three';
+import { buildVacuumRiposteAir } from './CounterWindAir.js';
 import { GROUND_PATTERN, MOTE_STYLE, poolGeometry, poolMaterial } from './ConvergenceCounterStanceVfx.js';
 
 const TAU = Math.PI * 2;
@@ -55,13 +56,13 @@ function briar() {
   return s;
 }
 function fang() {
+  // A slim recurved viper fang: socketed base, hooked taper, needle tip.
   const s = new Shape();
-  s.moveTo(-0.45, 0.51);
-  s.quadraticCurveTo(-0.16, 0.95, 0.25, 0.64);
-  s.quadraticCurveTo(0.59, 0.29, 0.1, -0.4);
-  s.lineTo(-0.24, -0.78);
-  s.bezierCurveTo(0, -0.13, -0.02, 0.02, -0.21, 0.17);
-  s.quadraticCurveTo(-0.47, 0.28, -0.45, 0.51);
+  s.moveTo(-0.2, 0.86);
+  s.bezierCurveTo(0.12, 0.92, 0.38, 0.46, 0.3, -0.2);
+  s.bezierCurveTo(0.25, -0.54, 0.12, -0.8, -0.04, -1.04);
+  s.bezierCurveTo(-0.04, -0.5, -0.12, -0.1, -0.2, 0.3);
+  s.closePath();
   return s;
 }
 function lens() {
@@ -119,9 +120,9 @@ const moves = {
   },
   'dissonance-break': {
     shape: diapason,
-    core: '#682d58',
-    edge: '#ffadd1',
-    metal: '#97486d',
+    core: '#1f5a66',
+    edge: '#d4fff4',
+    metal: '#c9a45c',
     solid: 'bronze',
     ground: 'RIPPLE',
     count: 4
@@ -139,7 +140,7 @@ const moves = {
     shape: fang,
     core: '#5c246d',
     edge: '#c8fa62',
-    metal: '#865292',
+    metal: '#f0e3a0',
     solid: 'crystal',
     ground: 'SCORCH',
     count: 4
@@ -203,7 +204,7 @@ function pose(slug, i, n, impact = false) {
     case 'briar-retribution':
       return [(t - 0.5) * 1.8, 0.58 + 0.66 * Math.sin(Math.PI * t), (t - 0.5) * 1.5, 0.85];
     case 'antivenom-paradox':
-      return [side * (0.32 + lane * 0.35), 1.32 - lane * 0.34, side * (0.27 + lane * 0.18), 1.02 - lane * 0.19];
+      return [side * (0.5 + lane * 0.5), 1.3 - lane * 0.3, side * (0.34 + lane * 0.16), 0.98 - lane * 0.2];
     case 'flashpoint-riposte':
       return [0.6 * Math.sin(a), 1.03 + 0.6 * Math.cos(a), -a, i % 2 ? 0.67 : 0.95];
     case 'divine-intercession':
@@ -321,21 +322,22 @@ function addInterior(v, root, slug, metal, inlay, impact) {
       }
       break;
     case 'antivenom-paradox':
-      for (const side of [-1, 1]) {
-        filament(
-          'channel' + side,
-          [
-            [side * 0.31, 0.68, -0.31],
-            [side * 0.47, 0.41, -0.27],
-            [side * 0.3, 0.08, -0.23],
-            [side * 0.18, -0.26, -0.21]
-          ],
-          0.036,
-          inlay
-        );
-        v.mesh('sphere', inlay, origin, side * 0.19, -0.39, -0.22, 0.078, 0.16, 0.085);
-        v.mesh('sphere', inlay, origin, side * 0.15, -0.7, -0.18, 0.05, 0.09, 0.05);
-      }
+      // The hollow venom channel runs down the fang and ends in two hanging beads.
+      filament(
+        'channel',
+        [
+          [-0.14, 0.78, -0.3],
+          [0.22, 0.58, -0.28],
+          [0.36, 0.12, -0.24],
+          [0.24, -0.42, -0.2],
+          [0.06, -0.92, -0.16]
+        ],
+        0.042,
+        inlay
+      );
+      v.mesh('sphere', inlay, origin, 0.04, -1.2, -0.12, 0.085, 0.17, 0.085);
+      v.mesh('sphere', inlay, origin, 0.03, -1.52, -0.1, 0.055, 0.1, 0.055);
+      v.mesh('sphere', inlay, origin, -0.2, 0.52, -0.3, 0.1, 0.1, 0.07);
       break;
     case 'flashpoint-riposte': {
       v.mesh('sphere', 'iron', origin, 0, 0, 0, 0.44, 0.44, 0.24);
@@ -380,6 +382,7 @@ function addInterior(v, root, slug, metal, inlay, impact) {
 function pieces(v, root, slug, mark, impact) {
   const m = moves[slug];
   if (!m) return false;
+  if (slug === 'vacuum-riposte') return buildVacuumRiposteAir(v, root, impact, mark);
   const geometry = poolGeometry(v, 'counter-cut:' + slug, () => {
     const g = new ExtrudeGeometry(m.shape(), {
       depth: 0.14,

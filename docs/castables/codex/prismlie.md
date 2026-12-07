@@ -33,3 +33,21 @@ Engine line hits (DummyField along the line). Unchanged. Fixed: prism hues were 
 
 ## What the capture shows (after)
 `sheets/codex__prismlie-sheet.jpg`: f8/f20 coloured braid over a dark band; f40 plant — crater, monolith rising, fan starting; f70 monolith with satellites and a magenta/cyan fan across the floor; f90 shatter with ring. Short: the shatter still shows a faint grey shell dome.
+
+## Illusion element pass (identity review)
+
+An illusion is a thing seen twice, wrongly. Prism Lie now carries the Illusion
+signature (`abilities/illusion/IllusionEcho.js`): the three decoy prisms and the surviving monolith is drawn three times
+in one frame.
+
+- **Hero** — the original lit geometry, unchanged.
+- **Cyan lead image** — the same shader and uniforms, re-graded toward cyan, pushed one way along the cast's lateral axis.
+- **Magenta afterimage** — the same again, pushed the other way and (for plain meshes) trailing the hero by six frames.
+- **Misregistration, not glow** — the ghosts are desaturated, crossed by a rolling scanline, flicker on a hashed clock and are *torn*: bands of the picture slide sideways a few centimetres, like a bad signal.
+- **Breathing split** — the split opens and closes (`echoSplit`) and spikes in short glitch bursts (`echoGlitch`), so reality visibly slips and re-registers.
+
+Beats are untouched: anticipation, travel, impact, linger and exit, hit timing,
+damage and targets are exactly as before. Settings added (all live sliders in
+the cast's editor, "Illusion echo" folder): `echoSplit` (m), `echoAlpha`,
+`echoTear`, `echoGlitch`. Ghosts are built once, hidden with the hero, freed on
+dispose.

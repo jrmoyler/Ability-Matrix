@@ -15,7 +15,7 @@ import {
 } from 'three';
 import { ShotAbility } from './ShotAbility.js';
 import { LAYER } from '../../core/Layers.js';
-import { settings, DEFAULT_SETTINGS } from '../../config/settings.js';
+import { settings } from '../../config/settings.js';
 import { Easing, clamp, lerp, saturate, smoothstep } from '../../utils/math.js';
 import { getColor, retintParams, retintColor } from '../../utils/color.js';
 import { createRng, rng } from '../../utils/rng.js';
@@ -69,6 +69,26 @@ const DUMMY_RING_RADIUS    = 4.95;
 const WISP_COUNT           = 11;
 const WISP_SEGMENTS        = 64;
 const GLITTER_COUNT        = 540; // ~400 emerald-mint trails along wisps + ~140 ambient floor spores
+
+/**
+ * The palette the spore shaders were authored in. `_updateRetint` re-colours
+ * from *these* hexes to whatever `settings.spore` holds, so it must not read
+ * `DEFAULT_SETTINGS`: the shipped palette (forest loam, amber glow, fly-agaric
+ * red and moss) is a retint of this deep-sea one, and measuring it against
+ * itself would cancel the retint out.
+ */
+const SHADER_PALETTE = {
+  colorCyan: '#2ae8ff',
+  colorTeal: '#072e48',
+  colorMagenta: '#ff42ca',
+  colorViolet: '#9238ff',
+  colorPinkCloud: '#ea72ff',
+  colorCyanCloud: '#48eeff',
+  colorLimeCloud: '#9ef298',
+  colorWispCore: '#dcffc8',
+  colorWispLime: '#56f57c',
+  colorHusk: '#190d2e'
+};
 
 /* -------------------------------------------------------------------------- */
 /* Reusable scratch objects (zero per-frame allocations)                      */
@@ -1380,7 +1400,7 @@ export class SporeAbility extends ShotAbility {
 
   _updateRetint() {
     const cfg = this.config;
-    const def = DEFAULT_SETTINGS.spore;
+    const def = SHADER_PALETTE;
     retintParams(_kCyan, def.colorCyan, cfg.colorCyan);
     retintParams(_kTeal, def.colorTeal, cfg.colorTeal);
     retintParams(_kMagenta, def.colorMagenta, cfg.colorMagenta);
@@ -1577,7 +1597,8 @@ export class SporeAbility extends ShotAbility {
       vu.uColorViolet.value.copy(colViolet);
 
       const hangFade = smoothstep(0.75, 1.15, t) * (1.0 - smoothstep(1.90, 2.30, t));
-      this.hangingMesh.visible = hangFade > 0.005;
+      // No hanging tendrils: they made the cap read as a jellyfish.
+      this.hangingMesh.visible = false;
       if (this.hangingMesh.visible) {
         const hu = this.hangingMat.uniforms;
         hu.uOpacity.value = hangFade * capOp;

@@ -1,5 +1,18 @@
 import {scene,sin,cos,tau,ease,ramp,arch,fringe} from './first-studio.js';
 const earth=(...args)=>scene('earth',...args);
+// Visual-only growth: marks swell about their own base so the hero stone reads
+// at 8 m. Long rails (>2.5) keep their length; hit() positions are untouched.
+const chunky=(draw,k)=>(a,t,r,hit)=>{
+  const big=Object.create(a);
+  big.mark=(shape,ink,x,y,z,sx,sy,sz,rx,ry,rz)=>{
+    const gx=sx>2.5?1:k,gz=sz>2.5?1:k,gy=k*(sy>2.5?.7:1);
+    a.mark(shape,ink,x,y+sy*(gy-1)*.35,z,sx*gx,sy*gy,sz*gz,rx,ry,rz);
+  };
+  big.link=(ink,x,y,z,xx,yy,zz,w,shape)=>{if(w>.06)a.link(ink,x,y,z,xx,yy,zz,w*k*.8,shape);};
+  draw(big,t,r,hit);
+};
+const boulder=(a,ink,x,y,z,s,seed,spin=0)=>a.mark('pebble',ink,x,y+s*.42,z,s*1.15,s*.85,s,seed*1.7,seed+spin,seed*.6);
+const dust=(a,x,z,k,w,h,seed)=>{if(k>.02&&k<.98)a.fields.flame(x,z,.05,w*(.6+.4*k),h*Math.sin(Math.PI*k),seed,seed*.7);};
 export const earthSpells=[
   earth('trilithon','Walking Trilithon','A lintel balances on two stone legs and strides forward. Each footfall pounds its own patch of ground.','line',17,1.27,3.1,(a,t,r,hit)=>{
     const u=ease(ramp(t,.055,.87)),z=r*u,cycles=u*4;
@@ -48,6 +61,7 @@ export const earthSpells=[
       a.mark('splitShale',s>0?0:1,x,lift,z,1.33,height,1.00*depth,0,angle,s*(.11+.32*crest));
       a.mark('splitShale',s>0?3:2,x-.05*s,lift+.15*height,z-.05*depth,.92,.10,.67*depth,0,angle,s*.20);
       a.mark('splitShale',s>0?4:3,x-s*.66,lift+.04,z+.26*depth,.62,.46*height,.53*depth,0,angle+s*.10*depth,s*.22);
+      if(p>.06&&p<.95)a.fields.flame(x-s*.5,z,.04,1.9*depth+.8,.35+1.1*arch(p),i*.9,i);
       if(p>.32&&p<.97)hit(i,x,z,1.14);
     }
     const carrier=1.20*sin(u*count*.59-.7);
@@ -55,7 +69,7 @@ export const earthSpells=[
     a.mark('gnomon',4,carrier+.05,1.00,u*r-.05*depth,.59,1.34,.62*depth,.40,0,.04);
     a.mark('splitShale',2,carrier,1.03,u*r-.16,.41,.26,.72,.53);
   }),
-  earth('cairnfall','Cantilever Cairn','A leaning stack of stones topples out from the centre. The capstone lands last and farthest.','zone',20,3.7,2.5,(a,t,r,hit)=>{
+  earth('cairnfall','Cantilever Cairn','A leaning stack of stones topples out from the centre. The capstone lands last and farthest.','zone',20,3.7,2.5,chunky((a,t,r,hit)=>{
     let x=-1.35,y=.38;
     for(let i=0;i<6;i++){
       const built=ease(ramp(t,.014*i,.17+.027*i));
@@ -76,11 +90,15 @@ export const earthSpells=[
         a.mark('bedBlock',3,cx,cy+.13,zz,1.43,.95,1.19,.16,i*.61,-angle);
         if(p>.87)fringe(a,jolt,cx,.21,zz,11,1.69,1.22,'splitShale');
       }
+      boulder(a,i%3,cx+.1,cy+.2,zz,1.25-i*.05,i,tumble*2);
+      boulder(a,(i+1)%3,cx-.45,cy-.05,zz+.4,.7,i+3,tumble);
+      dust(a,cx,zz,jolt,4.4,3.2,i*1.7);dust(a,cx+.7,zz-.5,tumble,3.4,2.2,i+.4);
+      if(jolt>.02&&jolt<.95)a.fields.flame(cx,zz,.04,1.9+.1*i,1.25*arch(jolt),i*1.7,i+.4);
       if(p>.9 && jolt<.94)hit(i,cx,zz,i===5?1.48:.92);
       x+=sin(angle)*.72;y+=cos(angle)*.53*built;
     }
-  }),
-  earth('mortarwheel','Quern and Runner','A millstone traps the centre. Its runner grinds a growing spiral into the surrounding ground.','zone',18,3.6,2.55,(a,t,r,hit)=>{
+  },1.75)),
+  earth('mortarwheel','Quern and Runner','A millstone traps the centre. Its runner grinds a growing spiral into the surrounding ground.','zone',18,3.6,2.55,chunky((a,t,r,hit)=>{
     const p=ease(ramp(t,.18,.83)),h=p*tau*1.72,d=1.58+1.18*p,x=cos(h)*d,z=sin(h)*d;
     a.mark('rod',0,0,.18,0,2.12,.33,2.12);a.mark('quern',3,0,.52,0,1.96,.51,1.96);
     a.mark('ring',2,0,.86,0,1.41,1.41,.35,Math.PI/2);
@@ -107,22 +125,24 @@ export const earthSpells=[
       a.mark('splitShale',j%3?1:3,outer*cos(theta),.12,outer*sin(theta),.42,.25,.31,0,-theta,.15);
     }
     const grind=arch(ramp(t,.17,.88));
+    boulder(a,3,x,1.35,z,1.3,1,h);boulder(a,0,0,.9,0,1.5,2);
+    for(let j=0;j<7;j++){const q=ramp(t,.2+j*.08,.5+j*.08);boulder(a,j%3,x*(.4+q*.2)+sin(j*2.1)*1.2*q,.1+1.1*arch(q),z*(.4+q*.2)+cos(j*2.1)*1.2*q,.32+.2*(j%2),j+4,q*3);}
+    dust(a,x,z,grind,4.2,3.0,h);dust(a,0,0,ramp(t,.14,.6),4.4,3.4,2.2);
     for(let j=0;j<3;j++)a.fields.flame(x-j*.21*tangentX,z-j*.21*tangentZ,.10,
       grind*(1.15+j*.23),grind*(.68+j*.31),h+j,j+.3);
+    a.fields.flame(0,0,.05,3.2,1.3*arch(ramp(t,.14,.5)),.3,1.2);
     if(t>.14&&t<.32)hit(0,0,0,1.4);
     if(t>.2&&t<.84)hit(1,x,z,1.02);
-  }),
-  earth('screeabacus','Scree Abacus','Three ranks of stone counters slide across their rails and slam into opposite stops.','zone',19,3.55,2.6,(a,t,r,hit)=>{
+  },1.7)),
+  earth('screeabacus','Scree Abacus','Three ranks of stone counters slide across their rails and slam into opposite stops.','zone',19,3.55,2.6,chunky((a,t,r,hit)=>{
     for(let i=0;i<3;i++){
       const z=(i-1)*1.52,s=i%2?1:-1,p=ease(ramp(t,.19+i*.16,.44+i*.16)),height=.61+i*.34;
-      a.link(5,-2.86,height,z,2.86,height,z,.15);
+      a.mark('bedBlock',0,0,height-.34,z,5.9,.62,.95,0,0,0);a.mark('splitShale',3,0,height-.62,z,5.5,.4,1.15,0,0,0);
       for(let j=0;j<4;j++){
         const k=j*.58,phase=ease(ramp(t,.17+i*.16+j*.014,.41+i*.16+j*.014)),x=s*(2.32-k-(4.64-2*k)*phase);
-        a.mark('counter',j===3?4:j===0?3:1,x,height,z,.87,.5,.85,0,0,Math.PI/2);
-        for(let n=0;n<=j;n++){
-          const h=-.63+n*.37;
-          a.mark('splitShale',j===0?2:0,x,height+sin(h)*.32,z-cos(h)*.38,.27,.074,.044,-h,0,.12);
-        }
+        a.mark(j%2?'bedBlock':'splitShale',j===3?4:j===0?3:1,x,height+.1,z,.98+.12*(j%2),.78,.92,j*.4,j*1.3+i,.16*(j-1.5));
+        boulder(a,j%3,x,height+.1,z,1.3+.12*(j%2),i*5+j,j);
+        dust(a,x+s*.5,z,p*(1-p)*4,3.4,2.4,i+j);
         if(p>.06&&p<.95)hit(i,x,z,.74);
       }
       // A loaded stop drives five bedding planes backward under the rail.
@@ -143,7 +163,7 @@ export const earthSpells=[
       const strike=ramp(t,.408+i*.16,.60+i*.16);
       if(strike>0&&strike<1){
         const stopX=-s*2.66;
-        a.fields.flame(stopX,z,.11,2.14*arch(strike),1.72*arch(strike),i*.76,i);
+        a.fields.flame(stopX,z,.11,4.2*arch(strike),3.2*arch(strike),i*.76,i);
         a.mark('splitShale',2,stopX,height+.1,z,.38,.52*(1-strike),.47);
         for(let n=0;n<8;n++){
           const dx=-s*(.34+.91*((n*5)%9)/9)*strike,zz=z+sin(n*2.4)*.96*strike;
@@ -152,5 +172,5 @@ export const earthSpells=[
         }
       }
     }
-  }),
+  },1.5)),
 ];

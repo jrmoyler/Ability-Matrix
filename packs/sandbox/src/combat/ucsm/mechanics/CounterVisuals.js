@@ -436,6 +436,9 @@ export function buildCounterGuard(v, g, uid) {
   // 3 + 4. Ward mark at the feet (resized live by animateNode) and the guard motes.
   const ward = addGround(v, g, 'counter', r.ground, COUNTER_LOOK.wardRadius, { name: 'counter-ward', seed: 2, strength: slug === 'facet-reprisal' ? 0.42 : 0.78 });
   ward.userData.counterWard = true;
+  // Presentation only: the sigil's circle is the whole spell, so it is drawn wider than the shared ward.
+  ward.userData.counterWardK = slug === 'sigil-interception' ? 2.0 : 1;
+  ward.scale.set(COUNTER_LOOK.wardRadius * ward.userData.counterWardK, 1, COUNTER_LOOK.wardRadius * ward.userData.counterWardK);
   addMotes(v, g, 'counter', r.ring, r.moteMat, { name: 'counter-guard-motes', seed: COUNTER_HERO_SLUGS.indexOf(slug) });
   // The solid plate and pieces sink out with the window (the shader layers
   // above dissolve on the same rig exit).
@@ -576,7 +579,10 @@ function animateNode(node) {
   }
   const vfx = node.userData.vfx;
   if (vfx && m?.type === 'hero') vfx.strength = _burn;
-  if (node.userData.counterWard) node.scale.set(COUNTER_LOOK.wardRadius, 1, COUNTER_LOOK.wardRadius);
+  if (node.userData.counterWard) {
+    const wk = COUNTER_LOOK.wardRadius * (node.userData.counterWardK ?? 1);
+    node.scale.set(wk, 1, wk);
+  }
   if (node.userData.counterTrail !== undefined) {
     node.visible = _progress >= node.userData.counterTrail / TRAIL_SEGMENTS;
     // A true fade (alpha and colour), not the strength accent.

@@ -11,7 +11,7 @@ const colors = {
   nature: ['#235746', '#ffb492'],
   poison: ['#4c2455', '#bdd95a'],
   light: ['#917340', '#fff1a5'],
-  holy: ['#645780', '#ffdca1'],
+  holy: ['#8a5a14', '#ffe9a8'],
   cosmic: ['#353c83', '#ffa66d'],
 };
 export const WAVE_PALETTES = colors;
@@ -102,26 +102,59 @@ function nature(sweep) {
   }
 }
 function poison(sweep) {
-  const draw = strokes(sweep, 'poison');
+  // A crown of recurved ivory fangs rises around each colony, beaded with hanging venom;
+  // low outward thorns armour the rim. Violet roots darken into acid-green drips.
+  const bead = (t, at, width) => width * (0.28 + 3.4 * Math.exp(-(((t - at) / 0.075) ** 2)));
   for (const [x, z, size] of [
     [0, 0, 1.15],
     [-1.8, -1, 0.75],
     [2.2, 0.55, 0.97],
   ]) {
-    for (let i = 0; i < 8; i++) {
-      const a = (tau * i) / 8;
-      draw(
-        (t) => arc(a + 0.8 * t, size * (0.18 + 0.65 * Math.sin(t * Math.PI)), size * (0.12 + 2.13 * t), x, z),
-        0.27,
-        0.18,
-        i % 2 ? colors.poison : ['#543d55', '#c599ba'],
+    const count = 7;
+    for (let i = 0; i < count; i++) {
+      const a = (tau * i) / count + 0.4 * size;
+      const rim = size * 0.96,
+        tipR = size * 0.2,
+        top = size * (1.85 + 0.2 * ((i * 3) % 4) * 0.25);
+      const fang = (t) => arc(a + 0.28 * t, rim + (tipR - rim) * Math.pow(t, 1.35), size * 0.06 + top * t - size * 0.1 * t * t * t, x, z);
+      sweep(
+        11,
+        5,
+        fang,
+        (t) => {
+          const w = size * 0.2 * Math.pow(1 - t, 0.72) + 0.012;
+          return [w, w * 0.88];
+        },
+        ['#33203e', '#f2f3bd'],
       );
-      draw(
-        (t) =>
-          arc(a - 0.18 * t, size * (0.67 + 0.38 * t), size * (0.75 * (1 - t) + 0.16 * Math.sin(t * 4)), x, z),
-        0.09,
-        0.05,
+      // Outward thorn between two fangs.
+      const mid = a + tau / count / 2;
+      sweep(
+        5,
+        4,
+        (t) => arc(mid, size * (1.0 + 0.34 * t), size * (0.06 + 0.86 * t - 0.26 * t * t), x, z),
+        (t) => {
+          const w = size * 0.09 * Math.pow(1 - t, 0.8) + 0.01;
+          return [w, w];
+        },
+        ['#2b1a35', '#b9d65c'],
       );
+      // Every other fang lets a bead of venom hang from its tip.
+      if (i % 2 === 0) {
+        const tx = Math.sin(a + 0.28) * tipR,
+          tz = Math.cos(a + 0.28) * tipR,
+          drop = top * 0.92;
+        sweep(
+          8,
+          4,
+          (t) => v(x + tx, size * 0.06 + drop * (1 - 0.72 * t), z + tz),
+          (t) => {
+            const w = bead(t, 0.9, size * 0.03);
+            return [w, w];
+          },
+          ['#5a8f26', '#e8fc7c'],
+        );
+      }
     }
   }
 }
@@ -172,6 +205,17 @@ function holy(sweep) {
         );
     }
   draw((t) => v(0, 2.94, -0.8 + 1.6 * t), 0.15, 0.12);
+  // A nimbus hangs over the consecrated archway: two interleaved rings so the
+  // pinched ends of the sweep never line up, and a tilted third that wheels.
+  for (const [r, off, y] of [
+    [1.05, 0, 3.78],
+    [0.9, Math.PI, 3.78],
+  ])
+    draw((t) => v(r * Math.sin(t * tau + off), y, r * Math.cos(t * tau + off)), 0.17, 0.09, ['#b88a2a', '#fff3c4']);
+  draw((t) => v(0.62 * Math.sin(t * tau), 3.78 + 0.34 * Math.cos(t * tau), 0.62 * Math.cos(t * tau) * 0.35), 0.07, 0.045, [
+    '#b88a2a',
+    '#fff3c4',
+  ]);
 }
 function cosmic(sweep) {
   const draw = strokes(sweep, 'cosmic');

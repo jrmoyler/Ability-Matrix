@@ -1,5 +1,6 @@
 import { Color, DoubleSide, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
 import { Ability as BaseAbility } from '../../Ability.js';
+import { installVoidIdentity } from '../../void-identity/VoidRigs.js';
 import { settings } from '../../../config/settings.js';
 import { LAYER } from '../../../core/Layers.js';
 import { ExpansionAtmosphere, addCommonEditorControls, prefersReducedMotion } from '../ExpansionAtmosphere.js';
@@ -10,13 +11,14 @@ import { createForm } from './forms.js';
 import { makeFieldResponse } from './responses.js';
 import { makeReturnedShots, updateReturnedShots } from './returnedShots.js';
 import { clearRule, rules } from './rules.js';
+import { installForceImpact } from '../../force-identity/ForceImpact.js';
 
 const entries = [
   [
     'lithicMomentum',
     'Lithic Momentum',
     'earth',
-    ['#604e49', '#a47d61', '#d8af74'],
+    ['#23201e', '#5a544d', '#a89d8c'],
     4.4,
     14,
     1.65,
@@ -46,7 +48,7 @@ const entries = [
     'daybreakExposure',
     'Daybreak Exposure',
     'light',
-    ['#845029', '#f3a73d', '#fff5bb'],
+    ['#b8923f', '#ffe9a8', '#ffffff'],
     3.4,
     21,
     2.1,
@@ -206,6 +208,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       super(id, ctx);
       this.uid = uid;
       this.rule = rules[id];
+      // Void identity: a lens-shaped black rift with peeled flaps for Spatial Excision.
+      if (id === 'spatialExcision') installVoidIdentity(this, 'excision');
     }
     get handlesOwnHits() {
       return true;
@@ -547,6 +551,10 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.response.material.dispose();
       super.dispose();
     }
+  }
+  // Force identity: the verdict lands as a shock front, fracture star and thrown slabs.
+  if (id === 'inertiaVerdict') {
+    installForceImpact(Ability, { hot: '#ffe2bc', mid: '#d98a4a', deep: '#201820', shard: '#4a4452', dust: '#4e4650', radius: (c) => c.config.zoneRadius * 1.05 });
   }
   function buildEditor(gui, c, Editor) {
     const f = gui.addFolder(label);

@@ -13,6 +13,8 @@ import {
   createQuarkSpireVoiceMaterial,
   createQuarkSpireDetailMaterial
 } from '../../materials/codex/QuarkSpireMaterials.js';
+import { CosmicSignature } from '../cosmic-identity/CosmicSignature.js';
+import { addCosmicEditor } from '../cosmic-identity/CosmicKit.js';
 import { ParticleShape } from '../../particles/ParticleSystem.js';
 import { RateEmitter } from '../../particles/ParticleEngine.js';
 import { DecalType } from '../../effects/GroundDecals.js';
@@ -107,6 +109,9 @@ export class QuarkSpireAbility extends Ability {
     this.group.add(this.rig.mesh);
     this.signature = createSignature();
     this.group.add(this.signature.mesh);
+    // Cosmic identity (cast-local): stars, dust and a plasma star round the body.
+    this.cosmic = new CosmicSignature({ galaxy: true, helix: true, dust: true, star: true, seed: 31, starColors: { hot: '#fff8e0', body: '#ffd060', rim: '#a24bff', deep: '#1c0a48' } });
+    this.cosmic.addTo(this.group);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);
     this.lens = this._mesh(this.bodyGeometry, this.lensMaterial, LAYER.DISTORTION, 0);
@@ -231,6 +236,7 @@ export class QuarkSpireAbility extends Ability {
     this.detail.reseed(this._seed);
     this.detail.hide();
     this.rig.hide();
+    this.cosmic.hide();
     this.signature.mesh.visible = false;
     this.body.visible = false;
     this.voice.visible = false;
@@ -364,6 +370,19 @@ export class QuarkSpireAbility extends Ability {
     this.heroMaterial.userData.sync(st);
     poseSignature(this, TWIST, ZONE, st, c, g);
     this.groundMaterial.uniforms.uOpacity.value *= 2.15;
+    this.cosmic.update(
+      {
+        center: st.center,
+        radius: st.radius,
+        height: st.height,
+        open: Math.max(st.beat, st.grow * 0.5),
+        fade: st.fade * (1 - st.dissolve),
+        spin: st.spin,
+        starHeight: Math.max(0.9, st.height * 0.92)
+      },
+      c,
+      g
+    );
     const show = fade > 0.02 && (grow > 0.02 || open > 0.02);
     this.body.visible = show;
     this.voice.visible = show;
@@ -802,6 +821,7 @@ export class QuarkSpireAbility extends Ability {
     this.ground.visible = false;
     this.detail.hide();
     this.rig.hide();
+    this.cosmic.hide();
     this.signature.mesh.visible = false;
   }
 
@@ -809,6 +829,7 @@ export class QuarkSpireAbility extends Ability {
     this.detail.dispose();
     this.signature.dispose();
     this.rig.dispose();
+    this.cosmic.dispose();
     this.detailMaterial.dispose();
     this.heroMaterial.dispose();
     this.bodyGeometry.dispose();
@@ -987,6 +1008,8 @@ export function buildEditor(gui, c, Editor) {
   mark.addColor(c, 'colorMarkEdge').name('edge');
   R(mark, c, 'markEdgeGlow', 0, 8, 0.05, 'edge glow');
   R(mark, c, 'markEdgeWidth', 0, 0.3, 0.005, 'edge width');
+
+  addCosmicEditor(folder, c, Editor, '18 · Spiral stars & dust', []);
 
   const light = folder.addFolder('Light');
   light.addColor(c, 'lightColor').name('colour');

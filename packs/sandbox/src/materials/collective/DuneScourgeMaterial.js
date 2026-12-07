@@ -206,6 +206,16 @@ const WAVE_FRAGMENT = /* glsl */ `
     vec3 L = normalize(uLightDir);
     vec3 V = normalize(cameraPosition - vWorld);
 
+    // Aeolian ripples: sharp asymmetric wind ripples raked across the back slope
+    // and the crest, so the mass reads as drifting sand, not a smooth loaf.
+    float rAlong = dot(vWorld - uOrigin, uDir);
+    float rAcross = dot(vWorld - uOrigin, vec3(-uDir.z, 0.0, uDir.x));
+    float ripPh = rAlong * 11.0 + snoise(vec3(rAcross * 1.7, rAlong * 0.6, uSeed)) * 2.4;
+    float rip = fract(ripPh / 6.2831853);
+    float ripSaw = (rip < 0.8 ? rip / 0.8 : (1.0 - rip) / 0.2) - 0.5;
+    float ripMask = (1.0 - smoothstep(-0.05, 0.2, vS)) * 0.9 + 0.1;
+    N = normalize(N + uDir * ripSaw * 0.42 * ripMask + vec3(0.0, ripSaw * 0.12, 0.0) * ripMask);
+
     // Albedo: two sands mottled by fine noise in world space.
     float mottle = fbm3(vWorld * uGrainScale * 1.7 + vec3(uSeed));
     vec3 albedo = mix(uColorDark, uColorLight, clamp(0.6 + mottle * 0.7, 0.0, 1.0));
@@ -240,6 +250,12 @@ const WAVE_FRAGMENT = /* glsl */ `
     float strata = sin(vWorld.y * 14.0 + across * 0.7 + mottle * 3.2);
     float cutFace = (1.0 - abs(N.y)) * smoothstep(0.12, 0.55, vHeightFrac);
     color = mix(color, uColorDeep, 0.48 * cutFace * smoothstep(-0.1, 0.75, strata));
+
+    // Sharp slip-face avalanche scars and grain glitter: hard dark gullies down the lee face.
+    float gully = pow(abs(sin(across * 6.5 + snoise(vec3(vWorld.xz * 1.3, uSeed)) * 2.2)), 18.0);
+    color = mix(color, uColorDeep, gully * 0.5 * smoothstep(0.15, 0.6, vHeightFrac) * (1.0 - smoothstep(0.7, 1.0, vHeightFrac)));
+    float glitter = step(0.985, hash13(floor(vWorld * 90.0))) * pow(max(dot(reflect(-L, N), V), 0.0), 6.0);
+    color += uColorStreak * glitter * 1.4;
 
     // Backlit spray along the crest line.
     float crest = exp(-abs(vS) * 14.0) * clamp(vHeightFrac, 0.0, 1.0);

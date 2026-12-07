@@ -80,10 +80,10 @@ export default {
     /* --- 2 · the skin (hero) --- */
     domeHeight: 0.92, // dome height (× zoneRadius)
     lipCurl: 0.16, // the floor lip curls out this far (× zoneRadius)
-    skinGlow: 1.23,
-    skinOpacity: 0.76,
+    skinGlow: 0.7,
+    skinOpacity: 0.3,
     skinFresnel: 2.6, // rim falloff power
-    filmStrength: 0.8, // thin-film iridescence
+    filmStrength: 0.15, // thin-film iridescence
     filmScale: 2.2, // thickness noise frequency
     inflateOvershoot: 1.6, // the bubble overshoots and rings back (outBack strength)
     wobble: 0.08, // standing-wave ripple on the skin (× radius)
@@ -94,10 +94,10 @@ export default {
     dissolveEdge: 0.08, // width of the burning edge as the skin dissolves
 
     /* --- 3 · the void (interior) --- */
-    voidDarkness: 0.62, // how much light the pocket swallows (0..1)
-    voidStars: 1.4, // newborn stars inside the void
+    voidDarkness: 0.97, // how much light the pocket swallows (0..1)
+    voidStars: 2.6, // newborn stars inside the void
     voidStarDensity: 26, // star grid frequency
-    nebulaStrength: 0.7, // violet nebula drifting inside
+    nebulaStrength: 1.0, // violet nebula drifting inside
 
     /* --- 4 · the cosmic web --- */
     webReach: 1, // share of the threads that grow (0..1; the rest stay dark)
@@ -110,16 +110,16 @@ export default {
     knotGlow: 2.6,
 
     /* --- 5 · the new rock --- */
-    plateCount: 30, // shell plates condensed at the knots (≤ 40)
-    plateSize: 0.32, // plate size (× radius)
+    plateCount: 10, // shell plates condensed at the knots (≤ 40)
+    plateSize: 0.14, // plate size (× radius)
     plateThrow: 9, // outward speed when the shell is born (m/s)
     plateLift: 5, // upward speed (m/s)
     plateGravity: 14, // fall (m/s²)
     plateSpin: 6, // tumble (rad/s)
-    rockColor: '#2a2140',
+    rockColor: '#0b0a14',
     rockRoughness: 0.55,
     rockMetalness: 0.35,
-    rockVeinGlow: 0.45, // violet glow in the plates' seams
+    rockVeinGlow: 0.3, // violet glow in the plates' seams
 
     /* --- 6 · the floor --- */
     floorRadius: 1.3, // stripped floor reaches (× zoneRadius)
@@ -170,5 +170,23 @@ export default {
     shakeFrequency: 16,
     birthFlash: 0.14, // (× explosion intensity)
     ruptureFlash: 0.2,
+
+    /* --- cosmic identity: stars, dust and a plasma star --- */
+    cosmicStars: 640, // stars in the field
+    cosmicSize: 0.1, // star size, metres
+    cosmicSpread: 1, // field radius multiplier
+    cosmicSpin: 0.45, // field rotation, rad/s
+    cosmicBright: 1, // star brightness
+    cosmicDust: 0.7, // nebula dust opacity (0 hides)
+    cosmicShift: 0, // pull every star toward the shift colour
+    cosmicColorHot: '#fffaf0', // star core
+    cosmicColorTint: '#cdd8ff', // star tint
+    cosmicColorBody: '#a98bff', // star body
+    cosmicColorDeep: '#12082c', // dust deep tone
+    cosmicColorShift: '#ff5a3c', // shifted colour
+    cosmicTilt: 0.5, // disc tilt toward the camera, radians
+    cosmicLift: 1.35, // disc height above the floor, metres
+    cosmicStarRadius: 0.34, // plasma star radius, metres
+    cosmicStarGlow: 1 // plasma star and flare brightness
   },
 };

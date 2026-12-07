@@ -2,6 +2,8 @@ import { poseSignature } from './poseSignature.js';
 import { createSignature } from '../../assets/codex/signatures/CausticLance.js';
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability } from '../Ability.js';
+import { attachRadiance } from '../light/LightRadiance.js';
+import { paintCaustic } from '../light/choreographies.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
@@ -108,6 +110,7 @@ export class CausticLanceAbility extends Ability {
     this.group.add(this.detail.mesh);
     this.rig = new RigHero(createCausticLanceHeroGeometry(), this.heroMaterial, ARCH, ZONE);
     this.group.add(this.rig.mesh);
+    this.radiance = attachRadiance(this, paintCaustic);
     this.signature = createSignature();
     this.group.add(this.signature.mesh);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
@@ -240,6 +243,7 @@ export class CausticLanceAbility extends Ability {
     this.trail.reset();
     this.detail.hide();
     this.rig.hide();
+    this.radiance.hide();
     this.signature.mesh.visible = false;
     this.body.visible = false;
     this.voice.visible = false;
@@ -369,6 +373,7 @@ export class CausticLanceAbility extends Ability {
     this.voiceMaterial.userData.sync(st);
     this.detailMaterial.userData.sync(st);
     this.heroMaterial.userData.sync(st);
+    this.radiance.update(st, c, g);
     this.trailMaterial.userData.sync(st, this.trail, this._travelTime());
     this.scarMaterial.userData.sync(st, this.trail, this._travelTime());
     this.trail.show(this.isActive);
@@ -826,6 +831,7 @@ export class CausticLanceAbility extends Ability {
     this.ground.visible = false;
     this.detail.hide();
     this.rig.hide();
+    this.radiance.hide();
     this.signature.mesh.visible = false;
     this.trail.hide();
   }
@@ -846,6 +852,7 @@ export class CausticLanceAbility extends Ability {
     this.lensMaterial.dispose();
     this.groundMaterial.dispose();
     this.voiceMaterial.dispose();
+    this.radiance.dispose();
     super.dispose();
   }
 }
@@ -886,6 +893,7 @@ export function buildEditor(gui, c, Editor) {
   const look = folder.addFolder('3 · Body');
   R(look, c, 'bodyOpacity', 0, 2, 0.01, 'opacity');
   R(look, c, 'bodyGlow', 0, 4, 0.01, 'body glow');
+  R(look, c, 'radiance', 0, 2, 0.01, 'radiance (light shafts)');
   R(look, c, 'edgeGlow', 0, 10, 0.05, 'edge glow');
   R(look, c, 'softFade', 0.01, 2, 0.01, 'soft fade (m)');
   R(look, c, 'bodyPulse', 0, 1, 0.01, 'pulse');

@@ -564,13 +564,16 @@ export function createSporeCapMaterial(isFront = true) {
               .add(u.uColorMagenta.mul(crownPink.mul(0.42).mul(pinkPulse)))
               .add(u.uColorCyan.mul(u.uCoreCharge.mul(0.18).mul(smoothstep(0.10, 0.78, h))))
           );
-          alpha.assign(
-            float(0.09)
-              .add(fresWide.mul(0.24))
-              .add(crownPink.mul(0.08))
-              .add(rimLip.mul(0.12))
-              .mul(u.uOpacity)
+          // Underside of the cap: the gills. A mushroom is solid, so the back wall
+          // is mostly opaque amber-and-loam rather than clear glass.
+          const gillRays = sin(ang.mul(46.0)).mul(0.5).add(0.5);
+          col.assign(
+            u.uColorCyan
+              .mul(float(0.20).add(gillRays.mul(0.30)))
+              .add(u.uColorTeal.mul(0.45))
+              .add(u.uColorCyan.mul(u.uCoreCharge.mul(0.18).mul(smoothstep(0.10, 0.78, h))))
           );
+          alpha.assign(float(0.62).add(rimLip.mul(0.2)).mul(u.uOpacity));
         }).Else(() => {
           // Front glass membrane: dark transparent center + crisp icy-cyan Fresnel silhouette rim!
           const frontBase = u.uColorTeal
@@ -581,20 +584,26 @@ export function createSporeCapMaterial(isFront = true) {
             .add(u.uColorCyan.mul(u.uCoreCharge.mul(0.22).mul(float(0.20).add(fresWide.mul(0.80)))));
           col.assign(frontBase.mul(float(1.0).add(u.uPulseBoost.mul(0.14))));
 
-          alpha.assign(
-            float(0.05)
-              .add(fresWide.mul(0.36))
-              .add(fresRim.mul(0.46))
-              .add(rimLip.mul(0.18))
-              .mul(u.uOpacity)
+          // Fly-agaric cap: an opaque, red dome, darker toward the margin, with
+          // pale warts. The rim light stays so the silhouette still glows.
+          const wartNoise = snoise01(vBellPos.mul(6.0));
+          const warts = smoothstep(0.74, 0.80, wartNoise).mul(smoothstep(0.18, 0.40, h));
+          const domeShade = float(0.45).add(h.mul(0.75));
+          const capBody = u.uColorMagenta.mul(domeShade).add(u.uColorTeal.mul(0.3));
+          col.assign(
+            mix(capBody, vec3(0.96, 0.9, 0.72), warts.mul(0.9))
+              .add(u.uColorRim.mul(fresRim.mul(0.55).add(rimLip.mul(0.1))))
+              .add(u.uColorCyan.mul(u.uCoreCharge.mul(0.22).mul(float(0.20).add(fresWide.mul(0.80)))))
+              .mul(float(1.0).add(u.uPulseBoost.mul(0.14)))
           );
+          alpha.assign(float(0.88).add(fresRim.mul(0.1)).mul(u.uOpacity));
         });
 
         const finalCol = min(
           col.mul(mix(1.0, 0.30, u.uWither)).mul(u.uIntensity).mul(u.uGlobalGlow),
           vec3(1.36)
         );
-        const finalAlpha = clamp(alpha, 0.0, 0.76).toVar();
+        const finalAlpha = clamp(alpha, 0.0, 0.96).toVar();
         Discard(finalAlpha.lessThan(0.004));
         return vec4(finalCol, finalAlpha);
       })();

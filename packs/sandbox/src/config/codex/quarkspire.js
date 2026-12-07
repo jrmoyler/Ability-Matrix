@@ -195,6 +195,24 @@ export default {
     markRimGlow: 2.08, // rim light on a marked body
     colorMarkEdge: '#d4c6ff',
     markEdgeGlow: 3.38, // brightness of the marked edge
-    markEdgeWidth: 0.05 // width of the marked edge
+    markEdgeWidth: 0.05, // width of the marked edge
+
+    /* --- cosmic identity: stars, dust and a plasma star --- */
+    cosmicStars: 560, // stars in the field
+    cosmicSize: 0.12, // star size, metres
+    cosmicSpread: 1, // field radius multiplier
+    cosmicSpin: 0.6, // field rotation, rad/s
+    cosmicBright: 1, // star brightness
+    cosmicDust: 0.7, // nebula dust opacity (0 hides)
+    cosmicShift: 0, // pull every star toward the shift colour
+    cosmicColorHot: '#fffaf0', // star core
+    cosmicColorTint: '#ffe6a8', // star tint
+    cosmicColorBody: '#a58bff', // star body
+    cosmicColorDeep: '#1b0f55', // dust deep tone
+    cosmicColorShift: '#ff5a3c', // shifted colour
+    cosmicTilt: 0.35, // disc tilt toward the camera, radians
+    cosmicLift: 0.12, // disc height above the floor, metres
+    cosmicStarRadius: 0.42, // plasma star radius, metres
+    cosmicStarGlow: 1 // plasma star and flare brightness
   }
 };

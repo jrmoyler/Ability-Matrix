@@ -748,7 +748,8 @@ export const GROUND_PATTERN = Object.freeze({
   FRACTURE: 'PATTERN_FRACTURE', // earth: radial and ring cracks with hot seams
   FACET: 'PATTERN_FACET', // crystal: kaleidoscope facets with iridescent edges
   ARC: 'PATTERN_ARC', // storm: flickering branched discharge
-  WARD: 'PATTERN_WARD' // force: segmented runic rings
+  WARD: 'PATTERN_WARD', // force: segmented runic rings
+  ARCANE: 'PATTERN_ARCANE' // arcane: a filled magic circle, scribed rune bands, a counter-turning heptagram
 });
 
 const GROUND_VERTEX = /* glsl */ `
@@ -766,6 +767,37 @@ const GROUND_FRAGMENT = /* glsl */ `
   ${noiseGLSL}
 
   const float TAU = 6.28318530718;
+
+  #if defined(PATTERN_ARCANE)
+  float arcHash(float n) { return fract(sin(n * 127.1 + 11.7) * 43758.5453); }
+  float arcSeg(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+  // A scribed rune: a few strokes joined on a 3x3 lattice, so every cell is a different letter.
+  float arcGlyph(vec2 q, float id) {
+    float d = 1e3;
+    for (int i = 0; i < 4; i++) {
+      float fi = float(i);
+      float h1 = arcHash(id * 1.731 + fi * 4.17);
+      float h2 = arcHash(id * 2.417 + fi * 9.31);
+      vec2 a = vec2(floor(h1 * 3.0), floor(fract(h1 * 9.7) * 3.0)) * 0.5;
+      vec2 b = vec2(floor(h2 * 3.0), floor(fract(h2 * 7.3) * 3.0)) * 0.5;
+      if (distance(a, b) < 0.01) b = vec2(a.x, 1.0 - a.y);
+      d = min(d, arcSeg(q, a, b));
+    }
+    if (arcHash(id * 5.1) > 0.4) d = min(d, arcSeg(q, vec2(0.5, 0.0), vec2(0.5, 1.0)));
+    return d;
+  }
+  float arcBand(float u, float v, float cells, float seed, float w) {
+    float cu = u * cells;
+    vec2 q = (vec2(fract(cu), v) - 0.18) / 0.64;
+    if (q.x < -0.05 || q.x > 1.05 || q.y < -0.05 || q.y > 1.05) return 0.0;
+    return 1.0 - smoothstep(w, w * 2.4, arcGlyph(q, floor(cu) + seed));
+  }
+  float arcLine(float x, float w) { return 1.0 - smoothstep(0.0, w, abs(x)); }
+  #endif
 
   void main() {
     float r = length(vDisc);
@@ -818,6 +850,37 @@ const GROUND_FRAGMENT = /* glsl */ `
     float halo = pow(1.0 - abs(snoise(vec3(vDisc * 2.0, t * 0.7))), 6.0) * 0.25;
     darkA = 0.4 * (1.0 - smoothstep(0.3, 1.0, r));
     glow = (bolt * 1.6 + halo) * (1.0 - r * 0.4);
+  #elif defined(PATTERN_ARCANE)
+    // A filled magic circle: dark violet body, gold collar rails, an outer band of
+    // scribed runes, a heptagram turning against an inner rune band, a bright heart.
+    rim = 1.0 - smoothstep(0.985, 1.0, r);
+    float spin = t * 0.35 * uMotion;
+    float pulse = 0.78 + 0.22 * sin(ang * 3.0 - t * 2.6 * uMotion + r * 6.0);
+    darkA = (0.5 + 0.3 * (1.0 - r)) * 0.9;
+    dark = mix(tint, tintB, 0.35) * 0.1;
+    float rails = arcLine(r - 0.972, 0.014) + arcLine(r - 0.70, 0.010) + arcLine(r - 0.335, 0.010)
+      + 0.7 * (arcLine(r - 0.94, 0.008) + arcLine(r - 0.725, 0.008) + arcLine(r - 0.50, 0.007));
+    float tick = (1.0 - smoothstep(0.05, 0.16, abs(fract((ang + spin * 0.4) / TAU * 72.0) - 0.5))) * step(0.945, r) * step(r, 0.968);
+    float aa = (ang + spin) / TAU + 1.0;
+    float bandV = (r - 0.728) / 0.207;
+    float outerRunes = (bandV > 0.0 && bandV < 1.0) ? arcBand(aa, bandV, 30.0, 3.0, 0.052) : 0.0;
+    float ab = (ang - spin * 1.5) / TAU + 1.0;
+    float innerV = (r - 0.365) / 0.13;
+    float innerRunes = (innerV > 0.0 && innerV < 1.0) ? arcBand(ab, innerV, 15.0, 41.0, 0.06) : 0.0;
+    float rot = -spin * 0.6;
+    float star = 1e3;
+    float node = 0.0;
+    for (int i = 0; i < 7; i++) {
+      float a0 = rot + float(i) * TAU / 7.0;
+      float a1 = rot + float(i + 3) * TAU / 7.0;
+      vec2 p0 = vec2(cos(a0), sin(a0)) * 0.69;
+      vec2 p1 = vec2(cos(a1), sin(a1)) * 0.69;
+      star = min(star, arcSeg(vDisc, p0, p1));
+      node = max(node, 1.0 - smoothstep(0.012, 0.03, length(vDisc - p0)));
+    }
+    float starLine = (1.0 - smoothstep(0.0, 0.011, star)) * step(r, 0.70) * step(0.335, r);
+    float heart = exp(-r * r * 90.0) * (0.8 + 0.2 * sin(t * 3.2 * uMotion));
+    glow = rails * 0.8 + tick * 0.5 + (outerRunes + innerRunes) * 1.3 * pulse + starLine * 0.95 * pulse + node * 1.2 + heart * 1.4;
   #elif defined(PATTERN_WARD)
     float band1 = 1.0 - smoothstep(0.0, 0.025, abs(r - 0.93));
     float band2 = 1.0 - smoothstep(0.0, 0.018, abs(r - 0.62));

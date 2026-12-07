@@ -126,6 +126,8 @@ export const CIRCUIT_PROFILES = {
   ]
 };
 
+import { inkMass, riftSlit, mirrorPane } from './ElementIdentityParts.js';
+
 export function buildCircuitSculpture(style, { v, frame, plate, gem, hoop, key, rail }) {
   const box = (x, y, z, sx, sy, sz, mat = rail) => v.mesh('box', mat, frame, x, y, z, sx, sy, sz);
   const ball = (x, y, z, sx, sy = sx, sz = sx, mat = rail) => v.mesh('sphere', mat, frame, x, y, z, sx, sy, sz);
@@ -142,6 +144,9 @@ export function buildCircuitSculpture(style, { v, frame, plate, gem, hoop, key, 
     }
     ball(0, 1.45, 0.03, 0.23, 0.35, 0.12, 'iron');
     hoop(0.36, 1.45, Math.PI / 2);
+    // The node is a tear: a tall black slit with a pale lip between the blades, with a black mass pooled in it.
+    riftSlit(v, frame, 0, 1.45, 0.08, 0.72, 0.1);
+    inkMass(v, frame, 0, 0.55, 0, 0.2, 3, 9);
   } else if (style === 'blood') {
     for (let i = 0; i < 3; i++) vane(0, 0.11, 0, (i * Math.PI * 2) / 3, 0.72, 0.94, 1.2);
     const heart = ball(0.03, 1.14, 0, 0.37, 0.45, 0.27);
@@ -176,6 +181,9 @@ export function buildCircuitSculpture(style, { v, frame, plate, gem, hoop, key, 
       beam.rotation.z = x;
     }
     gem(frame, 0, 1.16, 0.15, 0.14, 0.23);
+    // Glass the node twice: a framed pane stands in the doorway the beams pass through.
+    mirrorPane(v, frame, 0, 1.0, 0.3, 0.5, 1.0, 0.25, 0);
+    mirrorPane(v, frame, 0.34, 0.86, -0.1, 0.36, 0.78, -0.4, 0.1);
   } else if (style === 'time') {
     for (const sign of [-1, 1]) vane(sign * 0.1, 0.12, 0, sign > 0 ? 0 : Math.PI, 0.95, 0.98, 1.35);
     for (const sign of [-1, 1]) {

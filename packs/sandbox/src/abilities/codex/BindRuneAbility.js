@@ -1,5 +1,6 @@
 import { poseSignature } from './poseSignature.js';
 import { createSignature } from '../../assets/codex/signatures/BindRune.js';
+import { wearSeal } from '../../assets/arcane/wearSeal.js';
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
@@ -105,7 +106,7 @@ export class BindRuneAbility extends Ability {
     this.group.add(this.detail.mesh);
     this.rig = new RigHero(createBindRuneHeroGeometry(), this.heroMaterial, ARCH, ZONE);
     this.group.add(this.rig.mesh);
-    this.signature = createSignature();
+    this.signature = wearSeal(createSignature(), { rings: 2 });
     this.group.add(this.signature.mesh);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);

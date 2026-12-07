@@ -1,13 +1,28 @@
 import {scene,sin,cos,tau,ease,ramp,arch,fringe} from './first-studio.js';
-const storm=(...args)=>scene('storm',...args);
-function spark(a,x,y,z,xx,yy,zz,t,w=.085){
-  let lx=x,ly=y,lz=z;
-  for(let i=1;i<=7;i++){
-    const u=i/7,k=arch(u),h=Math.floor(t*18)*1.4+i*3.1;
-    const nx=x+(xx-x)*u+cos(h)*.21*k,ny=y+(yy-y)*u+sin(h*1.7)*.25*k,nz=z+(zz-z)*u+sin(h*.7)*.15*k;
-    a.link(2,lx,ly,lz,nx,ny,nz,w);lx=nx;ly=ny;lz=nz;
-  }
+import {ForkBolts,STORM_VIOLET,STORM_GOLD} from '../abilities/storm-identity/ForkBolts.js';
+// Every storm score draws through one pooled ForkBolts layer riding on the same
+// group as the solids, so the group's scale/rotation place both.
+const storm=(...args)=>{
+  const s=scene('storm',...args);
+  return {...s,
+    build(group){const art=s.build(group);art.bolts=new ForkBolts(group,{capacity:1100,name:'StormBolts'});return art;},
+    update(art,t,reach,strike){art.bolts.begin();s.update(art,t,reach,strike);art.bolts.end();},
+  };
+};
+// Lightning is drawn by the cast-local ForkBolts layer (forked, jagged,
+// re-rolled several times a second, white core inside a violet sheath) and not
+// by lit rods: a rod reads as a stick however white it is painted.
+function endpointSeed(x,y,z,xx,yy,zz){return Math.round((x*13+y*7+z*5+xx*3+yy*2+zz*11)*10);}
+function spark(a,x,y,z,xx,yy,zz,t,w=.085,o={}){
+  const len=Math.hypot(xx-x,yy-y,zz-z);
+  a.bolts.bolt(x,y,z,xx,yy,zz,{
+    seed:Math.floor(t*34)*17+endpointSeed(x,y,z,xx,yy,zz),
+    width:w*.62,jag:o.jag??(len>2?.13:.2),segs:Math.max(5,Math.min(13,Math.round(len*4.2))),
+    forks:o.forks??(len>1.4?3:len>.6?2:1),forkLen:o.forkLen??.3,intensity:o.intensity??1.7,color:o.color,taper:o.taper??.6,flash:o.flash??0,
+  });
 }
+// An ionised flash where a bolt attaches or lands.
+function flash(a,x,y,z,r,i=1.6,col=STORM_VIOLET){a.bolts.blob(x,y,z,r,i,col[0],col[1],col[2]);}
 export const stormSpells=[
   storm('jacobslift','Jacob’s Lift','An electric arc climbs between two diverging rails, then jumps from their tips to the floor.','zone',19,3,2.15,(a,t,r,hit)=>{
     const p=ramp(t,.16,.68),h=.4+2.54*p,x=.45+1.1*p;
@@ -30,16 +45,18 @@ export const stormSpells=[
         spark(a,s*x,h,0,s*(x+.45),h+.31,-.33,t+s,.061);
         a.mark('ring',3,s*x,h,0,.69,.69,.59,Math.PI/2);
         a.mark('lens',2,s*x,h,0,.35,.46,.35);
+        flash(a,s*x,h,0,.55,1.5);
         const train=Math.max(0,p-.15);
         a.mark('ring',1,s*(.45+1.1*train),.4+2.54*train,0,.48,.48,.5,Math.PI/2);
       }
     }
-    if(t<.70)spark(a,-x,h,0,x,h,0,t,.17);
+    if(t<.70){spark(a,-x,h,0,x,h,0,t,.17,{forks:4,forkLen:.22,jag:.1,intensity:2.1});flash(a,0,h,0,.9,1.1);}
     if(t>.56&&t<.83)spark(a,0,h+.22,0,0,h+.82*arch(ramp(t,.56,.83)),0,t,.12);
     if(t>.16&&t<.68)hit(0,0,0,x+.35);
     if(t>.66&&t<.89)for(const s of [-1,1]){
       spark(a,s*1.6,3.04,0,s*2.34,.1,1.06,t,.14);
       spark(a,s*1.98,1.6,.46,s*2.92,.12,-.33,t+s,.085);
+      flash(a,s*2.34,.14,1.06,.8,1.7);flash(a,s*2.92,.14,-.33,.45,1.2);
       hit(1,s*2.34,1.06,1.23);
     }
   }),
@@ -82,7 +99,18 @@ export const stormSpells=[
       }
       lx=nx;ly=ny;lz=nz;
     }
-    if(t>.14&&t<.9){spark(a,lx,ly,lz,lx,.08,lz,t);hit(0,lx,lz,1.05);}
+    // St Elmo's fire crowns the sail and a leader drops from the cloud deck onto
+    // it, then grounds through the trailing knots.
+    if(t>.14&&t<.9){
+      const live=.5+.5*sin(t*53);
+      for(let j=0;j<8;j+=2){const [vx,vy]=rim[j];flash(a,x+vx*rx+vy*upX,y+vx*ry+vy*upY,z+vx*rz+vy*upZ,.28+.1*live,1.3);}
+      flash(a,x,y+.1,z,1.05,1.0+.6*live);
+      if(t>.3&&t<.78)spark(a,x+.4,y+4.2,z-.2,x,y+.4,z,t+.07,.2,{forks:5,forkLen:.3,jag:.12,intensity:2.2,flash:.6});
+      spark(a,x,y-.2,z,lx,ly,lz,t+.2,.07,{forks:1,intensity:1.3});
+      spark(a,lx,ly,lz,lx,.08,lz,t,.14,{forks:3,intensity:2});
+      flash(a,lx,.14,lz,1.0,1.8);
+      hit(0,lx,lz,1.05);
+    }
   }),
   storm('rotarygap','Rotary Spark Gap','A revolving contact connects five terminals, sending a separate discharge down each spoke.','zone',19,3.4,2.65,(a,t,r,hit)=>{
     const step=ramp(t,.12,.83)*5,h=step*tau/5;
@@ -97,10 +125,14 @@ export const stormSpells=[
     }
     a.mark('rod',0,0,.55,0,1.2,1.1,1.2);a.link(3,0,1.36,0,cos(h)*1.76,1.36,sin(h)*1.76,.27);
     a.mark('terminal',1,cos(h)*1.76,1.47,sin(h)*1.76,.43,.45,.43);
+    flash(a,cos(h)*1.76,1.5,sin(h)*1.76,.7,1.4);
+    // The rotor throws a hairline arc to each spoke as it sweeps past.
+    for(let i=0;i<5;i++){const k=i*tau/5;let d=Math.abs(((h-k)%tau+tau*1.5)%tau-tau/2);if(d<.9)spark(a,cos(h)*1.76,1.5,sin(h)*1.76,cos(k)*2.62,1.05,sin(k)*2.62,t+i*.03,.09,{forks:2,jag:.14,intensity:1.2+(.9-d)});}
     for(let i=0;i<5;i++){
       const k=i*tau/5,x=cos(k)*2.62,z=sin(k)*2.62;
       a.mark('capstone',0,x,.16,z,.94,.40,.87,0,-k);
       a.mark('terminal',3,x,.36,z,.69,.58,.69);
+      flash(a,x,1.05,z,.4+.12*sin(t*40+i*2),.8);
       for(let j=0;j<3;j++)a.mark('ring',j%2?3:0,x,.44+.13*j,z,.56-.07*j,.56-.07*j,.4,Math.PI/2);
       a.link(3,cos(k)*1.07,.23,sin(k)*1.07,x,.22,z,.11);
       a.mark('rod',1,x,.46,z,.26,.88,.26);a.mark('terminal',3,x,1,z,.52,.52,.52);
@@ -108,10 +140,12 @@ export const stormSpells=[
       if(active){
         a.mark('lens',2,x,1.13,z,.37,.30,.37);
         const px=cos(h)*1.76,pz=sin(h)*1.76,hump=1.82+.33*sin(h*2+t*16);
-        spark(a,px,1.51,pz,x*.85,hump,z*.85,t,.16);
-        spark(a,x*.85,hump,z*.85,x,1,z,t,.16);
-        spark(a,x,1,z,x*.94,.08,z*.94,t+.3,.08);
-        a.mark('lens',2,x*.85,hump,z*.85,.34,.26,.34);hit(i,x,z,1.24);
+        spark(a,px,1.51,pz,x*.85,hump+.35,z*.85,t,.3,{forks:4,forkLen:.4,jag:.16,intensity:2.3});
+        spark(a,x*.85,hump+.35,z*.85,x,1,z,t,.3,{forks:3,forkLen:.4,jag:.2,intensity:2.3});
+        spark(a,x,1,z,x*.94,.08,z*.94,t+.3,.16,{forks:3,forkLen:.45,intensity:2});
+        // The arc rears into a standing column over the spoke it fired down.
+        spark(a,x*.85,hump+.35,z*.85,x*.7,hump+1.9,z*.7,t+.7,.2,{forks:4,forkLen:.35,jag:.14,intensity:1.8});
+        a.mark('lens',2,x*.85,hump,z*.85,.34,.26,.34);flash(a,x,1.05,z,.75,1.7);flash(a,px,1.51,pz,.6,1.5);hit(i,x,z,1.24);
       }
     }
   }),
@@ -132,7 +166,12 @@ export const stormSpells=[
     a.mark('ring',2,eyeX,y+.27,eyeZ-.05,.8,1.02,.42,.26,yaw);
     a.link(1,lateral(idx),.84,idx*r/6,eyeX,y+.21,eyeZ,.105);
     a.link(2,x,y,z,x+Math.sin(yaw)*1.48,y-.09,z+Math.cos(yaw)*1.48,.15);
-    spark(a,lateral(idx),.55,idx*r/6,x,y,z,t);
+    spark(a,lateral(idx),.55,idx*r/6,x,y,z,t,.1,{forks:3,intensity:2});
+    spark(a,lateral(idx+1),.55,(idx+1)*r/6,x,y,z,t+.05,.08,{forks:2,intensity:1.6});
+    // The seam that is already sewn stays live: a low crackling arc between
+    // each pair of pins the shuttle has passed.
+    for(let j=0;j<idx;j++)spark(a,lateral(j),.3,j*r/6,lateral(j+1),.3,(j+1)*r/6,t+j*.011,.05,{forks:2,forkLen:.22,jag:.12,intensity:1.5,taper:.9});
+    flash(a,x,y,z,.85,1.7);flash(a,lateral(idx),.9,idx*r/6,.6,1.5);flash(a,lateral(idx+1),.9,(idx+1)*r/6,.6,1.3);
     if(t>.08&&t<.89)hit(idx,x,z,1.12);
   }),
   storm('thunderstylus','Thunder Stylus','A charged needle plays a grooved disc. The pickup tracks inward and discharges through the spindle.','zone',18,3.3,2.45,(a,t,r,hit)=>{
@@ -162,15 +201,23 @@ export const stormSpells=[
     a.link(3,elbowX,1.99,elbowZ,x,1.36,z,.125);
     a.mark('terminal',0,x,1.37,z,.47,.34,.56);
     a.mark('needle',2,x,1,z,.39,.86,.39);
-    spark(a,x,.68,z,x,.28,z,t);
+    spark(a,x,.68,z,x,.28,z,t,.16,{forks:3,forkLen:.45,intensity:2.2});flash(a,x,.5,z,.9,1.8);
+    // The tone arm is live end to end, and a hot arc runs from the needle in to the spindle.
+    spark(a,-2.8,2.17,-1.9,x,1.05,z,t+.3,.12,{forks:3,forkLen:.28,jag:.12,intensity:1.8});
+    if(t>.14&&t<.78){spark(a,x,.55,z,0,.6,0,t+.5,.1,{forks:3,jag:.14,intensity:1.5});flash(a,0,.62,0,.8,1.3);}
+    // The pickup arcs along the groove it has just played.
+    for(let j=1;j<4;j++){const tt=Math.max(.14,t-j*.03);if(tt<.14||t<.14)break;const ang=tt*tau*1.43,dd=2.78*(1-ease(ramp(tt,.14,.76)));spark(a,cos(ang)*dd,.45,sin(ang)*dd,x,.55,z,t+j*.2,.07,{forks:1,jag:.1,intensity:1.3});}
     if(t>.14&&t<.75)hit(0,x,z,.82);
     if(t>.71){
       const beat=ramp(t,.71,.97),height=2.5*arch(beat),reach=2.1*ease(beat);
       a.mark('terminal',2,0,.58+height,0,.48,.76,.48);
       for(let j=0;j<4;j++){
         const k=j*tau/4+.3;
-        spark(a,0,.66+height,0,cos(k)*reach,.39,sin(k)*reach,t+j,.12);
+        spark(a,0,.66+height,0,cos(k)*reach,.39,sin(k)*reach,t+j,.2,{forks:4,forkLen:.4,intensity:2.4});
+        flash(a,cos(k)*reach,.4,sin(k)*reach,.55,1.4);
       }
+      flash(a,0,.66+height,0,1.3,2.2);
+      spark(a,0,.7+height,0,.15,.7+height+3.4,-.1,t+.9,.24,{forks:5,forkLen:.3,jag:.12,intensity:2.4,flash:.7});
       fringe(a,beat,0,.35,0,12,1.93,1.32);if(beat>.12&&beat<.68)hit(1,0,0,1.7);
     }
   }),

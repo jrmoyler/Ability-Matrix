@@ -201,10 +201,20 @@ export const sound=[
         }
         return echo;
       });
-      return {pair,echoes,cut:field(root,'clap','#b8e5e2')};
+      // The sound the blades are cutting: a long waveform hung through the
+      // cutting plane. It rings at full amplitude while the blades are open,
+      // flat-lines to a straight thread as they close (the rest), and
+      // returns when they part.
+      const wave=group(root),amp=group(wave);
+      stream(amp,u=>[(u-.5)*5.8,.78*sin(11*pi*u),0],.95,'#e2fff6',2.8);
+      stream(amp,u=>[(u-.5)*5.8,-.52*sin(7*pi*u+1.1),.1],.62,'#b3ffde',2.2);
+      stream(amp,u=>[(u-.5)*5.8,.78*sin(11*pi*u),0],.34,'#ffffff',4.2);
+      return {pair,echoes,cut:field(root,'clap','#b8e5e2'),wave,amp};
     },
-    ({pair,echoes,cut},t,L,strike)=>{
+    ({pair,echoes,cut,wave,amp},t,L,strike)=>{
       const c=t<.59?phase(t,.26,.52):phase(t,.71,.99);
+      const silence=smooth(phase(t,.2,.34))-smooth(phase(t,.4,.66))+smooth(phase(t,.69,.78));
+      at(wave,0,1.55,-.55);wave.scale.set(1.25,1.3,1.3);show(wave,window(t,0,.99));amp.scale.y=Math.max(.025,1-.975*silence);
       drawField(cut,0,.16,3.88,2.8,t,sin(pi*c)*.89,.18+.72*c);
       echoes.forEach((e,j)=>{
         const due=j?.76:.31,v=phase(t,due,due+.17);

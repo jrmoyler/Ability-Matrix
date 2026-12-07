@@ -71,28 +71,38 @@ export const crystal=[
       return series(7,i=>{
         const piercer=group(root),s=i%2?1:-1;
         const steel=group(piercer);steel.rotation.z=s*.54;
-        at(gem(steel,m[0],.22,1.39,.21,7),0,-.35,0);
-        at(gem(steel,m[1],.13,.86,0,6),0,-.98,0);
-        const eye=at(loop(steel,m[1],.32,.11),0,.54,0);
-        eye.rotation.x=pi/2;eye.scale.z=1.35;
-        for(const y of [-.61,-.43,.20]){
-          at(revolve(steel,m[2],[[.08,-.074],[.21,-.04],[.23,.05],[.12,.08]],7),0,y,0);
+        // Tourmaline habit: one long striated prism with a pointed termination,
+        // two shorter prisms grown alongside it, and growth collars between.
+        at(gem(steel,m[0],.24,2.05,.26,6),0,-.2,0);
+        at(gem(steel,m[1],.15,1.25,.18,6),.27,-.62,.1).rotation.z=.16;
+        at(gem(steel,m[2],.11,.9,.12,6),-.24,-.38,-.11).rotation.z=-.2;
+        for(const y of [-.55,-.15,.35]){
+          at(revolve(steel,m[2],[[.1,-.06],[.255,-.03],[.265,.04],[.12,.07]],6),0,y,0);
         }
-        at(gem(steel,m[1],.13,.55),0,1.05,0);
+        at(gem(steel,m[1],.13,.62,.2,6),0,1.12,0);
+        const burst=group(root);
+        for(let k=0;k<5;k++){
+          const a=k*TAU/5+i,spoke=group(burst);
+          spoke.rotation.y=-a;
+          const shard=at(gem(spoke,m[k%3],.12+.03*(k%2),.7+.22*(k%3),.15,6),.3+.1*(k%2),.34+.1*(k%3),0);
+          shard.rotation.z=-.52-.18*(k%3);
+        }
         const thread=group(root);
         for(const side of [-1,1]){
           wire(thread,m[side===1?1:0],[[s*1.20,.63,0],[s*.61,.90,.18],[side*.19,.99,.51],[-s*.79,.70,.82],[-s*1.20,.52,1]],.072);
           stream(thread,u=>[s*1.2*(1-2*u)+side*.16*sin(pi*u),.67+.47*sin(pi*u),u],.18,'#ffb7d5',1.6);
         }
-        return {piercer,thread};
+        return {piercer,thread,burst};
       });
     },
-    (joints,t,L,strike)=>joints.forEach(({piercer,thread},i)=>{
+    (joints,t,L,strike)=>joints.forEach(({piercer,thread,burst},i)=>{
       const due=.12+i*.087,s=i%2?1:-1,z=(i+1)*L/8,r=phase(t,due-.11,due+.04);
       const tension=smooth(phase(t,.68,.81)),rebound=sin(pi*phase(t,.81,.95));
       at(piercer,s*(1.56-.36*r+.39*rebound),2.74-1.76*smooth(r)+.55*rebound,z);
       show(piercer,window(t,Math.max(0,due-.12),.98));
       at(thread,0,.32*rebound,z);
+      const grown=smooth(phase(t,due,due+.1));
+      at(burst,s*1.2,0,z);burst.rotation.y=i*.8;show(burst,grown*window(t,0,.97)*1.1);
       thread.visible=i<6&&t>due&&t<.95;
       thread.scale.set(1-.84*tension+.19*rebound,1-.46*tension+.52*rebound,(L/8)*Math.max(.002,smooth(phase(t,due,due+.09))));
       if(t>=due&&t<due+.07)strike('pin'+i,s*1.2,z,1.05);
@@ -104,10 +114,19 @@ export const crystal=[
       const m=palette('crystal','#12585a','#58d6a7','#d2ffe1',.65);
       return [-1,1].map(s=>{
         const wheel=group(root);
-        at(loop(wheel,m[0],.98,.19),0,.2,0);
-        at(loop(wheel,m[2],.91,.045),0,.38,0);
-        blades(wheel,m[1],8,[[.74,0],[.88,.42],[1.22,.55],[1.48,.19],[1.23,.02]],.37);
-        at(gem(wheel,m[0],.32,.94,0,8),0,.28,0);
+        at(loop(wheel,m[0],.98,.12),0,.2,0);
+        // Beryl grows as hexagonal columns: eight prism teeth lie radially
+        // around the rim and three upright prisms crown the hub.
+        series(8,(j,a)=>{
+          const pivot=group(wheel);pivot.rotation.y=-a;
+          const tooth=at(gem(pivot,m[j%2?1:2],.25,1.12,.14,6),1.12,.26,0);
+          tooth.rotation.z=-pi/2;tooth.rotation.x=j*.4;
+        });
+        series(3,(j,a)=>{
+          const t=gem(wheel,m[j%2?2:1],.17,.95+.25*j,.2,6);
+          at(t,.28*cos(a),.7+.1*j,.28*sin(a));t.rotation.z=.2*cos(a);t.rotation.x=-.2*sin(a);
+        });
+        at(gem(wheel,m[0],.4,1.35,.1,6),0,.62,0);
         const fragments=series(4,(j,a)=>{
           const wedge=gem(root,m[j%2?1:2],.115,.59+.06*j,.35,5);return {wedge,a:a+s*.38};
         });
@@ -134,6 +153,7 @@ export const crystal=[
         const a=j*TAU/6;
         at(gem(crown,m[j%3?0:2],.15,.61),.63*cos(a),.41,.63*sin(a));
       }
+      at(gem(crown,m[1],.4,2.6,.3,6),0,1.35,0);
       const lip=at(loop(core,m[0],.65,.09),0,.23,0);
       at(loop(lip,m[2],.57,.035),0,.08,0);
       const steps=series(13,i=>{
@@ -144,11 +164,16 @@ export const crystal=[
         // twin interrupted mineral veins along the exposed downstage edge.
         const inner=.72+.16*u,outer=r+.55;
         const section=[[inner,-inner*.32],[outer*.88,-outer*.36],[outer,-outer*.26],[outer,.09],[outer*.91,outer*.33],[inner,inner*.37],[inner*.96,0]];
-        const slab=plaque(shelf,m[i%4===2?1:0],section,.24);
+        const slab=plaque(shelf,m[0],section,.1);
         slab.rotation.x=pi/2;
-        const top=at(plaque(shelf,m[1],section,.038),0,.144,0);
-        top.rotation.x=pi/2;top.scale.set(.96,.89,1);
-        wire(shelf,m[2],[[r-.53,.179,-.15],[r-.25,.179,-.21],[r+.17,.179,-.15]],.033);
+        // A cluster of hexagonal prisms grown on the terrace: a tall central
+        // column that climbs with the stair and two leaning companions.
+        const hh=.95+1.25*u;
+        at(gem(shelf,m[i%3],.2,hh,.2,6),r+.05,.1+hh/2,0);
+        const lean=at(gem(shelf,m[(i+1)%3],.13,hh*.62,.16,6),r-.14,.1+hh*.31,.2);
+        lean.rotation.x=-.34;lean.rotation.z=.12;
+        const lean2=at(gem(shelf,m[(i+2)%3],.11,hh*.5,.12,6),r+.22,.1+hh*.25,-.19);
+        lean2.rotation.x=.38;lean2.rotation.z=-.1;
         return {shelf,r,theta};
       });
       const splinters=series(6,(i,a)=>{
@@ -164,7 +189,7 @@ export const crystal=[
       steps.forEach(({shelf,r,theta},i)=>{
         const due=.10+i*.035,v=smooth(phase(t,due,due+.13)),drop=smooth(phase(t,.69+(12-i)*.014,.78+(12-i)*.014));
         shelf.visible=t>due&&drop<.999;
-        shelf.scale.set(Math.max(.01,v),Math.max(.01,1-drop*.86),Math.max(.01,v));
+        shelf.scale.set(Math.max(.01,v),Math.max(.01,v*(1-drop*.86)),Math.max(.01,v));
         shelf.position.y=(.17+i*.215)*v*(1-drop)+.07;
         shelf.rotation.y=-theta+drop*.63;shelf.position.x=-.35*drop*cos(theta);shelf.position.z=-.35*drop*sin(theta);
         if(t>due+.07&&t<due+.16)strike('terrace'+i,r*cos(theta),r*sin(theta),.89);

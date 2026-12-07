@@ -353,7 +353,8 @@ const GROUND_FRAGMENT = /* glsl */ `
       // Glacier: blue-white rime with thin crystalline fracture lines.
       vec2 cell = fracturedCell(w * vec2(1.45,2.1) + vec2(0.15*n,0.));
       float frac = 1.0 - smoothstep(0.016, 0.060, cell.x);
-      body = 0.40 + 0.55 * cell.y;
+      // Rime lifts the sheet to a milky blue-white; cracks keep the facets.
+      body = 0.62 + 0.38 * cell.y;
       glow = frac * 0.8 + step(0.985, hash13(floor(vec3(w * 14.0, floor(t * 3.0))))) * 1.5;
     } else if (k == 2) {
       // Stormground: an ionised lattice; cells strobe as charge hops across.

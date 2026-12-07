@@ -35,3 +35,9 @@ core #ffffff / #c9c4ff, tint #6a73b4, body #1d2145, deep #020208
 - Lightning only through the gaps: crevice = buried vertex × facing away (`aOcc` × (1−n·v)^1.5); dense faces take only `cloudFlashWash` (0.03) of a flash; a harder soft-clip. A bolt no longer washes the cloud lavender — the gaps and belly rim light, the lobes stay black against it.
 - Downdraft warp 0.18, strike warp kick 0.6, so the bolt stays a crisp line through the warp.
 - New keys: cloudZoneSpan, cloudShade, cloudSkyFill, cloudFlashWash (all sliders).
+
+## Storm identity pass
+
+The tether from cloud to host is now a forked bolt with strike flash.
+
+ForkBolts (packs/sandbox/src/abilities/storm-identity/ForkBolts.js) adds jagged, forked bolts re-seeded ~14 Hz, a white core inside a coloured sheath, and ionised blob flashes. Presentation only; hit timing, damage and targets are unchanged. After-sheet: handoff/element-identity/storm/matrix-expansion__thunderhead-parasite-after.jpg

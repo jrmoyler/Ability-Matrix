@@ -1,5 +1,6 @@
 import { buildCircuitBeat } from './WeaveFinalArt.js';
 import { buildNetworkSculpture, sculptMaterial } from './WeaveSculptures.js';
+import { buildHydrostaticFountain } from './HydrostaticFountain.js';
 import { WAVE_STYLE } from './weave-wave.js';
 import { Group, Mesh, Points } from 'three';
 import { carvedWeaveMesh, weaveMetalwork } from './WeaveMetalwork.js';
@@ -20,6 +21,8 @@ import {
 } from './WeaveHeroGeometry.js';
 import { attachWeaveFx } from './WeaveShaders.js';
 import { armWeaveExit } from './WeaveExit.js';
+import { buildWindAnchorAir } from './WeaveWindAir.js';
+import { buildStormAnchorBolts, buildStormLinkBolts } from './WeaveStormBolts.js';
 
 /**
  * WeavePresentation — how a Covenant Weave looks, from the moment an anchor
@@ -199,17 +202,13 @@ export function buildWeaveAnchor(v, g, data) {
       horn.rotation.y = angle;
       v.mesh('sphere', 'storm', g, 0.38 * Math.cos(angle), 2.11, -0.38 * Math.sin(angle), 0.095);
     }
+    buildStormAnchorBolts(g);
   } else if (form === 'water') {
-    // Water: a teardrop reservoir cradled by tilted bronze hoops.
-    v.mesh(pylon, color, g, 0, 0.05, 0, 1, 1, 1);
-    for (let i = 0; i < 3; i++) {
-      const angle = (i * TAU) / 3;
-      const spillway = carvedWeaveMesh(v, style, frame, g);
-      spillway.rotation.y = angle;
-      const droplet = v.mesh('sphere', 'water', g, .76 * Math.cos(angle), 1.42, -.76 * Math.sin(angle), .055, .11, .055);
-      droplet.userData.weaveSlide = { a: [droplet.position.x, 1.43, droplet.position.z],
-        b: [.62 * Math.cos(angle), .42, -.62 * Math.sin(angle)], phase: i / 3, speed: 1.4 };
-    }
+    // Water: a bronze cistern, a rippling surface and six arches thrown out of
+    // the spout (see HydrostaticFountain). It replaces the old teardrop egg in
+    // bronze fins, which read as a caged crystal rather than water.
+    buildHydrostaticFountain(v, g);
+    return true;
   } else if (form === 'stone') {
     // Two fault faces tilt away from the seam. Displaced bedding planes
     // expose their broken ends instead of wrapping the column in hoops.
@@ -232,9 +231,12 @@ export function buildWeaveAnchor(v, g, data) {
       arch.rotation.y = i * Math.PI / 3 + 0.25;
     }
   } else {
-    // Wind: a slender mast carrying a four-bladed rotor.
-    v.mesh(pylon, frame, g, 0, 0.05, 0, 1, 1, 1);
+    // Wind: a slim mast under a funnel of swept air that carries leaves and grit; the little
+    // vane at its head is only the weathercock, the air is the anchor.
+    v.mesh(pylon, frame, g, 0, 0.05, 0, 0.7, 1, 0.7);
+    buildWindAnchorAir(v, g);
     const rotor = new Group();
+    rotor.scale.setScalar(0.62);
     rotor.position.set(0, 1.63, 0.15);
     rotor.userData.weaveSpin = { axis: 'z', rate: 2.2, base: 0 };
     g.add(rotor);
@@ -323,6 +325,7 @@ export function buildWeaveLink(v, g, data) {
   hero.rotation.y = yaw;
   hero.name = `weave-link-hero:${mode}`;
   attachWeaveFx(asVfx(hero), v, { kind: 'ribbon', style: mode, link: data, root: g });
+  if (uid === 'mechanics/weave/neural-thunder-grid') buildStormLinkBolts(g, shape);
 
   // Ground trail: what the link does to the floor it crosses.
   const trailAsset = ensureWeaveTrail(v, mode);

@@ -114,7 +114,7 @@ export const WEAVE_LOOK = {
   holyA: '#fffff1', holyB: '#f9e0a5', holyC: '#af9168', holyD: '#585047',
   cosmicA: '#ffebfa', cosmicB: '#e5a4cc', cosmicC: '#915b9a', cosmicD: '#322b57',
   gravityA: '#e2e3ff', gravityB: '#9cacee', gravityC: '#565f99', gravityD: '#2e344d',
-  shadowA: '#e6d6ff', shadowB: '#bd8add', shadowC: '#705190', shadowD: '#29263d',
+  shadowA: '#a58aff', shadowB: '#6a3acc', shadowC: '#120a24', shadowD: '#2a1660',
   fireA: '#fff1c2', fireB: '#ffa13a', fireC: '#ff4a12', fireD: '#5a0f04',
   frostA: '#c5efff', frostB: '#65c5ed', frostC: '#237fb6', frostD: '#0c2f55',
   stormA: '#eee4ff', stormB: '#ae88ed', stormC: '#6546ae', stormD: '#241255',

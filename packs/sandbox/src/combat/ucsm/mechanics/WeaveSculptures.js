@@ -1,3 +1,4 @@
+import { inkMass } from './ElementIdentityParts.js';
 import { CIRCUIT_PROFILES, buildCircuitSculpture } from './WeaveFinalArt.js';
 import { buildWorldroot, carveEnamel } from './WeaveCarving.js';
 import { ExtrudeGeometry, Group, MeshStandardMaterial, Shape } from 'three';
@@ -307,6 +308,16 @@ export function buildNetworkSculpture(v, g, uid) {
     hoop(0.56, 1.28, 0.54, 'bronze').rotation.y = 0.6;
     gem(frame, 0, 1.3, 0, 0.12, 0.23);
     for (let i = 0; i < 3; i++) v.ring(g, i % 2 ? rail : 'bronze', 0.46 - 0.085 * i, 0.23 + 0.11 * i);
+  } else if (style === 'shadow') {
+    // A web of ink: a black mass hung between thorned posts, strands of darkness running to the floor.
+    plate(frame, -0.04, 0.12, 0, 1, 1.05, 1.36);
+    inkMass(v, frame, 0, 1.22, 0, 0.42, 7, 4);
+    for (let i = 0; i < 6; i++) {
+      const a = (i * TAU) / 6 + 0.3;
+      const strand = v.mesh('box', 'iron', frame, Math.sin(a) * 0.5, 0.75, Math.cos(a) * 0.5, 0.025, 1.05, 0.025);
+      strand.rotation.set(Math.cos(a) * 0.42, 0, -Math.sin(a) * 0.42);
+    }
+    hoop(0.62, 0.9, 0.05);
   } else {
     // Offset crescent blades carve a passage of negative space between the two gate posts.
     plate(frame, -0.04, 0.12, 0, 1, 1.05, 1.36);

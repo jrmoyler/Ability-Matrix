@@ -2,7 +2,7 @@ import { plate, lathe, wire, chased, clamp, tau } from './ChasedMetal.js';
 import { assembly } from './Sculpture.js';
 import { sinceImpact } from './Profiles.js';
 
-const [deep, body, trim, light] = ['#253444', '#406b7c', '#987dbb', '#b3e8dc'];
+const [deep, body, trim, light] = ['#241a63', '#5f84ff', '#c28cff', '#eaffff'];
 
 export function createSignature() {
   const auger = chased(
@@ -17,7 +17,7 @@ export function createSignature() {
             [0, 1.21]
           ],
           k === 1 ? trim : body,
-          4,
+          6,
           0.23 * Math.sin((tau * k) / 3),
           k * 0.08,
           0.23 * Math.cos((tau * k) / 3)
@@ -41,6 +41,7 @@ export function createSignature() {
       p.rotation.order = 'YXZ';
       p.rotation.set(0.88 + 0.36 * clamp(sinceImpact(cast) * 4), 0.64 + 0.17 * Math.sin(cast.age * 2), 0);
       p.rotateY(cast.age * 5.3);
+      p.scale.setScalar(1.3);
     }
   );
   const splinter = chased(
@@ -53,7 +54,7 @@ export function createSignature() {
           [0, 0.89]
         ],
         body,
-        4
+        6
       ),
       plate(
         [
@@ -75,7 +76,7 @@ export function createSignature() {
         t = sinceImpact(cast);
       p.position.set(lane * (0.32 + f * 0.98), 0.08, cast.u * cast.length * f);
       p.rotation.set(-0.48, lane * 0.44, lane * -0.4);
-      p.scale.set(0.52 + f * 0.29, (0.1 + f * 0.53) * (1 + 0.42 * clamp(t * 3)), 0.6 + f * 0.28);
+      p.scale.set((0.52 + f * 0.29) * 1.3, (0.1 + f * 0.53) * 1.35 * (1 + 0.42 * clamp(t * 3)), (0.6 + f * 0.28) * 1.3);
     }
   );
   return assembly(auger, splinter);

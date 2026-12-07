@@ -4,6 +4,8 @@ import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
 import { LineTrail } from './LineTrail.js';
+import { createArcaneSeal } from '../../assets/arcane/ArcaneSeal.js';
+import { sealPose } from '../../assets/arcane/wearSeal.js';
 import { createLeyWhipPieceGeometry, createLeyWhipHeroGeometry } from '../../assets/codex/LeyWhipGeometry.js';
 import { createLeyWhipCordGeometry, createLeyWhipSlabGeometry, WHIP_RINGS, WHIP_SIDES } from '../../assets/codex/LeyWhipSignatureGeometry.js';
 import {
@@ -157,6 +159,10 @@ export class LeyWhipAbility extends Ability {
     this.heroMaterial = createLeyWhipDetailMaterial(true);
     this.detail = new DetailLayer(createLeyWhipPieceGeometry(), this.detailMaterial);
     this.group.add(this.detail.mesh);
+    // Arcane identity: the whip lands on a ley circle, and bands of glyphs turn about its end.
+    this.arcaneSeal = createArcaneSeal({ rings: 2 });
+    this.group.add(this.arcaneSeal.group);
+    this._sealPose = {};
     this.rig = new RigHero(createLeyWhipHeroGeometry(), this.heroMaterial, ARCH, ZONE);
     this.group.add(this.rig.mesh);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
@@ -841,6 +847,16 @@ export class LeyWhipAbility extends Ability {
     this.ground.visible = c.groundOpacity > 0.01 && st.erode < 0.99 && (st.land > 0.001 || st.pre > 0.01);
     this.position.copy(_focus);
     this.position.y = c.height * 0.45;
+    this._wearSeal(st, g);
+  }
+
+  /** The ley circle opens under the point the whip is reaching, and holds at the target. */
+  _wearSeal(st, g) {
+    this.pointAt(1, _end);
+    const o = sealPose(this._sealPose, this, _end.x, _end.z, Math.max(2.4, st.radius * 2.2), st.fade, st.spin, g, 2);
+    o.ringRadius = 0.62;
+    o.ringLift = 1.0;
+    this.arcaneSeal.update(o);
   }
 
   _palette() {
@@ -1301,9 +1317,12 @@ export class LeyWhipAbility extends Ability {
     this.rig.hide();
     this.trail.hide();
     this._hideWhip();
+    this.arcaneSeal.hide();
   }
 
   dispose() {
+    this.arcaneSeal.group.removeFromParent();
+    this.arcaneSeal.dispose();
     this.cordGeometry.dispose();
     this.cordMaterial.dispose();
     this.haloMaterial.dispose();

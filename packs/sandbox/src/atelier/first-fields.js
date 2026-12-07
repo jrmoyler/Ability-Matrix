@@ -17,7 +17,7 @@ const profile={
   water:`float rings=pow(.5+.5*cos(length(p)*29.-clock*19.+fb(p*4.+seed)*2.),6.);
      col=mix(vec3(.025,.45,.6),vec3(.75,2.15,1.98),rings);alpha=edge*(.11+.64*rings);`,
   earth:`float crack=pow(max(0.,1.-abs(sin(atan(p.y,p.x)*4.+fb(p*4.+seed)*4.5))),6.);
-     float grit=fb(p*14.);col=mix(vec3(.19,.092,.048),vec3(1.95,.94,.24),crack*(.48+.52*grit));alpha=edge*(.22+.74*crack);`,
+     float grit=fb(p*14.);vec3 dust=vec3(.46,.40,.33)*(.65+.55*grit);col=mix(dust,vec3(.035,.03,.026),crack);alpha=edge*(.34+.5*crack)*(.7+.3*grit);`,
 };
 const flameBody=`
  float h=vUV.y;
@@ -61,8 +61,8 @@ const atmosphere={
     alpha=(sheet+.28*mist*(1.-smoothstep(0.,crest,y)))*(1.-smoothstep(.65,.98,abs(x)));
     col=mix(vec3(.07,.52,.71),vec3(.98,2.65,2.3),sheet);`,
   earth:`float y=vUV.y,x=(vUV.x-.5)*2.;float grit=fb(vec2(x*5.+seed,y*4.-clock*3.));
-    float roof=.25+.56*grit-.39*abs(x);alpha=.51*(1.-smoothstep(roof-.16,roof,y))*(1.-smoothstep(.65,.99,abs(x)));
-    col=mix(vec3(.29,.15,.072),vec3(.89,.59,.31),grit+y*.28);`,
+    float roof=.3+.62*grit-.34*abs(x);alpha=.62*(1.-smoothstep(roof-.2,roof,y))*(1.-smoothstep(.6,.99,abs(x)));
+    col=mix(vec3(.27,.23,.19),vec3(.62,.55,.45),grit+y*.3);`,
 };
 const vert=`
  varying vec2 vUV; varying float seed;

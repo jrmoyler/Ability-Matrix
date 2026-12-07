@@ -1,6 +1,6 @@
 {
   "format": "collective-ability-catalog@1",
-  "generated": "2026-12-03T21:26:32.482Z",
+  "generated": "2026-12-07T05:52:29.369Z",
   "elements": [
     {
       "id": "fire",
@@ -18,7 +18,7 @@
       "id": "storm",
       "label": "Lightning",
       "accent": "#8fb8ff",
-      "count": 11
+      "count": 9
     },
     {
       "id": "water",
@@ -30,13 +30,13 @@
       "id": "earth",
       "label": "Earth",
       "accent": "#d7a062",
-      "count": 11
+      "count": 10
     },
     {
       "id": "crystal",
       "label": "Crystal",
       "accent": "#e7d4ff",
-      "count": 10
+      "count": 13
     },
     {
       "id": "wind",
@@ -66,19 +66,19 @@
       "id": "light",
       "label": "Light",
       "accent": "#ffe39a",
-      "count": 11
+      "count": 14
     },
     {
       "id": "holy",
       "label": "Holy",
       "accent": "#fff6d0",
-      "count": 10
+      "count": 9
     },
     {
       "id": "cosmic",
       "label": "Cosmic",
       "accent": "#b48cff",
-      "count": 12
+      "count": 10
     },
     {
       "id": "gravity",
@@ -90,25 +90,25 @@
       "id": "shadow",
       "label": "Shadow",
       "accent": "#8a6cff",
-      "count": 11
+      "count": 9
     },
     {
       "id": "void",
       "label": "Void",
       "accent": "#6a5cff",
-      "count": 10
+      "count": 9
     },
     {
       "id": "blood",
       "label": "Blood",
       "accent": "#ff3a55",
-      "count": 11
+      "count": 10
     },
     {
       "id": "arcane",
       "label": "Arcane",
       "accent": "#7c8cff",
-      "count": 11
+      "count": 12
     },
     {
       "id": "illusion",
@@ -126,19 +126,19 @@
       "id": "motion",
       "label": "Motion",
       "accent": "#ffb088",
-      "count": 10
+      "count": 11
     },
     {
       "id": "tech",
       "label": "Tech",
       "accent": "#7ff0ff",
-      "count": 12
+      "count": 13
     },
     {
       "id": "force",
       "label": "Force",
       "accent": "#ffd1a3",
-      "count": 10
+      "count": 11
     }
   ],
   "packs": [
@@ -505,7 +505,7 @@
       "id": "electrical",
       "slot": 2,
       "kind": "ability",
-      "element": "storm",
+      "element": "tech",
       "label": "Electrical Sphere",
       "hint": "Electrical Sphere",
       "key": "R",
@@ -526,7 +526,7 @@
       "id": "earth",
       "slot": 3,
       "kind": "ability",
-      "element": "earth",
+      "element": "crystal",
       "label": "Earthen Spire",
       "hint": "Earthen Spire",
       "key": "F",
@@ -558,7 +558,7 @@
       "range": 17,
       "minRange": 3,
       "zoneRadius": null,
-      "controls": 77,
+      "controls": 80,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M8 92H92\"/>\n  <path d=\"M20 92V46C20 30 33 18 50 18C67 18 80 30 80 46V92\"/>\n  <path d=\"M32 92V47C32 37 40 29 50 29C60 29 68 37 68 47V92\"/>\n  <path d=\"M20 62H32M20 78H32M68 62H80M68 78H80\"/>\n  <path d=\"M27 33L36 40M50 18V29M73 33L64 40\"/>\n  <path d=\"M52 43C59 44 63 50 62 57C61 66 53 71 45 69C36 67 32 58 34 50\"\n        stroke-width=\"3.2\"/>\n</svg>"
     },
@@ -838,7 +838,7 @@
       "id": "cascade",
       "slot": 8,
       "kind": "ability",
-      "element": "arcane",
+      "element": "crystal",
       "label": "Baleful Cascade",
       "hint": "Baleful Cascade Mark",
       "key": "N",
@@ -859,7 +859,7 @@
       "id": "rend",
       "slot": 9,
       "kind": "ability",
-      "element": "holy",
+      "element": "light",
       "label": "Celestial Rend",
       "hint": "Judgment Cascade",
       "key": "K",
@@ -880,7 +880,7 @@
       "id": "flux",
       "slot": 0,
       "kind": "ability",
-      "element": "blood",
+      "element": "arcane",
       "label": "Shimmering Flux",
       "hint": "Shimmering Flux of Chaos",
       "key": "Q",
@@ -901,7 +901,7 @@
       "id": "voidslash",
       "slot": 1,
       "kind": "ability",
-      "element": "void",
+      "element": "arcane",
       "label": "Void Slash",
       "hint": "Linear Void Slash — an obsidian lance with a wake of shadow",
       "key": "E",
@@ -943,7 +943,7 @@
       "id": "shard",
       "slot": 3,
       "kind": "ability",
-      "element": "shadow",
+      "element": "crystal",
       "label": "Corrupted Shard",
       "hint": "Corrupted Shard Spawn — a light that fires back",
       "key": "X",
@@ -1090,7 +1090,7 @@
       "id": "chains",
       "slot": 1,
       "kind": "ability",
-      "element": "holy",
+      "element": "force",
       "label": "Chains of Penance",
       "hint": "Chains of Penance — chains from portals all round it tear the target apart",
       "key": "L",
@@ -1132,7 +1132,7 @@
       "id": "gyro",
       "slot": 3,
       "kind": "ability",
-      "element": "storm",
+      "element": "tech",
       "label": "Stormheart Gyroscope",
       "hint": "Stormheart Gyroscope — a gyroscope condenses over the circle and strikes everyone in it with lightning",
       "key": "O",
@@ -1216,7 +1216,7 @@
       "id": "lance",
       "slot": 7,
       "kind": "ability",
-      "element": "light",
+      "element": "arcane",
       "label": "Starbreaker Lance",
       "hint": "Starbreaker Lance — a beam from your hands into one target, blasting it away and burning it to light",
       "key": "Y",
@@ -1300,7 +1300,7 @@
       "id": "solar",
       "slot": 2,
       "kind": "ability",
-      "element": "fire",
+      "element": "light",
       "label": "Solar Lotus",
       "hint": "Solar Lotus",
       "key": "3",
@@ -1342,7 +1342,7 @@
       "id": "aurora",
       "slot": 4,
       "kind": "ability",
-      "element": "cosmic",
+      "element": "light",
       "label": "Aurora Leviathan",
       "hint": "Aurora Leviathan",
       "key": "5",
@@ -1409,7 +1409,7 @@
       "label": "Abyssal Spore Bloom",
       "hint": "Abyssal Spore Bloom",
       "key": "8",
-      "accent": "#df4fff",
+      "accent": "#c8d83a",
       "cast": "zone",
       "castAnim": "cast2",
       "cooldown": 0.5,
@@ -1447,7 +1447,7 @@
       "id": "banshee",
       "slot": 9,
       "kind": "ability",
-      "element": "shadow",
+      "element": "holy",
       "label": "Banshee Requiem",
       "hint": "Banshee Requiem",
       "key": "0",
@@ -1552,7 +1552,7 @@
       "id": "blades",
       "slot": 4,
       "kind": "ability",
-      "element": "arcane",
+      "element": "force",
       "label": "Thousand Blades",
       "hint": "Thousand Blades",
       "key": "5",
@@ -1636,7 +1636,7 @@
       "id": "starfall",
       "slot": 8,
       "kind": "ability",
-      "element": "cosmic",
+      "element": "fire",
       "label": "Starfall Barrage",
       "hint": "Starfall Barrage",
       "key": "9",
@@ -1934,7 +1934,7 @@
       "label": "Gale Sever",
       "hint": "Wind — a crescent of compressed air that slices what it crosses and scars the floor",
       "key": "Q",
-      "accent": "#c8e6ff",
+      "accent": "#bff5e6",
       "cast": "line",
       "castAnim": "cast1",
       "cooldown": 0.4,
@@ -2102,7 +2102,7 @@
       "label": "Obsidian Wall",
       "hint": "Earth — a black-glass wall erupts down the line, stands, then fans out as spinning shards",
       "key": "N",
-      "accent": "#9a8cff",
+      "accent": "#8a8f9c",
       "cast": "line",
       "castAnim": "cast1",
       "cooldown": 0.5,
@@ -2247,9 +2247,9 @@
       "kind": "ability",
       "element": "holy",
       "label": "Dawn Sanctuary",
-      "hint": "Support — a brass lotus blooms at the circle and pulses green-gold healing waves through a living floor; fallen bodies rise",
+      "hint": "Support — a brass lotus blooms at the circle and pulses gold dawn-light healing waves through a consecrated floor under a halo and pillars of light; fallen bodies rise",
       "key": "",
-      "accent": "#85ffc3",
+      "accent": "#ffd877",
       "cast": "zone",
       "castAnim": "cast3",
       "cooldown": 0.6,
@@ -2308,7 +2308,7 @@
       "id": "chakram",
       "slot": 6,
       "kind": "ability",
-      "element": "force",
+      "element": "motion",
       "label": "Vector Chakram",
       "hint": "Projectile — a toothed disc ricochets through three banks, cutting what it hits, then curves home to the hand",
       "key": "",
@@ -2371,7 +2371,7 @@
       "id": "refractor",
       "slot": 9,
       "kind": "ability",
-      "element": "tech",
+      "element": "light",
       "label": "Prism Refractor",
       "hint": "Projectile — a charged lance strikes a prism at the end of the line, which refracts it into three timed beams that seek the nearest bodies",
       "key": "",
@@ -3096,7 +3096,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": null,
-      "controls": 118,
+      "controls": 119,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 50C22 34 34 66 46 50C58 34 70 66 82 50\"/><path d=\"M10 38H34M10 62H34\"/><path d=\"M86 30C94 42 94 58 86 70\"/><path d=\"M78 36C84 44 84 56 78 64\"/></svg>"
     },
@@ -3768,7 +3768,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": null,
-      "controls": 143,
+      "controls": 147,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 10L60 26V74L50 90L40 74V26Z\"/><path d=\"M24 30L30 40V66L24 76L18 66V40Z\"/><path d=\"M76 30L82 40V66L76 76L70 66V40Z\"/></svg>"
     },
@@ -3810,7 +3810,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.5,
-      "controls": 98,
+      "controls": 102,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 30H64V68H26Z\"/><path d=\"M38 20H76V58H38Z\"/><path d=\"M26 30L38 20M64 30L76 20M64 68L76 58M26 68L38 58\"/></svg>"
     },
@@ -4335,7 +4335,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 163,
+      "controls": 164,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 50H70\"/><path d=\"M62 38L86 50L62 62\"/><path d=\"M22 40V60\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4356,7 +4356,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 197,
+      "controls": 198,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"28\"/><circle cx=\"50\" cy=\"50\" r=\"10\"/><path d=\"M50 8V18M50 82V92M8 50H18M82 50H92\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4377,7 +4377,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.7,
-      "controls": 149,
+      "controls": 150,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"54\" r=\"22\"/><path d=\"M50 54V18\"/><path d=\"M40 28L50 16L60 28\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4398,7 +4398,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 209,
+      "controls": 210,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 70Q34 30 50 70\"/><path d=\"M34 70Q50 24 66 70\"/><path d=\"M50 70Q66 30 82 70\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4419,7 +4419,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 163,
+      "controls": 164,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16V28\"/><path d=\"M18 78L50 28L82 70\"/><circle cx=\"50\" cy=\"18\" r=\"5\"/><path d=\"M36 36L64 64M64 36L36 64\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4440,7 +4440,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 198,
+      "controls": 199,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 86V40L40 28V86\"/><path d=\"M46 86V22L54 12L62 22V86\"/><path d=\"M68 86V40L76 30V86\"/><path d=\"M18 86H82\"/><path d=\"M78 62V74M72 68H84M73 63L83 73M83 63L73 73\"/></svg>"
     },
@@ -4545,7 +4545,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 210,
+      "controls": 232,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 50H70\"/><path d=\"M62 38L86 50L62 62\"/><path d=\"M22 40V60\"/><circle cx=\"78\" cy=\"72\" r=\"5\"/><path d=\"M68 72H88\"/></svg>"
     },
@@ -4608,7 +4608,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.7,
-      "controls": 149,
+      "controls": 165,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 86V40L40 28V86\"/><path d=\"M46 86V22L54 12L62 22V86\"/><path d=\"M68 86V40L76 30V86\"/><path d=\"M18 86H82\"/><path d=\"M36 36L64 64M64 36L36 64\"/><circle cx=\"78\" cy=\"72\" r=\"5\"/><path d=\"M68 72H88\"/></svg>"
     },
@@ -4629,7 +4629,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.7,
-      "controls": 155,
+      "controls": 182,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"54\" r=\"22\"/><path d=\"M50 54V18\"/><path d=\"M40 28L50 16L60 28\"/><path d=\"M36 36L64 64M64 36L36 64\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/><path d=\"M78 60V66M78 78V84M66 72H72M84 72H90\"/></svg>"
     },
@@ -4650,7 +4650,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 155,
+      "controls": 182,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 22V78M40 16V84M50 12V88M60 16V84M72 22V78\"/><path d=\"M22 28H78M22 72H78\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/><path d=\"M78 60V66M78 78V84M66 72H72M84 72H90\"/></svg>"
     },
@@ -4671,7 +4671,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 201,
+      "controls": 228,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"28\"/><circle cx=\"50\" cy=\"50\" r=\"10\"/><path d=\"M50 8V18M50 82V92M8 50H18M82 50H92\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/><path d=\"M78 60V66M78 78V84M66 72H72M84 72H90\"/></svg>"
     },
@@ -4692,7 +4692,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 215,
+      "controls": 242,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 50H70\"/><path d=\"M62 38L86 50L62 62\"/><path d=\"M22 40V60\"/><path d=\"M30 50H70\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/><path d=\"M78 60V66M78 78V84M66 72H72M84 72H90\"/></svg>"
     },
@@ -4713,7 +4713,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 169,
+      "controls": 196,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 70Q34 30 50 70\"/><path d=\"M34 70Q50 24 66 70\"/><path d=\"M50 70Q66 30 82 70\"/><path d=\"M30 50H70\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/><path d=\"M78 60V66M78 78V84M66 72H72M84 72H90\"/></svg>"
     },
@@ -4734,7 +4734,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 169,
+      "controls": 196,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16V28\"/><path d=\"M18 78L50 28L82 70\"/><circle cx=\"50\" cy=\"18\" r=\"5\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/><path d=\"M78 60V66M78 78V84M66 72H72M84 72H90\"/></svg>"
     },
@@ -5049,7 +5049,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 209,
+      "controls": 213,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 50H70\"/><path d=\"M62 38L86 50L62 62\"/><path d=\"M22 40V60\"/><path d=\"M30 50H70\"/><path d=\"M66 72Q78 60 90 72Q78 84 66 72Z\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/></svg>"
     },
@@ -5070,7 +5070,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 4.2,
-      "controls": 188,
+      "controls": 192,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"54\" r=\"22\"/><path d=\"M50 54V18\"/><path d=\"M40 28L50 16L60 28\"/><path d=\"M66 72Q78 60 90 72Q78 84 66 72Z\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/></svg>"
     },
@@ -5133,7 +5133,7 @@
       "range": 18,
       "minRange": 2,
       "zoneRadius": 0,
-      "controls": 212,
+      "controls": 216,
       "status": "live",
       "glyph": "<svg class=\"glyph-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" fill=\"none\"\n     stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 62C30 28 48 78 64 36C74 18 80 48 88 30\"/><path d=\"M30 50H70\"/><path d=\"M66 72Q78 60 90 72Q78 84 66 72Z\"/><circle cx=\"78\" cy=\"72\" r=\"3\"/></svg>"
     },

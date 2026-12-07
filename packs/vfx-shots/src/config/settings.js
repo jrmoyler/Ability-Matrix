@@ -406,16 +406,16 @@ export const settings = {
     wispScale: 1.0,
     wispIntensity: 0.94,
     lightIntensity: 0.88,
-    colorCyan: '#2ae8ff',
-    colorTeal: '#072e48',
-    colorMagenta: '#ff42ca',
-    colorViolet: '#9238ff',
-    colorPinkCloud: '#ea72ff',
-    colorCyanCloud: '#48eeff',
-    colorLimeCloud: '#9ef298',
-    colorWispCore: '#dcffc8',
-    colorWispLime: '#56f57c',
-    colorHusk: '#190d2e'
+    colorCyan: '#e0a030',      // the glow of the gills and roots: amber, not deep-sea cyan
+    colorTeal: '#2b1c0c',      // loam
+    colorMagenta: '#c63a22',   // fly-agaric red of the cap
+    colorViolet: '#6f8f22',    // moss
+    colorPinkCloud: '#f0e2b0', // pale spore cloud
+    colorCyanCloud: '#d6c35a', // ochre spore cloud
+    colorLimeCloud: '#8fce5a',
+    colorWispCore: '#f4ffd0',
+    colorWispLime: '#79c93c',
+    colorHusk: '#1f1409'
   },
   orbital: {
     cooldown: 0.5,
@@ -652,7 +652,7 @@ export const ELEMENT_META = {
   },
   spore: {
     label: 'Abyssal Spore Bloom',
-    accent: '#df4fff',
+    accent: '#c8d83a',
     key: '8',
     hint: 'Abyssal Spore Bloom',
     cast: CastShape.ZONE

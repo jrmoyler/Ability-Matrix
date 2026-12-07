@@ -30,3 +30,21 @@ core #fff6fb, tint #ffd6ef, body #f25fc6 (seams only), deep #5c0a43 / slate #2b3
 
 ## Gameplay
 Unchanged: `handlesOwnHits`, commit hit on the beat, blow `down`, carry `up`, glamour mark.
+
+## Illusion element pass (identity review)
+
+An illusion is a thing seen twice, wrongly. False Floor now carries the Illusion
+signature (`abilities/illusion/IllusionEcho.js`): the flagstone floor, the hero rig, the pit is drawn three times
+in one frame.
+
+- **Hero** — the original lit geometry, unchanged.
+- **Cyan lead image** — the same shader and uniforms, re-graded toward cyan, pushed one way along the cast's lateral axis.
+- **Magenta afterimage** — the same again, pushed the other way and (for plain meshes) trailing the hero by six frames.
+- **Misregistration, not glow** — the ghosts are desaturated, crossed by a rolling scanline, flicker on a hashed clock and are *torn*: bands of the picture slide sideways a few centimetres, like a bad signal.
+- **Breathing split** — the split opens and closes (`echoSplit`) and spikes in short glitch bursts (`echoGlitch`), so reality visibly slips and re-registers.
+
+Beats are untouched: anticipation, travel, impact, linger and exit, hit timing,
+damage and targets are exactly as before. Settings added (all live sliders in
+the cast's editor, "Illusion echo" folder): `echoSplit` (m), `echoAlpha`,
+`echoTear`, `echoGlitch`. Ghosts are built once, hidden with the hero, freed on
+dispose.

@@ -7,7 +7,7 @@
   "element": "light",
   "label": "Daybreak Exposure",
   "hint": "A solar aperture resolves on the nearest enemy. A precisely centred exposure deals more damage.",
-  "accent": "#f3a73d",
+  "accent": "#ffe9a8",
   "key": "",
   "cast": "zone",
   "castAnim": "cast1",
@@ -25,7 +25,7 @@
     "castAnim": "cast1",
     "lifetime": 2.1,
     "zoneRadius": 3.4,
-    "lightColor": "#f3a73d",
+    "lightColor": "#ffe9a8",
     "lightIntensity": 3.2,
     "lightRadius": 8.5,
     "hitImpulse": 6.4,
@@ -36,6 +36,6 @@
     "floorStrength": 1,
     "focusPhase": 0.28,
     "precisionBonus": 0.82,
-    "accent": "#f3a73d"
+    "accent": "#ffe9a8"
   }
 }

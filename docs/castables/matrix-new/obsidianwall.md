@@ -30,3 +30,6 @@ core #ffffff / #d8dcff (sheen), tint #c8a8ff, body #9a6bff / #5a2fd0, deep #0706
 
 ## Gameplay
 `handlesOwnHits`: slabs erupting under a body throw it (`eruptKnock`); flying/skidding shards kill bodies within `shardHitRadius`, thrown along the shard's flight (`shardImpulse/KillLift/KillSpin`). Bounded: each body once; deterministic timing from settings.
+
+## Element-identity pass (earth)
+Violet reflections, violet cracks and a violet rift read as amethyst crystal, not earth. Now: slabs are fatter (0.95 m), blunter (taper 0.18) and more ragged; the glass shader grows a **tuff rind** — rough, grainy, sun-lit brown-grey rock — over the lower half of every slab, grading up into the black mirror glass; sheen is neutral grey; cracks, inner glow, embers, rift and the landing light are molten orange-red; dust, rings and burst are warm basalt grey. Shards keep the pure glass look (no rind).

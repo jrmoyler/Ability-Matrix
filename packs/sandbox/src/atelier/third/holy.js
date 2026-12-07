@@ -1,7 +1,52 @@
 import { holySurface } from '../surfaces/holy.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
-const pearl=['#ffe9a0','#fffbf0','#ffae68','#89cbd2'];
+const pearl=['#ffe9a0','#fffbf0','#ffae68','#ffd9a0'];
+
+// HOLY reads as radiance and reverence before it reads as an object: a nimbus
+// of two wheeling rings with a four-point star, and a pillar of light (two
+// nested additive columns) standing from the floor. Every holy Atelier cast
+// crowns its working with these so it cannot be mistaken for a scroll, a
+// staircase or a pair of scales on their own.
+const crown=(b,t,x,y,z,r,k=1)=>{
+  if(k<=.01)return;
+  const bob=.05*sin(t*5+x);
+  b.ring(x,y+bob,z,r*k,1);
+  b.ring(x,y+bob,z,r*k*.93,0);
+  b.ring(x,y+bob+r*.12,z,r*k*.7,0,Math.PI/2+.34*sin(t*2.6+z),t*1.7);
+  b.star(x,y+bob+r*.2,z,r*.5*k,1);
+};
+const pillar=(b,x,z,h,w,k,y0=0)=>{
+  if(k<=.01)return;
+  b.put('veil',x,y0+h/2*k,z,w*k,h/2*k,w*k,0);
+  b.put('veil',x,y0+h/2*k,z,w*.42*k,h/2*k,w*.42*k,1);
+};
+const motes=(b,t,x,z,r,h,n,k=1)=>{
+  if(k<=.01)return;
+  for(let j=0;j<n;j++){
+    const a=j*2.399+t*.35,rise=(j*.173+t*.31)%1;
+    b.star(x+r*Math.sin(a)*(.35+.65*((j*.37)%1)),.12+rise*h,z+r*Math.cos(a)*(.35+.65*((j*.37)%1)),.07*k*(1-rise*.6),j%3?0:1);
+  }
+};
+// Hero silhouette for the Living Rubric: a tall winged halo standing at the
+// head of the scroll with a fan of feathers and flanking pillars of light.
+const wingedHalo=(b,t,z,k)=>{
+  if(k<=.01)return;
+  const y=3.1*k+.6,beat=.04*sin(t*6);
+  b.ring(0,y,z,2.15*k,1,0);b.ring(0,y,z,2.0*k,0,0);b.ring(0,y,z,1.5*k,2,0,t*.8);
+  b.star(0,y,z,1.0*k,1);
+  for(const s of [-1,1])for(let j=0;j<5;j++){
+    const a=.18+j*.28+beat,len=(3.5-j*.28)*k;
+    const x0=s*.55,y0=y-.55-j*.02;
+    b.stick(x0,y0,z,x0+s*len*cos(a*.8),y0+len*sin(a)*.9-.3*j*k,z,.2-.018*j,j%2?0:1);
+    b.stick(x0,y0+.04,z,x0+s*len*.92*cos(a*.8),y0+.04+len*.92*sin(a)*.9-.3*j*k,z,.07,1);
+  }
+  for(const s of [-1,1]){
+    pillar(b,s*2.2,z,7.5,.5,k*.85);pillar(b,s*3.6,z,5.5,.38,k*.7);
+  }
+  pillar(b,0,z,9.5,1.1,k*.7);
+  b.put('veil',0,y,z,1.9*k,1.9*k,.18,0);
+};
 function holy(id,label,hint,cast,range,radius,duration,paint) {
   return spell({id,label,hint,element:'holy',contactScale:.61,cast,range,radius,duration},pearl,paint);
 }
@@ -34,6 +79,10 @@ export const holies=[
         b.put('veil',x,y+.63,z,.13,.23,.13,2);
         b.put('gem',x,y+.61+.035*sin(t*13+i),z,.065,.13,.065,2);
       }
+      const lit=show*(.45+.55*lift);
+      pillar(b,0,z,2.5+i*.25,.42,lit,y);
+      crown(b,t,0,y+2.05+.12*i,z,.5+.07*i,lit);
+      motes(b,t+i,0,z,.9,2.1,5,lit);
       const beat=pulse(t,k,k+.23);
       if(beat>0){
         b.put('prism',0,y+.25,z,.14,.24,.60,2,-.35);
@@ -80,6 +129,11 @@ export const holies=[
       }
     }
     b.ring(0,.04,0,1+1.65*phase(t,.59,.79),0);
+    // Light pours through the opened leaves; a nimbus and star crown the arch.
+    pillar(b,0,.35,h*1.4,.95,open*.9+.1*phase(t,0,.2));
+    pillar(b,0,-.2,h*1.9,1.3,.55*open);
+    crown(b,t,0,h+1.45,0,1.05,phase(t,.08,.3)*(1-.5*phase(t,.8,.95)));
+    motes(b,t,0,0,1.9,h+.8,10,open+.25*phase(t,.5,.8));
     const ray=pulse(t,.58,.83);
     b.put('pinholeprint',0,.066,.35,1.52*open,1,1.42*open,3);
     b.put('veil',0,h*.43,0,.27*open+.03,h*.39,.27,0);
@@ -101,6 +155,7 @@ export const holies=[
     b.put('bar',0,.22,.15,.22,3.05,.22,2,0,0,Math.PI/2);
     b.put('bar',0,.29,len,.24,3.15,.24,2,0,0,Math.PI/2);
     for(const side of [-1,1])b.stick(side*1.18,.15,0,side*1.18,.15,len,.035,2);
+    wingedHalo(b,t,len,phase(t,.22,.5)*(1-.4*phase(t,.88,.98)));
     for(let i=0;i<4;i++){
       const z=d*(i+1)/4-.5;if(z>len)continue;
       const k=.24+i*.13,glow=pulse(t,k,k+.29),h=.17+glow*1.45;
@@ -117,6 +172,10 @@ export const holies=[
       }
       b.put('veil',0,h+.16,z,.72*glow,1.0*glow,.44*glow,0);
       b.star(0,h+.28,z,glow*.56);
+      pillar(b,0,z,3.6,.72,.42+.58*glow);
+      crown(b,t,0,h+1.55,z,1.05,.45+.55*glow);
+      b.ring(0,.2,z,1.55*(.5+.5*glow),1);b.ring(0,.21,z,1.42*(.5+.5*glow),0);
+      motes(b,t+i,0,z,.95,2.4,4,.3+.7*glow);
       if(t>k+.035&&t<k+.2)hit(i,0,z,1.75);
     }
   }),
@@ -124,6 +183,9 @@ export const holies=[
     const swing=.49*pulse(t,.17,.51)-.58*pulse(t,.48,.85);
     b.stick(0,.08,0,0,3.58,0,.102,0);b.star(0,3.84,0,.49,1);
     b.ring(0,.06,0,.69,0);
+    pillar(b,0,0,3.4,.55,phase(t,0,.14));
+    crown(b,t,0,4.55,0,.9,phase(t,.04,.22));
+    motes(b,t,0,0,.8,3.6,6,phase(t,0,.2));
     for(const s of [-1,1]){
       const x=s*2*cos(swing),y=3.26+s*2*sin(swing);
       b.stick(0,3.26,0,x,y,0,.088,0);
@@ -138,6 +200,7 @@ export const holies=[
       b.put('chalice',x,y-1.82,0,.82,.35,.82,0);
       b.ring(x,y-1.63,0,.8,2);
       b.put('veil',x,y-1.42,0,.47,.17,.47,0);
+      crown(b,t,x,y-.55,0,.72,phase(t,s<0?.1:.43,s<0?.3:.62)*(1-phase(t,.85,.97)));
       b.put('rim',x,y-.14,0,.16,.21,.16,2,0);
       b.put('bronze',0,3.26,0,.43,.47,.39,0,0,0,swing);
       if((s<0&&t>.28&&t<.43)||(s>0&&t>.59&&t<.76)){
@@ -149,6 +212,9 @@ export const holies=[
     b.put('orb',0,.18,0,.81,.19,.81,0);b.put('bar',0,.65,0,.14,.96,.14,0);
     b.put('chalice',0,1.10,0,1.06,1.02,1.06,0);
     b.ring(0,2.10,0,1.04,2);
+    pillar(b,0,0,4.6,.8,phase(t,.04,.3),1.1);
+    crown(b,t,0,3.35,0,1.12,phase(t,.06,.34)*(1-.6*phase(t,.88,.98)));
+    motes(b,t,0,0,1.2,3.4,8,phase(t,.06,.4));
     for(const side of [-1,1]){
       b.put('rim',side*.91,1.68,0,.31,.39,.31,2,0,0,side*.22);
     }

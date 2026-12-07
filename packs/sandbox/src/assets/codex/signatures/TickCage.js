@@ -15,7 +15,7 @@ export function createSignature() {
     0.16
   );
   const teeth = sculpture(
-    [surface(tooth, '#7e6c50'), surface(new BoxGeometry(0.32, 0.085, 0.24), '#d0b47f', 0, 0.86)],
+    [surface(tooth, '#d9b468'), surface(new BoxGeometry(0.32, 0.085, 0.24), '#fff0cc', 0, 0.86)],
     12,
     (p, i, n, cast, s, c) => {
       const time = sinceImpact(cast);
@@ -40,7 +40,7 @@ export function createSignature() {
           ],
           0.07
         ),
-        '#d4a56a'
+        '#ffe2a0'
       )
     ],
     2,
