@@ -16,7 +16,7 @@
   "range": 18,
   "minRange": 2,
   "zoneRadius": 4.7,
-  "controls": 149,
+  "controls": 165,
   "status": "live",
   "settings": {
     "range": 18,
@@ -167,6 +167,22 @@
     "markRimGlow": 2.08,
     "colorMarkEdge": "#d4c6ff",
     "markEdgeGlow": 3.38,
-    "markEdgeWidth": 0.05
+    "markEdgeWidth": 0.05,
+    "cosmicStars": 560,
+    "cosmicSize": 0.12,
+    "cosmicSpread": 1,
+    "cosmicSpin": 0.6,
+    "cosmicBright": 1,
+    "cosmicDust": 0.7,
+    "cosmicShift": 0,
+    "cosmicColorHot": "#fffaf0",
+    "cosmicColorTint": "#ffe6a8",
+    "cosmicColorBody": "#a58bff",
+    "cosmicColorDeep": "#1b0f55",
+    "cosmicColorShift": "#ff5a3c",
+    "cosmicTilt": 0.35,
+    "cosmicLift": 0.12,
+    "cosmicStarRadius": 0.42,
+    "cosmicStarGlow": 1
   }
 }

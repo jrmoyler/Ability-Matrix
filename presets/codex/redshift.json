@@ -16,7 +16,7 @@
   "range": 18,
   "minRange": 2,
   "zoneRadius": 0,
-  "controls": 210,
+  "controls": 232,
   "status": "live",
   "settings": {
     "range": 18,
@@ -228,6 +228,28 @@
     "plungeSparks": 70,
     "plungeChips": 26,
     "plungeDust": 18,
-    "plungeCrack": 1.6
+    "plungeCrack": 1.6,
+    "dopplerOpacity": 1,
+    "dopplerRadius": 0.95,
+    "dopplerFlare": 1.7,
+    "dopplerCrests": 11,
+    "dopplerSpeed": 2.2,
+    "dopplerColorHot": "#ffffff",
+    "dopplerColorBlue": "#9fd0ff",
+    "dopplerColorBody": "#b04dff",
+    "dopplerColorRed": "#ff3b24",
+    "dopplerColorDeep": "#3a0510",
+    "cosmicStars": 420,
+    "cosmicSize": 0.12,
+    "cosmicSpread": 1,
+    "cosmicSpin": 0.6,
+    "cosmicBright": 1,
+    "cosmicDust": 0.7,
+    "cosmicShift": 0,
+    "cosmicColorHot": "#fffaf0",
+    "cosmicColorTint": "#cdd8ff",
+    "cosmicColorBody": "#9a74ff",
+    "cosmicColorDeep": "#1a1250",
+    "cosmicColorShift": "#ff4a2c"
   }
 }
