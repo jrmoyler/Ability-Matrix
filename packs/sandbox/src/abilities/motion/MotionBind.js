@@ -49,7 +49,7 @@ export function driveCodex(cast, rig, spec, committed, fadeT, c, g, o) {
   const live = cast.isActive;
   const after = committed ? fadeT : 0;
   const tail = after < 1 ? 1 : sat(1 - (after - 1));
-  const radius = Math.max(0.5, c.zoneRadius ?? 0) * (o.fit ?? 1);
+  const radius = Math.max(0.5, o.radius ?? c.zoneRadius ?? 0) * (o.fit ?? 1);
   const sk = spec.streak;
   sk.len = o.len;
   sk.spread = o.spread;

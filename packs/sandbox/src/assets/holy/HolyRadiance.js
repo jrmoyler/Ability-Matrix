@@ -154,6 +154,7 @@ function moteGeometry(count) {
  * @param {number} [options.haloSize=0.5]  halo radius, × radius.
  * @param {number} [options.height=0.95]   pillar height, × radius (min 2.6 m).
  * @param {number} [options.glyph=1]       floor seal strength (0 hides it).
+ * @param {boolean} [options.halos=true]   false when the cast already carries its own halo.
  * @param {number} [options.strength=1]    overall multiplier.
  * @param {(cast, st) => number} [options.envelope]  override the 0..1 strength.
  */
@@ -167,6 +168,7 @@ export function createHolyRadiance(options = {}) {
     haloSize = 0.5,
     height = 0.95,
     glyph = 1,
+    halos = true,
     strength = 1,
     envelope = null,
     palette = HOLY_RAMP
@@ -390,12 +392,12 @@ export function createHolyRadiance(options = {}) {
       // halos
       const hy = Math.max(2.3, R * haloHeight) * (0.82 + 0.18 * landed) + 0.06 * Math.sin(t * 1.6);
       const hr = Math.max(0.7, R * haloSize);
-      haloFlat.visible = true;
+      haloFlat.visible = halos;
       haloFlat.position.set(0, hy, z);
       haloFlat.rotation.set(-Math.PI / 2, 0, t * 0.4);
       haloFlat.scale.setScalar(hr);
       haloFlat.material.uniforms.uAmt.value = amt * smooth(0.0, 0.6, landed + gather);
-      haloTilt.visible = true;
+      haloTilt.visible = halos;
       haloTilt.position.set(0, hy + 0.35 * hr, z);
       haloTilt.rotation.set(-Math.PI / 2 + 0.42 * Math.sin(t * 0.9), 0.5 * Math.cos(t * 0.7), t * -0.55);
       haloTilt.scale.setScalar(hr * 0.62);

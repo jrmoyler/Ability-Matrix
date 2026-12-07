@@ -80,7 +80,6 @@ const _dir = new Vector3();
 const _emit = {};
 const TAU = Math.PI * 2;
 
-const v = (c, k) => c[k] ?? GRAVITY_SIGNATURE_DEFAULTS[k];
 
 export class GravitySignature {
   /**
@@ -94,6 +93,8 @@ export class GravitySignature {
     this.group = group;
     this.id = id;
     this.follow = opts.follow ?? 'zone';
+    this.defaults = { ...GRAVITY_SIGNATURE_DEFAULTS, ...(opts.defaults ?? {}) };
+    this.cfg = null;
     this.wellGeometry = createWellGeometry(64, 128);
     this.quad = createQuadGeometry();
     this.floorQuad = createQuadGeometry();
@@ -105,9 +106,11 @@ export class GravitySignature {
     this.lens = this._mesh(this.quad, this.lensMaterial, LAYER.VFX, 15);
     this.warp = this._mesh(this.quad, this.warpMaterial, LAYER.DISTORTION, 0);
     this.floorWarp = this._mesh(this.floorQuad, this.floorWarpMaterial, LAYER.DISTORTION, 0);
-    const p = ctx.particles;
-    this.pull = p.get('gsig.pull', { capacity: 1600, shape: ParticleShape.STREAK, additive: true, stretch: true, softFade: 0.2 });
-    this.debris = p.get('gsig.debris', { capacity: 500, shape: ParticleShape.CHIP, additive: false, lit: true, softFade: 0.15 });
+    // A host with no particle engine (the Atelier's spec-built casts) gets the
+    // sheet, lens and warp only.
+    const p = ctx?.particles;
+    this.pull = p ? p.get('gsig.pull', { capacity: 1600, shape: ParticleShape.STREAK, additive: true, stretch: true, softFade: 0.2 }) : null;
+    this.debris = p ? p.get('gsig.debris', { capacity: 500, shape: ParticleShape.CHIP, additive: false, lit: true, softFade: 0.15 }) : null;
     this.pullEmitter = new RateEmitter();
     this.debrisEmitter = new RateEmitter();
     this.seed = 0;
@@ -116,6 +119,11 @@ export class GravitySignature {
     this.spin = 0;
     this.focus = new Vector3();
     this.radius = 3;
+  }
+
+  /** A setting of the host, or the signature's default for it. */
+  v(key) {
+    return this.cfg?.[key] ?? this.defaults[key];
   }
 
   _mesh(geometry, material, layer, order) {
@@ -148,17 +156,14 @@ export class GravitySignature {
   /** Drive from the host's phase machine. Call after the host's own hook. */
   tick(cast, dt, t) {
     const c = settings[this.id];
-    if (!c) return;
-    const g = settings.global;
-    const zone = c.zoneRadius > 0.05 && this.follow === 'zone';
-    const R = (zone ? c.zoneRadius * v(c, 'gsReach') : v(c, 'gsRadius')) * 1;
+    this.cfg = c ?? null;
+    const zone = !!c && c.zoneRadius > 0.05 && this.follow === 'zone';
+    const R = zone ? c.zoneRadius * this.v('gsReach') : this.v('gsRadius');
 
     // Where: a zone is on the circle; a line rides its front until the end.
     if (zone || cast.phase !== AbilityPhase.TRAVEL) cast.pointAt(1, _focus);
     else _focus.copy(cast.position);
     _focus.y = 0;
-    this.focus.copy(_focus);
-    this.radius = R;
 
     // When: telegraph while travelling, sag on the beat, linger, relax.
     let reveal;
@@ -172,9 +177,8 @@ export class GravitySignature {
       open = zone ? 0.18 * u : 0.7;
       infall = zone ? u * u : 0.6;
     } else if (t < 1) {
-      const k = saturate(t / 0.32);
       reveal = 1;
-      open = Easing.outCubic(k);
+      open = Easing.outCubic(saturate(t / 0.32));
       beat = Math.exp(-t * 3.2);
       infall = 1;
     } else {
@@ -182,42 +186,77 @@ export class GravitySignature {
       reveal = 1;
       open = 1 - Easing.inOutCubic(saturate(f * 1.1));
       fade = 1 - Easing.inQuad(f);
-      beat = 0;
       infall = 1 - f * 0.55;
+      beat = 0;
     }
-    this.flow += dt * v(c, 'gsFlow') * (0.4 + open);
-    this.twist += dt * v(c, 'gsTwist') * (0.3 + open);
+    this.drive(dt, cast.age, _focus, R, reveal, open, fade, beat, infall, cast.phase === AbilityPhase.TRAVEL);
+  }
+
+  /**
+   * Drive a signature hosted in a spec-built group (the Atelier): the cast's
+   * own art is in the group's local frame (scaled, turned, moved), so the
+   * focus and radius are given locally and carried to the world here; `t` is
+   * the cast's 0..1 clock.
+   */
+  tickGroup(group, lx, lz, lr, t) {
+    const now = frame.uTime.value;
+    let dt = this._last === undefined ? 0 : now - this._last;
+    if (!(dt >= 0) || dt > 0.1) dt = 1 / 60;
+    this._last = now;
+    if (t < 0.02) this.spawn();
+    const s = group.scale.x;
+    const yaw = group.rotation.y;
+    const cy = Math.cos(yaw);
+    const sy = Math.sin(yaw);
+    _focus.set(group.position.x + (cy * lx + sy * lz) * s, 0, group.position.z + (-sy * lx + cy * lz) * s);
+    const open = Easing.outCubic(saturate((t - 0.08) / 0.32)) * (1 - Easing.inOutCubic(saturate((t - 0.74) / 0.22)));
+    const fade = 1 - Easing.inQuad(saturate((t - 0.84) / 0.16));
+    const beat = t > 0.4 ? Math.exp(-(t - 0.4) * 5) : 0;
+    this.drive(dt, t * 3, _focus, lr * s, saturate(t / 0.1), open, fade, beat, 1, t < 0.3);
+  }
+
+  /**
+   * Place and shade everything. `focus` is a world point on the floor, `R`
+   * metres; reveal/open/fade/beat/infall are 0..1 envelopes the host decided.
+   */
+  drive(dt, age, focus, R, reveal, open, fade, beat, infall, travelling) {
+    const c = this.cfg;
+    const g = settings.global;
+    this.focus.copy(focus);
+    this.radius = R;
+    this.flow += dt * this.v('gsFlow') * (0.4 + open);
+    this.twist += dt * this.v('gsTwist') * (0.3 + open);
     this.spin += dt * 1.1;
 
-    const A = getColor(v(c, 'gsColorA'));
-    const B = getColor(v(c, 'gsColorB'));
-    const C = getColor(v(c, 'gsColorC'));
-    const D = getColor(v(c, 'gsColorD'));
+    const A = getColor(this.v('gsColorA'));
+    const B = getColor(this.v('gsColorB'));
+    const C = getColor(this.v('gsColorC'));
+    const D = getColor(this.v('gsColorD'));
 
     // 1. sheet
-    const wellOn = v(c, 'gsWell') > 0.01 && reveal > 0.01 && fade > 0.01;
+    const wellOn = this.v('gsWell') > 0.01 && reveal > 0.01 && fade > 0.01;
     this.sheet.visible = wellOn;
     if (wellOn) {
       const m = this.sheetMaterial.uniforms;
-      m.uCenter.value.copy(_focus);
+      m.uCenter.value.copy(focus);
       m.uRadius.value = Math.max(0.4, R);
-      m.uDepth.value = v(c, 'gsDepth') * open * (0.8 + 0.2 * Math.min(R / 3, 1.5));
-      m.uThroat.value = v(c, 'gsThroat');
-      m.uBowl.value = v(c, 'gsBowl');
+      m.uDepth.value = this.v('gsDepth') * open * (0.8 + 0.2 * Math.min(R / 3, 1.5));
+      m.uThroat.value = this.v('gsThroat');
+      m.uBowl.value = this.v('gsBowl');
       m.uRipple.value = 0.06 * beat * g.noiseStrength;
-      m.uRipplePhase.value = cast.age * 9;
+      m.uRipplePhase.value = age * 9;
       m.uSeed.value = this.seed;
       m.uOpen.value = open;
-      m.uRings.value = Math.max(1, v(c, 'gsRings'));
-      m.uSpokes.value = Math.max(1, Math.round(v(c, 'gsSpokes')));
-      m.uLineWidth.value = v(c, 'gsLine');
+      m.uRings.value = Math.max(1, this.v('gsRings'));
+      m.uSpokes.value = Math.max(1, Math.round(this.v('gsSpokes')));
+      m.uLineWidth.value = this.v('gsLine');
       m.uFlow.value = this.flow;
       m.uTwist.value = this.twist;
-      m.uGlow.value = v(c, 'gsGlow') * g.glow * (1 + beat * 0.8);
+      m.uGlow.value = this.v('gsGlow') * g.glow * (1 + beat * 0.8);
       m.uReveal.value = reveal;
-      m.uFade.value = fade * v(c, 'gsWell');
+      m.uFade.value = fade * this.v('gsWell');
       m.uOpacity.value = g.opacity;
-      m.uPit.value = v(c, 'gsPit') * open;
+      m.uPit.value = this.v('gsPit') * open;
       m.uColorA.value.copy(A);
       m.uColorB.value.copy(B);
       m.uColorC.value.copy(C);
@@ -225,25 +264,25 @@ export class GravitySignature {
     }
 
     // 2. lens
-    const ringOn = v(c, 'gsRing') > 0.01 && cast.phase !== AbilityPhase.TRAVEL && fade > 0.01;
+    const ringOn = this.v('gsRing') > 0.01 && !travelling && fade > 0.01;
     this.lens.visible = ringOn;
-    this.warp.visible = ringOn && v(c, 'gsLens') > 0.01;
-    const size = v(c, 'gsRingSize') * Easing.outCubic(saturate(open * 1.3)) * (1 + beat * 0.35);
-    _pos.copy(_focus);
-    _pos.y = v(c, 'gsRingHeight');
+    this.warp.visible = ringOn && this.v('gsLens') > 0.01;
+    const size = this.v('gsRingSize') * Easing.outCubic(saturate(open * 1.3)) * (1 + beat * 0.35);
+    _pos.copy(focus);
+    _pos.y = this.v('gsRingHeight');
     if (ringOn) {
       const m = this.lensMaterial.uniforms;
       m.uFocus.value.copy(_pos);
       m.uSize.value = Math.max(0.05, size);
       m.uSeed.value = this.seed;
-      m.uRing.value = v(c, 'gsRing') * (0.8 + beat * 0.5);
-      m.uCore.value = v(c, 'gsCore');
-      m.uDisc.value = v(c, 'gsDisc');
-      m.uTilt.value = 0.35 + 0.15 * Math.sin(cast.age * 0.7);
+      m.uRing.value = this.v('gsRing') * (0.8 + beat * 0.5);
+      m.uCore.value = this.v('gsCore');
+      m.uDisc.value = this.v('gsDisc');
+      m.uTilt.value = 0.35 + 0.15 * Math.sin(age * 0.7);
       m.uSpin.value = this.spin;
       m.uFade.value = fade;
       m.uOpacity.value = g.opacity;
-      m.uGlow.value = v(c, 'gsGlow') * g.glow;
+      m.uGlow.value = this.v('gsGlow') * g.glow;
       m.uColorA.value.copy(A);
       m.uColorB.value.copy(B);
       m.uColorC.value.copy(C);
@@ -251,20 +290,20 @@ export class GravitySignature {
       const w = this.warpMaterial.uniforms;
       w.uFocus.value.copy(_pos);
       w.uSize.value = Math.max(0.05, size * 1.5);
-      w.uStrength.value = v(c, 'gsLens') * g.distortion * fade;
+      w.uStrength.value = this.v('gsLens') * g.distortion * fade;
     }
     // 3. floor warp over the well
-    const fw = wellOn && v(c, 'gsLens') > 0.01;
+    const fw = wellOn && this.v('gsLens') > 0.01;
     this.floorWarp.visible = fw;
     if (fw) {
       const w = this.floorWarpMaterial.uniforms;
-      w.uFocus.value.copy(_focus);
+      w.uFocus.value.copy(focus);
       w.uSize.value = Math.max(0.4, R);
-      w.uStrength.value = v(c, 'gsLens') * g.distortion * open * fade * 0.8;
+      w.uStrength.value = this.v('gsLens') * g.distortion * open * fade * 0.8;
     }
 
     // 4. infall
-    this._infall(dt, infall * fade, R, c, A, B, C, D);
+    if (this.pull) this._infall(dt, infall * fade, R, c, A, B, C, D);
   }
 
   _infall(dt, strength, R, c, A, B, C, D) {
@@ -272,7 +311,7 @@ export class GravitySignature {
     const pull = this.pull;
     const deb = this.debris;
     pull.setGradient(A, B, C, D);
-    pull.uniforms.uSizeScale.value = v(c, 'gsPullSize') * g.particleSize * 7;
+    pull.uniforms.uSizeScale.value = this.v('gsPullSize') * g.particleSize * 7;
     pull.uniforms.uLifeScale.value = g.particleLifetime;
     pull.uniforms.uSpeedScale.value = g.particleSpeed;
     pull.uniforms.uOpacity.value = g.opacity;
@@ -287,9 +326,9 @@ export class GravitySignature {
     deb.uniforms.uGlow.value = 0.6;
     deb.uniforms.uGravity.value.set(0, 0, 0);
     if (strength <= 0.02) return;
-    const n = Math.round(this.pullEmitter.tick(dt, v(c, 'gsPull') * strength) * g.particleCount);
+    const n = Math.round(this.pullEmitter.tick(dt, this.v('gsPull') * strength) * g.particleCount);
     for (let i = 0; i < n; i++) this._emitOne(pull, R, c, 0.06, 0.55, 1);
-    const nd = Math.round(this.debrisEmitter.tick(dt, v(c, 'gsDebris') * strength) * g.particleCount);
+    const nd = Math.round(this.debrisEmitter.tick(dt, this.v('gsDebris') * strength) * g.particleCount);
     for (let i = 0; i < nd; i++) this._emitOne(deb, R, c, 0.12, 0.8, 0.55);
   }
 
@@ -299,12 +338,12 @@ export class GravitySignature {
     const r = R * (0.5 + 0.5 * Math.random());
     const ca = Math.cos(a);
     const sa = Math.sin(a);
-    const hY = 0.12 + Math.random() * v(c, 'gsRingHeight') * 0.7;
+    const hY = 0.12 + Math.random() * this.v('gsRingHeight') * 0.7;
     _pos.set(this.focus.x + ca * r, hY, this.focus.z + sa * r);
     // inward, turned 0.9 rad so the path winds: matter does not fall straight.
     const k = 0.9;
-    _dir.set(-ca * Math.cos(k) - sa * Math.sin(k), (v(c, 'gsRingHeight') * 0.5 - hY) / r, -sa * Math.cos(k) + ca * Math.sin(k));
-    const speed = v(c, 'gsPullSpeed') * speedK * (0.8 + Math.random() * 0.5);
+    _dir.set(-ca * Math.cos(k) - sa * Math.sin(k), (this.v('gsRingHeight') * 0.5 - hY) / r, -sa * Math.cos(k) + ca * Math.sin(k));
+    const speed = this.v('gsPullSpeed') * speedK * (0.8 + Math.random() * 0.5);
     _emit.position = _pos;
     _emit.radius = 0.05;
     _emit.direction = _dir;

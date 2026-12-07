@@ -362,13 +362,19 @@ export const COSMIC_SETTINGS = {
   cosmicColorTint: '#cdd8ff', // star tint
   cosmicColorBody: '#8a6bff', // star body
   cosmicColorDeep: '#1a1250', // dust deep tone
-  cosmicColorShift: '#ff5a3c' // shifted colour
+  cosmicColorShift: '#ff5a3c', // shifted colour
+  cosmicTilt: 0.35, // tilt of the star disc toward the camera (rad)
+  cosmicLift: 0.12, // height of the disc above the floor (m)
+  cosmicStarRadius: 0.4, // radius of the plasma star, when the cast has one (m)
+  cosmicStarGlow: 1 // plasma star and flare brightness
 };
 
 /** Expose every COSMIC_SETTINGS key in a folder, so each stays a live slider. */
-export function addCosmicEditor(parent, c, Editor, title = 'Cosmic · Stars & dust') {
+export function addCosmicEditor(parent, c, Editor, title = 'Cosmic · Stars & dust', omit = []) {
   const f = parent.addFolder(title);
-  const R = Editor.range;
+  const R = (folder, obj, key, lo, hi, step, label) => {
+    if (!omit.includes(key) && key in obj) Editor.range(folder, obj, key, lo, hi, step, label);
+  };
   R(f, c, 'cosmicStars', 0, 900, 1, 'stars');
   R(f, c, 'cosmicSize', 0.01, 0.5, 0.005, 'star size (m)');
   R(f, c, 'cosmicSpread', 0.2, 3, 0.01, 'spread');
@@ -376,7 +382,12 @@ export function addCosmicEditor(parent, c, Editor, title = 'Cosmic · Stars & du
   R(f, c, 'cosmicBright', 0, 3, 0.01, 'brightness');
   R(f, c, 'cosmicDust', 0, 2, 0.01, 'dust');
   R(f, c, 'cosmicShift', 0, 1, 0.01, 'doppler shift');
+  R(f, c, 'cosmicTilt', -1.5, 1.5, 0.01, 'disc tilt (rad)');
+  R(f, c, 'cosmicLift', 0, 3, 0.01, 'disc height (m)');
+  R(f, c, 'cosmicStarRadius', 0.05, 3, 0.01, 'plasma star radius (m)');
+  R(f, c, 'cosmicStarGlow', 0, 3, 0.01, 'plasma star glow');
   for (const k of ['cosmicColorHot', 'cosmicColorTint', 'cosmicColorBody', 'cosmicColorDeep', 'cosmicColorShift']) {
+    if (omit.includes(k) || !(k in c)) continue;
     f.addColor(c, k).name(k.replace('cosmicColor', 'colour '));
   }
   return f;
