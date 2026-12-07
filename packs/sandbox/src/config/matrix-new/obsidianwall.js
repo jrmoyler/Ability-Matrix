@@ -30,12 +30,12 @@ export default {
     castAnim: "cast1",
 
     /* --- light --- */
-    lightColor: "#ff8a4c",
+    lightColor: "#ffb27a",
     lightIntensity: 6,
     lightRadius: 9,
     lightHeight: 1.4, // metres above the wall
     eruptLight: 3, // punch per slab as it breaks the floor
-    breakLight: 22, // punch when the wall comes apart
+    breakLight: 10, // punch when the wall comes apart
 
     /* ================================================================ */
     /* 1 · THE WALL                                                      */
@@ -82,8 +82,8 @@ export default {
     landBurst: 3.4, // EARTH shell end radius, metres
     landShock: 6.5, // shockwave radius, metres
     landShake: 0.55,
-    landFlash: 0.3,
-    landLight: 26,
+    landFlash: 0.12,
+    landLight: 12,
     landGrit: 110,
     landDust: 36,
 
@@ -107,14 +107,14 @@ export default {
     ridgeStrength: 0.2, // conchoidal ripples in the facets
     ridgeFrequency: 3.2, // shells per metre
     ridgeReach: 0.65, // metres they spread from their origin
-    crackScale: 2.2, // crack features per metre
-    crackWidth: 0.06,
-    crackGlow: 2.4, // violet in the surface cracks
-    deepGlow: 0.7, // the glow trapped inside the glass
+    crackScale: 1.5, // crack features per metre
+    crackWidth: 0.045,
+    crackGlow: 0.85, // violet in the surface cracks
+    deepGlow: 0.3, // the glow trapped inside the glass
     deepDepth: 0.12, // metres behind the surface it sits
-    rootGlow: 0.7, // 0 even .. 1 hottest at the root
+    rootGlow: 0.95, // 0 even .. 1 hottest at the root
     crackPulse: 0.3, // throb of the cracks
-    rimGlow: 0.25,
+    rimGlow: 0.08,
     heatDecay: 1.6, // per second the fresh-erupted glow cools
     colorGlass: "#07060b",
     colorSheen: "#c9ced6",
@@ -130,7 +130,7 @@ export default {
     fissureBranch: 1.3, // how far side cracks reach, metres
     fissureBranchScale: 2.2,
     fissureWander: 0.22, // metres the rift zigzags
-    fissureGlow: 4,
+    fissureGlow: 2.6,
     fissureDark: 0.9,
     fissureCool: 2.4, // seconds the rift takes to cool
     fissureErode: 0.7,
@@ -174,11 +174,11 @@ export default {
     chargeTime: 0.6, // seconds before the break the cracks light up
     chargeShiver: 0.025, // metres the slabs shiver
     chargeRumble: 0.4,
-    emberRate: 120, // ember sparks rising off the cracks, per second
+    emberRate: 50, // ember sparks rising off the cracks, per second
     emberSize: 0.05,
     emberSpeed: 1.6,
     emberLifetime: 0.8,
-    colorEmberA: "#ffffff",
+    colorEmberA: "#ffd9a8",
     colorEmberB: "#ffb070",
     colorEmberC: "#e8501a",
     colorEmberD: "#4a1608",
@@ -208,13 +208,13 @@ export default {
     shardKillSpin: 2,
     breakShake: 0.5,
     breakShakeDuration: 0.5,
-    breakFlash: 0.25,
+    breakFlash: 0.1,
     breakBurst: 1.8, // metres, a shell at a few points down the wall
     breakBursts: 3,
     breakShellFrom: 0.35, // shells only from this fraction of the wall on (not at the camera)
     breakGrit: 1.6, // × grit per slab
     trailRate: 260, // dust trailing the shards, per second
-    colorFlash: "#ffc090",
+    colorFlash: "#c8a080",
     colorBurstA: "#b49a82",
     colorBurstB: "#5a4636",
     colorBurstC: "#241c16"

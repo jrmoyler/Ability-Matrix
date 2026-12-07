@@ -155,7 +155,7 @@ const GLASS_FRAGMENT = /* glsl */ `
     // 3b · the rind: where the glass met the ground it is still rough tuff —
     // dull, grainy, lit by the sun and nothing else — grading up into the mirror.
     float rindN = fbm3(vLocal * 5.5 + seed * 4.0) * 0.5 + 0.5;
-    float rind = (1.0 - smoothstep(0.05, 0.5 + 0.25 * rindN, vV)) * (1.0 - shard);
+    float rind = (1.0 - smoothstep(0.12, 0.7 + 0.25 * rindN, vV)) * (1.0 - shard);
     vec3 tuff = vec3(0.20, 0.165, 0.14) * (0.45 + 0.9 * rindN) * (0.35 + 1.1 * clamp(dot(N, L), 0.0, 1.0));
     color = mix(color, tuff, rind * 0.9);
 
