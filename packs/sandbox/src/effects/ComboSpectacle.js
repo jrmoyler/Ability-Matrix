@@ -1,0 +1,231 @@
+import { Color, Group, Vector3 } from 'three';
+import { ParticleShape } from '../particles/ParticleSystem.js';
+import { DecalType } from './GroundDecals.js';
+import { BurstMode } from './BurstSphere.js';
+import { resolvePair, TIER } from '../combat/ucsm/reactions.js';
+import { footprintOf, lookOf, meetingOf, planSpectacle, scaleOf } from '../combat/ucsm/comboPlan.js';
+import { makeLayer } from './ComboLayers.js';
+
+/**
+ * What a combination of abilities and elements looks like.
+ *
+ * The combat manager decides *what* a reaction does; this decides how you see
+ * it. It listens to the same cues the feed does:
+ *
+ *   region    an element landed on the floor. If another element landed
+ *             nearby a moment ago, the two mingle: wind and earth become a dust
+ *             tornado, water and frost an ice bloom. Pairs the spec leaves as
+ *             independent effects are drawn smaller and shorter.
+ *   reaction  a committed reaction (Firestorm, Wildfire, Storm Conduction …)
+ *             takes the same scene and *upgrades* it: a fire reaction lands on
+ *             the dust tornado and the tornado catches fire.
+ *   refused   an incompatible pair (lightning into earth): a dull discharge,
+ *             nothing combines.
+ *
+ * One `Scene` per place. Elements that meet there are added to it, and the
+ * scene's layers (vortex, plume, bloom, arcs, nova — see comboPlan.js) read the
+ * element set each frame, so a layer can change what it is wearing mid-life.
+ * Presentation only: nothing here deals damage or touches combat state.
+ */
+
+const WINDOW = 5.0; // s a landing stays a candidate to mingle with the next
+const MAX_SCENES = 4;
+const MAX_FIELDS = 24;
+
+const _c = new Color();
+const _v = new Vector3();
+const UP = new Vector3(0, 1, 0);
+
+/** The shared particle pools. Palette comes per particle (`tint`), shape and motion per system. */
+const POOLS = {
+  smoke: { shape: ParticleShape.SMOKE, additive: false, curl: true, capacity: 1600, u: { uGravity: [0, 0.55, 0], uDrag: 0.7, uTurbulence: 0.9, uTurbFrequency: 0.33, uEndSize: 1.8, uSizeIn: 0.25, uFadeIn: 0.2, uFadeOut: 0.55, uOpacity: 0.85, uGlow: 1, uSoftFade: 1.2, grad: [[1, 1, 1], [0.92, 0.92, 0.92], [0.72, 0.72, 0.72], [0.5, 0.5, 0.5]] } },
+  dust: { shape: ParticleShape.SMOKE, additive: false, curl: true, swirl: true, capacity: 900, u: { uGravity: [0, 0.25, 0], uDrag: 1.4, uTurbulence: 0.7, uSwirl: 1.7, uSwirlExpand: 0.55, uEndSize: 1.5, uSizeIn: 0.2, uFadeIn: 0.2, uFadeOut: 0.6, uOpacity: 0.8, uGlow: 1, uSoftFade: 0.9, grad: [[1, 1, 1], [0.9, 0.9, 0.9], [0.7, 0.7, 0.7], [0.5, 0.5, 0.5]] } },
+  flame: { shape: ParticleShape.SMOKE, additive: true, curl: true, capacity: 2600, u: { uGravity: [0, 5.5, 0], uDrag: 1.2, uTurbulence: 1.3, uTurbFrequency: 0.5, uEndSize: 0.25, uSizeIn: 0.1, uFadeIn: 0.05, uFadeOut: 0.5, uOpacity: 1, uGlow: 1.7, uSoftFade: 0.5, grad: [[1, 0.92, 0.55], [1, 0.55, 0.14], [0.75, 0.16, 0.04], [0.12, 0.03, 0.01]] } },
+  whirl: { shape: ParticleShape.SMOKE, additive: true, curl: true, swirl: true, capacity: 1800, u: { uGravity: [0, 0.8, 0], uDrag: 1.0, uTurbulence: 0.9, uSwirl: 3.0, uSwirlExpand: 0.25, uEndSize: 0.7, uSizeIn: 0.15, uFadeIn: 0.15, uFadeOut: 0.55, uOpacity: 0.55, uGlow: 1.5, uSoftFade: 0.5, grad: [[1, 0.9, 0.7], [1, 0.62, 0.3], [0.8, 0.3, 0.12], [0.2, 0.08, 0.04]] } },
+  ember: { shape: ParticleShape.STREAK, additive: true, stretch: true, capacity: 2200, u: { uGravity: [0, -1.4, 0], uDrag: 0.6, uTurbulence: 1.6, uStretch: 0.12, uEndSize: 0.3, uSizeIn: 0.05, uFadeIn: 0.03, uFadeOut: 0.6, uOpacity: 1, uGlow: 2.4, grad: [[1, 1, 1], [1, 0.9, 0.8], [0.8, 0.55, 0.4], [0.35, 0.2, 0.15]] } },
+  glow: { shape: ParticleShape.SOFT, additive: true, capacity: 1800, u: { uGravity: [0, 0.5, 0], uDrag: 1.0, uTurbulence: 0.8, uEndSize: 0.2, uSizeIn: 0.08, uFadeIn: 0.05, uFadeOut: 0.6, uOpacity: 1, uGlow: 1.7, grad: [[1, 1, 1], [1, 1, 1], [0.8, 0.8, 0.8], [0.4, 0.4, 0.4]] } },
+  chip: { shape: ParticleShape.CHIP, additive: false, lit: true, capacity: 900, u: { uGravity: [0, -9, 0], uDrag: 0.3, uTurbulence: 0.2, uEndSize: 0.8, uSizeIn: 0.03, uFadeIn: 0.02, uFadeOut: 0.7, uOpacity: 1, uGlow: 1, grad: [[1, 1, 1], [0.95, 0.95, 0.95], [0.8, 0.8, 0.8], [0.5, 0.5, 0.5]] } }
+};
+
+class Scene {
+  constructor(spectacle, id, spot, elements, tier, name) {
+    this.spectacle = spectacle;
+    this.id = id;
+    this.x = spot.x;
+    this.z = spot.z;
+    this.radius = spot.radius;
+    this.height = spot.height;
+    this.power = spot.power;
+    this.tier = tier;
+    this.names = new Set(name ? [name] : []);
+    this.elements = new Set(elements);
+    this.age = 0;
+    this.group = new Group();
+    this.group.name = `ComboSpectacle:${id}`;
+    spectacle.group.add(this.group);
+    this.layers = [];
+  }
+
+  /** Add elements (and a reaction name); grow the footprint a little; add the layers they call for. */
+  absorb(elements, name, spot, tier) {
+    for (const e of elements) this.elements.add(e);
+    if (name) this.names.add(name);
+    if (tier < this.tier) this.tier = tier;
+    if (spot) {
+      this.radius = Math.max(this.radius, spot.radius);
+      this.height = Math.max(this.height, spot.height);
+      this.power = Math.max(this.power, spot.power);
+    }
+    this.sync();
+  }
+
+  sync() {
+    const plan = planSpectacle([...this.elements]);
+    for (const form of plan.forms) {
+      if (this.layers.some((l) => l.form === form && !l.done)) continue;
+      const layer = makeLayer(form, this.spectacle.ctx, this);
+      if (layer) this.layers.push(layer);
+    }
+  }
+
+  update(dt) {
+    this.age += dt;
+    for (const l of this.layers) l.update(dt, this);
+    for (let i = this.layers.length - 1; i >= 0; i--) {
+      if (this.layers[i].done) { this.layers[i].dispose(this); this.layers.splice(i, 1); }
+    }
+  }
+
+  get done() { return this.layers.length === 0 && this.age > 0.3; }
+
+  dispose() {
+    for (const l of this.layers) l.dispose(this);
+    this.layers.length = 0;
+    this.group.parent?.remove(this.group);
+  }
+}
+
+export class ComboSpectacle {
+  constructor(app) {
+    this.app = app;
+    this.enabled = true;
+    this.group = new Group();
+    this.group.name = 'ComboSpectacle';
+    app.scene.add(this.group);
+    this.scenes = [];
+    this.fields = [];
+    this.clock = 0;
+    this.counter = 0;
+    this.reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.systems = {};
+    for (const [key, spec] of Object.entries(POOLS)) {
+      const { u, ...opts } = spec;
+      const system = app.particles.get(`combo-${key}`, opts);
+      const un = system.uniforms;
+      for (const [name, value] of Object.entries(u)) {
+        if (name === 'grad') value.forEach((c, i) => un[`uColor${i}`].value.setRGB(c[0], c[1], c[2]));
+        else if (Array.isArray(value)) un[name].value.set(...value);
+        else un[name].value = value;
+      }
+      this.systems[key] = system;
+    }
+    const self = this;
+    /** What the layers see. */
+    this.ctx = {
+      app,
+      reduced: this.reduced,
+      rate: 1,
+      emit(key, count, params) { self.systems[key].emit(count, { time: app.elapsed, ...params }); },
+      shake(amount, a, b) { if (!self.reduced) app.shake.add(amount, a, b); }
+    };
+  }
+
+  /* ---------------------------------------------------------------- cues */
+
+  /** An element landed. If another one landed here a moment ago, the two mingle. */
+  observeRegion(cue) {
+    if (!this.enabled || cue.kind !== 'region' || cue.depth > 0) return;
+    const fp = footprintOf(cue.shape);
+    if (!fp || !(fp.r > 0)) return;
+    this.fields = this.fields.filter((f) => this.clock - f.born < WINDOW);
+    for (const f of this.fields) {
+      if (f.element === cue.element) continue;
+      const spot = meetingOf(f, fp);
+      if (!spot) continue;
+      const r = resolvePair(f.element, cue.element);
+      if (r.tier === TIER.INCOMPATIBLE) continue;
+      this._spawn({ elements: [f.element, cue.element], x: spot.x, z: spot.z, radius: spot.r, tier: r.tier, intensity: 1, name: r.tier <= TIER.RULE ? r.name : null });
+    }
+    this.fields.push({ element: cue.element, x: fp.x, z: fp.z, r: fp.r, born: this.clock });
+    if (this.fields.length > MAX_FIELDS) this.fields.shift();
+  }
+
+  /** A committed reaction: draw it (or upgrade the scene already standing there). */
+  reaction(cue) {
+    if (!this.enabled || cue.kind !== 'reaction') return;
+    this._spawn({ elements: cue.elements, x: cue.position[0], z: cue.position[2], radius: cue.radius, tier: cue.tier ?? TIER.RULE, intensity: cue.intensity, name: cue.name });
+  }
+
+  /** Two elements that refuse to combine: a dull discharge and nothing else. */
+  refused(cue) {
+    if (!this.enabled) return;
+    const [a, b] = cue.elements;
+    const la = lookOf(a);
+    const lb = lookOf(b);
+    _v.set(cue.position[0], 0, cue.position[2]);
+    this.app.decals.spawn(DecalType.SHOCKWAVE, _v, { radius: 1.1, life: 0.5, width: 0.07, intensity: 0.5, colorA: _c.set(la.dark).clone(), colorB: new Color(lb.dark), height: 0.04 });
+    this.ctx.emit('glow', 16, { position: _v.setY(0.12), radius: 0.5, direction: UP, speed: 1.4, spread: 0.9, size: 0.14, life: 0.7, tint: new Color(la.mid) });
+    this.ctx.emit('glow', 16, { position: _v, radius: 0.5, direction: UP, speed: 1.4, spread: 0.9, size: 0.14, life: 0.7, tint: new Color(lb.mid) });
+  }
+
+  /**
+   * Show a combination directly (the console's `matrix.combat.show`).
+   * Elements added to a scene already standing at the spot upgrade it, so
+   * `show(['wind','earth'])` and then `show(['fire'])` plays the whole sequence.
+   */
+  show(elements, { x = 0, z = 0, radius = 2.6, tier = TIER.RULE, intensity = 1, name = null } = {}) {
+    return this._spawn({ elements, x, z, radius, tier, intensity, name });
+  }
+
+  /* ---------------------------------------------------------------- scenes */
+
+  _spawn({ elements, x, z, radius, tier, intensity, name }) {
+    const sc = scaleOf({ radius, tier, intensity });
+    const spot = { x, z, radius: sc.radius, height: sc.height, power: sc.power };
+    const near = this.scenes.find((s) => !s.leaving && Math.hypot(s.x - x, s.z - z) < Math.max(s.radius, sc.radius) + 0.4);
+    if (near) {
+      near.absorb(elements, name, spot, tier);
+      return near;
+    }
+    while (this.scenes.length >= MAX_SCENES) this.scenes.shift().dispose();
+    const scene = new Scene(this, ++this.counter, spot, elements, tier, name);
+    this.scenes.push(scene);
+    scene.sync();
+    return scene;
+  }
+
+  update(dt) {
+    if (!(dt > 0)) return;
+    this.clock += dt;
+    for (let i = this.scenes.length - 1; i >= 0; i--) {
+      const s = this.scenes[i];
+      s.update(dt);
+      if (s.done) { s.dispose(); this.scenes.splice(i, 1); }
+    }
+  }
+
+  get active() { return this.scenes.length; }
+
+  clear() {
+    for (const s of this.scenes) s.dispose();
+    this.scenes.length = 0;
+    this.fields.length = 0;
+  }
+
+  dispose() {
+    this.clear();
+    this.app.scene.remove(this.group);
+  }
+}
+
+export { BurstMode };

@@ -648,6 +648,7 @@ export class App {
 
   clearEffects() {
     this.combat?.mechanics.clear();
+    this.combat?.spectacle?.clear();
     this.combat?.manager.clearTerrainEffects();
     this.aim.cancel();
     this.abilities.clear();

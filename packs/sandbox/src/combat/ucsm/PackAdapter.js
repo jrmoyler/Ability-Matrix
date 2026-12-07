@@ -10,6 +10,7 @@ import { CombatStateManager, DEFAULT_BUDGET } from './CombatStateManager.js';
 import { resolvePair, pairTable, foldElements } from './reactions.js';
 import { EXPANSION_REGISTRY, MECHANIC_FAMILIES } from './registry.js';
 import { CombatFeed } from './CombatFeed.js';
+import { ComboSpectacle } from '../../effects/ComboSpectacle.js';
 import { MechanicHost } from './mechanics/MechanicHost.js';
 import { ExpansionCombatAdapter } from './ExpansionCombatAdapter.js';
 import { attachStandaloneHitObserver, notifyStandaloneHit } from '../../abilities/expansion-2026/StandaloneCombat.js';
@@ -83,6 +84,8 @@ export class PackAdapter {
     this._tracked = new Set();
     this._nextDummy = 0;
     this.feed = new CombatFeed(document.body);
+    /** What combinations look like: dust becomes a fire tornado, steam, ice, arcs … (presentation only). */
+    this.spectacle = new ComboSpectacle(app);
     this._install();
     this.mechanics = new MechanicHost(this);
     this.expansionCombat = new ExpansionCombatAdapter(this.manager, { enabled: () => this.enabled, modeVersion: () => this.combatModeEpoch, isTargetable: (id) => this._expansionTargetable(id), actorGeneration: (id) => { const dummy = this._byId.get(id); return dummy ? this.app.dummies.standGeneration?.(dummy) : undefined; } });
@@ -353,6 +356,7 @@ export class PackAdapter {
       if (this.cues) this._present(cue);
     }
     this.mechanics.update();
+    if (this.cues) this.spectacle.update(dt);
     this.feed.update(dt, cues);
     this.feed.badges(app.camera, app.renderer.gl.domElement, m, this._byId);
   }
@@ -438,7 +442,10 @@ export class PackAdapter {
   /** A cue becomes something you can see. Renderers never deal damage. */
   _present(cue) {
     const app = this.app;
+    if (cue.kind === 'refused') this.spectacle.refused(cue);
+    if (cue.kind === 'region') this.spectacle.observeRegion(cue);
     if (cue.kind === 'reaction') {
+      this.spectacle.reaction(cue);
       const [a, b] = cue.elements;
       _a.set(ACCENT[a] ?? '#ffffff');
       _b.set(ACCENT[b] ?? '#ffffff');
@@ -466,6 +473,25 @@ export class PackAdapter {
       mechanics: this.mechanics.systems,
       castMechanic: (family, position, direction, action, uid) => this.mechanics.cast(family, position, direction, action, uid),
       preview: (a, b) => resolvePair(a, b),
+      /**
+       * Draw a combination in front of the caster. Elements added at the same
+       * spot upgrade the scene standing there, so show(['wind','earth']) then
+       * show(['fire']) plays the dust tornado catching fire.
+       */
+      show: (elements, options = {}) => {
+        const list = Array.isArray(elements) ? elements : [elements];
+        const c = this.app.character.position;
+        const dir = _q.set(0, 0, -1).applyQuaternion(this.app.camera.quaternion);
+        dir.y = 0;
+        if (dir.lengthSq() < 1e-6) dir.set(0, 0, -1);
+        dir.normalize();
+        const d = options.distance ?? 7;
+        const x = options.x ?? c.x + dir.x * d;
+        const z = options.z ?? c.z + dir.z * d;
+        this.spectacle.show(list, { x, z, ...options });
+        return { x, z, active: this.spectacle.active };
+      },
+      spectacle: () => this.spectacle,
       fold: (order) => foldElements(order),
       pairs: () => pairTable(),
       registry: EXPANSION_REGISTRY,
@@ -481,6 +507,7 @@ export class PackAdapter {
     for (const dummy of this._byId.values()) delete dummy.__ucsmAdapter;
     this.expansionCombat.dispose();
     if (this.app.abilities.ctx.expansionCombat === this.expansionCombat) delete this.app.abilities.ctx.expansionCombat;
+    this.spectacle.dispose();
     this.mechanics.dispose(); this.feed.root?.remove(); this.feed.layer?.remove();
   }
 
@@ -489,6 +516,7 @@ export class PackAdapter {
     const folder = gui.addFolder('Combat — unified state');
     folder.add(this, 'enabled').name('on');
     folder.add(this, 'cues').name('reaction VFX');
+    folder.add(this.spectacle, 'enabled').name('combo spectacle');
     folder.add(this.feed, 'visible').name('reaction feed');
     folder.add(this.feed, 'showBadges').name('status badges');
     const b = this.manager.budget;
