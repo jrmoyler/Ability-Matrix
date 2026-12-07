@@ -15,6 +15,7 @@
  *           reference footage: a dust tornado, an ignition at its foot, a fire
  *           tornado under a smoke canopy, a collapse that leaves a scorch.
  *   plume   billowing columns: steam, fumes, flame, blood mist.
+ *   pool    a bubbling pool on the floor: lava, mud, acid, black water.
  *   bloom   solids grown from the ground: ice, crystal, thorns, stone.
  *   arcs    jagged discharges: lightning, tech.
  *   nova    sigil rings and a pillar: holy, arcane, time, void, force …
@@ -23,7 +24,9 @@
  * that. This is presentation only.
  */
 
-export const FORMS = Object.freeze(['vortex', 'plume', 'bloom', 'arcs', 'nova']);
+export const FORMS = Object.freeze(['vortex', 'plume', 'pool', 'bloom', 'arcs', 'nova']);
+/** Which forms win when a pair would draw more than two. */
+const COMBO_PRIORITY = ['arcs', 'pool', 'plume', 'bloom', 'nova'];
 
 /** Which form an element draws when it stands on its own in a combination. */
 export const PRIMARY_FORM = Object.freeze({
@@ -85,35 +88,101 @@ export const HOT = Object.freeze(['fire']);
 export function planSpectacle(elements) {
   const set = [...new Set(elements.filter((e) => LOOK[e]))].sort();
   const key = set.join('+');
-  const hot = set.includes('fire');
-  if (set.length <= 1) {
-    // One element on its own draws its own form.
-    const f = set[0] ? PRIMARY_FORM[set[0]] : null;
-    return { forms: f ? [f] : [], carrier: null, base: null, overlay: null, mix: [], hot, key };
-  }
-  // Two or more elements always blend into one swirling column, whatever they are:
-  //   body    the most matter-like element (what is lifted and churned)
-  //   overlay the most energetic other element (what ignites, charges or freezes it)
-  //   mix     everything else tints the body, so no element is ignored
+  const has = (...es) => es.some((e) => set.includes(e));
+  const hot = has('fire');
   const carrier = CARRIERS.find((c) => set.includes(c)) ?? null;
-  const rest = set.filter((e) => e !== carrier);
-  const energy = (e) => { const i = OVERLAY_ORDER.indexOf(e); return i < 0 ? 99 : i; };
-  let base = BASE_ORDER.find((e) => rest.includes(e)) ?? null;
-  if (!base) base = [...rest].sort((x, y) => energy(y) - energy(x))[0] ?? carrier;
-  const others = rest.filter((e) => e !== base);
-  const overlay = [...others].sort((x, y) => energy(x) - energy(y)).find((e) => energy(e) < 99) ?? null;
-  const mix = others.filter((e) => e !== overlay);
-  // Accents drawn beside the column: grown ice and crystal, discharges.
-  const forms = ['vortex'];
-  if (set.some((e) => e === 'storm' || e === 'tech')) forms.push('arcs');
-  else if (set.some((e) => e === 'frost' || e === 'crystal')) forms.push('bloom');
-  return { forms, carrier, base, overlay, mix, hot, key };
+  const none = { carrier: null, base: null, overlay: null, mix: [], hot, key };
+  if (set.length === 0) return { forms: [], ...none };
+  if (set.length === 1) return { forms: [PRIMARY_FORM[set[0]]], ...none };
+
+  // A tornado needs air: wind (or motion) is the only thing that spins one up.
+  // Fire (or storm, frost …) arriving on it is what ignites, charges or freezes it.
+  if (carrier) {
+    const rest = set.filter((e) => e !== carrier);
+    const energy = (e) => { const i = OVERLAY_ORDER.indexOf(e); return i < 0 ? 99 : i; };
+    const base = BASE_ORDER.find((e) => rest.includes(e)) ?? carrier;
+    const others = rest.filter((e) => e !== base);
+    const overlay = [...others].sort((x, y) => energy(x) - energy(y)).find((e) => energy(e) < 99) ?? null;
+    const forms = ['vortex'];
+    if (has('storm', 'tech')) forms.push('arcs');
+    else if (has('frost', 'crystal')) forms.push('bloom');
+    return { forms, carrier, base, overlay, mix: others.filter((e) => e !== overlay), hot, key };
+  }
+
+  // Everything else is drawn as what the pair would physically do.
+  const form = (e) => {
+    switch (e) {
+      case 'fire': return 'plume';
+      case 'water': return has('fire') ? 'plume' : 'pool';
+      case 'frost': return has('fire') ? 'plume' : 'bloom';
+      case 'earth': return has('fire', 'water', 'poison', 'blood') ? 'pool' : 'bloom';
+      case 'poison': case 'blood': return has('fire') ? 'plume' : 'pool';
+      case 'shadow': return has('fire') ? 'plume' : has('water', 'earth', 'poison', 'blood') ? 'pool' : 'nova';
+      case 'nature': case 'crystal': return 'bloom';
+      case 'storm': case 'tech': return 'arcs';
+      default: return 'nova';
+    }
+  };
+  const forms = [];
+  for (const e of set) { const f = form(e); if (!forms.includes(f)) forms.push(f); }
+  forms.sort((x, y) => COMBO_PRIORITY.indexOf(x) - COMBO_PRIORITY.indexOf(y));
+  return { forms: forms.slice(0, 2), ...none };
 }
 
 /** The element whose look a layer wears for a given role (falls back to earth, plain dust). */
 export function lookOf(element) {
-  return LOOK[element] ?? LOOK.earth;
+  return LIFTED[element] ?? LIFTED.earth;
 }
+
+/* Dark elements (shadow, void, blood …) vanish against a night arena, so the
+ * colours particles are drawn with are lifted to a minimum brightness. The
+ * `dark` ramp stop is left alone: it is the soot and the veins, and wants to be dark. */
+const luminance = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+};
+function lift(hex, min) {
+  const l = luminance(hex);
+  if (l >= min) return hex;
+  const n = parseInt(hex.slice(1), 16);
+  const k = (min - l) / Math.max(1e-3, 1 - l);
+  const ch = (v) => Math.round(v + (255 - v) * k).toString(16).padStart(2, '0');
+  return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
+}
+export const LIFTED = Object.freeze(Object.fromEntries(Object.entries(LOOK).map(([e, l]) => [e, Object.freeze({ ...l, mid: lift(l.mid, 0.3), smoke: lift(l.smoke, 0.3), hot: lift(l.hot, 0.5) })])));
+export { luminance };
+
+/**
+ * What each element adds to ANY scene it is part of, whatever forms the pair
+ * drew: a few particles of its own, so no element is ever absent from a
+ * combination. `pool` is a particle pool, `dir` 'up' | 'down' | 'out' | 'in' | 'orbit',
+ * `rate` per second at power 1, `size` in metres, `at` how high they start.
+ */
+export const ACCENT = Object.freeze({
+  fire: { pool: 'ember', dir: 'up', rate: 26, size: 0.07, speed: 3.2, life: 1.5, at: 0.3 },
+  frost: { pool: 'glow', dir: 'down', rate: 20, size: 0.09, speed: 0.5, life: 2.4, at: 2.6 },
+  storm: { pool: 'ember', dir: 'out', rate: 24, size: 0.06, speed: 6, life: 0.45, at: 0.5 },
+  water: { pool: 'glow', dir: 'down', rate: 18, size: 0.07, speed: 1.5, life: 1.2, at: 2.2 },
+  earth: { pool: 'chip', dir: 'out', rate: 12, size: 0.12, speed: 3.4, life: 1.2, at: 0.2 },
+  crystal: { pool: 'chip', dir: 'up', rate: 10, size: 0.1, speed: 4, life: 1.1, at: 0.2 },
+  wind: { pool: 'dust', dir: 'orbit', rate: 22, size: 0.7, speed: 1.2, life: 1.6, at: 0.3 },
+  sound: { pool: 'glow', dir: 'out', rate: 16, size: 0.16, speed: 3.6, life: 0.7, at: 0.8 },
+  nature: { pool: 'glow', dir: 'up', rate: 16, size: 0.1, speed: 1.0, life: 2.4, at: 0.2 },
+  poison: { pool: 'mist', dir: 'up', rate: 7, size: 1.1, speed: 0.7, life: 2.4, at: 0.2 },
+  light: { pool: 'glow', dir: 'up', rate: 22, size: 0.11, speed: 1.6, life: 1.8, at: 0.2 },
+  holy: { pool: 'glow', dir: 'up', rate: 20, size: 0.1, speed: 2.2, life: 2.0, at: 0.1 },
+  cosmic: { pool: 'glow', dir: 'orbit', rate: 20, size: 0.08, speed: 1.4, life: 2.2, at: 1.4 },
+  gravity: { pool: 'ember', dir: 'in', rate: 22, size: 0.07, speed: 3.0, life: 0.9, at: 0.4 },
+  shadow: { pool: 'mist', dir: 'up', rate: 8, size: 1.2, speed: 0.8, life: 2.6, at: 0.2 },
+  void: { pool: 'glow', dir: 'in', rate: 22, size: 0.09, speed: 2.6, life: 1.0, at: 0.8 },
+  blood: { pool: 'chip', dir: 'out', rate: 10, size: 0.08, speed: 3.2, life: 1.0, at: 0.4 },
+  arcane: { pool: 'glow', dir: 'orbit', rate: 22, size: 0.08, speed: 1.6, life: 1.8, at: 1.0 },
+  illusion: { pool: 'glow', dir: 'orbit', rate: 18, size: 0.12, speed: 0.8, life: 2.2, at: 1.2 },
+  time: { pool: 'glow', dir: 'down', rate: 16, size: 0.09, speed: 0.6, life: 2.6, at: 2.8 },
+  motion: { pool: 'dust', dir: 'orbit', rate: 20, size: 0.6, speed: 1.4, life: 1.4, at: 0.3 },
+  tech: { pool: 'ember', dir: 'out', rate: 24, size: 0.05, speed: 5, life: 0.5, at: 0.3 },
+  force: { pool: 'glow', dir: 'out', rate: 18, size: 0.14, speed: 4, life: 0.6, at: 0.5 }
+});
 
 /**
  * How big and how long. Radius is the footprint (metres) of the reaction or of

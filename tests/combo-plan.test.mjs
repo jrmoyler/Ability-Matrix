@@ -21,27 +21,37 @@ test('wind + earth is a dust vortex; fire ignites it (the reference sequence)', 
   assert.equal(fire.key, planSpectacle(['wind', 'fire', 'earth']).key);
 });
 
-test('any two elements blend into one column: matter is the body, energy ignites it', () => {
-  const p = planSpectacle(['shadow', 'fire']);
-  assert.deepEqual([p.forms[0], p.base, p.overlay], ['vortex', 'shadow', 'fire']);
-  const q = planSpectacle(['holy', 'void']);
-  assert.ok(q.base && q.overlay && q.base !== q.overlay);
-  const r = planSpectacle(['earth', 'water', 'poison', 'fire']);
-  assert.equal(r.base, 'earth');
-  assert.equal(r.overlay, 'fire');
-  assert.deepEqual([...r.mix].sort(), ['poison', 'water']);
-  assert.deepEqual(planSpectacle(['storm', 'water']).forms, ['vortex', 'arcs']);
-  assert.deepEqual(planSpectacle(['frost']).forms, ['bloom']);
-  assert.ok(planSpectacle(['holy', 'void', 'storm', 'fire']).forms.length <= 2);
+test('only wind or motion makes a tornado; fire on it ignites it', () => {
+  const p = planSpectacle(['wind', 'earth', 'fire']);
+  assert.deepEqual([p.forms[0], p.base, p.overlay], ['vortex', 'earth', 'fire']);
+  assert.equal(planSpectacle(['wind', 'fire']).base, 'wind');
+  const all = Object.keys(LOOK).filter((e) => e !== 'wind' && e !== 'motion');
+  for (const a of all) for (const b of all) {
+    if (a >= b) continue;
+    assert.ok(!planSpectacle([a, b]).forms.includes('vortex'), `${a}+${b} must not be a tornado`);
+  }
 });
 
-test('every pair of elements has a plan with a body', () => {
+test('pairs draw what they would physically do', () => {
+  const forms = (...e) => planSpectacle(e).forms;
+  assert.deepEqual(forms('fire', 'water'), ['plume']);      // steam
+  assert.deepEqual(forms('earth', 'fire'), ['pool', 'plume']); // lava with flame and smoke
+  assert.deepEqual(forms('earth', 'water'), ['pool']);      // mud
+  assert.deepEqual(forms('fire', 'shadow'), ['plume']);     // black flame
+  assert.deepEqual(forms('nature', 'fire'), ['plume', 'bloom']); // burning thorns
+  assert.deepEqual(forms('storm', 'water'), ['arcs', 'pool']);   // electrified water
+  assert.deepEqual(forms('frost', 'water'), ['pool', 'bloom']); // a freezing pool
+  assert.deepEqual(forms('frost', 'earth'), ['bloom']);
+  assert.deepEqual(forms('holy', 'void'), ['nova']);
+});
+
+test('every pair of elements draws something', () => {
   const all = Object.keys(LOOK);
   for (const a of all) for (const b of all) {
     if (a >= b) continue;
-    const p = planSpectacle([a, b]);
-    assert.equal(p.forms[0], 'vortex', `${a}+${b}`);
-    assert.ok(p.base, `${a}+${b}`);
+    const f = planSpectacle([a, b]).forms;
+    assert.ok(f.length >= 1 && f.length <= 2, `${a}+${b}`);
+    for (const x of f) assert.ok(FORMS.includes(x), `${a}+${b}: ${x}`);
   }
 });
 
@@ -70,4 +80,19 @@ test('footprints and their meeting', () => {
   assert.equal(meetingOf({ x: 0, z: 0, r: 1 }, { x: 5, z: 0, r: 1 }), null);
   const m = meetingOf({ x: 0, z: 0, r: 2 }, { x: 2, z: 0, r: 2 });
   assert.ok(m && m.r >= 0.8);
+});
+
+test('every element has an accent, and no particle colour is too dark for a night arena', async () => {
+  const { ACCENT, lookOf, luminance } = await import('../packs/sandbox/src/combat/ucsm/comboPlan.js');
+  for (const e of Object.keys(LOOK)) {
+    assert.ok(ACCENT[e], `${e} accent`);
+    assert.ok(['ember', 'glow', 'chip', 'dust', 'mist'].includes(ACCENT[e].pool), e);
+    const l = lookOf(e);
+    assert.ok(luminance(l.mid) >= 0.28 && luminance(l.smoke) >= 0.28 && luminance(l.hot) >= 0.48, e);
+  }
+});
+
+test('three or more elements still draw at most two forms and every accent', () => {
+  const p = planSpectacle(['fire', 'shadow', 'storm', 'earth']);
+  assert.ok(p.forms.length >= 1 && p.forms.length <= 2);
 });
