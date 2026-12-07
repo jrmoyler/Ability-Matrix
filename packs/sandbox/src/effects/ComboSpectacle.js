@@ -70,10 +70,46 @@ class Scene {
     this.light = null;
     this.acc = {};
     this.col = new Color();
+    /** The colours of everything here blended, which every layer tints itself toward. */
+    this.blend = new Color();
+    this.blendHot = new Color();
+    /** 0..1 flash shared by all layers: a bolt striking, a fusion, a reaction pulse. */
+    this.pulse = 0;
+    this.fused = new Set();
+  }
+
+  _palette() {
+    const els = [...this.elements];
+    this.blend.setRGB(0, 0, 0);
+    this.blendHot.setRGB(0, 0, 0);
+    for (const e of els) {
+      const l = lookOf(e);
+      this.blend.add(_tint.set(l.mid));
+      this.blendHot.add(_tint.set(l.hot));
+    }
+    this.blend.multiplyScalar(1 / Math.max(1, els.length));
+    this.blendHot.multiplyScalar(1 / Math.max(1, els.length));
+  }
+
+  /** An element joining the scene: a two-colour ring and a flash in the blended colour, so the meeting is seen. */
+  _fuse(el) {
+    if (this.fused.has(el)) return;
+    this.fused.add(el);
+    if (this.elements.size < 2) return;
+    const { app } = this.spectacle;
+    const others = [...this.elements].filter((e) => e !== el);
+    const a = new Color(lookOf(others[0]).mid);
+    const b = new Color(lookOf(el).hot);
+    _v.set(this.x, 0, this.z);
+    app.decals.spawn(DecalType.SHOCKWAVE, _v, { radius: this.radius * 1.9, life: 0.75, width: 0.14, intensity: 1.5, colorA: a, colorB: b, height: 0.06 });
+    app.bursts.spawn(BurstMode.AIR, _v.setY(0.7), { radius: this.radius * 0.3, endRadius: this.radius * 1.4, life: 0.45, intensity: 1.1, opacity: 0.65, squash: 0.55, colorA: this.blendHot.clone(), colorB: this.blend.clone(), colorC: a.clone().multiplyScalar(0.5) });
+    this.pulse = 1;
+    this.spectacle.ctx.shake(0.15 * this.power, 3, 10);
   }
 
   /** Add elements (and a reaction name); grow the footprint a little; add the layers they call for. */
   absorb(elements, name, spot, tier) {
+    const fresh = elements.filter((e) => !this.elements.has(e));
     for (const e of elements) this.elements.add(e);
     if (name) this.names.add(name);
     if (tier < this.tier) this.tier = tier;
@@ -83,9 +119,11 @@ class Scene {
       this.power = Math.max(this.power, spot.power);
     }
     this.sync();
+    for (const e of fresh) this._fuse(e);
   }
 
   sync() {
+    this._palette();
     const plan = planSpectacle([...this.elements]);
     for (const form of plan.forms) {
       if (this.layers.some((l) => l.form === form && !l.done)) continue;
@@ -129,11 +167,12 @@ class Scene {
     // A coloured glow on the floor so dark smoke (shadow, void, blood) has something to be seen by.
     const { lights } = this.spectacle.app;
     if (!this.light) this.light = lights.acquire();
-    if (this.light) lights.set(this.light, _v.set(this.x, 1.8, this.z), this.col, 2.6 * this.power * Math.min(1, this.age / 0.5), R * 3.2, dt);
+    if (this.light) lights.set(this.light, _v.set(this.x, 1.8, this.z), this.col, (2.6 + 5 * this.pulse) * this.power * Math.min(1, this.age / 0.5), R * 3.2, dt);
   }
 
   update(dt) {
     this.age += dt;
+    this.pulse = Math.max(0, this.pulse - dt * 4.5);
     for (const l of this.layers) l.update(dt, this);
     this._accents(dt);
     for (let i = this.layers.length - 1; i >= 0; i--) {
@@ -250,6 +289,8 @@ export class ComboSpectacle {
     const scene = new Scene(this, ++this.counter, spot, elements, tier, name);
     this.scenes.push(scene);
     scene.sync();
+    scene._fuse([...scene.elements].pop());
+    for (const e of scene.elements) scene.fused.add(e);
     return scene;
   }
 

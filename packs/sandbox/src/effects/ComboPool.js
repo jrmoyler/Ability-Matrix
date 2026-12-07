@@ -29,6 +29,7 @@ const POOL_FRAGMENT = /* glsl */ `
   uniform float uAlpha;
   uniform float uSeed;
   uniform float uMolten;
+  uniform float uPulse;
   uniform vec3 uDeep;
   uniform vec3 uBody;
   uniform vec3 uGlow;
@@ -52,7 +53,9 @@ const POOL_FRAGMENT = /* glsl */ `
     float rim = smoothstep(0.45, 0.95, shore);
     vec3 glow = uGlow * (crack * 1.9 + rim * 1.1 + 0.25 * (fine * 0.5 + 0.5));
     vec3 sheen = uGlow * (0.18 * smoothstep(0.55, 0.95, fine) + 0.35 * rim);
-    vec3 col = surface + mix(sheen, glow, uMolten);
+    // A strike, a fusion or a reaction pulse lights the whole surface and runs along the cracks.
+    vec3 flash = uGlow * uPulse * (0.28 + 0.9 * crack + 0.5 * rim);
+    vec3 col = surface + mix(sheen, glow, uMolten) + flash;
     float a = body * uAlpha * mix(0.92, 1.0, uMolten);
     gl_FragColor = vec4(col, a);
   }
@@ -83,7 +86,7 @@ export class PoolLayer {
     this.mat = new ShaderMaterial({
       transparent: true, depthWrite: false, toneMapped: false, blending: NormalBlending,
       uniforms: sharedUniforms({
-        uAlpha: { value: 0 }, uSeed: { value: Math.random() * 20 }, uMolten: { value: molten ? 1 : 0 },
+        uAlpha: { value: 0 }, uSeed: { value: Math.random() * 20 }, uMolten: { value: molten ? 1 : 0 }, uPulse: { value: 0 },
         uDeep: { value: new Color(deep.dark).multiplyScalar(molten ? 0.55 : 0.8) },
         uBody: { value: new Color(molten ? deep.mid : body.mid).multiplyScalar(molten ? 0.45 : 0.7) },
         uGlow: { value: new Color(molten ? tint.mid : tint.hot).multiplyScalar(molten ? 1.6 : 0.8) }
@@ -112,6 +115,8 @@ export class PoolLayer {
     const R = S.radius * (0.55 + 0.45 * (1 - (1 - grow) * (1 - grow)));
     this.mesh.scale.set(R * 1.15, 1, R * 1.15);
     this.mat.uniforms.uAlpha.value = grow * fade * 0.96;
+    this.mat.uniforms.uPulse.value = S.pulse * fade;
+    if (!this.charged && (S.elements.has('storm') || S.elements.has('tech'))) { this.charged = true; this.mat.uniforms.uGlow.value.lerp(_c.set(lookOf(S.elements.has('storm') ? 'storm' : 'tech').mid), 0.4); }
     this.mesh.visible = !this.done;
     if (this.done || dt <= 0) return;
     const { emit, reduced } = this.ctx;

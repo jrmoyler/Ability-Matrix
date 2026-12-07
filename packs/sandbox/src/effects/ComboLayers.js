@@ -104,7 +104,7 @@ class PlumeLayer {
       const rr = Math.sqrt(Math.random()) * R * 0.85;
       _p.set(S.x + Math.cos(th) * rr, 0.2, S.z + Math.sin(th) * rr);
       _d.set(Math.cos(th) * 0.35, 1, Math.sin(th) * 0.35);
-      emit('mist', 1, { position: _p, direction: _d, speed: 1.7, spread: 0.18, size: R * 0.55 * dense, sizeVariance: 0.35, life: 3.0, tint: _c.set(look.smoke).lerp(_c2.set(look.hot), wet && fire ? 0.55 : 0.4) });
+      emit('mist', 1, { position: _p, direction: _d, speed: 1.7, spread: 0.18, size: R * 0.55 * dense, sizeVariance: 0.35, life: 3.0, tint: _c.set(look.smoke).lerp(_c2.set(look.hot), wet && fire ? 0.55 : 0.4).lerp(S.blend, 0.22) });
     }
 
     // Fire: a carpet of flame across the floor and a column in the middle.
@@ -223,7 +223,8 @@ class BloomLayer {
       this.mesh.setMatrixAt(i, _o.matrix);
     }
     this.mesh.instanceMatrix.needsUpdate = true;
-    this.mesh.material.emissiveIntensity = SPIKE[this.kind].glow * (0.8 + 0.2 * Math.sin(age * 4.0));
+    this.mesh.material.emissiveIntensity = SPIKE[this.kind].glow * (0.8 + 0.2 * Math.sin(age * 4.0)) + 1.2 * S.pulse;
+    if (!this.tinted) { this.tinted = true; this.mesh.material.color.lerp(S.blend, 0.22); this.mesh.material.emissive.lerp(S.blendHot, 0.35); }
     if (!this.shatter && age > this.total - 0.9) {
       this.shatter = true;
       const { emit } = this.ctx;
@@ -327,8 +328,8 @@ class ArcsLayer {
     this.bolts = [];
     const kind = pick(S, ['storm', 'tech']) ?? 'storm';
     const look = lookOf(kind);
-    this.mat.uniforms.uCore.value.set(look.hot);
-    this.mat.uniforms.uEdge.value.set(look.mid);
+    this.mat.uniforms.uCore.value.set(look.hot).lerp(S.blendHot, 0.6);
+    this.mat.uniforms.uEdge.value.set(look.mid).lerp(S.blend, 0.75);
     _p.set(S.x, 0, S.z);
     const { app } = ctx;
     app.decals.spawn(DecalType.ARC, _p, { radius: S.radius * 1.15, life: this.total + 1.2, intensity: 1, colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.03 });
@@ -386,7 +387,15 @@ class ArcsLayer {
     const look = lookOf(pick(S, ['storm', 'tech']) ?? 'storm');
     if (age >= this.nextRegen) {
       this.nextRegen = age + 0.045 + Math.random() * 0.05;
-      this._regen(S, Math.random() > 0.2);
+      const strike = Math.random() > 0.2;
+      this._regen(S, strike);
+      if (strike) {
+        // The strike lights everything else here, and throws sparks where it lands.
+        S.pulse = Math.max(S.pulse, 0.55 + Math.random() * 0.45);
+        const th = Math.random() * TAU;
+        _p.set(S.x + Math.cos(th) * S.radius * 0.7, 0.12, S.z + Math.sin(th) * S.radius * 0.7);
+        this.ctx.emit('glow', 4, { position: _p, direction: UP, speed: 2.4, spread: 0.9, size: 0.12, life: 0.5, tint: _c.copy(S.blendHot) });
+      }
       this.mat.uniforms.uPower.value = (Math.random() < 0.12 ? 0.25 : 0.7 + Math.random() * 0.5) * env(age, 0.1, this.total, 0.8);
     }
     if (!this.light) this.light = this.ctx.app.lights.acquire();
@@ -480,8 +489,10 @@ class NovaLayer {
     this.acc = 0;
     const novas = [...S.elements].filter((e) => !['fire', 'water', 'poison', 'blood', 'frost', 'earth', 'crystal', 'nature', 'storm', 'tech', 'wind', 'motion'].includes(e));
     this.novas = novas.length ? novas : [...S.elements];
-    const la = lookOf(this.novas[0]);
-    const lb = lookOf(this.novas[1] ?? this.novas[0]);
+    const la = { ...lookOf(this.novas[0]) };
+    const lb = { ...lookOf(this.novas[1] ?? this.novas[0]) };
+    la.mid = '#' + new Color(la.mid).lerp(S.blend, 0.3).getHexString();
+    lb.hot = '#' + new Color(lb.hot).lerp(S.blendHot, 0.3).getHexString();
     this.mode = this.novas.some((e) => NOVA_PULSE.includes(e)) ? 2 : this.novas.some((e) => NOVA_INWARD.includes(e)) ? 1 : 0;
     this.sigil = new Mesh(new CircleGeometry(1, 64).rotateX(-Math.PI / 2), new ShaderMaterial({
       transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false, side: DoubleSide,
