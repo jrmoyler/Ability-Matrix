@@ -1,6 +1,6 @@
 import { createSignature } from '../../assets/codex/signatures/PlumbSwing.js';
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
-import { Ability } from '../Ability.js';
+import { Ability as BaseAbility } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
@@ -27,6 +27,9 @@ import { saturate, lerp, Easing } from '../../utils/math.js';
 
 import { withGravitySignature, buildGravitySignatureEditor } from '../gravity/GravitySignature.js';
 export const ID = 'plumbswing';
+
+/** The cast's own class, with the gravity signature (sheet, lens, warp, infall) layered under it. */
+const Ability = withGravitySignature(BaseAbility, ID, { follow: 'front' });
 
 const TWIST = 'hinge';
 const ARCH = 'pendulum';
@@ -81,7 +84,7 @@ const MAX_MARKS = 12;
  * Every metre, rate and colour is read from `settings.plumbswing` each frame.
  * A cast only captures a seed and an integrated spin.
  */
-class PlumbSwingAbilityBase extends Ability {
+export class PlumbSwingAbility extends Ability {
   constructor(ctx) {
     super(ID, ctx);
   }
@@ -1073,6 +1076,3 @@ export function buildEditor(gui, c, Editor) {
   R(light, c, 'lightFlicker', 0, 1, 0.01, 'flicker');
   R(light, c, 'impactLight', 0, 40, 0.5, 'light punch');
 }
-
-/** Gravity signature (sheet, lens, warp, infall) layered over the cast's own choreography. */
-export const PlumbSwingAbility = withGravitySignature(PlumbSwingAbilityBase, ID, {follow:'front'});

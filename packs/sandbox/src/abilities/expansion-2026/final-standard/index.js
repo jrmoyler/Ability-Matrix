@@ -10,6 +10,7 @@ import { createForm } from './forms.js';
 import { makeFieldResponse } from './responses.js';
 import { makeReturnedShots, updateReturnedShots } from './returnedShots.js';
 import { clearRule, rules } from './rules.js';
+import { installForceImpact } from '../../force-identity/ForceImpact.js';
 
 const entries = [
   [
@@ -547,6 +548,10 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.response.material.dispose();
       super.dispose();
     }
+  }
+  // Force identity: the verdict lands as a shock front, fracture star and thrown slabs.
+  if (id === 'inertiaVerdict') {
+    installForceImpact(Ability, { hot: '#ffe2bc', mid: '#d98a4a', deep: '#201820', shard: '#4a4452', dust: '#4e4650', radius: (c) => c.config.zoneRadius * 1.05 });
   }
   function buildEditor(gui, c, Editor) {
     const f = gui.addFolder(label);

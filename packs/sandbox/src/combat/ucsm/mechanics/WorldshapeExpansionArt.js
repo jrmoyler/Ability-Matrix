@@ -20,6 +20,7 @@ import {
 } from 'three';
 import { DOMAIN_PALETTES, sculptDomain, domainLines, addDomainDeck } from './WorldDomainArt.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildProvinceAir } from './WeaveWindAir.js';
 
 const TAU = 2 * Math.PI;
 export const FIELD_PALETTES = {
@@ -760,6 +761,7 @@ export function buildExpandedTerrain(v, g, data, spec, ridges) {
     node.rotation.y = Math.atan2(data.direction[0], data.direction[2]) + i * 0.51;
     node.userData.worldshapeMotion = { type: 'uplift', phase: i * 0.04, style: spec.style, yaw: node.rotation.y };
   });
+  if (spec.style === 'jetstream-province') buildProvinceAir(v, g, data, spec, ridges);
   if (spec.element === 'nature') {
     // Veins follow the walkable cone from each actual trunk to exposed soil.
     const rootBed = new Group();

@@ -42,6 +42,7 @@ const MAX_STREAKS = 64;
 const MAX_GHOSTS = 12;
 
 const _m = new Matrix4();
+const _zeroM = new Matrix4().makeScale(0, 0, 0);
 
 const hash = (n) => {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -319,7 +320,7 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
   let shots = 0;
   let head = 0;
   if (ghostSource) {
-    perShot = ghostSource.isInstancedMesh ? ghostSource.count : 1;
+    perShot = ghostSource.isInstancedMesh ? ghostSource.instanceMatrix.count : 1;
     ghostMaterial = createGhostMaterial();
     ghost = new InstancedMesh(ghostSource.geometry, ghostMaterial, perShot * nGhost);
     ghost.instanceMatrix.setUsage(DynamicDrawUsage);
@@ -408,11 +409,28 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
           const hB = hash(i * 3.1 + 5.0);
           const hC = hash(i * 7.3 + 11.0);
           const speed = (o.speed ?? 3.2) * (0.65 + 0.7 * hC);
-          const ang = hA * 6.2831853 + o.dir * clock * speed;
-          const r = o.radius * (0.35 + 0.65 * hB);
-          const life = 0.55 + 0.45 * Math.sin(clock * (2.0 + 3.0 * hC) + i * 1.9);
-          const tx = -Math.sin(ang) * o.dir;
-          const tz = Math.cos(ang) * o.dir;
+          const radial = o.radial ?? 0;
+          let ang;
+          let r;
+          let life;
+          let tx;
+          let tz;
+          if (radial > 0.5) {
+            // Streaks driven radially in toward the centre (a closing press).
+            const ph = (clock * speed * 0.22 + hA) % 1;
+            ang = hB * 6.2831853 + hC * 3.1;
+            r = o.radius * (1.05 - 0.8 * ph);
+            life = Math.sin(Math.PI * ph);
+            tx = -Math.cos(ang) * (o.dir ?? 1);
+            tz = -Math.sin(ang) * (o.dir ?? 1);
+            if (life < 0.04) continue;
+          } else {
+            ang = hA * 6.2831853 + o.dir * clock * speed;
+            r = o.radius * (0.35 + 0.65 * hB);
+            life = 0.55 + 0.45 * Math.sin(clock * (2.0 + 3.0 * hC) + i * 1.9);
+            tx = -Math.sin(ang) * o.dir;
+            tz = Math.cos(ang) * o.dir;
+          }
           const hx = o.cx + Math.cos(ang) * r;
           const hz = o.cz + Math.sin(ang) * r;
           const len = st.len * (0.5 + 0.9 * hA) * (0.5 + 0.5 * life);
@@ -446,6 +464,7 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
         let oz = st.oz;
         let strength = st.strength;
         let len = st.len;
+        let noHero = false;
         if (st.follow && (ghostSource || st.point)) {
           // Heading and anchor come from the hero's own motion: the centroid of
           // its instances and the velocity they actually have this frame.
@@ -458,7 +477,7 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
             cz = st.point.z;
           } else {
             ghostSource.updateWorldMatrix(true, false);
-            const cnt = Math.min(perShot, 24);
+            const cnt = Math.min(ghostSource.isInstancedMesh ? ghostSource.count : 1, perShot, 24);
             for (let i = 0; i < cnt; i++) {
               if (ghostSource.isInstancedMesh) {
                 ghostSource.getMatrixAt(i, _m);
@@ -468,9 +487,12 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
               cy += _m.elements[13];
               cz += _m.elements[14];
             }
-            cx /= cnt;
-            cy /= cnt;
-            cz /= cnt;
+            if (cnt < 1) noHero = true;
+            else {
+              cx /= cnt;
+              cy /= cnt;
+              cz /= cnt;
+            }
           }
           if (followValid && dt > 1e-5) {
             const k0 = Math.min(1, dt * 18);
@@ -482,11 +504,12 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
           fy = cy;
           fz = cz;
           followValid = true;
+          if (noHero) followValid = false;
           const sp = Math.hypot(vx, vy, vz);
           const lo = st.minSpeed ?? 1.2;
           const hi = st.maxSpeed ?? 9;
           const gain = Math.min(1, Math.max(0, (sp - lo) / Math.max(0.01, hi - lo)));
-          strength *= gain;
+          strength *= noHero ? 0 : gain;
           if (sp > 1e-3) {
             dx = vx / sp;
             dy = vy / sp;
@@ -598,7 +621,12 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
           born[head] = clock;
           shots++;
           ghostSource.updateWorldMatrix(true, false);
+          const live = ghostSource.isInstancedMesh ? Math.min(perShot, ghostSource.count) : 1;
           for (let i = 0; i < perShot; i++) {
+            if (i >= live) {
+              ghost.setMatrixAt(head * perShot + i, _zeroM);
+              continue;
+            }
             if (ghostSource.isInstancedMesh) {
               ghostSource.getMatrixAt(i, _m);
               _m.premultiply(ghostSource.matrixWorld);

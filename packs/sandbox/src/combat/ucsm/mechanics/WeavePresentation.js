@@ -21,6 +21,7 @@ import {
 } from './WeaveHeroGeometry.js';
 import { attachWeaveFx } from './WeaveShaders.js';
 import { armWeaveExit } from './WeaveExit.js';
+import { buildWindAnchorAir } from './WeaveWindAir.js';
 
 /**
  * WeavePresentation — how a Covenant Weave looks, from the moment an anchor
@@ -228,9 +229,12 @@ export function buildWeaveAnchor(v, g, data) {
       arch.rotation.y = i * Math.PI / 3 + 0.25;
     }
   } else {
-    // Wind: a slender mast carrying a four-bladed rotor.
-    v.mesh(pylon, frame, g, 0, 0.05, 0, 1, 1, 1);
+    // Wind: a slim mast under a funnel of swept air that carries leaves and grit; the little
+    // vane at its head is only the weathercock, the air is the anchor.
+    v.mesh(pylon, frame, g, 0, 0.05, 0, 0.7, 1, 0.7);
+    buildWindAnchorAir(v, g);
     const rotor = new Group();
+    rotor.scale.setScalar(0.62);
     rotor.position.set(0, 1.63, 0.15);
     rotor.userData.weaveSpin = { axis: 'z', rate: 2.2, base: 0 };
     g.add(rotor);

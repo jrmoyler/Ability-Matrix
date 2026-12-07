@@ -99,7 +99,7 @@ function waterMaterial(clock, mode) {
       uMode: { value: mode },
       uLight: frame.uLightDir,
       uDeep: { value: new Color('#04283f') },
-      uBody: { value: new Color('#1f9fc8') },
+      uBody: { value: new Color('#1a8cbc') },
       uFoam: { value: new Color('#e6fbff') }
     },
     vertexShader: VERT,
@@ -149,7 +149,7 @@ function ensureParts(v) {
   v.geo.hydroBead = bead;
   v.resources.push(bowl, surface, spout, bead);
   for (let i = 0; i < ARCHES; i++) {
-    const tube = new TubeGeometry(archCurve(i), 26, i % 2 ? 0.05 : 0.04, 8, false);
+    const tube = new TubeGeometry(archCurve(i), 26, i % 2 ? 0.066 : 0.052, 8, false);
     v.geo['hydroArch' + i] = tube;
     v.resources.push(tube);
   }

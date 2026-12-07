@@ -192,6 +192,25 @@ export class GravitySignature {
     this.drive(dt, cast.age, _focus, R, reveal, open, fade, beat, infall, cast.phase === AbilityPhase.TRAVEL);
   }
 
+  /** Seconds since the last tick (frame clock), clamped. */
+  _clock() {
+    const now = frame.uTime.value;
+    let dt = this._last === undefined ? 0 : now - this._last;
+    if (!(dt >= 0) || dt > 0.1) dt = 1 / 60;
+    this._last = now;
+    return dt;
+  }
+
+  /**
+   * Drive from a world point and four envelopes the host owns (the mechanics'
+   * presentation items, which have a position and an age but no phase machine).
+   */
+  tickWorld(x, z, R, age, reveal, open, fade, beat = 0) {
+    const dt = this._clock();
+    _focus.set(x, 0, z);
+    this.drive(dt, age, _focus, R, reveal, open, fade, beat, 1, false);
+  }
+
   /**
    * Drive a signature hosted in a spec-built group (the Atelier): the cast's
    * own art is in the group's local frame (scaled, turned, moved), so the
@@ -199,10 +218,7 @@ export class GravitySignature {
    * the cast's 0..1 clock.
    */
   tickGroup(group, lx, lz, lr, t) {
-    const now = frame.uTime.value;
-    let dt = this._last === undefined ? 0 : now - this._last;
-    if (!(dt >= 0) || dt > 0.1) dt = 1 / 60;
-    this._last = now;
+    const dt = this._clock();
     if (t < 0.02) this.spawn();
     const s = group.scale.x;
     const yaw = group.rotation.y;
@@ -374,74 +390,85 @@ export class GravitySignature {
 }
 
 /**
- * Wrap an ability class with the gravity signature without touching its body:
- * hooks are chained, so the host's own choreography, hits and timing are
- * unchanged. `opts.follow`: 'zone' (default) or 'front' for line casts.
+ * Put the gravity signature *under* an ability class: `class X extends
+ * withGravitySignature(Ability, ID, opts)`. Only the base class's public
+ * lifecycle (`spawn`, `update`, `destroy`, `dispose`) is wrapped — the cast's
+ * own hooks (`onSpawn`, `onTravel`, `onFade`…) override the base without ever
+ * knowing — so its choreography, hits and timing are untouched. The signature
+ * reads the base's phase machine: travel, then the impact phase 0..1, then the
+ * fade 1..2. `opts.follow`: 'zone' (default) or 'front' for line casts.
  */
 export function withGravitySignature(Base, id, opts = {}) {
   return class GravityHosted extends Base {
-    createShaders() {
-      super.createShaders();
-      this._gsig = new GravitySignature(this.ctx, this.group, id, opts);
-    }
-
-    onSpawn() {
-      super.onSpawn();
+    spawn(origin, direction, distance) {
+      super.spawn(origin, direction, distance);
+      this._gsig ??= new GravitySignature(this.ctx, this.group, id, opts);
       this._gsig.spawn();
     }
 
-    onTravel(dt) {
-      super.onTravel(dt);
-      this._gsig.tick(this, dt, 0);
+    update(dt) {
+      super.update(dt);
+      const sig = this._gsig;
+      if (!sig) return;
+      if (!this.isActive) {
+        sig.hide();
+        return;
+      }
+      let t = 0;
+      if (this.phase === AbilityPhase.IMPACT) t = saturate(this.impactTime / Math.max(1e-3, this.impactDuration));
+      else if (this.phase === AbilityPhase.FADE) t = 1 + saturate(this.fadeTime / Math.max(1e-3, this.fadeDuration));
+      sig.tick(this, dt, t);
     }
 
-    onFade(dt, t) {
-      super.onFade(dt, t);
-      this._gsig.tick(this, dt, t);
-    }
-
-    onDestroy() {
-      super.onDestroy();
-      this._gsig.hide();
+    destroy() {
+      super.destroy();
+      this._gsig?.hide();
     }
 
     dispose() {
-      this._gsig.dispose();
+      this._gsig?.dispose();
+      this._gsig = null;
       super.dispose();
     }
   };
 }
 
-/** Editor folder for the signature: call from a host's `buildEditor`. */
-export function buildGravitySignatureEditor(gui, c, Editor) {
-  const f = gui.addFolder('◉  Gravity signature');
-  const R = (key, min, max, step, label) => Editor.range(f, c, key, min, max, step, label);
-  R('gsWell', 0, 1, 0.01, 'sheet strength');
-  R('gsRadius', 0.5, 12, 0.05, 'sheet radius, line casts (m)');
-  R('gsReach', 0.6, 2, 0.01, 'sheet reach × zone radius');
-  R('gsDepth', 0, 3, 0.01, 'sheet depth (m)');
-  R('gsThroat', 0.05, 1, 0.01, 'funnel throat');
-  R('gsBowl', 0, 1, 0.01, 'bowl vs funnel');
-  R('gsPit', 0, 0.35, 0.005, 'black pit radius');
-  R('gsRings', 2, 20, 1, 'grid rings');
-  R('gsSpokes', 4, 48, 1, 'grid spokes');
-  R('gsLine', 0.002, 0.04, 0.001, 'grid line width');
-  R('gsGlow', 0, 6, 0.05, 'grid glow');
-  R('gsFlow', 0, 3, 0.01, 'inward flow (rings/s)');
-  R('gsTwist', 0, 3, 0.01, 'spiral wind (/s)');
-  R('gsLens', 0, 3, 0.01, 'warp strength');
-  R('gsRing', 0, 1, 0.01, 'Einstein ring');
-  R('gsRingSize', 0.1, 6, 0.01, 'ring size (m)');
-  R('gsRingHeight', 0, 5, 0.01, 'ring height (m)');
-  R('gsCore', 0, 1, 0.01, 'black core');
-  R('gsDisc', 0, 1, 0.01, 'accretion band');
-  R('gsPull', 0, 140, 1, 'infall streaks /s');
-  R('gsPullSpeed', 0.5, 14, 0.05, 'infall speed (m/s)');
-  R('gsPullSize', 0.01, 0.3, 0.005, 'infall streak width');
-  R('gsDebris', 0, 60, 1, 'infall chips /s');
-  f.addColor(c, 'gsColorA');
-  f.addColor(c, 'gsColorB');
-  f.addColor(c, 'gsColorC');
-  f.addColor(c, 'gsColorD');
+/**
+ * Editor controls for the signature, in a folder of the host's own editor.
+ * `kit` defaults to the production Editor (`{ range, addFolder, addColor }`);
+ * hosts with an editor kit of their own pass `{ sub, R, C }`.
+ */
+export function buildGravitySignatureEditor(parent, c, kit) {
+  const sub = kit?.sub ?? ((p, title) => p.addFolder(title));
+  const R = kit?.R ?? ((f, obj, key, min, max, step, label) => kit.range(f, obj, key, min, max, step, label));
+  const C = kit?.C ?? ((f, obj, key) => f.addColor(obj, key));
+  const f = sub(parent, 'Gravity signature');
+  R(f, c, 'gsWell', 0, 1, 0.01, 'sheet strength');
+  R(f, c, 'gsRadius', 0.5, 12, 0.05, 'sheet radius, line casts (m)');
+  R(f, c, 'gsReach', 0.6, 2, 0.01, 'sheet reach x zone radius');
+  R(f, c, 'gsDepth', -3, 3, 0.01, 'sheet depth (m, negative = dome)');
+  R(f, c, 'gsThroat', 0.05, 1, 0.01, 'funnel throat');
+  R(f, c, 'gsBowl', 0, 1, 0.01, 'bowl vs funnel');
+  R(f, c, 'gsPit', 0, 0.35, 0.005, 'black pit radius');
+  R(f, c, 'gsRings', 2, 20, 1, 'grid rings');
+  R(f, c, 'gsSpokes', 4, 48, 1, 'grid spokes');
+  R(f, c, 'gsLine', 0.002, 0.04, 0.001, 'grid line width');
+  R(f, c, 'gsGlow', 0, 6, 0.05, 'grid glow');
+  R(f, c, 'gsFlow', -3, 3, 0.01, 'inward flow (rings/s)');
+  R(f, c, 'gsTwist', -3, 3, 0.01, 'spiral wind (/s)');
+  R(f, c, 'gsLens', 0, 3, 0.01, 'warp strength');
+  R(f, c, 'gsRing', 0, 1, 0.01, 'Einstein ring');
+  R(f, c, 'gsRingSize', 0.1, 6, 0.01, 'ring size (m)');
+  R(f, c, 'gsRingHeight', 0, 5, 0.01, 'ring height (m)');
+  R(f, c, 'gsCore', 0, 1, 0.01, 'black core');
+  R(f, c, 'gsDisc', 0, 1, 0.01, 'accretion band');
+  R(f, c, 'gsPull', 0, 140, 1, 'infall streaks /s');
+  R(f, c, 'gsPullSpeed', 0.5, 14, 0.05, 'infall speed (m/s)');
+  R(f, c, 'gsPullSize', 0.01, 0.3, 0.005, 'infall streak width');
+  R(f, c, 'gsDebris', 0, 60, 1, 'infall chips /s');
+  C(f, c, 'gsColorA');
+  C(f, c, 'gsColorB');
+  C(f, c, 'gsColorC');
+  C(f, c, 'gsColorD');
   return f;
 }

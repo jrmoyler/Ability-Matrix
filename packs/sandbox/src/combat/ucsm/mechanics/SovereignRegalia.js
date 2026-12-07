@@ -309,7 +309,7 @@ export const ROYAL_REGALIA = {
     5,
     0.43,
     0.42,
-    'WARD',
+    'ARCANE',
     'rel.y*13.+abs(rel.x)*3.+rel.z*2.',
     [0.52, 1.18, 2.25, 0.98, 0.18],
     'stanceBasaltPlate',

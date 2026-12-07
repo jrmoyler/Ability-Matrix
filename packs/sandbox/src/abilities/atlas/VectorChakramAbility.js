@@ -23,6 +23,7 @@ import { frame } from '../../core/FrameUniforms.js';
 import { settings } from '../../config/settings.js';
 import { getColor } from '../../utils/color.js';
 import { saturate, lerp, Easing } from '../../utils/math.js';
+import { installForceImpact } from '../force-identity/ForceImpact.js';
 
 export const ID = 'chakram';
 
@@ -1172,3 +1173,6 @@ export function buildEditor(gui, c, Editor) {
   R(fb, c, 'throwShake', 0, 0.5, 0.005, 'shake on throw');
   fb.addColor(c, 'colorFlash').name('flash colour');
 }
+
+/** Force identity: every Force cast lands with a shock front, a fracture star and thrown slabs. */
+installForceImpact(VectorChakramAbility, { hot: '#fff3c0', mid: '#ffb43a', deep: '#4a2204', shard: '#54483a', dust: '#5b4f40', radius: (c) => 4.2 });

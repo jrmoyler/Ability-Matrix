@@ -7,6 +7,7 @@ import { paths } from './strokes/paths.js';
 import { ContactLight } from './ContactLight.js';
 import { Ability, AbilityPhase } from '../abilities/Ability.js';
 import { settings } from '../config/settings.js';
+import { createForceImpact } from '../abilities/force-identity/ForceImpact.js';
 
 // Art is authored in metres in a local frame. The same transform places its
 // visible contact and its hit volume in the arena, including rotated casts.
@@ -26,11 +27,28 @@ export function abilityFor(spell) {
       this.contacts = [];
       this.contactCount = 0;
       this.strike = this._strike.bind(this);
+      // Force identity: a Force blow lands as a shock front, fracture star and thrown slabs.
+      this.forceImpact = null;
+      if (spell.element === 'force') {
+        this.contactX = 0;
+        this.contactZ = 0;
+        this.forceImpact = createForceImpact(this, {
+          hot: '#ffe2c8', mid: '#e8743a', deep: '#241626', shard: '#4a4458', dust: '#4e4650',
+          gather: false,
+          life: (c) => c.duration - c.age,
+          radius: () => Math.max(2.2, spell.radius * 0.9),
+          focus: (c, out) => (c.contacted ? out.set(c.contactX, 0, c.contactZ) : out.copy(c.position))
+        });
+        // The art group is scaled and turned into the cast frame; the layer works in world space.
+        this.forceImpact.group.matrixAutoUpdate = false;
+        this.group.add(this.forceImpact.group);
+      }
     }
 
     get handlesOwnHits() { return true; }
 
     onSpawn() {
+      this.forceImpact?.reset();
       this.fullReach = this.length;
       this.contactLight.reset();
       this.contactVolume?.reset();
@@ -50,6 +68,10 @@ export function abilityFor(spell) {
     }
 
     _strike(key, x, z, radius) {
+      if (!this.contacted) {
+        this.contactX = this.group.position.x + (this.direction.z * x + this.direction.x * z) * this.scale;
+        this.contactZ = this.group.position.z + (this.direction.z * z - this.direction.x * x) * this.scale;
+      }
       this.contacted = true;
       if (!this.contactLight.reduced) this.relief?.strike(this.age, x, z, radius);
       const dx = this.direction.x, dz = this.direction.z;
@@ -143,6 +165,11 @@ export function abilityFor(spell) {
         this.ctx.lights.set(this.light, this.lightPoint, getColor(lightColor),
           radiance + this.lightBoost * Math.min(1, lightIntensity), lightRadius * (1 + this.lightBoost * 0.02), dt);
         this.lightBoost = Math.max(0, this.lightBoost - (4.5 * this.lightBoost + 0.5) * dt);
+      }
+      if (this.forceImpact) {
+        this.forceImpact.update(this, dt);
+        this.forceImpact.group.matrix.copy(this.group.matrix).invert();
+        this.forceImpact.group.matrixWorldNeedsUpdate = true;
       }
       if (this.duration - this.age < 1e-9) this.phase = AbilityPhase.DONE;
     }

@@ -372,8 +372,9 @@ export const COSMIC_SETTINGS = {
 /** Expose every COSMIC_SETTINGS key in a folder, so each stays a live slider. */
 export function addCosmicEditor(parent, c, Editor, title = 'Cosmic · Stars & dust', omit = []) {
   const f = parent.addFolder(title);
+  const range = Editor?.range ?? ((folder, obj, key, lo, hi, step, label) => folder.add(obj, key, lo, hi, step).name?.(label ?? key));
   const R = (folder, obj, key, lo, hi, step, label) => {
-    if (!omit.includes(key) && key in obj) Editor.range(folder, obj, key, lo, hi, step, label);
+    if (!omit.includes(key) && key in obj) range(folder, obj, key, lo, hi, step, label);
   };
   R(f, c, 'cosmicStars', 0, 900, 1, 'stars');
   R(f, c, 'cosmicSize', 0.01, 0.5, 0.005, 'star size (m)');
@@ -388,7 +389,7 @@ export function addCosmicEditor(parent, c, Editor, title = 'Cosmic · Stars & du
   R(f, c, 'cosmicStarGlow', 0, 3, 0.01, 'plasma star glow');
   for (const k of ['cosmicColorHot', 'cosmicColorTint', 'cosmicColorBody', 'cosmicColorDeep', 'cosmicColorShift']) {
     if (omit.includes(k) || !(k in c)) continue;
-    f.addColor(c, k).name(k.replace('cosmicColor', 'colour '));
+    f.addColor(c, k).name?.(k.replace('cosmicColor', 'colour '));
   }
   return f;
 }

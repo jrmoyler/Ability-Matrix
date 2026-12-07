@@ -30,6 +30,7 @@ import {
 import { MECHANIC_PRESETS as P, MECHANIC_VARIANTS } from './presets.js';
 import { buildStanceRig, buildStancePhase, initStanceResources } from './stance-presentation.js';
 import { buildWeaveAnchor, buildWeaveAnchorSurface, buildWeaveLink, buildWeaveCue, weaveMaterial } from './WeavePresentation.js';
+import { driveBentSpace, disposeBentSpace } from './GravityMechanicSpace.js';
 import { buildWorldshapeTelegraph, buildWorldshapeVariant, buildWorldshapePulse, animateWorldshape } from './worldshapeVisuals.js';
 const TAU = Math.PI * 2;
 const up = new Vector3(0, 1, 0);
@@ -495,6 +496,7 @@ export class MechanicPresentation {
         for (const skeleton of skeletons) skeleton.dispose();
       }
       i.g.userData.tectonicGeometry?.dispose();
+      disposeBentSpace(i);
       this.scene.remove(i.g);
       this.items.delete(id);
     }
@@ -647,6 +649,7 @@ export class MechanicPresentation {
         i.g.scale.set(exit, exit * exit, exit);
         animateWorldshape(i.g, age, this.reducedMotion);
       }
+      driveBentSpace(i, age, i.kind === 'worldshape' ? i.g.scale.x : 1 - (i.g.userData.vfxExit ?? 0));
     }
     this.effects = this.effects.filter((id) => this.items.has(id));
   }

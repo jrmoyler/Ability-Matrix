@@ -170,5 +170,23 @@ export default {
     shakeFrequency: 16,
     birthFlash: 0.14, // (× explosion intensity)
     ruptureFlash: 0.2,
+
+    /* --- cosmic identity: stars, dust and a plasma star --- */
+    cosmicStars: 640, // stars in the field
+    cosmicSize: 0.1, // star size, metres
+    cosmicSpread: 1, // field radius multiplier
+    cosmicSpin: 0.45, // field rotation, rad/s
+    cosmicBright: 1, // star brightness
+    cosmicDust: 0.7, // nebula dust opacity (0 hides)
+    cosmicShift: 0, // pull every star toward the shift colour
+    cosmicColorHot: '#fffaf0', // star core
+    cosmicColorTint: '#cdd8ff', // star tint
+    cosmicColorBody: '#a98bff', // star body
+    cosmicColorDeep: '#12082c', // dust deep tone
+    cosmicColorShift: '#ff5a3c', // shifted colour
+    cosmicTilt: 0.5, // disc tilt toward the camera, radians
+    cosmicLift: 1.35, // disc height above the floor, metres
+    cosmicStarRadius: 0.34, // plasma star radius, metres
+    cosmicStarGlow: 1 // plasma star and flare brightness
   },
 };

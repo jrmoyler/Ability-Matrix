@@ -40,6 +40,9 @@ import config from './config.js';
 import { withGravitySignature, buildGravitySignatureEditor } from '../../gravity/GravitySignature.js';
 export { config };
 export const ID = config.id;
+
+/** The engine's base class, with the gravity signature layered under the cast's own choreography. */
+const GravityBase = withGravitySignature(BaseAbility, ID, {});
 export const UID = 'matrix-expansion/equivalence-engine';
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -196,7 +199,7 @@ export function slamTilt(c) {
  * one landed; every dimension, colour, count and timing is read from
  * `settings.equivalenceEngine` every frame.
  */
-class AbilityBase extends BaseAbility {
+export class Ability extends GravityBase {
   constructor(ctx) {
     super(ID, ctx);
   }
@@ -864,6 +867,3 @@ export function buildEditor(gui, c, Editor) {
 
   return folder;
 }
-
-/** Gravity signature (sheet, lens, warp, infall) layered over the cast's own choreography. */
-export const Ability = withGravitySignature(AbilityBase, ID, {});

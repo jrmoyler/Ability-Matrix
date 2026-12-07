@@ -375,6 +375,30 @@ export function createBladeMaterial() {
   return material;
 }
 
+/**
+ * An afterimage of the crescent: the same vertex-stage blade, redrawn from a
+ * snapshot of where it was a few frames ago, as additive gold light. `uGhost`
+ * (0..1) is its remaining life. Kept as a separate program so the lit blade is
+ * untouched.
+ */
+export function createBladeGhostMaterial() {
+  const material = createBladeMaterial();
+  material.uniforms.uGhost = { value: 0 };
+  material.fragmentShader =
+    'uniform float uGhost;\n' +
+    METAL_FRAGMENT.replace(
+      'gl_FragColor = vec4(color, 1.0);',
+      `float gh = uGhost;
+    vec3 gcol = color * 0.30 + uEdgeHot * (0.20 + 1.6 * edge * edge) + uRim * (0.25 + 1.4 * rim) * 0.9;
+    gl_FragColor = vec4(gcol * gh, gh);`
+    );
+  material.transparent = true;
+  material.depthWrite = false;
+  material.blending = AdditiveBlending;
+  material.needsUpdate = true;
+  return material;
+}
+
 /** The rod, pivot to collar. */
 export function createRodMaterial() {
   const material = metalMaterial(ROD_VERTEX, {

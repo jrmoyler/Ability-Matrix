@@ -125,10 +125,14 @@ export const stormSpells=[
     }
     a.mark('rod',0,0,.55,0,1.2,1.1,1.2);a.link(3,0,1.36,0,cos(h)*1.76,1.36,sin(h)*1.76,.27);
     a.mark('terminal',1,cos(h)*1.76,1.47,sin(h)*1.76,.43,.45,.43);
+    flash(a,cos(h)*1.76,1.5,sin(h)*1.76,.7,1.4);
+    // The rotor throws a hairline arc to each spoke as it sweeps past.
+    for(let i=0;i<5;i++){const k=i*tau/5;let d=Math.abs(((h-k)%tau+tau*1.5)%tau-tau/2);if(d<.9)spark(a,cos(h)*1.76,1.5,sin(h)*1.76,cos(k)*2.62,1.05,sin(k)*2.62,t+i*.03,.09,{forks:2,jag:.14,intensity:1.2+(.9-d)});}
     for(let i=0;i<5;i++){
       const k=i*tau/5,x=cos(k)*2.62,z=sin(k)*2.62;
       a.mark('capstone',0,x,.16,z,.94,.40,.87,0,-k);
       a.mark('terminal',3,x,.36,z,.69,.58,.69);
+      flash(a,x,1.05,z,.4+.12*sin(t*40+i*2),.8);
       for(let j=0;j<3;j++)a.mark('ring',j%2?3:0,x,.44+.13*j,z,.56-.07*j,.56-.07*j,.4,Math.PI/2);
       a.link(3,cos(k)*1.07,.23,sin(k)*1.07,x,.22,z,.11);
       a.mark('rod',1,x,.46,z,.26,.88,.26);a.mark('terminal',3,x,1,z,.52,.52,.52);
@@ -136,9 +140,11 @@ export const stormSpells=[
       if(active){
         a.mark('lens',2,x,1.13,z,.37,.30,.37);
         const px=cos(h)*1.76,pz=sin(h)*1.76,hump=1.82+.33*sin(h*2+t*16);
-        spark(a,px,1.51,pz,x*.85,hump,z*.85,t,.16);
-        spark(a,x*.85,hump,z*.85,x,1,z,t,.16);
-        spark(a,x,1,z,x*.94,.08,z*.94,t+.3,.08);
+        spark(a,px,1.51,pz,x*.85,hump+.35,z*.85,t,.3,{forks:4,forkLen:.4,jag:.16,intensity:2.3});
+        spark(a,x*.85,hump+.35,z*.85,x,1,z,t,.3,{forks:3,forkLen:.4,jag:.2,intensity:2.3});
+        spark(a,x,1,z,x*.94,.08,z*.94,t+.3,.16,{forks:3,forkLen:.45,intensity:2});
+        // The arc rears into a standing column over the spoke it fired down.
+        spark(a,x*.85,hump+.35,z*.85,x*.7,hump+1.9,z*.7,t+.7,.2,{forks:4,forkLen:.35,jag:.14,intensity:1.8});
         a.mark('lens',2,x*.85,hump,z*.85,.34,.26,.34);flash(a,x,1.05,z,.75,1.7);flash(a,px,1.51,pz,.6,1.5);hit(i,x,z,1.24);
       }
     }
@@ -164,7 +170,7 @@ export const stormSpells=[
     spark(a,lateral(idx+1),.55,(idx+1)*r/6,x,y,z,t+.05,.08,{forks:2,intensity:1.6});
     // The seam that is already sewn stays live: a low crackling arc between
     // each pair of pins the shuttle has passed.
-    for(let j=0;j<idx;j++)spark(a,lateral(j),.3,j*r/6,lateral(j+1),.3,(j+1)*r/6,t+j*.011,.05,{forks:1,jag:.09,intensity:1.2,taper:.9});
+    for(let j=0;j<idx;j++)spark(a,lateral(j),.3,j*r/6,lateral(j+1),.3,(j+1)*r/6,t+j*.011,.05,{forks:2,forkLen:.22,jag:.12,intensity:1.5,taper:.9});
     flash(a,x,y,z,.85,1.7);flash(a,lateral(idx),.9,idx*r/6,.6,1.5);flash(a,lateral(idx+1),.9,(idx+1)*r/6,.6,1.3);
     if(t>.08&&t<.89)hit(idx,x,z,1.12);
   }),
@@ -195,19 +201,23 @@ export const stormSpells=[
     a.link(3,elbowX,1.99,elbowZ,x,1.36,z,.125);
     a.mark('terminal',0,x,1.37,z,.47,.34,.56);
     a.mark('needle',2,x,1,z,.39,.86,.39);
-    spark(a,x,.68,z,x,.28,z,t,.1,{forks:2,intensity:1.8});flash(a,x,.5,z,.7,1.6);
+    spark(a,x,.68,z,x,.28,z,t,.16,{forks:3,forkLen:.45,intensity:2.2});flash(a,x,.5,z,.9,1.8);
+    // The tone arm is live end to end, and a hot arc runs from the needle in to the spindle.
+    spark(a,-2.8,2.17,-1.9,x,1.05,z,t+.3,.12,{forks:3,forkLen:.28,jag:.12,intensity:1.8});
+    if(t>.14&&t<.78){spark(a,x,.55,z,0,.6,0,t+.5,.1,{forks:3,jag:.14,intensity:1.5});flash(a,0,.62,0,.8,1.3);}
     // The pickup arcs along the groove it has just played.
-    for(let j=1;j<4;j++){const tt=Math.max(.14,t-j*.03);if(tt<.14||t<.14)break;const ang=tt*tau*1.43,dd=2.78*(1-ease(ramp(tt,.14,.76)));spark(a,cos(ang)*dd,.45,sin(ang)*dd,x,.55,z,t+j*.2,.05,{forks:1,jag:.1,intensity:1.1});}
+    for(let j=1;j<4;j++){const tt=Math.max(.14,t-j*.03);if(tt<.14||t<.14)break;const ang=tt*tau*1.43,dd=2.78*(1-ease(ramp(tt,.14,.76)));spark(a,cos(ang)*dd,.45,sin(ang)*dd,x,.55,z,t+j*.2,.07,{forks:1,jag:.1,intensity:1.3});}
     if(t>.14&&t<.75)hit(0,x,z,.82);
     if(t>.71){
       const beat=ramp(t,.71,.97),height=2.5*arch(beat),reach=2.1*ease(beat);
       a.mark('terminal',2,0,.58+height,0,.48,.76,.48);
       for(let j=0;j<4;j++){
         const k=j*tau/4+.3;
-        spark(a,0,.66+height,0,cos(k)*reach,.39,sin(k)*reach,t+j,.14,{forks:3,intensity:2});
+        spark(a,0,.66+height,0,cos(k)*reach,.39,sin(k)*reach,t+j,.2,{forks:4,forkLen:.4,intensity:2.4});
         flash(a,cos(k)*reach,.4,sin(k)*reach,.55,1.4);
       }
-      flash(a,0,.66+height,0,1.0,1.9);
+      flash(a,0,.66+height,0,1.3,2.2);
+      spark(a,0,.7+height,0,.15,.7+height+3.4,-.1,t+.9,.24,{forks:5,forkLen:.3,jag:.12,intensity:2.4,flash:.7});
       fringe(a,beat,0,.35,0,12,1.93,1.32);if(beat>.12&&beat<.68)hit(1,0,0,1.7);
     }
   }),

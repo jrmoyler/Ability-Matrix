@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, Mesh, PlaneGeometry, Quaternion, Vector3 } from 'three';
-import { Ability } from '../Ability.js';
+import { Ability as BaseAbility } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
@@ -25,6 +25,9 @@ import { saturate, Easing } from '../../utils/math.js';
 
 import { withGravitySignature, buildGravitySignatureEditor } from '../gravity/GravitySignature.js';
 export const ID = 'perigee';
+
+/** The cast's own class, with the gravity signature (sheet, lens, warp, infall) layered under it. */
+const Ability = withGravitySignature(BaseAbility, ID, {});
 
 const TWIST = 'stamp';
 const ARCH = 'halo';
@@ -196,7 +199,7 @@ function shapeHalo(geometry, width, depth, blocks, lump) {
  * Every metre, rate and colour is read from `settings.perigee` each frame.
  * A cast only captures a seed and an integrated spin.
  */
-class PerigeeHaloAbilityBase extends Ability {
+export class PerigeeHaloAbility extends Ability {
   constructor(ctx) {
     super(ID, ctx);
   }
@@ -1393,6 +1396,3 @@ export function buildEditor(gui, c, Editor) {
   R(light, c, 'lightFlicker', 0, 1, 0.01, 'flicker');
   R(light, c, 'impactLight', 0, 40, 0.5, 'light punch');
 }
-
-/** Gravity signature (sheet, lens, warp, infall) layered over the cast's own choreography. */
-export const PerigeeHaloAbility = withGravitySignature(PerigeeHaloAbilityBase, ID, {});

@@ -1,9 +1,53 @@
 import { gravitySurface } from '../surfaces/gravity.js';
 import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
+import { GravitySignature } from '../../abilities/gravity/GravitySignature.js';
 const iron=['#dfbb99','#fff0b9','#a16fff','#7aa9b3'];
 function gravity(id,label,hint,cast,range,radius,duration,paint) {
   return spell({id,label,hint,element:'gravity',contactScale:id==='monolithcascade'?.27:.56,cast,range,radius,duration},iron,paint);
 }
+/**
+ * Bent space under each gravity cast. The Atelier casts are built from a
+ * brush kit and know nothing of the sandbox's particle engine, so each one
+ * carries a particle-free GravitySignature (sheet, lens, warp) hosted in its
+ * own group: a gravity well gold-gridded into the floor that follows the
+ * mass, and an Einstein ring of bent light where the cast hangs matter in the
+ * air. `at(t, d)` is where the well sits in the cast's local frame.
+ */
+const BENT = {
+  // The moon drags a well along the line; the debris lanes fall into it.
+  rochelimit: { at: (t, d) => [0, d * (.07 + .51 * phase(t, .025, .68) + .2 * phase(t, .49, .89))], radius: 3.1, set: { gsDepth: .9, gsRing: .85, gsRingSize: 1.7, gsRingHeight: 1.55, gsCore: .5, gsDisc: .55, gsFlow: .6 } },
+  // Plates rise on a long shelf of lifted space, then drop into the floor.
+  tidalterrace: { at: (t, d) => [0, d * .5], radius: 5.6, set: { gsDepth: 1.1, gsRing: 0, gsGlow: 1.7, gsThroat: .55, gsBowl: .8, gsRings: 12, gsSpokes: 32 } },
+  // Weight reversed: the sheet bulges up and its lines flow outward.
+  inversionrain: { at: () => [0, 0], radius: 3.7, set: { gsDepth: -.85, gsFlow: -.6, gsTwist: -.7, gsRing: .8, gsRingSize: 1.7, gsRingHeight: 2.6, gsColorB: '#ffd9a8', gsColorC: '#c25bd9' } },
+  // A caliper bite: a tight pinching well between the jaws.
+  masscalipers: { at: () => [0, 0], radius: 3.9, set: { gsDepth: 1.05, gsThroat: .2, gsPit: .1, gsRing: .7, gsRingSize: 1.3, gsRingHeight: .8, gsFlow: .9 } },
+  // The topple front carries a well down the line.
+  monolithcascade: { at: (t, d) => [0, d * Math.min(.96, .08 + .88 * phase(t, .1, .8))], radius: 3.3, set: { gsDepth: .95, gsRing: 0, gsGlow: 1.8, gsFlow: .8, gsThroat: .26 } }
+};
+
+function withBentSpace(spec) {
+  const bent = BENT[spec.id];
+  if (!bent) return spec;
+  return {
+    ...spec,
+    build(group) {
+      const state = spec.build(group);
+      state.bentGroup = group;
+      state.bent = new GravitySignature(null, group, spec.id, { defaults: bent.set });
+      return state;
+    },
+    update(state, t, reach, strike) {
+      spec.update(state, t, reach, strike);
+      // The surface keeps the reduced-motion preference it read at t=0: the
+      // bent space is motion too, so it stands down with it.
+      if (state.reduced || t <= 0 || t >= 1) return state.bent.hide();
+      const [x, z] = bent.at(t, reach);
+      state.bent.tickGroup(state.bentGroup, x, z, bent.radius, t);
+    }
+  };
+}
+
 export const gravities=[
   gravity('rochelimit','Roche Limit','A layered moon stretches and splits under tidal stress. The broken hemispheres shear into two debris lanes with a safe gap between them.','line',23,1.75,2.65,(b,t,d,hit)=>{
     const transit=phase(t,.025,.68),tear=phase(t,.24,.70),run=phase(t,.49,.89);
@@ -171,4 +215,4 @@ export const gravities=[
       }
     }
   })
-].map(gravitySurface);
+].map(gravitySurface).map(withBentSpace);

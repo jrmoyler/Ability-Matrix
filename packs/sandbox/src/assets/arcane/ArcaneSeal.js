@@ -87,25 +87,25 @@ const FLOOR_FRAGMENT = /* glsl */ `
     // Rings: gold rails, violet backing rails.
     float ringGold = line(r - 0.972, 0.014) + line(r - 0.70, 0.010) + line(r - 0.335, 0.010);
     float ringBody = line(r - 0.940, 0.008) + line(r - 0.725, 0.008) + line(r - 0.36, 0.007) + line(r - 0.50, 0.007);
-    glow += uGold * ringGold * 1.5 + uBody * ringBody * 1.9;
+    glow += uGold * ringGold * 1.05 + uBody * ringBody * 1.5;
 
     // Tick marks on the outer collar.
     float tk = abs(fract((a + uSpin * 0.35) / TAU * 72.0) - 0.5);
     float tick = (1.0 - smoothstep(0.05, 0.16, tk)) * step(0.945, r) * step(r, 0.968);
-    glow += uTint * tick * 0.9;
+    glow += uTint * tick * 0.7;
 
     // Outer glyph band, turning with the cast.
     float aa = (a + uSpin) / TAU + 1.0;
     float bandV = (r - 0.728) / (0.935 - 0.728);
-    float outerRunes = (bandV > 0.0 && bandV < 1.0) ? runeBand(aa, bandV, 30.0, 3.0, 0.07) : 0.0;
-    glow += mix(uTint, uCore, 0.45) * outerRunes * 2.4 * pulse;
+    float outerRunes = (bandV > 0.0 && bandV < 1.0) ? runeBand(aa, bandV, 30.0, 3.0, 0.05) : 0.0;
+    glow += mix(uTint, uCore, 0.2) * outerRunes * 1.35 * pulse;
     alpha = max(alpha, outerRunes * 0.4 * wipe);
 
     // Inner glyph band, turning the other way.
     float ab = (a - uSpin * 1.4) / TAU + 1.0;
     float innerV = (r - 0.365) / (0.495 - 0.365);
-    float innerRunes = (innerV > 0.0 && innerV < 1.0) ? runeBand(ab, innerV, 15.0, 41.0, 0.085) : 0.0;
-    glow += mix(uGold, uCore, 0.5) * innerRunes * 2.2 * pulse;
+    float innerRunes = (innerV > 0.0 && innerV < 1.0) ? runeBand(ab, innerV, 15.0, 41.0, 0.06) : 0.0;
+    glow += mix(uGold, uCore, 0.25) * innerRunes * 1.4 * pulse;
 
     // Heptagram {7/3}: seven chords, slowly counter-turning.
     float rot = -uSpin * 0.55;
@@ -118,22 +118,22 @@ const FLOOR_FRAGMENT = /* glsl */ `
       star = min(star, seg(vP, p0, p1));
     }
     float starLine = (1.0 - smoothstep(0.0, 0.011, star)) * step(r, 0.70) * step(0.335, r);
-    glow += mix(uBody, uTint, 0.55) * starLine * 1.9 * pulse;
+    glow += mix(uBody, uTint, 0.5) * starLine * 1.35 * pulse;
     // Vertices carry small nodes.
     float node = 0.0;
     for (int i = 0; i < 7; i++) {
       float an = rot + float(i) * TAU / 7.0;
       node = max(node, 1.0 - smoothstep(0.012, 0.03, length(vP - vec2(cos(an), sin(an)) * 0.69)));
     }
-    glow += uCore * node * 2.2;
+    glow += uCore * node * 1.3;
 
     // Heart of the seal.
     float heart = exp(-r * r * 90.0) * (0.8 + 0.2 * sin(uTime * 3.2));
-    glow += mix(uTint, uCore, 0.6) * heart * 2.4;
+    glow += mix(uTint, uCore, 0.6) * heart * 1.6;
     float spokes = line(fract((a - uSpin * 0.2) / TAU * 7.0 + 0.5) - 0.5, 0.02) * step(r, 0.335) * step(0.05, r);
-    glow += uBody * spokes * 1.1;
+    glow += uBody * spokes * 0.8;
 
-    glow += uCore * lead * 2.6;
+    glow += uCore * lead * 1.8;
     glow *= wipe * uGlow;
     float aout = clamp(alpha + dot(glow, vec3(0.2)) * 0.5, 0.0, 1.0) * uAlpha;
     gl_FragColor = vec4((rgb * wipe + glow) * uAlpha, aout);
@@ -158,9 +158,9 @@ const RING_FRAGMENT = /* glsl */ `
     if (uAlpha < 0.003) discard;
     float edge = min(v, 1.0 - v);
     float rails = (1.0 - smoothstep(0.0, 0.05, edge)) + 0.55 * line(edge - 0.115, 0.018);
-    float runes = (v > 0.2 && v < 0.8) ? runeBand(vUv.x, (v - 0.2) / 0.6, uCells, uSeed, 0.075) : 0.0;
+    float runes = (v > 0.2 && v < 0.8) ? runeBand(vUv.x, (v - 0.2) / 0.6, uCells, uSeed, 0.052) : 0.0;
     float sweep = pow(0.5 + 0.5 * cos((vUv.x - uSweep) * TAU), 6.0);
-    vec3 glow = uGold * rails * 1.7 + mix(uTint, uCore, 0.5 + 0.5 * sweep) * runes * (2.0 + 2.2 * sweep);
+    vec3 glow = uGold * rails * 1.1 + mix(uTint, uCore, 0.15 + 0.55 * sweep) * runes * (1.25 + 1.4 * sweep);
     float fade = smoothstep(0.0, 0.08, edge);
     float alpha = (0.34 * fade + rails * 0.5 + runes * 0.4);
     vec3 rgb = uDeep * 0.34 * fade;

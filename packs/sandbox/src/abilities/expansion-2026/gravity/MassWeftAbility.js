@@ -1,5 +1,5 @@
 import { Color, Group, Mesh, Vector3 } from 'three';
-import { Ability, AbilityPhase } from '../../Ability.js';
+import { Ability as BaseAbility, AbilityPhase } from '../../Ability.js';
 import { settings, CAST_ANIMATIONS } from '../../../config/settings.js';
 import { LAYER } from '../../../core/Layers.js';
 import { frame } from '../../../core/FrameUniforms.js';
@@ -37,6 +37,9 @@ import { withGravitySignature, buildGravitySignatureEditor } from '../../gravity
 export { gravityRibbonGeometry, gravityFilamentGeometry, compressionRingGeometry };
 
 export const ID = 'exp-mass-weft';
+
+/** The shuttle's base class, with the gravity signature layered under the cast's own choreography. */
+const GravityBase = withGravitySignature(BaseAbility, ID, { follow: 'front' });
 export const UID = 'matrix-expansion/mass-weft';
 
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -163,7 +166,7 @@ function distanceToSegment(px, pz, ax, az, bx, bz) {
  * slider. `settings.global.lifetime` scales the staged clock, so pulses keep
  * their count when the global lifetime is dragged.
  */
-class MassWeftAbilityBase extends Ability {
+export class MassWeftAbility extends GravityBase {
   constructor(ctx) {
     super(ID, ctx);
   }
@@ -871,7 +874,7 @@ function editorKit(Editor) {
 export function buildEditor(gui, c, Editor) {
   const { R, C, G, sub, anim } = editorKit(Editor);
   const f = gui.addFolder('◎  Mass Weft');
-  buildGravitySignatureEditor(f, c, Editor);
+  buildGravitySignatureEditor(f, c, { sub, R, C });
 
   const cast = sub(f, 'The cast');
   R(cast, c, 'range', 1, 48, 0.1, 'max range');
@@ -1009,6 +1012,3 @@ export function buildEditor(gui, c, Editor) {
   C(light, c, 'lightColor', 'colour');
   return f;
 }
-
-/** Gravity signature (sheet, lens, warp, infall) layered over the cast's own choreography. */
-export const MassWeftAbility = withGravitySignature(MassWeftAbilityBase, ID, {follow:'front'});

@@ -181,7 +181,7 @@ export const finalCounterArt = {
     '#ffda9e',
     '#8a674e',
     'gold',
-    'WARD',
+    'ARCANE',
     5,
     (i, n, impact) => {
       const a = (i * tau) / n;
