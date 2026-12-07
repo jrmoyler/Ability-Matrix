@@ -110,13 +110,13 @@ export default {
     knotGlow: 2.6,
 
     /* --- 5 · the new rock --- */
-    plateCount: 14, // shell plates condensed at the knots (≤ 40)
-    plateSize: 0.32, // plate size (× radius)
+    plateCount: 10, // shell plates condensed at the knots (≤ 40)
+    plateSize: 0.14, // plate size (× radius)
     plateThrow: 9, // outward speed when the shell is born (m/s)
     plateLift: 5, // upward speed (m/s)
     plateGravity: 14, // fall (m/s²)
     plateSpin: 6, // tumble (rad/s)
-    rockColor: '#2a2140',
+    rockColor: '#0b0a14',
     rockRoughness: 0.55,
     rockMetalness: 0.35,
     rockVeinGlow: 0.3, // violet glow in the plates' seams
