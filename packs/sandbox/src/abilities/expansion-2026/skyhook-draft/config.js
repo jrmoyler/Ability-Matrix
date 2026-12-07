@@ -71,23 +71,23 @@ export default {
     hookSwayRate: 1.6, // swing rate (rad/s)
     seedSize: 0.16, // the hook at the hand (× full size)
     handHeight: 1.25, // where the hook coils at the caster (m)
-    streamTwist: 3.5, // streamlines wind round the tube (turns along it)
+    streamTwist: 2.2, // streamlines wind round the tube (turns along it)
     streamSpeed: 2.6, // streamlines flow up the tube at
     streamCount: 7, // streamlines round the tube
-    coreGlow: 2.2, // brightness of the streamline core
+    coreGlow: 1.5, // brightness of the streamline core
     sheathOpacity: 0.85, // the storm-dust sheath round the core
     sheathScale: 1.45, // sheath radius (× tube radius)
     hookFresnel: 2.2, // rim sharpness
 
     /* --- 2 · the draft (streamline braid) --- */
     ribbonCount: 9, // streamlines in the braid (≤ 12)
-    ribbonWidth: 0.2, // (m)
+    ribbonWidth: 0.34, // (m)
     ribbonHeight: 0.35, // the braid rides this high (m)
     ribbonLayer: 0.55, // the braid's height spread (m)
-    ribbonWave: 0.22, // wave amplitude (m)
-    ribbonWaveLength: 3.2, // (m)
+    ribbonWave: 0.34, // wave amplitude (m)
+    ribbonWaveLength: 5.2, // (m)
     ribbonFlow: 6, // dashes flow downstream at (m/s)
-    ribbonDash: 2.4, // dash spacing (m)
+    ribbonDash: 4, // dash spacing (m)
     ribbonGlow: 1.6,
     ribbonClimb: 0.75, // how far up the stem the braid climbs (× hook height)
 

@@ -167,6 +167,7 @@ export function createTimeDial(options = {}) {
   });
   const { face: faceGeo, gear: gearGeo, minute: minuteGeo, hour: hourGeo } = geometries(options);
 
+  const maxRelief = options.maxRelief ?? 0.7;
   const group = new Group();
   group.visible = false;
   group.matrixAutoUpdate = true;
@@ -181,12 +182,12 @@ export function createTimeDial(options = {}) {
   const face = mk(faceGeo);
   const gear = mk(gearGeo);
   gear.scale.setScalar(0.3);
-  gear.position.y = 0.2;
+  gear.position.y = 0.16;
   const hub = new Group();
   const minute = mk(minuteGeo);
   const hour = mk(hourGeo);
-  minute.position.y = 0.34;
-  hour.position.y = 0.3;
+  minute.position.y = 0.26;
+  hour.position.y = 0.22;
   hub.add(minute, hour);
   group.add(face, gear, hub);
   // Spare transform parent for upright dials: the tilt spins the whole disc about X.
@@ -209,7 +210,8 @@ export function createTimeDial(options = {}) {
       if (!group.visible) return;
       group.position.set(x, y, z);
       group.rotation.set(tilt, yaw, 0, 'YXZ');
-      group.scale.setScalar(radius);
+      // The plate is thin: height (the dial's own Y) stays a few centimetres however wide the face is.
+      group.scale.set(radius, Math.min(radius, maxRelief), radius);
       material.opacity = alpha > 1 ? 1 : alpha;
       // An upright dial is read from its front, where +X runs right-to-left: mirror the hands.
       const m = tilt < -0.7 ? -1 : 1;

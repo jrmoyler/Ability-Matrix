@@ -20,7 +20,7 @@ function halfRow(sign, flip, row, pleats, depth, seed) {
       const span = (flip ? 1 - t : t) * 0.5 * sign;
       c[0] = span * 2; // -1..1 across, scaled by half-width in update
       c[1] = 0;
-      c[2] = Math.sin((span * 2 * pleats + row * 0.9) * Math.PI) * depth;
+      c[2] = Math.sin((span * 2 * pleats + row * 0.9) * Math.PI) * depth * 0.5;
       w[0] = 0;
       w[1] = 1;
       w[2] = 0;
@@ -36,12 +36,12 @@ export function createSignature() {
   const geos = [];
   for (let r = 0; r < ROWS; r++) {
     const flip = r % 2 === 1;
-    const left = halfRow(-1, flip, r, 4.5, 0.12, r * 0.17 + 0.2);
-    const right = halfRow(1, !flip, r, 4.5, 0.12, r * 0.17 + 0.6);
+    const left = halfRow(-1, flip, r, 1.5, 0.1, r * 0.17 + 0.2);
+    const right = halfRow(1, !flip, r, 1.5, 0.1, r * 0.17 + 0.6);
     const geoL = ribbons([left]);
     const geoR = ribbons([right]);
     const mat = airMaterial();
-    mat.uniforms.uLanes.value = 4;
+    mat.uniforms.uLanes.value = 2;
     mat.uniforms.uFlow.value = 2.4;
     mats.push(mat);
     geos.push(geoL, geoR);
@@ -75,7 +75,7 @@ export function createSignature() {
         const lift = wall.lift * (0.3 + 0.7 * f);
         row.holder.position.set(wall.shift * shiftDir * 0.6, (0.15 + r * rowH) * wall.grow + lift, 0.15 * f);
         const sx = half * (0.92 - 0.1 * f) * (0.4 + 0.6 * wall.grow);
-        row.mL.scale.set(sx, rowH * 0.62, 1);
+        row.mL.scale.set(sx, rowH * 0.8, 1);
         row.mR.scale.copy(row.mL.scale);
         row.mL.position.x = -wall.split * 0.5;
         row.mR.position.x = wall.split * 0.5;

@@ -2,7 +2,7 @@
 // helical streamers climbing through them and a cloud of leaves and dust flakes carried round.
 // Nothing here is solid; every surface is a flowing streak ribbon.
 import { Group } from 'three';
-import { TAU, strip, ribbons, airMaterial, airMesh, ramp, leafCloud } from './WindAir.js';
+import { TAU, strip, ribbons, airMaterial, airMesh, ramp, leafCloud, helixFunnel } from './WindAir.js';
 
 const TIERS = 4;
 const ARMS = 3;
@@ -33,33 +33,6 @@ function armGeometry(radius) {
   return ribbons(list);
 }
 
-function funnelGeometry(radius, height) {
-  const list = [];
-  const n = 5;
-  for (let k = 0; k < n; k++) {
-    const a0 = (TAU * k) / n;
-    const dir = 1;
-    list.push(
-      strip(
-        64,
-        (t, c, w) => {
-          const ang = a0 + dir * TAU * 1.35 * t;
-          const r = radius * (0.2 + 0.62 * Math.pow(t, 1.3));
-          c[0] = Math.cos(ang) * r;
-          c[1] = height * t;
-          c[2] = Math.sin(ang) * r;
-          const hw = 0.2 + 0.26 * Math.sin(Math.PI * t);
-          w[0] = 0;
-          w[1] = hw;
-          w[2] = 0;
-        },
-        k * 0.19 + 0.5
-      )
-    );
-  }
-  return ribbons(list);
-}
-
 export function createSignature() {
   const group = new Group();
   const inner = new Group();
@@ -72,7 +45,7 @@ export function createSignature() {
   funnelMat.uniforms.uFlow.value = 1.1;
   funnelMat.uniforms.uHead.value = 0.4;
   const armGeo = armGeometry(1);
-  const funnelGeo = funnelGeometry(1, 1);
+  const funnelGeo = helixFunnel({ n: 4, turns: 1.15, r0: 0.22, r1: 0.95, grow: 1.0, hw: 0.075, bulge: 0.05 });
   const tiers = [];
   for (let i = 0; i < TIERS; i++) {
     const m = airMesh(armGeo, armMat, 14);
@@ -81,7 +54,7 @@ export function createSignature() {
   }
   const funnel = airMesh(funnelGeo, funnelMat, 13);
   inner.add(funnel);
-  const leaves = leafCloud(110);
+  const leaves = leafCloud(64);
   inner.add(leaves.mesh);
   group.visible = false;
   let hold = 0;
@@ -101,8 +74,8 @@ export function createSignature() {
       hold = cast.age;
       const t = hold;
       const spin = t * 3.6 + beat * 2.2;
-      const height = Math.min(c.heroMaxHeight, c.height * 1.25) * grow;
-      const arm = R * (0.34 + 0.3 * beat) * grow;
+      const height = Math.min(c.heroMaxHeight, c.height * 0.95) * grow;
+      const arm = R * (0.42 + 0.28 * beat) * grow;
       for (let i = 0; i < TIERS; i++) {
         const m = tiers[i];
         const f = i / (TIERS - 1);
@@ -112,12 +85,12 @@ export function createSignature() {
         m.rotation.z = 0.1 * Math.sin(t * 2.4 + i * 1.3);
         m.rotation.x = 0.08 * Math.cos(t * 2.1 + i);
       }
-      funnel.scale.set(R * (0.78 + 0.35 * beat) * grow, height * 1.08, R * (0.78 + 0.35 * beat) * grow);
+      funnel.scale.set(R * (0.62 + 0.3 * beat) * grow, height * 1.1, R * (0.62 + 0.3 * beat) * grow);
       funnel.rotation.y = t * (1.4 + 0.8 * beat);
       const lm = leaves.material.uniforms;
       lm.uTime.value = t;
-      lm.uRadius.value = R * (0.55 + 0.35 * beat) * grow;
-      lm.uHeight.value = height * 1.2;
+      lm.uRadius.value = R * (0.5 + 0.3 * beat) * grow;
+      lm.uHeight.value = height * 1.1;
       lm.uSize.value = 0.2 + 0.06 * R * 0.2;
       lm.uLift.value = 1 + beat * 1.4;
       lm.uSwirl.value = 2.4 + beat * 1.2;
@@ -129,7 +102,7 @@ export function createSignature() {
         u.uFlow.value = (mat === armMat ? 1.6 : 1.1) * flow;
         ramp(mat, c.colorC, c.colorA, c.colorHeroA);
       }
-      armMat.uniforms.uOpacity.value = strength * 0.95;
+      armMat.uniforms.uOpacity.value = strength * 1.0;
       funnelMat.uniforms.uOpacity.value = strength * 0.6;
       funnelMat.uniforms.uHot.value = 0.3 + 0.5 * beat;
     },

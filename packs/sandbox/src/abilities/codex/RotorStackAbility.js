@@ -366,8 +366,8 @@ export class RotorStackAbility extends Ability {
     this.detail.hide();
     this.rig.hide();
     this.signature.update(this, st, c, g);
-    this.bodyMaterial.uniforms.uOpacity.value *= 0.5;
-    this.voiceMaterial.uniforms.uOpacity.value *= 0.55;
+    this.bodyMaterial.uniforms.uOpacity.value *= 0.18;
+    this.voiceMaterial.uniforms.uOpacity.value *= 0.3;
     this.lensMaterial.uniforms.uWarp.value *= 0.7;
     this.groundMaterial.uniforms.uOpacity.value *= 2.15;
     const show = fade > 0.02 && (grow > 0.02 || open > 0.02);

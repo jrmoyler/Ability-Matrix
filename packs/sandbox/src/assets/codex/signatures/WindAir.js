@@ -72,6 +72,34 @@ export function ribbons(list) {
   return g;
 }
 
+/**
+ * A unit funnel of helical streamers (radius 1, height 1): `n` ribbons wound `turns` times round
+ * the axis, widening from r0 to r1 with height. Scale it to the cast.
+ */
+export function helixFunnel({ n = 5, turns = 1.4, r0 = 0.2, r1 = 0.8, grow = 1.3, hw = 0.06, bulge = 0.05, segs = 56 } = {}) {
+  const list = [];
+  for (let k = 0; k < n; k++) {
+    const a0 = (TAU * k) / n;
+    list.push(
+      strip(
+        segs,
+        (t, c, w) => {
+          const ang = a0 + TAU * turns * t;
+          const r = r0 + (r1 - r0) * Math.pow(t, grow);
+          c[0] = Math.cos(ang) * r;
+          c[1] = t;
+          c[2] = Math.sin(ang) * r;
+          w[0] = 0;
+          w[1] = hw + bulge * Math.sin(Math.PI * t);
+          w[2] = 0;
+        },
+        k * 0.19 + 0.3
+      )
+    );
+  }
+  return ribbons(list);
+}
+
 const AIR_VERTEX = /* glsl */ `
   attribute float aSeed;
   uniform float uTime;
