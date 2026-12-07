@@ -21,7 +21,7 @@ export default {
   id: 'skyhookDraft',
   meta: {
     label: 'Skyhook Draft',
-    accent: '#bfe3ff',
+    accent: '#bff5e6',
     element: 'wind',
     cast: 'line',
     hint: 'Wind — a draft runs down the line, plants a hook of storm air, and hoists everything it carries up onto the curl',
@@ -113,16 +113,16 @@ export default {
     plateMetalness: 0.05,
 
     /* --- light --- */
-    lightColor: '#bfe3ff',
+    lightColor: '#bff5e6',
     lightIntensity: 4,
     lightRadius: 10,
     eruptLight: 7, // light punch at the eruption (× explosion intensity)
 
     /* --- palette: the four-stop ramp --- */
     coreColor: '#ffffff', // white-hot
-    tintColor: '#cfeaff', // pale sky
-    bodyColor: '#4f9ae6', // saturated sky blue
-    deepColor: '#13233f', // storm navy
+    tintColor: '#d4fff1', // pale sky
+    bodyColor: '#3fc9ad', // saturated sky blue
+    deepColor: '#0b3a38', // storm navy
 
     /* --- 5 · particles --- */
     gatherRate: 70, // streaks drawn into the hand while it coils (per s)
@@ -132,19 +132,19 @@ export default {
     dustSize: 0.8,
     dustLife: 1.3,
     dustOpacity: 0.5,
-    colorDustA: '#d9e6f2',
-    colorDustB: '#93a6b8',
-    colorDustC: '#56687c',
-    colorDustD: '#1c2636',
+    colorDustA: '#efe6cf',
+    colorDustB: '#c9b98c',
+    colorDustC: '#7a6e50',
+    colorDustD: '#2a2418',
     streakRate: 46, // streaks streaming down the lane and up the stem (per s)
     streakSize: 0.07,
     streakLife: 0.7,
     streakSpeed: 9,
     streakGlow: 1.6,
     colorStreakA: '#ffffff',
-    colorStreakB: '#cfeaff',
-    colorStreakC: '#4f9ae6',
-    colorStreakD: '#13233f',
+    colorStreakB: '#d4fff1',
+    colorStreakC: '#3fc9ad',
+    colorStreakD: '#0b3a38',
     debrisCount: 30, // grit thrown up at the eruption
     debrisRate: 14, // grit drawn up the stem during the draft (per s)
     debrisSize: 0.09,

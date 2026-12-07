@@ -106,10 +106,10 @@ const MATTER_FRAG = /* glsl */ `
     if (n < t) discard;
     float band = 1.0 - smoothstep(t, t + 0.085, n);
     band *= step(0.001, uErode);
-    float rim = pow(1.0 - ndv, 3.2);
+    float rim = pow(1.0 - ndv, 4.0);
     float sun = max(dot(N, uLightDir), 0.0);
     // dark body with faint lit facets so the form reads as solid, not a hole in the screen
-    vec3 col = vec3(0.006, 0.0, 0.018) + vec3(0.05, 0.018, 0.12) * sun * 0.6 * uSolid;
+    vec3 col = vec3(0.006, 0.0, 0.018) + vec3(0.11, 0.05, 0.24) * sun * 0.7 * uSolid;
     col += uRim * rim * uRimGain;
     float edgeLip = smoothstep(0.7, 1.0, vEdge);
     col += uLip * (band * 2.4 + edgeLip * 1.5) * uLipGain;
@@ -126,7 +126,7 @@ export function createVoidMatterMaterial(options = {}) {
       uErode: { value: 0 },
       uSeed: { value: options.seed ?? 0 },
       uNoiseScale: { value: options.noiseScale ?? 2.4 },
-      uRimGain: { value: options.rimGain ?? (options.offset ? 0 : 0.62) },
+      uRimGain: { value: options.rimGain ?? (options.offset ? 0 : 0.3) },
       uLipGain: { value: options.lipGain ?? 1.0 },
       uOpacity: { value: 1 },
       uSolid: { value: options.solid ?? (options.offset ? 0 : 1) },
@@ -332,9 +332,13 @@ export function createSpikeGeometry(height = 1, radius = 0.1, sides = 5, seed = 
   return g;
 }
 
+/** Extruded outlines: the thin side walls carry the lit lip, the broad faces stay black. */
 function withEdge(g) {
   const n = g.attributes.position.count;
-  g.setAttribute('aEdge', new Float32BufferAttribute(new Float32Array(n), 1));
+  const edge = new Float32Array(n);
+  const nrm = g.attributes.normal;
+  for (let i = 0; i < n; i++) edge[i] = Math.abs(nrm.getZ(i)) < 0.5 ? 1 : 0;
+  g.setAttribute('aEdge', new Float32BufferAttribute(edge, 1));
   return g;
 }
 

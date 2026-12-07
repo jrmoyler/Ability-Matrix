@@ -25,6 +25,7 @@ import { settings } from '../../config/settings.js';
 import { getColor } from '../../utils/color.js';
 import { saturate, lerp, Easing } from '../../utils/math.js';
 
+import { withGravitySignature, buildGravitySignatureEditor } from '../gravity/GravitySignature.js';
 export const ID = 'plumbswing';
 
 const TWIST = 'hinge';
@@ -80,7 +81,7 @@ const MAX_MARKS = 12;
  * Every metre, rate and colour is read from `settings.plumbswing` each frame.
  * A cast only captures a seed and an integrated spin.
  */
-export class PlumbSwingAbility extends Ability {
+class PlumbSwingAbilityBase extends Ability {
   constructor(ctx) {
     super(ID, ctx);
   }
@@ -877,6 +878,7 @@ export class PlumbSwingAbility extends Ability {
 
 export function buildEditor(gui, c, Editor) {
   const folder = gui.addFolder('Plumb Swing');
+  buildGravitySignatureEditor(folder, c, Editor);
   const R = Editor.range;
 
   const cast = folder.addFolder('The cast');
@@ -1071,3 +1073,6 @@ export function buildEditor(gui, c, Editor) {
   R(light, c, 'lightFlicker', 0, 1, 0.01, 'flicker');
   R(light, c, 'impactLight', 0, 40, 0.5, 'light punch');
 }
+
+/** Gravity signature (sheet, lens, warp, infall) layered over the cast's own choreography. */
+export const PlumbSwingAbility = withGravitySignature(PlumbSwingAbilityBase, ID, {follow:'front'});

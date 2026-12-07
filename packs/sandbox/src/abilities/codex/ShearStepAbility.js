@@ -4,6 +4,8 @@ import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
+import { createMotionRig } from '../motion/MotionKit.js';
+import { motionSpec, driveCodex } from '../motion/MotionBind.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
 import { LineTrail } from './LineTrail.js';
 import { createShearStepPieceGeometry, createShearStepHeroGeometry } from '../../assets/codex/ShearStepGeometry.js';
@@ -40,6 +42,20 @@ const COUNTER = false;
 const ZONE = false;
 const LIFT = 1;
 const SLICE = true;
+
+const MOTION_LOOK = {
+  ramp: ['colorB', 'colorDetailA', 'colorA', 'colorC'],
+  follow: true,
+  line: true,
+  len: 4.4,
+  spread: 2.2,
+  width: 0.075,
+  rise: 0.9,
+  skidWidth: 3.0,
+  lanes: 13,
+  ghostInterval: 0.035,
+  ghostLife: 0.4
+};
 
 const _emit = {};
 const _pos = new Vector3();
@@ -110,6 +126,10 @@ export class ShearStepAbility extends Ability {
     this.group.add(this.rig.mesh);
     this.signature = createSignature();
     this.group.add(this.signature.mesh);
+    // Motion identity: speed lines, an afterimage chain of the hero and skid grooves.
+    this.motion = createMotionRig({ ghostSource: this.signature.mesh, ghosts: 8, streaks: 44 });
+    this.group.add(this.motion.group);
+    this._ms = motionSpec();
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);
     this.lens = this._mesh(this.bodyGeometry, this.lensMaterial, LAYER.DISTORTION, 0);
@@ -225,6 +245,7 @@ export class ShearStepAbility extends Ability {
 
   onSpawn() {
     this.signature.mesh.visible = false;
+    this.motion.reset();
     this._seed = Math.random() * 10;
     this._spin = Math.random() * Math.PI * 2;
     this._hits = 0;
@@ -308,6 +329,7 @@ export class ShearStepAbility extends Ability {
     const phrase = committed ? (fadeT < 1 ? 1 : 2) : 0;
     this._groundPose(committed, fadeT);
     this._write(open, grow, along, dissolve, fade, phrase);
+    driveCodex(this, this.motion, this._ms, committed, fadeT, settings[ID], settings.global, MOTION_LOOK);
   }
 
   /**
@@ -821,6 +843,7 @@ export class ShearStepAbility extends Ability {
 
   onDestroy() {
     this.signature.mesh.visible = false;
+    this.motion.hide();
     this._releaseMarks();
     for (let i = 0; i < this._carried.length; i++) this._carried[i].release?.();
     this._carried.length = 0;
@@ -835,6 +858,7 @@ export class ShearStepAbility extends Ability {
 
   dispose() {
     this.signature.dispose();
+    this.motion.dispose();
     this.trail.dispose();
     this.trailMaterial.dispose();
     this.scarMaterial.dispose();

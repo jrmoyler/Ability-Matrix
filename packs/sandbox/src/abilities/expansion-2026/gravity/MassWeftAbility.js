@@ -31,6 +31,7 @@ import {
   createLoomStoneMaterial
 } from './MassWeftMaterials.js';
 
+import { withGravitySignature, buildGravitySignatureEditor } from '../../gravity/GravitySignature.js';
 // The corridor geometry is part of this module's public surface (tests and
 // tools build it directly), so the builders are re-exported from here.
 export { gravityRibbonGeometry, gravityFilamentGeometry, compressionRingGeometry };
@@ -162,7 +163,7 @@ function distanceToSegment(px, pz, ax, az, bx, bz) {
  * slider. `settings.global.lifetime` scales the staged clock, so pulses keep
  * their count when the global lifetime is dragged.
  */
-export class MassWeftAbility extends Ability {
+class MassWeftAbilityBase extends Ability {
   constructor(ctx) {
     super(ID, ctx);
   }
@@ -870,6 +871,7 @@ function editorKit(Editor) {
 export function buildEditor(gui, c, Editor) {
   const { R, C, G, sub, anim } = editorKit(Editor);
   const f = gui.addFolder('◎  Mass Weft');
+  buildGravitySignatureEditor(f, c, Editor);
 
   const cast = sub(f, 'The cast');
   R(cast, c, 'range', 1, 48, 0.1, 'max range');
@@ -1007,3 +1009,6 @@ export function buildEditor(gui, c, Editor) {
   C(light, c, 'lightColor', 'colour');
   return f;
 }
+
+/** Gravity signature (sheet, lens, warp, infall) layered over the cast's own choreography. */
+export const MassWeftAbility = withGravitySignature(MassWeftAbilityBase, ID, {follow:'front'});

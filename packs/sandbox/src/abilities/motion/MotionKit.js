@@ -293,15 +293,22 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
   const nStreak = Math.min(MAX_STREAKS, streaks);
   group.add(streak.mesh);
 
-  const skidMaterial = createSkidMaterial();
   const skidGeometry = new PlaneGeometry(1, 1, 1, 1);
   skidGeometry.rotateX(Math.PI / 2); // lies flat; uv.y runs toward +Z
-  const skid = new Mesh(skidGeometry, skidMaterial);
-  skid.layers.set(LAYER.VFX);
-  skid.renderOrder = 2;
-  skid.frustumCulled = false;
-  skid.visible = false;
-  group.add(skid);
+  const makeSkid = (order) => {
+    const material = createSkidMaterial();
+    const mesh = new Mesh(skidGeometry, material);
+    mesh.layers.set(LAYER.VFX);
+    mesh.renderOrder = order;
+    mesh.frustumCulled = false;
+    mesh.visible = false;
+    group.add(mesh);
+    return { mesh, material };
+  };
+  const skidA = makeSkid(2);
+  const skidB = makeSkid(3);
+  const skid = skidA.mesh;
+  const skidMaterial = skidA.material;
 
   const nGhost = Math.min(MAX_GHOSTS, ghosts);
   let ghost = null;
@@ -332,6 +339,7 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
   let clock = 0;
   let lastCfg = null;
   let followValid = false;
+  let seedVal = Math.random() * 20;
   let fx = 0;
   let fy = 0;
   let fz = 0;
@@ -343,6 +351,7 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
     group,
     streakMesh: streak.mesh,
     skidMesh: skid,
+    skidMesh2: skidB.mesh,
     ghostMesh: ghost,
     streakMaterial: streak.material,
     skidMaterial,
@@ -351,6 +360,7 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
     /** Forget every recorded afterimage (call from spawn). */
     reset() {
       clock = 0;
+      seedVal = Math.random() * 20;
       followValid = false;
       vx = vy = vz = 0;
       shotAt = -1e9;
@@ -359,7 +369,8 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
       if (born) born.fill(-1e9);
       if (ghost) ghost.visible = false;
       streak.mesh.visible = false;
-      skid.visible = false;
+      skidA.mesh.visible = false;
+      skidB.mesh.visible = false;
     },
 
     /**
@@ -376,14 +387,11 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
       clock += dt;
       lastCfg = s;
       setRamp(streak.material.uniforms, s.ramp);
-      setRamp(skidMaterial.uniforms, s.ramp);
       if (ghostMaterial) setRamp(ghostMaterial.uniforms, s.ramp);
       const glow = s.glow ?? 1;
       const opac = s.opacity ?? 1;
       streak.material.uniforms.uGlow.value = glow;
       streak.material.uniforms.uOpacity.value = opac;
-      skidMaterial.uniforms.uGlow.value = glow;
-      skidMaterial.uniforms.uOpacity.value = opac;
       if (ghostMaterial) {
         ghostMaterial.uniforms.uGlow.value = glow;
         ghostMaterial.uniforms.uOpacity.value = opac;
@@ -438,26 +446,32 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
         let oz = st.oz;
         let strength = st.strength;
         let len = st.len;
-        if (st.follow && ghostSource) {
+        if (st.follow && (ghostSource || st.point)) {
           // Heading and anchor come from the hero's own motion: the centroid of
           // its instances and the velocity they actually have this frame.
-          ghostSource.updateWorldMatrix(true, false);
           let cx = 0;
           let cy = 0;
           let cz = 0;
-          const cnt = Math.min(perShot, 24);
-          for (let i = 0; i < cnt; i++) {
-            if (ghostSource.isInstancedMesh) {
-              ghostSource.getMatrixAt(i, _m);
-              _m.premultiply(ghostSource.matrixWorld);
-            } else _m.copy(ghostSource.matrixWorld);
-            cx += _m.elements[12];
-            cy += _m.elements[13];
-            cz += _m.elements[14];
+          if (st.point) {
+            cx = st.point.x;
+            cy = st.point.y;
+            cz = st.point.z;
+          } else {
+            ghostSource.updateWorldMatrix(true, false);
+            const cnt = Math.min(perShot, 24);
+            for (let i = 0; i < cnt; i++) {
+              if (ghostSource.isInstancedMesh) {
+                ghostSource.getMatrixAt(i, _m);
+                _m.premultiply(ghostSource.matrixWorld);
+              } else _m.copy(ghostSource.matrixWorld);
+              cx += _m.elements[12];
+              cy += _m.elements[13];
+              cz += _m.elements[14];
+            }
+            cx /= cnt;
+            cy /= cnt;
+            cz /= cnt;
           }
-          cx /= cnt;
-          cy /= cnt;
-          cz /= cnt;
           if (followValid && dt > 1e-5) {
             const k0 = Math.min(1, dt * 18);
             vx += ((cx - fx) / dt - vx) * k0;
@@ -539,32 +553,39 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
         followValid = false;
       }
 
-      /* — skid — */
-      const sk = s.skid;
-      if (sk && sk.on && sk.fade > 0.01) {
-        skid.visible = true;
-        const u = skidMaterial.uniforms;
+      /* — skid (a straight strip and/or concentric arcs; two may run at once) — */
+      const placeSkid = (slot, sk) => {
+        const mesh = slot.mesh;
+        const mat = slot.material;
+        if (!(sk && sk.on && sk.fade > 0.01)) {
+          mesh.visible = false;
+          return;
+        }
+        mesh.visible = true;
+        const u = mat.uniforms;
+        setRamp(u, s.ramp);
+        u.uGlow.value = glow;
+        u.uOpacity.value = opac;
         u.uMode.value = sk.mode ?? 0;
         u.uReveal.value = sk.reveal;
         u.uFade.value = sk.fade;
         u.uHeat.value = sk.heat ?? 1;
         u.uLanes.value = sk.lanes ?? 9;
-        u.uSeed.value = sk.seed ?? 0;
-        skid.position.set(sk.x, sk.y ?? 0.035, sk.z);
+        u.uSeed.value = (sk.seed || seedVal) + (slot === skidB ? 7.7 : 0);
+        mesh.position.set(sk.x, sk.y ?? 0.035, sk.z);
         if ((sk.mode ?? 0) < 0.5) {
           // plane is centred: slide it half a length forward along the heading
-          skid.position.x += sk.dx * sk.length * 0.5;
-          skid.position.z += sk.dz * sk.length * 0.5;
-          skid.rotation.set(0, Math.atan2(sk.dx, sk.dz), 0);
-          // plane's local +Z (uv.y→1) runs along the heading after rotation.y
-          skid.scale.set(sk.width, 1, sk.length);
+          mesh.position.x += sk.dx * sk.length * 0.5;
+          mesh.position.z += sk.dz * sk.length * 0.5;
+          mesh.rotation.set(0, Math.atan2(sk.dx, sk.dz), 0);
+          mesh.scale.set(sk.width, 1, sk.length);
         } else {
-          skid.rotation.set(0, 0, 0);
-          skid.scale.set(sk.radius * 2, 1, sk.radius * 2);
+          mesh.rotation.set(0, 0, 0);
+          mesh.scale.set(sk.radius * 2, 1, sk.radius * 2);
         }
-      } else {
-        skid.visible = false;
-      }
+      };
+      placeSkid(skidA, s.skid);
+      placeSkid(skidB, s.skid2);
 
       /* — afterimage chain — */
       if (ghost && s.ghost && s.ghost.on && ghostSource.visible) {
@@ -624,7 +645,8 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
 
     hide() {
       streak.mesh.visible = false;
-      skid.visible = false;
+      skidA.mesh.visible = false;
+      skidB.mesh.visible = false;
       if (ghost) ghost.visible = false;
     },
 
@@ -632,7 +654,8 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
       streak.geometry.dispose();
       streak.material.dispose();
       skidGeometry.dispose();
-      skidMaterial.dispose();
+      skidA.material.dispose();
+      skidB.material.dispose();
       if (ghost) {
         ghost.dispose();
         ghostMaterial.dispose();

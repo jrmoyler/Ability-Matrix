@@ -23,6 +23,7 @@ import { settings } from '../../config/settings.js';
 import { getColor } from '../../utils/color.js';
 import { saturate, Easing } from '../../utils/math.js';
 
+import { withGravitySignature, buildGravitySignatureEditor } from '../gravity/GravitySignature.js';
 export const ID = 'slingwell';
 
 const TWIST = 'inhale';
@@ -78,7 +79,7 @@ const MAX_MARKS = 12;
  * Every metre, rate and colour is read from `settings.slingwell` each frame.
  * A cast only captures a seed and an integrated spin.
  */
-export class SlingWellAbility extends Ability {
+class SlingWellAbilityBase extends Ability {
   constructor(ctx) {
     super(ID, ctx);
   }
@@ -823,6 +824,7 @@ export class SlingWellAbility extends Ability {
 
 export function buildEditor(gui, c, Editor) {
   const folder = gui.addFolder('Sling Well');
+  buildGravitySignatureEditor(folder, c, Editor);
   const R = Editor.range;
 
   const cast = folder.addFolder('The cast');
@@ -1000,3 +1002,6 @@ export function buildEditor(gui, c, Editor) {
   R(light, c, 'lightFlicker', 0, 1, 0.01, 'flicker');
   R(light, c, 'impactLight', 0, 40, 0.5, 'light punch');
 }
+
+/** Gravity signature (sheet, lens, warp, infall) layered over the cast's own choreography. */
+export const SlingWellAbility = withGravitySignature(SlingWellAbilityBase, ID, {});

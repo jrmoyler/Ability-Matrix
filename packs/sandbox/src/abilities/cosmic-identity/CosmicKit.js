@@ -161,7 +161,7 @@ const VERT = /* glsl */ `
     gl_PointSize = clamp(sizeM * uResolution.y * 1.07 / dist, 1.0, 190.0);
 
     vec3 col = mix(uBody, uTint, hue);
-    col = mix(col, uHot, pow(big, 3.5));
+    col = mix(col, uHot, pow(big, 5.0) * 0.8);
     if (uNebula > 0.5) col = mix(uDeep, mix(uBody, uTint, hue * 0.6), 0.35 + 0.65 * s.x);
     float shiftK = uShift;
     if (uMode > 1.5 && uMode < 2.5) shiftK = clamp(uShift + (1.0 - k) * 0.9 - 0.25, 0.0, 1.0);
@@ -189,7 +189,7 @@ const FRAG_STAR = /* glsl */ `
     float cross = (exp(-abs(q.x) * 18.0) * exp(-abs(q.y) * 2.4) + exp(-abs(q.y) * 18.0) * exp(-abs(q.x) * 2.4)) * vSpike;
     float a = (core + halo + cross) * vA;
     if (a < 0.004) discard;
-    vec3 c = vCol * (0.7 + core * 1.9 + cross * 0.8);
+    vec3 c = vCol * (0.6 + core * 1.1 + cross * 0.6);
     gl_FragColor = vec4(c, clamp(a, 0.0, 1.0));
   }
 `;

@@ -4,6 +4,8 @@ import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability } from '../Ability.js';
 import { DetailLayer } from './DetailLayer.js';
 import { RigHero } from './RigHero.js';
+import { createMotionRig } from '../motion/MotionKit.js';
+import { motionSpec, driveCodex } from '../motion/MotionBind.js';
 import { createSpellBodyGeometry } from './PureBodyGeometries.js';
 import { createSurgeWellPieceGeometry, createSurgeWellHeroGeometry } from '../../assets/codex/SurgeWellGeometry.js';
 import {
@@ -37,6 +39,22 @@ const COUNTER = false;
 const ZONE = true;
 const LIFT = 1;
 const SLICE = false;
+
+const MOTION_LOOK = {
+  ramp: ['colorB', 'colorDetailA', 'colorA', 'colorC'],
+  follow: false,
+  ring: true,
+  fit: 1,
+  len: 2.6,
+  spread: 1,
+  width: 0.07,
+  rise: 1.1,
+  orbit: { dir: 1, speed: 3.4, cx: 0, cz: 0, radius: 1, cy: 0.35 },
+  skidWidth: 1,
+  lanes: 8,
+  ghostInterval: 0.045,
+  ghostLife: 0.5
+};
 
 const _emit = {};
 const _pos = new Vector3();
@@ -107,6 +125,10 @@ export class SurgeWellAbility extends Ability {
     this.group.add(this.rig.mesh);
     this.signature = createSignature();
     this.group.add(this.signature.mesh);
+    // Motion identity: speed lines racing round the circle, an afterimage chain of the vanes and skid arcs.
+    this.motion = createMotionRig({ ghostSource: this.signature.mesh, ghosts: 9, streaks: 52 });
+    this.group.add(this.motion.group);
+    this._ms = motionSpec();
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);
     this.lens = this._mesh(this.bodyGeometry, this.lensMaterial, LAYER.DISTORTION, 0);
@@ -232,6 +254,7 @@ export class SurgeWellAbility extends Ability {
     this.detail.hide();
     this.rig.hide();
     this.signature.mesh.visible = false;
+    this.motion.reset();
     this.body.visible = false;
     this.voice.visible = false;
     this.lens.visible = false;
@@ -299,6 +322,7 @@ export class SurgeWellAbility extends Ability {
     const phrase = committed ? (fadeT < 1 ? 1 : 2) : 0;
     this._groundPose(committed, fadeT);
     this._write(open, grow, along, dissolve, fade, phrase);
+    driveCodex(this, this.motion, this._ms, committed, fadeT, settings[ID], settings.global, MOTION_LOOK);
   }
 
   /**
@@ -803,11 +827,13 @@ export class SurgeWellAbility extends Ability {
     this.detail.hide();
     this.rig.hide();
     this.signature.mesh.visible = false;
+    this.motion.hide();
   }
 
   dispose() {
     this.detail.dispose();
     this.signature.dispose();
+    this.motion.dispose();
     this.rig.dispose();
     this.detailMaterial.dispose();
     this.heroMaterial.dispose();

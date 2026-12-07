@@ -98,13 +98,15 @@ export const wind=[
       // jet has turned parallel to the pressure fronts on the lane center.
       for(const hand of [-1,1])stream(airJet,u=>[
         -mouth.position.x*sin(pi*u/2),hand*.105*sin(TAU*u)+.10*sin(pi*u),1.21*u
-      ],.18,'#e2f7ce',1.8);
+      ],.34,'#e2f7ce',2.2);
       return {mouth,boards,folds,airJet,waves:series(3,i=>{
         const p=group(root);
         for(const side of [-1,1]){
-          for(let j=0;j<2;j++)stream(p,u=>[
-            side*((.35+j*.19)*u+1.88*sin(u*pi*.65)),.16+(1.01+j*.39)*sin(u*pi),.82-2.14*u-.29*j
-          ],.6-j*.18,'#e4f3af',2.5);
+          // Wind is swept streaks: four nested streamlines per flank, each curling over and trailing
+          // behind the front, so the lane reads as a rolling wall of air rather than a leather prop.
+          for(let j=0;j<4;j++)stream(p,u=>[
+            side*((.35+j*.27)*u+(1.88+.22*j)*sin(u*pi*.65)),.14+(1.01+j*.46)*sin(u*pi)+.1*j*u,.82-2.14*u-.36*j
+          ],.98-j*.17,j%2?'#f4e9b8':'#e4f3af',2.5+.3*j);
           wire(p,m[side===1?1:2],[[0,.8,.8],[side*.8,1,.51],[side*1.78,.48,-.16],[side*2.16,.15,-.65]],.07);
           sheet(p,m[1],u=>{
             const x=side*(.18+u*1.96),y=.24+.57*sin((u+.12)*pi),z=.64-1.20*u*u;
@@ -117,7 +119,7 @@ export const wind=[
     ({mouth,boards,folds,airJet,waves},t,L,strike)=>{
       const breath=sin(phase(t,.08,.68)*3*pi)**2;
       mouth.position.z=airJet.position.z=Math.min(.68,.15*L);
-      show(mouth,.57*window(t,0,.84));
+      show(mouth,.4*window(t,0,.84));
       const current=Math.min(2,Math.max(0,Math.floor((t-.15)/.19)));
       const jet=sin(pi*phase(t,.15+current*.19,.33+current*.19));
       show(airJet,jet);airJet.scale.z*=Math.min(1,L/4);
@@ -157,10 +159,14 @@ export const wind=[
         const tread=group(root);
         for(const side of [-1,1])stream(tread,u=>[
           side*(1.16+.24*sin(TAU*u)),.12-(.64+i*.22)*u,.08+.36*sin(pi*u)-.16*u
-        ],.36,'#b6f9dd',2.2);
+        ],.62,'#b6f9dd',2.2);
+        // each rung spirals like a vortex ring section: a looping streamline over the tread
+        for(const side of [-1,1])stream(tread,u=>[
+          side*(.2+1.35*sin(pi*u)),.1+.78*sin(TAU*u*.5+.5)*(1-.3*u),.6*cos(TAU*u*.8)-.2
+        ],.5,'#d8fff0',2.8);
         for(const side of [-1,1])stream(tread,u=>[
           side*(-1.14+2.26*u),.18-.66*sin(pi*u),.18+.68*sin(TAU*u*.7)
-        ],.44,'#82d5c3',2.1);
+        ],.74,'#82d5c3',2.1);
         sheet(tread,m[1],u=>{const x=3.2*u-1.6,w=sin(pi*u);return [[x,.46*w,-.58*w],[x,.04*w,.64*w]];});
         wire(tread,m[2],[[-1.6,0,0],[-.68,.28,-.24],[.68,.28,-.24],[1.6,0,0]],.05);
         for(const side of [-1,1]){
@@ -181,7 +187,8 @@ export const wind=[
   spell('dustwing-migration','Dustwing Migration','wind','A flock of paper-thin wings spirals outward from the mark and folds back onto its roost.','#ffe7aa','zone',18,3.5,2.65,
     root=>{
       const m=palette('wind','#716343','#eac68b','#fff3cb',.18);
-      return series(8,(i)=>{
+      const gust=field(root,'airflow','#ffd98a');
+      const flock=series(8,(i)=>{
         const bird=group(root);
         stream(bird,u=>[.35*sin(1.7*pi*u+i),.16*sin(pi*u)-.24*u,-.15-1.7*u],.25,'#e3ce8f',1.6);
         const wings=[-1,1].map(side=>{
@@ -201,24 +208,26 @@ export const wind=[
           wire(hinge,m[2],[[0,.02,.06],[side*.34,.22,.17],[side*.71,.20,.10],[side*1.10,-.094,-.33]],.033);
           return hinge;
         });
-        for(const side of [-1,1]){
-          const tail=at(gem(bird,m[side<0?0:1],.105,.62,.12,4),side*.09,.015,-.42);
-          tail.rotation.set(pi/2,0,side*.23);
-        }
-        const beak=at(gem(bird,m[0],.083,.27),0,.08,.33);
-        beak.rotation.x=pi/2;
-        const breast=gem(bird,m[2],.13,.62);breast.rotation.x=pi/2;return {bird,wings};
+        // No beak, tail or breast: the wings are blades of dust-laden air, trailing a long
+        // curl of dust behind each, so the ring reads as a swirling gust carrying grit.
+        stream(bird,u=>[.55*sin(2.4*pi*u+i)+.2,.34*sin(pi*u*1.4)-.1*u,-.2-3.1*u],.62,'#f6d58a',2.1);
+        stream(bird,u=>[-.5*sin(2.1*pi*u+i*.7)-.2,.16+.5*sin(pi*u),-.2-2.5*u],.42,'#fff1c4',2.6);
+        return {bird,wings};
       });
+      return {flock,gust};
     },
-    (flock,t,L,strike)=>flock.forEach(({bird,wings},i)=>{
+    ({flock,gust},t,L,strike)=>{
+      drawField(gust,0,0,4.1,4.1,t*2.65,.62*window(t,.03,1));
+      flock.forEach(({bird,wings},i)=>{
       const u=phase(t,i*.016,.87),a=i*TAU/8+u*3.3,r=.15+3.1*sin(pi*u),x=r*cos(a),z=r*sin(a);
       const radialSpeed=3.1*pi*cos(pi*u),tangentSpeed=3.3*r;
       const dx=radialSpeed*cos(a)-tangentSpeed*sin(a), dz=radialSpeed*sin(a)+tangentSpeed*cos(a);
       at(bird,x,.52+1.35*sin(u*pi)+.18*sin(u*TAU*3+i),z);
       bird.rotation.set(-.22*cos(pi*u),Math.atan2(dx,dz),-.20*sin(pi*u),'YXZ');
       wings.forEach((w,j)=>w.rotation.z=(j*2-1)*(.20+.69*sin(u*TAU*4+i)));
-      show(bird,window(t,i*.016,.98));
+      show(bird,1.55*window(t,i*.016,.98));
       if(u>.12&&u<.96)strike(u<.5?'outwind':'homewind',x,z,.74);
-    })
+      });
+    }
   )
 ];

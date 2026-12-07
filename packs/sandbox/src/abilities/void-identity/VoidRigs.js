@@ -148,7 +148,7 @@ class CageRig extends VoidRig {
     super(ab, 11);
     this.N = 8;
     this.fangMat = this.matter({ seed: 1, noiseScale: 2.2, rimGain: 1.3 });
-    this.fangGeo = createSpikeGeometry(1, 0.075, 5, 11);
+    this.fangGeo = createSpikeGeometry(1, 0.1, 5, 11);
     this.fangs = [];
     for (let i = 0; i < this.N; i++) this.fangs.push(addMesh(this.root, this.fangGeo, this.fangMat, 20));
     this.top = addMesh(this.root, new TorusGeometry(1, 0.035, 6, 48).rotateX(Math.PI / 2), this.fangMat, 20);
@@ -164,20 +164,20 @@ class CageRig extends VoidRig {
     const R = zoneRadius(ab, 2.6);
     ab.pointAt(1, _focus);
     this.seedAndTelegraph(s, ab, R, _focus);
-    const H = Math.max(3.6, R * 1.55);
+    const H = Math.max(2.5, R * 1.0);
     const drop = easeOut(s.e / 0.3);
     const close = smooth((s.e - 0.3) / (s.L * 0.5));
     const live = s.e >= 0;
     const erode = Math.max(s.erase, (1 - drop) * 0.6);
     this.fangMat.uniforms.uErode.value = erode;
     const rr = R * (0.94 - 0.34 * close);
-    const tipY = lerp(H * 1.5, 0.08, drop);
+    const tipY = lerp(H * 1.3, 0.08, drop);
     for (let i = 0; i < this.N; i++) {
       const f = this.fangs[i];
       f.visible = live;
       const a = (i / this.N) * Math.PI * 2 + 0.2;
       const hh = H * (0.92 + 0.16 * rnd(i, 1));
-      f.scale.set(1 + 0.2 * rnd(i, 4), hh, 1 + 0.2 * rnd(i, 4));
+      f.scale.set(hh * (0.9 + 0.2 * rnd(i, 4)), hh, hh * (0.9 + 0.2 * rnd(i, 4)));
       f.rotation.set(Math.PI - 0.07 * close * 3, -a, 0);
       f.position.set(_focus.x + Math.cos(a) * rr, tipY + hh, _focus.z + Math.sin(a) * rr);
     }
@@ -205,7 +205,7 @@ class LanceRig extends VoidRig {
   constructor(ab) {
     super(ab, 21);
     this.mat = this.matter({ seed: 2, noiseScale: 2.6, rimGain: 1.4 });
-    this.lance = addMesh(this.root, createSpikeGeometry(1, 0.075, 4, 21), this.mat, 21);
+    this.lance = addMesh(this.root, createSpikeGeometry(1, 0.06, 4, 21), this.mat, 21);
     this.slitMat = this.matter({ seed: 6, offset: true, noiseScale: 1.6 });
     this.slit = addMesh(this.root, createSlitGeometry(1, 3), this.slitMat, 12);
     this.biteMat = this.matter({ seed: 7, offset: true, noiseScale: 1.4 });
@@ -222,7 +222,7 @@ class LanceRig extends VoidRig {
     const c = settings[ab.element];
     ab.pointAt(1, _focus);
     const dir = ab.direction;
-    const len = 3.4;
+    const len = 4.4;
     const width = Math.max(0.9, (c?.hitRadius ?? 0.7) * 1.7);
     const headU = s.travel ? ab.u : 1;
     _head.copy(s.travel ? ab.position : _focus);
@@ -234,7 +234,7 @@ class LanceRig extends VoidRig {
     _a.copy(_head).addScaledVector(dir, 1.0 * (1 - s.grow));
     _a.y = tipY;
     this.lance.visible = live;
-    this.lance.scale.set(1 + 0.55 * s.grow, len, 1 + 0.55 * s.grow);
+    this.lance.scale.set(len * (1 + 0.45 * s.grow), len, len * (1 + 0.45 * s.grow));
     _m4.identity();
     _q.setFromUnitVectors(_up, _b);
     this.lance.quaternion.copy(_q);
@@ -487,9 +487,10 @@ class SpireRig extends VoidRig {
     this.stubs = [];
     this.stubGeo = createSpikeGeometry(1, 0.1, 5, 62);
     for (let i = 0; i < 6; i++) this.stubs.push(addMesh(this.root, this.stubGeo, this.mat, 21));
-    this.ringGeo = new TorusGeometry(1, 0.02, 6, 56).rotateX(Math.PI / 2);
+    this.ringGeo = createAnnulusGeometry(0.96, 1.04, 64).rotateX(-Math.PI / 2);
+    this.ringMat = createVoidRingMaterial({ thin: 1, swirl: 0.4, gain: 1.8, seed: 7 });
     this.rings = [];
-    for (let i = 0; i < 3; i++) this.rings.push(addMesh(this.root, this.ringGeo, this.mat, 21));
+    for (let i = 0; i < 3; i++) this.rings.push(addMesh(this.root, this.ringGeo, this.ringMat, 22));
     this.floorMat = this.matter({ seed: 8, offset: true, noiseScale: 1.2 });
     this.floor = addMesh(this.root, createBiteGeometry(1, 67, 0.3), this.floorMat, 12);
     this.glowMat = createVoidRingMaterial({ thin: 1, swirl: 0.3, gain: 1.6, seed: 9 });
@@ -529,6 +530,7 @@ class SpireRig extends VoidRig {
       m.scale.setScalar(R * (1.15 - 0.55 * p) * (0.85 + 0.15 * Math.sin(p * Math.PI)));
       m.rotation.y = s.age * (0.8 + i * 0.3);
     }
+    this.ringMat.uniforms.uAlpha.value = rise * (1 - s.erase);
     this.floor.visible = live;
     this.floor.position.set(_focus.x, 0.02, _focus.z);
     this.floor.scale.set(R * 1.12 * (0.4 + 0.6 * rise), 1, R * 1.12 * (0.4 + 0.6 * rise));
