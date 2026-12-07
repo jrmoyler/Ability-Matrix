@@ -27,6 +27,7 @@ const _dir = new Vector3();
 const _end = new Vector3();
 const _up = new Vector3(0, 1, 0);
 const _zAxis = new Vector3(0, 0, 1);
+const _negDir = new Vector3();
 
 /** Push one particle system's gradient and the globals through. */
 function syncSystem(p, a, b, cc, d, size, glow, turb) {
@@ -391,9 +392,10 @@ export class SirenNoteAbility extends Ability {
     // Cast-local: the horn is held at the caster's mouth, mouth forward.
     this.horn.visible = hornScale > 0.03;
     if (this.horn.visible) {
-      this.horn.position.copy(st.hand).addScaledVector(this.direction, 0.1);
-      this.horn.position.y = Math.max(this.horn.position.y, 1.15);
-      this.horn.quaternion.setFromUnitVectors(_zAxis, this.direction);
+      // Standing at the far end, mouth turned back down the line: from the
+      // caster's side the flared bell and its rolled rim face the camera.
+      this.horn.position.copy(fs.center).addScaledVector(this.direction, 0.95 * hornScale);
+      this.horn.quaternion.setFromUnitVectors(_zAxis, _negDir.copy(this.direction).negate());
       this.horn.scale.set(hornScale, hornScale, hornScale);
       this.hornMaterial.emissiveIntensity = (0.5 + 2.4 * scream) * g.glow;
     }
