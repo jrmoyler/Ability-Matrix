@@ -131,8 +131,58 @@ export function planSpectacle(elements) {
 
 /** The element whose look a layer wears for a given role (falls back to earth, plain dust). */
 export function lookOf(element) {
-  return LOOK[element] ?? LOOK.earth;
+  return LIFTED[element] ?? LIFTED.earth;
 }
+
+/* Dark elements (shadow, void, blood …) vanish against a night arena, so the
+ * colours particles are drawn with are lifted to a minimum brightness. The
+ * `dark` ramp stop is left alone: it is the soot and the veins, and wants to be dark. */
+const luminance = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+};
+function lift(hex, min) {
+  const l = luminance(hex);
+  if (l >= min) return hex;
+  const n = parseInt(hex.slice(1), 16);
+  const k = (min - l) / Math.max(1e-3, 1 - l);
+  const ch = (v) => Math.round(v + (255 - v) * k).toString(16).padStart(2, '0');
+  return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
+}
+export const LIFTED = Object.freeze(Object.fromEntries(Object.entries(LOOK).map(([e, l]) => [e, Object.freeze({ ...l, mid: lift(l.mid, 0.3), smoke: lift(l.smoke, 0.3), hot: lift(l.hot, 0.5) })])));
+export { luminance };
+
+/**
+ * What each element adds to ANY scene it is part of, whatever forms the pair
+ * drew: a few particles of its own, so no element is ever absent from a
+ * combination. `pool` is a particle pool, `dir` 'up' | 'down' | 'out' | 'in' | 'orbit',
+ * `rate` per second at power 1, `size` in metres, `at` how high they start.
+ */
+export const ACCENT = Object.freeze({
+  fire: { pool: 'ember', dir: 'up', rate: 26, size: 0.07, speed: 3.2, life: 1.5, at: 0.3 },
+  frost: { pool: 'glow', dir: 'down', rate: 20, size: 0.09, speed: 0.5, life: 2.4, at: 2.6 },
+  storm: { pool: 'ember', dir: 'out', rate: 24, size: 0.06, speed: 6, life: 0.45, at: 0.5 },
+  water: { pool: 'glow', dir: 'down', rate: 18, size: 0.07, speed: 1.5, life: 1.2, at: 2.2 },
+  earth: { pool: 'chip', dir: 'out', rate: 12, size: 0.12, speed: 3.4, life: 1.2, at: 0.2 },
+  crystal: { pool: 'chip', dir: 'up', rate: 10, size: 0.1, speed: 4, life: 1.1, at: 0.2 },
+  wind: { pool: 'dust', dir: 'orbit', rate: 22, size: 0.7, speed: 1.2, life: 1.6, at: 0.3 },
+  sound: { pool: 'glow', dir: 'out', rate: 16, size: 0.16, speed: 3.6, life: 0.7, at: 0.8 },
+  nature: { pool: 'glow', dir: 'up', rate: 16, size: 0.1, speed: 1.0, life: 2.4, at: 0.2 },
+  poison: { pool: 'mist', dir: 'up', rate: 7, size: 1.1, speed: 0.7, life: 2.4, at: 0.2 },
+  light: { pool: 'glow', dir: 'up', rate: 22, size: 0.11, speed: 1.6, life: 1.8, at: 0.2 },
+  holy: { pool: 'glow', dir: 'up', rate: 20, size: 0.1, speed: 2.2, life: 2.0, at: 0.1 },
+  cosmic: { pool: 'glow', dir: 'orbit', rate: 20, size: 0.08, speed: 1.4, life: 2.2, at: 1.4 },
+  gravity: { pool: 'ember', dir: 'in', rate: 22, size: 0.07, speed: 3.0, life: 0.9, at: 0.4 },
+  shadow: { pool: 'mist', dir: 'up', rate: 8, size: 1.2, speed: 0.8, life: 2.6, at: 0.2 },
+  void: { pool: 'glow', dir: 'in', rate: 22, size: 0.09, speed: 2.6, life: 1.0, at: 0.8 },
+  blood: { pool: 'chip', dir: 'out', rate: 10, size: 0.08, speed: 3.2, life: 1.0, at: 0.4 },
+  arcane: { pool: 'glow', dir: 'orbit', rate: 22, size: 0.08, speed: 1.6, life: 1.8, at: 1.0 },
+  illusion: { pool: 'glow', dir: 'orbit', rate: 18, size: 0.12, speed: 0.8, life: 2.2, at: 1.2 },
+  time: { pool: 'glow', dir: 'down', rate: 16, size: 0.09, speed: 0.6, life: 2.6, at: 2.8 },
+  motion: { pool: 'dust', dir: 'orbit', rate: 20, size: 0.6, speed: 1.4, life: 1.4, at: 0.3 },
+  tech: { pool: 'ember', dir: 'out', rate: 24, size: 0.05, speed: 5, life: 0.5, at: 0.3 },
+  force: { pool: 'glow', dir: 'out', rate: 18, size: 0.14, speed: 4, life: 0.6, at: 0.5 }
+});
 
 /**
  * How big and how long. Radius is the footprint (metres) of the reaction or of

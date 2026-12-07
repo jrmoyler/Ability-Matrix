@@ -3,7 +3,7 @@ import { ParticleShape } from '../particles/ParticleSystem.js';
 import { DecalType } from './GroundDecals.js';
 import { BurstMode } from './BurstSphere.js';
 import { resolvePair, TIER } from '../combat/ucsm/reactions.js';
-import { footprintOf, lookOf, meetingOf, planSpectacle, scaleOf } from '../combat/ucsm/comboPlan.js';
+import { ACCENT, footprintOf, lookOf, meetingOf, planSpectacle, scaleOf } from '../combat/ucsm/comboPlan.js';
 import { makeLayer } from './ComboLayers.js';
 
 /**
@@ -34,6 +34,8 @@ const MAX_FIELDS = 24;
 
 const _c = new Color();
 const _v = new Vector3();
+const _d = new Vector3();
+const _tint = new Color();
 const UP = new Vector3(0, 1, 0);
 
 /** The shared particle pools. Palette comes per particle (`tint`), shape and motion per system. */
@@ -65,6 +67,9 @@ class Scene {
     this.group.name = `ComboSpectacle:${id}`;
     spectacle.group.add(this.group);
     this.layers = [];
+    this.light = null;
+    this.acc = {};
+    this.col = new Color();
   }
 
   /** Add elements (and a reaction name); grow the footprint a little; add the layers they call for. */
@@ -89,17 +94,60 @@ class Scene {
     }
   }
 
+  /** Every element in the scene adds a few particles of its own, and the scene lights its surroundings in their blended colour. */
+  _accents(dt) {
+    if (!(dt > 0) || this.layers.length === 0) return;
+    const { ctx } = this.spectacle;
+    const k = (ctx.reduced ? 0.5 : 1) * this.power * Math.min(1, this.age / 0.4);
+    const R = this.radius;
+    const els = [...this.elements];
+    this.col.setRGB(0, 0, 0);
+    for (const e of els) {
+      const a = ACCENT[e];
+      if (!a) continue;
+      const look = lookOf(e);
+      this.col.r += _tint.set(look.mid).r / els.length;
+      this.col.g += _tint.g / els.length;
+      this.col.b += _tint.b / els.length;
+      this.acc[e] = (this.acc[e] ?? 0) + a.rate * k * dt;
+      const n = Math.floor(this.acc[e]);
+      this.acc[e] -= n;
+      for (let i = 0; i < n; i++) {
+        const th = Math.random() * Math.PI * 2;
+        const rr = Math.sqrt(Math.random()) * R * 0.9;
+        const cx = this.x + Math.cos(th) * rr;
+        const cz = this.z + Math.sin(th) * rr;
+        _v.set(cx, a.at * (0.6 + Math.random() * 0.8), cz);
+        if (a.dir === 'up') _d.set(0, 1, 0);
+        else if (a.dir === 'down') _d.set(0, -1, 0);
+        else if (a.dir === 'out') _d.set(Math.cos(th), 0.35, Math.sin(th));
+        else if (a.dir === 'in') { _d.set(this.x - cx, 0.1, this.z - cz).normalize(); _v.setY(a.at * (0.4 + Math.random())); _v.x = this.x + Math.cos(th) * R * 1.4; _v.z = this.z + Math.sin(th) * R * 1.4; _d.set(this.x - _v.x, 0.1, this.z - _v.z).normalize(); }
+        else _d.set(-Math.sin(th), 0.15, Math.cos(th)); // orbit: tangent to the ring
+        ctx.emit(a.pool, 1, { position: _v, direction: _d, speed: a.speed, spread: 0.25, size: a.size, sizeVariance: 0.4, life: a.life, tint: _tint.set(i % 3 === 0 ? look.hot : look.mid) });
+      }
+    }
+    // A coloured glow on the floor so dark smoke (shadow, void, blood) has something to be seen by.
+    const { lights } = this.spectacle.app;
+    if (!this.light) this.light = lights.acquire();
+    if (this.light) lights.set(this.light, _v.set(this.x, 1.8, this.z), this.col, 2.6 * this.power * Math.min(1, this.age / 0.5), R * 3.2, dt);
+  }
+
   update(dt) {
     this.age += dt;
     for (const l of this.layers) l.update(dt, this);
+    this._accents(dt);
     for (let i = this.layers.length - 1; i >= 0; i--) {
       if (this.layers[i].done) { this.layers[i].dispose(this); this.layers.splice(i, 1); }
     }
+    if (this.layers.length === 0) this._releaseLight();
   }
+
+  _releaseLight() { if (this.light) { this.spectacle.app.lights.release(this.light); this.light = null; } }
 
   get done() { return this.layers.length === 0 && this.age > 0.3; }
 
   dispose() {
+    this._releaseLight();
     for (const l of this.layers) l.dispose(this);
     this.layers.length = 0;
     this.group.parent?.remove(this.group);

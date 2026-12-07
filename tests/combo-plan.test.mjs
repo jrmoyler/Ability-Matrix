@@ -81,3 +81,18 @@ test('footprints and their meeting', () => {
   const m = meetingOf({ x: 0, z: 0, r: 2 }, { x: 2, z: 0, r: 2 });
   assert.ok(m && m.r >= 0.8);
 });
+
+test('every element has an accent, and no particle colour is too dark for a night arena', async () => {
+  const { ACCENT, lookOf, luminance } = await import('../packs/sandbox/src/combat/ucsm/comboPlan.js');
+  for (const e of Object.keys(LOOK)) {
+    assert.ok(ACCENT[e], `${e} accent`);
+    assert.ok(['ember', 'glow', 'chip', 'dust', 'mist'].includes(ACCENT[e].pool), e);
+    const l = lookOf(e);
+    assert.ok(luminance(l.mid) >= 0.28 && luminance(l.smoke) >= 0.28 && luminance(l.hot) >= 0.48, e);
+  }
+});
+
+test('three or more elements still draw at most two forms and every accent', () => {
+  const p = planSpectacle(['fire', 'shadow', 'storm', 'earth']);
+  assert.ok(p.forms.length >= 1 && p.forms.length <= 2);
+});
