@@ -21,27 +21,37 @@ test('wind + earth is a dust vortex; fire ignites it (the reference sequence)', 
   assert.equal(fire.key, planSpectacle(['wind', 'fire', 'earth']).key);
 });
 
-test('any two elements blend into one column: matter is the body, energy ignites it', () => {
-  const p = planSpectacle(['shadow', 'fire']);
-  assert.deepEqual([p.forms[0], p.base, p.overlay], ['vortex', 'shadow', 'fire']);
-  const q = planSpectacle(['holy', 'void']);
-  assert.ok(q.base && q.overlay && q.base !== q.overlay);
-  const r = planSpectacle(['earth', 'water', 'poison', 'fire']);
-  assert.equal(r.base, 'earth');
-  assert.equal(r.overlay, 'fire');
-  assert.deepEqual([...r.mix].sort(), ['poison', 'water']);
-  assert.deepEqual(planSpectacle(['storm', 'water']).forms, ['vortex', 'arcs']);
-  assert.deepEqual(planSpectacle(['frost']).forms, ['bloom']);
-  assert.ok(planSpectacle(['holy', 'void', 'storm', 'fire']).forms.length <= 2);
+test('only wind or motion makes a tornado; fire on it ignites it', () => {
+  const p = planSpectacle(['wind', 'earth', 'fire']);
+  assert.deepEqual([p.forms[0], p.base, p.overlay], ['vortex', 'earth', 'fire']);
+  assert.equal(planSpectacle(['wind', 'fire']).base, 'wind');
+  const all = Object.keys(LOOK).filter((e) => e !== 'wind' && e !== 'motion');
+  for (const a of all) for (const b of all) {
+    if (a >= b) continue;
+    assert.ok(!planSpectacle([a, b]).forms.includes('vortex'), `${a}+${b} must not be a tornado`);
+  }
 });
 
-test('every pair of elements has a plan with a body', () => {
+test('pairs draw what they would physically do', () => {
+  const forms = (...e) => planSpectacle(e).forms;
+  assert.deepEqual(forms('fire', 'water'), ['plume']);      // steam
+  assert.deepEqual(forms('earth', 'fire'), ['pool', 'plume']); // lava with flame and smoke
+  assert.deepEqual(forms('earth', 'water'), ['pool']);      // mud
+  assert.deepEqual(forms('fire', 'shadow'), ['plume']);     // black flame
+  assert.deepEqual(forms('nature', 'fire'), ['plume', 'bloom']); // burning thorns
+  assert.deepEqual(forms('storm', 'water'), ['arcs', 'pool']);   // electrified water
+  assert.deepEqual(forms('frost', 'water'), ['pool', 'bloom']); // a freezing pool
+  assert.deepEqual(forms('frost', 'earth'), ['bloom']);
+  assert.deepEqual(forms('holy', 'void'), ['nova']);
+});
+
+test('every pair of elements draws something', () => {
   const all = Object.keys(LOOK);
   for (const a of all) for (const b of all) {
     if (a >= b) continue;
-    const p = planSpectacle([a, b]);
-    assert.equal(p.forms[0], 'vortex', `${a}+${b}`);
-    assert.ok(p.base, `${a}+${b}`);
+    const f = planSpectacle([a, b]).forms;
+    assert.ok(f.length >= 1 && f.length <= 2, `${a}+${b}`);
+    for (const x of f) assert.ok(FORMS.includes(x), `${a}+${b}: ${x}`);
   }
 });
 

@@ -15,6 +15,7 @@
  *           reference footage: a dust tornado, an ignition at its foot, a fire
  *           tornado under a smoke canopy, a collapse that leaves a scorch.
  *   plume   billowing columns: steam, fumes, flame, blood mist.
+ *   pool    a bubbling pool on the floor: lava, mud, acid, black water.
  *   bloom   solids grown from the ground: ice, crystal, thorns, stone.
  *   arcs    jagged discharges: lightning, tech.
  *   nova    sigil rings and a pillar: holy, arcane, time, void, force …
@@ -23,7 +24,9 @@
  * that. This is presentation only.
  */
 
-export const FORMS = Object.freeze(['vortex', 'plume', 'bloom', 'arcs', 'nova']);
+export const FORMS = Object.freeze(['vortex', 'plume', 'pool', 'bloom', 'arcs', 'nova']);
+/** Which forms win when a pair would draw more than two. */
+const COMBO_PRIORITY = ['arcs', 'pool', 'plume', 'bloom', 'nova'];
 
 /** Which form an element draws when it stands on its own in a combination. */
 export const PRIMARY_FORM = Object.freeze({
@@ -85,29 +88,45 @@ export const HOT = Object.freeze(['fire']);
 export function planSpectacle(elements) {
   const set = [...new Set(elements.filter((e) => LOOK[e]))].sort();
   const key = set.join('+');
-  const hot = set.includes('fire');
-  if (set.length <= 1) {
-    // One element on its own draws its own form.
-    const f = set[0] ? PRIMARY_FORM[set[0]] : null;
-    return { forms: f ? [f] : [], carrier: null, base: null, overlay: null, mix: [], hot, key };
-  }
-  // Two or more elements always blend into one swirling column, whatever they are:
-  //   body    the most matter-like element (what is lifted and churned)
-  //   overlay the most energetic other element (what ignites, charges or freezes it)
-  //   mix     everything else tints the body, so no element is ignored
+  const has = (...es) => es.some((e) => set.includes(e));
+  const hot = has('fire');
   const carrier = CARRIERS.find((c) => set.includes(c)) ?? null;
-  const rest = set.filter((e) => e !== carrier);
-  const energy = (e) => { const i = OVERLAY_ORDER.indexOf(e); return i < 0 ? 99 : i; };
-  let base = BASE_ORDER.find((e) => rest.includes(e)) ?? null;
-  if (!base) base = [...rest].sort((x, y) => energy(y) - energy(x))[0] ?? carrier;
-  const others = rest.filter((e) => e !== base);
-  const overlay = [...others].sort((x, y) => energy(x) - energy(y)).find((e) => energy(e) < 99) ?? null;
-  const mix = others.filter((e) => e !== overlay);
-  // Accents drawn beside the column: grown ice and crystal, discharges.
-  const forms = ['vortex'];
-  if (set.some((e) => e === 'storm' || e === 'tech')) forms.push('arcs');
-  else if (set.some((e) => e === 'frost' || e === 'crystal')) forms.push('bloom');
-  return { forms, carrier, base, overlay, mix, hot, key };
+  const none = { carrier: null, base: null, overlay: null, mix: [], hot, key };
+  if (set.length === 0) return { forms: [], ...none };
+  if (set.length === 1) return { forms: [PRIMARY_FORM[set[0]]], ...none };
+
+  // A tornado needs air: wind (or motion) is the only thing that spins one up.
+  // Fire (or storm, frost …) arriving on it is what ignites, charges or freezes it.
+  if (carrier) {
+    const rest = set.filter((e) => e !== carrier);
+    const energy = (e) => { const i = OVERLAY_ORDER.indexOf(e); return i < 0 ? 99 : i; };
+    const base = BASE_ORDER.find((e) => rest.includes(e)) ?? carrier;
+    const others = rest.filter((e) => e !== base);
+    const overlay = [...others].sort((x, y) => energy(x) - energy(y)).find((e) => energy(e) < 99) ?? null;
+    const forms = ['vortex'];
+    if (has('storm', 'tech')) forms.push('arcs');
+    else if (has('frost', 'crystal')) forms.push('bloom');
+    return { forms, carrier, base, overlay, mix: others.filter((e) => e !== overlay), hot, key };
+  }
+
+  // Everything else is drawn as what the pair would physically do.
+  const form = (e) => {
+    switch (e) {
+      case 'fire': return 'plume';
+      case 'water': return has('fire') ? 'plume' : 'pool';
+      case 'frost': return has('fire') ? 'plume' : 'bloom';
+      case 'earth': return has('fire', 'water', 'poison', 'blood') ? 'pool' : 'bloom';
+      case 'poison': case 'blood': return has('fire') ? 'plume' : 'pool';
+      case 'shadow': return has('fire') ? 'plume' : has('water', 'earth', 'poison', 'blood') ? 'pool' : 'nova';
+      case 'nature': case 'crystal': return 'bloom';
+      case 'storm': case 'tech': return 'arcs';
+      default: return 'nova';
+    }
+  };
+  const forms = [];
+  for (const e of set) { const f = form(e); if (!forms.includes(f)) forms.push(f); }
+  forms.sort((x, y) => COMBO_PRIORITY.indexOf(x) - COMBO_PRIORITY.indexOf(y));
+  return { forms: forms.slice(0, 2), ...none };
 }
 
 /** The element whose look a layer wears for a given role (falls back to earth, plain dust). */

@@ -23,6 +23,7 @@ import { BurstMode } from './BurstSphere.js';
 import { DecalType } from './GroundDecals.js';
 import { lookOf } from '../combat/ucsm/comboPlan.js';
 import { VortexLayer } from './ComboVortex.js';
+import { PoolLayer } from './ComboPool.js';
 
 /**
  * The four forms that are not a vortex (the vortex has its own file because it
@@ -69,8 +70,11 @@ class PlumeLayer {
     const R = S.radius;
     const fire = S.elements.has('fire');
     const wet = S.elements.has('water');
+    // Fire on water or ice is steam: a pale, billowing column with no flame carpet.
+    const steam = fire && (wet || S.elements.has('frost'));
+    const flaming = fire && !steam;
     // What the body of the cloud is made of.
-    const body = pick(S, wet && fire ? ['water'] : ['water', 'poison', 'shadow', 'blood', 'frost', 'void']) ?? (fire ? 'fire' : 'earth');
+    const body = pick(S, steam ? ['water', 'frost'] : ['water', 'poison', 'shadow', 'blood', 'frost', 'void']) ?? (fire ? 'fire' : 'earth');
     const accent = [...S.elements].find((x) => x !== body && x !== 'fire') ?? body;
     const look = lookOf(body);
     const hot = lookOf(accent);
@@ -80,19 +84,19 @@ class PlumeLayer {
       this.burst = true;
       const a = _c.set(lookOf(fire ? 'fire' : body).mid).clone();
       this.ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.5, life: 0.8, width: 0.12, intensity: 1.3, colorA: a, colorB: new Color(hot.hot), height: 0.05 });
-      if (fire) this.ctx.app.decals.spawn(DecalType.SCORCH, _p, { radius: R * 1.05, life: 5.5, intensity: 0.9, colorA: a, colorB: new Color(look.hot), height: 0.03 });
-      this.ctx.app.bursts.spawn(fire ? BurstMode.FIRE : BurstMode.AIR, _p.setY(0.5), { radius: R * 0.25, endRadius: R * 1.4, life: 0.5, intensity: 1.0, opacity: 0.6, squash: 0.5, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
+      if (flaming) this.ctx.app.decals.spawn(DecalType.SCORCH, _p, { radius: R * 1.05, life: 5.5, intensity: 0.9, colorA: a, colorB: new Color(look.hot), height: 0.03 });
+      this.ctx.app.bursts.spawn(flaming ? BurstMode.FIRE : BurstMode.AIR, _p.setY(0.5), { radius: R * 0.25, endRadius: R * 1.4, life: 0.5, intensity: 1.0, opacity: 0.6, squash: 0.5, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
       this.ctx.shake(0.2 * S.power, 3, 12);
       for (let i = 0; i < 26; i++) {
         const th = Math.random() * TAU;
         _d.set(Math.cos(th), 0.25, Math.sin(th));
         _p.set(S.x + Math.cos(th) * R * 0.3, 0.2, S.z + Math.sin(th) * R * 0.3);
-        emit('smoke', 1, { position: _p, direction: _d, speed: 2.2, spread: 0.2, size: R * 0.9, life: 2.6, tint: _c.set(look.smoke) });
+        emit('mist', 1, { position: _p, direction: _d, speed: 2.2, spread: 0.2, size: R * 0.5, life: 2.6, tint: _c.set(look.smoke) });
       }
     }
 
     // The column of cloud.
-    this.acc.smoke += 80 * k * e * dt;
+    this.acc.smoke += 30 * k * e * dt;
     let n = Math.floor(this.acc.smoke); this.acc.smoke -= n;
     const dense = wet && fire ? 1.35 : 1;
     for (let i = 0; i < n; i++) {
@@ -100,11 +104,11 @@ class PlumeLayer {
       const rr = Math.sqrt(Math.random()) * R * 0.85;
       _p.set(S.x + Math.cos(th) * rr, 0.2, S.z + Math.sin(th) * rr);
       _d.set(Math.cos(th) * 0.35, 1, Math.sin(th) * 0.35);
-      emit('smoke', 1, { position: _p, direction: _d, speed: 1.7, spread: 0.18, size: R * 0.95 * dense, sizeVariance: 0.35, life: 3.0, tint: _c.set(look.smoke).lerp(_c2.set(look.hot), wet && fire ? 0.55 : 0.4).multiplyScalar(1.6) });
+      emit('mist', 1, { position: _p, direction: _d, speed: 1.7, spread: 0.18, size: R * 0.55 * dense, sizeVariance: 0.35, life: 3.0, tint: _c.set(look.smoke).lerp(_c2.set(look.hot), wet && fire ? 0.55 : 0.4) });
     }
 
     // Fire: a carpet of flame across the floor and a column in the middle.
-    if (fire) {
+    if (flaming) {
       this.acc.flame += 170 * k * e * dt;
       n = Math.floor(this.acc.flame); this.acc.flame -= n;
       for (let i = 0; i < n; i++) {
@@ -112,7 +116,7 @@ class PlumeLayer {
         const column = Math.random() < 0.35;
         const rr = (column ? 0.35 : 1.0) * Math.sqrt(Math.random()) * R * 0.95;
         _p.set(S.x + Math.cos(th) * rr, 0.08, S.z + Math.sin(th) * rr);
-        emit('flame', 1, { position: _p, direction: UP, speed: column ? 3.4 + Math.random() * 2.4 : 1.2 + Math.random() * 1.4, spread: 0.2, size: column ? 0.9 + Math.random() * 0.6 : 0.6 + Math.random() * 0.5, sizeVariance: 0.4, life: column ? 1.05 : 0.7, tint: _c.set(1, 1, 1) });
+        emit('flame', 1, { position: _p, direction: UP, speed: column ? 3.4 + Math.random() * 2.4 : 1.2 + Math.random() * 1.4, spread: 0.2, size: column ? 0.9 + Math.random() * 0.6 : 0.6 + Math.random() * 0.5, sizeVariance: 0.4, life: column ? 1.05 : 0.7, tint: _c.set(1, 1, 1).lerp(_c2.set(hot.mid), accent === body ? 0 : 0.5) });
       }
       this.acc.ember += 60 * k * e * dt;
       n = Math.floor(this.acc.ember); this.acc.ember -= n;
@@ -124,8 +128,12 @@ class PlumeLayer {
       }
       if (!this.light) this.light = this.ctx.app.lights.acquire();
     }
+    if (steam && Math.random() < 0.5) {
+      _p.set(S.x + (Math.random() - 0.5) * R, 0.3, S.z + (Math.random() - 0.5) * R);
+      emit('glow', 1, { position: _p, direction: UP, speed: 1.6, spread: 0.4, size: 0.2, life: 1.2, tint: _c.set(lookOf('water').hot) });
+    }
     // The accent element lights the cloud from inside.
-    if (accent !== body || !fire) {
+    if (accent !== body || !flaming) {
       this.acc.glow += 26 * k * e * dt;
       n = Math.floor(this.acc.glow); this.acc.glow -= n;
       for (let i = 0; i < n; i++) {
@@ -136,7 +144,7 @@ class PlumeLayer {
       }
     }
     if (this.light) {
-      const lv = fire ? 6 * e * S.power : 0;
+      const lv = flaming ? 6 * e * S.power : steam ? 1.2 * e * S.power : 0;
       this.ctx.app.lights.set(this.light, _p.set(S.x, 1.4, S.z), _c.set(lookOf('fire').mid), lv, 9, dt);
       if (lv <= 0.01 && age > this.total) { this.ctx.app.lights.release(this.light); this.light = null; }
     }
@@ -535,6 +543,7 @@ export function makeLayer(form, ctx, S) {
   switch (form) {
     case 'vortex': return new VortexLayer(ctx, S);
     case 'plume': return new PlumeLayer(ctx, S);
+    case 'pool': return new PoolLayer(ctx, S);
     case 'bloom': return new BloomLayer(ctx, S);
     case 'arcs': return new ArcsLayer(ctx, S);
     case 'nova': return new NovaLayer(ctx, S);

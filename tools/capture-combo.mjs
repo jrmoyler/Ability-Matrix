@@ -24,8 +24,9 @@ const { chromium } = await import('playwright').catch(() => createRequire(import
 
 const args = process.argv.slice(2);
 const flags = Object.fromEntries(args.filter((a) => a.startsWith('--')).map((a) => {
-  const [k, v] = a.slice(2).split('=');
-  return [k, v ?? true];
+  const body = a.slice(2);
+  const at = body.indexOf('=');
+  return at < 0 ? [body, true] : [body.slice(0, at), body.slice(at + 1)];
 }));
 const [outDir, ...steps] = args.filter((a) => !a.startsWith('--'));
 if (!outDir || !steps.length) {
@@ -78,6 +79,9 @@ try {
     const render = app.post.render, shadow = app.contactShadows.render, layers = app.renderLayers;
     try { app.post.render = () => {}; app.contactShadows.render = () => {}; app.renderLayers = () => {}; for (let i = 0; i < n; i++) app.frame(); }
     finally { app.post.render = render; app.contactShadows.render = shadow; app.renderLayers = layers; }
+    // The fast-forwarded frames skip rendering, and the particle engine only keeps the last frame's
+    // changed ranges, so re-upload every particle before the one frame that is drawn.
+    for (const system of app.particles.systems.values()) for (const attribute of Object.values(system.attributes)) { attribute.clearUpdateRanges?.(); attribute.needsUpdate = true; }
     app.contactShadows.render(app.scene); app.post.render(); app.renderLayers?.();
   }, n);
 
@@ -93,7 +97,8 @@ try {
       spot = await page.evaluate(({ els, spot, dist }) => app.combat.api().show(els, { ...(spot ?? {}), distance: dist }), { els: ev.p.elements, spot, dist: Number(flags.spot ?? 7) });
       spot = { x: spot.x, z: spot.z };
     } else {
-      if (flags.debug) console.log('t=', ev.t, JSON.stringify(await page.evaluate(() => ({ active: app.abilities.active.map((a) => a.constructor.name), runtimes: [...app.runtimes.values()].map((r) => r.active?.length ?? 0).filter(Boolean), auto: !!app.combat.mechanics?.auto?._session, scenes: app.combat.spectacle.scenes.map((s) => ({ el: [...s.elements], layers: s.layers.map((l) => l.form), age: +s.age.toFixed(2) })), particlesLive: app.particles.countLive(app.elapsed), duel: app.duel?.mode ?? null }))));
+      if (flags.debug) console.log('t=', ev.t, JSON.stringify(await page.evaluate(() => ({ active: app.abilities.active.map((a) => a.constructor.name), runtimes: [...app.runtimes.values()].map((r) => r.active?.length ?? 0).filter(Boolean), auto: !!app.combat.mechanics?.auto?._session, scenes: app.combat.spectacle.scenes.map((s) => ({ el: [...s.elements], layers: s.layers.map((l) => l.form), age: +s.age.toFixed(2) })), particlesLive: app.particles.countLive(app.elapsed), systems: Object.fromEntries(Object.entries(app.combat.spectacle.systems).map(([k, v]) => [k, v.countLive?.(app.elapsed)])), duel: app.duel?.mode ?? null }))));
+      if (flags.eval) console.log('eval', JSON.stringify(await page.evaluate(flags.eval)));
       const file = `${label}-t${String(ev.t).replace('.', '_')}.png`;
       await page.screenshot({ path: `${outDir}/${file}`, timeout: 120000 });
       files.push({ file, t: ev.t });
