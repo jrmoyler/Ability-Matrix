@@ -30,3 +30,21 @@ core #fff0f8 · tint #e0408e (flute edges) · body #231020 · deep #060208
 
 ## Gameplay
 Unchanged. `handlesOwnHits`, `WHEN = 'travel'`: the cut is gathered every travel frame at the head plus `thickness × 4` to the side, within max(0.35, hitRadius), and thrown along the line (`slice`). The reveal, the drill and the panes are presentation only.
+
+## Illusion element pass (identity review)
+
+An illusion is a thing seen twice, wrongly. Doppel Lance now carries the Illusion
+signature (`abilities/illusion/IllusionEcho.js`): the lance and its rig is drawn three times
+in one frame.
+
+- **Hero** — the original lit geometry, unchanged.
+- **Cyan lead image** — the same shader and uniforms, re-graded toward cyan, pushed one way along the cast's lateral axis.
+- **Magenta afterimage** — the same again, pushed the other way and (for plain meshes) trailing the hero by six frames.
+- **Misregistration, not glow** — the ghosts are desaturated, crossed by a rolling scanline, flicker on a hashed clock and are *torn*: bands of the picture slide sideways a few centimetres, like a bad signal.
+- **Breathing split** — the split opens and closes (`echoSplit`) and spikes in short glitch bursts (`echoGlitch`), so reality visibly slips and re-registers.
+
+Beats are untouched: anticipation, travel, impact, linger and exit, hit timing,
+damage and targets are exactly as before. Settings added (all live sliders in
+the cast's editor, "Illusion echo" folder): `echoSplit` (m), `echoAlpha`,
+`echoTear`, `echoGlitch`. Ghosts are built once, hidden with the hero, freed on
+dispose.

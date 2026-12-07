@@ -4,8 +4,11 @@ import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 // The palette keeps its lilac values (they are the cast's preset accent); the
 // brush's shadow branch darkens them to ink and keeps colour for the rim light.
 const dusk=['#b090ff','#eddcff','#7235bf','#b44ea8'];
+// What the shapes are actually painted with: bodies of ink, a dim violet for the
+// small accents that catch the rim light.
+const ink=['#241250','#5a3fa8','#120824','#3a1448'];
 function shadow(id,label,hint,cast,range,radius,duration,paint) {
-  return spell({id,label,hint,element:'shadow',contactScale:.48,cast,range,radius,duration},dusk,paint);
+  return spell({id,label,hint,element:'shadow',contactScale:.48,cast,range,radius,duration,inkTints:ink},dusk,paint);
 }
 export const shadows=[
   shadow('gloammoth','Gloam Moth','A broad-winged moth swerves down the lane, dusting the ground with violet scales beneath each wingbeat.','line',19,1.5,2.05,(b,t,d,hit)=>{
@@ -18,7 +21,7 @@ export const shadows=[
       if(t>.08&&t<.83)hit('wings',shadeX,z+.27,.91);
       b.stick(x,y,z+.38,X,Y,z+.94,.038,0);
       b.stick(X,Y,z+.94,x+s*.38,y,z-.62,.055,3);
-      b.put('wing',x,y,z,s*1.47,1,1.19,0,0,0,s*flap);
+      b.put('shadeWing',x,y,z,s*1.47,1,1.19,0,0,0,s*flap);
       b.put('veil',x+s*.65*cos(flap),y+.72*sin(flap),z+.1,.41,.09,.39,3,0,0,s*flap);
       for(let k=0;k<4;k++){
         const w=.55+k*.18;
@@ -41,7 +44,7 @@ export const shadows=[
       const f=j/10,tail=z-.85-j*.155,puff=.18*(1-f);
       b.put('seed',sin(j*.85+t*7)*f*.25,y+.18+.45*f,tail,puff,puff*1.3,puff*1.6,j%2?0:2);
     }
-    b.put('houndBody',0,y,z,1.,1.,1.,2);
+    b.put('shadeHound',0,y,z,1.,1.,1.,2);
     b.put('gem',0,y+.53,z+1.60,.088,.073,.067,2);
     b.put('gem',0,y+.37,z+1.24,.116,.074,.28,2,-.15);
     b.put('veil',0,y+.12,z-.85,.23,.18,.59,2);
@@ -63,7 +66,7 @@ export const shadows=[
   }),
   shadow('nightgnomon','Night Gnomon','A black sundial casts a rotating shadow. Only the sweeping hand strikes the dial face.','zone',20,3.4,2.45,(b,t,d,hit)=>{
     const q=phase(t,.16,.8),a=q*TAU-.84;
-    b.put('dialface',0,.079,0,2.94,1,2.94,0);
+    b.put('shadeDial',0,.079,0,2.94,1,2.94,0);
 
     b.put('gem',0,1.12,0,.36,1.5,.64,2,-.31);
     b.put('panel',0,.95,0,.94,.88,.78,0,0,.95,.23);
@@ -91,8 +94,8 @@ export const shadows=[
     const cave=phase(t,.17,.43)*(1-phase(t,.63,.72)),lip=.43;
     for(const side of [-1,1]){
       b.put('slab',side*1.56,lip*.5,0,.21,lip,2.75,0);
-      b.segment('monolith',side*1.48,lip, -1.22,side*(1.43-.54*cave),lip-.32*cave,-.61,.15,.23);
-      b.segment('monolith',side*1.48,lip,.88,side*(1.42-.52*cave),lip-.31*cave,1.24,.16,.17);
+      b.segment('slab',side*1.48,lip, -1.22,side*(1.43-.54*cave),lip-.32*cave,-.61,.15,.23);
+      b.segment('slab',side*1.48,lip,.88,side*(1.42-.52*cave),lip-.31*cave,1.24,.16,.17);
     }
     // Do not send a singular instance normal matrix when the recess is closed.
     for(let j=1;j<=4&&cave>.001;j++){

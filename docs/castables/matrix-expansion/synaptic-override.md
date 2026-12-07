@@ -37,3 +37,9 @@ core #f2fbff, tint #a6e9ff, body #3b72ff, deep #140a3e (membrane #1a2150)
 - **Seize (interrupt):** `seizeDelay` (0.22 s) after landing, up to `maxSeized` (6, capped at the arm count and at 8) enemies inside `zoneRadius` are seized, nearest first. Through the combat binding, one `status` event (storm → `charged`, tags `interrupt`) lands on all of them for the length of the override. In standalone mode there are no statuses, so this step is visual only.
 - **Diversion:** at `overrideTime` (1.15 s after landing, not scaled by lifetime) each seized body is hit exactly once. Bodies are ordered by bearing round the soma, so the order is deterministic. Body *i* is thrown along the line to body *i+1* (cyclic). A lone body has no neighbour, so its blow is bent `divertAngle` (70°) off the radial. Through the binding this is one `hit` per body (damage `hitDamage`, `hitForce` from `impactForce`), with `sourcePosition` set behind the body on the diverted line. Without the binding it is `dummy.kill(dir, force)`.
 - **How the note was interpreted:** the sandbox does not expose enemy attacks or projectiles. So "interrupt" is implemented as the seize plus the storm status, and "diversion" as turning each seized enemy's knockback onto its neighbour. No other hits are made. Nothing depends on the CPU wizard opponent.
+
+## Storm identity pass
+
+Forked bolts now trace each dendrite arm (cyan when seized), with tip and soma flashes.
+
+ForkBolts (packs/sandbox/src/abilities/storm-identity/ForkBolts.js) adds jagged, forked bolts re-seeded ~14 Hz, a white core inside a coloured sheath, and ionised blob flashes. Presentation only; hit timing, damage and targets are unchanged. After-sheet: handoff/element-identity/storm/matrix-expansion__synaptic-override-after.jpg

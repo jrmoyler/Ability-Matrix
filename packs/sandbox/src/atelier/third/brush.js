@@ -3,10 +3,10 @@ import {
   AdditiveBlending, Color, ConeGeometry, CylinderGeometry, DoubleSide,
   DynamicDrawUsage, IcosahedronGeometry, InstancedMesh, Matrix4, NormalBlending,
   Object3D, OctahedronGeometry, Quaternion, ShaderMaterial, SphereGeometry,
-  TorusGeometry, Vector3
+  PlaneGeometry, TorusGeometry, Vector3
 } from 'three';
 
-import {doorLeaf, lunarPlate, lunaWing, sailPanel} from './forms.js';
+import {doorLeaf, houndBody, lunarPlate, lunaWing, sailPanel} from './forms.js';
 
 import {opticalMaterial, opticalShapes} from './optics.js';
 
@@ -17,6 +17,11 @@ const make = {
   crust2: () => lunarPlate(2), crust3: () => lunarPlate(3),
   panel: sailPanel,
   wing: lunaWing,
+  // Shadow's own bodies: the same authored forms drawn in the brush's ink
+  // shading (near-black, rim-lit) instead of the shared optical roles.
+  shadeHound: houndBody,
+  shadeWing: lunaWing,
+  shadeDial: () => new PlaneGeometry(2,2).rotateX(-Math.PI/2),
   door: doorLeaf,
   veil: () => new SphereGeometry(1,20,14),
   bar: () => new CylinderGeometry(1, 1, 1, 8),
@@ -92,7 +97,7 @@ function createMaterial(element, mist = false) {
         vec3 body=hue*mix(.12+.64*light,.03+.24*light,ink)+mix(vec3(.055,.025,.012),vec3(.072,.043,.13),dark)*(1.-.6*ink);
         body+=hue*(.07*silk+.09*glint);
         vec3 rim=mix(vec3(1.1,.88,.65),vec3(.68,.47,1.),dark);
-        vec3 finished=body+rim*(shine*mix(.64,.25,ink)+edge*mix(.82+.2*glint,1.35+.4*glint,ink));
+        vec3 finished=body+rim*(shine*mix(.64,.25,ink)+edge*mix(.82+.2*glint,.62+.2*glint,ink));
         gl_FragColor=vec4(finished,alpha);
       }`
   });
@@ -192,7 +197,7 @@ class Brush {
 export function spell(meta,tints,paint) {
   return {
     ...meta, accent: tints[0],
-    build(group) { return new Brush(group,tints,meta.element); },
+    build(group) { return new Brush(group,meta.inkTints||tints,meta.element); },
     update(b,t,reach,strike) {
       b.start(t);
       paint(b,t,reach,strike);
