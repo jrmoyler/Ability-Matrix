@@ -34,12 +34,12 @@
       "preset": "ded48a91bd5dd918503f406fa3b17aab1827c43850b5556b7e6ab93afe1620dc"
     },
     "linear-ext/electrical": {
-      "record": "3a36e643ebc8ccf57a602ec51427914d76cbe40e0cb9692651628231e4da9962",
-      "preset": "2b1801a8d2035b2b72f36eb5fce4f70fdfbbd4c074ce8f729e6b4f3ce1804d86"
+      "record": "264c6a72e8e24c85d63a613fe3037f2311f5dd93da10a69b2c9691860bd4c431",
+      "preset": "d9356a871a33c7269e1c021707246852362fac072925eb390561ebceba32b0a9"
     },
     "linear-ext/earth": {
-      "record": "abb8f8305db62076752a3ffc69fb59617db44a3d2bad6cf591f3b6812fcd7191",
-      "preset": "cbc0af67361c121170e310656dc70d93e2b9d1217aef6487d2b6477b367bedb1"
+      "record": "f33699113b81e514fb3717bd1271c1c3dfb3cc37cea4a104329007526069823d",
+      "preset": "de9e2addad2270bf39cb8c1ced655f5f115c09d586032dfe0ef9992b6d819c18"
     },
     "linear-ext/portal": {
       "record": "9af5f149da42f42460fbfbc7dbdd48a6c3489d814acc8e29b36c66ee7daa06b3",
@@ -98,28 +98,28 @@
       "preset": "cbaa2b18dae65664b78c64072859bf243c67f26d2e2c58d191c26082ca88ea55"
     },
     "linear-extended/cascade": {
-      "record": "71e482ff3a9a3e94046008b0f675b4539e4f2ba3bf1ce5ec947ec0a3fd109b90",
-      "preset": "d0cb8b1ba0cf1fc05bc8e7c77e94e8cca55f207d6b601e8f741dbb2d65a793ba"
+      "record": "bff955178536278995f055baccfbab839df20cf15d545f889ab3bf1da48c5089",
+      "preset": "1870972c50b53a11d5a486bb70e779807b834e0387bd51ba1e749c1b7ba9402a"
     },
     "linear-extended/rend": {
-      "record": "89781613acd641dc89f45aa4bf4b3863f4eefeedeb1b6eaf63112cad7cdd4597",
-      "preset": "c2127e29bf0cacd264b0d20c9f590c33b1a9577dadd4c14f380043d1ea230fe7"
+      "record": "fe3101c52cb141c0e3e89f110fb18e31ad5951fb704d4998d0a5b8ff57b3f827",
+      "preset": "47d1b3ce106289f3d8ce9025266edaa6b228310a3250778c27d7a72142717de3"
     },
     "handcast/flux": {
-      "record": "7caf06b686534178edc2598f71a066971f0e2238eba341b1cffcb436b099a4b0",
-      "preset": "8d9d0f3e86fd6e5e181da9798f052d8681d695433bf2fd040554da4936933a66"
+      "record": "7940c8e127511dae0b125e1aca0441ab26c1ce3920a62e8bf0c9eb3627c7a740",
+      "preset": "fb997204da4c6940500c44f04893184dca4617a705a3d8b62ceb9b549a708329"
     },
     "handcast/voidslash": {
-      "record": "88339a8e5e5b40d5c4296c7dc23dc4e2fb10d327e6bd6a7f89658ae1618247c4",
-      "preset": "337be1a33b1c4592ac05722f16360692730f1f98c3546e41ce1a51cb96d983a1"
+      "record": "674ccb616cbd0244520fb0819123b7290b12ac5a8feb5f7f9b9e8e0b48011d61",
+      "preset": "f6caf8400a3d3c6ea852323730a67c672ea1acf580edec03c3fb29966c63e3fa"
     },
     "handcast/glacial": {
       "record": "a5b44524c1ba0777f5799bd67343fe28e6cb9eb0b5e35f61b3c1c9935a04aa00",
       "preset": "1700966fe8cab5a350ca15a7c67c3e4b27672bb49ade99954ef34c619d959e27"
     },
     "handcast/shard": {
-      "record": "251d942357ff360f978a93c8356fa9cc15eece3565e37b3378daacc4f6fa7728",
-      "preset": "9ff8cb9291cc24db5b4978a963942e48d907ea7df690f5b3d0c170df10e9771a"
+      "record": "45b83edac8370b74ee726771ef8452f031a71ac8b3b6c042cd97a6a2ceabca6f",
+      "preset": "6cf10f6db058017455112b0e4efd6aec33c0cd00333bb8d08bccb089da58bf50"
     },
     "handcast/frost": {
       "record": "e325289ead339b96667f4a4ec3ea8d67b5f4d7c9ecb5cfd47a001064b5a7329b",
@@ -146,16 +146,16 @@
       "preset": "21c69894387321a60b3cd8f7fa0b59f26c0c794ffb57c5809439b2d55e723497"
     },
     "casting/chains": {
-      "record": "981ca1360b27953736373280be22cf9d9468c807e96af631cb31d6e5d45dfeaa",
-      "preset": "7520a173fb24c01725f832f21de49a4293c1f70d43053b5cac21ef14d965612b"
+      "record": "421d892262eaae5648880a9d4689f69832df1b9c76e3cb3714d8bdcd6aa47409",
+      "preset": "fa3c1e46d26cc1a16107b5427b5839ca82e149eaca58f031ccd77922e658cd5b"
     },
     "casting/dragon": {
       "record": "844c5a7f26a0c9791b22d796d689a2c94aead57eba67fa4a494966f7f8054cdd",
       "preset": "8761976d2f428e3e47d32555b8b34b896a1fcec9820d47c90d46cc1cfa1940b4"
     },
     "casting/gyro": {
-      "record": "85c10b4fe3a518ff4ed3d7a0b43fe0bb122f9e35f8bfc4dc255c3bd13a6041b0",
-      "preset": "acdf393d4ff2674e97ff168272403750e6e3bcad9b077425f8ad4eb910e11900"
+      "record": "31595e088d2842793a0f2e75474c6cf26beded939a1454c1d64f04d585ac3911",
+      "preset": "2d40f1906bcc712377c7619d2345b4e376aba77fe1ad3a425ee13b6897639937"
     },
     "casting/amethyst": {
       "record": "c534b3557f92989e67f9276c394432dadd58a06246dc9d830543c2ca250847a2",
@@ -170,8 +170,8 @@
       "preset": "6475d81614677701ab4b8676ea19a475d0c3712e3e0e1e3b5b8ce0f0b97aee71"
     },
     "casting/lance": {
-      "record": "67961d1962fddc287d87f4d24cfc5e487fd4396d1571def6a3eb10c2d772ef10",
-      "preset": "1da5817cd2c3afb6a45c37d82a31dc3e844f4f421929d15b4a01f4ea5e223332"
+      "record": "a522e105098f787f4e8fccb577367639ae3f5bf49d606f24c65b2dd053adf678",
+      "preset": "5ea3ddc90796189b6603095470bffb8f057f48af599dbdfdd2797063daf3b563"
     },
     "casting/wolf": {
       "record": "9e4eb270212554281b416b134c10fc3937aa541afcdb97afd1f43805a106a406",
@@ -298,8 +298,8 @@
       "preset": "424189815350bbd5075f5af014c7f524ca9153762fc5999ae6944499a42646a3"
     },
     "atlas/chakram": {
-      "record": "079fe26dac338f41ab153cb3ffb6e4a8ad7975bdd9bdaa6305440ce7b65cea5d",
-      "preset": "75cbf2db90b3a107b829b24eda8be35fb05df06634745657518b4e3382e544b5"
+      "record": "63c3f14bcf8f89d3b27d0903531997a468804e22fc8145fbf689e01539ea5694",
+      "preset": "46153a16b4972ab8c05dd60835ac2cf20aec29207364314170c4ca88ec5453b6"
     },
     "atlas/reversal": {
       "record": "14b34b0f7faca5aab2907c732fd9b7a3f855dec3aa3562d6809b36f3fb37d687",
@@ -310,8 +310,8 @@
       "preset": "b9f7de8f202f8eb183b53de62e1f6db15b255611a258b0f90addbe1b9e6e91ba"
     },
     "atlas/refractor": {
-      "record": "f34fb34c0c9ecc185d1398ec7e5f72ce96a26950d52e9d72e4e9d68f1e65066f",
-      "preset": "1fa62a457473ce84a15a0178857be23ae8761403eb13749ceb0f0d084aa64ce2"
+      "record": "761c5b1c0e99c112e543b8c68f64b3b807b15d5c8d92f531c9d83eaaf81a44e4",
+      "preset": "bdfbd155e4f22694c9a0c2601739d3736c0a41ffb1020b5cde518b8afef77b80"
     },
     "codex/solarlash": {
       "record": "5d95aa1d7f375eb2073786415c601451d4d407c1e0551e1ddd5cc8939df19d40",

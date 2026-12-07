@@ -1,6 +1,6 @@
 {
   "format": "collective-ability-catalog@1",
-  "generated": "2026-12-07T04:54:48.002Z",
+  "generated": "2026-12-07T05:00:38.315Z",
   "elements": [
     {
       "id": "fire",
@@ -18,7 +18,7 @@
       "id": "storm",
       "label": "Lightning",
       "accent": "#8fb8ff",
-      "count": 11
+      "count": 9
     },
     {
       "id": "water",
@@ -30,13 +30,13 @@
       "id": "earth",
       "label": "Earth",
       "accent": "#d7a062",
-      "count": 11
+      "count": 10
     },
     {
       "id": "crystal",
       "label": "Crystal",
       "accent": "#e7d4ff",
-      "count": 10
+      "count": 13
     },
     {
       "id": "wind",
@@ -66,19 +66,19 @@
       "id": "light",
       "label": "Light",
       "accent": "#ffe39a",
-      "count": 11
+      "count": 14
     },
     {
       "id": "holy",
       "label": "Holy",
       "accent": "#fff6d0",
-      "count": 10
+      "count": 9
     },
     {
       "id": "cosmic",
       "label": "Cosmic",
       "accent": "#b48cff",
-      "count": 12
+      "count": 10
     },
     {
       "id": "gravity",
@@ -90,25 +90,25 @@
       "id": "shadow",
       "label": "Shadow",
       "accent": "#8a6cff",
-      "count": 11
+      "count": 9
     },
     {
       "id": "void",
       "label": "Void",
       "accent": "#6a5cff",
-      "count": 10
+      "count": 9
     },
     {
       "id": "blood",
       "label": "Blood",
       "accent": "#ff3a55",
-      "count": 11
+      "count": 10
     },
     {
       "id": "arcane",
       "label": "Arcane",
       "accent": "#7c8cff",
-      "count": 11
+      "count": 12
     },
     {
       "id": "illusion",
@@ -126,19 +126,19 @@
       "id": "motion",
       "label": "Motion",
       "accent": "#ffb088",
-      "count": 10
+      "count": 11
     },
     {
       "id": "tech",
       "label": "Tech",
       "accent": "#7ff0ff",
-      "count": 12
+      "count": 13
     },
     {
       "id": "force",
       "label": "Force",
       "accent": "#ffd1a3",
-      "count": 10
+      "count": 11
     }
   ],
   "packs": [
@@ -505,7 +505,7 @@
       "id": "electrical",
       "slot": 2,
       "kind": "ability",
-      "element": "storm",
+      "element": "tech",
       "label": "Electrical Sphere",
       "hint": "Electrical Sphere",
       "key": "R",
@@ -526,7 +526,7 @@
       "id": "earth",
       "slot": 3,
       "kind": "ability",
-      "element": "earth",
+      "element": "crystal",
       "label": "Earthen Spire",
       "hint": "Earthen Spire",
       "key": "F",
@@ -838,7 +838,7 @@
       "id": "cascade",
       "slot": 8,
       "kind": "ability",
-      "element": "arcane",
+      "element": "crystal",
       "label": "Baleful Cascade",
       "hint": "Baleful Cascade Mark",
       "key": "N",
@@ -859,7 +859,7 @@
       "id": "rend",
       "slot": 9,
       "kind": "ability",
-      "element": "holy",
+      "element": "light",
       "label": "Celestial Rend",
       "hint": "Judgment Cascade",
       "key": "K",
@@ -880,7 +880,7 @@
       "id": "flux",
       "slot": 0,
       "kind": "ability",
-      "element": "blood",
+      "element": "arcane",
       "label": "Shimmering Flux",
       "hint": "Shimmering Flux of Chaos",
       "key": "Q",
@@ -901,7 +901,7 @@
       "id": "voidslash",
       "slot": 1,
       "kind": "ability",
-      "element": "void",
+      "element": "arcane",
       "label": "Void Slash",
       "hint": "Linear Void Slash — an obsidian lance with a wake of shadow",
       "key": "E",
@@ -943,7 +943,7 @@
       "id": "shard",
       "slot": 3,
       "kind": "ability",
-      "element": "shadow",
+      "element": "crystal",
       "label": "Corrupted Shard",
       "hint": "Corrupted Shard Spawn — a light that fires back",
       "key": "X",
@@ -1090,7 +1090,7 @@
       "id": "chains",
       "slot": 1,
       "kind": "ability",
-      "element": "holy",
+      "element": "force",
       "label": "Chains of Penance",
       "hint": "Chains of Penance — chains from portals all round it tear the target apart",
       "key": "L",
@@ -1132,7 +1132,7 @@
       "id": "gyro",
       "slot": 3,
       "kind": "ability",
-      "element": "storm",
+      "element": "tech",
       "label": "Stormheart Gyroscope",
       "hint": "Stormheart Gyroscope — a gyroscope condenses over the circle and strikes everyone in it with lightning",
       "key": "O",
@@ -1216,7 +1216,7 @@
       "id": "lance",
       "slot": 7,
       "kind": "ability",
-      "element": "light",
+      "element": "arcane",
       "label": "Starbreaker Lance",
       "hint": "Starbreaker Lance — a beam from your hands into one target, blasting it away and burning it to light",
       "key": "Y",
@@ -1300,7 +1300,7 @@
       "id": "solar",
       "slot": 2,
       "kind": "ability",
-      "element": "fire",
+      "element": "light",
       "label": "Solar Lotus",
       "hint": "Solar Lotus",
       "key": "3",
@@ -1342,7 +1342,7 @@
       "id": "aurora",
       "slot": 4,
       "kind": "ability",
-      "element": "cosmic",
+      "element": "light",
       "label": "Aurora Leviathan",
       "hint": "Aurora Leviathan",
       "key": "5",
@@ -1447,7 +1447,7 @@
       "id": "banshee",
       "slot": 9,
       "kind": "ability",
-      "element": "shadow",
+      "element": "holy",
       "label": "Banshee Requiem",
       "hint": "Banshee Requiem",
       "key": "0",
@@ -1552,7 +1552,7 @@
       "id": "blades",
       "slot": 4,
       "kind": "ability",
-      "element": "arcane",
+      "element": "force",
       "label": "Thousand Blades",
       "hint": "Thousand Blades",
       "key": "5",
@@ -1636,7 +1636,7 @@
       "id": "starfall",
       "slot": 8,
       "kind": "ability",
-      "element": "cosmic",
+      "element": "fire",
       "label": "Starfall Barrage",
       "hint": "Starfall Barrage",
       "key": "9",
@@ -2308,7 +2308,7 @@
       "id": "chakram",
       "slot": 6,
       "kind": "ability",
-      "element": "force",
+      "element": "motion",
       "label": "Vector Chakram",
       "hint": "Projectile — a toothed disc ricochets through three banks, cutting what it hits, then curves home to the hand",
       "key": "",
@@ -2371,7 +2371,7 @@
       "id": "refractor",
       "slot": 9,
       "kind": "ability",
-      "element": "tech",
+      "element": "light",
       "label": "Prism Refractor",
       "hint": "Projectile — a charged lance strikes a prism at the end of the line, which refracts it into three timed beams that seek the nearest bodies",
       "key": "",

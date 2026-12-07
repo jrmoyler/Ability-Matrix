@@ -87,10 +87,11 @@ test('every castable belongs to exactly one known element', async () => {
   // The catalog's element list is the display order, with live counts that add up.
   assert.deepEqual(catalog.elements.map((e) => e.id), ELEMENT_GROUPS.map((e) => e.id));
   assert.equal(catalog.elements.reduce((n, e) => n + e.count, 0), castable.length);
-  // The original 230 are ten to an element; the twenty VFX shots sit on top.
+  // Casts are filed by what they look like, so counts drift from ten per element
+  // when a vendored cast reads as another element; no element may be empty or lopsided.
   for (const e of catalog.elements) {
     const original = castable.filter((a) => a.element === e.id && !SHOT_PACKS.includes(a.pack)).length;
-    assert.equal(original, 10, `${e.id} has ${original} originals, expected 10`);
+    assert.ok(original >= 6 && original <= 14, `${e.id} has ${original} originals, expected 6 to 14`);
   }
   assert.equal(castable.filter((a) => SHOT_PACKS.includes(a.pack)).length, 20);
 });

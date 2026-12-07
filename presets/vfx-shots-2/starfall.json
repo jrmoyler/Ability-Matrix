@@ -5,7 +5,7 @@
   "id": "starfall",
   "slot": 8,
   "kind": "ability",
-  "element": "cosmic",
+  "element": "fire",
   "label": "Starfall Barrage",
   "hint": "Starfall Barrage",
   "key": "9",

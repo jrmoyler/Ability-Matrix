@@ -16,12 +16,12 @@ const catalog = JSON.parse(read('presets/catalog.json'));
 
 const EXPECTED = {
   'vfx-shots': {
-    prism: 'light', mercury: 'water', solar: 'fire', chrono: 'time', aurora: 'cosmic',
-    djinn: 'earth', cryo: 'frost', spore: 'nature', orbital: 'tech', banshee: 'shadow'
+    prism: 'light', mercury: 'water', solar: 'light', chrono: 'time', aurora: 'light',
+    djinn: 'earth', cryo: 'frost', spore: 'nature', orbital: 'tech', banshee: 'holy'
   },
   'vfx-shots-2': {
-    ink: 'water', horizon: 'gravity', tempest: 'storm', paper: 'illusion', blades: 'arcane',
-    eclipse: 'blood', glitch: 'tech', sakura: 'nature', starfall: 'cosmic', maelstrom: 'water'
+    ink: 'water', horizon: 'gravity', tempest: 'storm', paper: 'illusion', blades: 'force',
+    eclipse: 'blood', glitch: 'tech', sakura: 'nature', starfall: 'fire', maelstrom: 'water'
   }
 };
 

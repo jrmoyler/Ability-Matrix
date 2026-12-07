@@ -5,7 +5,7 @@
   "id": "electrical",
   "slot": 2,
   "kind": "ability",
-  "element": "storm",
+  "element": "tech",
   "label": "Electrical Sphere",
   "hint": "Electrical Sphere",
   "key": "R",
