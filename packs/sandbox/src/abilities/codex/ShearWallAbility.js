@@ -375,6 +375,19 @@ export class ShearWallAbility extends Ability {
     this.wallMaterial.userData.sync(st);
     this.bodyMaterial.userData.sync(st);
     this.lensMaterial.userData.sync(st);
+    // Wind identity: the plane recedes so the sliding streamlines lead. The folds
+    // are softened (no folding-screen silhouette), the hairline ridge/seam sparkle
+    // that read as a glittering pleated sheet is dimmed, and the skin is a faint
+    // veil under the air ribbons.
+    for (const m of [this.wallMaterial, this.bodyMaterial, this.lensMaterial]) {
+      if (m.uniforms.uFold) m.uniforms.uFold.value *= 0.3;
+    }
+    const wu = this.wallMaterial.uniforms;
+    wu.uRidgeGlow.value *= 0.2;
+    wu.uSeamGlow.value *= 0.45;
+    wu.uStreakGlow.value *= 0.45;
+    wu.uOpacity.value *= 0.55;
+    if (this.bodyMaterial.uniforms.uOpacity) this.bodyMaterial.uniforms.uOpacity.value *= 0.7;
     this.signature.update(this, st, c, g, this.age);
 
     const gs = this._groundState;

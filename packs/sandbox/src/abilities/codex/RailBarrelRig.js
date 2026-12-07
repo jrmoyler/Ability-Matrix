@@ -71,12 +71,24 @@ export function createRailBarrel() {
   const breech = part(body, 1, 0.34, 0.34, steelLight);
   const breechLight = part(body, 0.5, 0.05, 0.02, glow);
   const brakes = [part(body, 0.12, 0.2, 0.16, steelLight), part(body, 0.12, 0.2, 0.16, steelLight)];
+  // Status LED chase along both rail tops, plus a scanline bar that sweeps the breech plate.
+  const leds = [];
+  for (let i = 0; i < 12; i++) {
+    const m = new MeshBasicMaterial({ color: COLD.clone(), toneMapped: false, transparent: true });
+    materials.push(m);
+    leds.push({ mesh: part(body, 0.07, 0.035, 0.12, m), material: m, side: i % 2 ? 1 : -1, k: (i >> 1) / 5.5 });
+  }
+  const scanMaterial = new MeshBasicMaterial({ color: HOT.clone(), toneMapped: false, transparent: true });
+  materials.push(scanMaterial);
+  const scan = part(body, 1, 0.018, 0.012, scanMaterial);
+  // Muzzle servo collars that rotate the brake blocks open on the shot.
+  const servos = [part(body, 0.05, 0.05, 0.05, steelLight), part(body, 0.05, 0.05, 0.05, steelLight)];
 
   const dispose = () => {
     for (const g of geometries) g.dispose();
     for (const m of materials) m.dispose();
   };
-  return { root, body, rails, strips, spine, braces, legs, feet, breech, breechLight, brakes, steel, steelLight, glow, dispose };
+  return { root, body, rails, strips, spine, braces, legs, feet, breech, breechLight, brakes, leds, scan, scanMaterial, servos, clock: 0, steel, steelLight, glow, dispose };
 }
 
 /**
@@ -136,5 +148,27 @@ export function updateRailBarrel(rig, s) {
   rig.breech.position.set(0, 0, -0.17 - kick * 0.8);
   rig.breech.scale.set(lat * 2 + 0.3, 1, 1);
   rig.breechLight.position.set(0, 0.1, -0.35 - kick * 0.8);
-  for (let i = 0; i < 2; i++) rig.brakes[i].position.set((i === 0 ? -1 : 1) * (lat + 0.06), 0, len + 0.04);
+  rig.clock += 1 / 60;
+  const t = rig.clock;
+  for (let i = 0; i < 2; i++) {
+    const side = i === 0 ? -1 : 1;
+    // Servo: the brake blocks swing outward as the heat comes up (the slug has left).
+    rig.brakes[i].position.set(side * (lat + 0.06 + 0.12 * smooth(0.1, 0.8, s.heat)), 0, len + 0.04);
+    rig.brakes[i].rotation.y = side * 0.55 * smooth(0.1, 0.8, s.heat);
+    rig.servos[i].position.set(side * (lat + 0.02), 0.13, len - 0.08);
+    rig.servos[i].rotation.set(t * 6 * side, 0, t * 4);
+  }
+  // LED chase: a lit window travels breech -> muzzle; after the shot it floods orange/white.
+  const chase = (t * 1.6) % 1.2;
+  for (const led of rig.leds) {
+    const d = Math.abs(led.k - chase);
+    const lit = Math.max(Math.max(0, 1 - d * 4.5), s.heat * 0.9);
+    led.mesh.position.set(led.side * (lat + 0.02), 0.095, 0.1 + led.k * (len - 0.2));
+    led.material.opacity = fade * (0.18 + 0.82 * lit);
+    led.material.color.copy(COLD).lerp(WARM, smooth(0, 0.6, s.heat)).lerp(HOT, Math.max(smooth(0.7, 1, s.heat), lit * 0.55));
+  }
+  // Scanline bar sweeping up and down the breech block.
+  rig.scan.scale.set(lat * 2 + 0.26, 1, 1);
+  rig.scan.position.set(0, -0.13 + 0.26 * (0.5 + 0.5 * Math.sin(t * 5)), -0.35 - kick * 0.8);
+  rig.scanMaterial.opacity = fade * 0.9;
 }

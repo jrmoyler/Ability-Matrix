@@ -206,8 +206,9 @@ export const sound=[
       // flat-lines to a straight thread as they close (the rest), and
       // returns when they part.
       const wave=group(root),amp=group(wave);
-      stream(amp,u=>[(u-.5)*5.8,.68*sin(11*pi*u),0],.36,'#e2fff6',2.8);
-      stream(amp,u=>[(u-.5)*5.8,-.42*sin(7*pi*u+1.1),.1],.22,'#b3ffde',2.2);
+      stream(amp,u=>[(u-.5)*5.8,.78*sin(11*pi*u),0],.95,'#e2fff6',2.8);
+      stream(amp,u=>[(u-.5)*5.8,-.52*sin(7*pi*u+1.1),.1],.62,'#b3ffde',2.2);
+      stream(amp,u=>[(u-.5)*5.8,.78*sin(11*pi*u),0],.34,'#ffffff',4.2);
       return {pair,echoes,cut:field(root,'clap','#b8e5e2'),wave,amp};
     },
     ({pair,echoes,cut,wave,amp},t,L,strike)=>{

@@ -130,12 +130,35 @@ export function createBenchRig() {
     collars.push({ holder, body, glass, glassMaterial, a });
   }
 
+  // LED chase around the plinth insert and a scan ring that sweeps up the prism.
+  const leds = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * TAU;
+    const m = new MeshBasicMaterial({ color: TRIM_DIM.clone(), toneMapped: false, transparent: true });
+    materials.push(m);
+    const led = part(plinth, new BoxGeometry(0.16, 0.04, 0.07), m, Math.cos(a) * 1.05, 0.31, Math.sin(a) * 1.05);
+    led.rotation.y = -a;
+    leds.push({ led, m, k: i / 12 });
+  }
+  const scanMat = new MeshBasicMaterial({ color: TRIM, toneMapped: false, transparent: true, opacity: 0.8 });
+  materials.push(scanMat);
+  const scanRing = part(root, new TorusGeometry(0.95, 0.012, 6, 64), scanMat);
+  scanRing.rotation.x = Math.PI / 2;
+  // Servo motors on the gimbal axle pins.
+  const servos = [-1, 1].map((sgn) => {
+    const g = new Group();
+    outer.add(g);
+    part(g, new CylinderGeometry(0.11, 0.11, 0.22, 8), steel, sgn * 1.62, 0, 0).rotation.z = Math.PI / 2;
+    const horn = part(g, new BoxGeometry(0.05, 0.18, 0.04), trim, sgn * 1.76, 0, 0);
+    return horn;
+  });
+
   const parts = { plinth, post, upperClamp, yoke, outer, inner, tilt };
   const dispose = () => {
     for (const g of geometries) g.dispose();
     for (const m of materials) m.dispose();
   };
-  return { root, parts, struts, collars, insert, materials, steel, steelLight, trim, dispose, spin: 0 };
+  return { root, parts, struts, collars, insert, leds, scanRing, scanMat, servos, materials, steel, steelLight, trim, dispose, spin: 0 };
 }
 
 /**
@@ -194,6 +217,22 @@ export function updateBenchRig(rig, s) {
     st.sleeve.scale.set(1, 1 / Math.max(0.2, len * strutK), 1);
     st.pivot.visible = strutK > 0.003;
   }
+
+  // LED chase + scan ring + servo horns.
+  const lt = s.time || rig.spin;
+  const head = (lt * 1.4) % 1;
+  for (const l of rig.leds) {
+    const d = Math.min(Math.abs(l.k - head), 1 - Math.abs(l.k - head));
+    const lit = Math.max(0, 1 - d * 6) + (s.armed ? 0.25 : 0);
+    l.m.color.copy(TRIM_DIM).lerp(TRIM_HOT, Math.min(1, lit));
+    l.m.opacity = fade;
+  }
+  const sweep = (lt * 0.7) % 1;
+  rig.scanRing.position.y = 0.4 + sweep * Math.max(0.5, s.centreY + 1.0);
+  rig.scanRing.scale.setScalar(0.6 + 0.4 * Math.sin(sweep * Math.PI));
+  rig.scanRing.visible = yokeK > 0.2;
+  rig.scanMat.opacity = fade * 0.8 * Math.sin(sweep * Math.PI);
+  for (let i = 0; i < rig.servos.length; i++) rig.servos[i].rotation.x = Math.sin(rig.spin * 2.2 + i * 1.7) * 0.9;
 
   // Collars: dim glass until their beam leaves, then a white flare that cools.
   for (let i = 0; i < collars.length; i++) {

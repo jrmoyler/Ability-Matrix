@@ -1,12 +1,12 @@
 import { surfaceFamily } from './animated.js';
 
-export const shadowSurface=surfaceFamily('shadow',['#07040e','#2a1b46','#8a76d6'],`
+export const shadowSurface=surfaceFamily('shadow',['#010004','#0b0617','#6e52c0'],`
   float barbs=.5+.5*cos(27.*u-3.*abs(v)+i);
   float silver=pow(barbs,13.)*(.36+.64*abs(v));
-  color=mix(body,middle,.14+.36*lambert)+trim*(.18*silver+.24*edge+.22*rim);
+  color=mix(body,middle,.08+.26*lambert)+trim*(.10*silver+.34*edge+.26*rim);
   density=.65+.28*barbs;
   if(variant==2){
-    color=mix(vec3(.05,.025,.10),vec3(.29,.19,.44),.28+.31*lambert)+vec3(.38,.75,.82)*edge*.74;
+    color=mix(vec3(.012,.006,.03),vec3(.09,.05,.17),.2+.25*lambert)+vec3(.46,.30,.86)*edge*.8;
     density=.90;
   }
 `,{

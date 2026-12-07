@@ -111,9 +111,9 @@ export default {
     heroDeep: 0.5, // 0..1 how far the rig falls from body to deep tone across its form (colour depth)
     heroMaxHeight: 5, // the rig is scaled and lowered to keep its top under this, metres
     heroMinSpan: 1.5, // line rigs grow to at least this cross-section, metres (heroSize is the floor)
-    colorHeroA: '#fff8dc',
-    colorHeroB: '#ffcd3d',
-    colorHeroC: '#957004',
+    colorHeroA: '#ffffff',
+    colorHeroB: '#fff1b8',
+    colorHeroC: '#b99a52',
 
     /* --- 6 · shed --- */
     dustRate: 32, // puffs per second

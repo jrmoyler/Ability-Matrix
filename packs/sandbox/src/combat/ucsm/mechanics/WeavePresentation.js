@@ -22,6 +22,7 @@ import {
 import { attachWeaveFx } from './WeaveShaders.js';
 import { armWeaveExit } from './WeaveExit.js';
 import { buildWindAnchorAir } from './WeaveWindAir.js';
+import { buildStormAnchorBolts, buildStormLinkBolts } from './WeaveStormBolts.js';
 
 /**
  * WeavePresentation — how a Covenant Weave looks, from the moment an anchor
@@ -201,6 +202,7 @@ export function buildWeaveAnchor(v, g, data) {
       horn.rotation.y = angle;
       v.mesh('sphere', 'storm', g, 0.38 * Math.cos(angle), 2.11, -0.38 * Math.sin(angle), 0.095);
     }
+    buildStormAnchorBolts(g);
   } else if (form === 'water') {
     // Water: a bronze cistern, a rippling surface and six arches thrown out of
     // the spout (see HydrostaticFountain). It replaces the old teardrop egg in
@@ -323,6 +325,7 @@ export function buildWeaveLink(v, g, data) {
   hero.rotation.y = yaw;
   hero.name = `weave-link-hero:${mode}`;
   attachWeaveFx(asVfx(hero), v, { kind: 'ribbon', style: mode, link: data, root: g });
+  if (uid === 'mechanics/weave/neural-thunder-grid') buildStormLinkBolts(g, shape);
 
   // Ground trail: what the link does to the floor it crosses.
   const trailAsset = ensureWeaveTrail(v, mode);

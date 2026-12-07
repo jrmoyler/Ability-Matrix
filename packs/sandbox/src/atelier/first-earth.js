@@ -48,6 +48,7 @@ export const earthSpells=[
       a.mark('splitShale',s>0?0:1,x,lift,z,1.33,height,1.00*depth,0,angle,s*(.11+.32*crest));
       a.mark('splitShale',s>0?3:2,x-.05*s,lift+.15*height,z-.05*depth,.92,.10,.67*depth,0,angle,s*.20);
       a.mark('splitShale',s>0?4:3,x-s*.66,lift+.04,z+.26*depth,.62,.46*height,.53*depth,0,angle+s*.10*depth,s*.22);
+      if(p>.06&&p<.95)a.fields.flame(x-s*.5,z,.04,1.9*depth+.8,.35+1.1*arch(p),i*.9,i);
       if(p>.32&&p<.97)hit(i,x,z,1.14);
     }
     const carrier=1.20*sin(u*count*.59-.7);
@@ -76,6 +77,7 @@ export const earthSpells=[
         a.mark('bedBlock',3,cx,cy+.13,zz,1.43,.95,1.19,.16,i*.61,-angle);
         if(p>.87)fringe(a,jolt,cx,.21,zz,11,1.69,1.22,'splitShale');
       }
+      if(jolt>.02&&jolt<.95)a.fields.flame(cx,zz,.04,1.9+.1*i,1.25*arch(jolt),i*1.7,i+.4);
       if(p>.9 && jolt<.94)hit(i,cx,zz,i===5?1.48:.92);
       x+=sin(angle)*.72;y+=cos(angle)*.53*built;
     }
@@ -109,16 +111,17 @@ export const earthSpells=[
     const grind=arch(ramp(t,.17,.88));
     for(let j=0;j<3;j++)a.fields.flame(x-j*.21*tangentX,z-j*.21*tangentZ,.10,
       grind*(1.15+j*.23),grind*(.68+j*.31),h+j,j+.3);
+    a.fields.flame(0,0,.05,3.2,1.3*arch(ramp(t,.14,.5)),.3,1.2);
     if(t>.14&&t<.32)hit(0,0,0,1.4);
     if(t>.2&&t<.84)hit(1,x,z,1.02);
   }),
   earth('screeabacus','Scree Abacus','Three ranks of stone counters slide across their rails and slam into opposite stops.','zone',19,3.55,2.6,(a,t,r,hit)=>{
     for(let i=0;i<3;i++){
       const z=(i-1)*1.52,s=i%2?1:-1,p=ease(ramp(t,.19+i*.16,.44+i*.16)),height=.61+i*.34;
-      a.link(5,-2.86,height,z,2.86,height,z,.15);
+      a.mark('bedBlock',0,0,height-.2,z,5.9,.34,.62,0,0,0);a.mark('splitShale',3,0,height-.42,z,5.5,.22,.8,0,0,0);
       for(let j=0;j<4;j++){
         const k=j*.58,phase=ease(ramp(t,.17+i*.16+j*.014,.41+i*.16+j*.014)),x=s*(2.32-k-(4.64-2*k)*phase);
-        a.mark('counter',j===3?4:j===0?3:1,x,height,z,.87,.5,.85,0,0,Math.PI/2);
+        a.mark(j%2?'bedBlock':'splitShale',j===3?4:j===0?3:1,x,height+.1,z,.98+.12*(j%2),.78,.92,j*.4,j*1.3+i,.16*(j-1.5));
         for(let n=0;n<=j;n++){
           const h=-.63+n*.37;
           a.mark('splitShale',j===0?2:0,x,height+sin(h)*.32,z-cos(h)*.38,.27,.074,.044,-h,0,.12);

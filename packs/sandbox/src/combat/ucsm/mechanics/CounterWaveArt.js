@@ -9,6 +9,7 @@ import {
   TubeGeometry,
   Vector3
 } from 'three';
+import { buildVacuumRiposteAir } from './CounterWindAir.js';
 import { GROUND_PATTERN, MOTE_STYLE, poolGeometry, poolMaterial } from './ConvergenceCounterStanceVfx.js';
 
 const TAU = Math.PI * 2;
@@ -119,9 +120,9 @@ const moves = {
   },
   'dissonance-break': {
     shape: diapason,
-    core: '#682d58',
-    edge: '#ffadd1',
-    metal: '#97486d',
+    core: '#1f5a66',
+    edge: '#d4fff4',
+    metal: '#c9a45c',
     solid: 'bronze',
     ground: 'RIPPLE',
     count: 4
@@ -381,6 +382,7 @@ function addInterior(v, root, slug, metal, inlay, impact) {
 function pieces(v, root, slug, mark, impact) {
   const m = moves[slug];
   if (!m) return false;
+  if (slug === 'vacuum-riposte') return buildVacuumRiposteAir(v, root, impact);
   const geometry = poolGeometry(v, 'counter-cut:' + slug, () => {
     const g = new ExtrudeGeometry(m.shape(), {
       depth: 0.14,

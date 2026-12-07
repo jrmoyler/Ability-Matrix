@@ -14,8 +14,8 @@ import { platformAt } from './WorldDomains.js';
 
 export const DOMAIN_PALETTES = {
   'the-inverted-expanse': ['#f9ebff', '#d6a0ea', '#825dba', '#382c56'],
-  'the-endless-dusk': ['#b79cff', '#5a3aa8', '#1b0f38', '#06030c'],
-  'the-hollow-frontier': ['#e4d6ff', '#8b5cf0', '#241046', '#07040e'],
+  'the-endless-dusk': ['#9a78ff', '#2a1456', '#0a0516', '#020106'],
+  'the-hollow-frontier': ['#e4d6ff', '#6a3cc8', '#0c0618', '#010003'],
   // Arterial blood: bright oxygenated rim, saturated body, clotted deep tone.
   'the-crimson-biome': ['#ff7480', '#d4203d', '#7e1027', '#2b0710'],
   'leyline-dominion': ['#ffeeaf', '#e8ad68', '#a15a88', '#3d3053'],
@@ -89,6 +89,12 @@ export function sculptDomain(style, variant, { add, lathe, hoop, blade, pipe }) 
       }
       gem([0, 1.52, 0], [0.46, 0.48, 0.19], base);
       hoop(0.48, 0.07, lit, [0, 1.52, 0], [0, 0.32, 0]);
+      // Ink pooling: black tendrils crawl out of the foot and climb, so the dusk reads as spilled darkness.
+      for (let k = 0; k < 7; k++) {
+        const a = (k * tau) / 7 + 0.3;
+        pipe([arc(a, 1.02, 0.04), arc(a, 0.76, 0.34), arc(a + 0.5, 0.52, 0.8 + 0.34 * (k % 3)), arc(a + 0.9, 0.3, 1.25 + 0.3 * (k % 2))], 0.055, base);
+      }
+      gem([0, 0.34, 0], [0.82, 0.3, 0.82], base);
       break;
     case 'the-hollow-frontier':
       for (let j = 0; j < 5; j++) {
@@ -100,6 +106,11 @@ export function sculptDomain(style, variant, { add, lathe, hoop, blade, pipe }) 
       block([-0.57, 1.24, 0.4], [0.19, 2.05, 0.2], base);
       block([0.58, 1.39, 0.42], [0.08, 2.14, 0.13], lit);
       gem([0.3, 2.34, 0], [0.27, 0.49, 0.2], mid);
+      // A tear in the frontier: a tall black slit with a bright lip, as if the stack were cut through.
+      gem([0, 1.3, 0.1], [0.11, 1.5, 0.09], base);
+      gem([-0.17, 1.3, 0.1], [0.028, 1.35, 0.03], lit);
+      gem([0.17, 1.3, 0.1], [0.028, 1.35, 0.03], lit);
+      gem([0, 0.18, 0.1], [0.62, 0.05, 0.4], base);
       break;
     case 'the-crimson-biome': {
       // A living arterial growth, not a crystal: a pooled foot, tapering vessels
@@ -184,6 +195,9 @@ export function sculptDomain(style, variant, { add, lathe, hoop, blade, pipe }) 
           );
         }
       }
+      // Mirror panes stand inside the frame: the same room, seen twice and wrongly.
+      for (const [x, y, ry, rz, w] of [[-0.3, 0.95, 0.5, 0.12, 0.62], [0.32, 1.1, -0.45, -0.1, 0.7], [0, 0.78, 0, 0, 0.52]])
+        block([x, y, 0.1], [w, 1.15, 0.035], lit, [0, ry, rz]);
       break;
     case 'epoch-overlap':
       foot();
@@ -355,12 +369,24 @@ export function domainLines(style, ribbon) {
         polar(8, (t) => [0.4 + 0.19 * t, (tau * k) / 6 + 0.075 + sign * 0.36 * t], 0.012);
     }
   } else if (style === 'leyline-dominion') {
-    for (const x of [-0.14, 0.14]) {
-      line([x, -0.82], [x, 0.82]);
-      line([-0.82, x], [0.82, x]);
+    // Arcane ground: collar rings, a counter-set heptagram, scribed rune ticks and a leyline cross.
+    for (const r of [0.82, 0.76, 0.56, 0.3]) polar(65, (t) => [r, t * tau], r > 0.8 ? 0.024 : 0.016);
+    for (let k = 0; k < 7; k++) {
+      const a0 = (k * tau) / 7 + 0.2,
+        a1 = ((k + 3) * tau) / 7 + 0.2;
+      line([0.74 * Math.cos(a0), 0.74 * Math.sin(a0)], [0.74 * Math.cos(a1), 0.74 * Math.sin(a1)], 0.014);
     }
-    for (const r of [0.27, 0.43])
-      polar(33, (t) => [r / (Math.abs(Math.cos(t * tau)) + Math.abs(Math.sin(t * tau))), t * tau]);
+    for (let k = 0; k < 36; k++) {
+      const a = (k * tau) / 36,
+        a2 = a + 0.045,
+        up = k % 3 === 0;
+      polar(4, (t) => [0.6 + (up ? 0.14 : 0.07) * t, a + (k % 2 ? 0.045 * t : 0)], 0.012);
+      if (k % 2) polar(3, (t) => [0.64 + 0.1 * t, a2 - 0.05 * t * (k % 4 ? 1 : -1)], 0.01);
+    }
+    for (let k = 0; k < 4; k++) {
+      const a = (k * tau) / 4;
+      line([0.3 * Math.cos(a), 0.3 * Math.sin(a)], [0.56 * Math.cos(a + 0.4), 0.56 * Math.sin(a + 0.4)], 0.014);
+    }
   } else if (style === 'unreliable-reality') {
     for (let i = 0; i < 4; i++) {
       const r = 0.22 + i * 0.16;

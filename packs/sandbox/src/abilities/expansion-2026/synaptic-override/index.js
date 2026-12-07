@@ -891,6 +891,7 @@ export class Ability extends BaseAbility {
     // 5b · lightning runs down every arm: faint and constant while it grows,
     // furious while it listens, white on the diversion. Re-struck ~16x a second.
     const fb = this.forks;
+    const hashN = (n) => { const q = Math.sin(n * 127.1 + 311.7) * 43758.5453; return q - Math.floor(q); };
     fb.begin();
     if (!travel && growth > 0.12) {
       const tick = Math.floor(this.age * (this._calm ? 3 : 16));
@@ -904,15 +905,26 @@ export class Ability extends BaseAbility {
           _world.y = Math.max(0.05, _world.y);
           pts[k * 3] = _world.x; pts[k * 3 + 1] = _world.y; pts[k * 3 + 2] = _world.z;
         }
-        const hot = 0.85 + 1.5 * listen * (seizedArm ? 1.25 : 0.7) + flashD * 1.1;
+        const hot = 1.5 + 2.2 * listen * (seizedArm ? 1.25 : 0.7) + flashD * 1.6;
         fb.path(pts, 10, {
-          seed: tick * 13 + i * 31, width: 0.032 + 0.02 * listen, jag: 0.07, forks: seizedArm ? 3 : 2, forkLen: 0.2,
+          seed: tick * 13 + i * 31, width: 0.07 + 0.04 * listen, jag: 0.1, forks: seizedArm ? 5 : 4, forkLen: 0.3,
           intensity: hot * live, color: seizedArm ? STORM_CYAN : STORM_VIOLET, taper: 0.55, flash: flashD * 0.4
         });
         // The tip grounds in a small flash where the terminal bites the floor.
         fb.blob(pts[27], 0.12, pts[29], 0.34 + 0.28 * listen + 0.3 * flashD, (0.9 + listen + flashD) * live, 0.45, 0.45, 1);
       }
-      fb.blob(0, c.somaHeight, 0, 0.9 + 0.5 * listen + 0.5 * flashD, (1.1 + listen) * live, 0.5, 0.6, 1);
+      fb.blob(0, c.somaHeight, 0, 1.3 + 0.6 * listen + 0.6 * flashD, (1.6 + listen) * live, 0.5, 0.6, 1);
+      // The cell body: a corona of forked bolts leaping off the soma, so the
+      // centre reads as a charged neuron rather than a hub of pipes.
+      const corona = this._calm ? 3 : 6;
+      for (let k = 0; k < corona; k++) {
+        const a = (k / corona) * TAU + tick * 0.7;
+        const rr = c.somaRadius * (1.5 + 0.7 * hashN(tick * 3 + k));
+        fb.bolt(0, c.somaHeight, 0, Math.cos(a) * rr, c.somaHeight + (hashN(tick + k * 5) - 0.4) * 0.9, Math.sin(a) * rr, {
+          seed: tick * 17 + k * 41, width: 0.045, jag: 0.22, segs: 7, forks: 2, forkLen: 0.35,
+          intensity: (1.4 + 1.4 * listen + flashD * 1.5) * live, color: k % 2 ? STORM_CYAN : STORM_VIOLET, taper: 0.5
+        });
+      }
     }
     fb.end();
 

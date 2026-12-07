@@ -94,10 +94,10 @@ export default {
     dissolveEdge: 0.08, // width of the burning edge as the skin dissolves
 
     /* --- 3 · the void (interior) --- */
-    voidDarkness: 0.62, // how much light the pocket swallows (0..1)
-    voidStars: 1.4, // newborn stars inside the void
+    voidDarkness: 0.85, // how much light the pocket swallows (0..1)
+    voidStars: 2.6, // newborn stars inside the void
     voidStarDensity: 26, // star grid frequency
-    nebulaStrength: 0.7, // violet nebula drifting inside
+    nebulaStrength: 1.0, // violet nebula drifting inside
 
     /* --- 4 · the cosmic web --- */
     webReach: 1, // share of the threads that grow (0..1; the rest stay dark)
@@ -119,7 +119,7 @@ export default {
     rockColor: '#2a2140',
     rockRoughness: 0.55,
     rockMetalness: 0.35,
-    rockVeinGlow: 0.45, // violet glow in the plates' seams
+    rockVeinGlow: 0.3, // violet glow in the plates' seams
 
     /* --- 6 · the floor --- */
     floorRadius: 1.3, // stripped floor reaches (× zoneRadius)

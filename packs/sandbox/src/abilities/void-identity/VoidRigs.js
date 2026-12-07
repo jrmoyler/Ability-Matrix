@@ -440,9 +440,9 @@ class PendulumRig extends VoidRig {
     const dir = ab.direction;
     const width = Math.max(1.0, (c?.hitRadius ?? 0.9) * 1.5);
     const live = s.e >= 0;
-    const Hp = 4.4;
-    const Larm = 2.1;
-    const Rc = 1.45 + 0.15 * width;
+    const Hp = 5.6;
+    const Larm = 3.0;
+    const Rc = 2.2 + 0.2 * width;
     this.seedAndTelegraph(s, ab, width * 1.4, _focus);
     // the swinging bob, from behind the target through to the front and settling
     const th = -1.2 * Math.cos(2.5 * Math.max(0, s.e)) * Math.exp(-0.32 * Math.max(0, s.e));
@@ -453,10 +453,10 @@ class PendulumRig extends VoidRig {
     this.tear.visible = live;
     this.tear.position.set(_a.x, Hp - 1.1 * open, _a.z);
     faceCamera(this.tear, s.cam);
-    this.tear.scale.set(1.15 * open, 2.2 * open, 1);
+    this.tear.scale.set(1.6 * open, 3.0 * open, 1);
     this.tear.position.y = Hp - 1.1 * open;
     this.tearMat.uniforms.uErode.value = Math.max(s.erase, (1 - open) * 0.5);
-    this.pivot.update(_a, live ? 0.3 * open : 0, open, s.erase, s.cam, s.age);
+    this.pivot.update(_a, live ? 0.46 * open : 0, open, s.erase, s.cam, s.age);
     // arm
     this.arm.visible = live;
     const armLen = Larm * (0.3 + 0.7 * open);

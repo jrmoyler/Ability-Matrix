@@ -114,6 +114,8 @@ export const poison=[
   spell('vesper-pomander','Vesper Pomander','poison','A suspended pomander swings over the mark and sheds scented poison in alternating pools.','#e9bc74','zone',18,2.9,2.8,
     root=>{
       const m=palette('poison','#574137','#d7a153','#d6ed79',.57),pivot=group(root,0,3.7,0);
+      // The hanging fruit is a sickly green-glass bulb of venom, not more brass.
+      const v=palette('poison','#14230f','#8ab62f','#e2ff6a',.12);
       // The censer swings from a fixed hook. Its counterweighted arm gives
       // the pendulum a visible origin even at the two ends of the swing.
       const stand=group(root);
@@ -122,10 +124,11 @@ export const poison=[
       wire(stand,m[0],[[0,2.51,-1.38],[0,2.95,-.92],[0,3.45,-.80],[0,3.85,-.72]],.062);
       at(loop(stand,m[1],.15,.032),0,3.72,.005).rotation.y=pi/2;
       wire(pivot,m[1],[[0,0,0],[0,-.8,.03],[0,-1.62,0]],.048);
-      const fruit=group(pivot,0,-2.07,0);orb(fruit,m[0],0,0,0,.51,.62,.51);
-      series(8,(_,a)=>wire(fruit,m[1],[[0,-.61,0],[.43*cos(a),-.36,.43*sin(a)],[.52*cos(a),.08,.52*sin(a)],[.33*cos(a),.5,.33*sin(a)],[0,.62,0]],.052));
+      const fruit=group(pivot,0,-2.07,0);orb(fruit,v[0],0,0,0,.51,.62,.51);
+      series(8,(_,a)=>wire(fruit,v[1],[[0,-.61,0],[.43*cos(a),-.36,.43*sin(a)],[.52*cos(a),.08,.52*sin(a)],[.33*cos(a),.5,.33*sin(a)],[0,.62,0]],.052));
       // Beads of poison gather on the underside of the swinging fruit.
-      series(5,(j,a)=>{const b=teardrop(fruit,m[2],.075+.02*(j%2));b.position.set(.26*cos(a),-.7-.08*(j%2),.26*sin(a));});
+      series(7,(j,a)=>{const b=teardrop(fruit,v[2],.095+.03*(j%2));b.position.set(.26*cos(a),-.72-.12*(j%2),.26*sin(a));});
+      series(3,(j,a)=>{const b=orb(fruit,v[2],.34*cos(a+1),-.2-.22*j,.34*sin(a+1),.07,.12,.07);});
       const pools=series(3,i=>{
         const fog=group(root);
         // The pooled scent is a boiling poison puddle, not a puff: glossy skin, bursting bubbles.

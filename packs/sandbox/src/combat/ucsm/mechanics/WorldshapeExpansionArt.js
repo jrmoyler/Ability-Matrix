@@ -381,7 +381,7 @@ function sculpture(style, variation) {
         [0.23, 0.45],
         [0.17, 1.2],
       ],
-      '#866447',
+      '#f0dfb2',
     );
     for (let i = 0; i < 16; i++) {
       const a = (TAU * i) / 16,
@@ -400,7 +400,9 @@ function sculpture(style, variation) {
     }
     hoop(0.63, 0.073, brass, [0, 1.52, 0], [0, 0, 0]);
     hoop(0.45, 0.043, ivory, [0, 1.52, 0], [0, 0.77, 0]);
-    add(new IcosahedronGeometry(0.25, 1), '#ffdb75', [0, 1.52, 0]);
+    add(new IcosahedronGeometry(0.34, 1), '#fff4bd', [0, 1.52, 0]);
+    hoop(0.86, 0.034, ivory, [0, 1.52, 0], [0, 0, 0]);
+    hoop(1.08, 0.026, brass, [0, 1.52, 0], [0, 0, 0]);
     blade(
       [
         [-0.58, 0.28, 0.1],
@@ -408,7 +410,7 @@ function sculpture(style, variation) {
         [0.21, 1.63, 0],
       ],
       0.14,
-      iron,
+      ivory,
     );
   } else if (style === 'consecrated-ground') {
     lathe(

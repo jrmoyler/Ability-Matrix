@@ -2,7 +2,7 @@ import { plate, lathe, wire, chased, clamp } from './ChasedMetal.js';
 import { assembly } from './Sculpture.js';
 import { sinceImpact } from './Profiles.js';
 
-const [deep, body, trim, light] = ['#304145', '#49797b', '#d6a349', '#ffe689'];
+const [deep, body, trim, light] = ['#8aa0bb', '#d3e6f6', '#ffe9a0', '#ffffff'];
 
 export function createSignature() {
   const lens = chased(

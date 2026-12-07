@@ -89,10 +89,18 @@ export function sculptMantle(b, el) {
       // A jagged crown of shards over the head.
       for(let j=0;j<3;j++) b.facet(side*(.1+j*.11),2.34+.04*(j%2),-.04,.045,.2+.07*(2-j),.05,side*.02,side*.4);
     } else if(el==='wind') {
-      for(let j=0;j<5;j++){
-        const trail=[];
-        for(let i=0;i<=14;i++){const t=i/14; trail.push([side*(.36+.89*t),1.43+j*.1+.5*Math.sin(t*2.1)-t*j*.12,-.22-.35*t]);}
-        b.ribbon(trail,.049+j*.006,'xy');
+      // Not a wing: a cloak of streamlines. Long, near-parallel, tapering air
+      // ribbons leave the shoulders and sweep back and down in S-curves, the
+      // way a body shears a fast airflow. No fan, no feather rows.
+      for(let j=0;j<7;j++){
+        const trail=[], y0=1.06+j*.115, lane=.3+j*.055;
+        for(let i=0;i<=18;i++){
+          const t=i/18;
+          trail.push([side*(lane+.38*t+.12*Math.sin(t*5+j*1.3)*t),
+            y0+.2*Math.sin(t*3.4+j*.9)*t-.62*t*t-j*.015,
+            -.16-1.9*t*(.82+.05*j)]);
+        }
+        b.ribbon(trail,.05+.012*(j%3),'radial',.8);
       }
     } else if(el==='sound') {
       for(let j=0;j<6;j++){

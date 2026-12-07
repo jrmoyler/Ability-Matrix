@@ -857,7 +857,7 @@ export class ThunderheadParasiteAbility extends Ability {
     if (travelling) {
       _a.set(this.origin.x + this.direction.x * 0.5, 1.4, this.origin.z + this.direction.z * 0.5);
       fb.bolt(_a.x, _a.y, _a.z, this.cloudPosition.x, belly, this.cloudPosition.z, {
-        seed: tick, width: 0.04, jag: 0.12, segs: 10, forks: 2, forkLen: 0.2, intensity: 1.5 * (1 - this.u * 0.4) * fade, color: STORM_VIOLET
+        seed: tick, width: 0.07, jag: 0.14, segs: 11, forks: 3, forkLen: 0.26, intensity: 2.2 * (1 - this.u * 0.4) * fade, color: STORM_VIOLET
       });
     } else if (fade > 0.01) {
       // Idle leaders: a couple of thin forked channels always searching down.
@@ -869,21 +869,26 @@ export class ThunderheadParasiteAbility extends Ability {
           fb.bolt(
             this.cloudPosition.x + Math.cos(a) * c.strandSpread * scale, belly, this.cloudPosition.z + Math.sin(a) * c.strandSpread * scale,
             this.attachPosition.x + Math.cos(a) * 0.12, c.strandReach, this.attachPosition.z + Math.sin(a) * 0.12,
-            { seed: tick * 7 + i * 43, width: 0.026, jag: 0.14, segs: 8, forks: 2, forkLen: 0.3, intensity: (0.7 + 1.0 * hot + strike * 1.6) * fade, color: STORM_CYAN }
+            { seed: tick * 7 + i * 43, width: 0.05, jag: 0.15, segs: 9, forks: 3, forkLen: 0.34, intensity: (1.2 + 1.5 * hot + strike * 2.2) * fade, color: STORM_CYAN }
           );
         }
       }
       // The retaliation: a thick forking bolt belly to feet.
       if (strike > 0.02) {
         fb.bolt(this.cloudPosition.x, belly, this.cloudPosition.z, this.attachPosition.x, 0.05, this.attachPosition.z, {
-          seed: this._strikeRoll * 3 + Math.floor(this.age * 30), width: 0.085, jag: 0.11, segs: 12, forks: 5, forkLen: 0.42,
-          intensity: (1.4 + 2.4 * strike) * fade, color: STORM_VIOLET, taper: 0.7, flash: 0.7
+          seed: this._strikeRoll * 3 + Math.floor(this.age * 30), width: 0.17, jag: 0.12, segs: 14, forks: 5, forkLen: 0.5,
+          intensity: (2.2 + 3.2 * strike) * fade, color: STORM_VIOLET, taper: 0.7, flash: 0.7
         });
-        fb.blob(this.attachPosition.x, 0.25, this.attachPosition.z, 1.1 * (0.5 + strike), 2.4 * strike * fade, 0.55, 0.5, 1);
+        // a second, offset fork so the strike is a crown of bolts, not one thread
+        fb.bolt(this.cloudPosition.x + 0.3 * scale, belly, this.cloudPosition.z - 0.2 * scale, this.attachPosition.x + 0.25, 0.05, this.attachPosition.z - 0.2, {
+          seed: this._strikeRoll * 5 + Math.floor(this.age * 30) + 17, width: 0.1, jag: 0.15, segs: 12, forks: 4, forkLen: 0.45,
+          intensity: (1.4 + 2.2 * strike) * fade, color: STORM_CYAN, taper: 0.7, flash: 0.5
+        });
+        fb.blob(this.attachPosition.x, 0.25, this.attachPosition.z, 1.6 * (0.5 + strike), 3.2 * strike * fade, 0.55, 0.5, 1);
         fb.blob(this.cloudPosition.x, belly, this.cloudPosition.z, 1.2 * scale, 1.8 * strike * fade, 0.5, 0.5, 1);
       }
       // Sheet / intra-cloud lightning: a forked flash across the belly and a glow.
-      if (this._sheet > 0.18) {
+      if (this._sheet > 0.1) {
         const sx = this.cloudPosition.x + this._sheetPos.x * scale;
         const sz = this.cloudPosition.z + this._sheetPos.z * scale;
         const sy = height + (this._sheetPos.y - 0.15) * scale;
@@ -891,6 +896,11 @@ export class ThunderheadParasiteAbility extends Ability {
           seed: tick * 5 + 11, width: 0.05 * scale, jag: 0.16, segs: 11, forks: 4, forkLen: 0.3, intensity: 2.2 * this._sheet * fade, color: STORM_VIOLET
         });
         fb.blob(sx, sy, sz, 1.5 * scale, 1.4 * this._sheet * fade, 0.5, 0.5, 1);
+        // second inner flash deep in the crown: the cloud lights from inside
+        fb.bolt(sx + 0.3 * scale, sy + 0.25 * scale, sz, sx - 0.6 * scale, sy - 0.1 * scale, sz + 0.2 * scale, {
+          seed: tick * 3 + 29, width: 0.035 * scale, jag: 0.2, segs: 8, forks: 3, forkLen: 0.35, intensity: 1.8 * this._sheet * fade, color: STORM_CYAN
+        });
+        fb.blob(this.cloudPosition.x, height, this.cloudPosition.z, 2.0 * scale, 1.1 * this._sheet * fade, 0.45, 0.5, 1);
       }
     }
     fb.end();

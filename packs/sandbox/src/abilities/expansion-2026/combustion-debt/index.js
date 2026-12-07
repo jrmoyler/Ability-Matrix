@@ -25,6 +25,7 @@ import {
 import {
   createBrandMaterial,
   createCoilMaterial,
+  createFlameSheathMaterial,
   createHazeMaterial,
   createHobMaterial,
   createPlumeMaterial,
@@ -207,6 +208,13 @@ export class Ability extends BaseAbility {
     this.coil.frustumCulled = false; // buffers move every frame
     this.coil.layers.set(LAYER.WORLD);
     this.root.add(this.coil);
+
+    // 1b · the flame sheath — a real shader flame wrapped on the coil's own geometry.
+    this.sheathMat = own(createFlameSheathMaterial());
+    this.sheath = new Mesh(this.coilGeometry, this.sheathMat);
+    this.sheath.frustumCulled = false;
+    this.sheath.renderOrder = 5;
+    this.root.add(this.sheath);
 
     // 2 · the hob
     this.hobMat = own(createHobMaterial());
@@ -783,6 +791,7 @@ export class Ability extends BaseAbility {
       cs.pulse = pulse;
       cs.clock = clock;
       this.coilMat.userData.sync(cs);
+      this.sheathMat.userData.sync(cs, R * 0.28);
 
       // 2 · the hob
       this.hob.scale.set(R * c.hobScale * 2, R * c.hobScale * 2, 1);

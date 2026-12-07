@@ -6,7 +6,7 @@ import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 const dusk=['#b090ff','#eddcff','#7235bf','#b44ea8'];
 // What the shapes are actually painted with: bodies of ink, a dim violet for the
 // small accents that catch the rim light.
-const ink=['#241250','#5a3fa8','#120824','#3a1448'];
+const ink=['#0d0620','#34236e','#06030e','#1d0a2a'];
 function shadow(id,label,hint,cast,range,radius,duration,paint) {
   return spell({id,label,hint,element:'shadow',contactScale:.48,cast,range,radius,duration,inkTints:ink},dusk,paint);
 }

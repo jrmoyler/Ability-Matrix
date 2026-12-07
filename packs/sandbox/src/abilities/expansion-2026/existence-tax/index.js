@@ -829,6 +829,14 @@ export class Ability extends BaseAbility {
   /* ------------------------------------------------------------------ */
 
   _burst(system, position, count, radius, size, life, speed, spread, direction) {
+    // Void identity: no violet stretched streaks (they read as lightning); the same beats throw dark ash instead.
+    if (system && system === this.sparks && this.ash) {
+      system = this.ash;
+      size *= 4.5;
+      life *= 1.6;
+      speed *= 0.4;
+      count = Math.ceil(count * 0.5);
+    }
     if (!system || count <= 0) return;
     const g = settings.global;
     const n = Math.min(128, Math.max(0, Math.round(count * g.particleCount)));

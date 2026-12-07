@@ -1,7 +1,10 @@
 import {
   AdditiveBlending,
   BufferAttribute,
+  BoxGeometry,
   BufferGeometry,
+  CircleGeometry,
+  SphereGeometry,
   Color,
   DoubleSide,
   DynamicDrawUsage,
@@ -284,9 +287,68 @@ export function createForceImpact(cast, o = {}) {
   cracks.visible = false;
   group.add(cracks);
 
+  // Pressure dome: a fresnel shell that slams outward over the impact and a white flash disc.
+  const domeMat = new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    side: DoubleSide,
+    toneMapped: false,
+    uniforms: { uT: { value: 0 }, uHot: { value: hot.clone() }, uMid: { value: mid.clone() } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; varying float vH;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); vH = position.y; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `precision highp float; uniform float uT; uniform vec3 uHot; uniform vec3 uMid; varying vec3 vN; varying vec3 vV; varying float vH;
+      void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
+        float band = 0.55 + 0.45*sin(vH*26.0 - uT*18.0);
+        float life = 1.0 - smoothstep(0.0, 1.0, uT);
+        vec3 c = mix(uMid, uHot, f);
+        gl_FragColor = vec4(c*(0.35+1.2*f), clamp(f*band*life*1.1, 0.0, 1.0)); }`
+  });
+  const domeGeo = new SphereGeometry(1, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2);
+  const dome = new Mesh(domeGeo, domeMat);
+  dome.layers.set(LAYER.VFX);
+  dome.renderOrder = 7;
+  dome.frustumCulled = false;
+  dome.visible = false;
+  group.add(dome);
+  const flashMat = new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    toneMapped: false,
+    uniforms: { uA: { value: 0 }, uHot: { value: hot.clone() } },
+    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `precision highp float; uniform float uA; uniform vec3 uHot; varying vec2 vP;
+      void main(){ float r = length(vP); float a = atan(vP.y, vP.x);
+        float star = 0.6 + 0.4*pow(abs(sin(a*5.0)), 6.0);
+        float g = pow(1.0 - clamp(r,0.0,1.0), 2.4) * star;
+        gl_FragColor = vec4(mix(uHot, vec3(1.0), g)*g*2.0, g*uA); }`
+  });
+  const flashGeo = new CircleGeometry(1, 48).rotateX(-Math.PI / 2);
+  const flash = new Mesh(flashGeo, flashMat);
+  flash.layers.set(LAYER.VFX);
+  flash.renderOrder = 8;
+  flash.frustumCulled = false;
+  flash.visible = false;
+  group.add(flash);
+
   // Thrown slabs: lit, opaque, with an emissive hint on the freshly broken face.
   const shardCount = Math.min(SHARDS, o.shards ?? 22);
-  const shardGeo = new TetrahedronGeometry(0.5, 0);
+  // Thrown slabs: a chunky quarried block with jittered corners, flat-shaded.
+  const shardGeo = (() => {
+    const g = new BoxGeometry(0.8, 0.42, 0.62, 1, 1, 1).toNonIndexed();
+    const jr = rng(91);
+    const seen = new Map();
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const key = `${p.getX(i).toFixed(2)},${p.getY(i).toFixed(2)},${p.getZ(i).toFixed(2)}`;
+      if (!seen.has(key)) seen.set(key, [(jr() - 0.5) * 0.22, (jr() - 0.5) * 0.14, (jr() - 0.5) * 0.2]);
+      const j = seen.get(key);
+      p.setXYZ(i, p.getX(i) + j[0], p.getY(i) + j[1], p.getZ(i) + j[2]);
+    }
+    g.computeVertexNormals();
+    return g;
+  })();
   const shardMat = new MeshStandardMaterial({
     color: 0xffffff,
     roughness: 0.78,
@@ -370,6 +432,8 @@ export function createForceImpact(cast, o = {}) {
     gather.visible = false;
     cracks.visible = false;
     shards.visible = false;
+    dome.visible = false;
+    flash.visible = false;
   }
 
   function trigger() {
@@ -520,12 +584,33 @@ export function createForceImpact(cast, o = {}) {
       crackMat.uniforms.uGrow.value = 1.04 * easeOut(T / 0.3);
       crackMat.uniforms.uHeat.value = Math.max(0, 1 - T / 1.5);
       crackMat.uniforms.uFade.value = 1 - Math.min(1, Math.max(0, (T - state.life * 0.62) / (state.life * 0.38)));
+      // Pressure dome + impact flash on the first beats.
+      const dT = T / 0.5;
+      dome.visible = dT < 1;
+      if (dome.visible) {
+        const r = state.radius * (0.2 + 0.7 * easeOut(dT));
+        dome.position.set(state.x, 0.02, state.z);
+        dome.scale.set(r, r * 0.55, r);
+        domeMat.uniforms.uT.value = dT;
+      }
+      const fT = T / 0.22;
+      flash.visible = fT < 1;
+      if (flash.visible) {
+        const fr = state.radius * (0.25 + 0.5 * easeOut(fT));
+        flash.position.set(state.x, 0.12, state.z);
+        flash.scale.set(fr, 1, fr);
+        flashMat.uniforms.uA.value = 1 - fT;
+      }
       stepShards(dt);
     },
     dispose() {
       bandGeo.dispose();
       crackGeo.dispose();
       shardGeo.dispose();
+      domeGeo.dispose();
+      flashGeo.dispose();
+      domeMat.dispose();
+      flashMat.dispose();
       shockMat.dispose();
       dustMat.dispose();
       gatherMat.dispose();

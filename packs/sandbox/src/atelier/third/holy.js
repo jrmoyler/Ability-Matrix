@@ -152,8 +152,9 @@ export const holies=[
       }
       b.put('veil',0,h+.16,z,.72*glow,1.0*glow,.44*glow,0);
       b.star(0,h+.28,z,glow*.56);
-      pillar(b,0,z,3.1,.5,.25+.75*glow);
-      crown(b,t,0,h+1.35,z,.74,.3+.7*glow);
+      pillar(b,0,z,3.6,.72,.42+.58*glow);
+      crown(b,t,0,h+1.55,z,1.05,.45+.55*glow);
+      b.ring(0,.2,z,1.55*(.5+.5*glow),1);b.ring(0,.21,z,1.42*(.5+.5*glow),0);
       motes(b,t+i,0,z,.95,2.4,4,.3+.7*glow);
       if(t>k+.035&&t<k+.2)hit(i,0,z,1.75);
     }

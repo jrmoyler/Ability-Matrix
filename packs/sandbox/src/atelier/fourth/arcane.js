@@ -162,6 +162,6 @@ const seals = {
   'meridian-divider': { radius: 3.3, ringRadius: .97, ringLift: .35, ringHeight: .6, appear: [.04, .3] },
   'casting-bones': { radius: 3.1, ringRadius: .97, ringLift: .35, ringHeight: .6, appear: [.03, .3] },
   'quill-of-erasure': { z: r => r * .55, radius: 2.3, ringRadius: .98, ringLift: .3, ringHeight: .5, appear: [.02, .28] },
-  'folio-falcon': { z: r => r * .96, radius: 2.5, ringRadius: .98, ringLift: .3, ringHeight: .5, appear: [.45, .76] }
+  'folio-falcon': { z: r => r * .96, radius: 2.5, ringRadius: .98, ringLift: .3, ringHeight: .5, appear: [.02, .3] }
 };
 export const arcaneSpells = authored.map(spell => sculpt(withArcaneSeal(spell, seals[spell.id]), reliquaries));

@@ -18,7 +18,7 @@ const entries = [
     'lithicMomentum',
     'Lithic Momentum',
     'earth',
-    ['#604e49', '#a47d61', '#d8af74'],
+    ['#23201e', '#5a544d', '#a89d8c'],
     4.4,
     14,
     1.65,

@@ -84,8 +84,18 @@ export function createClampRig(count = 4) {
     const glass = part(head, new CylinderGeometry(0.22, 0.22, 0.05, 14), glassMaterial, -0.5, 0, 0);
     glass.rotation.z = Math.PI / 2;
     part(head, new CylinderGeometry(0.025, 0.025, 0.5, 5), steelLight, 0.12, 0.42, 0);
+    // Five-segment charge gauge on the slotted face; fills as the lock closes.
+    const gauge = [];
+    for (let g = 0; g < 5; g++) {
+      const gm = new MeshBasicMaterial({ color: RED_DIM.clone(), toneMapped: false, transparent: true });
+      materials.push(gm);
+      part(tower, new BoxGeometry(0.035, 0.12, 0.2), gm, -0.235, 0.55 + g * 0.2, 0);
+      gauge.push(gm);
+    }
+    // Servo piston that rams the head's tilt.
+    const piston = part(tower, new CylinderGeometry(0.035, 0.035, 0.5, 6), steelLight, 0.26, 1.55, 0);
     root.add(holder);
-    pylons.push({ holder, tower, head, glass, glassMaterial, phase: (i / count) * TAU });
+    pylons.push({ holder, tower, head, glass, glassMaterial, gauge, piston, phase: (i / count) * TAU });
   }
 
   const dispose = () => {
@@ -130,6 +140,14 @@ export function updateClampRig(rig, s) {
     p.head.rotation.y = Math.max(-1.1, Math.min(1.1, yaw));
     p.head.rotation.z = 0.3 + 0.2 * Math.sin(s.time * 3 + p.phase) * (1 - s.heat);
     const heat = Math.min(1, s.heat + s.flare);
+    for (let g = 0; g < p.gauge.length; g++) {
+      const on = Math.min(1, Math.max(0, heat * 5.2 - g));
+      const blink = g === Math.floor(heat * 5.2) ? 0.6 + 0.4 * Math.sin(s.time * 18 + p.phase) : 1;
+      p.gauge[g].color.copy(RED_DIM).lerp(RED, on * blink).lerp(HOT, Math.min(1, s.flare * on));
+      p.gauge[g].opacity = fade;
+    }
+    p.piston.rotation.z = -(p.head.rotation.z - 0.3) * 0.9 + 0.18;
+    p.piston.position.y = 1.5 + 0.06 * Math.sin(p.head.rotation.z * 4);
     p.glassMaterial.color.copy(RED_DIM).lerp(RED, Math.min(1, s.heat * 1.4)).lerp(HOT, Math.min(1, s.flare * 0.9 + (s.heat > 0.95 ? 0.3 : 0)));
     const kick = 1 + 0.7 * s.flare + 0.12 * Math.sin(s.time * 12 + p.phase) * heat;
     p.glass.scale.set(kick, 1 + s.flare * 1.4, kick);

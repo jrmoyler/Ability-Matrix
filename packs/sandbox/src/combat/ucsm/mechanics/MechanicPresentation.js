@@ -547,6 +547,7 @@ export class MechanicPresentation {
         for (const skeleton of skeletons) skeleton.dispose();
       }
       i.g.userData.tectonicGeometry?.dispose();
+      i.g.userData.weaveBoltsDispose?.();
       disposeBentSpace(i);
       this.scene.remove(i.g);
       this.items.delete(id);
@@ -626,6 +627,8 @@ export class MechanicPresentation {
         if (e) i.g.position.fromArray(e.position);
         i.g.rotation.y = Math.atan2(i.data.direction[0], i.data.direction[2]);
       }
+      if (i.g.userData.weaveBolts) i.g.userData.weaveBolts.update(age, this.reducedMotion);
+      else if (['anchor', 'link'].includes(i.kind)) i.g.traverse((n) => { if (n.userData.weaveBolts) n.userData.weaveBolts.update(age, this.reducedMotion); });
       if (!this.reducedMotion && ['anchor', 'link'].includes(i.kind))
         i.g.traverse((n) => {
           const spin = n.userData.weaveSpin;

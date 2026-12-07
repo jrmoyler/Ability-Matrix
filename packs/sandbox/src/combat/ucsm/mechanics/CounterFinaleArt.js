@@ -1,5 +1,6 @@
 import { Shape, Path, CatmullRomCurve3, Color, MeshPhysicalMaterial, TubeGeometry, Vector3 } from 'three';
 import { poolGeometry, poolMaterial } from './ConvergenceCounterStanceVfx.js';
+import { inkMass, riftSlit, mirrorPane } from './ElementIdentityParts.js';
 
 // The profile is a real casting aperture or a moving machine part. Its cutout,
 // inlaid groove and movement describe the reply even in an unlit silhouette.
@@ -379,6 +380,8 @@ export function buildFinalCore(v, origin, slug, metal, edge, impact) {
         const eye = part('shard', edge, side * 0.17, 0.15, -0.49, 0.15, 0.046, 0.08);
         eye.rotation.z = side * 0.39;
       }
+      // Shadow: the riposte carries a mass of ink behind the feathers, black with only a violet rim.
+      inkMass(v, origin, 0, 0.05, -0.3, impact ? 0.34 : 0.27, 6, 3);
       break;
     }
     case 'null-verdict': {
@@ -387,6 +390,8 @@ export function buildFinalCore(v, origin, slug, metal, edge, impact) {
       sweep.rotation.set(0.53, -0.55, 0.85);
       const blade = part('shard', metal, 0, 0.04, -0.1, 0.16, 0.98, 0.12);
       blade.rotation.z = impact ? -0.85 : -0.23;
+      // Void: the verdict is a tear in the world, a black slit with a pale lip, not a coloured blade.
+      riftSlit(v, origin, 0, 0.05, -0.2, impact ? 1.15 : 0.95, impact ? 0.16 : 0.1);
       break;
     }
     case 'heartbeat-reversal': {
@@ -430,6 +435,11 @@ export function buildFinalCore(v, origin, slug, metal, edge, impact) {
       break;
     }
     case 'false-opening':
+      // Illusion: the opening is a pair of mirrors, the swapped fighters seen in glass.
+      for (const side of [-1, 1]) {
+        const m = mirrorPane(v, origin, side * (impact ? 0.72 : 0.36), 0.05, -0.28, 0.46, 0.92, side * (impact ? 0.5 : 0.22), -side * 0.12);
+        m.castShadow = false;
+      }
       for (const side of [-1, 1]) {
         const offset = impact ? 1.12 : 0.29;
         const cheek = part('shard', metal, side * offset, -0.08, -0.08, impact ? 0.19 : 0.35, 0.66, 0.2);

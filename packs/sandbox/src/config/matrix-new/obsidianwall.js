@@ -14,7 +14,7 @@ export default {
   id: 'obsidianwall',
   meta: {
     label: "Obsidian Wall",
-    accent: '#c4703c',
+    accent: '#8a8f9c',
     key: 'N',
     hint: "Earth — a black-glass wall erupts down the line, stands, then fans out as spinning shards",
     cast: 'line',
@@ -30,7 +30,7 @@ export default {
     castAnim: "cast1",
 
     /* --- light --- */
-    lightColor: "#ffb27a",
+    lightColor: "#a9b4c8",
     lightIntensity: 6,
     lightRadius: 9,
     lightHeight: 1.4, // metres above the wall
@@ -109,7 +109,7 @@ export default {
     ridgeReach: 0.65, // metres they spread from their origin
     crackScale: 1.5, // crack features per metre
     crackWidth: 0.045,
-    crackGlow: 0.85, // violet in the surface cracks
+    crackGlow: 0.6, // violet in the surface cracks
     deepGlow: 0.3, // the glow trapped inside the glass
     deepDepth: 0.12, // metres behind the surface it sits
     rootGlow: 0.95, // 0 even .. 1 hottest at the root
@@ -118,9 +118,9 @@ export default {
     heatDecay: 1.6, // per second the fresh-erupted glow cools
     colorGlass: "#07060b",
     colorSheen: "#c9ced6",
-    colorCrack: "#ff6a20",
-    colorDeep: "#c0300a",
-    colorRim: "#7a4a3a",
+    colorCrack: "#9aa6bd",
+    colorDeep: "#2b2a3a",
+    colorRim: "#59607a",
 
     /* ================================================================ */
     /* 3 · FISSURE                                                       */
@@ -135,7 +135,7 @@ export default {
     fissureCool: 2.4, // seconds the rift takes to cool
     fissureErode: 0.7,
     colorFissure: "#050409",
-    colorFissureGlow: "#ff5a18",
+    colorFissureGlow: "#b86a3a",
     colorScorch: "#1a1620",
     ringIntensity: 0.6, // dust ring per slab
     ringRadius: 1.3,
@@ -178,10 +178,10 @@ export default {
     emberSize: 0.05,
     emberSpeed: 1.6,
     emberLifetime: 0.8,
-    colorEmberA: "#ffd9a8",
-    colorEmberB: "#ffb070",
-    colorEmberC: "#e8501a",
-    colorEmberD: "#4a1608",
+    colorEmberA: "#d9d2c8",
+    colorEmberB: "#a8a0a0",
+    colorEmberC: "#8a5a40",
+    colorEmberD: "#1e1612",
 
     /* ================================================================ */
     /* 6 · THE SHARDS                                                    */
@@ -214,7 +214,7 @@ export default {
     breakShellFrom: 0.35, // shells only from this fraction of the wall on (not at the camera)
     breakGrit: 1.6, // × grit per slab
     trailRate: 260, // dust trailing the shards, per second
-    colorFlash: "#c8a080",
+    colorFlash: "#b8c0cc",
     colorBurstA: "#b49a82",
     colorBurstB: "#5a4636",
     colorBurstC: "#241c16"
