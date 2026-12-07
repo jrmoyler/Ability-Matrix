@@ -488,8 +488,9 @@ export function buildGravitySignatureEditor(parent, c, kit) {
   R(f, c, 'gsRingHeight', 0, 5, 0.01, 'ring height (m)');
   R(f, c, 'gsCore', 0, 1, 0.01, 'black core');
   R(f, c, 'gsDisc', 0, 1, 0.01, 'accretion band');
-  R(f, c, 'gsMass', 0, 1, 0.01, 'dark mass + infall streaks');
-  R(f, c, 'gsMassSize', 0.3, 6, 0.05, 'mass size (m)');
+  // The mass keys are optional in a host's settings (defaults live above).
+  if (c.gsMass !== undefined) R(f, c, 'gsMass', 0, 1, 0.01, 'dark mass + infall streaks');
+  if (c.gsMassSize !== undefined) R(f, c, 'gsMassSize', 0.3, 6, 0.05, 'mass size (m)');
   R(f, c, 'gsPull', 0, 140, 1, 'infall streaks /s');
   R(f, c, 'gsPullSpeed', 0.5, 14, 0.05, 'infall speed (m/s)');
   R(f, c, 'gsPullSize', 0.01, 0.3, 0.005, 'infall streak width');
