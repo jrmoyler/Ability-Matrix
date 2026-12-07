@@ -272,6 +272,31 @@ const SHELLS = [
 
 const STICKS = 26;
 
+/** Blend two looks (hex ramps) by t. */
+function mixLook(a, b, t) {
+  const m = (k) => '#' + new Color(a[k]).lerp(new Color(b[k]), t).getHexString();
+  return { dark: m('dark'), mid: m('mid'), hot: m('hot'), smoke: m('smoke'), emissive: a.emissive + (b.emissive - a.emissive) * t };
+}
+
+/** The two looks a plan is drawn in: the body (all the "matter" elements blended) and what burns / charges / freezes it. */
+function looksOf(plan) {
+  let base = lookOf(plan.base ?? 'earth');
+  for (const e of plan.mix ?? []) base = mixLook(base, lookOf(e), 0.32);
+  if (plan.carrier && plan.carrier !== plan.base) base = mixLook(base, lookOf(plan.carrier), 0.12);
+  let over = lookOf(plan.overlay ?? 'fire');
+  // Fire on water is steam: pale and bright, not orange.
+  if (plan.overlay === 'fire' && plan.base === 'water') over = mixLook(over, lookOf('water'), 0.55);
+  // The body shows through the flame (shadow in fire is veined with dark violet, void under light stays deep),
+  // and the glow is capped so a bright overlay never washes the body out.
+  over = mixLook(over, base, plan.overlay === 'fire' && plan.base === 'water' ? 0 : 0.3);
+  if (plan.overlay !== 'fire') {
+    // Only flame may blow out to white; light, charge and frost keep their colour.
+    over.hot = '#' + new Color(over.hot).lerp(new Color(over.mid), 0.45).getHexString();
+    over.emissive = Math.min(over.emissive, 1.1);
+  } else over.emissive = Math.min(over.emissive, 2.2);
+  return { base, over };
+}
+
 export class VortexLayer {
   /** @param {object} ctx  the spectacle context (app, emit, clock) @param {object} S  the scene */
   constructor(ctx, S) {
@@ -383,13 +408,13 @@ export class VortexLayer {
   }
 
   _recolor(plan) {
-    const key = `${plan.base}/${plan.overlay}`;
+    const key = `${plan.base}/${plan.overlay}/${(plan.mix ?? []).join(',')}/${plan.carrier}`;
     if (this.planKey === key) return;
     this.planKey = key;
     this.plan = plan;
-    const base = lookOf(plan.base ?? 'earth');
+    this.looks = looksOf(plan);
+    const { base, over } = this.looks;
     const wind = lookOf('wind');
-    const over = lookOf(plan.overlay ?? 'fire');
     for (const sh of this.shells) {
       const u = sh.mesh.material.uniforms;
       // Mostly the lifted matter, tinted a little by the wind's own pale haze.
@@ -412,7 +437,7 @@ export class VortexLayer {
     if (this.flashed || this.igniteAt == null || S.age - this.t0 < this.igniteAt) return;
     this.flashed = true;
     const { app } = this.ctx;
-    const over = lookOf(this.plan.overlay);
+    const over = this.looks.over;
     const a = new Color(over.mid);
     const b = new Color(over.hot);
     _v.set(S.x, 0, S.z);
@@ -431,8 +456,7 @@ export class VortexLayer {
     if (dt <= 0) return;
     const { emit, rate, reduced } = this.ctx;
     const acc = this.emitAcc;
-    const base = lookOf(this.plan.base ?? 'earth');
-    const over = lookOf(this.plan.overlay ?? 'fire');
+    const { base, over } = this.looks;
     const funnel = st.funnel;
     const k = (reduced ? 0.5 : 1) * power;
 
@@ -576,7 +600,7 @@ export class VortexLayer {
     if (burning && !this.light) this.light = lights.acquire();
     if (this.light) {
       const cool = st.funnel ? st.fade : Math.max(0, 1 - (S.age - this.t0 - st.dieAt) / (VORTEX.scorch * 0.5));
-      const over = lookOf(this.plan.overlay);
+      const over = this.looks.over;
       lights.set(this.light, _v.set(S.x, 1.6, S.z), _c.set(over.mid), burning || cool > 0 ? 7 * cool * S.power : 0, 11, dt);
       if (cool <= 0.001) { lights.release(this.light); this.light = null; }
     }

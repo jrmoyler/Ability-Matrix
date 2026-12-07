@@ -80,26 +80,34 @@ export const HOT = Object.freeze(['fire']);
  * Pick the forms and the roles for a set of elements.
  *
  * @param {string[]} elements  the elements in play (order does not matter)
- * @returns {{ forms: string[], carrier: string|null, base: string|null, overlay: string|null, hot: boolean, key: string }}
+ * @returns {{ forms: string[], carrier: string|null, base: string|null, overlay: string|null, mix: string[], hot: boolean, key: string }}
  */
 export function planSpectacle(elements) {
   const set = [...new Set(elements.filter((e) => LOOK[e]))].sort();
   const key = set.join('+');
+  const hot = set.includes('fire');
+  if (set.length <= 1) {
+    // One element on its own draws its own form.
+    const f = set[0] ? PRIMARY_FORM[set[0]] : null;
+    return { forms: f ? [f] : [], carrier: null, base: null, overlay: null, mix: [], hot, key };
+  }
+  // Two or more elements always blend into one swirling column, whatever they are:
+  //   body    the most matter-like element (what is lifted and churned)
+  //   overlay the most energetic other element (what ignites, charges or freezes it)
+  //   mix     everything else tints the body, so no element is ignored
   const carrier = CARRIERS.find((c) => set.includes(c)) ?? null;
-  if (carrier) {
-    const rest = set.filter((e) => e !== carrier);
-    const base = BASE_ORDER.find((e) => rest.includes(e)) ?? null;
-    const overlay = OVERLAY_ORDER.find((e) => rest.includes(e) && e !== base) ?? null;
-    return { forms: ['vortex'], carrier, base, overlay, hot: set.includes('fire'), key };
-  }
-  // No carrier: compose the elements' own forms, the two most dominant ones.
-  const forms = [];
-  for (const e of set) {
-    const f = PRIMARY_FORM[e];
-    if (f && !forms.includes(f)) forms.push(f);
-  }
-  forms.sort((a, b) => FORMS.indexOf(a) - FORMS.indexOf(b));
-  return { forms: forms.slice(0, 2), carrier: null, base: null, overlay: null, hot: set.includes('fire'), key };
+  const rest = set.filter((e) => e !== carrier);
+  const energy = (e) => { const i = OVERLAY_ORDER.indexOf(e); return i < 0 ? 99 : i; };
+  let base = BASE_ORDER.find((e) => rest.includes(e)) ?? null;
+  if (!base) base = [...rest].sort((x, y) => energy(y) - energy(x))[0] ?? carrier;
+  const others = rest.filter((e) => e !== base);
+  const overlay = [...others].sort((x, y) => energy(x) - energy(y)).find((e) => energy(e) < 99) ?? null;
+  const mix = others.filter((e) => e !== overlay);
+  // Accents drawn beside the column: grown ice and crystal, discharges.
+  const forms = ['vortex'];
+  if (set.some((e) => e === 'storm' || e === 'tech')) forms.push('arcs');
+  else if (set.some((e) => e === 'frost' || e === 'crystal')) forms.push('bloom');
+  return { forms, carrier, base, overlay, mix, hot, key };
 }
 
 /** The element whose look a layer wears for a given role (falls back to earth, plain dust). */

@@ -21,10 +21,28 @@ test('wind + earth is a dust vortex; fire ignites it (the reference sequence)', 
   assert.equal(fire.key, planSpectacle(['wind', 'fire', 'earth']).key);
 });
 
-test('without a carrier the elements compose their own forms (max two)', () => {
-  assert.deepEqual(planSpectacle(['storm', 'water']).forms, ['plume', 'arcs']);
+test('any two elements blend into one column: matter is the body, energy ignites it', () => {
+  const p = planSpectacle(['shadow', 'fire']);
+  assert.deepEqual([p.forms[0], p.base, p.overlay], ['vortex', 'shadow', 'fire']);
+  const q = planSpectacle(['holy', 'void']);
+  assert.ok(q.base && q.overlay && q.base !== q.overlay);
+  const r = planSpectacle(['earth', 'water', 'poison', 'fire']);
+  assert.equal(r.base, 'earth');
+  assert.equal(r.overlay, 'fire');
+  assert.deepEqual([...r.mix].sort(), ['poison', 'water']);
+  assert.deepEqual(planSpectacle(['storm', 'water']).forms, ['vortex', 'arcs']);
   assert.deepEqual(planSpectacle(['frost']).forms, ['bloom']);
   assert.ok(planSpectacle(['holy', 'void', 'storm', 'fire']).forms.length <= 2);
+});
+
+test('every pair of elements has a plan with a body', () => {
+  const all = Object.keys(LOOK);
+  for (const a of all) for (const b of all) {
+    if (a >= b) continue;
+    const p = planSpectacle([a, b]);
+    assert.equal(p.forms[0], 'vortex', `${a}+${b}`);
+    assert.ok(p.base, `${a}+${b}`);
+  }
 });
 
 test('vortex timeline: ignition, burn, collapse, scorch', () => {
