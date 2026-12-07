@@ -117,15 +117,21 @@ export function updateRailBarrel(rig, s) {
     rig.braces[i].position.set(0, -lat * 0.31, z);
     rig.braces[i].scale.set(lat * 2 + 0.1, 1, 1);
   }
-  // Bipod: two splayed legs under the middle, two under the breech.
-  const legTops = [len * 0.1, len * 0.1, len * 0.62, len * 0.62];
+  // Bipod: two splayed legs under the front third, a short monopod under the breech.
+  const legTops = [len * 0.55, len * 0.55, len * 0.06, len * 0.06];
   for (let i = 0; i < 4; i++) {
     const side = i % 2 === 0 ? -1 : 1;
+    const rear = i >= 2;
+    rig.legs[i].visible = !rear || side > 0;
+    rig.feet[i].visible = rig.legs[i].visible;
     const h = s.height - 0.03;
-    rig.legs[i].scale.y = h;
-    rig.legs[i].position.set(side * (lat + 0.1), -h / 2, legTops[i]);
-    rig.legs[i].rotation.z = side * 0.14;
-    rig.feet[i].position.set(side * (lat + 0.1 + h * 0.14), -s.height + 0.03, legTops[i]);
+    const splay = rear ? 0.05 : 0.42;
+    const top = rear ? 0 : side * (lat + 0.04);
+    const reach = Math.hypot(h, h * Math.tan(splay));
+    rig.legs[i].scale.y = reach;
+    rig.legs[i].position.set(top + side * (h * Math.tan(splay)) * 0.5, -h / 2, legTops[i]);
+    rig.legs[i].rotation.z = -side * splay;
+    rig.feet[i].position.set(top + side * h * Math.tan(splay), -s.height + 0.03, legTops[i]);
   }
   rig.breech.position.set(0, 0, -0.17 - kick * 0.8);
   rig.breech.scale.set(lat * 2 + 0.3, 1, 1);

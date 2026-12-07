@@ -229,7 +229,7 @@ export function createHolyRadiance(options = {}) {
     void main() {
       float r = length(vP);
       float k = (r - uInner) / (1.0 - uInner);
-      float core = exp(-pow((k - 0.62) / 0.14, 2.0));
+      float core = exp(-pow((k - 0.6) / 0.21, 2.0));
       float skirt = exp(-pow((k - 0.5) / 0.42, 2.0)) * 0.42;
       float ang = atan(vP.y, vP.x);
       float shimmer = 0.82 + 0.18 * sin(ang * 14.0 + uTime * 3.0);
@@ -252,8 +252,8 @@ export function createHolyRadiance(options = {}) {
       ),
       16
     );
-  const haloFlat = makeHalo(0.78);
-  const haloTilt = makeHalo(0.86);
+  const haloFlat = makeHalo(0.7);
+  const haloTilt = makeHalo(0.78);
   group.add(haloFlat, haloTilt);
 
   // ---- motes -------------------------------------------------------------

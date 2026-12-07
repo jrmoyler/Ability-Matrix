@@ -422,7 +422,7 @@ class PendulumRig extends VoidRig {
   constructor(ab) {
     super(ab, 51);
     this.mat = this.matter({ seed: 5, noiseScale: 1.8, rimGain: 1.5, lipGain: 1.3 });
-    this.crescent = addMesh(this.root, createCrescentGeometry(1, 1.2, 0.72, 0.1), this.mat, 21);
+    this.crescent = addMesh(this.root, createCrescentGeometry(1, 1.2, 0.72, 0.28), this.mat, 21);
     this.arm = addMesh(this.root, createSpikeGeometry(1, 0.05, 4, 6), this.mat, 21);
     this.tearMat = this.matter({ seed: 3, noiseScale: 1.7 });
     this.tear = addMesh(this.root, createTearGeometry(1, 1, 4), this.tearMat, 19);
@@ -447,7 +447,7 @@ class PendulumRig extends VoidRig {
     // the swinging bob, from behind the target through to the front and settling
     const th = -1.2 * Math.cos(2.5 * Math.max(0, s.e)) * Math.exp(-0.32 * Math.max(0, s.e));
     _a.set(_focus.x, Hp, _focus.z);
-    _b.copy(dir).multiplyScalar(Math.sin(th)).addScaledVector(_up, -Math.cos(th));
+    _b.copy(ab.side).multiplyScalar(Math.sin(th)).addScaledVector(_up, -Math.cos(th));
     const open = s.grow;
     // pivot tear in the sky
     this.tear.visible = live;
@@ -469,7 +469,7 @@ class PendulumRig extends VoidRig {
     // crescent
     this.crescent.visible = live;
     _y.copy(_b).negate();
-    _z.copy(ab.side);
+    _z.copy(dir);
     _x.crossVectors(_y, _z).normalize();
     _m4.makeBasis(_x, _y, _z);
     this.crescent.quaternion.setFromRotationMatrix(_m4);
@@ -481,12 +481,12 @@ class PendulumRig extends VoidRig {
     const swing = sat(Math.abs(th) / 1.2);
     this.floor.visible = live;
     this.floor.position.set(_focus.x, 0.02, _focus.z);
-    this.floor.rotation.y = Math.atan2(-dir.z, dir.x);
+    this.floor.rotation.y = Math.atan2(-ab.side.z, ab.side.x);
     this.floor.scale.set(Rc * 1.7 * open, 1, Rc * 0.95 * open);
     this.floorMat.uniforms.uErode.value = Math.max(s.erase, (1 - open) * 0.5);
     this.slit.visible = live;
-    this.slit.position.set(_focus.x - dir.x * Rc * 2.1, 0.026, _focus.z - dir.z * Rc * 2.1);
-    this.slit.rotation.y = Math.atan2(dir.x, dir.z);
+    this.slit.position.set(_focus.x - ab.side.x * Rc * 2.1, 0.026, _focus.z - ab.side.z * Rc * 2.1);
+    this.slit.rotation.y = Math.atan2(ab.side.x, ab.side.z);
     this.slit.scale.set(0.9 + 0.4 * swing, 1, Rc * 4.2 * open);
     this.slitMat.uniforms.uErode.value = Math.max(s.erase, (1 - open) * 0.5);
     this.motes.update(_focus, Rc * 1.4, Hp * 0.6, live ? open * (1 - s.erase) : 0, s.age, 'in', 1.0);
@@ -875,7 +875,7 @@ class TwinRig extends VoidRig {
     this.b.scale.set(R * 1.15 * openB, 3.1 * openB, 1);
     this.biteA.visible = this.a.visible;
     this.biteA.position.set(_a.x, 0.022, _a.z);
-    this.biteA.scale.set(R * 1.2 * openA, 1, R * 1.2 * openA);
+    this.biteA.scale.set(R * 0.85 * openA, 1, R * 0.85 * openA);
     this.biteB.visible = this.b.visible;
     this.biteB.position.set(_focus.x, 0.022, _focus.z);
     this.biteB.scale.set(R * 1.3 * openB, 1, R * 1.3 * openB);

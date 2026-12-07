@@ -6,7 +6,7 @@ const profile = (slug, colors, palette, count, metal, rough, shape, engraving, g
 
 export const SOVEREIGN_ART = {
   ...ROYAL_REGALIA,
-  crystal: profile('diamond-sovereign', ['#25294e','#89c4ed','#f1bfff'], ['#789aff','#e6f8ff'], 6, .65,.19, add => {
+  crystal: profile('diamond-sovereign', ['#2a1d5c','#9a86ff','#ffc8f4'], ['#a07bff','#f6e8ff'], 6, .65,.19, add => {
     for (const side of [-1,1])
       add([[0,.08,.48,.04,.024],[side*.047,.36,.52,.052,.033],[side*.077,.79,.61,.058,.026],[side*.036,1.23,.68,.002,.002]],1);
     add([[0,.08,.47,.065,.035],[0,.2,.50,.086,.038],[0,.36,.52,.045,.018]],0);

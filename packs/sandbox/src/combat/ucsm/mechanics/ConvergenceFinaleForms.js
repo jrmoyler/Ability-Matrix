@@ -7,7 +7,7 @@ const polar = (angle, radius, y) => point(radius * Math.cos(angle), y, radius * 
 export const FINALE_PALETTES = {
   gravity: ['#33224f', '#f3ba70'],
   shadow: ['#302440', '#c48ef0'],
-  void: ['#213851', '#9aeedb'],
+  void: ['#0b0713', '#b48cff'],
   blood: ['#730f2f', '#ff9d89'],
   arcane: ['#443579', '#f1cc78'],
   illusion: ['#2f6161', '#eac3d7'],
@@ -95,7 +95,7 @@ function voidForm(sweep) {
       );
     }
   for (const side of [-1, 1])
-    draw((t) => point(side * 0.64 * Math.sin(pi * t), 0.23 + 2.78 * t, -0.08), 0.18, 0.1, ['#172230', '#b1f3e2']);
+    draw((t) => point(side * 0.64 * Math.sin(pi * t), 0.23 + 2.78 * t, -0.08), 0.18, 0.1, ['#06040a', '#c9a8ff']);
 }
 function blood(sweep) {
   const draw = pen(sweep, 'blood');

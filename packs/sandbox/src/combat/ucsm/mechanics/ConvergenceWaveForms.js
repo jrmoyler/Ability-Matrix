@@ -211,7 +211,7 @@ function holy(sweep) {
     [1.05, 0, 3.78],
     [0.9, Math.PI, 3.78],
   ])
-    draw((t) => v(r * Math.sin(t * tau + off), y, r * Math.cos(t * tau + off)), 0.1, 0.055, ['#b88a2a', '#fff3c4']);
+    draw((t) => v(r * Math.sin(t * tau + off), y, r * Math.cos(t * tau + off)), 0.17, 0.09, ['#b88a2a', '#fff3c4']);
   draw((t) => v(0.62 * Math.sin(t * tau), 3.78 + 0.34 * Math.cos(t * tau), 0.62 * Math.cos(t * tau) * 0.35), 0.07, 0.045, [
     '#b88a2a',
     '#fff3c4',

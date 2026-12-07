@@ -15,7 +15,7 @@ import { platformAt } from './WorldDomains.js';
 export const DOMAIN_PALETTES = {
   'the-inverted-expanse': ['#f9ebff', '#d6a0ea', '#825dba', '#382c56'],
   'the-endless-dusk': ['#b79cff', '#5a3aa8', '#1b0f38', '#06030c'],
-  'the-hollow-frontier': ['#ceffff', '#67e3d6', '#327874', '#182c39'],
+  'the-hollow-frontier': ['#e4d6ff', '#8b5cf0', '#241046', '#07040e'],
   // Arterial blood: bright oxygenated rim, saturated body, clotted deep tone.
   'the-crimson-biome': ['#ff7480', '#d4203d', '#7e1027', '#2b0710'],
   'leyline-dominion': ['#ffeeaf', '#e8ad68', '#a15a88', '#3d3053'],

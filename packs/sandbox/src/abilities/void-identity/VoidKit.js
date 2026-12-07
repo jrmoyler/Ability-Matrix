@@ -82,6 +82,7 @@ const MATTER_VERT = /* glsl */ `
 const MATTER_FRAG = /* glsl */ `
   uniform float uTime;
   uniform float uErode;
+  uniform float uMinErode;
   uniform float uSeed;
   uniform float uNoiseScale;
   uniform float uRimGain;
@@ -102,10 +103,11 @@ const MATTER_FRAG = /* glsl */ `
     if (!gl_FrontFacing) N = -N;
     float ndv = clamp(dot(N, V), 0.0, 1.0);
     float n = vfbm(vW * uNoiseScale + vec3(uSeed * 7.1, uTime * 0.1, uSeed * 3.3));
-    float t = uErode * 1.14 - 0.07;
+    float er = max(uErode, uMinErode);
+    float t = er * 1.14 - 0.07;
     if (n < t) discard;
     float band = 1.0 - smoothstep(t, t + 0.085, n);
-    band *= step(0.001, uErode);
+    band *= step(0.001, er);
     float rim = pow(1.0 - ndv, 4.0);
     float sun = max(dot(N, uLightDir), 0.0);
     // dark body with faint lit facets so the form reads as solid, not a hole in the screen
@@ -124,12 +126,13 @@ export function createVoidMatterMaterial(options = {}) {
       uTime: frame.uTime,
       uLightDir: frame.uLightDir,
       uErode: { value: 0 },
+      uMinErode: { value: options.minErode ?? (options.offset ? 0.03 : 0.1) },
       uSeed: { value: options.seed ?? 0 },
       uNoiseScale: { value: options.noiseScale ?? 2.4 },
       uRimGain: { value: options.rimGain ?? (options.offset ? 0 : 0.16) },
       uLipGain: { value: options.lipGain ?? 1.0 },
       uOpacity: { value: 1 },
-      uSolid: { value: options.solid ?? (options.offset ? 0 : 1) },
+      uSolid: { value: options.solid ?? (options.offset ? 0 : 0.3) },
       uRim: { value: VOID_PALETTE.rim.clone() },
       uLip: { value: VOID_PALETTE.lip.clone() },
       uHot: { value: VOID_PALETTE.hot.clone() }
@@ -355,7 +358,7 @@ export function createBladeGeometry(length = 1, width = 0.3, thick = 0.03, belly
 }
 
 /** Crescent bowl opening upward in the XY plane, centred on the origin. */
-export function createCrescentGeometry(radius = 1, arc = 1.15, inner = 0.74, thick = 0.18) {
+export function createCrescentGeometry(radius = 1, arc = 1.15, inner = 0.74, thick = 0.3) {
   const n = 22;
   const d = (inner * radius - radius) * Math.cos(arc);
   const s = new Shape();

@@ -1597,7 +1597,8 @@ export class SporeAbility extends ShotAbility {
       vu.uColorViolet.value.copy(colViolet);
 
       const hangFade = smoothstep(0.75, 1.15, t) * (1.0 - smoothstep(1.90, 2.30, t));
-      this.hangingMesh.visible = hangFade > 0.005;
+      // No hanging tendrils: they made the cap read as a jellyfish.
+      this.hangingMesh.visible = false;
       if (this.hangingMesh.visible) {
         const hu = this.hangingMat.uniforms;
         hu.uOpacity.value = hangFade * capOp;

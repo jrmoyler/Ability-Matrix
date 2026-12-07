@@ -21,8 +21,8 @@ import { LAYER } from '../../core/Layers.js';
  */
 
 const TAU = Math.PI * 2;
-const STEEL = 0x2b303b;
-const STEEL_LIGHT = 0x58606f;
+const STEEL = 0x434b5a;
+const STEEL_LIGHT = 0x7a8496;
 const RED_DIM = new Color(0x4a0d0a);
 const RED = new Color(0xff4034);
 const HOT = new Color(0xfff2e4);
@@ -81,7 +81,7 @@ export function createClampRig(count = 4) {
     part(head, new CylinderGeometry(0.2, 0.26, 0.26, 10), steel, -0.36, 0, 0).rotation.z = Math.PI / 2;
     const glassMaterial = new MeshBasicMaterial({ color: RED_DIM.clone(), toneMapped: false, transparent: true });
     materials.push(glassMaterial);
-    const glass = part(head, new CylinderGeometry(0.15, 0.15, 0.04, 12), glassMaterial, -0.5, 0, 0);
+    const glass = part(head, new CylinderGeometry(0.22, 0.22, 0.05, 14), glassMaterial, -0.5, 0, 0);
     glass.rotation.z = Math.PI / 2;
     part(head, new CylinderGeometry(0.025, 0.025, 0.5, 5), steelLight, 0.12, 0.42, 0);
     root.add(holder);
