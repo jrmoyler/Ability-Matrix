@@ -135,11 +135,11 @@ export default {
     brandOpacity: 0.95,
 
     /* --- 6 · particles --- */
-    flameRate: 260, // flame licks per second streaming off the heated coil
-    flameSize: 0.34,
-    flameLife: 0.7,
+    flameRate: 420, // flame licks per second streaming off the heated coil
+    flameSize: 0.85,
+    flameLife: 0.9,
     flameRise: 2.2,
-    flameGlow: 1.7,
+    flameGlow: 2.6,
     emberRate: 80, // embers per second off the hot length
     emberSize: 0.07,
     emberLife: 1.1,
