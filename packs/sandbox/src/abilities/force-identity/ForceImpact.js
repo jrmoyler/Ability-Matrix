@@ -492,7 +492,9 @@ export function createForceImpact(cast, o = {}) {
       if (!state.armed) {
         if (c.phase !== AbilityPhase.TRAVEL) {
           trigger();
-        } else if (o.gather !== false) {
+        } else if (o.gather === false) {
+          return;
+        } else {
           // Anticipation: pressure building — a faint ring contracts onto the mark.
           if (o.focus) o.focus(c, _pos);
           else _pos.copy(c.position);
@@ -505,7 +507,6 @@ export function createForceImpact(cast, o = {}) {
           gather.visible = p > 0.02;
           return;
         }
-        return;
       }
       state.t += dt;
       const T = state.t;

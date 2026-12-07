@@ -109,11 +109,11 @@ const MATTER_FRAG = /* glsl */ `
     float rim = pow(1.0 - ndv, 4.0);
     float sun = max(dot(N, uLightDir), 0.0);
     // dark body with faint lit facets so the form reads as solid, not a hole in the screen
-    vec3 col = vec3(0.006, 0.0, 0.018) + vec3(0.11, 0.05, 0.24) * sun * 0.7 * uSolid;
+    vec3 col = vec3(0.006, 0.0, 0.018) + vec3(0.05, 0.022, 0.11) * sun * 0.6 * uSolid;
     col += uRim * rim * uRimGain;
-    float edgeLip = smoothstep(0.7, 1.0, vEdge);
-    col += uLip * (band * 2.4 + edgeLip * 1.5) * uLipGain;
-    col += uHot * (pow(band, 3.0) * 1.1 + pow(edgeLip, 5.0) * 0.7);
+    float edgeLip = smoothstep(0.84, 1.0, vEdge);
+    col += uLip * (band * 2.4 + edgeLip * 1.3) * uLipGain;
+    col += uHot * (pow(band, 3.0) * 1.1 + pow(edgeLip, 4.0) * 0.5);
     gl_FragColor = vec4(col, uOpacity);
   }
 `;
@@ -126,7 +126,7 @@ export function createVoidMatterMaterial(options = {}) {
       uErode: { value: 0 },
       uSeed: { value: options.seed ?? 0 },
       uNoiseScale: { value: options.noiseScale ?? 2.4 },
-      uRimGain: { value: options.rimGain ?? (options.offset ? 0 : 0.3) },
+      uRimGain: { value: options.rimGain ?? (options.offset ? 0 : 0.16) },
       uLipGain: { value: options.lipGain ?? 1.0 },
       uOpacity: { value: 1 },
       uSolid: { value: options.solid ?? (options.offset ? 0 : 1) },
@@ -321,8 +321,9 @@ export function createSpikeGeometry(height = 1, radius = 0.1, sides = 5, seed = 
     const B = ring(k + 1);
     for (let i = 0; i < sides; i++) {
       const j = (i + 1) % sides;
-      push(A[i], 0.2); push(B[j], 0.9); push(A[j], 0.2);
-      push(A[i], 0.2); push(B[i], 0.9); push(B[j], 0.9);
+      const eb = k + 1 === stations.length - 1 ? 1 : 0;
+      push(A[i], 0); push(B[j], eb); push(A[j], 0);
+      push(A[i], 0); push(B[i], eb); push(B[j], eb);
     }
   }
   const g = new BufferGeometry();
@@ -343,7 +344,7 @@ function withEdge(g) {
 }
 
 /** Lens / petal blade in the XY plane, base at the origin, length +X, extruded in Z. */
-export function createBladeGeometry(length = 1, width = 0.3, thick = 0.06, belly = 0.5, tipHook = 0) {
+export function createBladeGeometry(length = 1, width = 0.3, thick = 0.03, belly = 0.5, tipHook = 0) {
   const s = new Shape();
   s.moveTo(0, 0);
   s.quadraticCurveTo(length * 0.45, width * (1 + belly), length, tipHook);
@@ -371,6 +372,46 @@ export function createCrescentGeometry(radius = 1, arc = 1.15, inner = 0.74, thi
   const g = new ExtrudeGeometry(s, { depth: thick, bevelEnabled: false, curveSegments: 4 });
   g.translate(0, 0, -thick / 2);
   return withEdge(g);
+}
+
+
+/** Flat plate (a writ), XY, extruded thin in Z. */
+export function createPlateGeometry(w = 1, h = 1.4, thick = 0.03) {
+  const s = new Shape();
+  s.moveTo(-w / 2, -h / 2);
+  s.lineTo(w / 2, -h / 2);
+  s.lineTo(w / 2 * 0.92, h / 2);
+  s.lineTo(-w / 2 * 0.95, h / 2 * 0.96);
+  s.closePath();
+  const g = new ExtrudeGeometry(s, { depth: thick, bevelEnabled: false });
+  g.translate(0, 0, -thick / 2);
+  return withEdge(g);
+}
+
+/** Open raised throat: toothed lit rim at `top`, floor foot at `bottom`; unit radius, `height` tall. */
+export function createThroatGeometry(top = 0.92, bottom = 0.7, height = 0.8, seed = 1, segs = 54) {
+  const pos = [];
+  const edge = [];
+  const index = [];
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    const tooth = i % 2 ? 1 : 1 - 0.14 * rnd(seed, i);
+    const hh = height * (i % 3 === 0 ? 1.0 + 0.3 * rnd(seed, i + 5) : 0.85 + 0.1 * rnd(seed, i + 9));
+    pos.push(Math.cos(a) * bottom, 0, Math.sin(a) * bottom, Math.cos(a) * top * tooth, hh, Math.sin(a) * top * tooth);
+    edge.push(0, 1);
+  }
+  for (let i = 0; i < segs; i++) {
+    const j = (i + 1) % segs;
+    const a = i * 2;
+    const b = j * 2;
+    index.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('aEdge', new Float32BufferAttribute(edge, 1));
+  g.setIndex(index);
+  g.computeVertexNormals();
+  return g;
 }
 
 /** Flat annulus in XY facing +Z. uv.x = angle, uv.y = radial 0..1. */

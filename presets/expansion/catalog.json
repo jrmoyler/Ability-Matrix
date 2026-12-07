@@ -579,7 +579,7 @@
       "element": "wind",
       "label": "Skyhook Draft",
       "hint": "Wind — a draft runs down the line, plants a hook of storm air, and hoists everything it carries up onto the curl",
-      "accent": "#bfe3ff",
+      "accent": "#bff5e6",
       "key": "",
       "cast": "line",
       "castAnim": "cast2",

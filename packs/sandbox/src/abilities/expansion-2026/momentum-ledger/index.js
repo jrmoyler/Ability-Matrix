@@ -227,7 +227,6 @@ export class Ability extends BaseAbility {
     this.group.add(this.motion.group);
     this._ms = motionSpec();
     this._orbit = { dir: 1, speed: 3.6, cx: 0, cz: 0, radius: 1, cy: 0.5 };
-    own({ dispose: () => this.motion.dispose() });
     this._wheelState = { charge: 0, heat: 0, flash: 0 };
     this._haloState = { angle: 0, blur: 0, heat: 0, fade: 1, span: 1.35 };
     this._plateState = { charge: 0, wind: 0, spin: 0, scorch: -1, flowX: 0, flowY: 1, fade: 1, dissolve: 0 };
@@ -1027,6 +1026,7 @@ export class Ability extends BaseAbility {
     if (this._disposed) return;
     this._disposed = true;
     for (const r of this.resources) r.dispose();
+    this.motion.dispose();
     super.dispose();
   }
 }

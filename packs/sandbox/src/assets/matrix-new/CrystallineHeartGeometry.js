@@ -203,16 +203,18 @@ export function createHeartRibGeometry({ sides = 6, rows = 18, seed = 1.7 } = {}
   // pinches in at its joint, swells to a shoulder and narrows to the next, and
   // every joint turns the section so the facets break instead of running on as
   // one smooth blade. The last segment closes to a point.
-  const SEGMENTS = 7;
-  const profile = (s) => 0.27 * Math.pow(1 - s, 0.62) + 0.02;
+  const SEGMENTS = 6;
+  const profile = (s) => 0.2 * Math.pow(1 - s, 0.62) + 0.02;
   const rings = [];
   for (let k = 0; k < SEGMENTS; k++) {
     const s0 = k / SEGMENTS;
     const s1 = (k + 1) / SEGMENTS;
-    const turn = k * 0.62 + seed;
-    rings.push([s0 + (s1 - s0) * 0.04, profile(s0) * 0.74, turn]);
-    rings.push([s0 + (s1 - s0) * 0.26, profile(s0) * 1.12, turn + 0.08]);
-    rings.push([s0 + (s1 - s0) * 0.9, profile(s1) * 1.04, turn + 0.14]);
+    const turn = k * 0.95 + seed;
+    // Each growth is a spear: it starts narrow, swells to a faceted
+    // shoulder a third of the way up and tapers to its own point.
+    rings.push([s0 + (s1 - s0) * 0.02, profile(s0) * 0.42, turn]);
+    rings.push([s0 + (s1 - s0) * 0.3, profile(s0) * 1.25, turn + 0.1]);
+    rings.push([s1 - (s1 - s0) * 0.02, profile(s1) * 0.3, turn + 0.2]);
   }
   rings.push([1, 0, 0]);
   for (let j = 0; j < rings.length; j++) {

@@ -38,6 +38,9 @@ const up = new Vector3(0, 1, 0);
 /** Presentation kinds that are raised, solid ground rather than a marker or an effect. */
 const TERRAIN_KINDS = new Set(['worldshape', 'counter-ridge', 'tectonic-field', 'titan-uplift']);
 
+import { AbilityPhase } from '../../../abilities/Ability.js';
+import { createForceImpact } from '../../../abilities/force-identity/ForceImpact.js';
+
 /** Solid geometry first, emissive detail second. Shared immutable resources; bounded live objects. */
 export class MechanicPresentation {
   constructor(scene, systems) {
@@ -445,10 +448,58 @@ export class MechanicPresentation {
       g.rotation.y = Math.atan2(data.direction[0], data.direction[2]);
     if (kind === 'link') g.position.set(0, 0, 0);
     this.scene.add(g);
+    this._forceBlow(kind, data);
     const item = { id, kind, data, g, start: this.s.m.tick, life };
     addInvocation(this, item, MECHANIC_VARIANTS[data.uid] ?? P[data.family]);
     this.items.set(id, item);
     return item;
+  }
+  /**
+   * Force identity: a Force mechanic's payoff lands as a shock front, a fracture
+   * star and thrown slabs, whatever hero it carries. Pooled; world space.
+   */
+  _forceBlow(kind, data) {
+    if (!['convergence', 'finisher', 'reversal', 'weave-burst', 'worldshape'].includes(kind)) return;
+    const p = data && this.s.preset(data);
+    if (!p || p.element !== 'force' || !Array.isArray(data.position)) return;
+    const seconds = this.s.m.seconds;
+    if (kind === 'weave-burst' && seconds - (this._forceLast ?? -9) < 0.5) return;
+    this._forceLast = seconds;
+    const pool = (this.forceBlows ??= []);
+    let blow = pool.find((b) => !b.live);
+    if (!blow && pool.length < 3) {
+      const cast = {
+        ctx: {}, phase: AbilityPhase.TRAVEL, isActive: true, position: this.vector(0, 0, 0), u: 0, age: 0,
+        impactTime: 0, impactDuration: 1.1, fadeDuration: 1.7, lightBoost: 0
+      };
+      const fx = createForceImpact(cast, {
+        hot: '#ffe6c4', mid: '#e8873a', deep: '#241a20', shard: '#4a4652', dust: '#524a52', gather: false,
+        radius: () => cast.blowRadius, life: () => 2.4
+      });
+      this.scene.add(fx.group);
+      blow = { cast, fx, live: false, last: seconds };
+      pool.push(blow);
+    }
+    if (!blow) blow = pool.reduce((a, b) => (a.last < b.last ? a : b));
+    blow.cast.position.set(data.position[0], 0, data.position[2]);
+    blow.cast.blowRadius = Math.max(1.4, (kind === 'weave-burst' ? data.radius : null) ?? data.radius ?? p.radius ?? 3.4) * (kind === 'worldshape' ? 0.8 : 1);
+    blow.fx.reset();
+    blow.cast.phase = AbilityPhase.IMPACT;
+    blow.fx.update(blow.cast, 0);
+    blow.live = true;
+    blow.last = seconds;
+  }
+  _stepForceBlows() {
+    const pool = this.forceBlows;
+    if (!pool) return;
+    const seconds = this.s.m.seconds;
+    const dt = Math.min(0.1, Math.max(0, seconds - (this._forceSeconds ?? seconds)));
+    this._forceSeconds = seconds;
+    for (const b of pool) {
+      if (!b.live) continue;
+      b.fx.update(b.cast, dt);
+      if (seconds - b.last > 2.6) { b.live = false; b.fx.reset(); }
+    }
   }
   cue(c) {
     if (c.kind !== 'mechanic') return;
@@ -502,6 +553,7 @@ export class MechanicPresentation {
     }
   }
   update() {
+    this._stepForceBlows();
     updateWeaveExits(this);
     const s = this.s,
       wanted = new Set();
@@ -654,12 +706,14 @@ export class MechanicPresentation {
     this.effects = this.effects.filter((id) => this.items.has(id));
   }
   clear() {
+    for (const b of this.forceBlows ?? []) { b.live = false; b.fx.reset(); }
     for (const id of [...this.items.keys()]) this.remove(id);
     clearWeaveExits(this);
     this.effects = [];
   }
   dispose() {
     this.clear();
+    for (const b of this.forceBlows ?? []) { this.scene.remove(b.fx.group); b.fx.dispose(); }
     for (const r of this.resources) r.dispose();
   }
 }

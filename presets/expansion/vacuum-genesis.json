@@ -132,6 +132,22 @@
     "shakeDecay": 6,
     "shakeFrequency": 16,
     "birthFlash": 0.14,
-    "ruptureFlash": 0.2
+    "ruptureFlash": 0.2,
+    "cosmicStars": 640,
+    "cosmicSize": 0.1,
+    "cosmicSpread": 1,
+    "cosmicSpin": 0.45,
+    "cosmicBright": 1,
+    "cosmicDust": 0.7,
+    "cosmicShift": 0,
+    "cosmicColorHot": "#fffaf0",
+    "cosmicColorTint": "#cdd8ff",
+    "cosmicColorBody": "#a98bff",
+    "cosmicColorDeep": "#12082c",
+    "cosmicColorShift": "#ff5a3c",
+    "cosmicTilt": 0.5,
+    "cosmicLift": 1.35,
+    "cosmicStarRadius": 0.34,
+    "cosmicStarGlow": 1
   }
 }

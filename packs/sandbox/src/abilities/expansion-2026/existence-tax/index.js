@@ -12,6 +12,7 @@ import { impactForce } from '../ImpactForce.js';
 import { prefersReducedMotion } from '../ExpansionAtmosphere.js';
 import { routeExpansionTransparency } from '../ExpansionFX.js';
 import { Ability as BaseAbility } from '../../Ability.js';
+import { installVoidIdentity } from '../../void-identity/VoidRigs.js';
 import { BurstMode } from '../../../effects/BurstSphere.js';
 import { DecalType } from '../../../effects/GroundDecals.js';
 import { ParticleShape } from '../../../particles/ParticleSystem.js';
@@ -152,6 +153,8 @@ const _ranked = [];
 export class Ability extends BaseAbility {
   constructor(ctx) {
     super(ID, ctx);
+    // Void identity: a raised black throat swallowing writs replaces the generic look.
+    installVoidIdentity(this, 'pit');
   }
 
   get handlesOwnHits() {

@@ -8,6 +8,7 @@ import { ContactLight } from './ContactLight.js';
 import { Ability, AbilityPhase } from '../abilities/Ability.js';
 import { settings } from '../config/settings.js';
 import { createForceImpact } from '../abilities/force-identity/ForceImpact.js';
+import { installVoidIdentity } from '../abilities/void-identity/VoidRigs.js';
 
 // Art is authored in metres in a local frame. The same transform places its
 // visible contact and its hit volume in the arena, including rotated casts.
@@ -29,6 +30,8 @@ export function abilityFor(spell) {
       this.strike = this._strike.bind(this);
       // Force identity: a Force blow lands as a shock front, fracture star and thrown slabs.
       this.forceImpact = null;
+      // Void identity: the art already reads as black hollow forms; add the void's torn floor and air.
+      if (spell.element === 'void') installVoidIdentity(this, 'ground', { keepOriginal: true, timeline: 'age', inverseParent: true, radius: spell.radius, cast: spell.cast, seed: spell.id.length, squash: spell.id === 'oubliette-reel' ? 0.55 : 1, yaw: spell.id === 'oubliette-reel' ? 0.48 : 0 });
       if (spell.element === 'force') {
         this.contactX = 0;
         this.contactZ = 0;

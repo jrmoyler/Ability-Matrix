@@ -1,5 +1,6 @@
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Ability, AbilityPhase } from '../Ability.js';
+import { installVoidIdentity } from '../void-identity/VoidRigs.js';
 import {
   createVoidstepRiftMaterial,
   createVoidstepFilamentMaterial,
@@ -90,6 +91,8 @@ const _up = new Vector3(0, 1, 0);
 export class VoidstepRiftAbility extends Ability {
   constructor(context) {
     super(ID, context);
+    // Void identity: an entry tear and an exit tear on one black thread.
+    installVoidIdentity(this, 'twin');
   }
 
   /** Only the exit's pulse hits anything — never the line. */

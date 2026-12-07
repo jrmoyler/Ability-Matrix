@@ -1073,4 +1073,4 @@ export function buildEditor(gui, c, Editor) {
 }
 
 /** Force identity: every Force cast lands with a shock front, a fracture star and thrown slabs. */
-installForceImpact(PressLanceAbility, { hot: '#ffd9a0', mid: '#f46d25', deep: '#3a1206', shard: '#5a4a42', dust: '#5b4a40', radius: (c) => c.config.sweep * 2.6 });
+installForceImpact(PressLanceAbility, { hot: '#ffd9a0', mid: '#f46d25', deep: '#3a1206', shard: '#5a4a42', dust: '#5b4a40', radius: (c) => c.config.sweep * 3.6, strength: 1.2 });

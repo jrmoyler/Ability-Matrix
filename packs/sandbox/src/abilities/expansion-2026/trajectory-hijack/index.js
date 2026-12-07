@@ -232,7 +232,6 @@ export class Ability extends BaseAbility {
     this._ms = motionSpec();
     this._ms.skid.on = false;
     this._orbit = { dir: 1, speed: 3.4, cx: 0, cz: 0, radius: 1, cy: 0.7 };
-    own({ dispose: () => this.motion.dispose() });
 
     // 2 · the ribbons
     this.trailGeo = own(createTrailGeometry(MAX_DARTS, SAMPLES));
@@ -1031,6 +1030,7 @@ export class Ability extends BaseAbility {
     if (this._disposed) return;
     this._disposed = true;
     for (const r of this.resources) r.dispose();
+    this.motion.dispose();
     super.dispose();
   }
 }

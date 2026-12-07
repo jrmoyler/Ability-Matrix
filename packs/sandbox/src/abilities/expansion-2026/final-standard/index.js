@@ -1,5 +1,6 @@
 import { Color, DoubleSide, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
 import { Ability as BaseAbility } from '../../Ability.js';
+import { installVoidIdentity } from '../../void-identity/VoidRigs.js';
 import { settings } from '../../../config/settings.js';
 import { LAYER } from '../../../core/Layers.js';
 import { ExpansionAtmosphere, addCommonEditorControls, prefersReducedMotion } from '../ExpansionAtmosphere.js';
@@ -207,6 +208,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       super(id, ctx);
       this.uid = uid;
       this.rule = rules[id];
+      // Void identity: a lens-shaped black rift with peeled flaps for Spatial Excision.
+      if (id === 'spatialExcision') installVoidIdentity(this, 'excision');
     }
     get handlesOwnHits() {
       return true;
