@@ -415,16 +415,10 @@ export function buildFinalCore(v, origin, slug, metal, edge, impact) {
       for (const side of [-1, 1]) {
         const lobe = part('sphere', wet, side * 0.17, -0.04, 0.03, 0.3, 0.46, 0.32);
         lobe.rotation.z = -side * 0.3;
-        vessel('vein' + side, [
-          [side * 0.05, 0.3, 0.26], [side * 0.26, 0.12, 0.3], [side * 0.3, -0.12, 0.27], [side * 0.14, -0.36, 0.2]
-        ], 0.022, edge);
-        vessel('twig' + side, [[side * 0.27, 0.1, 0.3], [side * 0.4, 0.04, 0.24], [side * 0.46, -0.1, 0.16]], 0.014, edge);
       }
+      // One coronary vein bridges both ventricles; the aorta arches over them.
+      vessel('vein', [[-0.3, -0.3, 0.27], [-0.3, 0.1, 0.3], [-0.05, 0.3, 0.27], [0.3, 0.1, 0.3], [0.3, -0.3, 0.27]], 0.024, edge);
       vessel('aorta', [[-0.06, 0.34, 0.02], [-0.07, 0.68, 0.0], [0.1, 0.9, 0.0], [0.34, 0.78, 0.02], [0.4, 0.48, 0.0]], 0.085, clot);
-      vessel('pulmonary', [[0.06, 0.3, 0.06], [0.2, 0.62, 0.08], [0.44, 0.74, 0.08]], 0.065, wet);
-      vessel('cava', [[-0.22, 0.28, -0.02], [-0.36, 0.6, -0.04], [-0.3, 0.9, -0.02]], 0.07, clot);
-      const apex = part('sphere', wet, 0.01, -0.5, 0.05, 0.075, 0.12, 0.075);
-      apex.rotation.z = 0.1;
       break;
     }
     case 'sigil-interception': {
