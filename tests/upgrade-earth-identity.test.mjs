@@ -22,10 +22,11 @@ test('fault choir reads as dark rock with molten seams, not gold light', () => {
   assert.ok(parseInt(s.colorVein.slice(3, 5), 16) < 0x90, 'veins are molten red-orange');
 });
 
-test('obsidian wall is dark rock with ember cracks, not violet crystal', () => {
+test('obsidian wall is dark basalt/glass with cool grey fractures, not orange lava or violet crystal', () => {
   const s = obsidian.settings;
-  for (const k of ['colorCrack', 'colorDeep', 'colorFissureGlow', 'colorEmberC', 'colorRim']) {
-    assert.ok(warm(s[k]), `${k} is warm, not violet`);
+  const sat = (hex) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; const m = Math.max(r, g, b); return m ? (m - Math.min(r, g, b)) / m : 0; };
+  for (const k of ['colorCrack', 'colorDeep', 'colorFissureGlow', 'colorRim']) {
+    assert.ok(sat(s[k]) < 0.45, `${k} is a muted basalt/glass tone`);
   }
   assert.ok(s.slabThickness >= 0.9, 'thick slabs, not thin crystal blades');
   assert.ok(s.slabTaper <= 0.25, 'blunt tops');

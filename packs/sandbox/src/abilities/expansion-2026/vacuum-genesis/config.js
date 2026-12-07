@@ -80,10 +80,10 @@ export default {
     /* --- 2 · the skin (hero) --- */
     domeHeight: 0.92, // dome height (× zoneRadius)
     lipCurl: 0.16, // the floor lip curls out this far (× zoneRadius)
-    skinGlow: 1.23,
-    skinOpacity: 0.76,
+    skinGlow: 0.7,
+    skinOpacity: 0.3,
     skinFresnel: 2.6, // rim falloff power
-    filmStrength: 0.8, // thin-film iridescence
+    filmStrength: 0.15, // thin-film iridescence
     filmScale: 2.2, // thickness noise frequency
     inflateOvershoot: 1.6, // the bubble overshoots and rings back (outBack strength)
     wobble: 0.08, // standing-wave ripple on the skin (× radius)
@@ -94,7 +94,7 @@ export default {
     dissolveEdge: 0.08, // width of the burning edge as the skin dissolves
 
     /* --- 3 · the void (interior) --- */
-    voidDarkness: 0.85, // how much light the pocket swallows (0..1)
+    voidDarkness: 0.97, // how much light the pocket swallows (0..1)
     voidStars: 2.6, // newborn stars inside the void
     voidStarDensity: 26, // star grid frequency
     nebulaStrength: 1.0, // violet nebula drifting inside
@@ -110,7 +110,7 @@ export default {
     knotGlow: 2.6,
 
     /* --- 5 · the new rock --- */
-    plateCount: 30, // shell plates condensed at the knots (≤ 40)
+    plateCount: 14, // shell plates condensed at the knots (≤ 40)
     plateSize: 0.32, // plate size (× radius)
     plateThrow: 9, // outward speed when the shell is born (m/s)
     plateLift: 5, // upward speed (m/s)

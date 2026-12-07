@@ -95,9 +95,9 @@ export default {
     detailSwing: 1, // how far each piece folds its parts, × authored swing
     detailEdge: 1, // light along the piece arrises
     detailDeep: 0.7, // 0..1 how far the pieces fall from body to deep tone across their form
-    colorDetailA: '#fff8dc',
-    colorDetailB: '#ffcd3d',
-    colorDetailC: '#957004',
+    colorDetailA: '#ffffff',
+    colorDetailB: '#fff1b8',
+    colorDetailC: '#c9a65a',
 
     /* --- 5 · hero rig --- */
     heroSize: 1.4, // scale of the hero rig, metres per authored unit
