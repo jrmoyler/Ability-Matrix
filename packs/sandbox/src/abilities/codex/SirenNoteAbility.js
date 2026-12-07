@@ -388,9 +388,11 @@ export class SirenNoteAbility extends Ability {
 
     /* --- the horn rides the head of the note, mouth forward --- */
     const hornScale = c.hornSize * fade * (1 - shred) * (1 + 0.14 * scream) * (1 + 0.025 * Math.sin(this._phase * 2));
+    // Cast-local: the horn is held at the caster's mouth, mouth forward.
     this.horn.visible = hornScale > 0.03;
     if (this.horn.visible) {
-      this.horn.position.copy(fs.center).addScaledVector(this.direction, -0.62 * hornScale);
+      this.horn.position.copy(st.hand).addScaledVector(this.direction, 0.1);
+      this.horn.position.y = Math.max(this.horn.position.y, 1.15);
       this.horn.quaternion.setFromUnitVectors(_zAxis, this.direction);
       this.horn.scale.set(hornScale, hornScale, hornScale);
       this.hornMaterial.emissiveIntensity = (0.5 + 2.4 * scream) * g.glow;
