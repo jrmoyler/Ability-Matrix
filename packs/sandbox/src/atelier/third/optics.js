@@ -100,8 +100,10 @@ export function opticalMaterial(shape,uniforms) {
           float granule=sin(q.x*26.+sin(q.y*12.+t*4.)*2.)*sin(q.y*30.+sin(q.z*19.-t*3.)*2.);
           float belt=.5+.5*sin(q.y*12.+2.3*sin(q.x*4.+q.z*3.+t*2.));
           float limb=pow(max(0.,1.-abs(dot(normalize(vNormal),V))),2.1);
-          color=mix(vec3(.085,.31,.47),vec3(.70,.94,.96),.15+.37*belt+.37*smoothstep(-.2,1.,granule));
-          color+=vec3(.67,.86,1.)*(limb*.66+.25*pow(belt,11.));
+          // A star, not a pool: white-gold photosphere granulation with a violet-blue limb halo.
+          float core=pow(max(0.,dot(normalize(vNormal),V)),.7);
+          color=mix(vec3(.95,.52,.16),vec3(1.5,1.28,.92),.25+.35*belt+.4*smoothstep(-.2,1.,granule))*(.55+.7*core);
+          color+=vec3(.42,.34,1.)*(limb*1.1+.2*pow(belt,11.));
           // These translucent batches intentionally leave the scene depth
           // available to VFX. Clip this emitter on the actual viewing ray
           // through the moon, independent of transparent-object sort order.
@@ -167,9 +169,12 @@ export function opticalMaterial(shape,uniforms) {
           vec3 N=normalize(vNormal),V=normalize(viewDirection);
           float facing=abs(dot(N,V)),crease=pow(.5+.5*cos(localPos.y*30.+localPos.x*13.),8.);
           float lobe=pow(.5+.5*sin(localPos.x*5.2+localPos.y*2.+t*4.),3.);
-          color=mix(hue*.52,vec3(.11,.32,.52),.23)+mix(vec3(.07,.06,.15),hue*.63,lobe);
-          color+=vec3(.39,.54,.67)*crease*.48+vec3(.71,.57,.41)*pow(max(0.,1.-facing),2.);
-          intensity=.61+.25*crease;
+          // Solar sail: deep violet-blue film, thin-film iridescence, gold edge-light from the sun.
+          float film=.5+.5*sin(localPos.x*9.+localPos.y*6.+facing*7.+t*2.);
+          color=mix(vec3(.035,.025,.15),vec3(.20,.10,.50),.30+.45*lobe);
+          color+=mix(vec3(.30,.16,.80),vec3(.15,.62,.95),film)*(.22+.30*(1.-facing));
+          color+=vec3(.75,.80,1.)*crease*.45+vec3(1.1,.78,.38)*pow(max(0.,1.-facing),2.2);
+          intensity=.72+.25*crease;
         #elif ROLE==9
           float lineY=fract(tex.y*11.);
           float letter=fract(tex.x*12.+floor(tex.y*11.)*.279);

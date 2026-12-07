@@ -1,4 +1,7 @@
-import { Vector3 } from 'three';
+import { Color, Group, Vector3 } from 'three';
+import { frame } from '../core/FrameUniforms.js';
+import { createMotionRig } from '../abilities/motion/MotionKit.js';
+import { motionSpec } from '../abilities/motion/MotionBind.js';
 import { getColor } from '../utils/color.js';
 import { ImpactRelief } from './strokes/ImpactRelief.js';
 import { ContactVolume } from './strokes/ContactVolume.js';
@@ -33,6 +36,21 @@ export function abilityFor(spell) {
       // Void identity: the art already reads as black hollow forms; add the void's torn floor and air.
       const voidHero = ['negative-keel', 'missing-carriage', 'hollow-spindle', 'blank-monument', 'oubliette-reel'].includes(spell.id);
       if (spell.element === 'void') installVoidIdentity(this, 'ground', { keepOriginal: !voidHero, hero: voidHero, timeline: 'age', inverseParent: true, radius: spell.radius, cast: spell.cast, seed: spell.id.length, squash: spell.id === 'oubliette-reel' ? 0.55 : 1, yaw: spell.id === 'oubliette-reel' ? 0.48 : 0 });
+      // Motion identity: low speed streaks along the heading and a scuffed skid
+      // lane (or swept arcs for a zone), drawn in world space over the art.
+      this.motionRig = null;
+      if (spell.element === 'motion') {
+        this.motionRig = createMotionRig({ ghosts: 0, streaks: 56 });
+        this.motionSpec = motionSpec();
+        const acc = new Color(spell.accent || '#ffaa73');
+        const pale = acc.clone().lerp(new Color('#ffffff'), 0.55).getStyle();
+        const deep = acc.clone().multiplyScalar(0.18).getStyle();
+        this.motionSpec.ramp = ['#ffffff', pale, acc.getStyle(), deep];
+        this.motionHolder = new Group();
+        this.motionHolder.matrixAutoUpdate = false;
+        this.motionHolder.add(this.motionRig.group);
+        this.group.add(this.motionHolder);
+      }
       if (spell.element === 'force') {
         this.contactX = 0;
         this.contactZ = 0;
@@ -53,6 +71,7 @@ export function abilityFor(spell) {
 
     onSpawn() {
       this.forceImpact?.reset();
+      this.motionRig?.reset();
       this.fullReach = this.length;
       this.contactLight.reset();
       this.contactVolume?.reset();
@@ -170,6 +189,7 @@ export function abilityFor(spell) {
           radiance + this.lightBoost * Math.min(1, lightIntensity), lightRadius * (1 + this.lightBoost * 0.02), dt);
         this.lightBoost = Math.max(0, this.lightBoost - (4.5 * this.lightBoost + 0.5) * dt);
       }
+      if (this.motionRig) this._motionOverlay(dt, t);
       if (this.forceImpact) {
         this.forceImpact.update(this, dt);
         this.forceImpact.group.matrix.copy(this.group.matrix).invert();
@@ -178,12 +198,79 @@ export function abilityFor(spell) {
       if (this.duration - this.age < 1e-9) this.phase = AbilityPhase.DONE;
     }
 
+    _motionOverlay(dt, t) {
+      const ms = this.motionSpec;
+      const g = settings.global;
+      ms.glow = g.glow;
+      ms.opacity = g.opacity;
+      const zone = spell.cast === 'zone';
+      const tail = t > 0.8 ? Math.max(0, (1 - t) / 0.2) : 1;
+      const sk = ms.streak;
+      sk.follow = false;
+      sk.flat = true;
+      sk.heat = 1;
+      sk.width = 0.06;
+      sk.rise = 0.55;
+      sk.lift = 0;
+      const kd = ms.skid;
+      const kr = ms.skid2;
+      ms.ghost.on = false;
+      const radius = Math.max(1, spell.radius * this.scale);
+      if (zone) {
+        sk.on = this.isActive;
+        sk.strength = tail * Math.min(1, t * 5);
+        sk.len = 2.4;
+        sk.spread = radius;
+        sk.orbit = { dir: 1, speed: 3.4, cy: 0.35, cx: this.position.x, cz: this.position.z, radius: radius * 0.95 };
+        kd.on = false;
+        kr.on = this.isActive && t > 0.1;
+        kr.mode = 1;
+        kr.lanes = 8;
+        kr.x = this.position.x;
+        kr.z = this.position.z;
+        kr.radius = radius * 1.02;
+        kr.reveal = Math.min(1.04, t * 2.2);
+        kr.fade = tail;
+        kr.heat = Math.max(0, 1 - t * 0.8);
+      } else {
+        const moving = this.u < 1;
+        sk.on = this.isActive;
+        sk.strength = tail * (moving ? 1 : 0.55);
+        sk.orbit = null;
+        sk.len = 4.4;
+        sk.spread = Math.max(1.1, spell.radius * this.scale * 0.8);
+        sk.ox = this.position.x;
+        sk.oy = Math.max(0.35, this.position.y + 0.5);
+        sk.oz = this.position.z;
+        sk.dx = this.direction.x;
+        sk.dy = 0;
+        sk.dz = this.direction.z;
+        kd.on = this.isActive;
+        kd.mode = 0;
+        kd.x = this.origin.x;
+        kd.z = this.origin.z;
+        kd.dx = this.direction.x;
+        kd.dz = this.direction.z;
+        kd.length = Math.max(0.5, this.length);
+        kd.width = Math.max(1.6, spell.radius * this.scale * 1.2);
+        kd.lanes = 11;
+        kd.reveal = Math.min(1.04, this.u * 1.04);
+        kd.fade = tail;
+        kd.heat = 1 - t * 0.5;
+        kr.on = false;
+      }
+      this.motionHolder.matrix.copy(this.group.matrix).invert();
+      this.motionHolder.matrixWorldNeedsUpdate = true;
+      this.motionRig.update(frame.uDelta.value, ms);
+    }
+
     onDestroy() {
       this.struck.clear();
       this.targets.length = this.contactCount = 0;
     }
 
     dispose({ keepSharedGeometry = false } = {}) {
+      this.motionRig?.dispose();
       const resources = new Set();
       this.group.traverse(o => {
         if (o.isInstancedMesh) o.dispose(); // Release per-instance buffers too.

@@ -28,6 +28,25 @@ const motes=(b,t,x,z,r,h,n,k=1)=>{
     b.star(x+r*Math.sin(a)*(.35+.65*((j*.37)%1)),.12+rise*h,z+r*Math.cos(a)*(.35+.65*((j*.37)%1)),.07*k*(1-rise*.6),j%3?0:1);
   }
 };
+// Hero silhouette for the Living Rubric: a tall winged halo standing at the
+// head of the scroll with a fan of feathers and flanking pillars of light.
+const wingedHalo=(b,t,z,k)=>{
+  if(k<=.01)return;
+  const y=3.1*k+.6,beat=.04*sin(t*6);
+  b.ring(0,y,z,2.15*k,1,0);b.ring(0,y,z,2.0*k,0,0);b.ring(0,y,z,1.5*k,2,0,t*.8);
+  b.star(0,y,z,1.0*k,1);
+  for(const s of [-1,1])for(let j=0;j<5;j++){
+    const a=.18+j*.28+beat,len=(3.5-j*.28)*k;
+    const x0=s*.55,y0=y-.55-j*.02;
+    b.stick(x0,y0,z,x0+s*len*cos(a*.8),y0+len*sin(a)*.9-.3*j*k,z,.2-.018*j,j%2?0:1);
+    b.stick(x0,y0+.04,z,x0+s*len*.92*cos(a*.8),y0+.04+len*.92*sin(a)*.9-.3*j*k,z,.07,1);
+  }
+  for(const s of [-1,1]){
+    pillar(b,s*2.2,z,7.5,.5,k*.85);pillar(b,s*3.6,z,5.5,.38,k*.7);
+  }
+  pillar(b,0,z,9.5,1.1,k*.7);
+  b.put('veil',0,y,z,1.9*k,1.9*k,.18,0);
+};
 function holy(id,label,hint,cast,range,radius,duration,paint) {
   return spell({id,label,hint,element:'holy',contactScale:.61,cast,range,radius,duration},pearl,paint);
 }
@@ -136,6 +155,7 @@ export const holies=[
     b.put('bar',0,.22,.15,.22,3.05,.22,2,0,0,Math.PI/2);
     b.put('bar',0,.29,len,.24,3.15,.24,2,0,0,Math.PI/2);
     for(const side of [-1,1])b.stick(side*1.18,.15,0,side*1.18,.15,len,.035,2);
+    wingedHalo(b,t,len,phase(t,.22,.5)*(1-.4*phase(t,.88,.98)));
     for(let i=0;i<4;i++){
       const z=d*(i+1)/4-.5;if(z>len)continue;
       const k=.24+i*.13,glow=pulse(t,k,k+.29),h=.17+glow*1.45;

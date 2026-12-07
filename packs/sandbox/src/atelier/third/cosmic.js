@@ -125,6 +125,16 @@ export const cosmics=[
         b.put('gem',xx+side*.31,h-.13-j*.03,zz-.64,scale,scale,scale*2,side<0?2:3);
       }
     }
+    // Solar wind: gold streaks pour past the sail, with a field of far stars behind.
+    for(let k=0;k<22;k++){
+      const f=(k*.4137+t*(1.1+.5*(k%3)))%1,lx=x+((k*.7391)%1-.5)*5.2,ly=.5+((k*.3173)%1)*2.8;
+      const fade=Math.sin(Math.PI*f);
+      b.put('seed',lx,ly,z+2.8-f*7.2,.028+.02*fade,.028,.55+.5*fade,k%4===0?3:1);
+    }
+    for(let k=0;k<16;k++){
+      const tw=.5+.5*Math.sin(t*9+k*2.1);
+      b.put('seed',-4+((k*.6180)%1)*8,.4+((k*.4142)%1)*3.6,z+3+((k*.2236)%1)*6,.04*tw,.04*tw,.04*tw,k%3?1:2);
+    }
     b.star(x,h,z+.9,.45);if(t>.08&&t<.86)hit('prow',x,z+.9,1.4);
   }),
   cosmic('violettransit','Violet Transit','A violet moon passes across a bright stellar disk. At totality a narrow shadow tracks across the target.','zone',21,2.8,2.35,(b,t,d,hit)=>{
@@ -135,6 +145,15 @@ export const cosmics=[
     for(let j=0;j<8;j++){
       const A=j*TAU/8+.32*t,spread=1.31+.24*corona;
       b.put('hoop',spread*cos(A),2.65+spread*sin(A),0,.19+.13*corona,.33+.24*corona,.19,3,0,.33,A);
+    }
+    // A starfield around the disk and an orbit arc the moon rides.
+    for(let k=0;k<26;k++){
+      const tw=.5+.5*Math.sin(t*8+k*1.9),a=k*2.399,r=1.9+((k*.3819)%1)*2.2;
+      b.put('seed',r*cos(a),2.65+r*sin(a)*.85,-.3-((k*.2718)%1)*.5,.045*tw+.01,.045*tw+.01,.045*tw+.01,k%3?1:3);
+    }
+    for(let j=0;j<18;j++){
+      const q=j/17,ox=-3.35+6.7*q;
+      b.put('seed',ox,2.65+.18*Math.sin(q*Math.PI*2),.45,.035,.035,.035,0);
     }
     const lunarRadius=.88+.80*eclipse;
     b.put('transitMoon',x,2.65,0,lunarRadius,lunarRadius,lunarRadius,0);
