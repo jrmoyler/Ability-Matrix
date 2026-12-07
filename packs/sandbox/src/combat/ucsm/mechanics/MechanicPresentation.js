@@ -476,7 +476,6 @@ export class MechanicPresentation {
         hot: '#ffe6c4', mid: '#e8873a', deep: '#241a20', shard: '#4a4652', dust: '#524a52', gather: false,
         radius: () => cast.blowRadius, life: () => 2.4
       });
-      this.scene.add(fx.group);
       blow = { cast, fx, live: false, last: seconds };
       pool.push(blow);
     }
@@ -484,6 +483,7 @@ export class MechanicPresentation {
     blow.cast.position.set(data.position[0], 0, data.position[2]);
     blow.cast.blowRadius = Math.max(1.4, (kind === 'weave-burst' ? data.radius : null) ?? data.radius ?? p.radius ?? 3.4) * (kind === 'worldshape' ? 0.8 : 1);
     blow.fx.reset();
+    if (!blow.fx.group.parent) this.scene.add(blow.fx.group);
     blow.cast.phase = AbilityPhase.IMPACT;
     blow.fx.update(blow.cast, 0);
     blow.live = true;
@@ -498,7 +498,7 @@ export class MechanicPresentation {
     for (const b of pool) {
       if (!b.live) continue;
       b.fx.update(b.cast, dt);
-      if (seconds - b.last > 2.6) { b.live = false; b.fx.reset(); }
+      if (seconds - b.last > 2.2) { b.live = false; b.fx.reset(); this.scene.remove(b.fx.group); }
     }
   }
   cue(c) {
@@ -706,7 +706,7 @@ export class MechanicPresentation {
     this.effects = this.effects.filter((id) => this.items.has(id));
   }
   clear() {
-    for (const b of this.forceBlows ?? []) { b.live = false; b.fx.reset(); }
+    for (const b of this.forceBlows ?? []) { b.live = false; b.fx.reset(); this.scene.remove(b.fx.group); }
     for (const id of [...this.items.keys()]) this.remove(id);
     clearWeaveExits(this);
     this.effects = [];

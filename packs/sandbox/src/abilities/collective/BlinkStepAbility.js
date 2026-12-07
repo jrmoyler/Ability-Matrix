@@ -1012,6 +1012,7 @@ export class BlinkStepAbility extends Ability {
 
   onFade(dt) {
     const c = settings.blink;
+    const g = settings.global;
     this._arriveAge += dt;
 
     /* --- the body reforms, overshooting, then is handed back whole --- */

@@ -439,7 +439,7 @@ export function withGravitySignature(Base, id, opts = {}) {
  * hosts with an editor kit of their own pass `{ sub, R, C }`.
  */
 export function buildGravitySignatureEditor(parent, c, kit) {
-  const sub = kit?.sub ?? ((p, title) => p.addFolder(title));
+  const sub = kit?.sub ?? ((p, title) => (typeof p.addFolder === 'function' ? p.addFolder(title) : p));
   const R = kit?.R ?? ((f, obj, key, min, max, step, label) => kit.range(f, obj, key, min, max, step, label));
   const C = kit?.C ?? ((f, obj, key) => f.addColor(obj, key));
   const f = sub(parent, 'Gravity signature');

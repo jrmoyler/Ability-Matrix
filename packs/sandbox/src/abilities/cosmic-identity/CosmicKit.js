@@ -371,7 +371,7 @@ export const COSMIC_SETTINGS = {
 
 /** Expose every COSMIC_SETTINGS key in a folder, so each stays a live slider. */
 export function addCosmicEditor(parent, c, Editor, title = 'Cosmic · Stars & dust', omit = []) {
-  const f = parent.addFolder(title);
+  const f = typeof parent.addFolder === 'function' ? parent.addFolder(title) : parent;
   const range = Editor?.range ?? ((folder, obj, key, lo, hi, step, label) => folder.add(obj, key, lo, hi, step).name?.(label ?? key));
   const R = (folder, obj, key, lo, hi, step, label) => {
     if (!omit.includes(key) && key in obj) range(folder, obj, key, lo, hi, step, label);

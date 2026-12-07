@@ -281,7 +281,7 @@ export function installEcho(ability, id, pickSources) {
 
 /** Editor sliders for the echo, under a cast's existing folder. */
 export function addEchoEditor(folder, c, Editor) {
-  const f = folder.addFolder('Illusion echo');
+  const f = typeof folder.addFolder === 'function' ? folder.addFolder('Illusion echo') : folder;
   Editor.range(f, c, 'echoSplit', 0, 1.5, 0.01, 'ghost split (m)');
   Editor.range(f, c, 'echoAlpha', 0, 1, 0.01, 'ghost opacity');
   Editor.range(f, c, 'echoTear', 0, 0.6, 0.01, 'signal tear');
