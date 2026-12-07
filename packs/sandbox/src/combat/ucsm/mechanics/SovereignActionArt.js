@@ -1,4 +1,4 @@
-import { riftSlit } from './ElementIdentityParts.js';
+import { maskFace, riftSlit } from './ElementIdentityParts.js';
 import { MeshStandardMaterial } from 'three';
 import { poolMaterial } from './ConvergenceCounterStanceVfx.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
@@ -117,6 +117,10 @@ export function addRoyalDouble(view, group, element) {
   });
   body.name = 'sovereign-double';
   group.add(body);
+  // A thousand faces: porcelain masks float about the double, so the false body reads as a masquerade.
+  if (element === 'illusion')
+    for (const [x, y, z, s, yaw] of [[0, 2.12, 0.05, 0.62, 0], [-0.78, 1.55, 0.1, 0.42, 0.5], [0.78, 1.38, 0.1, 0.42, -0.5]])
+      maskFace(view, group, x, y, z, s, yaw);
 }
 
 /** A clock face at the recorded contact site. It appears again only when a
