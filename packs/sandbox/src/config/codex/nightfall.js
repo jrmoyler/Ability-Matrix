@@ -122,7 +122,7 @@ export default {
     moteSpeed: 1.3,
     moteRise: 0.55,
     moteGlow: 3.2,
-    colorMoteA: '#f4ecff',
+    colorMoteA: '#b8a2ff',
     colorMoteB: '#b48cff',
     colorMoteC: '#6a3fe0',
     colorMoteD: '#1a0d3a',
@@ -136,16 +136,16 @@ export default {
     stainEdgeScale: 0.7, // ragged features per metre
     stainOpacity: 0.86,
     stainRim: 0.14, // width of the violet rim, metres
-    stainRimGlow: 2.0,
-    stainStars: 3.5, // star cells per metre in the stain
-    stainStarGlow: 2.2,
-    stainHot: 3.0, // violet glow fresh behind the blade
+    stainRimGlow: 1.1,
+    stainStars: 1.5, // star cells per metre in the stain
+    stainStarGlow: 0.8,
+    stainHot: 1.2, // violet glow fresh behind the blade
     stainHotLength: 3.0, // metres that glow runs behind the blade
     stainCool: 1.1, // seconds the glow takes to die once the blade has gone
     stainErode: 0.7, // ragged fade at the end
     colorStainDeep: '#040208',
     colorStainMid: '#1a0d33',
-    colorStainRim: '#8a6cff',
+    colorStainRim: '#6a4cd8',
     colorStainStar: '#d9c8ff',
 
     /* ================================================================ */
@@ -162,7 +162,7 @@ export default {
     soulBurst: 26, // motes when a soul is pulled out and when it arrives
     handHeight: 1.35, // where on the caster the souls go, metres
     soulLight: 0.6, // light punch when one arrives (× intensity)
-    colorSoulA: '#ffffff',
+    colorSoulA: '#c2b0ff',
     colorSoulB: '#d8ccff',
     colorSoulC: '#8f6cff',
     colorSoulD: '#2a1660',

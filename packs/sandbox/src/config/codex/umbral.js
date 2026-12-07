@@ -41,7 +41,7 @@ export default {
     bladeSize: 1.55, // radius of the crescent's circles, metres (≈ width / 2)
     bladeThickness: 1.0, // × the size, how thick the blade is
     edgeWidth: 0.035, // width of the glowing edge, × the size
-    edgeGlow: 2.6, // brightness of the razor edge (bloom > 1)
+    edgeGlow: 1.9, // brightness of the razor edge (bloom > 1)
     hamonGlow: 1.6, // the temper line a finger's width in
     bladeRim: 1.4, // fresnel rim on the black body
     bruise: 0.8, // the violet moving in the obsidian
