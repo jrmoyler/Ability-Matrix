@@ -37,3 +37,10 @@ core #f3e9ff, tint #b58cff, body #5b2bd6, deep #0b0618 (obsidian #0c0a12, coin m
 - `taxTicks` (4) assessments at `assessDelay + k·taxInterval` after landing. Each levies every enemy inside `zoneRadius` (≤ 8 payers per cast): through the combat binding a UCSM `status` (void → `hollowed`, intensity `taxStatus × levies` ≤ 3, `taxDuration`); on sandbox dummies a `corrode` step (`taxCorrode` per levy). A payer keeps its count if it leaves; a newcomer starts at zero.
 - **Eligible construct** = an enemy still standing that has paid at least `eligibleLevies` (3) assessments. At the call (`consumeDelay` after the last assessment) the eligible constructs are ranked by levies paid, then by distance from the throat at their last levy, then by who paid first, and the top `maxConsume` (1, ≤ 3) are consumed: one UCSM `hit` (`consumeDamage` 3, ≤ 10, `hitForce` from `impactForce`, source placed beyond the body so the knock is *inward*), or `Dummy.kill` with the same inward knock. The fallen body is then carried into the throat and consumed (presentation). Everyone else has only paid.
 - Interpretation: the sandbox has no construct system (the expansion adapter reports `constructs: false`, and other casts' worldshapes/regions cannot be removed through it), so "construct" is read as the enemy constructs on the field — the target dummies and UCSM enemy actors — and "eligible" as having been assessed enough times to owe the tax in full. `handlesOwnHits` is true; hit timing is independent of reduced motion (which stills the turn, the ratchet's overshoot and the lens).
+
+
+## Void identity pass
+
+A raised toothed throat opens on a floor bite with an apron. Seven black writ plates fall into it while a core singularity pulls motes in. The throat collapses after the collection.
+
+Rig: packs/sandbox/src/abilities/void-identity (VoidKit materials: black unlit matter, thin lit lip, noise-eaten edges). Gameplay, hit timing, damage and settings are unchanged.

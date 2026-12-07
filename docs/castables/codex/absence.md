@@ -36,3 +36,10 @@ After sheet: `/tmp/claude-0/-home-user-Ability-Matrix/174b9a5c-e697-5786-9cd6-44
 ## Fix pass (coordinator)
 Lance 4.8 → 6.2 m with a broader head; planted shallow (0.62 rad, tip buried 0.1 m) and turned across the aim so the cruciform head and the full length show; flies nose-up and crabbed across the aim. Obsidian body darkened (#1c1636) with a cold rim light (#a8c8ff, a tight fresnel band) and thin violet seams only on the true blade edges. 5 more keys (colorLanceCold, lanceColdRim, lancePlantYaw, lanceFlightYaw, lanceFlightPitch), all in the editor.
 After sheet: `/tmp/claude-0/-home-user-Ability-Matrix/174b9a5c-e697-5786-9cd6-44ec7499a4e1/scratchpad/agents/R7/fix/a2/codex__absence-sheet.jpg`. Honest 8.
+
+
+## Void identity pass
+
+Anticipation: a seed singularity arcs from the hand and a jagged bite scars the floor under the target. Travel: a black faceted spike lance (unlit, violet-white lip only) drives into the ground along the line while a slit wound opens behind it. Impact: five camera-facing tears split around the tip and a tip singularity flares. Linger: the lance sits planted, edges eaten by noise. Exit: tears and slit erode away, leaving a closing bite.
+
+Rig: packs/sandbox/src/abilities/void-identity (VoidKit materials: black unlit matter, thin lit lip, noise-eaten edges). Gameplay, hit timing, damage and settings are unchanged.

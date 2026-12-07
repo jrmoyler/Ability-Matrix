@@ -32,3 +32,10 @@ core #efe8ff · tint #a898ff · body #4a2fd0 / lip #7a5cff · deep #06040e / tea
 
 ## Gameplay
 Unchanged. `handlesOwnHits`, hit timing `return`, blow `swing`. The blade, the tear and the passes are presentation only.
+
+
+## Void identity pass
+
+Anticipation: a tear opens in the sky. Travel: a thin arm lowers a heavy black crescent. Impact: the crescent swings across the line, an elongated bite and slit cut the floor. Linger: the lit edge fades. Exit: arm, crescent and tear erode away.
+
+Rig: packs/sandbox/src/abilities/void-identity (VoidKit materials: black unlit matter, thin lit lip, noise-eaten edges). Gameplay, hit timing, damage and settings are unchanged.

@@ -31,3 +31,10 @@ core #f4f0ff · tint #6a55ff · body #2a2156 / #4a33d8 · deep #07050f / #020107
 
 ## Gameplay
 Unchanged. Hits come from `_strikeParts` (WHEN `part`): each of `count` parts strikes at its staggered point as the head passes, and all remaining parts strike on the beat. The seeds land on those same points at those same moments. Felled bodies are marked "hollowed".
+
+
+## Void identity pass
+
+Anticipation: seven mini singularities form at the hand. Travel: they fly the lane as black spheres with hot rings. Impact: each lands, sinks and leaves a jagged bite plus a tear. Linger: bites hold with lit lips. Exit: the bites erode shut one by one.
+
+Rig: packs/sandbox/src/abilities/void-identity (VoidKit materials: black unlit matter, thin lit lip, noise-eaten edges). Gameplay, hit timing, damage and settings are unchanged.

@@ -991,7 +991,10 @@ export function installVoidIdentity(ability, rigName, options = {}) {
   };
   ability.update = (dt) => {
     baseUpdate(dt);
-    if (!options.keepOriginal) for (const child of ability.group.children) if (child !== rig.root) child.visible = false;
+    // Original meshes are taken off every render layer instead of toggling .visible, so the cast's own phase logic
+    // (and its tests) still see the flags they set, while the camera never draws them.
+    if (!options.keepOriginal)
+      for (const child of ability.group.children) if (child !== rig.root) child.traverse((o) => (o.layers.mask = 0));
     if (!ability.isActive) {
       rig.hide();
       return;
