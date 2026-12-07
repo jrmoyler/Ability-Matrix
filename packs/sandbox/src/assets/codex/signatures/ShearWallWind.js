@@ -41,7 +41,7 @@ export function createSignature() {
     const geoL = ribbons([left]);
     const geoR = ribbons([right]);
     const mat = airMaterial();
-    mat.uniforms.uLanes.value = 4;
+    mat.uniforms.uLanes.value = 3;
     mat.uniforms.uFlow.value = 2.4;
     mats.push(mat);
     geos.push(geoL, geoR);
@@ -86,9 +86,9 @@ export function createSignature() {
         const u = mats[r].uniforms;
         u.uTime.value = clock;
         u.uFlow.value = 2.2 + 0.4 * r + wall.flash * 2;
-        u.uOpacity.value = Math.min(1, strength * (0.95 + 0.3 * f));
-        u.uHot.value = 0.35 + 0.8 * wall.flash;
-        u.uFlutter.value = 0.05 + 0.04 * f;
+        u.uOpacity.value = Math.min(1, strength * (0.7 + 0.2 * f));
+        u.uHot.value = 0.08 + 0.35 * wall.flash;
+        u.uFlutter.value = 0.015 + 0.02 * f;
         ramp(mats[r], c.colorAirD, c.colorAirB, c.colorAirA);
         u.uBody.value.lerp(u.uLight.value, 0.35);
       }

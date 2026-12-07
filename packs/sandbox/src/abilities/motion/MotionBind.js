@@ -55,6 +55,7 @@ export function driveCodex(cast, rig, spec, committed, fadeT, c, g, o) {
   sk.spread = o.spread;
   sk.width = o.width;
   sk.rise = o.rise ?? 0.9;
+  sk.flat = !!o.flat;
   sk.follow = o.follow !== false && (o.hero ? o.hero.visible : true);
   sk.minSpeed = o.minSpeed ?? 1.2;
   sk.maxSpeed = o.maxSpeed ?? 9;

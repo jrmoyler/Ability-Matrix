@@ -514,6 +514,14 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
             dx = vx / sp;
             dy = vy / sp;
             dz = vz / sp;
+            if (st.flat) {
+              // speed lines lie along the travel direction near the floor: never vertical
+              dy *= 0.1;
+              const nn = Math.hypot(dx, dy, dz) || 1;
+              dx /= nn;
+              dy /= nn;
+              dz /= nn;
+            }
           }
           ox = cx;
           oy = Math.max(0.15, cy);
@@ -546,7 +554,7 @@ export function createMotionRig({ ghostSource = null, ghosts = 8, streaks = 40 }
             const lateral = (hB * 2 - 1) * st.spread;
             // lines are packed toward the heading axis: a fan, not a wall
             const lat = lateral * (0.35 + 0.65 * Math.abs(hB * 2 - 1));
-            const vert = ((hC * 2 - 1) * (st.rise ?? 0.6)) * (0.5 + 0.5 * hA);
+            const vert = ((hC * 2 - 1) * (st.rise ?? 0.6)) * (0.5 + 0.5 * hA) * (st.flat ? 0.5 : 1);
             const trailLen = len * (0.55 + 0.9 * hA);
             // the tail slides backward from the anchor as the phase runs
             const back = phase * len * (1.2 + hC);

@@ -5,7 +5,8 @@ import {
   createGravitySheetMaterial,
   createGravityLensMaterial,
   createGravityWarpMaterial,
-  createGravityFloorWarpMaterial
+  createGravityFloorWarpMaterial,
+  createGravityMassMaterial
 } from '../../materials/gravity/GravitySignatureMaterials.js';
 import { ParticleShape } from '../../particles/ParticleSystem.js';
 import { RateEmitter } from '../../particles/ParticleEngine.js';
@@ -64,6 +65,8 @@ export const GRAVITY_SIGNATURE_DEFAULTS = {
   gsRingHeight: 1.2, // metres above the floor
   gsCore: 0, // 0..1 black core inside the ring
   gsDisc: 0, // 0..1 tilted accretion band
+  gsMass: 1, // 0..1 dark dense core mass with converging infall streaks (0 = none)
+  gsMassSize: 2.1, // metres, the mass billboard's half-size
   gsPull: 30, // infall streaks per second
   gsPullSpeed: 4.5, // m/s the infall moves at the rim
   gsPullSize: 0.06, // streak width
@@ -102,6 +105,8 @@ export class GravitySignature {
     this.lensMaterial = createGravityLensMaterial();
     this.warpMaterial = createGravityWarpMaterial();
     this.floorWarpMaterial = createGravityFloorWarpMaterial();
+    this.massMaterial = createGravityMassMaterial();
+    this.mass = this._mesh(this.quad, this.massMaterial, LAYER.VFX, 16);
     this.sheet = this._mesh(this.wellGeometry, this.sheetMaterial, LAYER.VFX, 2);
     this.lens = this._mesh(this.quad, this.lensMaterial, LAYER.VFX, 15);
     this.warp = this._mesh(this.quad, this.warpMaterial, LAYER.DISTORTION, 0);
@@ -149,6 +154,7 @@ export class GravitySignature {
   hide() {
     this.sheet.visible = false;
     this.lens.visible = false;
+    this.mass.visible = false;
     this.warp.visible = false;
     this.floorWarp.visible = false;
   }
@@ -308,6 +314,25 @@ export class GravitySignature {
       w.uSize.value = Math.max(0.05, size * 1.5);
       w.uStrength.value = this.v('gsLens') * g.distortion * fade;
     }
+    // 2b. mass: dark dense core + converging infall streaks (billboard)
+    const massOn = this.v('gsMass') > 0.01 && reveal > 0.05 && fade > 0.01;
+    this.mass.visible = massOn;
+    if (massOn) {
+      const m = this.massMaterial.uniforms;
+      m.uFocus.value.set(focus.x, this.v('gsRingHeight') * 0.9, focus.z);
+      m.uSize.value = Math.max(0.3, this.v('gsMassSize') * (0.45 + 0.55 * Math.max(open, 0.25)) * (1 + beat * 0.25));
+      m.uSeed.value = this.seed;
+      m.uFlow.value = this.flow * 1.6;
+      m.uStreaks.value = this.v('gsMass') * (0.35 + 0.65 * infall);
+      m.uCore.value = this.v('gsMass') * saturate(open * 1.5 + 0.2);
+      m.uFade.value = fade * saturate(reveal * 1.3);
+      m.uOpacity.value = g.opacity;
+      m.uGlow.value = this.v('gsGlow') * g.glow;
+      m.uColorA.value.copy(A);
+      m.uColorB.value.copy(B);
+      m.uColorC.value.copy(C);
+      m.uColorD.value.copy(D);
+    }
     // 3. floor warp over the well
     const fw = wellOn && this.v('gsLens') > 0.01;
     this.floorWarp.visible = fw;
@@ -384,6 +409,7 @@ export class GravitySignature {
     this.floorQuad.dispose();
     this.sheetMaterial.dispose();
     this.lensMaterial.dispose();
+    this.massMaterial.dispose();
     this.warpMaterial.dispose();
     this.floorWarpMaterial.dispose();
   }
@@ -462,6 +488,8 @@ export function buildGravitySignatureEditor(parent, c, kit) {
   R(f, c, 'gsRingHeight', 0, 5, 0.01, 'ring height (m)');
   R(f, c, 'gsCore', 0, 1, 0.01, 'black core');
   R(f, c, 'gsDisc', 0, 1, 0.01, 'accretion band');
+  R(f, c, 'gsMass', 0, 1, 0.01, 'dark mass + infall streaks');
+  R(f, c, 'gsMassSize', 0.3, 6, 0.05, 'mass size (m)');
   R(f, c, 'gsPull', 0, 140, 1, 'infall streaks /s');
   R(f, c, 'gsPullSpeed', 0.5, 14, 0.05, 'infall speed (m/s)');
   R(f, c, 'gsPullSize', 0.01, 0.3, 0.005, 'infall streak width');

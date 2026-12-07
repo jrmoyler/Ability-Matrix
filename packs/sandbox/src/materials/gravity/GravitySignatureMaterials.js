@@ -433,3 +433,104 @@ export function createGravityFloorWarpMaterial() {
     fragmentShader: FLOOR_WARP_FRAGMENT
   });
 }
+
+/* ------------------------------------------------------------------ */
+/* the mass: a dark dense core, a lensed rim, and converging infall    */
+/* streaks that tighten and brighten as they fall toward the centre    */
+/* ------------------------------------------------------------------ */
+
+const MASS_FRAGMENT = /* glsl */ `
+  uniform float uTime;
+  uniform float uSeed;
+  uniform float uFlow;       // integrated inward travel
+  uniform float uStreaks;    // 0..1 strength of the infall streaks
+  uniform float uCore;       // 0..1 dark core strength
+  uniform float uFade;
+  uniform float uOpacity;
+  uniform float uGlow;
+  uniform float uGlobalGlow;
+  uniform vec3  uColorA;
+  uniform vec3  uColorB;
+  uniform vec3  uColorC;
+  uniform vec3  uColorD;
+  varying vec2  vP;
+
+  ${noiseGLSL}
+
+  void main() {
+    float r = length(vP);
+    if (r > 1.0) discard;
+    float ang = atan(vP.y, vP.x);
+    float coreR = 0.17;
+
+    // Converging streaks: angular lanes, each a short bright dash that moves
+    // inward and stretches radially (long near the rim, tight near the core).
+    float lanes = 46.0;
+    float lane = floor((ang / 6.2831853 + 0.5) * lanes);
+    float h = fract(sin((lane + uSeed) * 91.7) * 4375.5);
+    float h2 = fract(h * 7.31);
+    float la = fract((ang / 6.2831853 + 0.5) * lanes) - 0.5;
+    // a slight spiral so the fall winds
+    float wind = 0.35 * (1.0 - r);
+    float la2 = fract(((ang + wind) / 6.2831853 + 0.5) * lanes) - 0.5;
+    float u = pow(clamp(r, 0.0, 1.0), 0.6);
+    float phase = fract(u * 1.6 + uFlow * (0.55 + h * 0.9) + h2);
+    float dash = smoothstep(0.0, 0.08, phase) * (1.0 - smoothstep(0.1, 0.55, phase));
+    float width = mix(0.03, 0.12, r);
+    float lanePro = exp(-pow(la2 / width, 2.0));
+    float streak = lanePro * dash * step(0.25, h) * smoothstep(coreR * 1.2, 0.5, r) * (1.0 - smoothstep(0.9, 1.0, r));
+    streak *= 0.6 + 0.8 * (1.0 - r);
+
+    // Dust drawn inward: fine speckle on the same spiral.
+    float dustN = snoise(vec3(vec2(cos(ang + wind), sin(ang + wind)) * 5.0, (r + uFlow * 0.5) * 6.0 + uSeed));
+    float dust = smoothstep(0.55, 0.9, dustN) * smoothstep(coreR, 0.5, r) * (1.0 - smoothstep(0.6, 1.0, r)) * 0.5;
+
+    float heat = (streak * 1.4 + dust) * uStreaks;
+    vec3 col = mix(uColorC, uColorB, smoothstep(0.1, 0.8, heat));
+    col = mix(col, uColorA, smoothstep(0.7, 1.4, heat));
+    col *= 0.5 + heat * uGlow;
+    float alpha = clamp(heat * 1.2, 0.0, 0.95);
+
+    // Dark dense core, rim-lit by lensed light on the infall side.
+    float body = 1.0 - smoothstep(coreR * 0.9, coreR, r);
+    float rim = exp(-pow((r - coreR * 1.04) / 0.022, 2.0)) * (0.6 + 0.4 * cos(ang - uFlow * 2.0));
+    float halo = exp(-pow((r - coreR * 1.25) / 0.1, 2.0)) * 0.45;
+    vec3 dark = uColorD * 0.03;
+    col = mix(col, dark, body * uCore);
+    col += uColorB * rim * uCore * uGlow * 0.8 + uColorC * halo * uCore * 0.7;
+    alpha = mix(alpha, 1.0, body * uCore);
+    alpha = max(alpha, clamp(rim * uCore + halo * uCore * 0.4, 0.0, 1.0));
+
+    alpha *= uFade * uOpacity;
+    if (alpha < 0.004) discard;
+    gl_FragColor = vec4(col * uGlobalGlow, alpha);
+  }
+`;
+
+export function createGravityMassMaterial() {
+  return new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    blending: NormalBlending,
+    side: DoubleSide,
+    toneMapped: false,
+    uniforms: sharedUniforms({
+      uFocus: { value: new Vector3() },
+      uSize: { value: 1 },
+      uSeed: { value: 0 },
+      uFlow: { value: 0 },
+      uStreaks: { value: 1 },
+      uCore: { value: 1 },
+      uFade: { value: 1 },
+      uOpacity: { value: 1 },
+      uGlow: { value: 2 },
+      uColorA: { value: new Color('#fff3d0') },
+      uColorB: { value: new Color('#e9c97a') },
+      uColorC: { value: new Color('#6a3fd0') },
+      uColorD: { value: new Color('#0d0824') }
+    }),
+    vertexShader: BILLBOARD_VERTEX,
+    fragmentShader: MASS_FRAGMENT
+  });
+}

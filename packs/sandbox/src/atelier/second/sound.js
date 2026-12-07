@@ -214,7 +214,7 @@ export const sound=[
     ({pair,echoes,cut,wave,amp},t,L,strike)=>{
       const c=t<.59?phase(t,.26,.52):phase(t,.71,.99);
       const silence=smooth(phase(t,.2,.34))-smooth(phase(t,.4,.66))+smooth(phase(t,.69,.78));
-      at(wave,0,1.12,-.55);show(wave,window(t,0,.99));amp.scale.y=Math.max(.025,1-.975*silence);
+      at(wave,0,1.55,-.55);wave.scale.set(1.25,1.3,1.3);show(wave,window(t,0,.99));amp.scale.y=Math.max(.025,1-.975*silence);
       drawField(cut,0,.16,3.88,2.8,t,sin(pi*c)*.89,.18+.72*c);
       echoes.forEach((e,j)=>{
         const due=j?.76:.31,v=phase(t,due,due+.17);

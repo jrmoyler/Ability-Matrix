@@ -135,7 +135,7 @@ export default {
     fissureCool: 2.4, // seconds the rift takes to cool
     fissureErode: 0.7,
     colorFissure: "#050409",
-    colorFissureGlow: "#b86a3a",
+    colorFissureGlow: "#7d86ad",
     colorScorch: "#1a1620",
     ringIntensity: 0.6, // dust ring per slab
     ringRadius: 1.3,

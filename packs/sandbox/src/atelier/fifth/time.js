@@ -265,6 +265,18 @@ const authored = [
             rod(p, perfs, [-0.41, -0.8 + j * 0.4, -0.04], [-0.03, -0.58 + j * 0.4, -0.04], 0.045);
           return p;
         });
+        // A brass clock face stands in front of every negative; each frame catches the hands one hour later.
+        const clock = node(g, 0, 1.55, -0.24);
+        hoop(clock, brass(), 0, 0, 0, 1.0, 0.075);
+        hoop(clock, ivory(), 0, 0, -0.02, 0.84, 0.026);
+        for (let k = 0; k < 12; k++) {
+          const a = (k * TAU) / 12;
+          rod(clock, ivory(), [0.84 * Math.sin(a), 0.84 * Math.cos(a), -0.03], [(k % 3 ? 0.74 : 0.66) * Math.sin(a), (k % 3 ? 0.74 : 0.66) * Math.cos(a), -0.03], 0.04);
+        }
+        const hm = (i * TAU) / 5, hh = hm / 12;
+        rod(clock, ivory(), [0, 0, -0.05], [0.8 * Math.sin(hm), 0.8 * Math.cos(hm), -0.05], 0.05);
+        rod(clock, brass(), [0, 0, -0.07], [0.5 * Math.sin(hh + 1.2), 0.5 * Math.cos(hh + 1.2), -0.07], 0.085);
+        orb(clock, ivory(), 0, 0, -0.08, 0.1);
         const ghost = node(group);
         const emulsion = chronophotograph(ghost,i);
         return { g, blades, ghost, emulsion };
