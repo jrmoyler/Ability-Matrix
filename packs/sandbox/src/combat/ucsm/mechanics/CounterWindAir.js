@@ -1,4 +1,3 @@
-import { Mesh } from 'three';
 import { LAYER } from '../../../core/Layers.js';
 import { TAU, strip, ribbons, airMaterial } from '../../../assets/codex/signatures/WindAir.js';
 import { poolGeometry, poolMaterial } from './ConvergenceCounterStanceVfx.js';
@@ -10,12 +9,12 @@ import { poolGeometry, poolMaterial } from './ConvergenceCounterStanceVfx.js';
  * flares outward and throws its streaks forward. Everything is ribbons on the shared
  * wind-air shader, driven by the presentation's own `terrainTime`.
  */
-function spiral(impact) {
-  const list = [];
-  const arms = impact ? 7 : 6;
-  for (let k = 0; k < arms; k++) {
+const ARMS = 8;
+function arm(impact, k) {
+  const arms = ARMS;
+  {
     const a0 = (TAU * k) / arms;
-    list.push(
+    return ribbons([
       strip(
         52,
         (t, c, w) => {
@@ -31,14 +30,12 @@ function spiral(impact) {
         },
         k * 0.17 + 0.25
       )
-    );
+    ]);
   }
-  return ribbons(list);
 }
 
-/** Add the streamline spiral to a guard / riposte root. Returns true when built. */
-export function buildVacuumRiposteAir(v, root, impact) {
-  const gk = poolGeometry(v, 'counter-wind-spiral:' + (impact ? 'i' : 'g'), () => spiral(impact));
+/** Add the streamline spiral (one ribbon mesh per arm) to a guard / riposte root. */
+export function buildVacuumRiposteAir(v, root, impact, mark) {
   const mk = poolMaterial(v, 'counter-wind-air', () => {
     const m = airMaterial({ uTime: v.terrainTime });
     m.uniforms.uLanes.value = 3;
@@ -50,13 +47,17 @@ export function buildVacuumRiposteAir(v, root, impact) {
     m.uniforms.uLight.value.set('#e6fffb');
     return m;
   });
-  const mesh = new Mesh(v.geo[gk], v.mat[mk]);
-  mesh.name = 'counter-wind-spiral';
-  mesh.layers.set(LAYER.VFX);
-  mesh.frustumCulled = false;
-  mesh.renderOrder = 14;
-  mesh.position.set(0, impact ? 1.28 : 1.04, impact ? 0.2 : 0.98);
-  mesh.scale.setScalar(impact ? 1.35 : 1.15);
-  root.add(mesh);
+  for (let k = 0; k < ARMS; k++) {
+    const gk = poolGeometry(v, `counter-wind-arm:${impact ? 'i' : 'g'}${k}`, () => arm(impact, k));
+    const mesh = v.mesh(gk, mk, root, 0, impact ? 1.28 : 1.04, impact ? 0.2 : 0.98, impact ? 1.35 : 1.15);
+    mesh.name = 'counter-wind-arm';
+    mesh.layers.set(LAYER.VFX);
+    mesh.castShadow = false;
+    mesh.receiveShadow = false;
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 14;
+    if (impact) mark(mesh, { spread: 0.1 + 0.03 * k, rise: 0.25, roll: 0.12 * (k % 2 ? 1 : -1) });
+    else mark(mesh, 'facet', k);
+  }
   return true;
 }

@@ -871,6 +871,19 @@ const PIT_FRAGMENT = /* glsl */ `
     col += uPitSeam * lip * uGlow * 0.35;
     float alpha = vis * uOpacity;
     col *= mix(vec3(.64,.48,.67),vec3(1.08),clamp(exp(-depth / 1.3) * .65 + lip * .50,0.0,1.0));
+    // Illusion: the hole is dressed as floor. Mirror-glass tiles hang over the shaft, each flickering out of
+    // register with its neighbours and sweeping with a bright sheen, so the pit reads as a lie, not as a hole.
+    vec2 g = q * 1.55 + vec2(0.0, uSeed);
+    vec2 cell = floor(g);
+    vec2 cf = fract(g);
+    float edge = min(min(cf.x, 1.0 - cf.x), min(cf.y, 1.0 - cf.y));
+    float chk = mod(cell.x + cell.y, 2.0);
+    float hh = fract(sin(dot(cell + floor(uTime * 2.5), vec2(12.9898, 78.233))) * 43758.5453);
+    float sweep = pow(0.5 + 0.5 * sin((q.x * 0.9 + q.y * 0.6) * 2.4 - uTime * 1.8), 5.0);
+    vec3 tileCol = mix(vec3(0.62, 0.95, 1.0), vec3(1.0, 0.62, 0.92), chk) * (0.34 + 0.5 * sweep + 0.16 * hh) + vec3(sweep * 0.32);
+    float tileA = smoothstep(0.035, 0.09, edge) * (0.5 + 0.32 * hh) * (1.0 - 0.5 * smoothstep(0.55, 1.0, r));
+    col = mix(col, tileCol, tileA * 0.82);
+    col += vec3(1.0, 0.8, 0.96) * smoothstep(0.05, 0.0, edge) * 0.18 * (0.4 + sweep);
     gl_FragColor = vec4(col, alpha);
   }
 `;

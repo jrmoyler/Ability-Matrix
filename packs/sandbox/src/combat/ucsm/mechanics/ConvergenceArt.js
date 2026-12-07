@@ -1,3 +1,4 @@
+import { inkMass, riftSlit, mirrorPane } from './ElementIdentityParts.js';
 import { gravityTravel } from './ConvergenceFinale.js';
 import { WAVE_FORMS, WAVE_PALETTES } from './ConvergenceWaveForms.js';
 import {
@@ -492,6 +493,9 @@ function sculptWaveInstruments(v, group, preset) {
           const jaw=part('shard','steel',side*1.1,1.42,0,0.58,0.95,0.09,'closing-jaw',side);
           jaw.rotation.z=-side*0.62;
         }
+        // The interface is a rift: a black tear between the jaws with a pale lip, plus a black mass hanging in it.
+        riftSlit(v,group,0,1.5,0,1.35,0.15);
+        inkMass(v,group,0,1.42,0.02,0.28,3,5);
         break;
       case 'blood':
         for(const side of [-1,1]) part('sphere','fire',side*1.91,0.67,1.38,0.13,0.16,0.13,'return-pulse',side);
@@ -504,7 +508,11 @@ function sculptWaveInstruments(v, group, preset) {
       }
       case 'illusion':
         for(const [x,z,k,phase] of [[0,0,1,0],[-2.15,1.25,0.68,0.37],[1.65,2.1,0.81,0.79]])
+        {
           for(const side of [-1,1]) part('shard','ice',x+side*k*0.37,0.3+k*1.55,z+0.42,k*0.14,k*0.07,k*0.10,'mask-eye',phase);
+          // A pane of mirror glass behind each double: the synthesis is the same figure refracted.
+          mirrorPane(v,group,x,0.3+k*1.0,z+0.1,k*0.95,k*1.5,0.3*(phase-0.4),0);
+        }
         break;
       case 'time':
         part('sphere','bronze',0,0.48,0.29,0.23,0.27,0.09,'clock-bob');

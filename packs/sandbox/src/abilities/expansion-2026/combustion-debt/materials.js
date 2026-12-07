@@ -489,6 +489,7 @@ const SHEATH_FRAGMENT = /* glsl */ `
   uniform float uGlow;
   uniform float uLick;
   uniform float uGlobalGlow;
+  uniform float uShaderIntensity;
   varying vec2 vCoil;
   varying vec3 vNormalW;
   varying vec3 vViewDir;

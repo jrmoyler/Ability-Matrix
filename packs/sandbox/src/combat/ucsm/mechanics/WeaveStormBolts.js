@@ -1,3 +1,4 @@
+import { Group } from 'three';
 import { ForkBolts, STORM_CYAN, STORM_VIOLET } from '../../../abilities/storm-identity/ForkBolts.js';
 
 /**
@@ -19,7 +20,10 @@ const hashN = (n) => {
 };
 
 function layer(g, name, capacity, write) {
-  const forks = new ForkBolts(g, { capacity, name, renderOrder: 18 });
+  const holder = new Group();
+  holder.name = name + '-holder';
+  g.add(holder);
+  const forks = new ForkBolts(holder, { capacity, name, renderOrder: 18 });
   g.userData.weaveBoltsDispose = () => forks.dispose();
   g.userData.weaveBolts = {
     update(age, reduced) {

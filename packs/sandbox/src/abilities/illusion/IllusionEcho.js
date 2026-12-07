@@ -178,9 +178,10 @@ export class IllusionEcho {
     const c = settings[this.id] || {};
     const g = settings.global;
     const t = frame.uTime.value;
-    const split = c.echoSplit ?? 0.45;
-    const alpha = (c.echoAlpha ?? 0.34) * g.opacity;
-    const tear = c.echoTear ?? 0.16;
+    // The double-image is the element's signature, so it is drawn wide and strong enough to read at play distance.
+    const split = (c.echoSplit ?? 0.45) * 1.7;
+    const alpha = Math.min(0.78, (c.echoAlpha ?? 0.34) * 1.45) * g.opacity;
+    const tear = (c.echoTear ?? 0.16) * 1.35;
     const glitch = c.echoGlitch ?? 1;
     // Breathing split, plus hashed glitch bursts that throw the images apart.
     const breathe = 0.55 + 0.45 * Math.sin(t * 1.7);

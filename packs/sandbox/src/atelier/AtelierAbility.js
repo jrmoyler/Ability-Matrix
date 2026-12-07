@@ -31,7 +31,8 @@ export function abilityFor(spell) {
       // Force identity: a Force blow lands as a shock front, fracture star and thrown slabs.
       this.forceImpact = null;
       // Void identity: the art already reads as black hollow forms; add the void's torn floor and air.
-      if (spell.element === 'void') installVoidIdentity(this, 'ground', { keepOriginal: true, timeline: 'age', inverseParent: true, radius: spell.radius, cast: spell.cast, seed: spell.id.length, squash: spell.id === 'oubliette-reel' ? 0.55 : 1, yaw: spell.id === 'oubliette-reel' ? 0.48 : 0 });
+      const voidHero = ['negative-keel', 'missing-carriage', 'hollow-spindle', 'blank-monument', 'oubliette-reel'].includes(spell.id);
+      if (spell.element === 'void') installVoidIdentity(this, 'ground', { keepOriginal: !voidHero, hero: voidHero, timeline: 'age', inverseParent: true, radius: spell.radius, cast: spell.cast, seed: spell.id.length, squash: spell.id === 'oubliette-reel' ? 0.55 : 1, yaw: spell.id === 'oubliette-reel' ? 0.48 : 0 });
       if (spell.element === 'force') {
         this.contactX = 0;
         this.contactZ = 0;

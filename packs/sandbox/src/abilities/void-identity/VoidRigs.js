@@ -909,10 +909,36 @@ class GroundRig extends VoidRig {
     this.glowMat = createVoidRingMaterial({ thin: 1, swirl: 0.3, gain: 1.6, seed: 23 });
     this.glow = addMesh(this.root, createAnnulusGeometry(0.92, 1.06, 72).rotateX(-Math.PI / 2), this.glowMat, 13);
     this.motes = new Motes(this.root, 30, 50 + (options.seed ?? 0));
+    // `hero`: the cast's own (arcane/tech looking) art is replaced by black masses and rifts, not just topped with a floor.
+    this.masses = options.hero
+      ? Array.from({ length: options.cast === 'line' ? 3 : 1 }, (_, i) => new Singularity(this.root, 40 + i + (options.seed ?? 0), { noDisc: options.cast !== 'line' ? false : true }))
+      : [];
+  }
+
+  updateMasses(s, ab, o) {
+    const R = Math.max(1.2, o.radius ?? 3);
+    const live = s.phase !== 'idle';
+    const zone = o.cast !== 'line';
+    const grow = zone ? Math.max(s.grow, easeOut(s.age / 0.5) * 0.8) : easeOut(s.age / 0.25);
+    const alpha = live ? grow * (1 - s.erase) : 0;
+    ab.pointAt(1, _focus);
+    for (let i = 0; i < this.masses.length; i++) {
+      if (zone) {
+        _a.set(_focus.x, R * 0.42 + 0.25 * Math.sin(s.age * 1.7), _focus.z);
+        this.masses[i].update(_a, R * 0.36 * grow, alpha, s.erase, s.cam, s.age);
+      } else {
+        const f = s.travel ? ab.u : 1;
+        const at = Math.max(0, f - (this.masses.length - 1 - i) * 0.18);
+        ab.pointAt(at, _a);
+        _a.y = 0.9 + 0.5 * Math.sin(s.age * 2.1 + i * 2);
+        this.masses[i].update(_a, R * (0.34 - 0.06 * i) * grow, alpha * (at > 0.02 ? 1 : 0), s.erase, s.cam, s.age);
+      }
+    }
   }
 
   update(s, ab) {
     const o = this.o;
+    if (this.masses.length) this.updateMasses(s, ab, o);
     const R = Math.max(1.2, o.radius ?? 3);
     const live = s.phase !== 'idle';
     const zone = o.cast !== 'line';

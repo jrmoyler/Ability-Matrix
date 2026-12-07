@@ -194,8 +194,8 @@ export const ROYAL_REGALIA = {
   // A torn cartouche, sheared across a deliberate band of empty space.
   void: relief(
     'the-unwritten-form',
-    ['#20252d', '#75958d', '#dcf4d8'],
-    ['#88ab9f', '#e1f5ce'],
+    ['#040208', '#190f2e', '#d2c4ff'],
+    ['#2a1a50', '#ddd0ff'],
     4,
     0.38,
     0.26,

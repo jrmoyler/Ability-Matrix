@@ -1,3 +1,4 @@
+import { riftSlit } from './ElementIdentityParts.js';
 import { MeshStandardMaterial } from 'three';
 import { poolMaterial } from './ConvergenceCounterStanceVfx.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
@@ -86,13 +87,13 @@ export function addRoyalDouble(view, group, element) {
   const materialKey = poolMaterial(view, 'royal-afterimage:' + element, () => {
     const shadow = element === 'shadow';
     const material = new MeshStandardMaterial({
-      color: shadow ? '#49405e' : '#c4aeae',
-      emissive: shadow ? '#604f86' : '#c58db6',
-      emissiveIntensity: 0.55,
+      color: shadow ? '#0a0612' : '#c4aeae',
+      emissive: shadow ? '#3c2a72' : '#c58db6',
+      emissiveIntensity: shadow ? 0.34 : 0.55,
       roughness: 0.52,
       metalness: 0.36,
       transparent: true,
-      opacity: 0.79,
+      opacity: shadow ? 0.88 : 0.79,
       depthWrite: false
     });
     // The built-in skinned material keeps the copied attack pose; its silver
@@ -179,5 +180,7 @@ export function addRoyalImpact(view, group, data, element) {
     blade.rotation.y = yaw;
     const bevel = view.mesh('shard', 'ice', group, dx * 0.38, 0.99, dz * 0.38, 0.044, 0.041, length * 0.65);
     bevel.rotation.y = yaw;
+    // The cut leaves a tear where it crossed: a black slit with a pale lip.
+    riftSlit(view, group, dx * 0.38, 0.98, dz * 0.38, 0.85, 0.11);
   }
 }

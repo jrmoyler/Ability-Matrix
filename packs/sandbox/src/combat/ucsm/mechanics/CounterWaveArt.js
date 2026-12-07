@@ -382,7 +382,7 @@ function addInterior(v, root, slug, metal, inlay, impact) {
 function pieces(v, root, slug, mark, impact) {
   const m = moves[slug];
   if (!m) return false;
-  if (slug === 'vacuum-riposte') return buildVacuumRiposteAir(v, root, impact);
+  if (slug === 'vacuum-riposte') return buildVacuumRiposteAir(v, root, impact, mark);
   const geometry = poolGeometry(v, 'counter-cut:' + slug, () => {
     const g = new ExtrudeGeometry(m.shape(), {
       depth: 0.14,

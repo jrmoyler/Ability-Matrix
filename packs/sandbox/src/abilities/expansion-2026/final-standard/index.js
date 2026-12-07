@@ -48,7 +48,7 @@ const entries = [
     'daybreakExposure',
     'Daybreak Exposure',
     'light',
-    ['#845029', '#f3a73d', '#fff5bb'],
+    ['#b8923f', '#ffe9a8', '#ffffff'],
     3.4,
     21,
     2.1,

@@ -96,9 +96,9 @@ export function sculptMantle(b, el) {
         const trail=[], y0=1.06+j*.115, lane=.3+j*.055;
         for(let i=0;i<=18;i++){
           const t=i/18;
-          trail.push([side*(lane+.38*t+.12*Math.sin(t*5+j*1.3)*t),
+          trail.push([side*(lane+.34*t+.12*Math.sin(t*5+j*1.3)*t),
             y0+.2*Math.sin(t*3.4+j*.9)*t-.62*t*t-j*.015,
-            -.16-1.9*t*(.82+.05*j)]);
+            -.16-.78*t*(.82+.05*j)]);
         }
         b.ribbon(trail,.05+.012*(j%3),'radial',.8);
       }
