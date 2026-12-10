@@ -11,6 +11,8 @@ import { resolvePair, pairTable, foldElements } from './reactions.js';
 import { EXPANSION_REGISTRY, MECHANIC_FAMILIES } from './registry.js';
 import { CombatFeed } from './CombatFeed.js';
 import { ComboSpectacle } from '../../effects/ComboSpectacle.js';
+import { ElementVolumetrics } from '../../effects/ElementVolumetrics.js';
+import { hasLimitedGraphicsMemory } from '../../atelier/AtelierCache.js';
 import { MechanicHost } from './mechanics/MechanicHost.js';
 import { ExpansionCombatAdapter } from './ExpansionCombatAdapter.js';
 import { attachStandaloneHitObserver, notifyStandaloneHit } from '../../abilities/expansion-2026/StandaloneCombat.js';
@@ -71,6 +73,17 @@ export class PackAdapter {
   constructor(app, budget = {}) {
     this.app = app;
     this.manager = new CombatStateManager(budget);
+    /**
+     * Volumetric layers in each element's character on every cast, landing and
+     * hit. It reads every event the manager is handed, so mechanics and the
+     * expansion get them too, not only the casts tagged below.
+     */
+    this.volumes = new ElementVolumetrics(app, { lowQuality: typeof navigator !== 'undefined' && hasLimitedGraphicsMemory(navigator) });
+    const submit = this.manager.submit.bind(this.manager);
+    this.manager.submit = (event) => {
+      try { this.volumes?.observe(event); } catch (error) { console.warn('[volumes]', error); }
+      return submit(event);
+    };
     this.enabled = true;
     this.cues = true;
     /** The cast (or reaction) a body going down right now belongs to. */
@@ -90,6 +103,8 @@ export class PackAdapter {
     this.mechanics = new MechanicHost(this);
     this.expansionCombat = new ExpansionCombatAdapter(this.manager, { enabled: () => this.enabled, modeVersion: () => this.combatModeEpoch, isTargetable: (id) => this._expansionTargetable(id), actorGeneration: (id) => { const dummy = this._byId.get(id); return dummy ? this.app.dummies.standGeneration?.(dummy) : undefined; } });
     app.abilities.ctx.expansionCombat = this.expansionCombat;
+    // Engines loaded before the adapter existed still need their casts seen.
+    for (const runtime of app.runtimes?.values?.() ?? []) this._wrapRuntime(runtime);
   }
 
   /* ------------------------------------------------------------------ */
@@ -198,6 +213,8 @@ export class PackAdapter {
       const meta = { uid, element, origin: [ability.origin.x, 0, ability.origin.z], isLine: (runtime ? runtime.castShapeOf(ability.element) : castShapeOf(ability.element)) !== CastShape.ZONE, castId: `cast:${++castCounter}`, landed: false, runtime, depth: 0 };
       this._meta.set(ability, meta);
       this._tracked.add(ability);
+      const zoneR = meta.isLine ? null : (runtime ? runtime.meta(ability.element)?.zoneRadius : zoneRadiusOf(ability.element));
+      this.volumes?.track(ability, { element, castId: meta.castId, isLine: meta.isLine, radius: zoneR });
       this._wrapUpdate(ability);
       if (meta.isLine && element === 'light') {
         bindGlassReflection(ability, () => this.enabled && this.mechanics.systems.worldshape, meta);
@@ -279,6 +296,7 @@ export class PackAdapter {
 
   /** Every frame, after all hits have been read. */
   update(dt) {
+    this.volumes?.update(dt);
     if (!this.enabled) {
       if (this._wasEnabled !== false) this.mechanics.clear();
       this._wasEnabled = false;
@@ -446,6 +464,7 @@ export class PackAdapter {
     if (cue.kind === 'region') this.spectacle.observeRegion(cue);
     if (cue.kind === 'reaction') {
       this.spectacle.reaction(cue);
+      this.volumes?.reaction(cue.elements, cue.position[0], cue.position[2], cue.radius, cue.intensity);
       const [a, b] = cue.elements;
       _a.set(ACCENT[a] ?? '#ffffff');
       _b.set(ACCENT[b] ?? '#ffffff');
@@ -492,6 +511,14 @@ export class PackAdapter {
         return { x, z, active: this.spectacle.active };
       },
       spectacle: () => this.spectacle,
+      volumes: () => this.volumes,
+      /** Play one element's volumetric layers (cast | trail | hit | impact) in front of the caster. */
+      volume: (element, event = 'impact', options = {}) => {
+        const c = this.app.character.position;
+        const x = options.x ?? c.x, z = options.z ?? c.z - (options.distance ?? 6);
+        this.volumes.burst(element, event, x, z, options.radius ?? (event === 'impact' ? 1.6 : 0.8));
+        return { x, z, active: this.volumes.active };
+      },
       fold: (order) => foldElements(order),
       pairs: () => pairTable(),
       registry: EXPANSION_REGISTRY,
@@ -508,6 +535,7 @@ export class PackAdapter {
     this.expansionCombat.dispose();
     if (this.app.abilities.ctx.expansionCombat === this.expansionCombat) delete this.app.abilities.ctx.expansionCombat;
     this.spectacle.dispose();
+    this.volumes?.dispose();
     this.mechanics.dispose(); this.feed.root?.remove(); this.feed.layer?.remove();
   }
 
@@ -517,6 +545,7 @@ export class PackAdapter {
     folder.add(this, 'enabled').name('on');
     folder.add(this, 'cues').name('reaction VFX');
     folder.add(this.spectacle, 'enabled').name('combo spectacle');
+    this.volumes?.buildEditor(folder);
     folder.add(this.feed, 'visible').name('reaction feed');
     folder.add(this.feed, 'showBadges').name('status badges');
     const b = this.manager.budget;
