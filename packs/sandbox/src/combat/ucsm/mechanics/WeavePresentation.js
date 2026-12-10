@@ -494,17 +494,19 @@ export function buildWeaveCue(v, g, data, kind) {
     shockwave(v, g, style, kind, 0.9);
     return true;
   }
-  if (data.weaveEffect === 'flood' && data.triangle?.length === 3) {
+  if (data.triangle?.length === 3) {
     const [a, b, c] = data.triangle.map(local);
     beam(a, b);
     beam(b, c);
     beam(c, a);
-    for (let i = 1; i < 9; i++) {
-      const t = i / 9;
-      beam(a.map((x, k) => x + (b[k] - x) * t), a.map((x, k) => x + (c[k] - x) * t), 0.12);
+    if (data.weaveEffect === 'flood') {
+      for (let i = 1; i < 9; i++) {
+        const t = i / 9;
+        beam(a.map((x, k) => x + (b[k] - x) * t), a.map((x, k) => x + (c[k] - x) * t), 0.12);
+      }
     }
     // Map the pooled unit triangle onto the real one: columns are the two
-    // edges from `a`, so no geometry is allocated per flood.
+    // edges from `a`, so no geometry is allocated per closed triangle.
     const asset = ensureWeaveFlood(v);
     const fill = vfxMesh(v, asset.geometry, asset.material, g);
     fill.name = 'weave-flood-fill';
@@ -515,8 +517,8 @@ export function buildWeaveCue(v, g, data, kind) {
       b[2] - a[2], 0, c[2] - a[2], a[2],
       0, 0, 0, 1
     );
-    attachWeaveFx(fill, v, { kind: 'flood', style: 'water', life: CUE_LIFE[kind] });
-    return true;
+    attachWeaveFx(fill, v, { kind: 'flood', style: data.weaveEffect === 'flood' ? 'water' : style, life: CUE_LIFE[kind] });
+    if (data.weaveEffect === 'flood') return true;
   }
   if (data.weaveEffect === 'quake') {
     const r = data.radius ?? 2;

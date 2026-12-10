@@ -97,33 +97,33 @@ import { LAYER } from '../../../core/Layers.js';
 
 export const CONVERGENCE_LOOK = registerLook('convergence', {
   /* --- hero surface --- */
-  glow: 1.15, // emissive multiplier on surfaces, shock and motes (× global.glow)
+  glow: 1.55, // emissive multiplier on surfaces, shock and motes (× global.glow)
   opacity: 1.0, // master alpha (× global.opacity)
-  fresnel: 1.0, // rim strength on the hero ribbons (× global.fresnel)
-  filamentSpeed: 1.0, // how fast the filaments run along the ribbons
+  fresnel: 1.35, // rim strength on the hero ribbons (× global.fresnel)
+  filamentSpeed: 1.15, // how fast the filaments run along the ribbons
   noiseScale: 1.0, // filament / mark frequency (× global.noiseFrequency)
-  noiseAmount: 1.0, // filament / breath strength (× global.noiseStrength)
+  noiseAmount: 1.05, // filament / breath strength (× global.noiseStrength)
   dissolveEdge: 0.09, // width of the burning line on the exit dissolve
   /* --- envelope (seconds) --- */
   introTime: 0.22, // reveal / spread time at the start of each layer
   outroTime: 0.6, // dissolve, cool-down and sink at the end of the impact
   /* --- motes --- */
-  moteSize: 1.0, // × global.particleSize
-  moteSpeed: 1.0, // × global.particleSpeed
+  moteSize: 1.45, // × global.particleSize
+  moteSpeed: 1.15, // × global.particleSpeed
   moteDensity: 1.0, // fraction of each layer's fixed capacity drawn (× global.particleCount)
   /* --- ground mark --- */
-  groundOpacity: 0.85, // alpha of the char / frost / water bed
-  groundGlow: 1.1, // emissive strength of the cracks, rime and rings
+  groundOpacity: 0.95, // alpha of the char / frost / water bed
+  groundGlow: 1.55, // emissive strength of the cracks, rime and rings
   /* --- shockwave --- */
-  shockTime: 0.42, // seconds for the front to reach the boundary
-  shockWidth: 0.14, // thickness of the front, in fractions of the radius
-  warp: 1.0, // strength of the refraction ring (× global.distortion)
+  shockTime: 0.44, // seconds for the front to reach the boundary
+  shockWidth: 0.18, // thickness of the front, in fractions of the radius
+  warp: 1.25, // strength of the refraction ring (× global.distortion)
   /* --- beat feedback on the impact tick (× global.explosionIntensity) --- */
-  shakeAmount: 0.32, // camera trauma (× global.cameraShake)
+  shakeAmount: 0.34, // camera trauma (× global.cameraShake)
   shakeTime: 0.45, // seconds for the shake to settle
-  flashStrength: 0.3, // screen flash in the move's edge colour
-  lightIntensity: 9, // point-light punch (× global.lightIntensity)
-  lightRadius: 11, // its reach in metres (× global.lightRadius)
+  flashStrength: 0.34, // screen flash in the move's edge colour
+  lightIntensity: 11, // point-light punch (× global.lightIntensity)
+  lightRadius: 13, // its reach in metres (× global.lightRadius)
   /* --- palette, per move: core and edge colours of every shader layer --- */
   palette: Object.fromEntries(
     Object.entries(CONVERGENCE_HERO_COLORS).map(([slug, [core, edge]]) => [slug, { core, edge }])
@@ -689,10 +689,13 @@ export function drawConvergenceArt(v, g, uid) {
   animate(signature, p.element === 'crystal' ? 'crystal-beams' : p.element, 0);
   for (const n of g.children) if (n.isMesh) bindSolidExit(v, n, 'convergence', life);
 
-  // 3 + 6. Ground marks fitted to the strike shapes; burst motes out of them.
+  // 3 + 6. Full-zone ground field + strike-shape marks; burst motes out of them.
   const { keys, shapes } = moveResources(v, p, slug);
+  if (p.radius > 0) {
+    addGround(v, g, 'convergence', keys.ground, p.radius * 1.04, { name: 'convergence-ground-zone', life, seed: 9.3, strength: 0.92 });
+  }
   shapes.forEach((s, i) => {
-    fitToShape(addGround(v, g, 'convergence', keys.ground, 1, { name: `convergence-ground-${i}`, life, seed: i * 1.7, strength: p.pattern === 'fan' ? 0.32 : p.element === 'storm' ? 0.42 : 0.65 }), s, 1.02);
+    fitToShape(addGround(v, g, 'convergence', keys.ground, 1, { name: `convergence-ground-${i}`, life, seed: i * 1.7, strength: p.pattern === 'fan' ? 0.65 : p.element === 'storm' ? 0.72 : 0.88 }), s, 1.06);
   });
   addMotes(v, g, 'convergence', keys.burst, keys.burstMat, { name: `convergenceBurst:${slug}`, life, seed: 3 });
 

@@ -688,9 +688,9 @@ export function createForm(id, palette) {
       new MeshStandardMaterial({
         color: new Color(c),
         emissive: new Color(c),
-        emissiveIntensity: [0.22, 0.47, 1.05][i],
-        metalness: [0.45, 0.54, 0.23][i],
-        roughness: [0.58, 0.33, 0.24][i],
+        emissiveIntensity: [0.28, 0.62, 1.55][i],
+        metalness: [0.52, 0.62, 0.18][i],
+        roughness: [0.48, 0.26, 0.18][i],
         flatShading: true,
         side: DoubleSide,
       }),

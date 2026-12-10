@@ -82,34 +82,34 @@ import { STANCE_HERO_COLORS } from './StanceHeroGeometry.js';
 
 export const STANCE_LOOK = registerLook('stance', {
   /* --- surfaces (mantle, accents, beat forms, phase surfaces) --- */
-  glow: 1.0, // emissive multiplier (× global.glow)
+  glow: 1.5, // emissive multiplier (× global.glow)
   opacity: 1.0, // master alpha (× global.opacity)
-  fresnel: 1.0, // rim on the surfaces (× global.fresnel)
-  filamentSpeed: 0.9, // a held form breathes slower than a strike
+  fresnel: 1.4, // rim on the surfaces (× global.fresnel)
+  filamentSpeed: 1.05, // a held form breathes slower than a strike
   noiseScale: 1.0,
-  noiseAmount: 1.0,
+  noiseAmount: 1.05,
   dissolveEdge: 0.08,
   /* --- envelope (seconds) --- */
   introTime: 0.25, // mantle / beat reveal
   outroTime: 0.22, // beat exit (never more than 70% of a beat's life)
   exitTime: 0.25, // held rig dissolve / sink before the stance runs out
   /* --- motes --- */
-  moteSize: 1.0,
-  moteSpeed: 1.0,
+  moteSize: 1.45,
+  moteSpeed: 1.15,
   moteDensity: 1.0,
   /* --- floor marks --- */
-  groundOpacity: 0.6,
-  groundGlow: 1.0,
+  groundOpacity: 0.88,
+  groundGlow: 1.55,
   /* --- shockwave --- */
-  shockTime: 0.3,
-  shockWidth: 0.12,
-  warp: 0.9,
+  shockTime: 0.34,
+  shockWidth: 0.18,
+  warp: 1.15,
   /* --- beat feedback at finisher weight; block × 0.3, reversal × 0.6 --- */
-  shakeAmount: 0.26, // camera trauma (× global.cameraShake × explosionIntensity)
-  shakeTime: 0.35, // seconds for the shake to settle
-  flashStrength: 0.24, // screen flash in the element's edge colour
-  lightIntensity: 7, // point-light punch (× global.lightIntensity)
-  lightRadius: 9, // its reach in metres (× global.lightRadius)
+  shakeAmount: 0.3, // camera trauma (× global.cameraShake × explosionIntensity)
+  shakeTime: 0.38, // seconds for the shake to settle
+  flashStrength: 0.28, // screen flash in the element's edge colour
+  lightIntensity: 10, // point-light punch (× global.lightIntensity)
+  lightRadius: 11.5, // its reach in metres (× global.lightRadius)
   /* --- palette: per stance (mantle) and per element (beats) --- */
   palette: {
     ...Object.fromEntries(Object.entries(STANCE_HERO_COLORS).map(([slug, [core, edge]]) => [slug, { core, edge }])),

@@ -57,10 +57,10 @@ export class ContactVolume {
             col+=edge*pow(d,3.)*(.22+.34*max(z,0.))*glow;
             sum.rgb+=col*a*(1.-sum.a);sum.a+=a*(1.-sum.a);
           }
-          float fade=smoothstep(0.,.095,age)*(1.-smoothstep(.45,1.,age));
-          float alpha=sum.a*fade*opacity*smoothstep(0.,.045,panel.y);
+          float fade=smoothstep(0.,.08,age)*(1.-smoothstep(.58,1.,age));
+          float alpha=sum.a*fade*opacity*1.18*smoothstep(0.,.04,panel.y);
           if(alpha<.014) discard;
-          gl_FragColor=vec4(sum.rgb/max(.001,sum.a),alpha);
+          gl_FragColor=vec4(sum.rgb/max(.001,sum.a),min(1.,alpha));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`
@@ -80,11 +80,11 @@ export class ContactVolume {
     if (age-this.started < .46 || settings.global.explosionIntensity<=0) return;
     this.started=age;
     this.mesh.position.set(x,.07,z);
-    this.mesh.material.uniforms.radius.value=Math.max(.6,Math.min(2,r*1.04));
+    this.mesh.material.uniforms.radius.value=Math.max(.95,Math.min(3.1,r*1.42));
   }
 
   update(age) {
-    const elapsed=(age-this.started)/.49;
+    const elapsed=(age-this.started)/.54;
     this.mesh.visible=elapsed>=0 && elapsed<1 && settings.global.explosionIntensity>0;
     if (!this.mesh.visible) return;
     const uniforms=this.mesh.material.uniforms;

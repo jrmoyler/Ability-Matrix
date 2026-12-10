@@ -26,77 +26,77 @@ export const WEAVE_LOOK = {
   exitTime: 0.3, // s an anchor / link takes to burn out once its combat record is gone
 
   /* --- Hero ribbons (anchor helix + link braid, one shared shader) ----- */
-  ribbonOpacity: 0.78,
-  ribbonGlow: 1.35, // HDR multiplier; > 1 is what bloom picks up
-  ribbonFlow: 2.4, // filament scroll speed along the ribbon (1/s)
-  ribbonFilaments: 18, // filament count along a unit ribbon
+  ribbonOpacity: 0.92,
+  ribbonGlow: 1.95, // HDR multiplier; > 1 is what bloom picks up
+  ribbonFlow: 2.6, // filament scroll speed along the ribbon (1/s)
+  ribbonFilaments: 20, // filament count along a unit ribbon
   ribbonNoise: 0.55, // 0..1 how much simplex noise breaks the filaments up
   ribbonNoiseScale: 3.2, // noise frequency along the ribbon
   ribbonSway: 0.04, // m of lateral breathing; capped at 0.04 so links stay inside their capsule
   ribbonEdge: 0.6, // 0..1 softness of the ribbon's long edges
 
   /* --- Ground sigil under each anchor ---------------------------------- */
-  sigilRadius: 0.95, // m, the rosette's outer radius
-  sigilOpacity: 0.72,
-  sigilGlow: 1.15,
-  sigilSpin: 0.22, // turns per second of the rune bands (0 in reduced motion)
-  sigilRunes: 14, // rune notches around the band
+  sigilRadius: 1.55, // m, the rosette's outer radius
+  sigilOpacity: 0.94,
+  sigilGlow: 1.85,
+  sigilSpin: 0.24, // turns per second of the rune bands (0 in reduced motion)
+  sigilRunes: 16, // rune notches around the band
   sigilCountdown: 0.9, // 0..1 strength of the remaining-life arc around the rim
   sigilDamage: 0.8, // 0..1 how much a wounded anchor's sigil cracks and stutters
 
   /* --- Anchor motes (GPU points orbiting each pylon) ------------------- */
-  moteSize: 1.0, // × base point size
-  moteOpacity: 0.75,
-  moteRise: 1.6, // m the motes climb before they wrap
-  moteSwirl: 1.0, // × orbit speed
-  moteRadius: 0.55, // m orbit radius at the pylon foot
+  moteSize: 1.55, // × base point size
+  moteOpacity: 0.95,
+  moteRise: 2.35, // m the motes climb before they wrap
+  moteSwirl: 1.15, // × orbit speed
+  moteRadius: 0.72, // m orbit radius at the pylon foot
 
   /* --- Link motes (the twenty points scrolling along each braid) ------- */
-  linkMoteSize: 1.0, // × base point size
-  linkMoteOpacity: 0.75,
+  linkMoteSize: 1.5, // × base point size
+  linkMoteOpacity: 0.95,
 
   /* --- Link sparks (second point system riding each link) -------------- */
-  sparkSize: 1.0,
-  sparkOpacity: 0.85,
-  sparkSpeed: 1.0, // × travel speed along the link
-  sparkScatter: 0.8, // 0..1 how far sparks leave the braid (stays inside the capsule)
+  sparkSize: 1.45,
+  sparkOpacity: 1.0,
+  sparkSpeed: 1.15, // × travel speed along the link
+  sparkScatter: 0.85, // 0..1 how far sparks leave the braid (stays inside the capsule)
 
   /* --- Link ground strip ------------------------------------------------ */
-  scorchOpacity: 0.55,
-  scorchGlow: 0.9,
+  scorchOpacity: 0.88,
+  scorchGlow: 1.65,
   scorchNoise: 2.6, // noise frequency of the burnt / frosted / wet trail
 
   /* --- Cue shockwaves (break, expiry, chain, flood, quake, shatter) ---- */
-  shockWidth: 0.22, // 0..1 band width of the travelling ring
-  shockGlow: 1.6,
-  shockOpacity: 0.9,
-  shockGrowth: 0.35, // extra radius (× cue radius) the ring travels past its start
-  floodOpacity: 0.55, // the flooded triangle's fill
+  shockWidth: 0.25, // 0..1 band width of the travelling ring
+  shockGlow: 2.3,
+  shockOpacity: 0.95,
+  shockGrowth: 0.42, // extra radius (× cue radius) the ring travels past its start
+  floodOpacity: 0.85, // the flooded triangle's fill
 
   /* --- Heat / air shimmer (screen-space distortion proxy) -------------- */
-  shimmerStrength: 0.5,
+  shimmerStrength: 0.65,
   shimmerScale: 2.2,
-  shimmerSpeed: 1.1,
-  shimmerHeight: 1.9, // m the shimmer column rises over a pylon
+  shimmerSpeed: 1.15,
+  shimmerHeight: 2.3, // m the shimmer column rises over a pylon
 
   /* --- Beats: camera, screen and light on the cue that lands ---------- */
   // Shake is trauma (0..1) handed to `app.shake.add`, which applies
   // settings.global.cameraShake itself. Flash is the screen-flash strength,
   // scaled by settings.global.explosionIntensity. A beat at 0 does nothing.
-  arriveShake: 0.04, // an anchor planting
-  breakShake: 0.18, // an anchor shattered by damage — the loudest weave beat
-  breakFlash: 0.32,
-  chainShake: 0.12, // storm arcs jumping between enemies
-  chainFlash: 0.22,
-  quakeShake: 0.3, // tectonic triangulation's quake
-  quakeFlash: 0.16,
-  burstShake: 0.08, // flood, shatter and draft
-  burstFlash: 0.12,
-  expireShake: 0.05, // an anchor running out of time
-  lightPunch: 5.0, // peak intensity of the point light thrown on break / burst
-  lightReach: 7.0, // m reach of that light (× settings.global.lightRadius)
-  decalLife: 1.6, // s the ground mark of a break / burst lingers
-  decalStrength: 0.9, // intensity of that mark
+  arriveShake: 0.07, // an anchor planting
+  breakShake: 0.22, // an anchor shattered by damage — the loudest weave beat
+  breakFlash: 0.36,
+  chainShake: 0.16, // storm arcs jumping between enemies
+  chainFlash: 0.26,
+  quakeShake: 0.34, // tectonic triangulation's quake
+  quakeFlash: 0.2,
+  burstShake: 0.12, // flood, shatter and draft
+  burstFlash: 0.16,
+  expireShake: 0.06, // an anchor running out of time
+  lightPunch: 7.5, // peak intensity of the point light thrown on break / burst
+  lightReach: 9.0, // m reach of that light (× settings.global.lightRadius)
+  decalLife: 1.9, // s the ground mark of a break / burst lingers
+  decalStrength: 1.0, // intensity of that mark
 
   /* --- Palettes: core → mid → edge → tail ------------------------------ */
   voidA: '#edebfa', voidB: '#a48cc1', voidC: '#514156', voidD: '#27232d',

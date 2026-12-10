@@ -1,8 +1,9 @@
-import { Color, DoubleSide, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
+import { AdditiveBlending, Color, CylinderGeometry, DoubleSide, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
 import { Ability as BaseAbility } from '../../Ability.js';
 import { installVoidIdentity } from '../../void-identity/VoidRigs.js';
 import { settings } from '../../../config/settings.js';
 import { LAYER } from '../../../core/Layers.js';
+import { noiseGLSL } from '../../../shaders/lib/noise.glsl.js';
 import { ExpansionAtmosphere, addCommonEditorControls, prefersReducedMotion } from '../ExpansionAtmosphere.js';
 import { bindExpansionCombat } from '../StandaloneCombat.js';
 import { impactForce } from '../ImpactForce.js';
@@ -109,22 +110,76 @@ const entries = [
 const floorVertex =
   'varying vec2 vUv;void main(){vUv=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const floorFragment = (index) => `
+${noiseGLSL}
 varying vec2 vUv;
-uniform vec3 uColor;
-uniform float uTime, uAlpha, uSides, uPulse;
-float line(float d,float width){return 1.-smoothstep(width,width+.012,abs(d));}
+uniform vec3 uColor, uCore, uDeep;
+uniform float uTime, uAlpha, uSides, uPulse, uGlow;
+float line(float d,float width){return 1.-smoothstep(width,width+.016,abs(d));}
 void main(){
   vec2 p=vUv;
   float r=length(vUv), a=atan(vUv.y,vUv.x);
-  float edge=1.-smoothstep(.014,.034,abs(r-.91));
-  float dash=step(.13,cos(a*uSides*3.));
-  float etched=1.-smoothstep(.008,.019,abs(r-.69-.06*cos(a*uSides)));
-  float ripples=.5+.5*cos(23.*r-2.7*uTime);
-  float face=(1.-smoothstep(.7,.96,r))*(.16+.08*ripples);
+  if(r>1.0)discard;
+  float n1=fbm3(vec3(vUv*2.8,uTime*.35));
+  float n2=fbm3(vec3(vUv*5.6+vec2(n1*.65,-n1*.55),uTime*.55));
+  float swirl=fbm3(vec3(vec2(cos(a*2.+uTime*.6),sin(a*2.+uTime*.6))*r*3.0,uTime*.4));
+  float bodyMask=smoothstep(1.0,.32,r+n1*.16);
+  float innerCrater=smoothstep(.68,.08,r+n2*.12);
+  float cracks=smoothstep(.56,.82,abs(n2*2.-1.))*smoothstep(.95,.18,r);
+  float rimBand=exp(-18.*(r-.82+n1*.06)*(r-.82+n1*.06))*(.55+.45*swirl);
   ${engravings[index]}
-  float signal=motif*(1.-smoothstep(.72,.93,r))*.96+edge*(.11+.21*dash)+etched*.16+uPulse*(1.-smoothstep(.02,.1,abs(r-fract(uTime*1.6))));
-  float alpha=uAlpha*clamp(face+signal,0.,.85);if(alpha<.008)discard;
-  gl_FragColor=vec4(mix(uColor*.09,uColor*1.45,clamp(signal,0.,1.)),alpha);
+  float engraved=motif*smoothstep(.94,.55,r)*.78;
+  float dr=r-(.15+fract(uTime*1.35)*.82);
+  float shock=uPulse*exp(-38.*dr*dr);
+  float field=clamp(innerCrater*.48+cracks*.58+rimBand*.72+engraved*.68+shock*1.25,0.,1.5);
+  vec3 col=mix(uDeep,uColor,smoothstep(.08,.58,field));
+  col=mix(col,uCore,smoothstep(.52,1.15,field+uPulse*.35));
+  col*=1.0+uGlow*.42*smoothstep(.45,1.2,field);
+  col=clamp(col,vec3(0.),vec3(6.));
+  float alpha=uAlpha*clamp(bodyMask*.62+field*.55,0.,.92)*smoothstep(1.0,.74,r+n1*.08);
+  if(alpha<.008)discard;
+  gl_FragColor=vec4(col,alpha);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+const auraVertex = `
+varying vec2 vUv;
+varying vec3 vNormalV, vViewDir;
+uniform float uTime, uPulse;
+void main(){
+  vUv=uv;
+  vec3 pos=position;
+  float swell=1.0+0.14*sin(uv.y*3.14159)+0.16*uPulse;
+  float twist=uv.y*1.4-uTime*1.1;
+  pos.xz*=swell;
+  pos.x+=sin(twist)*0.08*uv.y;
+  pos.z+=cos(twist)*0.08*uv.y;
+  vec4 mv=modelViewMatrix*vec4(pos,1.0);
+  vNormalV=normalMatrix*normal;
+  vViewDir=-mv.xyz;
+  gl_Position=projectionMatrix*mv;
+}`;
+
+const auraFragment = `
+${noiseGLSL}
+varying vec2 vUv;
+varying vec3 vNormalV, vViewDir;
+uniform vec3 uColor, uCore, uDeep;
+uniform float uTime, uAlpha, uPulse, uGlow;
+void main(){
+  vec3 nV=vNormalV/max(length(vNormalV),1e-4);
+  vec3 vV=vViewDir/max(length(vViewDir),1e-4);
+  float fresnel=pow(clamp(1.0-abs(dot(nV,vV)),0.0,1.0),1.8);
+  float wisps=fbm3(vec3(vUv.x*5.0,vUv.y*3.2-uTime*1.35,uTime*.45));
+  float streaks=smoothstep(.35,.82,wisps);
+  float vertical=smoothstep(0.0,.18,vUv.y)*smoothstep(1.0,.28,vUv.y);
+  float edgeGlow=(fresnel*.75+.25)*streaks*vertical*(.75+.65*uPulse);
+  vec3 col=mix(uDeep,uColor,smoothstep(.1,.55,wisps));
+  col=mix(col,uCore,smoothstep(.55,.95,streaks+fresnel*.35+uPulse*.3));
+  col=clamp(col*(.85+uGlow*.65),vec3(0.),vec3(6.));
+  float a=clamp(uAlpha*edgeGlow*.68,0.,1.);
+  if(a<.008)discard;
+  gl_FragColor=vec4(col,a);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -234,9 +289,12 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
         side: DoubleSide,
         uniforms: {
           uColor: { value: new Color(palette[1]) },
+          uCore: { value: new Color(palette[2]) },
+          uDeep: { value: new Color(palette[0]).multiplyScalar(0.32) },
           uTime: { value: 0 },
           uAlpha: { value: 0 },
           uPulse: { value: 0 },
+          uGlow: { value: 1 },
           uSides: { value: 3 + (index % 7) },
         },
         vertexShader: floorVertex,
@@ -246,6 +304,29 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       this.floor.rotation.x = -Math.PI / 2;
       this.floor.layers.set(LAYER.VFX);
       this.group.add(this.floor);
+      this.auraMaterial = new ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: AdditiveBlending,
+        side: DoubleSide,
+        uniforms: {
+          uColor: { value: new Color(palette[1]) },
+          uCore: { value: new Color(palette[2]) },
+          uDeep: { value: new Color(palette[0]).multiplyScalar(0.45) },
+          uTime: { value: 0 },
+          uAlpha: { value: 0 },
+          uPulse: { value: 0 },
+          uGlow: { value: 1 },
+        },
+        vertexShader: auraVertex,
+        fragmentShader: auraFragment,
+      });
+      const auraGeo = new CylinderGeometry(0.86, 1.0, 2.8, 32, 12, true);
+      auraGeo.translate(0, 1.4, 0);
+      this.aura = new Mesh(auraGeo, this.auraMaterial);
+      this.aura.layers.set(LAYER.VFX);
+      this.aura.renderOrder = 10;
+      this.group.add(this.aura);
       this.end = new Vector3();
       this.queryPoint = new Vector3();
       this.marked = new Set();
@@ -255,25 +336,36 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
     }
     createParticles() {
       const contact = {
-        earth: ['CHIP', .20, 2.2], crystal: ['CHIP', .15, 1.8],
-        sound: ['RING', .14, 1.2], light: ['STREAK', .18, 2.6],
-        holy: ['DROPLET', .14, 1.0], gravity: ['STREAK', .13, 1.6],
-        void: ['CHIP', .13, 1.3], illusion: ['LEAF', .16, 1.1],
-        force: ['STREAK', .15, 2.2],
+        earth: ['CHIP', .24, 2.5], crystal: ['CHIP', .18, 2.1],
+        sound: ['RING', .18, 1.5], light: ['STREAK', .22, 2.9],
+        holy: ['DROPLET', .18, 1.3], gravity: ['STREAK', .17, 1.9],
+        void: ['CHIP', .17, 1.6], illusion: ['LEAF', .20, 1.4],
+        force: ['STREAK', .19, 2.5],
       }[element];
       this.fx = new ExpansionAtmosphere(this.ctx, id, {
         colors: [palette[2], palette[1], palette[0], palette[0]],
         shape: contact[0],
-        rate: 25,
+        rate: 36,
         speed: contact[2],
         size: contact[1],
-        life: 0.76,
-        radius: 0.25,
+        life: 0.92,
+        radius: 0.45,
+      });
+      this.auraFx = new ExpansionAtmosphere(this.ctx, `${id}-aura`, {
+        colors: [palette[2], palette[1], palette[0], palette[0]],
+        shape: 'SOFT',
+        rate: 22,
+        speed: 1.15,
+        size: 0.28,
+        life: 1.15,
+        radius: 1.1,
+        spread: 0.9,
       });
     }
     onSpawn() {
       clearRule(this);
       this.fx.reset();
+      this.auraFx?.reset();
       this.marked.clear();
       this.history.clear();
       this.memories.length = 0;
@@ -313,11 +405,17 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
     }
     punch() {
       this.pulse = 1;
-      this.lightBoost = 3.2;
-      this.fx.cue(this.position, this.config.zoneRadius * 0.7);
-      this.fx.burst(this.position, 30, {
-        radius: this.config.zoneRadius * 0.38, speed: this.fx.speed * 2.7,
-        size: this.fx.size, life: 0.72, spread: 1.10,
+      this.lightBoost = 4.8;
+      this.ctx.shake?.add?.(0.18 * settings.global.explosionIntensity);
+      this.ctx.flash?.trigger?.(this.floorMaterial.uniforms.uColor.value, 0.09 * settings.global.explosionIntensity);
+      this.fx.cue(this.position, this.config.zoneRadius * 0.88);
+      this.fx.burst(this.position, 42, {
+        radius: this.config.zoneRadius * 0.48, speed: this.fx.speed * 2.9,
+        size: this.fx.size * 1.15, life: 0.85, spread: 1.15,
+      });
+      this.auraFx?.burst(this.position, 28, {
+        radius: this.config.zoneRadius * 0.55, speed: 1.85,
+        size: 0.34, life: 1.1, spread: 1.0,
       });
     }
     intercept(x, z) {
@@ -333,7 +431,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
     }
     onTravel(dt) {
       this.rule.travel?.(this);
-      this.fx.update(dt, this.position, 0.72);
+      this.fx.update(dt, this.position, 1.1);
+      this.auraFx?.update(dt, this.position, 0.75);
       this.renderForm(dt, 0, 1);
     }
     onImpact() {
@@ -344,7 +443,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
     onFade(dt, t) {
       if (this.phase === 'impact') this.rule.step?.(this, t);
       if (t >= 1) clearRule(this);
-      this.fx.update(dt, this.position, 0.38 * Math.max(0, 2 - t));
+      this.fx.update(dt, this.position, 0.58 * Math.max(0, 2 - t));
+      this.auraFx?.update(dt, this.position, 0.52 * Math.max(0, 2 - t));
       this.renderForm(dt, Math.min(1, t), Math.max(0, Math.min(1, 2 - t)));
     }
     renderForm(dt, t, fade) {
@@ -488,10 +588,26 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
         : -heading;
       this.floor.scale.setScalar(this.config.zoneRadius);
       const u = this.floorMaterial.uniforms;
-      u.uAlpha.value = (travel ? 0.25 + 0.43 * this.u : 0.93) * fade * this.config.floorStrength;
+      const glowScale = settings.global.glow * settings.global.shaderIntensity;
+      u.uAlpha.value = (travel ? 0.35 + 0.45 * this.u : 0.96) * fade * this.config.floorStrength * settings.global.opacity;
       u.uTime.value = pace;
       u.uPulse.value = this.pulse;
+      u.uGlow.value = glowScale;
       u.uColor.value.set(this.config.accent);
+      if (this.aura) {
+        const au = this.auraMaterial.uniforms;
+        this.aura.position.copy(travel ? this.position : this.end);
+        this.aura.position.y = 0.04;
+        const auraR = (travel ? 0.45 + 0.55 * this.u : 0.72 + 0.14 * Math.sin(pace * 2.6)) * this.config.zoneRadius * 0.62;
+        const auraH = (travel ? 0.5 + 0.5 * this.u : 0.95 + 0.22 * this.pulse) * (0.35 + 0.65 * fade);
+        this.aura.scale.set(auraR, auraH, auraR);
+        au.uTime.value = pace;
+        au.uPulse.value = this.pulse;
+        au.uGlow.value = glowScale;
+        au.uColor.value.set(this.config.accent);
+        au.uAlpha.value = (travel ? 0.42 : 0.85) * fade * settings.global.opacity;
+        this.aura.visible = au.uAlpha.value > 0.01;
+      }
       // Keep the field anchored to the destination throughout travel; the wheel
       // cuts only the road it has reached. The zone spells unfold on arrival.
       const field = this.response.material.uniforms;
@@ -512,7 +628,7 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       if (this.returnedShots) updateReturnedShots(this.returnedShots, this, fade);
       field.radius.value = this.config.zoneRadius;
       field.distanceAlong.value = this.length;
-      field.glow.value = settings.global.glow * settings.global.shaderIntensity;
+      field.glow.value = glowScale;
       field.tint.value.set(this.config.accent);
       field.rotation.value = f.rotation.y - heading;
       field.formScale.value = scale;
@@ -531,7 +647,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
         field.transfer.value = interval - Math.floor(interval);
       }
       this.form.materials[1].color.set(this.config.accent);
-      this.form.materials[2].emissiveIntensity = 1 + 0.8 * this.pulse;
+      this.form.materials[1].emissiveIntensity = 0.62 + 0.35 * Math.sin(pace * 3.1) + 0.55 * this.pulse;
+      this.form.materials[2].emissiveIntensity = 1.55 + 1.15 * this.pulse + 0.28 * Math.sin(pace * 4.2);
     }
     onDestroy() {
       clearRule(this);
@@ -541,6 +658,8 @@ function candidate([id, label, element, palette, radius, speed, lifetime, hint],
       clearRule(this);
       this.floor.geometry.dispose();
       this.floorMaterial.dispose();
+      this.aura?.geometry.dispose();
+      this.auraMaterial?.dispose();
       this.form.dispose();
       if (this.returnedShots) {
         this.returnedShots.dispose();

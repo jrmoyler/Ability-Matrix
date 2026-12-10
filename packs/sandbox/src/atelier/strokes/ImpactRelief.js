@@ -5,14 +5,14 @@ import { frame } from '../../core/FrameUniforms.js';
 import { reliefGeometry } from './ReliefGeometry.js';
 import { finishFor } from './finishes.js';
 
-const capacity=6, life=1.15;
+const capacity=6, life=1.75;
 export class ImpactRelief {
   constructor(group,spell) {
     const [crust,face,tip]=finishFor(spell);
     const geometry=reliefGeometry(spell.element);
     // These moving foreground subjects repeatedly cross their own contact trail.
     // Leave space around the maple wings, husks and lamprey head.
-    this.footprintScale=spell.reliefScale ?? ({'samara-return':.65,'lantern-husks':.73})[spell.id] ?? 1;
+    this.footprintScale=spell.reliefScale ?? ({'samara-return':.78,'lantern-husks':.84})[spell.id] ?? 1.22;
     this.birth=new InstancedBufferAttribute(new Float32Array(capacity),1);
     geometry.setAttribute('birth',this.birth);
     this.mesh=new InstancedMesh(geometry,new ShaderMaterial({
@@ -23,10 +23,10 @@ export class ImpactRelief {
         attribute float mineral,birth; uniform float clock;
         varying float ink,age; varying vec3 vLocal,vNormal;
         void main(){
-          age=clamp((clock-birth)/1.15,0.,1.);
+          age=clamp((clock-birth)/1.75,0.,1.);
           vec3 p=position;
-          p.xz*=.33+.67*smoothstep(0.,.36,age);
-          p.y*=smoothstep(0.,.18,age)*(1.-.85*smoothstep(.57,1.,age));
+          p.xz*=.38+.62*smoothstep(0.,.28,age);
+          p.y*=smoothstep(0.,.14,age)*(1.-.85*smoothstep(.65,1.,age));
           ink=mineral;vLocal=position;
           vNormal=normalize(mat3(modelViewMatrix)*mat3(instanceMatrix)*normal);
           gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p,1.);
@@ -35,14 +35,14 @@ export class ImpactRelief {
         uniform float glow,opacity; uniform vec3 crust,face,tip;
         varying float ink,age;varying vec3 vLocal,vNormal;
         void main(){
-          float fade=(1.-smoothstep(.65,1.,age))*smoothstep(0.,.045,age);
+          float fade=(1.-smoothstep(.72,1.,age))*smoothstep(0.,.04,age);
           if(fade*opacity<.02)discard;
           float bed=.55+.45*abs(dot(normalize(vNormal),normalize(vec3(-.45,.72,.64))));
-          float wave=exp(-8.*abs(length(vLocal.xz)-age*1.55));
+          float wave=exp(-7.*abs(length(vLocal.xz)-age*1.65));
           float grain=.5+.5*sin(17.*vLocal.y+9.*vLocal.z+2.*sin(6.*vLocal.x));
-          vec3 stone=mix(crust*.7,face,smoothstep(.13,.94,ink)*(.5+.35*grain));
-          vec3 color=stone*bed+tip*(.16+.77*wave)*ink*ink*glow;
-          gl_FragColor=vec4(color,fade*opacity*(.74+.24*ink));
+          vec3 stone=mix(crust*.65,face,smoothstep(.13,.94,ink)*(.52+.38*grain));
+          vec3 color=stone*bed+tip*(.24+1.05*wave)*ink*ink*glow;
+          gl_FragColor=vec4(color,fade*opacity*(.82+.18*ink));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`
@@ -72,7 +72,7 @@ export class ImpactRelief {
     // leave the youngest relief intact until the oldest has had time to rise.
     if(age-site.born<.38)return;
     Object.assign(site,{x,z,r,born:age});
-    const size=Math.max(.43,Math.min(2.15,r*.91*this.footprintScale));
+    const size=Math.max(.62,Math.min(2.95,r*1.12*this.footprintScale));
     this.matrix.makeRotationY(index*2.39996).multiplyScalar(size);
     this.matrix.elements[15]=1;
     this.matrix.setPosition(x,.045,z);
