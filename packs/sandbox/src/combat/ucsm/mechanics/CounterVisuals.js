@@ -88,37 +88,37 @@ const PALETTE = {
 
 export const COUNTER_LOOK = registerLook('counter', {
   /* --- hero veil --- */
-  glow: 1.2, // emissive multiplier on veil, trail, shock and motes (× global.glow)
-  perfectGlow: 1.7, // extra burn while the perfect window is open
+  glow: 1.65, // emissive multiplier on veil, trail, shock and motes (× global.glow)
+  perfectGlow: 2.2, // extra burn while the perfect window is open
   opacity: 1.0, // master alpha (× global.opacity)
-  fresnel: 1.1, // rim on the veil (× global.fresnel)
-  filamentSpeed: 1.4, // filaments run faster than on other families: it is a reflex
+  fresnel: 1.45, // rim on the veil (× global.fresnel)
+  filamentSpeed: 1.5, // filaments run faster than on other families: it is a reflex
   noiseScale: 1.0,
-  noiseAmount: 1.0,
+  noiseAmount: 1.05,
   dissolveEdge: 0.08,
   /* --- envelope (seconds) --- */
   introTime: 0.08, // the guard snaps up: the whole window is under half a second
-  outroTime: 0.3, // exit of the return's impact layers
-  exitTime: 0.12, // guard dissolve / sink before the window closes
+  outroTime: 0.34, // exit of the return's impact layers
+  exitTime: 0.14, // guard dissolve / sink before the window closes
   /* --- motes --- */
-  moteSize: 1.0,
-  moteSpeed: 1.2,
+  moteSize: 1.5,
+  moteSpeed: 1.3,
   moteDensity: 1.0,
   /* --- ward mark --- */
-  groundOpacity: 0.7,
-  groundGlow: 1.2,
-  wardRadius: 1.4, // metres around the caster's feet
+  groundOpacity: 0.92,
+  groundGlow: 1.65,
+  wardRadius: 2.15, // metres around the caster's feet
   /* --- return --- */
-  trailBleed: 0.3, // seconds for the trail to bleed out after the hit
-  shockTime: 0.3,
-  shockWidth: 0.16,
-  warp: 1.0,
+  trailBleed: 0.38, // seconds for the trail to bleed out after the hit
+  shockTime: 0.34,
+  shockWidth: 0.22,
+  warp: 1.25,
   /* --- beat feedback on the return's landing (× global.explosionIntensity) --- */
-  shakeAmount: 0.22, // camera trauma (× global.cameraShake)
-  shakeTime: 0.3, // seconds for the shake to settle
-  flashStrength: 0.22, // screen flash in the move's edge colour
-  lightIntensity: 6, // point-light punch (× global.lightIntensity)
-  lightRadius: 8, // its reach in metres (× global.lightRadius)
+  shakeAmount: 0.28, // camera trauma (× global.cameraShake)
+  shakeTime: 0.34, // seconds for the shake to settle
+  flashStrength: 0.28, // screen flash in the move's edge colour
+  lightIntensity: 9.5, // point-light punch (× global.lightIntensity)
+  lightRadius: 11, // its reach in metres (× global.lightRadius)
   palette: PALETTE
 });
 

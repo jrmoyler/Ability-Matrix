@@ -5,6 +5,8 @@ import { motionSpec } from '../abilities/motion/MotionBind.js';
 import { getColor } from '../utils/color.js';
 import { ImpactRelief } from './strokes/ImpactRelief.js';
 import { ContactVolume } from './strokes/ContactVolume.js';
+import { AtelierGroundField } from './strokes/AtelierGroundField.js';
+import { finishFor } from './strokes/finishes.js';
 import { Gesture } from './strokes/Gesture.js';
 import { paths } from './strokes/paths.js';
 import { ContactLight } from './ContactLight.js';
@@ -12,6 +14,15 @@ import { Ability, AbilityPhase } from '../abilities/Ability.js';
 import { settings } from '../config/settings.js';
 import { createForceImpact } from '../abilities/force-identity/ForceImpact.js';
 import { installVoidIdentity } from '../abilities/void-identity/VoidRigs.js';
+import { ExpansionAtmosphere } from '../abilities/expansion-2026/ExpansionAtmosphere.js';
+
+const ELEMENT_PARTICLE_SHAPE = {
+  fire: 'SOFT', frost: 'CHIP', storm: 'STREAK', water: 'DROPLET', earth: 'CHIP',
+  crystal: 'CHIP', wind: 'STREAK', sound: 'RING', nature: 'LEAF', poison: 'SMOKE',
+  light: 'STREAK', holy: 'SOFT', cosmic: 'SOFT', gravity: 'STREAK', shadow: 'SMOKE',
+  void: 'CHIP', blood: 'DROPLET', arcane: 'SOFT', illusion: 'LEAF', time: 'RING',
+  motion: 'STREAK', tech: 'STREAK', force: 'STREAK'
+};
 
 // Art is authored in metres in a local frame. The same transform places its
 // visible contact and its hit volume in the arena, including rotated casts.
@@ -24,7 +35,19 @@ export function abilityFor(spell) {
       this.gesture = paths[spell.id] ? new Gesture(this.group, spell) : null;
       this.relief = this.gesture ? new ImpactRelief(this.group, spell) : null;
       this.contactVolume = this.gesture ? new ContactVolume(this.group, spell) : null;
+      this.groundField = new AtelierGroundField(this.group, spell);
       this.contactLight = new ContactLight(context, spell);
+      const [crust, face, tip] = finishFor(spell);
+      this.atelierFx = new ExpansionAtmosphere(context, `atelier-${spell.element}`, {
+        colors: [tip, face, crust, crust],
+        shape: ELEMENT_PARTICLE_SHAPE[spell.element] ?? 'SOFT',
+        rate: 28,
+        speed: 1.55,
+        size: 0.2,
+        life: 0.95,
+        radius: Math.max(0.55, (spell.radius ?? 2.2) * 0.32),
+      });
+      this.strikePoint = new Vector3();
       this.lightPoint = new Vector3();
       this.struck = new Map();
       this.targets = [];
@@ -76,6 +99,8 @@ export function abilityFor(spell) {
       this.contactLight.reset();
       this.contactVolume?.reset();
       this.relief?.reset();
+      this.groundField.reset();
+      this.atelierFx.reset();
       this.gesture?.reset(this.length, this.contactLight.reduced);
       this.contacted = false;
       this.struck.clear();
@@ -97,13 +122,20 @@ export function abilityFor(spell) {
       }
       this.contacted = true;
       if (!this.contactLight.reduced) this.relief?.strike(this.age, x, z, radius);
+      this.groundField.strike(this.age, x, z, radius);
       const dx = this.direction.x, dz = this.direction.z;
       const wx = this.group.position.x + (dz * x + dx * z) * this.scale;
       const wz = this.group.position.z + (dz * z - dx * x) * this.scale;
       const r = radius * this.scale;
       if (this.contactLight.stamp(this.age, wx, wz, r)) {
-        this.lightBoost = 1.8;
+        this.lightBoost = 2.8;
         this.contactVolume?.strike(this.age, x, z, radius);
+        this.strikePoint.set(wx, 0.25, wz);
+        this.atelierFx.cue(this.strikePoint, Math.max(1.2, r * 1.15));
+        this.atelierFx.burst(this.strikePoint, 26, {
+          radius: Math.max(0.4, r * 0.45), speed: 2.6, size: 0.24, life: 0.85, spread: 1.05
+        });
+        this.ctx.shake?.add?.(0.12 * settings.global.explosionIntensity);
       }
       if (this.ctx.expansionOwnerId) {
         const disc = this.contacts[this.contactCount] ??= {};
@@ -165,13 +197,14 @@ export function abilityFor(spell) {
         this.phase = t >= 0.88 ? AbilityPhase.FADE : this.contacted ? AbilityPhase.IMPACT : AbilityPhase.TRAVEL;
         if (spell.cast === 'zone' && this.contacted) this.u = 1;
       }
-      this.gesture?.update(this.age / this.duration);
+      const t = this.age / this.duration;
+      this.gesture?.update(t);
       this.contactVolume?.update(this.age);
-      this.relief?.update(this.age, this.age / this.duration);
+      this.relief?.update(this.age, t);
+      this.groundField.update(this.age, t, this.fullReach, this.contactLight.reduced);
       // A light on the floor plane contributes almost nothing to its diffuse
       // surface. Carry it with the visible stroke, then light the actual bank,
       // doorway or landing site. Gameplay keeps its original horizontal front.
-      const t = this.age / this.duration;
       if (this.gesture?.lightPoint(t, this.lightPoint)) {
         this.lightPoint.applyMatrix4(this.group.matrix);
       } else {
@@ -182,6 +215,7 @@ export function abilityFor(spell) {
         this.lightPoint.lerp(this.contactLight.point, weight * weight);
       }
       this.lightPoint.y = Math.max(0.65, this.lightPoint.y);
+      this.atelierFx.update(dt, this.lightPoint, (1 - t * 0.65));
       if (this.light) {
         const { lightColor, lightIntensity, lightRadius } = this.config;
         const radiance = lightIntensity * Math.sin(Math.PI * t) * this.lightShimmer();

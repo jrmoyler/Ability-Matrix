@@ -560,13 +560,13 @@ const SURFACE_FRAGMENT = /* glsl */ `
     float burn = keep * (1.0 - smoothstep(0.0, max(uEdge, 0.005), n01 - threshold)) * step(0.001, uOutro);
     if (keep < 0.5 || reveal < 0.002) discard;
 
-    vec3 col = mix(tint, tintB, clamp(n01 * 0.7 + rim * 0.35, 0.0, 1.0));
-    col *= 1.0 + pulse * 0.9 + rim * 0.7;
-    col += tintB * burn * 3.0;
-    float alpha = (0.26 + 0.56 * across) * (0.7 + 0.3 * pulse) * ends * reveal * uOpacity;
-    alpha = clamp(alpha * (0.85 + 0.15 * uStrength) + burn * 0.5, 0.0, 1.0) * uFade;
+    vec3 col = mix(tint, tintB, clamp(n01 * 0.65 + rim * 0.45, 0.0, 1.0));
+    col *= 1.15 + pulse * 1.35 + rim * 1.15;
+    col += tintB * burn * 3.4;
+    float alpha = (0.38 + 0.58 * across) * (0.72 + 0.32 * pulse) * ends * reveal * uOpacity;
+    alpha = clamp(alpha * (0.88 + 0.16 * uStrength) + burn * 0.55, 0.0, 1.0) * uFade;
     if (alpha < 0.003) discard;
-    gl_FragColor = vec4(col * uGlow * uGlobalGlow * uShaderIntensity * (0.9 + 0.2 * uStrength) * uFade, alpha);
+    gl_FragColor = vec4(col * uGlow * uGlobalGlow * uShaderIntensity * (0.95 + 0.24 * uStrength) * uFade, alpha);
   }
 `;
 
@@ -615,39 +615,39 @@ const MOTE_VERTEX = /* glsl */ `
 
   void main() {
     float seed = aSeed + uSeed * 0.137;
-    float rate = (0.22 + 0.18 * hash11(seed * 13.1)) * uSpeed / uMoteLife;
+    float rate = (0.24 + 0.20 * hash11(seed * 13.1)) * uSpeed / uMoteLife;
     float phase = fract(clock * rate + hash11(seed * 7.7));
     vec3 base = position;
     vec3 p = base;
     float fade = sin(phase * 3.14159265);
 
   #if defined(STYLE_RISE)
-    p.y += phase * 0.9;
-    p.xz += (hash21(seed) - 0.5) * 0.35 * phase;
-    p += curlNoise(base * 0.8 + vec3(0.0, clock * 0.3, seed)) * 0.06 * uNoise * uTurbulence;
+    p.y += phase * 1.9;
+    p.xz += (hash21(seed) - 0.5) * 0.55 * phase;
+    p += curlNoise(base * 0.8 + vec3(0.0, clock * 0.35, seed)) * 0.11 * uNoise * uTurbulence;
   #elif defined(STYLE_FALL)
-    p.y += (0.5 - phase) * 0.8;
-    p.xz += vec2(sin(phase * TAU + seed), cos(phase * TAU * 0.7 + seed)) * 0.08 * uTurbulence;
+    p.y += (0.8 - phase) * 1.5;
+    p.xz += vec2(sin(phase * TAU + seed), cos(phase * TAU * 0.7 + seed)) * 0.15 * uTurbulence;
   #elif defined(STYLE_ORBIT)
-    float a = phase * TAU * 0.4;
+    float a = phase * TAU * 0.55;
     p.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * base.xz;
-    p.y += sin(phase * TAU + seed) * 0.12;
+    p.y += sin(phase * TAU + seed) * 0.28 + 0.18;
   #elif defined(STYLE_GATHER)
     // Pulled from outside the footprint to the core across the instance life.
     float k = clamp(uAge / max(uLife, 0.05), 0.0, 1.0);
     float pull = k * k * (3.0 - 2.0 * k);
-    vec3 outside = base * (1.7 + 0.5 * hash11(seed * 3.1)) + vec3(0.0, 0.6 * hash11(seed * 5.3), 0.0);
-    p = mix(outside, base * 0.12 + vec3(0.0, 0.5, 0.0), pull);
+    vec3 outside = base * (2.1 + 0.65 * hash11(seed * 3.1)) + vec3(0.0, 0.95 * hash11(seed * 5.3), 0.0);
+    p = mix(outside, base * 0.14 + vec3(0.0, 0.65, 0.0), pull);
     // A dim floor keeps the gathered core visible to the last frame, but it
     // drains with the arrival too, so nothing is left lit when the item goes.
-    fade = max(smoothstep(0.0, 0.2, k) * (1.0 - smoothstep(0.85, 1.0, k)), 0.25 * (1.0 - smoothstep(0.8, 1.0, k)));
+    fade = max(smoothstep(0.0, 0.18, k) * (1.0 - smoothstep(0.85, 1.0, k)), 0.3 * (1.0 - smoothstep(0.8, 1.0, k)));
   #elif defined(STYLE_BURST)
     // Thrown out once from the rest position, slowing as it goes.
-    float t = 1.0 - exp(-uAge * (2.2 + hash11(seed * 9.1) * 1.6));
-    vec3 dir = normalize(vec3(base.x, 0.35 + hash11(seed * 4.4), base.z) + 1e-4);
-    p = base + dir * t * (0.9 + 1.4 * hash11(seed * 2.2)) * uStrength;
-    p.y -= uAge * uAge * 0.6;
-    fade = 1.0 - smoothstep(0.25, 1.0, uAge / max(uShockTime * 2.5 * uMoteLife, 0.1));
+    float t = 1.0 - exp(-uAge * (2.4 + hash11(seed * 9.1) * 1.8));
+    vec3 dir = normalize(vec3(base.x, 0.45 + hash11(seed * 4.4), base.z) + 1e-4);
+    p = base + dir * t * (1.4 + 2.2 * hash11(seed * 2.2)) * uStrength;
+    p.y -= uAge * uAge * 0.55;
+    fade = 1.0 - smoothstep(0.25, 1.0, uAge / max(uShockTime * 2.8 * uMoteLife, 0.1));
   #endif
 
     // Reduced motion: hold every mote at its authored rest position.
@@ -656,7 +656,7 @@ const MOTE_VERTEX = /* glsl */ `
     vHeat = hash11(seed * 1.7);
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = clamp(uSize * 26.0 / max(1.0, -mv.z), 1.5, 7.5) * (0.6 + 0.8 * vHeat);
+    gl_PointSize = clamp(uSize * 40.0 / max(1.0, -mv.z), 2.2, 13.5) * (0.65 + 0.85 * vHeat);
   }
 `;
 

@@ -45,7 +45,7 @@ function motion(node, type, phase = 0, extra = {}) {
 // drawing a solid tube in front of the smaller terrain and collision plans.
 function addSurveyBoundary(view, group, material, radius) {
   if (!view.geo.surveyBoundary) {
-    view.geo.surveyBoundary = new RingGeometry(.92, 1.007, 144);
+    view.geo.surveyBoundary = new RingGeometry(0.001, 1.007, 144);
     view.mat.surveyBoundary = new ShaderMaterial({
       uniforms: { ink: { value: view.mat[material].color.clone() } },
       transparent: true, depthWrite: false, side: DoubleSide, forceSinglePass: true,
@@ -57,15 +57,24 @@ function addSurveyBoundary(view, group, material, radius) {
       fragmentShader: `uniform vec3 ink; varying vec2 plan;
         void main() {
           float r=length(plan), aa=max(fwidth(r),.001);
-          float turn=atan(plan.y,plan.x)/6.2831853+.5;
+          float ang=atan(plan.y,plan.x);
+          float turn=ang/6.2831853+.5;
           float sector=turn*24., tick=abs(fract(sector+.5)-.5);
           float major=step(abs(mod(floor(sector+.5)+3.,6.)-3.),.01);
-          float radiusLine=1.-smoothstep(.003,.003+aa,abs(r-.995));
-          float marks=(1.-smoothstep(.024,.042+fwidth(sector),tick))
-                      *smoothstep(.963-.035*major,.974-.035*major,r);
-          float notch=smoothstep(.055,.115,tick);
-          float alpha=max(.68*radiusLine*notch,.86*marks)*(1.-smoothstep(.999,1.+aa,r));
-          gl_FragColor=vec4(mix(ink,vec3(.88),.17)*1.38,alpha);
+          float radiusLine=1.-smoothstep(.005,.006+aa,abs(r-.992));
+          float marks=(1.-smoothstep(.024,.044+fwidth(sector),tick))
+                      *smoothstep(.955-.04*major,.968-.04*major,r);
+          float notch=smoothstep(.05,.11,tick);
+          float veins=.5+.5*sin(ang*6.+r*9.)*cos(r*14.-ang*3.);
+          float innerFill=(1.-smoothstep(.0,.98,r))*(.22+.18*veins);
+          float dr=.92-r;
+          float rimGlow=exp(-22.*dr*dr)*.48;
+          float rim=max(.78*radiusLine*notch,.92*marks);
+          float alpha=clamp(innerFill+rimGlow+rim,0.,.88)*(1.-smoothstep(.999,1.+aa,r));
+          vec3 deep=ink*.22;
+          vec3 hot=mix(ink,vec3(1.),.42)*1.55;
+          vec3 col=mix(deep,hot,clamp(rim+rimGlow*1.1+veins*.35,0.,1.));
+          gl_FragColor=vec4(col,alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`
