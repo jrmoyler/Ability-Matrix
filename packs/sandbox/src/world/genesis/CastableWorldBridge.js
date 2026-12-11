@@ -84,7 +84,7 @@ export class CastableWorldBridge {
   }
 
   _isLoopback(event) {
-    if (!event) return true;
+    if (!event || event.reaction) return true;
     if (event.tags?.some((t) => LOOP_TAGS.has(t))) return true;
     if (event.depth && event.depth > 1) return true;
     return false;

@@ -62,6 +62,7 @@ export class PackAdapter {
   set enabled(value) {
     const next = !!value;
     if (this._enabled !== undefined && next !== this._enabled) {
+      this.manager?.catalyst?.reset();
       this._combatModeEpoch = (this._combatModeEpoch ?? 0) + 1;
       // A pending expansion event belongs to the prior mode even if the user
       // toggles back before the next fixed tick. Preserve legacy events.
@@ -295,7 +296,7 @@ export class PackAdapter {
   }
 
   /** Every frame, after all hits have been read. */
-  update(dt) {
+  update(dt, combatDelta = dt) {
     this.volumes?.update(dt);
     if (!this.enabled) {
       if (this._wasEnabled !== false) this.mechanics.clear();
@@ -366,7 +367,7 @@ export class PackAdapter {
 
     if (dt > 0) this.mechanics.beforeStep();
     this.expansionCombat?.filterQueuedTargets();
-    m.step(dt);
+    m.step(combatDelta);
     const { effects, cues } = m.drain();
     for (const effect of effects) this._applyEffect(effect);
     for (const cue of cues) {

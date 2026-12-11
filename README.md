@@ -6,6 +6,8 @@ Search for `matrix-atelier` in the spellbook to see the 115 new casts. Select **
 
 Open the matrix, pick any ability, cast it, tune it, and copy its settings as a preset for your own Three.js games. Walk the caster around the arena while you do it.
 
+Open **Reaction Lab** inside the sandbox to step through elemental contacts, inspect both directions of a pair, and replay a reaction from its input log. [Project Catalyst documentation](docs/phase-ii/project-catalyst/README.md)
+
 ## Install it as an app
 
 The hosted matrix is a PWA: it installs on phones, tablets and desktops and can run with no connection.

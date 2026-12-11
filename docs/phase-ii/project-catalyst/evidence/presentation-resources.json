@@ -1,0 +1,139 @@
+{
+  "browser": "148.0.7778.97",
+  "baseline": {
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+  },
+  "cycles": [
+    {
+      "passes": [
+        {
+          "accepted": 69,
+          "draws": 1404,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 15,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        },
+        {
+          "accepted": 69,
+          "draws": 1656,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 38,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        },
+        {
+          "accepted": 69,
+          "draws": 1656,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 61,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        }
+      ],
+      "expired": {
+        "active": 0,
+        "drawCalls": 0
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    {
+      "passes": [
+        {
+          "accepted": 69,
+          "draws": 1404,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 15,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        },
+        {
+          "accepted": 69,
+          "draws": 1656,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 38,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        },
+        {
+          "accepted": 69,
+          "draws": 1656,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 61,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        }
+      ],
+      "expired": {
+        "active": 0,
+        "drawCalls": 0
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    {
+      "passes": [
+        {
+          "accepted": 69,
+          "draws": 1404,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 15,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        },
+        {
+          "accepted": 69,
+          "draws": 1656,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 38,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        },
+        {
+          "accepted": 69,
+          "draws": 1656,
+          "peakDrawCalls": 24,
+          "active": 8,
+          "evictions": 61,
+          "geometries": 71,
+          "textures": 0,
+          "programs": 3
+        }
+      ],
+      "expired": {
+        "active": 0,
+        "drawCalls": 0
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    }
+  ]
+}

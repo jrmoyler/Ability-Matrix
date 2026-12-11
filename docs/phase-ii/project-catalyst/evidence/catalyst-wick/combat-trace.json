@@ -1,0 +1,265 @@
+{
+  "uid": "codex/pollen",
+  "aim": [
+    3.9527874091439257,
+    0,
+    -5.777150828748827
+  ],
+  "terrain": {
+    "id": "1,-3",
+    "ix": 1,
+    "iz": -3,
+    "x": 3,
+    "z": -5,
+    "material": "stone",
+    "revision": 2,
+    "thermalPhase": "heated",
+    "temperature": 71.404,
+    "moisture": 0,
+    "wetness": 0,
+    "conductivity": 0.09,
+    "charge": 0,
+    "contamination": 0,
+    "contaminationKind": "none",
+    "purity": 0,
+    "burn": 0.217,
+    "scorch": 0.182,
+    "ice": 0,
+    "snow": 0,
+    "integrity": 1,
+    "growth": 0,
+    "friction": 0.86,
+    "brittleness": 0,
+    "flammability": 0,
+    "obscurity": 0,
+    "luminance": 0.85,
+    "light": 0.85,
+    "saturation": 0.202,
+    "dominantElement": "fire",
+    "modifiers": []
+  },
+  "cast": true,
+  "direct": [
+    {
+      "type": "cast-start",
+      "element": "nature",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "resident": null,
+      "depth": 0,
+      "tags": [],
+      "abilityUid": "codex/pollen",
+      "castId": "cast:1",
+      "tick": 33
+    },
+    {
+      "type": "terrain-impact",
+      "element": "nature",
+      "position": [
+        3.953,
+        0,
+        -5.777
+      ],
+      "resident": "fire",
+      "depth": 0,
+      "tags": [],
+      "abilityUid": "codex/pollen",
+      "castId": "cast:1",
+      "tick": 42
+    },
+    {
+      "type": "terrain-impact",
+      "element": "nature",
+      "position": [
+        3.953,
+        0,
+        -5.777
+      ],
+      "resident": "fire",
+      "depth": 0,
+      "tags": [
+        "bastion",
+        "world-state",
+        "biome-surface"
+      ],
+      "abilityUid": "codex/pollen",
+      "castId": "cast:1",
+      "tick": 42
+    }
+  ],
+  "frames": [
+    {
+      "frame": 3,
+      "products": []
+    },
+    {
+      "frame": 12,
+      "products": [
+        {
+          "id": "wick-bridge",
+          "element": "fire",
+          "intensity": 0.4356,
+          "quantity": 0.66,
+          "productKey": "[1,\"@input/1\",0]",
+          "tick": 11,
+          "expiresTick": 41,
+          "decay": 0.03333333333333333,
+          "regionId": "cell/1,-3",
+          "targetId": "cell/1,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/pollen",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:42:1",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@input/1"
+        },
+        {
+          "id": "wick-bridge",
+          "element": "fire",
+          "intensity": 0.095832,
+          "quantity": 0.13068,
+          "productKey": "[1,\"@front/1/3\",0]",
+          "tick": 14,
+          "expiresTick": 44,
+          "decay": 0.03333333333333333,
+          "regionId": "cell/2,-3",
+          "targetId": "cell/2,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/pollen",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:42:1",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@front/1/3"
+        }
+      ]
+    },
+    {
+      "frame": 30,
+      "products": [
+        {
+          "id": "wick-bridge",
+          "element": "fire",
+          "intensity": 0.14520000000000002,
+          "quantity": 0.66,
+          "productKey": "[1,\"@input/1\",0]",
+          "tick": 11,
+          "expiresTick": 41,
+          "decay": 0.03333333333333333,
+          "regionId": "cell/1,-3",
+          "targetId": "cell/1,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/pollen",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:42:1",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@input/1"
+        },
+        {
+          "id": "wick-bridge",
+          "element": "fire",
+          "intensity": 0.0383328,
+          "quantity": 0.13068,
+          "productKey": "[1,\"@front/1/3\",0]",
+          "tick": 14,
+          "expiresTick": 44,
+          "decay": 0.03333333333333333,
+          "regionId": "cell/2,-3",
+          "targetId": "cell/2,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/pollen",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:42:1",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@front/1/3"
+        }
+      ]
+    },
+    {
+      "frame": 60,
+      "products": []
+    }
+  ],
+  "trace": [
+    {
+      "tick": 11,
+      "eventId": "@input/1",
+      "rootId": "@input/1",
+      "depth": 0,
+      "regionId": "cell/1,-3",
+      "reactionId": "catalyst:fire:wick-bridge",
+      "classification": "constructive"
+    },
+    {
+      "tick": 14,
+      "eventId": "@front/1/2",
+      "rootId": "@input/1",
+      "depth": 1,
+      "regionId": "cell/1,-2",
+      "reactionId": null,
+      "classification": "neutral"
+    },
+    {
+      "tick": 14,
+      "eventId": "@front/1/3",
+      "rootId": "@input/1",
+      "depth": 1,
+      "regionId": "cell/2,-3",
+      "reactionId": "catalyst:fire:wick-bridge",
+      "classification": "constructive"
+    },
+    {
+      "tick": 14,
+      "reason": "visited",
+      "eventId": "@front/1/3"
+    }
+  ],
+  "metrics": {
+    "tick": 107,
+    "queued": 0,
+    "activeProducts": 0,
+    "activeCharges": 0,
+    "activeChains": 0,
+    "receipts": 1,
+    "resolved": 3,
+    "deferred": 0,
+    "peakDepth": 1,
+    "stops": {
+      "visited": 1
+    }
+  }
+}

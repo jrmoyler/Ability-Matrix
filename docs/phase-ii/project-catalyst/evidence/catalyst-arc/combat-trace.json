@@ -1,0 +1,326 @@
+{
+  "uid": "codex/riptide",
+  "aim": [
+    3.9527874091439257,
+    0,
+    -5.777150828748827
+  ],
+  "terrain": {
+    "id": "1,-3",
+    "ix": 1,
+    "iz": -3,
+    "x": 3,
+    "z": -5,
+    "material": "stone",
+    "revision": 2,
+    "thermalPhase": "ambient",
+    "temperature": 25.893,
+    "moisture": 0,
+    "wetness": 0,
+    "conductivity": 0.419,
+    "charge": 0.622,
+    "contamination": 0,
+    "contaminationKind": "none",
+    "purity": 0,
+    "burn": 0,
+    "scorch": 0,
+    "ice": 0,
+    "snow": 0,
+    "integrity": 1,
+    "growth": 0,
+    "friction": 0.86,
+    "brittleness": 0,
+    "flammability": 0,
+    "obscurity": 0,
+    "luminance": 1,
+    "light": 1,
+    "saturation": 0.202,
+    "dominantElement": "storm",
+    "modifiers": [
+      {
+        "type": "ionized",
+        "expires": 93,
+        "strength": 1
+      }
+    ]
+  },
+  "cast": true,
+  "direct": [
+    {
+      "type": "cast-start",
+      "element": "water",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "resident": null,
+      "depth": 0,
+      "tags": [],
+      "abilityUid": "codex/riptide",
+      "castId": "cast:1",
+      "tick": 28
+    },
+    {
+      "type": "terrain-impact",
+      "element": "storm",
+      "position": [
+        3,
+        0,
+        -5
+      ],
+      "resident": "storm",
+      "depth": 0,
+      "tags": [
+        "static",
+        "world-state",
+        "biome-surface"
+      ],
+      "abilityUid": "environment/env:storm:conductive-arc-mesh",
+      "castId": "genesis:2:1",
+      "tick": 28
+    },
+    {
+      "type": "terrain-impact",
+      "element": "water",
+      "position": [
+        3.953,
+        0,
+        -5.777
+      ],
+      "resident": "storm",
+      "depth": 0,
+      "tags": [],
+      "abilityUid": "codex/riptide",
+      "castId": "cast:1",
+      "tick": 37
+    },
+    {
+      "type": "terrain-impact",
+      "element": "water",
+      "position": [
+        3.953,
+        0,
+        -5.777
+      ],
+      "resident": "water",
+      "depth": 0,
+      "tags": [
+        "flood",
+        "world-state",
+        "biome-surface"
+      ],
+      "abilityUid": "codex/riptide",
+      "castId": "cast:1",
+      "tick": 37
+    },
+    {
+      "type": "hit",
+      "element": "water",
+      "position": [
+        6.474,
+        0,
+        -5.654
+      ],
+      "resident": "water",
+      "depth": 0,
+      "tags": [
+        "sandbox-kill"
+      ],
+      "abilityUid": "codex/riptide",
+      "castId": "cast:1",
+      "tick": 64
+    },
+    {
+      "type": "terrain-impact",
+      "element": "water",
+      "position": [
+        6.474,
+        0,
+        -5.654
+      ],
+      "resident": "water",
+      "depth": 0,
+      "tags": [
+        "flood",
+        "world-state",
+        "biome-surface"
+      ],
+      "abilityUid": "codex/riptide",
+      "castId": "cast:1",
+      "tick": 64
+    }
+  ],
+  "frames": [
+    {
+      "frame": 3,
+      "products": []
+    },
+    {
+      "frame": 12,
+      "products": [
+        {
+          "id": "stepping-arc",
+          "element": "storm",
+          "intensity": 0.2863636363636364,
+          "quantity": 0.48,
+          "productKey": "[1,\"@input/1\",0]",
+          "tick": 11,
+          "expiresTick": 44,
+          "decay": 0.030303030303030304,
+          "regionId": "cell/1,-3",
+          "targetId": "cell/1,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/riptide",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:37:2",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@input/1"
+        },
+        {
+          "id": "stepping-arc",
+          "element": "storm",
+          "intensity": 0.08655293939393939,
+          "quantity": 0.1404,
+          "productKey": "[1,\"@front/1/3\",0]",
+          "tick": 12,
+          "expiresTick": 45,
+          "decay": 0.030303030303030304,
+          "regionId": "cell/2,-3",
+          "targetId": "cell/2,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/riptide",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:37:2",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@front/1/3"
+        }
+      ]
+    },
+    {
+      "frame": 30,
+      "products": [
+        {
+          "id": "stepping-arc",
+          "element": "storm",
+          "intensity": 0.11454545454545455,
+          "quantity": 0.48,
+          "productKey": "[1,\"@input/1\",0]",
+          "tick": 11,
+          "expiresTick": 44,
+          "decay": 0.030303030303030304,
+          "regionId": "cell/1,-3",
+          "targetId": "cell/1,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/riptide",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:37:2",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@input/1"
+        },
+        {
+          "id": "stepping-arc",
+          "element": "storm",
+          "intensity": 0.036296393939393934,
+          "quantity": 0.1404,
+          "productKey": "[1,\"@front/1/3\",0]",
+          "tick": 12,
+          "expiresTick": 45,
+          "decay": 0.030303030303030304,
+          "regionId": "cell/2,-3",
+          "targetId": "cell/2,-3",
+          "castId": "cast:1",
+          "sourceId": "caster",
+          "attribution": {
+            "abilityUid": "codex/riptide",
+            "castId": "cast:1",
+            "mechanic": "standard",
+            "originEventId": "ev:37:2",
+            "ownerId": "caster",
+            "targetIds": [],
+            "teamId": "player",
+            "type": "terrain-impact"
+          },
+          "rootId": "@input/1",
+          "eventId": "@front/1/3"
+        }
+      ]
+    },
+    {
+      "frame": 60,
+      "products": []
+    }
+  ],
+  "trace": [
+    {
+      "tick": 11,
+      "eventId": "@input/1",
+      "rootId": "@input/1",
+      "depth": 0,
+      "regionId": "cell/1,-3",
+      "reactionId": "catalyst:storm:stepping-arc",
+      "classification": "constructive"
+    },
+    {
+      "tick": 12,
+      "eventId": "@front/1/2",
+      "rootId": "@input/1",
+      "depth": 1,
+      "regionId": "cell/1,-2",
+      "reactionId": null,
+      "classification": "neutral"
+    },
+    {
+      "tick": 12,
+      "eventId": "@front/1/3",
+      "rootId": "@input/1",
+      "depth": 1,
+      "regionId": "cell/2,-3",
+      "reactionId": "catalyst:storm:stepping-arc",
+      "classification": "constructive"
+    },
+    {
+      "tick": 12,
+      "reason": "visited",
+      "eventId": "@front/1/3"
+    }
+  ],
+  "metrics": {
+    "tick": 107,
+    "queued": 0,
+    "activeProducts": 0,
+    "activeCharges": 0,
+    "activeChains": 0,
+    "receipts": 1,
+    "resolved": 3,
+    "deferred": 0,
+    "peakDepth": 1,
+    "stops": {
+      "visited": 1
+    }
+  }
+}

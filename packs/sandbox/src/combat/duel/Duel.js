@@ -816,6 +816,17 @@ export class Duel {
       if (this.mode === 'duel' && effect.kind === 'damage') {
         // Framework outputs (a composed reaction, a passive) count like a mechanic.
         const mechanic = /^(mechanics|fusion|passive)\//.test(String(effect.abilityUid));
+        if (effect.reaction && (effect.targetId === 'caster' || effect.targetId === this.ownerId)) {
+          const amount = Math.max(0, effect.amount - effect.absorbed) * 10;
+          if (!(amount > 0)) return;
+          if (effect.targetId === 'caster') this._hitPlayer(amount, effect.reaction.reactionId);
+          else {
+            const verdict = this._hitWizard(amount, true);
+            const p = this.wizard.position;
+            this.wizard.showSettledHit(verdict, p.x - effect.from[0], p.z - effect.from[1]);
+          }
+          return;
+        }
         const cpuContact = String(effect.castId).startsWith('duel:contact:');
         if (effect.targetId === 'caster' && (mechanic || cpuContact)) {
           const amount = settledRoundDamage(effect, cpuContact ? this.difficulty.damage : Math.max(6, effect.rawAmount * 22));
