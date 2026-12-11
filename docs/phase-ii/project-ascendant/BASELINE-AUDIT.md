@@ -33,11 +33,18 @@
   is not reproduced in this environment and is superseded by TEST-REPORT.
 
 ## Inherited visual baseline (from merged scorecards, not re-scored)
-- Catalyst: 0/69 at 9/10; overall 5–8. Later readability pass un-scored.
-- Metamorphosis: reported 6–8/10 with named material/readability defects.
-- Foundry: no entry at 9; scorecard predates the readability pass; three
-  criteria (shader under moving camera, continuous motion, arena
-  integration) previously unrated; lab uses proxy actors.
+- Catalyst: 0/69 at 9/10; overall 5x8, 30x7, 28x6, 6x5; performance
+  column unmeasured for every entry. Later readability pass un-scored.
+- Metamorphosis: 0/46 at 9/10; contact-sheet overall 5–8 with named
+  material/readability defects (wide-field washout, weak fusion reads).
+- Foundry: 0/69 at 9; pre-readability-pass finish scores 8x4, 35x5,
+  21x6, 5x7; shader/motion/environment criteria unrated for every
+  entry; lab uses proxy actors.
+- Legacy compatibility classes (423 genomes): A=0 certified, B=115,
+  C=280, D=8, E=20 — metadata round-trip only.
+- Inherited performance: 192-grid max step 11.34 ms, coincident cluster
+  28.81 ms (Demiurge); 192 overlapping Metamorphosis instances worst
+  step 46 ms; all SwiftShader/software — no physical GPU or phone.
 - Strongest reference fixtures: original Linear pack (Cinder Fall, Nova
   Beam, Glacial Crown) remains the minimum reference standard.
 

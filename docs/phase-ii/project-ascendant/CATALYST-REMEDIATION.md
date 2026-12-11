@@ -1,7 +1,8 @@
 # Catalyst Remediation — 69 Reactions
 
 Inherited independent review: 0 of 69 passed the 9/10 gate; overall scores
-5–8 (see project-catalyst/VISUAL-SCORECARD.md). A later readability pass
+distribute 5x8, 30x7, 28x6, 6x5, performance column unmeasured (U)
+(see project-catalyst/VISUAL-SCORECARD.md). A later readability pass
 (combat-distance framing, thicker beams/wakes, per-element cores) was not
 re-scored. Ascendant status: every reaction is UNREVIEWED in
 quality-manifests.json pending fresh gameplay captures (not lab strips

@@ -20,3 +20,12 @@ movement, resource accounting, interruption). Shared Foundry interfaces
 are coordinated with Track A per SOVEREIGNTY-COORDINATION.md. Status:
 requirements + classification standard established; node completion is
 tracked work, not claimed done.
+
+Classification audit (nodes.js: "Policy nodes never modify simulation
+state"): damage/healing/status execute via UCSM in the isolated runtime;
+control flow is limited to one event predicate + sibling spawn/fallback
+(not nested trees); collision is partial (piercing remaps, falloff
+scales; accuracy is a balance estimate only); summon is spawn placement
+only, no articulated control; world withdrawal, shielding and cleansing
+have no executable nodes. Metadata/policy nodes must stay labeled as
+such in every manifest and document.
