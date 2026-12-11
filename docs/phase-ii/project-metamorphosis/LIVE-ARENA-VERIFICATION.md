@@ -132,3 +132,12 @@ Regression coverage is in `tests/metamorphosis-live.test.mjs`, which runs headle
 - **Facet split in the same frame as the vendored landing.** The vendored landing `terrain-impact` events are committed before the transfer. It is harmless here (terrain only), but strictly that is a double terrain cue.
 - **Bodies grabbed before transfer.** Carry/hold that started before the transfer is not released by the muting, which only blocks new calls.
 - **Not verified:** real GPU devices (SwiftShader only), touch input, `prefers-reduced-motion`, and casts other than those listed above.
+
+## Follow-up after merge
+
+Two of the fixes listed above were made after this run, by the orchestrating session:
+
+- **Scale-in pop: fixed.** A body created by a `transfer` now snaps to its full size on its first frame (`presentation.js`). `metamorphosis-live.test.mjs` asserts this, and the assertion fails without the fix.
+- **Per-instance range: fixed.** `engine.spawn` accepts `range`, which is clamped to the genome range and used by `_remainingTicks` and the range-end trigger. `live.js` passes the vendored cast's aimed `length`. A new live test aims an avalanche at 10 m and sees rime-dendrite form there; it fails without the change. Instances spawned without `range` are unchanged: all 29 scenario and 46 probe results are byte-identical.
+
+Neither fix has been re-checked in the browser arena run above; both are covered by headless tests only. The short rime-dendrite lattice and the impact race remain open.
