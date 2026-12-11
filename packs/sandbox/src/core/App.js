@@ -651,6 +651,7 @@ export class App {
     this.combat?.spectacle?.clear();
     this.combat?.volumes?.clear();
     this.combat?.manager.clearTerrainEffects();
+    this.worldState?.reset();
     this.aim.cancel();
     this.abilities.clear();
     for (const runtime of this.runtimes.values()) runtime.clear();
@@ -907,9 +908,13 @@ export class App {
     // caster is *this* frame. A summon out owns WASD and Space instead.
     const aim = this.activeAim;
     const moveFrom = this.character.position.toArray();
+    const worldTraction = this.worldState?.tractionAt ? this.worldState.tractionAt(moveFrom[0], moveFrom[2]) : 1;
     this.locomotion.update(dt, {
       speedMultiplier: this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') : 1,
-      traction: this.combat?.enabled ? this.combat.mechanics.systems.worldshape.tractionAt(moveFrom) : 1,
+      traction: Math.min(
+        this.combat?.enabled ? this.combat.mechanics.systems.worldshape.tractionAt(moveFrom) : 1,
+        worldTraction
+      ),
       aiming: aim.isArmed,
       locked: this._summonOut(),
       abilities: this.abilities.active
@@ -973,6 +978,8 @@ export class App {
     this.duelPanel?.update(raw);
     // Every hit is in by now: the combat state steps and issues its reactions.
     this.combat?.update(dt);
+    // Project Genesis spatial elemental world state steps alongside UCSM.
+    this.worldState?.update(dt, raw);
     // The Ability Framework (framework/SandboxFramework.js): composed casts, passives.
     this.framework?.update(dt);
     this.particles.flush();
@@ -1055,6 +1062,7 @@ export class App {
 
   dispose() {
     this.stop();
+    this.worldState?.dispose();
     this.duelPanel?.dispose();
     this.duel?.dispose();
     this.expansionDev?.dispose();

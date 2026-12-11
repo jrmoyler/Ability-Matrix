@@ -9,6 +9,16 @@ import { Editor } from './ui/Editor.js';
 import { buildMechanicLookEditors } from './combat/ucsm/mechanics/ConvergenceCounterStanceEditor.js';
 import { buildWeaveEditor, WEAVE_LOOK } from './combat/ucsm/mechanics/WeaveLook.js';
 import { buildWorldshapeEditor, WORLDSHAPE_LOOK } from './combat/ucsm/mechanics/WorldshapeLook.js';
+import {
+  createWorldStateEngine,
+  createBiomeTriadAdapter,
+  CastableWorldBridge,
+  ReplayRecorder,
+  resolveDeviceProfile
+} from './world/genesis/index.js';
+import { WorldStateOverlay } from './world/genesis/WorldStateOverlay.js';
+import { WorldStateDebugPanel } from './world/genesis/WorldStateDebugPanel.js';
+import { installWorldStateBridge } from './bridge/WorldStateBridge.js';
 
 /**
  * Entry point.
@@ -56,6 +66,55 @@ async function boot() {
     installDuelBridge(app, app.duel);
     app.framework.attachDuel(app.duel);
     installFrameworkBridge(app, app.framework);
+
+    // Project Genesis — Persistent Elemental World State Engine, Biome Triad
+    // versioned adapter, castable bridge, GPU ground mirror & debug tools.
+    const genesisProfile = resolveDeviceProfile(navigator);
+    const genesisEngine = createWorldStateEngine({
+      biomeId: 'arena',
+      maxCells: genesisProfile.maxCells
+    });
+    const genesisAdapter = createBiomeTriadAdapter(genesisEngine);
+    const genesisBridge = new CastableWorldBridge({
+      manager: app.combat.manager,
+      engine: genesisEngine
+    });
+    const genesisRecorder = new ReplayRecorder(genesisEngine);
+    const genesisOverlay = new WorldStateOverlay(genesisEngine, { device: navigator });
+    app.ground.attachWorldState(genesisOverlay);
+    const genesisPanel = new WorldStateDebugPanel({
+      app,
+      engine: genesisEngine,
+      overlay: genesisOverlay,
+      adapter: genesisAdapter,
+      recorder: genesisRecorder,
+      bridge: genesisBridge
+    });
+    genesisPanel.buildEditor(app.editor.gui);
+    app.worldState = {
+      engine: genesisEngine,
+      adapter: genesisAdapter,
+      bridge: genesisBridge,
+      overlay: genesisOverlay,
+      recorder: genesisRecorder,
+      panel: genesisPanel,
+      tractionAt: (x, z) => genesisEngine.tractionAt(x, z),
+      update: (dt, raw) => {
+        genesisBridge.step(dt);
+        genesisPanel.update(raw);
+      },
+      reset: () => {
+        genesisEngine.reset(genesisEngine.biomeId);
+        genesisOverlay.sync(app.character?.position?.x ?? 0, app.character?.position?.z ?? 0, true);
+      },
+      dispose: () => {
+        genesisBridge.dispose();
+        app.ground.attachWorldState(null);
+        genesisOverlay.dispose();
+        genesisPanel.dispose();
+      }
+    };
+    installWorldStateBridge(app, app.worldState);
     // Compile and load everything in idle time so the first Cast never waits.
     window.matrix.warmup = () => ({ ...app.warmup });
     app.warmEverything();
