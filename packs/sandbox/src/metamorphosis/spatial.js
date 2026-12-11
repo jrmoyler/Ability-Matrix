@@ -8,7 +8,6 @@ export class SpatialHash {
     this.cellSize = cellSize;
     this.cells = new Map();
     this.boxes = new Map();
-    this.index = new Map();
     this.ranges = new Map();
     this.candidateChecks = 0;
   }
@@ -16,7 +15,6 @@ export class SpatialHash {
   clear() {
     this.cells.clear();
     this.boxes.clear();
-    this.index.clear();
     this.ranges.clear();
   }
 
@@ -35,7 +33,6 @@ export class SpatialHash {
     const xe = Math.min(Math.floor(box[2] / cs), x0 + 11), ze = Math.min(Math.floor(box[3] / cs), z0 + 11);
     this.boxes.set(id, box);
     this.ranges.set(id, [x0, z0, xe, ze]);
-    if (!this.index.has(id)) this.index.set(id, this.index.size);
     for (let x = x0; x <= xe; x++) for (let z = z0; z <= ze; z++) {
       const key = x * 73856093 ^ z * 19349663;
       let cell = this.cells.get(key);
@@ -57,37 +54,57 @@ export class SpatialHash {
   }
 
   /**
-   * Unique candidate pairs whose boxes overlap. A pair is reported from one
-   * canonical cell (the first cell both occupy), so no de-duplication set is
-   * needed except for clamped giant shapes.
+   * Sweep the X axis once, pruning separated intervals before testing Z.
+   * Record surviving pairs as bits in lexical ID order. This avoids sorting
+   * thousands of pairs each tick or revisiting pairs spanning many cells.
+   * Retain the original canonical-cell rule for replay compatibility.
    */
-  pairs() {
-    const seen = new Set();
-    const out = [];
-    for (const cell of this.cells.values()) {
-      const list = cell.ids;
-      for (let i = 0; i < list.length; i++) {
-        const a = list[i], A = this.boxes.get(a), ra = this.ranges.get(a);
-        for (let j = i + 1; j < list.length; j++) {
-          const b = list[j];
-          if (a === b) continue;
-          const B = this.boxes.get(b);
-          if (!(A[0] <= B[2] && B[0] <= A[2] && A[1] <= B[3] && B[1] <= A[3])) continue;
-          const rb = this.ranges.get(b);
-          const cx = Math.max(ra[0], rb[0]), cz = Math.max(ra[1], rb[1]);
-          if (cx <= Math.min(ra[2], rb[2]) && cz <= Math.min(ra[3], rb[3])) {
-            if (cell.x !== cx || cell.z !== cz) continue;
-          } else {
-            const ia = this.index.get(a), ib = this.index.get(b);
-            const key = ia < ib ? ia * 1048576 + ib : ib * 1048576 + ia;
-            if (seen.has(key)) continue;
-            seen.add(key);
-          }
+  forEachPair(visit) {
+    const ids = [...this.boxes.keys()].sort();
+    const n = ids.length;
+    const stride = Math.ceil(n / 32);
+    const rows = new Uint32Array(n * stride);
+    const order = ids.map((id, i) => ({ i, box: this.boxes.get(id), range: this.ranges.get(id), id })).sort((a, b) => a.box[0] - b.box[0]);
+    for (let i = 0; i < n; i++) {
+      const a = order[i];
+      for (let j = i + 1; j < n; j++) {
+        const b = order[j];
+        if (b.box[0] > a.box[2]) break;
+        if (a.box[1] > b.box[3] || b.box[1] > a.box[3]) continue;
+        const x = Math.max(a.range[0], b.range[0]), z = Math.max(a.range[1], b.range[1]);
+        if (x <= Math.min(a.range[2], b.range[2]) && z <= Math.min(a.range[3], b.range[3])) {
+          const cell = this.cells.get(x * 73856093 ^ z * 19349663);
+          if (cell.x !== x || cell.z !== z) continue;
+        } else if (!this._shareBucket(a, b)) continue;
+        const lo = Math.min(a.i, b.i), hi = Math.max(a.i, b.i);
+        rows[lo * stride + (hi >>> 5)] |= 1 << (hi & 31);
+      }
+    }
+    for (let i = 0; i < n; i++) {
+      for (let word = i >>> 5; word < stride; word++) {
+        let bits = rows[i * stride + word];
+        while (bits) {
+          const bit = 31 - Math.clz32(bits & -bits);
           this.candidateChecks++;
-          out.push(a < b ? [a, b] : [b, a]);
+          visit(ids[i], ids[word * 32 + bit]);
+          bits &= bits - 1;
         }
       }
     }
-    return out.sort((p, q) => (p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : p[1] < q[1] ? -1 : p[1] > q[1] ? 1 : 0));
+  }
+
+  // Rare clamped-giant case: baseline only considered pairs sharing a bucket.
+  _shareBucket(a, b) {
+    const [x0, z0, xe, ze] = a.range;
+    for (let x = x0; x <= xe; x++) for (let z = z0; z <= ze; z++) {
+      if (this.cells.get(x * 73856093 ^ z * 19349663).ids.includes(b.id)) return true;
+    }
+    return false;
+  }
+
+  pairs() {
+    const out = [];
+    this.forEachPair((a, b) => out.push([a, b]));
+    return out;
   }
 }

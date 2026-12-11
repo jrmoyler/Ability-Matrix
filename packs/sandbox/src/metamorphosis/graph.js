@@ -43,7 +43,7 @@ export function requiredChannels(def) {
   const set = new Set(CORE[def.family]);
   if (def.family === 'reversal') set.add({ direction: 'kinetic', effect: 'effect', ownership: 'control' }[def.params.mode]);
   for (const [key, channel] of Object.entries(PARAM_CHANNELS)) if (channel && def.params[key] !== undefined) set.add(channel);
-  if (def.family === 'ascension' && def.params.to) set.add('delivery');
+  if (['ascension', 'morphogenesis'].includes(def.family) && def.params.to) set.add('delivery');
   if (def.family === 'morphogenesis' && def.params.speedScale !== undefined) set.add('kinetic');
   set.add('presentation');
   return CHANNELS.filter(c => set.has(c));

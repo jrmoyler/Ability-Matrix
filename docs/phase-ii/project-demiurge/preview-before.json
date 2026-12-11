@@ -1,0 +1,73 @@
+{
+  "browser": "158.0.8127.0",
+  "renderer": "Chromium SwiftShader",
+  "preview": "388x230",
+  "samples": [
+    {
+      "name": "Cinder Tack",
+      "ticks": 77,
+      "frameMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 450,
+        "p100": 450
+      },
+      "peaks": {
+        "calls": 297,
+        "triangles": 23232,
+        "points": 40,
+        "lines": 106,
+        "geometries": 152,
+        "textures": 1,
+        "particles": 40
+      },
+      "canvasRemoved": true
+    },
+    {
+      "name": "Orchard Kiln",
+      "ticks": 93,
+      "frameMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.4,
+        "p100": 33.4
+      },
+      "peaks": {
+        "calls": 289,
+        "triangles": 14172,
+        "points": 0,
+        "lines": 98,
+        "geometries": 147,
+        "textures": 1,
+        "particles": 0
+      },
+      "canvasRemoved": true
+    },
+    {
+      "name": "Mantle of Kilns",
+      "ticks": 176,
+      "frameMs": {
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 33.4,
+        "p100": 50
+      },
+      "peaks": {
+        "calls": 295,
+        "triangles": 31464,
+        "points": 148,
+        "lines": 109,
+        "geometries": 150,
+        "textures": 1,
+        "particles": 148
+      },
+      "canvasRemoved": true
+    }
+  ],
+  "stepToSecondPaintMs": {
+    "p50": 33.4,
+    "p95": 79.5,
+    "p99": 93.1,
+    "p100": 93.1
+  }
+}

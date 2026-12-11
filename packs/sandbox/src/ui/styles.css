@@ -1356,3 +1356,33 @@ body:has(.touch-slots) .hud__contact {
   .touch-cancel { transition: none; }
 }
 body.touch-reduced-motion .touch-cancel { transition: none; }
+
+/* The Matrix shell can be as small as 302×225 CSS pixels. Reserve two rows
+   at the top for Combat / Labs and Duel / Targets / portrait. The lower
+   corners belong to the stick and two thumb rows, all targets >=44px. */
+@media (pointer: coarse) and (max-width: 399px),
+       (pointer: coarse) and (max-height: 285px) {
+  .matrix-embedded .touch-stick { left: 8px; bottom: 8px; width: 82px; height: 82px; }
+  .matrix-embedded .touch-stick__knob { width: 38px; height: 38px; }
+  .matrix-embedded .touch-actions { bottom: 8px; right: 8px; gap: 6px; }
+  .matrix-embedded .touch-btn { min-width: 56px; min-height: 48px; padding: 0 6px; font-size: 12px; }
+  .matrix-embedded .touch-slots { right: 8px; bottom: 62px; max-width: calc(100vw - 108px); }
+  .matrix-embedded .touch-slots__recent { touch-action: pan-x; }
+  .matrix-embedded body:has(.touch-slots) .touch-look { bottom: 120px; }
+  .matrix-embedded .touch-cancel { min-width: 104px; min-height: 44px; top: auto; bottom: 62px; }
+}
+@media (pointer: coarse) and (max-height: 285px),
+       (pointer: coarse) and (max-height: 420px) and (max-width: 325px) {
+  .matrix-embedded body:has(.touch-slots) .hud__contact.is-collapsed { top: 60px; right: 8px; bottom: auto; }
+  .matrix-embedded .hud__contact.is-collapsed .contact { padding: 4px; }
+  .matrix-embedded .hud__contact.is-collapsed .contact__portrait { flex-basis: 36px; width: 36px; height: 36px; }
+  .matrix-embedded body:has(.touch-slots) .touch-look { right: 60px; }
+  .matrix-embedded .touch-cast-status { max-width: calc(100vw - 76px); }
+}
+@media (pointer: coarse) and (max-height: 255px) {
+  .matrix-embedded .touch-cast-status { top: 108px; max-width: 88px; padding: 3px; }
+}
+@media (pointer: coarse) and (max-height: 255px) and (max-width: 399px) {
+  .matrix-embedded .duel-panel:not([open]) { padding-inline: 5px; }
+  .matrix-embedded body:has(.hud-labs) .touch-look { left: 216px; clip-path: none; }
+}

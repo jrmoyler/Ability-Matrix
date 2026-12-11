@@ -80,7 +80,7 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
-  uniform vec3 uBody, uHot, uDark;
+  uniform vec3 uBody, uHot, uDark, uReagent;
   uniform float uAge, uFade, uRole, uStill, uEnergy, uSurface, uClass;
   varying vec3 vNormal, vView, vLocal;
   varying float vFront;
@@ -108,7 +108,10 @@ const fragmentShader = /* glsl */ `
     float t=mix(uAge,.48,uStill);
     float progress=uRole<1.5?t:fract(t*1.7);
     float band=1.-smoothstep(.015,.16,abs(vFront-progress));
-    vec3 body=mix(uDark,uBody,clamp(diffuse*(.55+.65*grain),0.,1.));
+    // The second substrate remains recognizable at the trailing edge.
+    float hinge=smoothstep(.44,.59,vFront+.18*(grain-.5));
+    vec3 pigment=mix(uBody,uReagent,.54*hinge);
+    vec3 body=mix(uDark*.61,pigment,clamp(diffuse*(.48+.75*grain),0.,1.));
     vec3 radiance=uHot*(lobe*.81+rim*.28+seam*(.046+band*.23)+band*.29)*( .66+.34*uEnergy);
     float detail=0.;
     float grain2=noise3(vLocal*12.+vNormal*.5);
@@ -118,6 +121,12 @@ const fragmentShader = /* glsl */ `
     } else if(uClass < 1.5) { // fractured mineral laminae
       detail=pow(.5+.5*sin(vLocal.y*35.+grain*13.),7.);
       body *= .7+.38*grain2; radiance+=uHot*detail*(.17+rim*.6);
+      if (uSurface>.8) {
+        vec3 ray=refract(-v,n,.69);
+        vec3 film=.5+.5*cos(dot(ray,vec3(11.,18.,4.))+grain*4.+vec3(.1,.75,1.3));
+        body*=.56+.52*film;
+        radiance+=pow(film,vec3(8.))*(.14+.48*rim);
+      }
     } else if(uClass < 2.5) { // routed traces with isolated packets
       float route=1.-smoothstep(.07,.15,abs(fract(vFront*4.)-.5));
       radiance += uHot*(route*.21+band*(.5+route))*(.72+.28*grain);
@@ -205,6 +214,7 @@ let owners = 0;
 function createSlot(group, ground, accentGeometry) {
   const u = {
     uBody: {value: new Color()},
+    uReagent: {value: new Color()},
     uHot: {value: new Color()},
     uDark: {value: new Color()},
     uAge: {value: 0},
@@ -364,12 +374,14 @@ export class ReactionPresentation {
     setReactionAccent(slot.accent, element);
     mesh.position.set(x, y, z);
     mesh.rotation.y = Math.atan2(directionX, directionZ);
-    mesh.scale.setScalar(0.91 + 0.22 * clamp01(intensity));
+    mesh.scale.setScalar(1.32 + 0.42 * clamp01(intensity));
     mesh.visible = foot.visible = true;
     foot.position.set(x, y + 0.006, z);
     foot.rotation.z = -mesh.rotation.y;
     foot.scale.setScalar(mesh.scale.x);
     u.uBody.value.copy(continuing ? slot.previous : slot.target);
+    const partner=byId.get(id)?.inputs.find(e=>e!==element && Object.hasOwn(LOOK,e));
+    u.uReagent.value.set(LOOK[partner ?? element].mid);
     u.uHot.value.set(LOOK[element].hot);
     u.uDark.value.set(LOOK[element].dark);
     u.uRole.value = roles[role];

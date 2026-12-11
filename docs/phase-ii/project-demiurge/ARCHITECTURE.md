@@ -1,0 +1,7 @@
+# Runtime ownership
+
+The editor keeps layout and graph separate. Library actions write data, with one transaction for undo. A graph becomes a source-mapped parameter IR, then a flat definition with resource constraints and presentation bindings. The definition and its genome are frozen. Compilation always calls the existing `compileFoundryDraft` session backend. Shipped mutation definitions can be shared, and each session gets its own trigger list view or a private extended registry.
+
+`simulate` requires the compiler's object identity. It initializes a fresh encounter, registers only its local genome and drives the 30 Hz simulation. UCSM resolves attributed combat events. Genesis owns persistent samples and deposits. Catalyst accepts eligible reaction submissions and decides whether a product exists. Metamorphosis owns phenotype evolution, lineage and transformations. CastAccount is local to this isolated host. Active child casts and local transformations share contribution caps. Preview seeks only read recorded data.
+
+The parent page expands the same-origin sandbox when it receives a Foundry notification from its stage frame. The sandbox suspends its arena animation loop while the modal is open and starts it again on close. Closing disposes the preview, event handlers and WebGL context. No generated graph is installed in the live combat palette. Session actors and lab commands are fixtures, so this is not a shipping host.

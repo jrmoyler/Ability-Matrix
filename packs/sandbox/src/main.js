@@ -1,3 +1,4 @@
+import { labDock } from './ui/labDock.js';
 import { App } from './core/App.js';
 import { CombatWorldBridge } from './catalyst/CombatWorldBridge.js';
 import { ReactionPresentation } from './catalyst/presentation.js';
@@ -143,6 +144,31 @@ async function boot() {
     app.metamorphosis = installLiveMetamorphosis(app, { registry: mutationRegistry });
     app.mutationLab = installMetamorphosisLab(app, { registry: mutationRegistry, live: app.metamorphosis });
     const metaParams = new URLSearchParams(location.search);
+    const foundry = document.createElement('button');
+    foundry.className = 'catalyst-launch';
+    foundry.type = 'button';
+    foundry.textContent = 'Foundry';
+    foundry.setAttribute('aria-haspopup', 'dialog');
+    foundry.onclick = async () => {
+      foundry.disabled = true;
+      try {
+        (await import('./foundry/editor.js')).openFoundry();
+        const dialog = document.querySelector('dialog.df');
+        if (dialog) {
+          // Keep the hidden arena from simulating or submitting frames under the editor.
+          app.stop();
+          dialog.addEventListener('close', () => app.start(), {once:true});
+        }
+        if (dialog && window.parent !== window) {
+          const notify = open => window.parent.postMessage({matrix:'foundry', open}, location.origin);
+          notify(true);
+          dialog.addEventListener('close', () => notify(false), {once:true});
+        }
+      }
+      finally { foundry.disabled = false; }
+    };
+    labDock().append(foundry);
+    if (metaParams.get('foundry') === '1') foundry.click();
     if (metaParams.get('metamorphosis') === '1') app.metamorphosis.enable((metaParams.get('mutations') ?? '').split(',').filter(Boolean));
     window.matrix.metamorphosis = {
       enable: ids => app.metamorphosis.enable(ids),

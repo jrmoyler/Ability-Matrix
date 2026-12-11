@@ -60,7 +60,7 @@ export function selfRefusal(when, instance) {
   return null;
 }
 
-export function conditionRefusal(when, instance, ctx) {
+export function conditionRefusal(when, instance, ctx, other = ctx.other) {
   if (when.trigger !== ctx.trigger) return REFUSALS.CONDITION;
   const own = selfRefusal(when, instance);
   if (own) return own;
@@ -80,7 +80,7 @@ export function conditionRefusal(when, instance, ctx) {
     if (when.reaction.reactionId && !when.reaction.reactionId.includes(r.reactionId)) return REFUSALS.CONDITION;
   }
   if (when.other) {
-    const o = ctx.other;
+    const o = other;
     if (!o) return REFUSALS.CONDITION;
     const want = when.other.allegiance ?? 'any';
     if (want !== 'any' && ctx.relation !== want) return REFUSALS.ALLEGIANCE;

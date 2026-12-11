@@ -68,15 +68,19 @@ export function combatPorts(manager, pendingHits) {
     hit(hit) {
       if (hit.damage <= 0 && hit.heal <= 0) return null;
       if (hit.heal > 0) {
-        const body = manager.entities.get(hit.targetId);
-        if (body?.alive) body.health = Math.min(body.maxHealth ?? 5, body.health + hit.heal / MICRO);
-        return null;
+        return manager.submit({
+          type: 'heal', eventId: hit.eventId, castId: hit.castId, abilityUid: hit.abilityUid,
+          ownerId: hit.ownerId, teamId: hit.teamId, element: hit.element,
+          targetIds: [hit.targetId], position: hit.position, sourcePosition: hit.sourcePosition,
+          heal: hit.heal / MICRO, tags: ['metamorphosis', 'world-state'],
+          parentReactionId: 'metamorphosis/' + hit.rootId, depth: 1
+        });
       }
       pendingHits.set(hit.eventId, { instanceId: hit.instanceId, targetId: hit.targetId, ownerId: hit.ownerId, tick: manager.tick });
       manager.submit({
         eventId: hit.eventId, type: 'hit', ownerId: hit.ownerId, teamId: hit.teamId, abilityUid: hit.abilityUid, castId: hit.castId,
         element: hit.element, targetIds: [hit.targetId], position: hit.position, sourcePosition: hit.sourcePosition,
-        damage: hit.damage / MICRO, intensity: 1,
+        damage: hit.damage / MICRO, intensity: hit.intensity ?? 1, durationTicks: hit.durationTicks ?? 0,
         // Loop safety: Catalyst ignores parentReactionId events, Genesis ignores world-state ones.
         tags: ['metamorphosis', 'world-state', ...(hit.mutated ? ['mutated'] : [])], parentReactionId: 'metamorphosis/' + hit.rootId, depth: 1
       });

@@ -329,6 +329,19 @@ export class MutationEngine {
     const before = inst.position;
     (inst.history ??= []).push([...before]);
     if (inst.history.length > HISTORY) inst.history.shift();
+    // A live shadow samples the pack's front before mutation selection.
+    // Only the current owner moves it. No vendored position is read after a transfer.
+    const front = !this.isAuthoritative(inst) && this.ports.shadowFront?.(inst);
+    if (front) {
+      inst.position = front.position.map(snap);
+      inst.travelled = snap(Math.hypot(inst.position[0] - inst.origin[0], inst.position[2] - inst.origin[2]));
+      if (front.impact) {
+        inst.rangeEnded = front.impact.kind === 'range-end';
+        if (inst.rangeEnded) inst.impactPending = 'range-end';
+        triggers.push({ inst, trigger: 'impact', ctx: { impact: front.impact } });
+      }
+      return;
+    }
     if (ph.delivery === 'aura') {
       const owner = this.ports.combat.positionOf(inst.control.ownerId);
       if (owner) inst.position = [snap(owner[0]), 0, snap(owner[2])];
@@ -413,21 +426,21 @@ export class MutationEngine {
 
   _contacts(triggers) {
     const now = new Set();
-    for (const [a, b] of this.hash.pairs()) {
+    this.hash.forEachPair((a, b) => {
       this.stats.candidatePairs++;
       const A = this.instances.get(a), B = this.instances.get(b);
-      if (!isLive(A) || !isLive(B)) continue;
-      if (A.control.phase === 'ethereal' || B.control.phase === 'ethereal') continue;
-      if (A.lineage.rootId === B.lineage.rootId && A.lineage.roots.length === 1 && B.lineage.roots.length === 1) continue;
+      if (!isLive(A) || !isLive(B)) return;
+      if (A.control.phase === 'ethereal' || B.control.phase === 'ethereal') return;
+      if (A.lineage.rootId === B.lineage.rootId && A.lineage.roots.length === 1 && B.lineage.roots.length === 1) return;
       const key = a + '|' + b;
       // continuous overlap: still in contact, but mutation fires only on entry
-      if (this.contacts.has(key) && shapesOverlap(this._footprints.get(a), this._footprints.get(b))) { now.add(key); continue; }
-      if (!shapesOverlap(this._footprints.get(a), this._footprints.get(b))) continue;
+      if (!shapesOverlap(this._footprints.get(a), this._footprints.get(b))) return;
       now.add(key);
+      if (this.contacts.has(key)) return;
       const relation = A.control.teamId === B.control.teamId ? 'ally' : 'enemy';
       // Barrier physics: a blocking construct stops hostile projectiles and pays for it.
-      for (const [wall, shot] of [[A, B], [B, A]]) {
-        if (relation === 'enemy' && wall.phenotype.effect.blocks && this.isAuthoritative(wall) && ['projectile', 'pulse'].includes(shot.phenotype.delivery)) {
+      if (relation === 'enemy') for (const [wall, shot] of [[A, B], [B, A]]) {
+        if (wall.phenotype.effect.blocks && this.isAuthoritative(wall) && ['projectile', 'pulse'].includes(shot.phenotype.delivery)) {
           // The stopped shot's outcome is now decided here: its cast hands over authority.
           this._transfer(shot);
           const cost = Math.min(wall.phenotype.energetic.energy, Math.floor(shot.phenotype.energetic.energy * 0.3) + MICRO * 0.1);
@@ -438,7 +451,7 @@ export class MutationEngine {
       }
       triggers.push({ inst: A, trigger: 'contact', ctx: { other: B, relation } });
       triggers.push({ inst: B, trigger: 'contact', ctx: { other: A, relation } });
-    }
+    });
     // Contacts an authoritative collision system reported (Combat Dynamics contract).
     for (const c of this.external.splice(0).sort((p, q) => compare(p.eventId, q.eventId))) {
       const A = this.instances.get(c.a), B = this.instances.get(c.b);
@@ -522,14 +535,33 @@ export class MutationEngine {
 
   _mutate(triggers) {
     triggers.sort((a, b) => (TRIGGER_ORDER[a.trigger] - TRIGGER_ORDER[b.trigger]) || compare(a.inst.id, b.inst.id) || compare(a.ctx.other?.id ?? '', b.ctx.other?.id ?? '') || compare(a.ctx.reaction?.eventId ?? '', b.ctx.reaction?.eventId ?? ''));
+    // Contact triggers for a carrier are adjacent. Reuse the static filter
+    // only, and re-evaluate every dynamic condition in the same order.
+    let previousModifiers, previousTrigger, defs;
+    // Once the event budget is spent, deterministic definitions can only
+    // produce diagnostic refusals. Report one saturation per exhausted batch
+    // instead of testing every impossible pair. Chance-bearing graphs must
+    // consume their original RNG sequence even when the budget is spent.
+    const canShortCircuit = this.graph.definitions?.every(d => d.when.chance === undefined);
     for (const { inst: carrier, trigger, ctx } of triggers) {
+      if (canShortCircuit && this._events >= this.limits.maxMutationEventsPerTick) {
+        this._count(REFUSALS.EVENT_BUDGET);
+        break;
+      }
       if (!isLive(carrier) || !carrier.modifiers?.length) continue;
-      const defs = this.graph.forTrigger(trigger).filter(d => carrier.modifiers.includes(d.id));
+      if (carrier.modifiers !== previousModifiers || trigger !== previousTrigger) {
+        previousModifiers = carrier.modifiers;
+        previousTrigger = trigger;
+        defs = this.graph.forTrigger(trigger).filter(d => carrier.modifiers.includes(d.id));
+      }
       for (const def of defs) {
         const subject = def.subject === 'other' ? ctx.other : carrier;
         if (!subject || !isLive(subject)) continue;
-        const context = { ...ctx, tick: this.tick, trigger, world: subject.world ?? carrier.world ?? null, self: carrier, mutationId: def.id };
-        if (def.subject === 'other') { context.other = carrier; context.relation = ctx.relation; }
+        const context = {
+          tick: this.tick, trigger, world: subject.world ?? carrier.world ?? null, self: carrier, mutationId: def.id,
+          other: def.subject === 'other' ? carrier : ctx.other, relation: ctx.relation,
+          impact: ctx.impact, reaction: ctx.reaction, combat: ctx.combat
+        };
         const outcome = this._attempt(def, carrier, subject, context);
         if (outcome.status === 'success' || outcome.status === 'partial' || outcome.status === 'delayed') break;
       }
@@ -576,7 +608,7 @@ export class MutationEngine {
     if ((book.cooldowns[def.id] ?? -1) > this.tick) return REFUSALS.COOLDOWN;
     if (book.count >= this.limits.maxMutationsPerInstance) return REFUSALS.MAX_MUTATIONS;
     if (def.family === 'ascension' && this.ledger.root(subject.lineage.rootId)?.ascended) return REFUSALS.MAX_APPLICATIONS;
-    const cond = conditionRefusal(def.when, carrier, { ...ctx, other: def.subject === 'other' ? subject : ctx.other });
+    const cond = conditionRefusal(def.when, carrier, ctx, def.subject === 'other' ? subject : ctx.other);
     if (cond) return cond;
     if (subject.phenotype.energetic.energy < Math.round(def.cost.energy * MICRO)) return REFUSALS.RESOURCES;
     if (subject.phenotype.energetic.stability < Math.round(def.cost.stability * MILLI)) return REFUSALS.STABILITY;

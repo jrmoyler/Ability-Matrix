@@ -38,6 +38,7 @@ const SAMPLES = {
   'cast-start': { ...base, type: 'cast-start', castId: 'cast:1', position: [1.25, 0, -3.5] },
   spawn: { ...base, type: 'spawn', shape: { kind: 'disc', x: 6, z: 0.125, r: 3 }, tags: ['wet', 'custom-tag'], durationTicks: 90 },
   hit: { ...base, type: 'hit', element: 'storm', abilityUid: 'linear/thunder', targetIds: ['d0', 'd1'], position: [5.0004, 0, 0], damage: 2.5, sourcePosition: [0, 1.5, 0], intensity: 1.37 },
+  heal: { ...base, type: 'heal', targetIds: ['caster'], castId: 'cast:2', heal: 0.25 },
   status: { ...base, type: 'status', element: 'fire', targetIds: ['caster'], castId: 'cast:9', intensity: Math.PI / 3 },
   'terrain-impact': { ...base, type: 'terrain-impact', element: 'storm', shape: { kind: 'capsule', ax: 0, az: 0, bx: 10, bz: -0.5, r: 1.1 }, consumeRegions: ['rg:ev:0:0'] },
   expire: { ...base, type: 'expire', mechanic: 'worldshape', actorId: 'totem-7', teamId: 'custom-team' },
@@ -188,7 +189,7 @@ test('batches carry version, peer, seq, tick, count and a CRC-32', () => {
   assert.equal(b.peerId, 'alice');
   assert.equal(b.seq, 17);
   assert.equal(b.tick, 40);
-  assert.equal(b.events.length, 7);
+  assert.equal(b.events.length, 8);
   assert.equal(b.dictHash, DEFAULT_DICTIONARY.hash);
   b.events.forEach((e, i) => assert.deepStrictEqual(e, normalizeEvent({ ...Object.values(SAMPLES)[i], tick: 40 }, { sequence: i })));
   assert.equal(b.checksum, crc32(bytes, 0, bytes.length - 4));

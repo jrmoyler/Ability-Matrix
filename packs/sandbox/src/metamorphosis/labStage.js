@@ -77,8 +77,8 @@ const clamp01 = v => Math.max(0, Math.min(1, v || 0));
 export function createMutationStage(host, { reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches } = {}) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x070d15);
-  scene.fog = new THREE.Fog(0x070d15, 18, 46);
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 140);
+  scene.fog = new THREE.Fog(0x070d15, 20, 64);
+  const camera = new THREE.PerspectiveCamera(44, 1, 0.05, 140);
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.domElement.dataset.metamorphosisStage = '';
@@ -117,7 +117,7 @@ export function createMutationStage(host, { reducedMotion = () => matchMedia('(p
   const bodies = new Map();
   const team = { player: 0x8fd4ff, opponents: 0xff9b7a };
 
-  const presentation = new MetamorphosisPresentation(scene, { capacity: 96, reducedMotion, minRadius: 0.32 });
+  const presentation = new MetamorphosisPresentation(scene, { capacity: 96, reducedMotion, minRadius: 0.52 });
   const tint = new THREE.Color();
 
   function syncCells(world) {
@@ -188,9 +188,9 @@ export function createMutationStage(host, { reducedMotion = () => matchMedia('(p
       }
     } else { add(-3, -1); add(3, 13); }
     const spanZ = maxZ - minZ, spanX = maxX - minX;
-    const extent = Math.max(spanZ, spanX * 1.6, 6) + 2.5;
+    const extent = Math.max(spanZ, spanX * 1.6, 4.2) + 1.6;
     goalCenter.set((minX + maxX) / 2, 0, (minZ + maxZ) / 2);
-    const goalDist = Math.min(21, Math.max(10, extent * 1.0));
+    const goalDist = Math.min(12.5, Math.max(6.2, extent * 0.58));
     const k = view.snap || reducedMotion() ? 1 : 1 - Math.exp(-dt * 4);
     view.center.lerp(goalCenter, k);
     view.dist += (goalDist - view.dist) * k;

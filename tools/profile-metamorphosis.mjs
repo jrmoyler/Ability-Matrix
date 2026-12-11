@@ -30,7 +30,7 @@ const live = [...registry.values()].filter(g => g.runtime === 'live').sort((a, b
 const stats = xs => {
   const s = [...xs].sort((a, b) => a - b);
   const q = p => s[Math.min(s.length - 1, Math.floor(p * s.length))];
-  return { samples: s.length, mean: +(s.reduce((a, b) => a + b, 0) / s.length).toFixed(4), p50: +q(0.5).toFixed(4), p95: +q(0.95).toFixed(4), max: +s[s.length - 1].toFixed(4) };
+  return { samples: s.length, mean: +(s.reduce((a, b) => a + b, 0) / s.length).toFixed(4), p50: +q(0.5).toFixed(4), p95: +q(0.95).toFixed(4), p99: +q(0.99).toFixed(4), max: +s[s.length - 1].toFixed(4) };
 };
 
 function scenarios() {
@@ -70,12 +70,12 @@ function stress(casts, ticks) {
   };
 }
 
-function engineOnly(count, ticks) {
+function engineOnly(count, ticks, coincident = false) {
   const engine = new MutationEngine({ genomeOf: uid => registry.get(uid), seed: 5, limits: { maxInstances: count } });
   engine.arm('caster', MUTATION_GRAPH.definitions.map(d => d.id));
   for (let i = 0; i < count; i++) {
     const g = live[i % live.length];
-    engine.spawn({ uid: g.uid, castId: 'e' + i, position: [(i % 16) - 8, 0, Math.floor(i / 16)], direction: [0, 1] });
+    engine.spawn({ uid: g.uid, castId: 'e' + i, position: coincident ? [0, 0, 0] : [(i % 16) - 8, 0, Math.floor(i / 16)], direction: [0, 1] });
   }
   const ms = [];
   for (let t = 0; t < ticks; t++) { engine.step(); engine.drain(); ms.push(engine.metrics.lastStepMs); }
@@ -91,7 +91,13 @@ const report = {
   stress: [stress(30, 300), stress(90, 300)],
   engineOnly: [engineOnly(64, 120), engineOnly(192, 120)]
 };
+if (process.argv.includes('--demiurge')) {
+  report.coincident = engineOnly(192, 120, true);
+  console.log(JSON.stringify(report, null, 2));
+  process.exitCode = 0;
+} else {
 const out = join(ROOT, 'docs/phase-ii/project-metamorphosis/data/performance.json');
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ stress: report.stress.map(s => ({ casts: s.casts, engine: s.engineStepMs, tick: s.fullTickMs, peak: s.peakInstances, mutations: s.mutations })), engineOnly: report.engineOnly.map(e => ({ n: e.spawned, step: e.stepMs })) }, null, 1));
+}
