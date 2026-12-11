@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { ElementVolumetrics } from '../packs/sandbox/src/effects/ElementVolumetrics.js';
 import { ELEMENT_GROUPS } from '../packs/sandbox/src/config/elements.js';
 import { ELEMENT_IDS } from '../packs/sandbox/src/combat/ucsm/ontology.js';
 import { VOLUME_PROFILES, VOLUME_KIND, volumeLayers, EVENT_RADIUS } from '../packs/sandbox/src/config/volumeProfiles.js';
@@ -58,4 +59,45 @@ test('the combat adapter feeds the volumes from every cast and every event', () 
   assert.match(src, /this\.volumes\?\.update\(dt\)/);
   const app = readFileSync(new URL('../packs/sandbox/src/core/App.js', import.meta.url), 'utf8');
   assert.match(app, /this\.combat\?\.volumes\?\.clear\(\)/, 'Clear removes them');
+});
+
+test('anonymous hits remain visible while identified casts each have three hit puffs', () => {
+  const fx = new ElementVolumetrics({});
+  const bursts = [];
+  fx.burst = (...args) => bursts.push(args);
+  for (let i = 0; i < 5; i++) {
+    for (const castId of [null, 'a', undefined, 'b']) {
+      fx.observe({ type: 'hit', element: 'fire', position: [0, 0, 0], castId });
+    }
+  }
+  assert.equal(bursts.length, 16);
+  assert.deepEqual([...fx.hitsPerCast], [['a', 3], ['b', 3]]);
+  fx.dispose();
+});
+
+test('a cancelled cast clears its budget without drawing an endpoint; a finished cast lands once', () => {
+  const fx = new ElementVolumetrics({});
+  const impacts = [];
+  fx.burst = (_, kind, x, z) => { if (kind === 'impact') impacts.push([x, z]); };
+  const cast = { origin: { x: 0, z: 0 }, u: 0.4, isActive: true, pointAt: (u, out) => out.set(10 * u, 0, 0) };
+  const track = castId => fx.track(cast, { element: 'fire', castId, isLine: true });
+  track('cancelled');
+  fx.observe({ type: 'hit', element: 'fire', position: [4, 0, 0], castId: 'cancelled' });
+  fx.update(0.1);
+  cast.isActive = false;
+  fx.update(0.1);
+  assert.deepEqual(impacts, []);
+  assert.equal(fx.tracked.size + fx.own.size + fx.hitsPerCast.size, 0);
+  for (const activeAtEndpoint of [true, false]) {
+    cast.isActive = true;
+    cast.u = 0;
+    track('finished');
+    cast.isActive = activeAtEndpoint;
+    cast.u = 1;
+    fx.update(0.1);
+    cast.isActive = false;
+    fx.update(0.1);
+  }
+  assert.deepEqual(impacts, [[10, 0], [10, 0]]);
+  fx.dispose();
 });

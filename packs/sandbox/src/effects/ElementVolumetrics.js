@@ -312,10 +312,12 @@ export class ElementVolumetrics {
         if (!mine) this.burst(event.element, 'impact', x, z, Math.min(2.6, Math.max(1, (event.shape?.r ?? EVENT_RADIUS.impact) * 0.7)));
         break;
       case 'hit': {
-        const key = event.castId ?? 'anon';
-        const n = this.hitsPerCast.get(key) ?? 0;
-        if (n >= MAX_HITS_PER_CAST) break;
-        this.hitsPerCast.set(key, n + 1);
+        // Without a cast identity, only the global volume pool bounds these hits.
+        if (event.castId != null) {
+          const n = this.hitsPerCast.get(event.castId) ?? 0;
+          if (n >= MAX_HITS_PER_CAST) break;
+          this.hitsPerCast.set(event.castId, n + 1);
+        }
         this.burst(event.element, 'hit', x, z, EVENT_RADIUS.hit);
         break;
       }
@@ -438,8 +440,8 @@ export class ElementVolumetrics {
     // Wakes and landings of the casts we follow.
     for (const [ability, s] of this.tracked) {
       const alive = ability.isActive !== false;
-      const point = this._pointOf(ability);
-      if (point && this.enabled && this.trails && s.isLine && !s.landed && alive) {
+      const point = alive ? this._pointOf(ability) : null;
+      if (point && this.enabled && this.trails && s.isLine && !s.landed) {
         _v.set(point.x, 0, point.z);
         const gap = _v.distanceTo(s.last);
         if (gap > TRAIL_SPACING) {
@@ -448,7 +450,7 @@ export class ElementVolumetrics {
           s.last.copy(_v);
         }
       }
-      const landing = !s.landed && (ability.u >= 1 || !alive);
+      const landing = !s.landed && ability.u >= 1;
       if (landing) {
         s.landed = true;
         const at = this._pointOf(ability, 1) ?? s.last;

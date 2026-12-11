@@ -167,3 +167,32 @@ test('side impacts light the struck surface without moving the combat front, inc
     }
   } finally { cast.dispose(); delete settings[spell.id]; }
 });
+
+test('a pooled Atelier cast follows the motion preference for ambient emissions on each spawn', t => {
+  let reduced;
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'matchMedia');
+  Object.defineProperty(globalThis, 'matchMedia', { configurable: true, value: () => ({ matches: reduced }) });
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'matchMedia', previous);
+    else delete globalThis.matchMedia;
+  });
+  let emitted = 0;
+  const spell = { id: 'atelier-motion-preference-test', element: 'water', accent: '#95f7dd',
+    cast: 'line', build: () => ({}), update() {} };
+  settings[spell.id] = { lifetime: 1 };
+  const ability = new (abilityFor(spell))({
+    lights: { acquire: () => null, release() {} },
+    particles: { get: () => ({ setGradient() {}, emit(n) { emitted += n; } }) }
+  });
+  try {
+    for (reduced of [true, false, true]) {
+      emitted = 0;
+      ability.spawn(new Vector3(), new Vector3(0, 0, 1), 10);
+      ability.update(0.25);
+      assert.ok(ability.u > 0);
+      if (reduced) assert.equal(emitted, 0);
+      else assert.ok(emitted > 0);
+      ability.destroy();
+    }
+  } finally { ability.dispose(); delete settings[spell.id]; }
+});

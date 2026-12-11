@@ -215,7 +215,7 @@ export function abilityFor(spell) {
         this.lightPoint.lerp(this.contactLight.point, weight * weight);
       }
       this.lightPoint.y = Math.max(0.65, this.lightPoint.y);
-      this.atelierFx.update(dt, this.lightPoint, (1 - t * 0.65));
+      if (!this.contactLight.reduced) this.atelierFx.update(dt, this.lightPoint, 1 - t * 0.65);
       if (this.light) {
         const { lightColor, lightIntensity, lightRadius } = this.config;
         const radiance = lightIntensity * Math.sin(Math.PI * t) * this.lightShimmer();
