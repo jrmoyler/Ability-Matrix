@@ -56,6 +56,9 @@ function arena() {
   return { manager, world, catalyst, combat, field, app, live, cast, frame };
 }
 
+/** A mesh that would put pixels on screen: a body mesh, or an instanced pool with instances queued. */
+const drawsSomething = (o) => o.isMesh && o.visible && (o.geometry?.isInstancedBufferGeometry ? o.geometry.instanceCount > 0 : (o.count ?? 1) > 0);
+
 test('metamorphosis live: an unmutated shadow is invisible, silent and retired when its vendored cast lands', () => {
   const a = arena();
   a.live.enable(['storm/leader-fork']); // nothing that a fire cast can carry
@@ -70,7 +73,7 @@ test('metamorphosis live: an unmutated shadow is invisible, silent and retired w
     a.frame();
     assert.equal(a.live.state().transferred, 0);
     // the renderer is never handed a silent shadow (no double visuals)
-    assert.equal(a.app.scene.getObjectByName('Metamorphosis').children.filter(o => o.isMesh).length, 0);
+    assert.equal(a.app.scene.getObjectByName('Metamorphosis').children.filter(drawsSomething).length, 0);
   }
   assert.equal(ability.u, 1);
   assert.equal(a.live.state().instances, 0, 'the shadow ends with its vendored cast instead of flying on to the genome range');
@@ -93,6 +96,10 @@ test('metamorphosis live: transfer retires the vendored cast, drops its events a
   assert.equal(ability.phase, 'done', 'the vendored cast is retired through its own lifecycle (its manager destroys it)');
   assert.equal(ability.group.visible, false);
   const shadow = a.live.engine.live().find(i => i.castId === castId);
+  // the phenotype body appears at full size on its first frame, not scaled in from zero (no pop)
+  const bodies = a.app.scene.getObjectByName('Metamorphosis').children.filter(o => o.isMesh && !o.geometry?.isInstancedBufferGeometry);
+  assert.equal(bodies.length, 1, 'one body replaces the vendored visual');
+  assert.ok(Math.min(bodies[0].scale.x, bodies[0].scale.y, bodies[0].scale.z) > 0.2, `body scale ${bodies[0].scale.toArray()}`);
   assert.ok(Math.hypot(shadow.position[0] - ability.position.x, shadow.position[2] - ability.position.z) < 0.6, 'the phenotype continues from the vendored front');
   // the vendored cast's own combat output for this castId is dropped
   assert.equal(a.manager.submit({ type: 'hit', element: 'fire', abilityUid: 'codex/solarlash', castId, ownerId: 'caster', teamId: 'player', targetIds: ['dummy:0'] }), null);

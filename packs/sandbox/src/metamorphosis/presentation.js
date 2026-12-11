@@ -528,6 +528,8 @@ export class MetamorphosisPresentation {
     }
     for (const e of events) {
       const rec = this.records.get(e.id);
+      // a body that takes over a vendored cast mid-flight appears at full size, not scaled in from zero
+      if (e.kind === 'transfer') (this._snap ??= new Set()).add(e.id);
       if (e.kind === 'spawn' && e.detail?.parents?.length) {
         this._parentOf.set(e.id, e.detail.parents);
         if (e.detail.parents.length > 1) {
@@ -644,7 +646,8 @@ export class MetamorphosisPresentation {
     const core = topo === 'lattice' ? Math.min(body, 0.5) : body;
     const sx = topo === 'front' ? rec.len / 2 : core;
     const sz = len ? len / 2 : core;
-    rec.scale.lerp(this._v.set(sx, rec.flat ? 1 : core, sz), still ? 1 : 1 - Math.exp(-dt * 6));
+    const snap = this._snap?.delete(rec.id) ?? false;
+    rec.scale.lerp(this._v.set(sx, rec.flat ? 1 : core, sz), still || snap ? 1 : 1 - Math.exp(-dt * 6));
     const yaw = Math.atan2(dx, dz);
     rec.yaw += (((yaw - rec.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * ease;
     rec.mesh.position.copy(rec.pos);
@@ -803,6 +806,7 @@ export class MetamorphosisPresentation {
   }
 
   reset() {
+    this._snap?.clear();
     for (const rec of this.records.values()) { this.root.remove(rec.mesh); rec.mesh.material.dispose(); }
     this.records.clear(); this.stagings = []; this.residues = []; this._parentOf.clear(); this._childMorph.clear();
     this.lastTick = -1;
