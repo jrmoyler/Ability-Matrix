@@ -655,6 +655,7 @@ export class App {
     this.combat?.manager.clearTerrainEffects();
     this.catalyst?.reset();
     this.reactionLab?.reset?.();
+    this.metamorphosis?.reset();
     this.worldState?.reset();
     this.aim.cancel();
     this.abilities.clear();
@@ -986,6 +987,8 @@ export class App {
     this.combat?.update(dt, combatDelta);
     // Project Genesis spatial elemental world state steps alongside UCSM.
     this.worldState?.update(dt, raw);
+    // Project Metamorphosis (opt-in): mutated casts step after UCSM, Catalyst and Genesis.
+    this.metamorphosis?.update(dt);
     // The Ability Framework (framework/SandboxFramework.js): composed casts, passives.
     this.framework?.update(dt);
     this.particles.flush();
@@ -1070,6 +1073,8 @@ export class App {
     this.stop();
     document.removeEventListener('visibilitychange', this._resetVisibilityClock);
     this.reactionLab?.dispose?.();
+    this.mutationLab?.dispose?.();
+    this.metamorphosis?.dispose();
     this.catalyst?.dispose();
     this.worldState?.dispose();
     this.duelPanel?.dispose();

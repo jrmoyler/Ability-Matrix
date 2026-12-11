@@ -8,6 +8,8 @@ Open the matrix, pick any ability, cast it, tune it, and copy its settings as a 
 
 Open **Reaction Lab** inside the sandbox to step through elemental contacts, inspect both directions of a pair, and replay a reaction from its input log. [Project Catalyst documentation](docs/phase-ii/project-catalyst/README.md)
 
+Open **Mutation Lab** to watch live casts change while they fly: a bolt becoming a flame front over dry ground, two allied casts fusing, a void field converting a hostile bolt. It covers 46 signature modifiers in 15 mutation families with lineage-bounded energy, and every run can be replayed. The live arena integration is opt-in (`?metamorphosis=1`). [Project Metamorphosis documentation](docs/phase-ii/project-metamorphosis/README.md)
+
 ## Install it as an app
 
 The hosted matrix is a PWA: it installs on phones, tablets and desktops and can run with no connection.
