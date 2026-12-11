@@ -8,12 +8,19 @@ const trajectories = {
   fire: `float plume = (1.-t)*(1.-t);
     q = d*(.23+r*.91+t*.36)+s*(.16*sin(9.*t+i)+t*t*.37);
     h = (.1+1.65*r)*sin(3.14*t)+t*.13;
-    width *= .54+1.1*plume; glow = .4+1.6*(1.-t);`,
+    if (mod(i,3.)<.5) {
+      q=d*(.19+r*.63)+s*.17*sin(8.*t+i);
+      h=.05+t*(.92+1.3*r);
+      width*=1.+4.7*plume;
+    } else width*=.54+1.1*plume;
+    glow = .4+1.28*(1.-t);`,
   // Frost spears burst low and settle into a flat dendritic fringe.
   frost: `float arm=floor(i/6.); float spoke=arm*1.0472;
     vec2 axis=vec2(cos(spoke),sin(spoke));
     q=axis*(.13+t*(1.08+.24*r)) + vec2(-axis.y,axis.x)*sign(sin(i*2.1))*.46*max(0.,t-.28)*mod(i,3.);
-    h=.035+(1.-t)*(.16+.43*r); width *= .84; glow=1.15;`,
+    h=.035+(1.-t)*(.16+.43*r);
+    if(mod(i,3.)<.5){ h+=t*(.53+r*.84); width*=1.+2.7*(1.-t); }
+    glow=1.15;`,
   // Successive branches lock to electrode nodes while a packet traverses them.
   storm: `float joint=floor(t*6.); float b=fract(t*6.);
     q=d*(.26+t*1.52)+s*.18*mix(sin(joint*4.4+i),sin((joint+1.)*4.4+i),b);

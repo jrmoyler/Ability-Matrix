@@ -168,4 +168,111 @@ test('metamorphosis live: a range-end mutation fires where a short cast was aime
   const inst = a.live.engine.live().find(i => i.castId === castId);
   assert.ok(inst, 'the mutated phenotype is live');
   assert.ok(Math.hypot(inst.position[0], inst.position[2]) < 11.5, `formed near 10 m, at ${inst.position}`);
+  a.live.disable();
+});
+
+test('a line contact is arbitrated before the vendored knockdown, even between ticks', () => {
+  const a = arena();
+  a.live.enable(['frost/rime-dendrite']);
+  try {
+    const ability = vendoredCast({ speed: 40 });
+    const castId = a.cast('codex/avalanche', 'frost', ability);
+    a.frame();
+    const dummy = {
+      get alive() { return this.state === 'alive'; },
+      state: 'alive', position: new Vector3(0, 0, 8), parts: [], _takesBlow: () => true,
+      mixer: { stopAllAction() {} }, root: { updateWorldMatrix() {} }, _fall() {}
+    };
+    a.combat._dummyId = () => 'dummy:0';
+    a.combat.scope = a.combat._meta.get(ability);
+    assert.equal(Dummy.prototype.kill.call(dummy, 0, 1, {}), false);
+    a.combat.scope = null;
+    a.live.update(DT / 2);
+    assert.equal(a.live.state().transferred, 0);
+    a.live.update(DT / 2);
+    const inst = a.live.engine.live().find(i => i.castId === castId);
+    assert.equal(a.live.state().transferred, 1);
+    assert.equal(inst.phenotype.delivery, 'field');
+    assert.deepEqual(inst.position, [0, 0, 8]);
+    assert.equal(ability.phase, 'done');
+    assert.equal(dummy.alive, true);
+    for (let i = 0; i < 45; i++) a.frame();
+    assert.ok(inst.accounting.hits >= 2);
+    assert.equal(inst.state, 'active');
+    for (let i = 0; i < 18; i++) a.frame();
+    assert.equal(a.live.state().instances, 0);
+  } finally { a.live.disable(); }
+});
+
+test('a transfer releases its own grip once, respecting reassignment', () => {
+  const a = arena();
+  a.live.enable(['fire/ignition-front']);
+  try {
+    const ability = vendoredCast();
+    const castId = a.cast('codex/solarlash', 'fire', ability);
+    const other = vendoredCast({ length: 30 });
+    const nextId = a.cast('codex/avalanche', 'frost', other);
+    const body = () => ({ state: 'dead', releases: 0, release() { this.releases++; } });
+    const own = body(), shared = body();
+    a.combat.scope = { castId };
+    Dummy.prototype.hold.call(own);
+    Dummy.prototype.hold.call(shared);
+    a.combat.scope = { castId: nextId };
+    Dummy.prototype.hold.call(shared);
+    a.combat.scope = null;
+    for (let i = 0; i < 10; i++) a.frame();
+    assert.equal(own.releases, 1);
+    assert.equal(shared.releases, 0);
+    a.live.reset();
+    assert.equal(shared.releases, 1);
+    assert.equal(own.releases, 1);
+  } finally { a.live.disable(); }
+});
+
+test('same-tick split and suppressed split leave mutually exclusive terrain and impact ownership', async () => {
+  const { ElementVolumetrics } = await import('../packs/sandbox/src/effects/ElementVolumetrics.js');
+  for (const suppressed of [false, true]) {
+    const a = arena();
+    a.live.enable(['crystal/facet-split']);
+    a.app.metamorphosis = a.live;
+    const fx = new ElementVolumetrics(a.app);
+    const bursts = [], events = [];
+    fx.burst = (_, kind) => bursts.push(kind);
+    a.manager.onEvent(e => { events.push(e); fx.observe(e); });
+    try {
+      const ability = vendoredCast({ length: 3, speed: 45 });
+      const abilityUid = 'codex/facetvolley', element = 'crystal';
+      const castId = a.cast(abilityUid, element, ability);
+      fx.track(ability, { castId, element, isLine: true });
+      a.frame();
+      if (suppressed) a.live.engine.suppress('m:' + castId, 5);
+      ability.update(DT);
+      fx.update(DT);
+      const event = { type: 'terrain-impact', castId, element, abilityUid, ownerId: 'caster', teamId: 'player',
+        position: [0, 0, 3], shape: { kind: 'disc', x: 0, z: 3, r: 1 } };
+      a.manager.submit(event);
+      if (suppressed) a.manager.submit(event);
+      a.manager.advance();
+      assert.equal(a.manager.regions.size, 0);
+      a.live.update(DT);
+      a.frame();
+      const expected = suppressed ? 1 : 0;
+      assert.equal(events.filter(e => e.type === 'terrain-impact').length, expected);
+      assert.equal(bursts.filter(kind => kind === 'impact').length, expected);
+      assert.equal(a.manager.regions.size, expected);
+      assert.equal(a.live.engine.stats.mutations, 1 - expected);
+    } finally { a.live.disable(); fx.dispose(); }
+  }
+});
+
+test('metamorphosis live: interrupted travelling fields never spawn on a later landing',()=>{
+  const a=arena();
+  a.live.enable([]);
+  const uid='atlas/echoes';
+  a.cast(uid,registry.get(uid).element,vendoredCast());
+  a.frame();
+  a.manager.submit({type:'interrupt',element:'force',abilityUid:'test/interrupt',ownerId:'dummy:0',teamId:'targets',targetIds:['caster']});
+  for(let i=0;i<21;i++)a.frame();
+  assert.equal(a.live.state().instances,0);
+  a.live.disable();
 });

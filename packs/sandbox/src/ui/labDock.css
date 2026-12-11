@@ -8,9 +8,8 @@
    above the touch controls while it is open.
 
    Widths are the sandbox viewport (the stage iframe inside the Matrix page):
-     >= 600px  row at the top center (desktop, tablets)
-     480-599px row in the top-right corner, clear of the top-left panel stack
-     <  480px  a single "Labs" toggle in the top-right corner; the launchers
+     >= 720px  row at the top center (desktop, tablets)
+     <  720px  a single "Labs" toggle in the top-right corner; the launchers
                drop down under it (phones in portrait) */
 .hud-labs {
   position: fixed;
@@ -69,7 +68,7 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 599px) {
+@media (max-width: 719px) {
   .hud-labs {
     left: auto;
     right: max(8px, env(safe-area-inset-right));
@@ -77,7 +76,7 @@
   }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 719px) {
   .hud-labs__toggle {
     display: block;
   }
@@ -87,12 +86,16 @@
     align-items: stretch;
     gap: 6px;
     margin-top: 6px;
+    max-height: calc(100dvh - 74px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 6px;
     border: 1px solid #435268;
     border-radius: 8px;
     background: #101923f2;
     box-shadow: 0 8px 24px #0009;
   }
+  .hud-labs__menu > button { flex-shrink: 0; }
   .hud-labs.is-open {
     z-index: 1101;
   }

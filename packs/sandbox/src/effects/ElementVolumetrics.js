@@ -454,7 +454,10 @@ export class ElementVolumetrics {
       if (landing) {
         s.landed = true;
         const at = this._pointOf(ability, 1) ?? s.last;
-        if (this.enabled) this.burst(s.element, 'impact', at.x, at.z, s.isLine ? EVENT_RADIUS.impact : Math.min(2.6, Math.max(1.2, (s.radius ?? EVENT_RADIUS.impact) * 0.7)));
+        // A disputed landing is drawn by the transfer or by the committed
+        // terrain event, never speculatively by both renderers.
+        if (this.app.metamorphosis?.arbitratesLanding?.(ability)) this.own.delete(s.castId);
+        else if (this.enabled) this.burst(s.element, 'impact', at.x, at.z, s.isLine ? EVENT_RADIUS.impact : Math.min(2.6, Math.max(1.2, (s.radius ?? EVENT_RADIUS.impact) * 0.7)));
       }
       if (!alive) {
         this.tracked.delete(ability);

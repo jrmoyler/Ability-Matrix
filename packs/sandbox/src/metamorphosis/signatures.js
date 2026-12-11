@@ -53,7 +53,7 @@ export const SIGNATURE_MUTATIONS = [
   s('frost', 'intrinsic', 'Rime Dendrite', 'morphogenesis', {
     elements: ['frost'], deliveries: MOVING,
     when: { trigger: 'impact', impact: 'any' },
-    params: { topology: 'lattice', radiusScale: 2.6, branches: 6, lifeTicks: 60, pulseEvery: 10, slow: true, speedScale: 0, trade: true },
+    params: { to: 'field', topology: 'lattice', radiusScale: 2.6, branches: 6, lifeTicks: 60, pulseEvery: 10, slow: true, speedScale: 0, trade: true },
     consequence: 'On impact the shard grows into a 6-branch crystalline lattice that keeps chilling everything inside it.',
     counterplay: { mechanism: 'suppress', text: 'Fire contact or a null field halts the growth; the lattice is brittle to force.' },
     visual: { motif: 'crystal-growth', continuity: 'Branches extrude from the impact point over 12 ticks, frosting the floor.' }

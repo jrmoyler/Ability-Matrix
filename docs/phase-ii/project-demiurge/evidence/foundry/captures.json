@@ -1,0 +1,3899 @@
+{
+  "section": "foundry",
+  "seed": 7,
+  "rate": 30,
+  "renderer": "Chromium SwiftShader",
+  "entries": [
+    {
+      "id": "foundry/cinder-tack",
+      "hash": "20f47c5d",
+      "damage": 0.255309,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 9,
+          "events": [
+            "release"
+          ],
+          "draws": 68,
+          "particles": 40
+        },
+        {
+          "tick": 14,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 23,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 73,
+          "particles": 40
+        },
+        {
+          "tick": 67,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 77,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-cinder-tack.webp"
+    },
+    {
+      "id": "foundry/orchard-kiln",
+      "hash": "c0c4d9cb",
+      "damage": 0.431663,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 93,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-orchard-kiln.webp"
+    },
+    {
+      "id": "foundry/mantle-of-kilns",
+      "hash": "20ab8762",
+      "damage": 0.336376,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 40,
+          "events": [
+            "release",
+            "deposit"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 45,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 52,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 56,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 151,
+          "events": [],
+          "draws": 66,
+          "particles": 148
+        },
+        {
+          "tick": 176,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-mantle-of-kilns.webp"
+    },
+    {
+      "id": "foundry/blue-caliper",
+      "hash": "18a1c32c",
+      "damage": 0.2,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 4,
+          "events": [
+            "release"
+          ],
+          "draws": 70,
+          "particles": 40
+        },
+        {
+          "tick": 9,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 27,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 75,
+          "particles": 40
+        },
+        {
+          "tick": 62,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 72,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-blue-caliper.webp"
+    },
+    {
+      "id": "foundry/spindle-rime",
+      "hash": "7715062a",
+      "damage": 0.309231,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [
+            "impact",
+            "damage",
+            "mutation"
+          ],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 71,
+          "events": [],
+          "draws": 65,
+          "particles": 84
+        },
+        {
+          "tick": 115,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-spindle-rime.webp"
+    },
+    {
+      "id": "foundry/hail-parliament",
+      "hash": "cbe407f2",
+      "damage": 0.275,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 32,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 37,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 42,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 46,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 146,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 171,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-hail-parliament.webp"
+    },
+    {
+      "id": "foundry/copper-tap",
+      "hash": "1cb3c1e2",
+      "damage": 0.34,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 3,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 4,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 71,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-copper-tap.webp"
+    },
+    {
+      "id": "foundry/switchyard-rain",
+      "hash": "8bb50319",
+      "damage": 0.28,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 80,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-switchyard-rain.webp"
+    },
+    {
+      "id": "foundry/bell-of-storms",
+      "hash": "70eceef0",
+      "damage": 0.624,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 44,
+          "events": [
+            "release"
+          ],
+          "draws": 68,
+          "particles": 148
+        },
+        {
+          "tick": 49,
+          "events": [],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 52,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 73,
+          "particles": 148
+        },
+        {
+          "tick": 56,
+          "events": [],
+          "draws": 75,
+          "particles": 148
+        },
+        {
+          "tick": 130,
+          "events": [],
+          "draws": 70,
+          "particles": 148
+        },
+        {
+          "tick": 155,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-bell-of-storms.webp"
+    },
+    {
+      "id": "foundry/brine-stitch",
+      "hash": "b33c26fd",
+      "damage": 0,
+      "healing": 0.384,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 5,
+          "events": [
+            "release"
+          ],
+          "draws": 70,
+          "particles": 40
+        },
+        {
+          "tick": 10,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 20,
+          "events": [
+            "impact",
+            "heal"
+          ],
+          "draws": 75,
+          "particles": 40
+        },
+        {
+          "tick": 63,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 73,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-brine-stitch.webp"
+    },
+    {
+      "id": "foundry/sluice-return",
+      "hash": "1f897956",
+      "damage": 0.418,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 56,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-sluice-return.webp"
+    },
+    {
+      "id": "foundry/confluence-house",
+      "hash": "11ba6704",
+      "damage": 0.30586,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 36,
+          "events": [
+            "release",
+            "deposit"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 41,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 54,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 58,
+          "events": [],
+          "draws": 70,
+          "particles": 148
+        },
+        {
+          "tick": 190,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 215,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-confluence-house.webp"
+    },
+    {
+      "id": "foundry/red-survey",
+      "hash": "751b1f45",
+      "damage": 0.12,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 20,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 25,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 34,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 78,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 88,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-red-survey.webp"
+    },
+    {
+      "id": "foundry/rattle-moraine",
+      "hash": "9e55cd73",
+      "damage": 0.62,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 98,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-rattle-moraine.webp"
+    },
+    {
+      "id": "foundry/buried-assembly",
+      "hash": "3065829d",
+      "damage": 0.465,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 65,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 70,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 89,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 93,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 199,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 224,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-buried-assembly.webp"
+    },
+    {
+      "id": "foundry/glass-wedge",
+      "hash": "6d8946be",
+      "damage": 0.12075,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 78,
+          "particles": 0
+        },
+        {
+          "tick": 8,
+          "events": [
+            "release"
+          ],
+          "draws": 80,
+          "particles": 40
+        },
+        {
+          "tick": 9,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 85,
+          "particles": 40
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 85,
+          "particles": 40
+        },
+        {
+          "tick": 22,
+          "events": [],
+          "draws": 81,
+          "particles": 40
+        },
+        {
+          "tick": 76,
+          "events": [
+            "termination"
+          ],
+          "draws": 72,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-glass-wedge.webp"
+    },
+    {
+      "id": "foundry/lenticular-fault",
+      "hash": "2f70c651",
+      "damage": 0.21,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 78,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 84,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage",
+            "child",
+            "child",
+            "child",
+            "child",
+            "mutation"
+          ],
+          "draws": 87,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 88,
+          "particles": 84
+        },
+        {
+          "tick": 14,
+          "events": [],
+          "draws": 88,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 88,
+          "particles": 84
+        },
+        {
+          "tick": 32,
+          "events": [],
+          "draws": 84,
+          "particles": 84
+        },
+        {
+          "tick": 92,
+          "events": [
+            "termination"
+          ],
+          "draws": 72,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-lenticular-fault.webp"
+    },
+    {
+      "id": "foundry/diadem-quarry",
+      "hash": "5161e172",
+      "damage": 0.726,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 35,
+          "events": [
+            "release",
+            "impact",
+            "damage"
+          ],
+          "draws": 68,
+          "particles": 148
+        },
+        {
+          "tick": 40,
+          "events": [],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 48,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 134,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 159,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-diadem-quarry.webp"
+    },
+    {
+      "id": "foundry/lee-notch",
+      "hash": "1483db42",
+      "damage": 0.216,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 11,
+          "events": [
+            "release"
+          ],
+          "draws": 68,
+          "particles": 40
+        },
+        {
+          "tick": 16,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 73,
+          "particles": 40
+        },
+        {
+          "tick": 69,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 79,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-lee-notch.webp"
+    },
+    {
+      "id": "foundry/vane-ladder",
+      "hash": "aab58455",
+      "damage": 0.44,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 78,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 84,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [
+            "impact",
+            "damage",
+            "mutation"
+          ],
+          "draws": 85,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 85,
+          "particles": 84
+        },
+        {
+          "tick": 16,
+          "events": [],
+          "draws": 85,
+          "particles": 84
+        },
+        {
+          "tick": 29,
+          "events": [],
+          "draws": 81,
+          "particles": 84
+        },
+        {
+          "tick": 86,
+          "events": [
+            "termination"
+          ],
+          "draws": 72,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-vane-ladder.webp"
+    },
+    {
+      "id": "foundry/sailing-cathedral",
+      "hash": "d0c650e3",
+      "damage": 0.14402,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 78,
+          "particles": 0
+        },
+        {
+          "tick": 31,
+          "events": [
+            "release",
+            "impact",
+            "damage"
+          ],
+          "draws": 84,
+          "particles": 148
+        },
+        {
+          "tick": 36,
+          "events": [],
+          "draws": 85,
+          "particles": 148
+        },
+        {
+          "tick": 43,
+          "events": [],
+          "draws": 87,
+          "particles": 148
+        },
+        {
+          "tick": 55,
+          "events": [],
+          "draws": 82,
+          "particles": 148
+        },
+        {
+          "tick": 169,
+          "events": [
+            "termination"
+          ],
+          "draws": 72,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-sailing-cathedral.webp"
+    },
+    {
+      "id": "foundry/quarter-rest",
+      "hash": "8e5fac6e",
+      "damage": 0.084,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 16,
+          "events": [
+            "release",
+            "impact",
+            "damage"
+          ],
+          "draws": 68,
+          "particles": 40
+        },
+        {
+          "tick": 21,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 27,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 84,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-quarter-rest.webp"
+    },
+    {
+      "id": "foundry/bellwether-seam",
+      "hash": "a9b776f1",
+      "damage": 0.245,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage",
+            "mutation"
+          ],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 14,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 60,
+          "events": [],
+          "draws": 65,
+          "particles": 84
+        },
+        {
+          "tick": 101,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-bellwether-seam.webp"
+    },
+    {
+      "id": "foundry/choir-of-ledges",
+      "hash": "d2e85e0b",
+      "damage": 0.62,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 37,
+          "events": [
+            "release"
+          ],
+          "draws": 70,
+          "particles": 148
+        },
+        {
+          "tick": 42,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 51,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 75,
+          "particles": 148
+        },
+        {
+          "tick": 76,
+          "events": [],
+          "draws": 76,
+          "particles": 148
+        },
+        {
+          "tick": 171,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 196,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-choir-of-ledges.webp"
+    },
+    {
+      "id": "foundry/triage-moss",
+      "hash": "37030c29",
+      "damage": 0,
+      "healing": 0.15,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 12,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 17,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 31,
+          "events": [
+            "impact",
+            "heal"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 70,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 80,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-triage-moss.webp"
+    },
+    {
+      "id": "foundry/marsh-binding",
+      "hash": "82022d06",
+      "damage": 0.44,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 108,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-marsh-binding.webp"
+    },
+    {
+      "id": "foundry/crown-nursery",
+      "hash": "51dd0b3b",
+      "damage": 0.464,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 42,
+          "events": [
+            "release",
+            "deposit"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 47,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 63,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 67,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 189,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 214,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-crown-nursery.webp"
+    },
+    {
+      "id": "foundry/bitter-needle",
+      "hash": "f7b6c7d0",
+      "damage": 0.22,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 5,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 6,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 7,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 73,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-bitter-needle.webp"
+    },
+    {
+      "id": "foundry/vapor-tithe",
+      "hash": "6a346290",
+      "damage": 0.23,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 114,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-vapor-tithe.webp"
+    },
+    {
+      "id": "foundry/twelvefold-blight",
+      "hash": "7e426d76",
+      "damage": 0.255,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 33,
+          "events": [
+            "release",
+            "deposit"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 38,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 46,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 50,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 176,
+          "events": [],
+          "draws": 66,
+          "particles": 148
+        },
+        {
+          "tick": 201,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-twelvefold-blight.webp"
+    },
+    {
+      "id": "foundry/lens-suture",
+      "hash": "526f51e9",
+      "damage": 0,
+      "healing": 0.232,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 8,
+          "events": [
+            "release"
+          ],
+          "draws": 68,
+          "particles": 40
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 22,
+          "events": [
+            "impact",
+            "heal"
+          ],
+          "draws": 73,
+          "particles": 40
+        },
+        {
+          "tick": 66,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 84,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-lens-suture.webp"
+    },
+    {
+      "id": "foundry/prism-compass",
+      "hash": "b6209c35",
+      "damage": 0.419886,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 75,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-prism-compass.webp"
+    },
+    {
+      "id": "foundry/noon-orrery",
+      "hash": "addd38ab",
+      "damage": 0.549,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 48,
+          "events": [
+            "release"
+          ],
+          "draws": 68,
+          "particles": 148
+        },
+        {
+          "tick": 53,
+          "events": [],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 65,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 73,
+          "particles": 148
+        },
+        {
+          "tick": 69,
+          "events": [],
+          "draws": 76,
+          "particles": 148
+        },
+        {
+          "tick": 161,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 186,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-noon-orrery.webp"
+    },
+    {
+      "id": "foundry/mercy-seat",
+      "hash": "504dcfb2",
+      "damage": 0,
+      "healing": 0.17,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 23,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 28,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 37,
+          "events": [
+            "impact",
+            "heal"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 81,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 91,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-mercy-seat.webp"
+    },
+    {
+      "id": "foundry/pilgrim-loom",
+      "hash": "abf3490c",
+      "damage": 0.225,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 21,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 125,
+          "events": [],
+          "draws": 65,
+          "particles": 84
+        },
+        {
+          "tick": 141,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-pilgrim-loom.webp"
+    },
+    {
+      "id": "foundry/censer-convocation",
+      "hash": "79dcd36e",
+      "damage": 0.3125,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 47,
+          "events": [
+            "release",
+            "deposit"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 52,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 69,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 73,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 221,
+          "events": [],
+          "draws": 66,
+          "particles": 148
+        },
+        {
+          "tick": 246,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-censer-convocation.webp"
+    },
+    {
+      "id": "foundry/dusk-transit",
+      "hash": "63516520",
+      "damage": 0.793508,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 15,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 16,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 17,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 83,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-dusk-transit.webp"
+    },
+    {
+      "id": "foundry/apsis-needle",
+      "hash": "49ae78ca",
+      "damage": 0.704,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 55,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 80,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 96,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-apsis-needle.webp"
+    },
+    {
+      "id": "foundry/satellite-choir",
+      "hash": "42f89f62",
+      "damage": 0.3,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 39,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 44,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 50,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 68,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 170,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 195,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-satellite-choir.webp"
+    },
+    {
+      "id": "foundry/mass-pin",
+      "hash": "5971d412",
+      "damage": 0.22,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 8,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 20,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 66,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 76,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-mass-pin.webp"
+    },
+    {
+      "id": "foundry/counterweight-court",
+      "hash": "3eba2917",
+      "damage": 0.113332,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 22,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 25,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 113,
+          "events": [],
+          "draws": 65,
+          "particles": 84
+        },
+        {
+          "tick": 129,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-counterweight-court.webp"
+    },
+    {
+      "id": "foundry/collapsed-exchange",
+      "hash": "acff3e5f",
+      "damage": 0.3195,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 57,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 62,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 89,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 93,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 182,
+          "events": [],
+          "draws": 66,
+          "particles": 148
+        },
+        {
+          "tick": 207,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-collapsed-exchange.webp"
+    },
+    {
+      "id": "foundry/shade-staple",
+      "hash": "9893734c",
+      "damage": 0.144,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 6,
+          "events": [
+            "release"
+          ],
+          "draws": 70,
+          "particles": 40
+        },
+        {
+          "tick": 11,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 20,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 75,
+          "particles": 40
+        },
+        {
+          "tick": 64,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 74,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-shade-staple.webp"
+    },
+    {
+      "id": "foundry/canopy-slip",
+      "hash": "d6fd2fbd",
+      "damage": 0.44,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 17,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 18,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 19,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 20,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 94,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-canopy-slip.webp"
+    },
+    {
+      "id": "foundry/court-of-eaves",
+      "hash": "bcb2dd0d",
+      "damage": 0.456,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 30,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 35,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 40,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 46,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 140,
+          "events": [],
+          "draws": 66,
+          "particles": 148
+        },
+        {
+          "tick": 165,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-court-of-eaves.webp"
+    },
+    {
+      "id": "foundry/null-pupil",
+      "hash": "1b8bfb1f",
+      "damage": 0.172,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 6,
+          "events": [
+            "release"
+          ],
+          "draws": 68,
+          "particles": 40
+        },
+        {
+          "tick": 11,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 20,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 73,
+          "particles": 40
+        },
+        {
+          "tick": 64,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 74,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-null-pupil.webp"
+    },
+    {
+      "id": "foundry/hollow-inflection",
+      "hash": "5318ae5e",
+      "damage": 0.51,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 110,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-hollow-inflection.webp"
+    },
+    {
+      "id": "foundry/missing-meridian",
+      "hash": "78061488",
+      "damage": 0.5348,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 46,
+          "events": [
+            "release"
+          ],
+          "draws": 70,
+          "particles": 148
+        },
+        {
+          "tick": 51,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 63,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 75,
+          "particles": 148
+        },
+        {
+          "tick": 67,
+          "events": [],
+          "draws": 77,
+          "particles": 148
+        },
+        {
+          "tick": 177,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 202,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-missing-meridian.webp"
+    },
+    {
+      "id": "foundry/donor-knot",
+      "hash": "5e0c5759",
+      "damage": 0,
+      "healing": 0.192,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 7,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 8,
+          "events": [
+            "impact",
+            "heal"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 12,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 19,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 75,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-donor-knot.webp"
+    },
+    {
+      "id": "foundry/marrow-meter",
+      "hash": "44ba245c",
+      "damage": 0.512,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 72,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 73,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 73,
+          "particles": 84
+        },
+        {
+          "tick": 25,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 73,
+          "particles": 84
+        },
+        {
+          "tick": 56,
+          "events": [],
+          "draws": 73,
+          "particles": 84
+        },
+        {
+          "tick": 85,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 100,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-marrow-meter.webp"
+    },
+    {
+      "id": "foundry/scarlet-consort",
+      "hash": "3315bae2",
+      "damage": 0.56,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 18,
+          "events": [
+            "release"
+          ],
+          "draws": 70,
+          "particles": 148
+        },
+        {
+          "tick": 23,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 29,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 75,
+          "particles": 148
+        },
+        {
+          "tick": 33,
+          "events": [],
+          "draws": 77,
+          "particles": 148
+        },
+        {
+          "tick": 137,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 162,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-scarlet-consort.webp"
+    },
+    {
+      "id": "foundry/proof-mark",
+      "hash": "58a55291",
+      "damage": 0.195,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 20,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 25,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 47,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 78,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 88,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-proof-mark.webp"
+    },
+    {
+      "id": "foundry/mnemonic-array",
+      "hash": "e8fed518",
+      "damage": 0.33,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 30,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 110,
+          "events": [],
+          "draws": 65,
+          "particles": 84
+        },
+        {
+          "tick": 126,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-mnemonic-array.webp"
+    },
+    {
+      "id": "foundry/unfinished-canon",
+      "hash": "e660279a",
+      "damage": 0.3375,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 45,
+          "events": [
+            "release",
+            "deposit"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 50,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 60,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 79,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 184,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 209,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-unfinished-canon.webp"
+    },
+    {
+      "id": "foundry/borrowed-angle",
+      "hash": "3a608955",
+      "damage": 0.192,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 3,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 8,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 20,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 61,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 71,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-borrowed-angle.webp"
+    },
+    {
+      "id": "foundry/feint-loom",
+      "hash": "2fad6c7b",
+      "damage": 0.44,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 79,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-feint-loom.webp"
+    },
+    {
+      "id": "foundry/masque-of-doors",
+      "hash": "caf8d47e",
+      "damage": 0.416,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 44,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 49,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 54,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 70,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 147,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 172,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-masque-of-doors.webp"
+    },
+    {
+      "id": "foundry/second-lien",
+      "hash": "619a5a1e",
+      "damage": 0.128,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 26,
+          "events": [
+            "release"
+          ],
+          "draws": 70,
+          "particles": 40
+        },
+        {
+          "tick": 31,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 40,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 75,
+          "particles": 40
+        },
+        {
+          "tick": 84,
+          "events": [],
+          "draws": 71,
+          "particles": 40
+        },
+        {
+          "tick": 94,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-second-lien.webp"
+    },
+    {
+      "id": "foundry/sunken-clock",
+      "hash": "868fe036",
+      "damage": 0.44,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 63,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-sunken-clock.webp"
+    },
+    {
+      "id": "foundry/leap-calendar",
+      "hash": "61b01bc6",
+      "damage": 0.405,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 53,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 58,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 82,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 115,
+          "events": [],
+          "draws": 70,
+          "particles": 148
+        },
+        {
+          "tick": 202,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 227,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-leap-calendar.webp"
+    },
+    {
+      "id": "foundry/vector-slip",
+      "hash": "61958fad",
+      "damage": 0.41,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 2,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 3,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 70,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-vector-slip.webp"
+    },
+    {
+      "id": "foundry/spindle-rush",
+      "hash": "dd1359ee",
+      "damage": 0.415322,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 86,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-spindle-rush.webp"
+    },
+    {
+      "id": "foundry/relay-of-arches",
+      "hash": "75c32d63",
+      "damage": 0.168,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 78,
+          "particles": 0
+        },
+        {
+          "tick": 29,
+          "events": [
+            "release",
+            "impact",
+            "damage"
+          ],
+          "draws": 84,
+          "particles": 148
+        },
+        {
+          "tick": 34,
+          "events": [],
+          "draws": 85,
+          "particles": 148
+        },
+        {
+          "tick": 39,
+          "events": [],
+          "draws": 87,
+          "particles": 148
+        },
+        {
+          "tick": 49,
+          "events": [],
+          "draws": 82,
+          "particles": 148
+        },
+        {
+          "tick": 148,
+          "events": [
+            "termination"
+          ],
+          "draws": 72,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-relay-of-arches.webp"
+    },
+    {
+      "id": "foundry/service-swarm",
+      "hash": "00f86c7e",
+      "damage": 0,
+      "healing": 0.4,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 11,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 16,
+          "events": [],
+          "draws": 65,
+          "particles": 40
+        },
+        {
+          "tick": 24,
+          "events": [
+            "impact",
+            "heal"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 69,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 79,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-service-swarm.webp"
+    },
+    {
+      "id": "foundry/switchback-bus",
+      "hash": "8d0992cc",
+      "damage": 0.25,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "mutation"
+          ],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 14,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 103,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-switchback-bus.webp"
+    },
+    {
+      "id": "foundry/foundry-semaphore",
+      "hash": "551eb3d8",
+      "damage": 0.46,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 18,
+          "events": [
+            "release"
+          ],
+          "draws": 68,
+          "particles": 148
+        },
+        {
+          "tick": 23,
+          "events": [],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 25,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 73,
+          "particles": 148
+        },
+        {
+          "tick": 29,
+          "events": [],
+          "draws": 76,
+          "particles": 148
+        },
+        {
+          "tick": 125,
+          "events": [],
+          "draws": 71,
+          "particles": 148
+        },
+        {
+          "tick": 150,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-foundry-semaphore.webp"
+    },
+    {
+      "id": "foundry/impact-key",
+      "hash": "1831badc",
+      "damage": 0.1885,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 14,
+          "events": [
+            "release",
+            "impact",
+            "damage"
+          ],
+          "draws": 68,
+          "particles": 40
+        },
+        {
+          "tick": 19,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 22,
+          "events": [],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 82,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-impact-key.webp"
+    },
+    {
+      "id": "foundry/pressure-door",
+      "hash": "65333d28",
+      "damage": 0.7,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "deposit",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [],
+          "draws": 69,
+          "particles": 84
+        },
+        {
+          "tick": 12,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 65,
+          "particles": 0
+        },
+        {
+          "tick": 92,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-pressure-door.webp"
+    },
+    {
+      "id": "foundry/march-of-pylons",
+      "hash": "5b49036d",
+      "damage": 0.345,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 51,
+          "events": [
+            "release"
+          ],
+          "draws": 64,
+          "particles": 148
+        },
+        {
+          "tick": 56,
+          "events": [],
+          "draws": 65,
+          "particles": 148
+        },
+        {
+          "tick": 71,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 69,
+          "particles": 148
+        },
+        {
+          "tick": 75,
+          "events": [],
+          "draws": 72,
+          "particles": 148
+        },
+        {
+          "tick": 173,
+          "events": [],
+          "draws": 67,
+          "particles": 148
+        },
+        {
+          "tick": 198,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-march-of-pylons.webp"
+    }
+  ]
+}

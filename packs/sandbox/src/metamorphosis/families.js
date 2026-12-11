@@ -204,15 +204,20 @@ export const FAMILY_DEFINITIONS = Object.freeze({
 
   /* 05 ---------------------------------------------------------------- */
   morphogenesis: {
-    channels: ['spatial', 'effect', 'kinetic', 'temporal', 'presentation'],
+    channels: ['delivery', 'spatial', 'effect', 'kinetic', 'temporal', 'presentation'],
     defaults: { cooldownTicks: 30, maxApplications: 1 },
     validate(p, path) {
+      if (p.to) expectOneOf(p.to, ['field'], path + '.to');
       expectOneOf(p.topology, TOPOLOGIES, `${path}.topology`);
       expectNumber(p.radiusScale ?? 1, `${path}.radiusScale`, { min: 0.2, max: 4 });
     },
     apply(api, subject, p) {
       const ph = subject.phenotype;
       const before = { spatial: { ...ph.spatial }, damage: ph.effect.damage, speed: ph.kinetic.speed };
+      if (p.to) {
+        if (!DELIVERY_TRANSITIONS[ph.delivery].includes(p.to)) return refuse(REFUSALS.UNSUPPORTED_DELIVERY_TRANSITION, 'incompatible persistent morphology');
+        ph.delivery = p.to;
+      }
       const area0 = Math.max(0.05, ph.spatial.radius * ph.spatial.radius);
       ph.spatial.topology = p.topology;
       ph.spatial.radius = snap(ph.spatial.radius * (p.radiusScale ?? 1));
@@ -541,7 +546,7 @@ const OPTIONAL_CHECKS = {
 const OPTIONAL_PARAMS = {
   'delivery-metamorphosis': { topology: 'topology', length: 'metres', radiusScale: 'scale', speedScale: 'scale', lifeTicks: 'ticks', pulseEvery: 'ticks', damageScale: 'scale', blocks: 'flag' },
   absorption: { element: 'element', shift: 'scale', radiusScale: 'scale', potencyGain: 'scale' },
-  morphogenesis: { branches: 'count', lifeTicks: 'ticks', pulseEvery: 'ticks', slow: 'flag', speedScale: 'scale', trade: 'flag', lengthScale: 'scale', durationTicks: 'ticks', displacement: 'scale' },
+  morphogenesis: { to: 'delivery', branches: 'count', lifeTicks: 'ticks', pulseEvery: 'ticks', slow: 'flag', speedScale: 'scale', trade: 'flag', lengthScale: 'scale', durationTicks: 'ticks', displacement: 'scale' },
   'adaptive-persistence': { radiusGrowth: 'scale', channel: 'channel', maxRadius: 'metres', drain: 'channel', anchor: 'flag', rewind: 'flag' },
   'recursive-manifestation': { childRadius: 'metres', childLifeTicks: 'ticks', childPulse: 'ticks', damageScale: 'scale', childSpeed: 'metres' },
   bifurcation: { radiusScale: 'scale', damageShare: 'scale', spread: 'scale', lifeScale: 'scale' },

@@ -259,6 +259,7 @@ export class CombatStateManager {
       durationTicks: event.durationTicks ?? 0,
       parentReactionId: event.parentReactionId ?? null,
       depth: event.depth ?? 0,
+      ...(event.type === 'heal' ? { heal: event.heal } : {}),
       damage: Number.isFinite(event.damage) ? Math.max(0, Math.min(10, event.damage)) : null,
       consumeRegions: [...(event.consumeRegions ?? [])],
       // A composed reaction (framework CompositionLayer) rides on its cast-start.
@@ -367,6 +368,7 @@ export class CombatStateManager {
       const contacts = event.reaction ? [] : this._apply(event, tick);
       if (event.reaction) this.catalyst.applyToTargets(event);
       this._damage(event, rawDamage);
+      if (event.type === 'heal') this._heal(event);
       for (const contact of contacts) this._react(event, contact, tick);
       if (event.composition && event.type === 'cast-start') this._composed(event);
       this.mechanics?.afterEvent(event);
@@ -386,6 +388,19 @@ export class CombatStateManager {
     this.catalyst?.advance();
     this._record(tick);
     this.tick++;
+  }
+
+  _heal(event) {
+    const targetId = event.targetIds[0];
+    const patient = this.entities.get(targetId);
+    const amount = Math.min(patient.maxHealth - patient.health, event.heal);
+    patient.health += amount;
+    this.effects.push({
+      kind: 'heal', effectId: `heal:${event.eventId}:${targetId}`, eventId: event.eventId,
+      amount, rawAmount: event.heal, health: patient.health, targetId,
+      ownerId: event.ownerId, teamId: event.teamId, castId: event.castId,
+      abilityUid: event.abilityUid, element: event.element
+    });
   }
 
   _damage(event, rawDamage) {
@@ -411,6 +426,19 @@ export class CombatStateManager {
     if (!event.ownerId) return 'no owner';
     if (this._seen.has(event.eventId)) return 'replayed eventId';
     if (event.depth > this.budget.maxDepth) return 'past the reaction depth cap';
+    if (event.type === 'heal') {
+      // Recheck at commitment, after every earlier event in this tick.
+      if (!event.castId || event.targetIds.length !== 1 || event.damage !== null ||
+          !Number.isFinite(event.heal) || event.heal <= 0 || event.heal > 10) return 'invalid heal';
+      const source = this.entities.get(event.ownerId);
+      const target = this.entities.get(event.targetIds[0]);
+      if (!source?.alive || source.pendingKill || source.teamId !== event.teamId || source.teamId === 'neutral') return 'invalid healer';
+      if (!target?.alive || target.pendingKill || target.teamId !== source.teamId ||
+          target.health <= 0 || !Number.isFinite(target.health) || !Number.isFinite(target.maxHealth) ||
+          target.health > target.maxHealth) return 'invalid patient';
+      if (target.invulnerable || target.tags.some(t => t === 'invulnerable' || t === 'immune:heal' ||
+          t === 'immune:' + event.element)) return 'protected patient';
+    }
     event.targetIds = [...new Set(event.targetIds.filter((id) => this.entities.has(id)))].sort();
     if ((event.type === 'hit' || event.type === 'status') && event.targetIds.length === 0) return `${event.type} with no known target`;
     if ((event.type === 'terrain-impact' || event.type === 'spawn') && !event.shape) return 'impact with no footprint';
@@ -476,7 +504,10 @@ export class CombatStateManager {
           if (r.sourceEventId === event.eventId) continue;
           if (shapeContains(r.shape, entity.position[0], entity.position[2])) contacts.push({ kind: 'region', element: r.element, sourceEventId: r.sourceEventId, sourceUid: r.sourceUid, entityId: id, at: [entity.position[0], entity.position[2]], radius: this.budget.contactRadius, area: r.shape });
         }
-        this._addStatus(entity, tag, event, this.ticksFor(this.budget.exposure), event.intensityByTarget?.[id] ?? event.intensity);
+        const ticks = typeof event.abilityUid === 'string' &&
+          event.abilityUid.startsWith('foundry/') && Number.isSafeInteger(event.durationTicks) && event.durationTicks > 0
+          ? Math.min(180, event.durationTicks) : this.ticksFor(this.budget.exposure);
+        this._addStatus(entity, tag, event, ticks, event.intensityByTarget?.[id] ?? event.intensity);
       }
       return contacts;
     }

@@ -299,6 +299,18 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
   .brand .tally { font-size: 10px; flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .meter > i { transition: none; } }
+/* Keep the combat surface tall enough for two 44px rows of tabs, a
+   readable status and a thumb strip while the spellbook remains scrollable. */
+@media (max-width: 600px) and (min-height: 521px) and (max-height: 720px) {
+  body:not(.book-closed) .app { grid-template-rows: auto minmax(0, 1fr) clamp(112px, calc(100dvh - 447px), 36dvh); }
+  .brand h1 { font-size: clamp(14px, 4.4vw, 19px); }
+}
+@media (max-width: 700px) and (max-height: 520px) {
+  .dock-bar { flex-direction: column; }
+  .now { display: none; }
+  .main-controls { justify-content: space-between; }
+}
+body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; border-radius:0; }
 </style>
 </head>
 <body>
@@ -546,7 +558,7 @@ function boot(query = '') {
   // The Arch-Wizard duel and the Targets field take their URL straight
   // through: index.html?duel=1&cpu=linear/meteor&difficulty=adept works here too.
   const own = new URLSearchParams(location.search);
-  const pass = ['duel', 'watch', 'cpu', 'difficulty', 'mechanics', 'loadout', 'element', 'targets', 'formation', 'mix']
+  const pass = ['foundry', 'metamorphosis', 'mutations', 'duel', 'watch', 'cpu', 'difficulty', 'mechanics', 'loadout', 'element', 'targets', 'formation', 'mix']
     .filter((k) => own.has(k)).map((k) => `&${k}=${encodeURIComponent(own.get(k))}`).join('');
   const q = (query || '') + pass;
   wasmBinSuffix().then((suffix) => {
@@ -558,6 +570,12 @@ function boot(query = '') {
 }
 window.addEventListener('message', (e) => {
   const d = e.data; if (!d || typeof d.matrix !== 'string') return;
+  if (d.matrix === 'foundry' && e.source === frame.contentWindow && e.origin === location.origin) {
+    document.body.classList.toggle('foundry-open', d.open === true);
+    for (const pane of document.querySelectorAll('.book,.stage-dock,.app > header')) pane.inert = d.open === true;
+    if (d.open && $('guide').open) $('guide').close();
+    return;
+  }
   if (d.matrix === 'ready') {
     ready = true; $('loading').hidden = true;
     const queue = pending; pending = []; queue.forEach(send);

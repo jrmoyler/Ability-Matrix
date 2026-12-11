@@ -11,6 +11,17 @@ import { isElement } from '../combat/ucsm/ontology.js';
 
 const TICK_RATE = 30;
 
+// Authored UCSM payload before potency, cadence and lineage limits. Legacy
+// presets without an explicit combat profile use their delivery's payload.
+export const DAMAGE_PROFILES = Object.freeze({
+  projectile: 0.65, beam: 0.6, pulse: 0.55, field: 0.5,
+  tether: 0.45, construct: 0.7, summon: 0.5, aura: 0.35
+});
+function payload(amount, uid) {
+  expect(Number.isFinite(amount) && amount >= 0 && amount <= 3, uid + '.damage', 'expected 0–3 UCSM units');
+  return Math.round(amount * MICRO);
+}
+
 /** Packs hosted as timed cinematic choreography on the WebGPU layer. */
 const CINEMATIC_PACKS = new Set(['vfx-shots', 'vfx-shots-2']);
 
@@ -111,8 +122,7 @@ export function genomeFromPreset(preset) {
       length: delivery === 'beam' || delivery === 'tether' ? range : 0,
       lifeTicks: ticks(Math.min(lifetime, 12)),
       cooldownTicks: ticks(cooldown),
-      // One UCSM damage unit = MICRO. Longer cooldowns author heavier casts.
-      damage: Math.round(Math.min(1.5, Math.max(0.3, 0.35 + cooldown * 0.12)) * MICRO),
+      damage: payload(preset.damage === undefined ? DAMAGE_PROFILES[delivery] : preset.damage, preset.uid),
       energy: MICRO,
       potency: MILLI,
       stability: MILLI,
@@ -133,6 +143,7 @@ export function validateGenome(g) {
   for (const key of ['speed', 'range', 'radius', 'length', 'lifeTicks', 'damage', 'energy', 'potency', 'stability', 'resistance']) {
     expect(Number.isFinite(g.base?.[key]) && g.base[key] >= 0, `genome.base.${key}`, 'expected a non-negative number');
   }
+  expect(Number.isSafeInteger(g.base.damage) && g.base.damage <= 3 * MICRO, 'genome.base.damage', 'payload beyond budget');
   return g;
 }
 
@@ -149,12 +160,12 @@ export function createGenomeRegistry(presets) {
 }
 
 /** A synthetic genome for tests and Foundry drafts. */
-export function syntheticGenome({ uid = 'lab/probe', element = 'fire', delivery = 'projectile', speed = 16, range = 16, radius = 0.7, lifetime = 1.5, cooldown = 2, pack = 'lab' } = {}) {
+export function syntheticGenome({ uid = 'lab/probe', element = 'fire', delivery = 'projectile', speed = 16, range = 16, radius = 0.7, lifetime = 1.5, cooldown = 2, damage, pack = 'lab' } = {}) {
   expect(isElement(element), 'element', 'unknown element');
   const cast = { projectile: 'line', beam: 'line', pulse: 'zone', field: 'zone', tether: 'path', construct: 'gate', summon: 'summon', aura: 'self' }[delivery];
   return genomeFromPreset({
     uid, pack, kind: delivery === 'aura' ? 'buff' : delivery === 'summon' ? 'summon' : 'ability', element, cast, status: 'live',
-    range, cooldown, zoneRadius: ['field', 'pulse'].includes(delivery) ? radius : null,
+    range, cooldown, damage, zoneRadius: ['field', 'pulse'].includes(delivery) ? radius : null,
     settings: { speed: delivery === 'beam' ? 0 : speed, lifetime: delivery === 'pulse' ? Math.min(lifetime, 1) : delivery === 'field' ? Math.max(lifetime, 2) : lifetime, hitRadius: radius }
   });
 }

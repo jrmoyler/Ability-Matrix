@@ -94,7 +94,8 @@ export function createDictionary({ abilityUids = [], teamIds = [], tags = [] } =
     for (const p of r.effect?.purge ?? []) reactionTags.push(p);
   }
   const tables = {
-    type: [...EVENT_TYPES],
+    // Keep the original dictionary hash. New event names use the literal escape.
+    type: EVENT_TYPES.filter(type => type !== 'heal'),
     element: [...ELEMENT_IDS],
     mechanic: [...MECHANICS],
     team: uniqSorted(['neutral', 'player', 'targets', ...teamIds]),
@@ -350,6 +351,10 @@ export function normalizeEvent(event, { tick: defaultTick = 0, sequence: default
   out.parentReactionId = checkNString(event.parentReactionId ?? null, 'parentReactionId');
   out.depth = checkUint(event.depth ?? 0, 'depth');
   out.damage = Number.isFinite(event.damage) ? Math.max(0, Math.min(10, event.damage)) : null;
+  if (event.type === 'heal') {
+    out.heal = checkFinite(event.heal, 'heal');
+    if (out.damage !== null || out.heal <= 0 || out.heal > 10) fail('malformed', 'invalid healing payload');
+  }
   out.consumeRegions = checkList(event.consumeRegions ?? [], 'consumeRegions').map((id) => checkString(id, 'consumeRegions[]'));
   return out;
 }
@@ -401,7 +406,7 @@ function writeEventBody(w, e, dict) {
   const defaultId = e.eventId === `ev:${e.tick}:${e.sequence}`;
   const flags = (defaultId ? F_DEFAULT_ID : 0) | (e.actorId === e.ownerId ? F_ACTOR_IS_OWNER : 0) |
     (e.hitForce ? F_HIT_FORCE : 0) | (e.sourcePosition ? F_SOURCE_POS : 0) | (e.shape ? F_SHAPE : 0) |
-    (e.damage !== null ? F_DAMAGE : 0);
+    ((e.heal ?? e.damage) !== null ? F_DAMAGE : 0);
   w.uvar(flags);
   if (!defaultId) w.str(e.eventId);
   w.uvar(e.tick);
@@ -427,7 +432,8 @@ function writeEventBody(w, e, dict) {
   w.uvar(e.durationTicks);
   w.nstr(e.parentReactionId);
   w.uvar(e.depth);
-  if (e.damage !== null) w.num(e.damage);
+  // Slot 22 / F_DAMAGE is the magnitude. The event type selects its sign.
+  if (flags & F_DAMAGE) w.num(e.heal ?? e.damage);
   writeList(w, e.consumeRegions, (id) => w.str(id));
 }
 
@@ -476,6 +482,7 @@ function readEventBody(r, dict) {
   e.parentReactionId = r.nstr();
   e.depth = r.uvar();
   e.damage = flags & F_DAMAGE ? r.num('damage') : null;
+  if (e.type === 'heal') { e.heal = e.damage; e.damage = null; }
   e.consumeRegions = readList(r, () => r.str(), 'consumeRegions');
   return assertCanonical(e);
 }
@@ -547,7 +554,7 @@ export function toWireJSON(event, { dictionary = DEFAULT_DICTIONARY } = {}) {
     e.durationTicks,
     e.parentReactionId,
     e.depth,
-    e.damage,
+    e.heal ?? e.damage,
     [...e.consumeRegions]
   ];
 }
@@ -600,6 +607,7 @@ export function fromWireJSON(value, { dictionary = DEFAULT_DICTIONARY } = {}) {
     e.parentReactionId = unjsonNStr(value[20], 'parentReactionId');
     e.depth = unjsonUint(value[21], 'depth');
     e.damage = value[22] === null ? null : unjsonNum(value[22], 'damage');
+    if (e.type === 'heal') { e.heal = e.damage; e.damage = null; }
     e.consumeRegions = unjsonStrings(value[23], 'consumeRegions');
     return assertCanonical(e);
   });
@@ -869,6 +877,7 @@ export function sanitizeRemoteEvent(event, {
     if (err instanceof WireError) return no(err.message);
     throw err;
   }
+  if (e.type === 'heal') return no('healing requires host authorization');
   if (!EVENT_TYPES.includes(e.type)) return no(`unknown type ${e.type}`);
   if (!ELEMENT_IDS.includes(e.element)) return no(`unknown element ${e.element}`);
   if (!MECHANICS.includes(e.mechanic)) return no(`unknown mechanic ${e.mechanic}`);

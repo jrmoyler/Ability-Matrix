@@ -1,0 +1,409 @@
+{
+  "schema": "metamorphosis-performance@1",
+  "measured": "2026-12-11T21:20:25.154Z",
+  "machine": {
+    "node": "v24.24.0",
+    "platform": "linux x64",
+    "cpus": 9,
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "note": "CPU timings of the headless simulation in Node on the machine above. Browser GPU/frame cost and physical-device targets are not measured here.",
+  "scenarios": [
+    {
+      "id": "wildfire-front",
+      "ticks": 30,
+      "wallMs": 1.942,
+      "engineMsPerTick": 0.0205,
+      "maxStepMs": 0.0788,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "doused-bolt",
+      "ticks": 20,
+      "wallMs": 1.94,
+      "engineMsPerTick": 0.0184,
+      "maxStepMs": 0.0782,
+      "mutations": 0,
+      "peakInstances": 1
+    },
+    {
+      "id": "fuel-draft",
+      "ticks": 21,
+      "wallMs": 2.715,
+      "engineMsPerTick": 0.0516,
+      "maxStepMs": 0.5754,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "leader-fork",
+      "ticks": 20,
+      "wallMs": 2.443,
+      "engineMsPerTick": 0.0326,
+      "maxStepMs": 0.1801,
+      "mutations": 1,
+      "peakInstances": 3
+    },
+    {
+      "id": "mudslide",
+      "ticks": 15,
+      "wallMs": 1.316,
+      "engineMsPerTick": 0.0206,
+      "maxStepMs": 0.0667,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "carrier-current",
+      "ticks": 12,
+      "wallMs": 1.535,
+      "engineMsPerTick": 0.0189,
+      "maxStepMs": 0.0841,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "hygroscopic-bloom",
+      "ticks": 40,
+      "wallMs": 2.849,
+      "engineMsPerTick": 0.0153,
+      "maxStepMs": 0.0843,
+      "mutations": 2,
+      "peakInstances": 1
+    },
+    {
+      "id": "corrosive-pool",
+      "ticks": 45,
+      "wallMs": 2.128,
+      "engineMsPerTick": 0.018,
+      "maxStepMs": 0.0587,
+      "mutations": 2,
+      "peakInstances": 1
+    },
+    {
+      "id": "miasma",
+      "ticks": 90,
+      "wallMs": 3.441,
+      "engineMsPerTick": 0.0112,
+      "maxStepMs": 0.0812,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "stellar-ignition",
+      "ticks": 32,
+      "wallMs": 1.639,
+      "engineMsPerTick": 0.0162,
+      "maxStepMs": 0.0533,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "lens-focus",
+      "ticks": 80,
+      "wallMs": 2.583,
+      "engineMsPerTick": 0.0123,
+      "maxStepMs": 0.1762,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "feedback-loop-guard",
+      "ticks": 90,
+      "wallMs": 6.328,
+      "engineMsPerTick": 0.0227,
+      "maxStepMs": 0.298,
+      "mutations": 3,
+      "peakInstances": 3
+    },
+    {
+      "id": "confluence",
+      "ticks": 10,
+      "wallMs": 0.396,
+      "engineMsPerTick": 0.0279,
+      "maxStepMs": 0.2168,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "symbiosis",
+      "ticks": 10,
+      "wallMs": 0.935,
+      "engineMsPerTick": 0.0772,
+      "maxStepMs": 0.5387,
+      "mutations": 1,
+      "peakInstances": 1
+    },
+    {
+      "id": "harmonic-lattice",
+      "ticks": 10,
+      "wallMs": 0.478,
+      "engineMsPerTick": 0.0293,
+      "maxStepMs": 0.1184,
+      "mutations": 1,
+      "peakInstances": 2
+    },
+    {
+      "id": "consecration",
+      "ticks": 12,
+      "wallMs": 0.331,
+      "engineMsPerTick": 0.0191,
+      "maxStepMs": 0.0668,
+      "mutations": 1,
+      "peakInstances": 2
+    },
+    {
+      "id": "absolution",
+      "ticks": 30,
+      "wallMs": 0.738,
+      "engineMsPerTick": 0.0159,
+      "maxStepMs": 0.0575,
+      "mutations": 1,
+      "peakInstances": 2
+    },
+    {
+      "id": "hollow-conversion",
+      "ticks": 20,
+      "wallMs": 0.963,
+      "engineMsPerTick": 0.0311,
+      "maxStepMs": 0.0814,
+      "mutations": 1,
+      "peakInstances": 2
+    },
+    {
+      "id": "misdirection",
+      "ticks": 25,
+      "wallMs": 0.669,
+      "engineMsPerTick": 0.0175,
+      "maxStepMs": 0.068,
+      "mutations": 2,
+      "peakInstances": 2
+    },
+    {
+      "id": "umbral-slip",
+      "ticks": 20,
+      "wallMs": 0.416,
+      "engineMsPerTick": 0.0135,
+      "maxStepMs": 0.0583,
+      "mutations": 1,
+      "peakInstances": 2
+    },
+    {
+      "id": "kinetic-bulwark",
+      "ticks": 45,
+      "wallMs": 0.686,
+      "engineMsPerTick": 0.0107,
+      "maxStepMs": 0.0512,
+      "mutations": 1,
+      "peakInstances": 2
+    },
+    {
+      "id": "entropic-volley",
+      "ticks": 40,
+      "wallMs": 1.714,
+      "engineMsPerTick": 0.0377,
+      "maxStepMs": 0.5354,
+      "mutations": 3,
+      "peakInstances": 5
+    },
+    {
+      "id": "fork-then-accrete",
+      "ticks": 25,
+      "wallMs": 2.516,
+      "engineMsPerTick": 0.0303,
+      "maxStepMs": 0.2439,
+      "mutations": 2,
+      "peakInstances": 3
+    },
+    {
+      "id": "shard-hit-window",
+      "ticks": 45,
+      "wallMs": 1.089,
+      "engineMsPerTick": 0.0196,
+      "maxStepMs": 0.2199,
+      "mutations": 1,
+      "peakInstances": 4
+    },
+    {
+      "id": "fork-then-symbiosis",
+      "ticks": 34,
+      "wallMs": 3.815,
+      "engineMsPerTick": 0.0262,
+      "maxStepMs": 0.1873,
+      "mutations": 2,
+      "peakInstances": 4
+    },
+    {
+      "id": "shard-accretion-bloom",
+      "ticks": 50,
+      "wallMs": 1.541,
+      "engineMsPerTick": 0.0239,
+      "maxStepMs": 0.2475,
+      "mutations": 3,
+      "peakInstances": 6
+    },
+    {
+      "id": "tidal-cascade",
+      "ticks": 52,
+      "wallMs": 2.029,
+      "engineMsPerTick": 0.0297,
+      "maxStepMs": 0.5242,
+      "mutations": 4,
+      "peakInstances": 2
+    },
+    {
+      "id": "echo-accretion",
+      "ticks": 32,
+      "wallMs": 1.326,
+      "engineMsPerTick": 0.0242,
+      "maxStepMs": 0.2085,
+      "mutations": 3,
+      "peakInstances": 2
+    },
+    {
+      "id": "decoy-accretion",
+      "ticks": 36,
+      "wallMs": 0.896,
+      "engineMsPerTick": 0.0174,
+      "maxStepMs": 0.1293,
+      "mutations": 2,
+      "peakInstances": 4
+    }
+  ],
+  "stress": [
+    {
+      "casts": 30,
+      "ticks": 300,
+      "engineStepMs": {
+        "samples": 300,
+        "mean": 0.514,
+        "p50": 0.4185,
+        "p95": 1.2543,
+        "p99": 2.4211,
+        "max": 3.0606
+      },
+      "fullTickMs": {
+        "samples": 300,
+        "mean": 0.944,
+        "p50": 0.7684,
+        "p95": 2.4053,
+        "p99": 3.3668,
+        "max": 5.5051
+      },
+      "peakInstances": 30,
+      "mutations": 436,
+      "peakGeneration": 4,
+      "refusals": {
+        "condition-unmet": 577,
+        "allegiance": 1881,
+        "mutation-cooldown": 1439,
+        "duplicate-event": 385,
+        "unsupported-delivery": 1809,
+        "element-mismatch": 802,
+        "suppressed": 914,
+        "max-applications": 933,
+        "lineage-hit-window": 53,
+        "insufficient-resources": 27,
+        "insufficient-stability": 13,
+        "lineage-budget": 7,
+        "unsupported-channel": 17,
+        "max-lineage-depth": 40,
+        "lifecycle-state": 2,
+        "max-mutations-per-instance": 21,
+        "unsupported-delivery-transition": 2
+      },
+      "heapDeltaMB": 19.16
+    },
+    {
+      "casts": 90,
+      "ticks": 300,
+      "engineStepMs": {
+        "samples": 300,
+        "mean": 1.7033,
+        "p50": 1.5101,
+        "p95": 3.2883,
+        "p99": 3.9658,
+        "max": 5.7247
+      },
+      "fullTickMs": {
+        "samples": 300,
+        "mean": 2.0561,
+        "p50": 1.8782,
+        "p95": 3.7883,
+        "p99": 4.6982,
+        "max": 7.196
+      },
+      "peakInstances": 81,
+      "mutations": 1518,
+      "peakGeneration": 4,
+      "refusals": {
+        "condition-unmet": 1699,
+        "allegiance": 13715,
+        "max-applications": 5866,
+        "duplicate-event": 3302,
+        "unsupported-delivery": 10039,
+        "element-mismatch": 3880,
+        "mutation-cooldown": 10131,
+        "lifecycle-state": 17,
+        "lineage-hit-window": 26,
+        "suppressed": 12785,
+        "insufficient-resources": 360,
+        "unsupported-channel": 53,
+        "event-budget": 15,
+        "insufficient-stability": 63,
+        "unsupported-delivery-transition": 2,
+        "max-lineage-depth": 122,
+        "max-mutations-per-instance": 719
+      },
+      "heapDeltaMB": 21.51
+    }
+  ],
+  "engineOnly": [
+    {
+      "requestedInstances": 64,
+      "spawned": 64,
+      "ticks": 120,
+      "stepMs": {
+        "samples": 120,
+        "mean": 0.2315,
+        "p50": 0.1151,
+        "p95": 0.7185,
+        "p99": 1.8771,
+        "max": 2.8398
+      },
+      "peakInstances": 64,
+      "mutations": 86
+    },
+    {
+      "requestedInstances": 192,
+      "spawned": 192,
+      "ticks": 120,
+      "stepMs": {
+        "samples": 120,
+        "mean": 1.7354,
+        "p50": 1.082,
+        "p95": 5.4891,
+        "p99": 10.9205,
+        "max": 11.3414
+      },
+      "peakInstances": 192,
+      "mutations": 284
+    }
+  ],
+  "coincident": {
+    "requestedInstances": 192,
+    "spawned": 192,
+    "ticks": 120,
+    "stepMs": {
+      "samples": 120,
+      "mean": 1.919,
+      "p50": 0.5863,
+      "p95": 8.6407,
+      "p99": 13.864,
+      "max": 28.81
+    },
+    "peakInstances": 192,
+    "mutations": 208
+  }
+}

@@ -115,7 +115,8 @@ const bodyFragment = /* glsl */ `
     float n1 = vnoise(vLocal * 4.2 + vec3(0., 0., -flow) + uSeed);
     float n2 = vnoise(vLocal * 9.5 + vec3(flow * .6, 0., 0.) + uSeed * 1.7);
     // composition: the second element shows as veins proportional to its share
-    float vein = smoothstep(1. - uMix * 1.5, 1. - uMix * 1.5 + .1, n1 * .7 + n2 * .3);
+    // Give each parent a continuous sector and keep a jagged seam.
+    float vein = smoothstep(.48-uMix,.53-uMix,vLocal.x*.58+n1*.32+n2*.11-.21);
     vec3 body = mix(uColorA, uColorC, vein * step(.001, uMix));
     vec3 core = mix(uColorB, vec3(1.), .15);
     float inner = pow(abs(dot(nrm, v)), 3.);
@@ -130,8 +131,11 @@ const bodyFragment = /* glsl */ `
     col = mix(col, vec3(dot(col, vec3(.3, .55, .15))) * .7, uGrey);
     float alpha = clamp(.55 + fres * .45, 0., 1.) * clamp(.45 + uEnergy, 0., 1.);
     alpha *= mix(1., fres * .9 + .08 * step(.5, fract(vLocal.y * 14. + flow)), uEthereal);
-    alpha *= mix(1., (.22 + fres * .5 + .2 * smoothstep(.55, .9, n1)) * .6, uWide);
-    col = mix(col, body * 1.15 + core * fres * .5, uWide * .6);
+    // Wide discs need saturated, opaque lowlights between moving ridges.
+    float field=length(vLocal.xz)+.07*(n1-.5);
+    float ridges=pow(.5+.5*cos(field*21.+flow+n2*2.),6.);
+    alpha=mix(alpha, .36+.24*ridges+.11*n2,uWide*(1.-uEthereal));
+    col=mix(col, body*(.28+.68*n1+.85*ridges)+core*.22*smoothstep(.92,1.,field),uWide);
     float d = n1 * .6 + n2 * .4;
     if (d < uDissolve) discard;
     col += core * smoothstep(uDissolve + .06, uDissolve, d) * step(.001, uDissolve) * 1.5;
@@ -241,6 +245,15 @@ const shardFragment = /* glsl */ `
     float lit = .35 + .65 * max(0., dot(n, normalize(vec3(.35, .9, -.25))));
     float rim = pow(1. - max(0., dot(n, v)), 2.);
     vec3 col = vCol.rgb * lit + vCol.rgb * vCol.a + mix(vCol.rgb, vec3(1.), .6) * rim * .6;
+    // High-finish shards refract a procedural set of internal planes.
+    // This deliberately avoids reading from the live render target.
+    if (vCol.a >= .42) {
+      vec3 ray = refract(-v,n,.68);
+      float stria = dot(vWorld+ray*.48,vec3(11.,7.,-9.));
+      vec3 split = .5+.5*cos(stria+vec3(-.74,0.,.82));
+      float sky = smoothstep(-.42,.36,reflect(-v,n).y);
+      col = vCol.rgb*(.18+.59*sky+.57*split)+rim*.57+pow(split,vec3(8.))*.43;
+    }
     gl_FragColor = vec4(col, 1.);
     #include <colorspace_fragment>
   }`;
@@ -640,7 +653,9 @@ export class MetamorphosisPresentation {
     rec.energy = energy;
     const r = Math.max(this.minRadius, ph.spatial.radius);
     rec.r = r;
-    const body = r * (0.6 + 0.4 * Math.sqrt(Math.min(1, energy)));
+    const authoredSize = r * (0.6 + 0.4 * Math.sqrt(Math.min(1, energy)));
+    // Keep authored field footprints. Moving cores get a legibility floor.
+    const body = rec.flat || len ? authoredSize : Math.max(authoredSize, 0.45);
     rec.body = body;
     // lattice bodies stay a compact faceted core; their reach is drawn by the motif (dendrite branches, nodes)
     const core = topo === 'lattice' ? Math.min(body, 0.5) : body;
@@ -661,7 +676,7 @@ export class MetamorphosisPresentation {
     const cease = still ? 1 : 1 - Math.exp(-dt * 3.2);
     u.uColorA.value.lerp(pa.a, cease);
     u.uColorB.value.lerp(pa.b, cease);
-    u.uColorC.value.lerp(second ? this.pal(second).b : pa.b, cease);
+    u.uColorC.value.lerp(second ? this.pal(second).a : pa.b, cease);
     u.uMix.value += (mix - u.uMix.value) * cease;
     u.uEnergy.value += (Math.min(1, energy) - u.uEnergy.value) * ease;
     u.uStability.value += (Math.min(1, ph.energetic.stability / 1000) - u.uStability.value) * ease;
@@ -836,21 +851,25 @@ const across = dir => new Vector3(dir.z, 0, -dir.x);
 /** Per-element silhouette riding on every body: identity before colour. */
 const DRESS = {
   fire({ rec, P, fade }) {
-    const n = rec.flat ? 0 : 4;
+    const n = rec.flat ? 14 : 7;
     for (let i = 0; i < n; i++) {
-      const a = rec.seed * 6.28 + i * 1.57;
-      const base = V().copy(rec.pos).add(V().set(Math.cos(a) * rec.body * 0.4, -rec.body * 0.2, Math.sin(a) * rec.body * 0.4));
-      const dir = V().set(-rec.dir.x * 0.6, 1, -rec.dir.z * 0.6).normalize().multiplyScalar(rec.body * (1.6 + 0.7 * hash(i + rec.seed)));
-      P.blade(base, dir, across(rec.dir).multiplyScalar(rec.body * 0.38), rec.colA, rec.colB, 0.85 * fade, hash(i * 3 + rec.seed));
+      const a = rec.seed * 6.28 + i * Math.PI * 2 / n;
+      const spread = rec.body * (rec.flat ? .78 : .4);
+      const base = V().copy(rec.pos).add(V().set(Math.cos(a)*spread, rec.flat ? 0 : -rec.body*.2, Math.sin(a)*spread));
+      const height = rec.flat ? Math.min(.78, rec.body*.27) : rec.body;
+      const dir = V().set(-rec.dir.x * 0.6, 1, -rec.dir.z * 0.6).normalize().multiplyScalar(height * (1.6 + 0.7 * hash(i + rec.seed)));
+      P.blade(base, dir, across(rec.dir).multiplyScalar(height * .51), rec.colA, rec.colB, .67 * fade, hash(i * 3 + rec.seed));
     }
   },
   frost({ rec, P, fade }) {
-    const n = rec.flat ? 8 : 6;
+    const n = rec.flat ? 12 : 8;
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2 + rec.seed;
       const out = V().set(Math.cos(a), rec.flat ? 0.05 : (i % 2 ? 0.45 : -0.2), Math.sin(a)).normalize();
       const base = V().copy(rec.pos).addScaledVector(out, rec.body * (rec.flat ? 0.9 : 0.5));
-      P.blade(base, out.clone().multiplyScalar(rec.body * (rec.flat ? 0.6 : 0.9)), V().crossVectors(out, UP).normalize().multiplyScalar(rec.body * 0.16), rec.colA, rec.colB, 0.9 * fade, hash(i), true);
+      const size = Math.min(1,rec.body) * fade;
+      if (i%2===0) P.shard(base,.18*size,.66*size,.19*size,a,.38,.2,rec.colA,.47);
+      P.blade(base, out.clone().multiplyScalar(size * (rec.flat ? .53 : 1.1)), V().crossVectors(out, UP).normalize().multiplyScalar(size * .19), rec.colA, rec.colB, .82 * fade, hash(i), true);
     }
   },
   storm({ rec, P, fade, anim, still }) {
@@ -882,7 +901,8 @@ const DRESS = {
       const a = anim * 0.6 + i / n * 6.283 + rec.seed;
       const p = V().copy(rec.pos).add(V().set(Math.cos(a) * rec.body * 1.15, (i % 2 ? 0.2 : -0.15) * rec.body, Math.sin(a) * rec.body * 1.15));
       if (rec.flat) p.y = 0.25;
-      P.shard(p, rec.body * 0.16, rec.body * 0.46, rec.body * 0.16, a, 0.3, 0.4, rec.colB, 0.45);
+      const size = Math.min(1.6,rec.body)*fade;
+      P.shard(p, size*.23, size*.79, size*.23, a, .3, .4, rec.colA, .45);
     }
   },
   wind({ rec, P, fade, anim }) {
@@ -1544,7 +1564,7 @@ const STAGE = {
     for (const path of s.paths) {
       if (!path.points.length) continue;
       const pts = [at, ...path.points].slice(0, 16);
-      P.line(pts, path.color, 0.95 * (1 - p * 0.7), path.r * 0.7, 0.02, 0.05);
+      P.line(pts, path.body, .9 * (1 - p * .7), Math.min(.64,path.r * .82), .03, .11);
       P.glow(path.points[0] ?? at, path.r * 1.8, path.body, 0.5 * (1 - p));
     }
     // the two casts are narrated spiralling into one another, then a seam ring runs out
@@ -1564,7 +1584,8 @@ const STAGE = {
         P.glow(head, path.r * 1.2, path.color, 0.8 - join * 0.4);
         P.ring(head, UP, path.r * 1.3, 0.25, path.color, 0.8 * (1 - join));
       }
-      P.line(spiral, path.color, 0.15, path.r * 0.25, path.r * 0.9, 0.9 * (1 - p * 0.6));
+      P.line(spiral,path.body,.47,.08,Math.min(.52,path.r*.89),.86*(1-p*.6));
+      P.line(spiral,path.color,.2,.018,.055,.68*(1-p));
     });
     const k = still ? 0.6 : clamp01((p - 0.45) / 0.55);
     if (still || p > 0.45) s.paths.forEach((path, i) => P.ring(V().copy(at).setY(0.06), UP, 0.6 + k * (2.4 + i * 0.5), 0.12, path.color, 0.9 * (1 - k)));
