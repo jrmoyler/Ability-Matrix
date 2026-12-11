@@ -131,6 +131,25 @@ async function boot() {
     };
     installWorldStateBridge(app, app.worldState);
     app.reactionLab = installReactionLab(app);
+    // Project Metamorphosis — the Mutation Laboratory, and opt-in live mutation
+    // of arena casts (off unless the Lab attaches it or ?metamorphosis=1).
+    const [{ installMetamorphosisLab }, { installLiveMetamorphosis }, { CASTABLES }, { createGenomeRegistry }] = await Promise.all([
+      import('./metamorphosis/lab.js'),
+      import('./metamorphosis/live.js'),
+      import('./metamorphosis/data/castables.js'),
+      import('./metamorphosis/genome.js')
+    ]);
+    const mutationRegistry = createGenomeRegistry(CASTABLES);
+    app.metamorphosis = installLiveMetamorphosis(app, { registry: mutationRegistry });
+    app.mutationLab = installMetamorphosisLab(app, { registry: mutationRegistry, live: app.metamorphosis });
+    const metaParams = new URLSearchParams(location.search);
+    if (metaParams.get('metamorphosis') === '1') app.metamorphosis.enable((metaParams.get('mutations') ?? '').split(',').filter(Boolean));
+    window.matrix.metamorphosis = {
+      enable: ids => app.metamorphosis.enable(ids),
+      disable: () => app.metamorphosis.disable(),
+      state: () => app.metamorphosis.state(),
+      lab: app.mutationLab
+    };
     // Compile and load everything in idle time so the first Cast never waits.
     window.matrix.warmup = () => ({ ...app.warmup });
     app.warmEverything();
