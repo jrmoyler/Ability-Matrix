@@ -1,7 +1,7 @@
 /* Mutation Laboratory: same language as the Reaction Laboratory (catalyst/reactionLab.css). */
 .meta-launch, .meta-lab { color: #e7f1f5; font-family: var(--ui-font, system-ui, sans-serif); }
 .meta-launch {
-  position: fixed; z-index: 14; top: max(12px, env(safe-area-inset-top)); left: calc(50% + 74px);
+  /* Placed by the shared lab dock (ui/labDock.css), not positioned here. */
   border: 1px solid #5d5a74; border-radius: 6px; padding: 8px 14px; color: #efe2ff; background: #19162adc; cursor: pointer;
 }
 .meta-lab {
@@ -69,7 +69,6 @@
 .meta-lab .ml-small { font-size: 11px !important; color: #9a94b8 !important; }
 .meta-lab .ml-change summary { font-size: 12px; cursor: pointer; padding: 4px 0; }
 @media (max-width: 760px) {
-  .meta-launch { left: auto; right: 10px; top: auto; bottom: max(76px, env(safe-area-inset-bottom)); }
   .meta-lab { width: 99vw; max-width: 99vw; max-height: 96dvh; }
   .meta-lab .ml-layout { display: flex; flex-direction: column; }
   .meta-lab .ml-work, .meta-lab .ml-settings { padding: 8px 10px; border: 0; }

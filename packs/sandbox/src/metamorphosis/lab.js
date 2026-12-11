@@ -23,6 +23,7 @@ import { PROBES, pickCastable } from './probes.js';
 import { createMutationStage } from './labStage.js';
 import { PALETTE } from './presentation.js';
 import './lab.css';
+import { labDock } from '../ui/labDock.js';
 
 const el = (tag, text = '', cls = '') => Object.assign(document.createElement(tag), { textContent: text, ...(cls ? { className: cls } : {}) });
 const pct = v => (v * 100).toFixed(0) + '%';
@@ -85,7 +86,8 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
   const launcher = el('button', 'Mutation Lab', 'meta-launch');
   launcher.type = 'button';
   launcher.setAttribute('aria-haspopup', 'dialog');
-  document.body.append(launcher, shell);
+  labDock().append(launcher);
+  document.body.append(shell);
 
   const elementOptions = ELEMENT_IDS.map(e => `<option value="${e}">${ELEMENT_LABEL[e]}</option>`).join('');
   for (const s of ['[data-element]', '[data-ground]', '[data-r1]', '[data-r2]']) find(s).innerHTML = elementOptions;

@@ -3,7 +3,7 @@
   font-family: var(--ui-font, system-ui,sans-serif);
 }
 .catalyst-launch {
-  position: fixed; z-index: 14; top: max(12px,env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  /* Placed by the shared lab dock (ui/labDock.css), not positioned here. */
   border: 1px solid #496171; border-radius: 6px; padding: 8px 14px;
   color: #cff2ff; background: #101e2bdc; cursor: pointer;
 }
