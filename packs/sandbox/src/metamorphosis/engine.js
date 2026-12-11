@@ -125,7 +125,7 @@ export class MutationEngine {
    * A cast became active. Mirrors a UCSM cast-start/spawn; id is derived from
    * the castId so the same cast never spawns twice.
    */
-  spawn({ uid, castId, ownerId = 'caster', teamId = 'player', position = [0, 0, 0], direction = [0, 1], targetId = null, modifiers = [], state = 'active' }) {
+  spawn({ uid, castId, ownerId = 'caster', teamId = 'player', position = [0, 0, 0], direction = [0, 1], targetId = null, modifiers = [], state = 'active', range = null }) {
     const genome = this.genomeOf(uid);
     if (!genome) return this._refuse(null, REFUSALS.UNSUPPORTED_CHANNEL, `no genome for ${uid}`);
     if (genome.runtime === 'pack-only') return this._refuse(null, REFUSALS.LOCKED, `${uid} is pack-only`);
@@ -135,6 +135,9 @@ export class MutationEngine {
     if (this._liveCount() >= this.limits.maxInstances) return this._refuse(null, REFUSALS.MAX_DESCENDANTS, 'instance budget');
     const inst = createInstance(genome, { id, castId: castId ?? id, casterId: ownerId, ownerId, teamId, tick: this.tick, position, direction, targetId, state });
     inst.modifiers = this.modifiersFor(genome, ownerId, modifiers);
+    // An aimed cast flies to where it was aimed, not always to the genome's maximum range.
+    // Set only when given, so instances spawned without it (and their hashes) are unchanged.
+    if (Number.isFinite(range) && range > 0) inst.range = Math.min(genome.base.range, Math.round(range * 1000) / 1000);
     // A caster's mutation resistance (Character/Arsenal Forge profile) protects its casts.
     const casterResistance = this.casterResistance?.get(ownerId);
     if (casterResistance !== undefined) inst.phenotype.energetic.resistance = Math.max(inst.phenotype.energetic.resistance, casterResistance);
@@ -315,7 +318,7 @@ export class MutationEngine {
     const ph = inst.phenotype;
     let left = ph.temporal.lifeTicks - ph.temporal.ageTicks;
     if (['projectile', 'pulse'].includes(ph.delivery) && ph.kinetic.speed > 0 && ph.kinetic.curve !== 'orbit' && !inst.rangeEnded) {
-      const range = this.genomeOf(inst.genomeUid).base.range;
+      const range = inst.range ?? this.genomeOf(inst.genomeUid).base.range;
       left = Math.min(left, Math.ceil(Math.max(0, range - inst.travelled) / (ph.kinetic.speed * DT)));
     }
     return left;
@@ -362,7 +365,7 @@ export class MutationEngine {
     inst.position = [snap(x), 0, snap(z)];
     inst.travelled = snap(inst.travelled + Math.hypot(inst.position[0] - before[0], inst.position[2] - before[2]));
     const genome = this.genomeOf(inst.genomeUid);
-    if (!inst.rangeEnded && ['projectile', 'pulse'].includes(ph.delivery) && k.curve !== 'orbit' && inst.travelled >= genome.base.range) {
+    if (!inst.rangeEnded && ['projectile', 'pulse'].includes(ph.delivery) && k.curve !== 'orbit' && inst.travelled >= (inst.range ?? genome.base.range)) {
       inst.rangeEnded = true;
       inst.impactPending = 'range-end';
       triggers.push({ inst, trigger: 'impact', ctx: { impact: { kind: 'range-end', targetId: null } } });

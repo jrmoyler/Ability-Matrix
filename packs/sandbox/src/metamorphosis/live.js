@@ -100,7 +100,9 @@ export function installLiveMetamorphosis(app, { registry }) {
   }
 
   function spawnShadow({ uid, castId, ownerId, teamId, position, direction, ability }) {
-    const id = engine.spawn({ uid, castId, ownerId, teamId, position, direction });
+    // the vendored cast's aimed length is where the player sees it land; range-end mutations fire there
+    const range = Number.isFinite(ability?.length) && ability.length > 0 ? ability.length : null;
+    const id = engine.spawn({ uid, castId, ownerId, teamId, position, direction, range });
     if (id) shadows.set(castId, { uid, ability, delivery: registry.get(uid)?.delivery });
   }
 

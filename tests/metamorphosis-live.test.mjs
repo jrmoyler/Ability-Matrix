@@ -156,3 +156,16 @@ test('metamorphosis live: disable restores submit, the Catalyst step and the dum
   assert.equal(a.catalyst.engine.step, step);
   assert.equal(Dummy.prototype.kill, kill);
 });
+
+test('metamorphosis live: a range-end mutation fires where a short cast was aimed, not only at maximum range', () => {
+  const a = arena();
+  a.live.enable(['frost/rime-dendrite']);
+  const ability = vendoredCast({ length: 10, speed: 11 }); // the avalanche genome flies about 11 m/s; aimed at 10 m, well short of its 22 m range
+  const castId = a.cast('codex/avalanche', 'frost', ability);
+  let frames = 0;
+  for (; frames < 40 && !a.live.state().transferred; frames++) a.frame();
+  assert.equal(a.live.state().transferred, 1, 'the lattice forms at the aimed range-end');
+  const inst = a.live.engine.live().find(i => i.castId === castId);
+  assert.ok(inst, 'the mutated phenotype is live');
+  assert.ok(Math.hypot(inst.position[0], inst.position[2]) < 11.5, `formed near 10 m, at ${inst.position}`);
+});
