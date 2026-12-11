@@ -5,7 +5,7 @@ import { BLUEPRINTS, PRESETS, generate, ROLES, variant, regenerate } from './con
 import { LEGACY } from './legacy.js';
 import { simulate, SCENARIOS } from './runtime.js';
 import { mountPreview } from './preview.js';
-import { save, list, history, remove, restore } from './storage.js';
+import { save, list, history, remove, restore, PROJECT, projectCopy } from './storage.js';
 import { pack, unpack, submitReview } from './package.js';
 import { blankLayout, createBoard, fragment } from './editorGraph.js';
 import './editor.css';
@@ -420,7 +420,14 @@ export function openFoundry() {
       const input=file.files[0];if(!input)return;
       try {
         if(input.size>6*1024*1024)throw Error('Import exceeds 6 MiB.');
-        const graphs=unpack(JSON.parse(await input.text()));
+        const data=JSON.parse(await input.text());
+        if(data.schema===PROJECT){
+          const copy=projectCopy(data.graph,data.layout);
+          load(copy.graph,undefined,copy.layout);
+          notify('Project opened as a copy. Save to create a separate history.');
+          return;
+        }
+        const graphs=unpack(data);
         if(graphs.length===1) load(graphs[0]);
         else {
           const choices=el('div');choices.append(el('h3','Choose import'));
@@ -430,7 +437,8 @@ export function openFoundry() {
       }catch(e){notify(e.message,true);}
       file.value='';
     };
-    lib.append(file,btn('Import package',()=>file.click()),btn('Save as new project',()=>persist(true)),
+    lib.append(file,btn('Import package or project',()=>file.click()),
+      btn('Export project',()=>download(projectCopy(state.graph,state.layout),'project')),btn('Save as new project',()=>persist(true)),
       btn('Export review request',()=>download(submitReview(state.graph),'review')),
       el('h3','My projects'));
     for(const row of list()) {

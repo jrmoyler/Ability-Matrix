@@ -1,4 +1,4 @@
-import { canonical, SCHEMA } from './compiler.js';
+import { canonical, SCHEMA, compile } from './compiler.js';
 
 const PREFIX='demiurge/project@1/';
 const key=id=>{
@@ -50,4 +50,33 @@ export function revert(id,time){
   const revisions=history(id),v=revisions.find(r=>r.time===time);
   if(!v)throw Error('Unknown revision');
   return save(v.graph,v.layout,id,revisions[0].time);
+}
+
+// Separate project transport from runtime packages. Recompile on both sides
+// and allow only bounded editor coordinates, group names and graph data.
+export const PROJECT='ability-matrix/foundry-project@1';
+export function projectCopy(graph,layout) {
+  const fresh=JSON.parse(canonical({graph,layout},262144));
+  compile(fresh.graph);
+  const ids=new Set(fresh.graph.nodes.map(n=>n.id));
+  const position=p=>[p?.x,p?.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=1e6);
+  const l=fresh.layout;
+  if(!position(l)||!Number.isFinite(l.z)||l.z<.09||l.z>2||!Array.isArray(l.groups)||l.groups.length>192)
+    throw Error('Invalid editor layout');
+  const positions={};
+  for(const id of ids){
+    const p=l.positions?.[id];
+    if(!position(p))throw Error('Missing graph position');
+    positions[id]={x:p.x,y:p.y};
+  }
+  const grouped=new Set();
+  const groups=l.groups.map(g=>{
+    if(typeof g.name!=='string'||g.name.length>40||!Array.isArray(g.ids)||!g.ids.length)throw Error('Invalid group');
+    for(const id of g.ids){
+      if(!ids.has(id)||grouped.has(id))throw Error('Invalid group member');
+      grouped.add(id);
+    }
+    return {name:g.name,ids:g.ids,collapsed:g.collapsed===true};
+  });
+  return {schema:PROJECT,graph:fresh.graph,layout:{x:l.x,y:l.y,z:l.z,positions,groups}};
 }

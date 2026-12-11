@@ -18,3 +18,5 @@ The captures use the isolated editor module, actual runtime simulation, and Chro
 
 ![Phone graph](evidence/editor/phone.png)
 ![Phone replay](evidence/editor/phone-preview.png)
+
+Use Export project to include camera, positions and groups. A project import opens as a copy. Export on the main toolbar writes a gameplay package. The [three-study example](example-package.json) can be opened through Projects. The staged host review is documented in [the test report](TEST-REPORT.md).

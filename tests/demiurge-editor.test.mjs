@@ -27,3 +27,14 @@ test('duplicate assignments are actionable compiler errors, removable without lo
   erase(graph,blankLayout(),ids);
   assert.equal(compile(graph).hash,before);
 });
+test('portable copies keep layout without carrying storage keys or permitting arbitrary coordinates',async()=>{
+  const {projectCopy}=await import('../packs/sandbox/src/foundry/storage.js');
+  const graph=makeGraph({damage:1}),layout=blankLayout();
+  graph.nodes.forEach((n,i)=>layout.positions[n.id]={x:i*50,y:i*10});
+  layout.groups.push({ids:['name','uid'],name:'Label',collapsed:true});
+  const p=projectCopy(graph,{...layout,history:'unrelated'});
+  assert.deepEqual(p.layout,layout);
+  assert.throws(()=>projectCopy(graph,{...layout,z:0}));
+  layout.groups.push({ids:['name'],name:'Duplicate group'});
+  assert.throws(()=>projectCopy(graph,layout));
+});

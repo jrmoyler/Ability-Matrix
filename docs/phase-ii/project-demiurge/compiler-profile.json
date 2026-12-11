@@ -1,0 +1,100 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "types": 121,
+  "results": [
+    {
+      "nodes": 9,
+      "edges": 8,
+      "compileMs": {
+        "p50": 0.363,
+        "p95": 0.619,
+        "p99": 1.675,
+        "p100": 8.763
+      }
+    },
+    {
+      "nodes": 35,
+      "edges": 34,
+      "compileMs": {
+        "p50": 0.533,
+        "p95": 0.906,
+        "p99": 1.065,
+        "p100": 8.342
+      }
+    },
+    {
+      "nodes": 121,
+      "edges": 120,
+      "compileMs": {
+        "p50": 1.034,
+        "p95": 1.429,
+        "p99": 1.524,
+        "p100": 4.152
+      }
+    },
+    {
+      "nodes": 192,
+      "edges": 120,
+      "compileMs": {
+        "p50": 0.891,
+        "p95": 1.498,
+        "p99": 1.66,
+        "p100": 1.796
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "scenario": "integrated",
+      "ticks": 93,
+      "peakChildren": 0,
+      "peakInstances": 2,
+      "peakOperations": 1,
+      "reactions": 1,
+      "mutations": 1,
+      "terminated": true,
+      "totalReplayMs": {
+        "p50": 16.586,
+        "p95": 187.827,
+        "p99": 279.979,
+        "p100": 279.979
+      },
+      "heapDelta": 12449096
+    },
+    {
+      "scenario": "concurrent",
+      "ticks": 93,
+      "peakChildren": 0,
+      "peakInstances": 9,
+      "peakOperations": 1,
+      "reactions": 1,
+      "mutations": 0,
+      "terminated": true,
+      "totalReplayMs": {
+        "p50": 10.377,
+        "p95": 25.827,
+        "p99": 28.317,
+        "p100": 28.317
+      },
+      "heapDelta": 7096664
+    },
+    {
+      "scenario": "long",
+      "ticks": 393,
+      "peakChildren": 0,
+      "peakInstances": 1,
+      "peakOperations": 1,
+      "reactions": 1,
+      "mutations": 0,
+      "terminated": true,
+      "totalReplayMs": {
+        "p50": 12.048,
+        "p95": 16.139,
+        "p99": 17.988,
+        "p100": 17.988
+      },
+      "heapDelta": 5451648
+    }
+  ]
+}

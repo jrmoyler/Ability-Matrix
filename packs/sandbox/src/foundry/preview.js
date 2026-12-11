@@ -63,6 +63,44 @@ function sentinel(scene, team) {
   return { root, hp, enamel };
 }
 
+// In crowd trials all static armor parts share a transform per actor.
+// Keep the health ring and reactive enamel separate for each team member.
+function crowdBatch(scene, count) {
+  const template = sentinel(new T.Group(), 0);
+  const parts = template.root.children.filter(m => m.material !== template.enamel && m !== template.hp);
+  const matrix = new T.Matrix4();
+  const batches = parts.map(part => {
+    part.updateMatrix();
+    const batch = new T.InstancedMesh(part.geometry, part.material, count);
+    batch.frustumCulled = false;
+    scene.add(batch);
+    return batch;
+  });
+  template.hp.geometry.dispose();
+  template.hp.material.dispose();
+  template.enamel.dispose();
+  return {
+    update({root,hp,enamel},index) {
+      if (root.children.length > 5) {
+        // Only the four glowing parts and the ring remain unbatched.
+        const keep = new Set([enamel,hp.material]);
+        for (const part of [...root.children]) if (!keep.has(part.material)) root.remove(part);
+      }
+      root.updateMatrix();
+      for (let j=0;j<batches.length;j++) {
+        const batch = batches[j];
+        batch.setMatrixAt(index, matrix.multiplyMatrices(root.matrix,parts[j].matrix));
+      }
+    },
+    flush(size) {
+      for (const batch of batches) {
+        batch.count = size;
+        batch.instanceMatrix.needsUpdate = true;
+      }
+    }
+  };
+}
+
 function oscillator(context, voice, impact) {
   const osc = context.createOscillator(),
     gain = context.createGain(),
@@ -216,6 +254,8 @@ export function mountPreview(container, { definition: d }, report) {
   );
   aimLine.rotation.x = -pi / 2;
   const ring = circle(scene, 1, 0.074, d.color, 0.06);
+  const capacity = Math.max(...report.frames.map(f=>f.actors.length));
+  const batch = capacity>4 ? crowdBatch(scene,capacity) : null;
   const actors = [],
     branches = [];
   const start = report.events.find((e) => e.type === 'release')?.tick ?? Infinity;
@@ -256,9 +296,11 @@ export function mountPreview(container, { definition: d }, report) {
       model.root.visible = true;
       model.root.position.fromArray(a.position);
       model.root.rotation.y = ally ? 0 : pi;
+      batch?.update(model,i);
       model.hp.material.opacity = 0.2 + 0.8 * clamp(a.health / (report.frames[0].actors[i]?.health || 1));
       model.enamel.emissiveIntensity = 0.3 + (still || a.id !== hit?.targetId ? 0 : recent);
     });
+    batch?.flush(frame.actors.length);
     // Ambient or concurrent casts must never borrow the authored effect.
     const [main, ...others] = frame.instances.filter((i) => i.uid === d.uid);
     const line = ['beam', 'tether'].includes(main?.delivery);
@@ -385,7 +427,10 @@ export function mountPreview(container, { definition: d }, report) {
   return {
     seek,
     stats() {
+      const materials = new Set();
+      scene.traverse(o=>{ if(o.material) materials.add(o.material); });
       return {
+        materials:materials.size,
         ...renderer.info.render,
         ...renderer.info.memory,
         particles: motes.visible && shell.visible ? particles : 0,
@@ -408,6 +453,7 @@ export function mountPreview(container, { definition: d }, report) {
       audioContext?.close();
       const resources = new Set();
       scene.traverse((o) => {
+        if (o.isInstancedMesh) resources.add(o);
         if (o.geometry) resources.add(o.geometry);
         if (o.material) resources.add(o.material);
       });

@@ -1,0 +1,2075 @@
+{
+  "abilities": [
+    {
+      "assets": [
+        "fire-crest",
+        "veins",
+        "ember"
+      ],
+      "author": "Ability Matrix",
+      "balance": {
+        "estimates": {
+          "area": 0.7853981633974483,
+          "burst": 1.36,
+          "controlTicks": 30,
+          "cooperative": false,
+          "energy": 16,
+          "environmental": false,
+          "expectedDamage": 1.36,
+          "exposureTicks": 17,
+          "interruptible": true,
+          "mobility": 0,
+          "mutation": null,
+          "range": 22,
+          "reaction": null,
+          "risk": 0,
+          "support": 0,
+          "sustain": 0.5298701298701299,
+          "total": 1.36
+        },
+        "measured": null,
+        "policy": {
+          "area": 70,
+          "burst": 2,
+          "support": 2,
+          "sustain": 1
+        },
+        "profile": "action",
+        "warnings": []
+      },
+      "budgets": {
+        "children": 4,
+        "contribution": 32,
+        "events": 96,
+        "operations": 512
+      },
+      "compatibility": {
+        "deployable": false,
+        "payload": {
+          "activation": "instant",
+          "charge": 0,
+          "cooldown": 42,
+          "delivery": "beam",
+          "energy": 16,
+          "range": 22,
+          "recovery": 8,
+          "target": "enemy"
+        },
+        "policy": "30 Hz, UCSM authority, host adapter required",
+        "schema": "foundry/aetherion@1",
+        "sourceHash": "20f47c5d",
+        "uid": "foundry/cinder-tack",
+        "unsupported": [
+          "audio",
+          "author",
+          "color",
+          "curve",
+          "damage",
+          "duration",
+          "element",
+          "falloff",
+          "healing",
+          "interruptible",
+          "interval",
+          "material",
+          "name",
+          "particles",
+          "piercing",
+          "preset",
+          "radius",
+          "repeat",
+          "role",
+          "scale",
+          "shape",
+          "speed",
+          "status",
+          "targets",
+          "telegraph",
+          "texture",
+          "trail"
+        ]
+      },
+      "definition": {
+        "acceleration": 0,
+        "accuracy": 1,
+        "activation": "instant",
+        "afterglow": 0,
+        "amplification": 1,
+        "audio": "strike",
+        "author": "Ability Matrix",
+        "brakeTicks": 0,
+        "budget": 32,
+        "burstLimit": 32,
+        "channelCost": 0,
+        "charge": 0,
+        "charges": 1,
+        "childDelay": 1,
+        "childLimit": 4,
+        "children": 0,
+        "color": "#ff6128",
+        "comparison": "gte",
+        "cooldown": 42,
+        "counterWindow": 0,
+        "coverage": 0,
+        "curve": "linear",
+        "damage": 0.68,
+        "delay": 0,
+        "delivery": "beam",
+        "deposit": 0,
+        "description": "",
+        "diameter": 0,
+        "discount": 0,
+        "duration": 60,
+        "element": "fire",
+        "energy": 16,
+        "engine": "aetherion",
+        "event": "release",
+        "eventLimit": 96,
+        "falloff": 0.45,
+        "frequency": 0,
+        "glow": 1,
+        "haste": 0,
+        "healLimit": 32,
+        "healing": 0,
+        "homing": false,
+        "infusion": 0,
+        "inhibitor": null,
+        "interruptible": true,
+        "interval": 15,
+        "license": "All rights reserved",
+        "lifeshare": 0,
+        "lifetimeLimit": 360,
+        "lockDelivery": false,
+        "lockEffect": false,
+        "lockElements": false,
+        "lockEnergy": false,
+        "lockMotion": false,
+        "lockOwner": false,
+        "lockSpace": false,
+        "lockTarget": false,
+        "lockTime": false,
+        "lockVisuals": false,
+        "material": "ember",
+        "materialAffinity": null,
+        "maxControl": 1440,
+        "maxCoverage": 315,
+        "maxEnergy": 100,
+        "maxRange": 40,
+        "maxSustain": 960,
+        "minMoisture": 0,
+        "minTelegraph": 0,
+        "mobility": 0,
+        "modifier": null,
+        "name": "Cinder Tack",
+        "operationLimit": 512,
+        "orbit": 0,
+        "otherwise": "stop",
+        "output": true,
+        "particleLimit": 256,
+        "particles": 40,
+        "piercing": true,
+        "predicate": "always",
+        "preset": "fire-crest",
+        "profile": "action",
+        "quality": "high",
+        "radius": 0.5,
+        "range": 22,
+        "reachBonus": 0,
+        "reaction": null,
+        "recovery": 8,
+        "reliability": 1,
+        "repeat": 1,
+        "requireAffinity": null,
+        "requireElement": null,
+        "requireProduct": null,
+        "reserve": 0,
+        "resistance": 250,
+        "revisionNote": "",
+        "riskFloor": 0,
+        "role": "tactical",
+        "scale": 1,
+        "secondary": null,
+        "selfRisk": 0,
+        "sequenceEnd": 0,
+        "shape": "line",
+        "sourceUid": "",
+        "speed": 30,
+        "stamina": 0,
+        "startup": 0,
+        "status": "burning",
+        "statusDecay": 0,
+        "statusIntensity": 1,
+        "statusTicks": 30,
+        "target": "enemy",
+        "targets": 2,
+        "telegraph": 9,
+        "texture": "veins",
+        "threshold": 0,
+        "thresholdValue": 0,
+        "trail": 0.75,
+        "travelTicks": 0,
+        "uid": "foundry/cinder-tack",
+        "velocityGain": 1,
+        "version": 1
+      },
+      "genome": {
+        "base": {
+          "cooldownTicks": 42,
+          "damage": 680000,
+          "energy": 1000000,
+          "length": 22,
+          "lifeTicks": 60,
+          "potency": 1000,
+          "radius": 0.5,
+          "range": 22,
+          "resistance": 250,
+          "speed": 0,
+          "stability": 1000
+        },
+        "cast": "line",
+        "channels": {
+          "control": true,
+          "delivery": true,
+          "effect": true,
+          "elemental": true,
+          "energetic": true,
+          "kinetic": true,
+          "presentation": true,
+          "spatial": true,
+          "targeting": true,
+          "temporal": true
+        },
+        "deliveries": [
+          "beam",
+          "pulse",
+          "tether",
+          "field"
+        ],
+        "delivery": "beam",
+        "element": "fire",
+        "kind": "ability",
+        "label": "Cinder Tack",
+        "locked": {},
+        "pack": "foundry",
+        "runtime": "live",
+        "schema": "metamorphosis/genome@1",
+        "uid": "foundry/cinder-tack"
+      },
+      "graph": {
+        "edges": [
+          {
+            "from": "uid",
+            "in": "exec",
+            "out": "next",
+            "to": "name"
+          },
+          {
+            "from": "name",
+            "in": "exec",
+            "out": "next",
+            "to": "element"
+          },
+          {
+            "from": "element",
+            "in": "exec",
+            "out": "next",
+            "to": "delivery"
+          },
+          {
+            "from": "delivery",
+            "in": "exec",
+            "out": "next",
+            "to": "damage"
+          },
+          {
+            "from": "damage",
+            "in": "exec",
+            "out": "next",
+            "to": "energy"
+          },
+          {
+            "from": "energy",
+            "in": "exec",
+            "out": "next",
+            "to": "cooldown"
+          },
+          {
+            "from": "cooldown",
+            "in": "exec",
+            "out": "next",
+            "to": "duration"
+          },
+          {
+            "from": "duration",
+            "in": "exec",
+            "out": "next",
+            "to": "role"
+          },
+          {
+            "from": "role",
+            "in": "exec",
+            "out": "next",
+            "to": "author"
+          },
+          {
+            "from": "author",
+            "in": "exec",
+            "out": "next",
+            "to": "shape"
+          },
+          {
+            "from": "shape",
+            "in": "exec",
+            "out": "next",
+            "to": "interruptible"
+          },
+          {
+            "from": "interruptible",
+            "in": "exec",
+            "out": "next",
+            "to": "status"
+          },
+          {
+            "from": "status",
+            "in": "exec",
+            "out": "next",
+            "to": "color"
+          },
+          {
+            "from": "color",
+            "in": "exec",
+            "out": "next",
+            "to": "material"
+          },
+          {
+            "from": "material",
+            "in": "exec",
+            "out": "next",
+            "to": "texture"
+          },
+          {
+            "from": "texture",
+            "in": "exec",
+            "out": "next",
+            "to": "preset"
+          },
+          {
+            "from": "preset",
+            "in": "exec",
+            "out": "next",
+            "to": "audio"
+          },
+          {
+            "from": "audio",
+            "in": "exec",
+            "out": "next",
+            "to": "curve"
+          },
+          {
+            "from": "curve",
+            "in": "exec",
+            "out": "next",
+            "to": "particles"
+          },
+          {
+            "from": "particles",
+            "in": "exec",
+            "out": "next",
+            "to": "scale"
+          },
+          {
+            "from": "scale",
+            "in": "exec",
+            "out": "next",
+            "to": "trail"
+          },
+          {
+            "from": "trail",
+            "in": "exec",
+            "out": "next",
+            "to": "range"
+          },
+          {
+            "from": "range",
+            "in": "exec",
+            "out": "next",
+            "to": "radius"
+          },
+          {
+            "from": "radius",
+            "in": "exec",
+            "out": "next",
+            "to": "speed"
+          },
+          {
+            "from": "speed",
+            "in": "exec",
+            "out": "next",
+            "to": "telegraph"
+          },
+          {
+            "from": "telegraph",
+            "in": "exec",
+            "out": "next",
+            "to": "healing"
+          },
+          {
+            "from": "healing",
+            "in": "exec",
+            "out": "next",
+            "to": "target"
+          },
+          {
+            "from": "target",
+            "in": "exec",
+            "out": "next",
+            "to": "recovery"
+          },
+          {
+            "from": "recovery",
+            "in": "exec",
+            "out": "next",
+            "to": "repeat"
+          },
+          {
+            "from": "repeat",
+            "in": "exec",
+            "out": "next",
+            "to": "interval"
+          },
+          {
+            "from": "interval",
+            "in": "exec",
+            "out": "next",
+            "to": "targets"
+          },
+          {
+            "from": "targets",
+            "in": "exec",
+            "out": "next",
+            "to": "piercing"
+          },
+          {
+            "from": "piercing",
+            "in": "exec",
+            "out": "next",
+            "to": "falloff"
+          },
+          {
+            "from": "falloff",
+            "in": "exec",
+            "out": "next",
+            "to": "output"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "uid",
+            "type": "uid",
+            "value": "foundry/cinder-tack"
+          },
+          {
+            "id": "name",
+            "type": "name",
+            "value": "Cinder Tack"
+          },
+          {
+            "id": "element",
+            "type": "element",
+            "value": "fire"
+          },
+          {
+            "id": "delivery",
+            "type": "delivery",
+            "value": "beam"
+          },
+          {
+            "id": "damage",
+            "type": "damage",
+            "value": 0.68
+          },
+          {
+            "id": "energy",
+            "type": "energy",
+            "value": 16
+          },
+          {
+            "id": "cooldown",
+            "type": "cooldown",
+            "value": 42
+          },
+          {
+            "id": "duration",
+            "type": "duration",
+            "value": 60
+          },
+          {
+            "id": "role",
+            "type": "role",
+            "value": "tactical"
+          },
+          {
+            "id": "author",
+            "type": "author",
+            "value": "Ability Matrix"
+          },
+          {
+            "id": "shape",
+            "type": "shape",
+            "value": "line"
+          },
+          {
+            "id": "interruptible",
+            "type": "interruptible",
+            "value": true
+          },
+          {
+            "id": "status",
+            "type": "status",
+            "value": "burning"
+          },
+          {
+            "id": "color",
+            "type": "color",
+            "value": "#ff6128"
+          },
+          {
+            "id": "material",
+            "type": "material",
+            "value": "ember"
+          },
+          {
+            "id": "texture",
+            "type": "texture",
+            "value": "veins"
+          },
+          {
+            "id": "preset",
+            "type": "preset",
+            "value": "fire-crest"
+          },
+          {
+            "id": "audio",
+            "type": "audio",
+            "value": "strike"
+          },
+          {
+            "id": "curve",
+            "type": "curve",
+            "value": "linear"
+          },
+          {
+            "id": "particles",
+            "type": "particles",
+            "value": 40
+          },
+          {
+            "id": "scale",
+            "type": "scale",
+            "value": 1
+          },
+          {
+            "id": "trail",
+            "type": "trail",
+            "value": 0.75
+          },
+          {
+            "id": "range",
+            "type": "range",
+            "value": 22
+          },
+          {
+            "id": "radius",
+            "type": "radius",
+            "value": 0.5
+          },
+          {
+            "id": "speed",
+            "type": "speed",
+            "value": 30
+          },
+          {
+            "id": "telegraph",
+            "type": "telegraph",
+            "value": 9
+          },
+          {
+            "id": "healing",
+            "type": "healing",
+            "value": 0
+          },
+          {
+            "id": "target",
+            "type": "target",
+            "value": "enemy"
+          },
+          {
+            "id": "recovery",
+            "type": "recovery",
+            "value": 8
+          },
+          {
+            "id": "repeat",
+            "type": "repeat",
+            "value": 1
+          },
+          {
+            "id": "interval",
+            "type": "interval",
+            "value": 15
+          },
+          {
+            "id": "targets",
+            "type": "targets",
+            "value": 2
+          },
+          {
+            "id": "piercing",
+            "type": "piercing",
+            "value": true
+          },
+          {
+            "id": "falloff",
+            "type": "falloff",
+            "value": 0.45
+          },
+          {
+            "id": "output",
+            "type": "output",
+            "value": true
+          }
+        ],
+        "schema": "ability-matrix/graph@1"
+      },
+      "hash": "20f47c5d",
+      "id": "foundry/cinder-tack",
+      "license": "All rights reserved",
+      "mutations": [],
+      "presentation": {
+        "audio": "strike",
+        "color": "#ff6128",
+        "curve": "linear",
+        "glow": 1,
+        "material": "ember",
+        "particles": 40,
+        "preset": "fire-crest",
+        "quality": "high",
+        "scale": 1,
+        "texture": "veins",
+        "trail": 0.75
+      },
+      "reactions": [],
+      "state": "compiled",
+      "validation": {
+        "compiled": true,
+        "warnings": []
+      },
+      "version": 1
+    },
+    {
+      "assets": [
+        "fire-wake",
+        "veins",
+        "ember"
+      ],
+      "author": "Ability Matrix",
+      "balance": {
+        "estimates": {
+          "area": 6.157521601035993,
+          "burst": 0.88,
+          "controlTicks": 60,
+          "cooperative": false,
+          "energy": 28,
+          "environmental": false,
+          "expectedDamage": 1.76,
+          "exposureTicks": 24,
+          "interruptible": true,
+          "mobility": 0,
+          "mutation": "fire/ignition-front",
+          "range": 19,
+          "reaction": "catalyst:fire:wick-bridge",
+          "risk": 0,
+          "support": 0,
+          "sustain": 0.567741935483871,
+          "total": 1.76
+        },
+        "measured": null,
+        "policy": {
+          "area": 70,
+          "burst": 2,
+          "support": 2,
+          "sustain": 1
+        },
+        "profile": "action",
+        "warnings": []
+      },
+      "budgets": {
+        "children": 4,
+        "contribution": 32,
+        "events": 96,
+        "operations": 512
+      },
+      "compatibility": {
+        "deployable": false,
+        "payload": {
+          "activation": "instant",
+          "charge": 0,
+          "cooldown": 92,
+          "delivery": "projectile",
+          "energy": 28,
+          "range": 19,
+          "recovery": 14,
+          "target": "enemy"
+        },
+        "policy": "30 Hz, UCSM authority, host adapter required",
+        "schema": "foundry/aetherion@1",
+        "sourceHash": "c0c4d9cb",
+        "uid": "foundry/orchard-kiln",
+        "unsupported": [
+          "acceleration",
+          "audio",
+          "author",
+          "color",
+          "curve",
+          "damage",
+          "deposit",
+          "description",
+          "duration",
+          "element",
+          "falloff",
+          "interruptible",
+          "interval",
+          "material",
+          "modifier",
+          "name",
+          "particles",
+          "preset",
+          "radius",
+          "reaction",
+          "repeat",
+          "role",
+          "scale",
+          "secondary",
+          "shape",
+          "speed",
+          "status",
+          "targets",
+          "telegraph",
+          "texture",
+          "trail"
+        ]
+      },
+      "definition": {
+        "acceleration": 4,
+        "accuracy": 1,
+        "activation": "instant",
+        "afterglow": 0,
+        "amplification": 1,
+        "audio": "chime",
+        "author": "Ability Matrix",
+        "brakeTicks": 0,
+        "budget": 32,
+        "burstLimit": 32,
+        "channelCost": 0,
+        "charge": 0,
+        "charges": 1,
+        "childDelay": 1,
+        "childLimit": 4,
+        "children": 0,
+        "color": "#ff6128",
+        "comparison": "gte",
+        "cooldown": 92,
+        "counterWindow": 0,
+        "coverage": 0,
+        "curve": "ease",
+        "damage": 0.44,
+        "delay": 0,
+        "delivery": "projectile",
+        "deposit": 0.6,
+        "description": "Wick Bridge contact. Ignition Front eligible on tick.",
+        "diameter": 0,
+        "discount": 0,
+        "duration": 69,
+        "element": "fire",
+        "energy": 28,
+        "engine": "aetherion",
+        "event": "release",
+        "eventLimit": 96,
+        "falloff": 0.12,
+        "frequency": 0,
+        "glow": 1,
+        "haste": 0,
+        "healLimit": 32,
+        "healing": 0,
+        "homing": false,
+        "infusion": 0,
+        "inhibitor": null,
+        "interruptible": true,
+        "interval": 12,
+        "license": "All rights reserved",
+        "lifeshare": 0,
+        "lifetimeLimit": 360,
+        "lockDelivery": false,
+        "lockEffect": false,
+        "lockElements": false,
+        "lockEnergy": false,
+        "lockMotion": false,
+        "lockOwner": false,
+        "lockSpace": false,
+        "lockTarget": false,
+        "lockTime": false,
+        "lockVisuals": false,
+        "material": "ember",
+        "materialAffinity": null,
+        "maxControl": 1440,
+        "maxCoverage": 315,
+        "maxEnergy": 100,
+        "maxRange": 40,
+        "maxSustain": 960,
+        "minMoisture": 0,
+        "minTelegraph": 0,
+        "mobility": 0,
+        "modifier": "fire/ignition-front",
+        "name": "Orchard Kiln",
+        "operationLimit": 512,
+        "orbit": 0,
+        "otherwise": "stop",
+        "output": true,
+        "particleLimit": 256,
+        "particles": 84,
+        "piercing": false,
+        "predicate": "always",
+        "preset": "fire-wake",
+        "profile": "action",
+        "quality": "high",
+        "radius": 1.4,
+        "range": 19,
+        "reachBonus": 0,
+        "reaction": "catalyst:fire:wick-bridge",
+        "recovery": 14,
+        "reliability": 1,
+        "repeat": 2,
+        "requireAffinity": null,
+        "requireElement": null,
+        "requireProduct": null,
+        "reserve": 0,
+        "resistance": 250,
+        "revisionNote": "",
+        "riskFloor": 0,
+        "role": "systemic",
+        "scale": 1.3,
+        "secondary": "nature",
+        "selfRisk": 0,
+        "sequenceEnd": 0,
+        "shape": "sphere",
+        "sourceUid": "",
+        "speed": 12,
+        "stamina": 0,
+        "startup": 0,
+        "status": "burning",
+        "statusDecay": 0,
+        "statusIntensity": 1,
+        "statusTicks": 30,
+        "target": "enemy",
+        "targets": 2,
+        "telegraph": 10,
+        "texture": "veins",
+        "threshold": 0,
+        "thresholdValue": 0,
+        "trail": 1.45,
+        "travelTicks": 0,
+        "uid": "foundry/orchard-kiln",
+        "velocityGain": 1,
+        "version": 1
+      },
+      "genome": {
+        "base": {
+          "cooldownTicks": 92,
+          "damage": 440000,
+          "energy": 1000000,
+          "length": 0,
+          "lifeTicks": 69,
+          "potency": 1000,
+          "radius": 1.4,
+          "range": 19,
+          "resistance": 250,
+          "speed": 12,
+          "stability": 1000
+        },
+        "cast": "line",
+        "channels": {
+          "control": true,
+          "delivery": true,
+          "effect": true,
+          "elemental": true,
+          "energetic": true,
+          "kinetic": true,
+          "presentation": true,
+          "spatial": true,
+          "targeting": true,
+          "temporal": true
+        },
+        "deliveries": [
+          "projectile",
+          "field",
+          "pulse",
+          "construct",
+          "tether"
+        ],
+        "delivery": "projectile",
+        "element": "fire",
+        "kind": "ability",
+        "label": "Orchard Kiln",
+        "locked": {},
+        "pack": "foundry",
+        "runtime": "live",
+        "schema": "metamorphosis/genome@1",
+        "uid": "foundry/orchard-kiln"
+      },
+      "graph": {
+        "edges": [
+          {
+            "from": "uid",
+            "in": "exec",
+            "out": "next",
+            "to": "name"
+          },
+          {
+            "from": "name",
+            "in": "exec",
+            "out": "next",
+            "to": "element"
+          },
+          {
+            "from": "element",
+            "in": "exec",
+            "out": "next",
+            "to": "delivery"
+          },
+          {
+            "from": "delivery",
+            "in": "exec",
+            "out": "next",
+            "to": "damage"
+          },
+          {
+            "from": "damage",
+            "in": "exec",
+            "out": "next",
+            "to": "energy"
+          },
+          {
+            "from": "energy",
+            "in": "exec",
+            "out": "next",
+            "to": "cooldown"
+          },
+          {
+            "from": "cooldown",
+            "in": "exec",
+            "out": "next",
+            "to": "duration"
+          },
+          {
+            "from": "duration",
+            "in": "exec",
+            "out": "next",
+            "to": "role"
+          },
+          {
+            "from": "role",
+            "in": "exec",
+            "out": "next",
+            "to": "author"
+          },
+          {
+            "from": "author",
+            "in": "exec",
+            "out": "next",
+            "to": "shape"
+          },
+          {
+            "from": "shape",
+            "in": "exec",
+            "out": "next",
+            "to": "interruptible"
+          },
+          {
+            "from": "interruptible",
+            "in": "exec",
+            "out": "next",
+            "to": "status"
+          },
+          {
+            "from": "status",
+            "in": "exec",
+            "out": "next",
+            "to": "color"
+          },
+          {
+            "from": "color",
+            "in": "exec",
+            "out": "next",
+            "to": "material"
+          },
+          {
+            "from": "material",
+            "in": "exec",
+            "out": "next",
+            "to": "texture"
+          },
+          {
+            "from": "texture",
+            "in": "exec",
+            "out": "next",
+            "to": "preset"
+          },
+          {
+            "from": "preset",
+            "in": "exec",
+            "out": "next",
+            "to": "audio"
+          },
+          {
+            "from": "audio",
+            "in": "exec",
+            "out": "next",
+            "to": "curve"
+          },
+          {
+            "from": "curve",
+            "in": "exec",
+            "out": "next",
+            "to": "particles"
+          },
+          {
+            "from": "particles",
+            "in": "exec",
+            "out": "next",
+            "to": "scale"
+          },
+          {
+            "from": "scale",
+            "in": "exec",
+            "out": "next",
+            "to": "trail"
+          },
+          {
+            "from": "trail",
+            "in": "exec",
+            "out": "next",
+            "to": "secondary"
+          },
+          {
+            "from": "secondary",
+            "in": "exec",
+            "out": "next",
+            "to": "range"
+          },
+          {
+            "from": "range",
+            "in": "exec",
+            "out": "next",
+            "to": "speed"
+          },
+          {
+            "from": "speed",
+            "in": "exec",
+            "out": "next",
+            "to": "deposit"
+          },
+          {
+            "from": "deposit",
+            "in": "exec",
+            "out": "next",
+            "to": "radius"
+          },
+          {
+            "from": "radius",
+            "in": "exec",
+            "out": "next",
+            "to": "telegraph"
+          },
+          {
+            "from": "telegraph",
+            "in": "exec",
+            "out": "next",
+            "to": "recovery"
+          },
+          {
+            "from": "recovery",
+            "in": "exec",
+            "out": "next",
+            "to": "interval"
+          },
+          {
+            "from": "interval",
+            "in": "exec",
+            "out": "next",
+            "to": "repeat"
+          },
+          {
+            "from": "repeat",
+            "in": "exec",
+            "out": "next",
+            "to": "targets"
+          },
+          {
+            "from": "targets",
+            "in": "exec",
+            "out": "next",
+            "to": "acceleration"
+          },
+          {
+            "from": "acceleration",
+            "in": "exec",
+            "out": "next",
+            "to": "falloff"
+          },
+          {
+            "from": "falloff",
+            "in": "exec",
+            "out": "next",
+            "to": "modifier"
+          },
+          {
+            "from": "modifier",
+            "in": "exec",
+            "out": "next",
+            "to": "reaction"
+          },
+          {
+            "from": "reaction",
+            "in": "exec",
+            "out": "next",
+            "to": "description"
+          },
+          {
+            "from": "description",
+            "in": "exec",
+            "out": "next",
+            "to": "output"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "uid",
+            "type": "uid",
+            "value": "foundry/orchard-kiln"
+          },
+          {
+            "id": "name",
+            "type": "name",
+            "value": "Orchard Kiln"
+          },
+          {
+            "id": "element",
+            "type": "element",
+            "value": "fire"
+          },
+          {
+            "id": "delivery",
+            "type": "delivery",
+            "value": "projectile"
+          },
+          {
+            "id": "damage",
+            "type": "damage",
+            "value": 0.44
+          },
+          {
+            "id": "energy",
+            "type": "energy",
+            "value": 28
+          },
+          {
+            "id": "cooldown",
+            "type": "cooldown",
+            "value": 92
+          },
+          {
+            "id": "duration",
+            "type": "duration",
+            "value": 69
+          },
+          {
+            "id": "role",
+            "type": "role",
+            "value": "systemic"
+          },
+          {
+            "id": "author",
+            "type": "author",
+            "value": "Ability Matrix"
+          },
+          {
+            "id": "shape",
+            "type": "shape",
+            "value": "sphere"
+          },
+          {
+            "id": "interruptible",
+            "type": "interruptible",
+            "value": true
+          },
+          {
+            "id": "status",
+            "type": "status",
+            "value": "burning"
+          },
+          {
+            "id": "color",
+            "type": "color",
+            "value": "#ff6128"
+          },
+          {
+            "id": "material",
+            "type": "material",
+            "value": "ember"
+          },
+          {
+            "id": "texture",
+            "type": "texture",
+            "value": "veins"
+          },
+          {
+            "id": "preset",
+            "type": "preset",
+            "value": "fire-wake"
+          },
+          {
+            "id": "audio",
+            "type": "audio",
+            "value": "chime"
+          },
+          {
+            "id": "curve",
+            "type": "curve",
+            "value": "ease"
+          },
+          {
+            "id": "particles",
+            "type": "particles",
+            "value": 84
+          },
+          {
+            "id": "scale",
+            "type": "scale",
+            "value": 1.3
+          },
+          {
+            "id": "trail",
+            "type": "trail",
+            "value": 1.45
+          },
+          {
+            "id": "secondary",
+            "type": "secondary",
+            "value": "nature"
+          },
+          {
+            "id": "range",
+            "type": "range",
+            "value": 19
+          },
+          {
+            "id": "speed",
+            "type": "speed",
+            "value": 12
+          },
+          {
+            "id": "deposit",
+            "type": "deposit",
+            "value": 0.6
+          },
+          {
+            "id": "radius",
+            "type": "radius",
+            "value": 1.4
+          },
+          {
+            "id": "telegraph",
+            "type": "telegraph",
+            "value": 10
+          },
+          {
+            "id": "recovery",
+            "type": "recovery",
+            "value": 14
+          },
+          {
+            "id": "interval",
+            "type": "interval",
+            "value": 12
+          },
+          {
+            "id": "repeat",
+            "type": "repeat",
+            "value": 2
+          },
+          {
+            "id": "targets",
+            "type": "targets",
+            "value": 2
+          },
+          {
+            "id": "acceleration",
+            "type": "acceleration",
+            "value": 4
+          },
+          {
+            "id": "falloff",
+            "type": "falloff",
+            "value": 0.12
+          },
+          {
+            "id": "modifier",
+            "type": "modifier",
+            "value": "fire/ignition-front"
+          },
+          {
+            "id": "reaction",
+            "type": "reaction",
+            "value": "catalyst:fire:wick-bridge"
+          },
+          {
+            "id": "description",
+            "type": "description",
+            "value": "Wick Bridge contact. Ignition Front eligible on tick."
+          },
+          {
+            "id": "output",
+            "type": "output",
+            "value": true
+          }
+        ],
+        "schema": "ability-matrix/graph@1"
+      },
+      "hash": "c0c4d9cb",
+      "id": "foundry/orchard-kiln",
+      "license": "All rights reserved",
+      "mutations": [
+        "fire/ignition-front"
+      ],
+      "presentation": {
+        "audio": "chime",
+        "color": "#ff6128",
+        "curve": "ease",
+        "glow": 1,
+        "material": "ember",
+        "particles": 84,
+        "preset": "fire-wake",
+        "quality": "high",
+        "scale": 1.3,
+        "texture": "veins",
+        "trail": 1.45
+      },
+      "reactions": [
+        "catalyst:fire:wick-bridge"
+      ],
+      "state": "compiled",
+      "validation": {
+        "compiled": true,
+        "warnings": []
+      },
+      "version": 1
+    },
+    {
+      "assets": [
+        "fire-crest",
+        "veins",
+        "ember"
+      ],
+      "author": "Ability Matrix",
+      "balance": {
+        "estimates": {
+          "area": 38.48451000647496,
+          "burst": 1.44,
+          "controlTicks": 120,
+          "cooperative": false,
+          "energy": 42,
+          "environmental": false,
+          "expectedDamage": 5.76,
+          "exposureTicks": 64,
+          "interruptible": true,
+          "mobility": 0,
+          "mutation": null,
+          "range": 16,
+          "reaction": null,
+          "risk": 0,
+          "support": 0,
+          "sustain": 0.9599999999999999,
+          "total": 5.76
+        },
+        "measured": null,
+        "policy": {
+          "area": 70,
+          "burst": 2,
+          "support": 2,
+          "sustain": 1
+        },
+        "profile": "action",
+        "warnings": []
+      },
+      "budgets": {
+        "children": 4,
+        "contribution": 32,
+        "events": 96,
+        "operations": 512
+      },
+      "compatibility": {
+        "deployable": false,
+        "payload": {
+          "activation": "charge",
+          "charge": 22,
+          "cooldown": 180,
+          "delivery": "construct",
+          "energy": 42,
+          "range": 16,
+          "recovery": 24,
+          "target": "enemy"
+        },
+        "policy": "30 Hz, UCSM authority, host adapter required",
+        "schema": "foundry/aetherion@1",
+        "sourceHash": "20ab8762",
+        "uid": "foundry/mantle-of-kilns",
+        "unsupported": [
+          "audio",
+          "author",
+          "childDelay",
+          "children",
+          "color",
+          "curve",
+          "damage",
+          "deposit",
+          "duration",
+          "element",
+          "falloff",
+          "interruptible",
+          "interval",
+          "material",
+          "name",
+          "particles",
+          "preset",
+          "radius",
+          "repeat",
+          "role",
+          "scale",
+          "shape",
+          "speed",
+          "status",
+          "targets",
+          "telegraph",
+          "texture",
+          "trail"
+        ]
+      },
+      "definition": {
+        "acceleration": 0,
+        "accuracy": 1,
+        "activation": "charge",
+        "afterglow": 0,
+        "amplification": 1,
+        "audio": "rumble",
+        "author": "Ability Matrix",
+        "brakeTicks": 0,
+        "budget": 32,
+        "burstLimit": 32,
+        "channelCost": 0,
+        "charge": 22,
+        "charges": 1,
+        "childDelay": 13,
+        "childLimit": 4,
+        "children": 2,
+        "color": "#ff6128",
+        "comparison": "gte",
+        "cooldown": 180,
+        "counterWindow": 0,
+        "coverage": 0,
+        "curve": "pulse",
+        "damage": 0.36,
+        "delay": 0,
+        "delivery": "construct",
+        "deposit": 0.42,
+        "description": "",
+        "diameter": 0,
+        "discount": 0,
+        "duration": 112,
+        "element": "fire",
+        "energy": 42,
+        "engine": "aetherion",
+        "event": "release",
+        "eventLimit": 96,
+        "falloff": 0.35,
+        "frequency": 0,
+        "glow": 1,
+        "haste": 0,
+        "healLimit": 32,
+        "healing": 0,
+        "homing": false,
+        "infusion": 0,
+        "inhibitor": null,
+        "interruptible": true,
+        "interval": 13,
+        "license": "All rights reserved",
+        "lifeshare": 0,
+        "lifetimeLimit": 360,
+        "lockDelivery": false,
+        "lockEffect": false,
+        "lockElements": false,
+        "lockEnergy": false,
+        "lockMotion": false,
+        "lockOwner": false,
+        "lockSpace": false,
+        "lockTarget": false,
+        "lockTime": false,
+        "lockVisuals": false,
+        "material": "ember",
+        "materialAffinity": null,
+        "maxControl": 1440,
+        "maxCoverage": 315,
+        "maxEnergy": 100,
+        "maxRange": 40,
+        "maxSustain": 960,
+        "minMoisture": 0,
+        "minTelegraph": 0,
+        "mobility": 0,
+        "modifier": null,
+        "name": "Mantle of Kilns",
+        "operationLimit": 512,
+        "orbit": 0,
+        "otherwise": "stop",
+        "output": true,
+        "particleLimit": 256,
+        "particles": 148,
+        "piercing": false,
+        "predicate": "always",
+        "preset": "fire-crest",
+        "profile": "action",
+        "quality": "high",
+        "radius": 3.5,
+        "range": 16,
+        "reachBonus": 0,
+        "reaction": null,
+        "recovery": 24,
+        "reliability": 1,
+        "repeat": 4,
+        "requireAffinity": null,
+        "requireElement": null,
+        "requireProduct": null,
+        "reserve": 0,
+        "resistance": 250,
+        "revisionNote": "",
+        "riskFloor": 0,
+        "role": "signature",
+        "scale": 1.7,
+        "secondary": null,
+        "selfRisk": 0,
+        "sequenceEnd": 0,
+        "shape": "cone",
+        "sourceUid": "",
+        "speed": 18,
+        "stamina": 0,
+        "startup": 0,
+        "status": "burning",
+        "statusDecay": 0,
+        "statusIntensity": 1,
+        "statusTicks": 30,
+        "target": "enemy",
+        "targets": 4,
+        "telegraph": 18,
+        "texture": "veins",
+        "threshold": 0,
+        "thresholdValue": 0,
+        "trail": 1,
+        "travelTicks": 0,
+        "uid": "foundry/mantle-of-kilns",
+        "velocityGain": 1,
+        "version": 1
+      },
+      "genome": {
+        "base": {
+          "cooldownTicks": 180,
+          "damage": 360000,
+          "energy": 1000000,
+          "length": 0,
+          "lifeTicks": 112,
+          "potency": 1000,
+          "radius": 3.5,
+          "range": 16,
+          "resistance": 250,
+          "speed": 0,
+          "stability": 1000
+        },
+        "cast": "gate",
+        "channels": {
+          "control": true,
+          "delivery": true,
+          "effect": true,
+          "elemental": true,
+          "energetic": true,
+          "kinetic": true,
+          "presentation": true,
+          "spatial": true,
+          "targeting": true,
+          "temporal": true
+        },
+        "deliveries": [
+          "construct",
+          "field",
+          "pulse"
+        ],
+        "delivery": "construct",
+        "element": "fire",
+        "kind": "ability",
+        "label": "Mantle of Kilns",
+        "locked": {},
+        "pack": "foundry",
+        "runtime": "live",
+        "schema": "metamorphosis/genome@1",
+        "uid": "foundry/mantle-of-kilns"
+      },
+      "graph": {
+        "edges": [
+          {
+            "from": "uid",
+            "in": "exec",
+            "out": "next",
+            "to": "name"
+          },
+          {
+            "from": "name",
+            "in": "exec",
+            "out": "next",
+            "to": "element"
+          },
+          {
+            "from": "element",
+            "in": "exec",
+            "out": "next",
+            "to": "delivery"
+          },
+          {
+            "from": "delivery",
+            "in": "exec",
+            "out": "next",
+            "to": "damage"
+          },
+          {
+            "from": "damage",
+            "in": "exec",
+            "out": "next",
+            "to": "energy"
+          },
+          {
+            "from": "energy",
+            "in": "exec",
+            "out": "next",
+            "to": "cooldown"
+          },
+          {
+            "from": "cooldown",
+            "in": "exec",
+            "out": "next",
+            "to": "duration"
+          },
+          {
+            "from": "duration",
+            "in": "exec",
+            "out": "next",
+            "to": "role"
+          },
+          {
+            "from": "role",
+            "in": "exec",
+            "out": "next",
+            "to": "author"
+          },
+          {
+            "from": "author",
+            "in": "exec",
+            "out": "next",
+            "to": "shape"
+          },
+          {
+            "from": "shape",
+            "in": "exec",
+            "out": "next",
+            "to": "interruptible"
+          },
+          {
+            "from": "interruptible",
+            "in": "exec",
+            "out": "next",
+            "to": "status"
+          },
+          {
+            "from": "status",
+            "in": "exec",
+            "out": "next",
+            "to": "color"
+          },
+          {
+            "from": "color",
+            "in": "exec",
+            "out": "next",
+            "to": "material"
+          },
+          {
+            "from": "material",
+            "in": "exec",
+            "out": "next",
+            "to": "texture"
+          },
+          {
+            "from": "texture",
+            "in": "exec",
+            "out": "next",
+            "to": "preset"
+          },
+          {
+            "from": "preset",
+            "in": "exec",
+            "out": "next",
+            "to": "audio"
+          },
+          {
+            "from": "audio",
+            "in": "exec",
+            "out": "next",
+            "to": "curve"
+          },
+          {
+            "from": "curve",
+            "in": "exec",
+            "out": "next",
+            "to": "particles"
+          },
+          {
+            "from": "particles",
+            "in": "exec",
+            "out": "next",
+            "to": "scale"
+          },
+          {
+            "from": "scale",
+            "in": "exec",
+            "out": "next",
+            "to": "trail"
+          },
+          {
+            "from": "trail",
+            "in": "exec",
+            "out": "next",
+            "to": "charge"
+          },
+          {
+            "from": "charge",
+            "in": "exec",
+            "out": "next",
+            "to": "repeat"
+          },
+          {
+            "from": "repeat",
+            "in": "exec",
+            "out": "next",
+            "to": "interval"
+          },
+          {
+            "from": "interval",
+            "in": "exec",
+            "out": "next",
+            "to": "children"
+          },
+          {
+            "from": "children",
+            "in": "exec",
+            "out": "next",
+            "to": "activation"
+          },
+          {
+            "from": "activation",
+            "in": "exec",
+            "out": "next",
+            "to": "telegraph"
+          },
+          {
+            "from": "telegraph",
+            "in": "exec",
+            "out": "next",
+            "to": "recovery"
+          },
+          {
+            "from": "recovery",
+            "in": "exec",
+            "out": "next",
+            "to": "childDelay"
+          },
+          {
+            "from": "childDelay",
+            "in": "exec",
+            "out": "next",
+            "to": "range"
+          },
+          {
+            "from": "range",
+            "in": "exec",
+            "out": "next",
+            "to": "radius"
+          },
+          {
+            "from": "radius",
+            "in": "exec",
+            "out": "next",
+            "to": "speed"
+          },
+          {
+            "from": "speed",
+            "in": "exec",
+            "out": "next",
+            "to": "targets"
+          },
+          {
+            "from": "targets",
+            "in": "exec",
+            "out": "next",
+            "to": "deposit"
+          },
+          {
+            "from": "deposit",
+            "in": "exec",
+            "out": "next",
+            "to": "falloff"
+          },
+          {
+            "from": "falloff",
+            "in": "exec",
+            "out": "next",
+            "to": "output"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "uid",
+            "type": "uid",
+            "value": "foundry/mantle-of-kilns"
+          },
+          {
+            "id": "name",
+            "type": "name",
+            "value": "Mantle of Kilns"
+          },
+          {
+            "id": "element",
+            "type": "element",
+            "value": "fire"
+          },
+          {
+            "id": "delivery",
+            "type": "delivery",
+            "value": "construct"
+          },
+          {
+            "id": "damage",
+            "type": "damage",
+            "value": 0.36
+          },
+          {
+            "id": "energy",
+            "type": "energy",
+            "value": 42
+          },
+          {
+            "id": "cooldown",
+            "type": "cooldown",
+            "value": 180
+          },
+          {
+            "id": "duration",
+            "type": "duration",
+            "value": 112
+          },
+          {
+            "id": "role",
+            "type": "role",
+            "value": "signature"
+          },
+          {
+            "id": "author",
+            "type": "author",
+            "value": "Ability Matrix"
+          },
+          {
+            "id": "shape",
+            "type": "shape",
+            "value": "cone"
+          },
+          {
+            "id": "interruptible",
+            "type": "interruptible",
+            "value": true
+          },
+          {
+            "id": "status",
+            "type": "status",
+            "value": "burning"
+          },
+          {
+            "id": "color",
+            "type": "color",
+            "value": "#ff6128"
+          },
+          {
+            "id": "material",
+            "type": "material",
+            "value": "ember"
+          },
+          {
+            "id": "texture",
+            "type": "texture",
+            "value": "veins"
+          },
+          {
+            "id": "preset",
+            "type": "preset",
+            "value": "fire-crest"
+          },
+          {
+            "id": "audio",
+            "type": "audio",
+            "value": "rumble"
+          },
+          {
+            "id": "curve",
+            "type": "curve",
+            "value": "pulse"
+          },
+          {
+            "id": "particles",
+            "type": "particles",
+            "value": 148
+          },
+          {
+            "id": "scale",
+            "type": "scale",
+            "value": 1.7
+          },
+          {
+            "id": "trail",
+            "type": "trail",
+            "value": 1
+          },
+          {
+            "id": "charge",
+            "type": "charge",
+            "value": 22
+          },
+          {
+            "id": "repeat",
+            "type": "repeat",
+            "value": 4
+          },
+          {
+            "id": "interval",
+            "type": "interval",
+            "value": 13
+          },
+          {
+            "id": "children",
+            "type": "children",
+            "value": 2
+          },
+          {
+            "id": "activation",
+            "type": "activation",
+            "value": "charge"
+          },
+          {
+            "id": "telegraph",
+            "type": "telegraph",
+            "value": 18
+          },
+          {
+            "id": "recovery",
+            "type": "recovery",
+            "value": 24
+          },
+          {
+            "id": "childDelay",
+            "type": "childDelay",
+            "value": 13
+          },
+          {
+            "id": "range",
+            "type": "range",
+            "value": 16
+          },
+          {
+            "id": "radius",
+            "type": "radius",
+            "value": 3.5
+          },
+          {
+            "id": "speed",
+            "type": "speed",
+            "value": 18
+          },
+          {
+            "id": "targets",
+            "type": "targets",
+            "value": 4
+          },
+          {
+            "id": "deposit",
+            "type": "deposit",
+            "value": 0.42
+          },
+          {
+            "id": "falloff",
+            "type": "falloff",
+            "value": 0.35
+          },
+          {
+            "id": "output",
+            "type": "output",
+            "value": true
+          }
+        ],
+        "schema": "ability-matrix/graph@1"
+      },
+      "hash": "20ab8762",
+      "id": "foundry/mantle-of-kilns",
+      "license": "All rights reserved",
+      "mutations": [],
+      "presentation": {
+        "audio": "rumble",
+        "color": "#ff6128",
+        "curve": "pulse",
+        "glow": 1,
+        "material": "ember",
+        "particles": 148,
+        "preset": "fire-crest",
+        "quality": "high",
+        "scale": 1.7,
+        "texture": "veins",
+        "trail": 1
+      },
+      "reactions": [],
+      "state": "compiled",
+      "validation": {
+        "compiled": true,
+        "warnings": []
+      },
+      "version": 1
+    }
+  ],
+  "compiler": "demiurge@1",
+  "id": "foundry-bundle/ff0ebf25",
+  "requires": {
+    "catalyst": 1,
+    "genesis": 1,
+    "metamorphosis": 1,
+    "ucsm": 1
+  },
+  "schema": "ability-matrix/foundry-package@1"
+}

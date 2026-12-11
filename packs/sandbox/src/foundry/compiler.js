@@ -77,7 +77,7 @@ function expand(root){
     check((visits+=g.nodes.length)<=192 && edges.length+g.edges.length<=384,'Graph exceeds 192 nodes or 384 edges');
     const index=new Map();
     for(const n of g.nodes){
-      check(typeof n?.id==='string'&&validId.test(n.id)&&!index.has(n.id),'Duplicate or invalid node id',n?.id);
+      check(typeof n?.id==='string'&&validId.test(n.id)&&!['constructor','prototype'].includes(n.id)&&!index.has(n.id),'Duplicate or invalid node id',n?.id);
       const id=prefix+n.id;
       if(n.type==='fragment'){
         fields(n,['type','id','ref','args'],id);
@@ -205,6 +205,7 @@ export function compile(input){
   const root=JSON.parse(canonical(input));
   fields(root,['schema','nodes','edges','fragments','mutations','dependencies','timeline']);
   check(root.schema===SCHEMA,'Unsupported graph schema');
+  if(root.dependencies!==undefined)fields(root.dependencies,['genesis','catalyst','metamorphosis','ucsm']);
   if(root.dependencies) for(const [k,v] of Object.entries(root.dependencies))
     check(['genesis','catalyst','metamorphosis','ucsm'].includes(k)&&v===1,'Unsupported dependency '+k);
   const resolved=resolve(root),d=lower(resolved);

@@ -28,3 +28,5 @@ node --test tests/framework/net.test.mjs tests/metamorphosis*.mjs tests/demiurge
 ```
 
 150 passed, zero failed or skipped at the combat checkpoint. The three added live regressions failed against base. The wire batch assertion now expects eight samples to include the new heal event.
+
+A subsequent independent review also reproduced a delayed field spawning after its owner had been interrupted. The live interrupt listener now removes matching pending fields before cancelling the owner's active instances. The Atlas Echoes regression failed before the correction and passed after it.
