@@ -20,7 +20,9 @@ import { isElement } from '../../combat/ucsm/ontology.js';
 import {
   BIOME_PRESETS,
   DEVICE_PROFILES,
+  canonicalStringify,
   clamp,
+  fnv1a32,
   hashU,
   snap3
 } from './materials.js';
@@ -709,7 +711,26 @@ export class ElementalWorldEngine {
   }
 
   stateHash() {
-    return this.grid.stateHash(this.tick);
+    // Grid hash (weather, ambient, every cell) plus the engine-level state that
+    // determines future ticks: seed/sequence drive deterministic event ids and
+    // propagation rolls, pending impacts are already-committed future mutations,
+    // and the propagation/saturation knobs change every subsequent step.
+    return fnv1a32(
+      `${this.grid.stateHash(this.tick)}|${canonicalStringify({
+        seed: this.seed,
+        sequence: this.sequence,
+        tickRate: this.tickRate,
+        propagate: this.propagate,
+        spreadRate: this.spreadRate,
+        saturationDamping: this.saturationDamping,
+        saturationGain: this.saturationGain,
+        saturationDecayRate: this.saturationDecayRate,
+        prune: this.prune,
+        pruneEveryTicks: this.pruneEveryTicks,
+        maxMutationsPerTick: this.maxMutationsPerTick,
+        pending: this.pending
+      })}`
+    );
   }
 
   snapshot() {
@@ -718,6 +739,9 @@ export class ElementalWorldEngine {
       tickRate: this.tickRate,
       seed: this.seed,
       sequence: this.sequence,
+      // Impacts queued but not yet applied are simulation state: without them a
+      // snapshot taken (or a recording started) mid-combat silently drops them.
+      pending: structuredClone(this.pending),
       stateHash: this.stateHash()
     });
   }
@@ -730,7 +754,7 @@ export class ElementalWorldEngine {
     this.tick = snap.tick ?? 0;
     this.seed = (snap.seed ?? this.seed) >>> 0;
     this.sequence = snap.sequence ?? 0;
-    this.pending = [];
+    this.pending = Array.isArray(snap.pending) ? structuredClone(snap.pending) : [];
     this.outbox = [];
     this._acc = 0;
   }

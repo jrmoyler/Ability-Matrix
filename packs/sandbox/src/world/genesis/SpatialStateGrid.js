@@ -15,11 +15,51 @@
 import {
   BIOME_PRESETS,
   DEFAULT_BIOME_MATERIAL,
+  canonicalStringify,
   clamp,
   fnv1a32,
   resolveMaterial,
   snap3
 } from './materials.js';
+
+/**
+ * Every simulation-relevant field of a cell, at full precision. Derived fields
+ * (conductivity/friction/flammability/dominantElement) are included even though
+ * `derive()` recomputes them, so a stale or tampered derivation is also caught.
+ * `lastTouched` is included because it orders deterministic eviction.
+ */
+function canonicalCell(c) {
+  return {
+    id: c.id,
+    ix: c.ix,
+    iz: c.iz,
+    material: c.material,
+    base: c.base,
+    temperature: c.temperature,
+    moisture: c.moisture,
+    conductivity: c.conductivity,
+    charge: c.charge,
+    contamination: c.contamination,
+    contaminationKind: c.contaminationKind,
+    purity: c.purity,
+    burn: c.burn,
+    scorch: c.scorch,
+    ice: c.ice,
+    snow: c.snow,
+    integrity: c.integrity,
+    growth: c.growth,
+    friction: c.friction,
+    brittleness: c.brittleness,
+    flammability: c.flammability,
+    obscurity: c.obscurity,
+    luminance: c.luminance,
+    saturation: c.saturation,
+    elementSaturation: c.elementSaturation,
+    dominantElement: c.dominantElement,
+    modifiers: c.modifiers,
+    lastTouched: c.lastTouched
+  };
+}
 
 export const WORLD_STATE_SCHEMA = 'genesis-world-state@1';
 
@@ -381,22 +421,34 @@ export class SpatialStateGrid {
     return [...this.cells.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
 
-  /** Canonical deterministic hash of the grid state (for replay verification & desync checks). */
+  /**
+   * Canonical deterministic hash of the complete simulation state (for replay
+   * verification & desync checks). Covers the tick, biome, geometry, the full
+   * weather vector, the full ambient cell, and every simulation-relevant field
+   * of every allocated cell at full double precision — no 1e-3 quantisation, so
+   * materially different environmental states cannot collide by rounding.
+   */
   stateHash(tick = 0) {
-    const parts = [
-      `t=${tick}`,
-      `b=${this.biomeId}`,
-      `a=${snap3(this.ambient.temperature)},${snap3(this.ambient.moisture)},${snap3(this.ambient.ice)},${snap3(this.ambient.snow)}`
-    ];
-    for (const c of this.sortedCells()) {
-      parts.push(
-        `${c.id}:${snap3(c.temperature)},${snap3(c.moisture)},${snap3(c.conductivity)},${snap3(c.charge)},${snap3(c.contamination)},${c.contaminationKind},${snap3(c.burn)},${snap3(c.scorch)},${snap3(c.ice)},${snap3(c.snow)},${snap3(c.integrity)},${snap3(c.saturation)},${c.dominantElement ?? ''}`
-      );
-    }
-    return fnv1a32(parts.join('|'));
+    return fnv1a32(
+      canonicalStringify({
+        genesisHash: 2,
+        tick,
+        biomeId: this.biomeId,
+        cellSize: this.cellSize,
+        maxCells: this.maxCells,
+        weather: this.weather,
+        ambient: canonicalCell(this.ambient),
+        cells: this.sortedCells().map((c) => canonicalCell(c))
+      })
+    );
   }
 
-  /** Full portable snapshot (schema: `genesis-world-state@1`). */
+  /**
+   * Full portable, resumable snapshot (schema: `genesis-world-state@1`).
+   * Values are stored at full double precision — rounding here would make a
+   * restored simulation diverge from the one that was saved. (The 1e-3
+   * quantisation remains only in the read-only display `viewOf`.)
+   */
   snapshot(meta = {}) {
     const serializeCell = (c) => ({
       id: c.id,
@@ -405,37 +457,33 @@ export class SpatialStateGrid {
       x: c.x,
       z: c.z,
       material: c.material,
-      temperature: snap3(c.temperature),
-      moisture: snap3(c.moisture),
-      conductivity: snap3(c.conductivity),
-      charge: snap3(c.charge),
-      contamination: snap3(c.contamination),
+      base: { ...c.base },
+      temperature: c.temperature,
+      moisture: c.moisture,
+      conductivity: c.conductivity,
+      charge: c.charge,
+      contamination: c.contamination,
       contaminationKind: c.contaminationKind,
-      purity: snap3(c.purity),
-      burn: snap3(c.burn),
-      scorch: snap3(c.scorch),
-      ice: snap3(c.ice),
-      snow: snap3(c.snow),
-      integrity: snap3(c.integrity),
-      growth: snap3(c.growth),
-      friction: snap3(c.friction),
-      brittleness: snap3(c.brittleness),
-      flammability: snap3(c.flammability),
-      obscurity: snap3(c.obscurity),
-      luminance: snap3(c.luminance),
-      saturation: snap3(c.saturation),
+      purity: c.purity,
+      burn: c.burn,
+      scorch: c.scorch,
+      ice: c.ice,
+      snow: c.snow,
+      integrity: c.integrity,
+      growth: c.growth,
+      friction: c.friction,
+      brittleness: c.brittleness,
+      flammability: c.flammability,
+      obscurity: c.obscurity,
+      luminance: c.luminance,
+      saturation: c.saturation,
       elementSaturation: Object.fromEntries(
         Object.entries(c.elementSaturation)
-          .filter(([, v]) => v > 0.001)
+          .filter(([, v]) => v !== 0)
           .sort(([a], [b]) => (a < b ? -1 : 1))
-          .map(([k, v]) => [k, snap3(v)])
       ),
       dominantElement: c.dominantElement,
-      modifiers: c.modifiers.map((m) => ({
-        type: m.type,
-        expires: m.expires,
-        ...(m.strength !== undefined ? { strength: snap3(m.strength) } : {})
-      })),
+      modifiers: c.modifiers.map((m) => ({ ...m })),
       revision: c.revision,
       lastTouched: c.lastTouched
     });
@@ -470,7 +518,10 @@ export class SpatialStateGrid {
     };
 
     const hydrate = (raw) => {
-      const mat = resolveMaterial(raw.material ?? DEFAULT_BIOME_MATERIAL[this.biomeId] ?? 'stone');
+      const mat = resolveMaterial(
+        raw.material ?? DEFAULT_BIOME_MATERIAL[this.biomeId] ?? 'stone',
+        raw.base && typeof raw.base === 'object' ? { ...raw.base } : {}
+      );
       const c = this._makeBlankCell(raw.id, raw.ix ?? 0, raw.iz ?? 0, raw.x ?? 0, raw.z ?? 0, mat);
       c.temperature = raw.temperature ?? c.temperature;
       c.moisture = raw.moisture ?? raw.wetness ?? c.moisture;
@@ -494,6 +545,21 @@ export class SpatialStateGrid {
       c.revision = raw.revision ?? 0;
       c.lastTouched = raw.lastTouched ?? 0;
       this.derive(c);
+      // The snapshot is authoritative: derive() fills in derived channels for
+      // imported snapshots that lack them, but it is not idempotent
+      // (brittleness accumulates an ice term per call), so re-applying it to an
+      // already-derived Genesis cell would drift the restored state. Put back
+      // every serialized channel exactly as saved.
+      for (const field of [
+        'temperature', 'moisture', 'conductivity', 'charge', 'contamination',
+        'contaminationKind', 'purity', 'burn', 'scorch', 'ice', 'snow',
+        'integrity', 'growth', 'friction', 'brittleness', 'flammability',
+        'obscurity', 'luminance', 'saturation', 'dominantElement'
+      ]) {
+        const v = field === 'luminance' ? raw.luminance ?? raw.light : raw[field];
+        if (v !== undefined) c[field] = v;
+      }
+      c.wetness = c.moisture;
       return c;
     };
 

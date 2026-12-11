@@ -26,6 +26,30 @@ export function hashU(a, b, c, d) {
   return (h >>> 0) / 4294967296;
 }
 
+/** Canonical full-precision rendering of a number (never rounded; -0 normalises to 0). */
+export function canonicalNumber(n) {
+  if (typeof n !== 'number' || !Number.isFinite(n)) return String(n);
+  return Object.is(n, -0) ? '0' : String(n);
+}
+
+/**
+ * Deterministic canonical serialization: object keys sorted, array order
+ * preserved, numbers at full double precision. Two states serialize identically
+ * only when every serialized value is bit-identical.
+ */
+export function canonicalStringify(value) {
+  if (value === null || value === undefined) return 'null';
+  if (typeof value === 'number') return canonicalNumber(value);
+  if (typeof value === 'string') return JSON.stringify(value);
+  if (typeof value === 'boolean') return value ? 'true' : 'false';
+  if (Array.isArray(value)) return `[${value.map((v) => canonicalStringify(v)).join(',')}]`;
+  if (typeof value === 'object') {
+    const keys = Object.keys(value).sort();
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalStringify(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(String(value));
+}
+
 /** Deterministic FNV-1a 32-bit hash returning an 8-char hex digest. */
 export function fnv1a32(str) {
   let h = 0x811c9dc5;

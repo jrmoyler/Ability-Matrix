@@ -110,6 +110,10 @@ export class ReplayRecorder {
   }
 }
 
+function finalTickInputs(byTick, recording) {
+  return byTick.get(recording.finalTick) ?? [];
+}
+
 function applyRecordedInput(engine, input) {
   switch (input.kind) {
     case 'impact':
@@ -152,7 +156,20 @@ export function verifyReplay(recording, { targetTick = null, materialAt = null }
   let verifiedCheckpoints = 0;
   let mismatch = null;
 
+  // Inputs recorded at `finalTick` were applied by the live engine *after* its
+  // last advance and *before* `stop()` captured `finalHash` (weather and biome
+  // changes mutate state immediately; impacts queue into `pending`). The final
+  // checkpoint `stop()` appends for that tick therefore describes the
+  // post-input state, so it must be checked after those inputs are applied —
+  // not when the replay first arrives at `finalTick`.
+  const finalInputs = finalTickInputs(byTick, recording);
+  const deferFinalCheckpoint =
+    endTick === recording.finalTick &&
+    finalInputs.length > 0 &&
+    checkpointsByTick.get(endTick)?.stateHash === recording.finalHash;
+
   const checkNow = () => {
+    if (deferFinalCheckpoint && engine.tick === endTick) return;
     const cp = checkpointsByTick.get(engine.tick);
     if (!cp) return;
     const actualHash = engine.stateHash();
@@ -172,6 +189,22 @@ export function verifyReplay(recording, { targetTick = null, materialAt = null }
     }
     engine.advance();
     checkNow();
+  }
+
+  if (endTick === recording.finalTick) {
+    // Apply final-tick inputs in recorded order before any final comparison.
+    // (Scrubbing to an intermediate tick deliberately does not do this: a
+    // checkpoint at that tick describes the state before its inputs.)
+    for (const item of finalInputs) applyRecordedInput(engine, item);
+    if (deferFinalCheckpoint) {
+      const cp = checkpointsByTick.get(engine.tick);
+      const actualHash = engine.stateHash();
+      if (cp && actualHash !== cp.stateHash) {
+        mismatch ??= { tick: engine.tick, expectedHash: cp.stateHash, actualHash };
+      } else if (cp) {
+        verifiedCheckpoints++;
+      }
+    }
   }
 
   const actualFinalHash = engine.stateHash();
