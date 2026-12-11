@@ -52,15 +52,16 @@ export class WorldStateDebugPanel {
     const style = document.createElement('style');
     style.id = 'genesis-debug-style';
     style.textContent = `
-      .genesis-panel h3 { margin: 8px 0 4px; font-size: 12px; color: #b8c4d6; text-transform: uppercase; letter-spacing: 0.04em; }
-      .genesis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; font: 12px/1.35 ui-monospace, Menlo, Consolas, monospace; background: #0b1118; border: 1px solid #2b384a; border-radius: 4px; padding: 6px 8px; }
+      .genesis-panel h3 { margin: 6px 0 3px; font-size: 11px; color: #b8c4d6; text-transform: uppercase; letter-spacing: 0.04em; }
+      .genesis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; font: 11px/1.3 ui-monospace, Menlo, Consolas, monospace; background: #0b1118; border: 1px solid #2b384a; border-radius: 4px; padding: 5px 7px; }
       .genesis-grid span { color: #8c9bb0; }
       .genesis-grid b { color: #e8edf5; font-weight: 600; }
-      .genesis-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-      .genesis-panel button, .genesis-panel select { min-height: 36px; padding: 4px 8px; background: #162230; color: #e8edf5; border: 1px solid #435268; border-radius: 4px; font: 12px/1.2 system-ui, sans-serif; cursor: pointer; }
+      .genesis-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+      .genesis-panel button, .genesis-panel select { min-height: 28px; padding: 3px 7px; background: #162230; color: #e8edf5; border: 1px solid #435268; border-radius: 4px; font: 11px/1.15 system-ui, sans-serif; cursor: pointer; }
+      .genesis-panel select { width: 100%; }
       .genesis-panel button[aria-pressed="true"] { border-color: #e9b75b; color: #e9b75b; background: #242117; }
       .genesis-panel button:focus-visible, .genesis-panel select:focus-visible { outline: 2px solid #e9b75b; outline-offset: 1px; }
-      .genesis-status { margin: 4px 0 6px; font: 12px/1.35 ui-monospace, Menlo, Consolas, monospace; color: #e9b75b; }
+      .genesis-status { margin: 3px 0 4px; font: 11px/1.3 ui-monospace, Menlo, Consolas, monospace; color: #e9b75b; }
       .matrix-embedded .genesis-panel:not([data-forced="1"]) { display: none !important; }
     `;
     document.head.appendChild(style);
@@ -204,6 +205,7 @@ export class WorldStateDebugPanel {
     this._probeEls.hash.textContent = m.stateHash;
     this.replayLine.textContent = `Replay: ${this._replayStatus}`;
     if (this.biomeSelect.value !== m.biomeId) this.biomeSelect.value = m.biomeId;
+    this._syncButtons();
   }
 
   update(dt) {

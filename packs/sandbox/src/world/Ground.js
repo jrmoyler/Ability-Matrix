@@ -235,26 +235,32 @@ export class Ground {
 
                  // Natural physical floor responses when overlay is off (and underneath heatmaps).
                  float grain = snoise01(wp * 0.75 + vec3(3.1, 0.0, 7.4));
+                 float edgeWarp = (snoise01(wp * 0.32 + vec3(5.2, 0.0, 1.9)) - 0.5) * 0.24;
                  float cracks = smoothstep(0.42, 0.76, snoise01(wp * 0.55 + vec3(0.0, 0.0, uTime * 0.18)));
 
+                 float wetMask = smoothstep(0.06, 0.75, wet + edgeWarp * step(0.05, wet));
+                 float scorchMask = smoothstep(0.06, 0.72, scorch + edgeWarp * step(0.05, scorch));
+                 float iceMask = smoothstep(0.06, 0.74, ice + edgeWarp * step(0.05, ice));
+                 float contamMask = smoothstep(0.06, 0.74, contam + edgeWarp * step(0.05, contam));
+
                  // Wet darkened stone with subtle deep-slate cool hue.
-                 diffuseColor.rgb *= mix(1.0, 0.52, wet * 0.85);
-                 diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.76, 0.88, 1.08), wet * 0.35);
+                 diffuseColor.rgb *= mix(1.0, 0.52, wetMask * 0.85);
+                 diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.76, 0.88, 1.08), wetMask * 0.35);
 
                  // Scorched soot & charred seams.
-                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.045, 0.04, 0.038), scorch * 0.78);
+                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.045, 0.04, 0.038), scorchMask * 0.78);
 
                  // Glacial frost / ice sheet glaze.
                  float frostPattern = mix(0.65, 1.0, grain);
-                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.58, 0.80, 0.96), ice * frostPattern * 0.62);
+                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.58, 0.80, 0.96), iceMask * frostPattern * 0.62);
 
                  // Toxic / corrupted contamination veining.
-                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.18, 0.44, 0.14), contam * mix(0.45, 0.95, cracks) * 0.72);
-                 gWorldEmissive += vec3(0.14, 0.48, 0.12) * contam * cracks * 0.32;
+                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.18, 0.44, 0.14), contamMask * mix(0.45, 0.95, cracks) * 0.72);
+                 gWorldEmissive += vec3(0.14, 0.48, 0.12) * contamMask * cracks * 0.32;
 
                  // Live ember cracks & hot stone glow.
-                 float ember = max(burn, hot * 0.65) * mix(0.45, 1.0, cracks);
-                 gWorldEmissive += vec3(1.15, 0.34, 0.06) * ember * 0.75;
+                 float ember = smoothstep(0.08, 0.82, max(burn, hot * 0.65) + edgeWarp * 0.7 * step(0.05, max(burn, hot))) * mix(0.42, 1.0, cracks);
+                 gWorldEmissive += vec3(1.15, 0.34, 0.06) * ember * 0.72;
 
                  // Electric conductivity surge filaments.
                  float arcNoise = smoothstep(0.62, 0.92, snoise01(vec3(wp.xz * 1.4, uTime * 3.8)));

@@ -142,6 +142,7 @@ export function installWorldStateBridge(
       setOverlay: (mode) => {
         const next = overlay.setMode(mode);
         syncNow();
+        panel?._syncButtons?.();
         return next;
       },
       open: () => panel?.open?.(true),

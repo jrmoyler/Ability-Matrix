@@ -136,16 +136,33 @@ export class WorldStateOverlay {
       }
     } else {
       const grid = engine.grid;
+      const ambTempN = 0.5;
+      const ambMoist = clamp(amb.moisture);
+      const ambIce = clamp(amb.ice + amb.snow * 0.5);
+
       for (let py = 0; py < N; py++) {
         const wz = oz - extent + ((py + 0.5) / N) * span;
-        const iz = Math.floor(wz / cs);
+        const gz = wz / cs - 0.5;
+        const iz0 = Math.floor(gz);
+        const fz = gz - iz0;
+        const iz1 = iz0 + 1;
+        const w0z = 1 - fz;
         const row = py * N;
         for (let px = 0; px < N; px++) {
           const wx = ox - extent + ((px + 0.5) / N) * span;
-          const ix = Math.floor(wx / cs);
-          const cell = grid.peekIndex(ix, iz);
+          const gx = wx / cs - 0.5;
+          const ix0 = Math.floor(gx);
+          const fx = gx - ix0;
+          const ix1 = ix0 + 1;
+          const w0x = 1 - fx;
+
+          const c00 = grid.peekIndex(ix0, iz0);
+          const c10 = grid.peekIndex(ix1, iz0);
+          const c01 = grid.peekIndex(ix0, iz1);
+          const c11 = grid.peekIndex(ix1, iz1);
           const o = (row + px) * 4;
-          if (!cell) {
+
+          if (!c00 && !c10 && !c01 && !c11) {
             state[o] = 128;
             state[o + 1] = ambMoistByte;
             state[o + 2] = 0;
@@ -154,23 +171,48 @@ export class WorldStateOverlay {
             detail[o + 1] = ambIceByte;
             detail[o + 2] = 0;
             detail[o + 3] = 0;
-          } else {
-            const dT = cell.temperature - ambTemp;
-            const normT =
-              dT >= 0
-                ? 0.5 + clamp(dT / 260, 0, 0.5)
-                : 0.5 - clamp(-dT / 70, 0, 0.5);
-            const elec = clamp(cell.charge * 0.85 + Math.max(0, cell.conductivity - 0.35) * 0.45);
-            state[o] = Math.round(normT * 255);
-            state[o + 1] = Math.round(clamp(cell.moisture) * 255);
-            state[o + 2] = Math.round(elec * 255);
-            state[o + 3] = Math.round(clamp(cell.contamination) * 255);
-
-            detail[o] = Math.round(clamp(cell.scorch) * 255);
-            detail[o + 1] = Math.round(clamp(cell.ice + cell.snow * 0.45) * 255);
-            detail[o + 2] = Math.round(clamp(cell.burn) * 255);
-            detail[o + 3] = Math.round(clamp(cell.saturation) * 255);
+            continue;
           }
+
+          let normT = 0;
+          let moist = 0;
+          let elec = 0;
+          let contam = 0;
+          let scorch = 0;
+          let ice = 0;
+          let burn = 0;
+          let sat = 0;
+
+          for (let k = 0; k < 4; k++) {
+            const c = k === 0 ? c00 : k === 1 ? c10 : k === 2 ? c01 : c11;
+            const w = k === 0 ? w0x * w0z : k === 1 ? fx * w0z : k === 2 ? w0x * fz : fx * fz;
+            if (!c) {
+              normT += ambTempN * w;
+              moist += ambMoist * w;
+              ice += ambIce * w;
+            } else {
+              const dT = c.temperature - ambTemp;
+              const tN = dT >= 0 ? 0.5 + clamp(dT / 260, 0, 0.5) : 0.5 - clamp(-dT / 70, 0, 0.5);
+              normT += tN * w;
+              moist += clamp(c.moisture) * w;
+              elec += clamp(c.charge * 0.85 + Math.max(0, c.conductivity - 0.35) * 0.45) * w;
+              contam += clamp(c.contamination) * w;
+              scorch += clamp(c.scorch) * w;
+              ice += clamp(c.ice + c.snow * 0.45) * w;
+              burn += clamp(c.burn) * w;
+              sat += clamp(c.saturation) * w;
+            }
+          }
+
+          state[o] = Math.round(clamp(normT) * 255);
+          state[o + 1] = Math.round(clamp(moist) * 255);
+          state[o + 2] = Math.round(clamp(elec) * 255);
+          state[o + 3] = Math.round(clamp(contam) * 255);
+
+          detail[o] = Math.round(clamp(scorch) * 255);
+          detail[o + 1] = Math.round(clamp(ice) * 255);
+          detail[o + 2] = Math.round(clamp(burn) * 255);
+          detail[o + 3] = Math.round(clamp(sat) * 255);
         }
       }
     }
