@@ -1,0 +1,3587 @@
+{
+  "version": 1,
+  "renderer": "Chromium software WebGL / SwiftShader",
+  "stage": "Reaction Laboratory",
+  "simulationRate": 30,
+  "scenarios": [
+    {
+      "id": "catalyst:fire:kiln-rib",
+      "form": "fused buttress",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "cf4ecc24",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "c202c746",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "0238b808",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "8b71b2a8",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "fire-kiln-rib.webp"
+    },
+    {
+      "id": "catalyst:fire:ash-shutter",
+      "form": "carbon louvers",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "00754911",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "6381e1c7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "887a27fa",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "4782f86e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "fire-ash-shutter.webp"
+    },
+    {
+      "id": "catalyst:fire:wick-bridge",
+      "form": "glowing wick braid",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "13320975",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "7cddc2e2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "b3214b8e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "dcb55d67",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "4802994f",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "848c4666",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 35,
+          "activeProducts": 0,
+          "hash": "0b74c9da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "fire-wick-bridge.webp"
+    },
+    {
+      "id": "catalyst:frost:needle-seam",
+      "form": "interlocking facets",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "12da0067",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "177d641c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "05c729d5",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 53,
+          "activeProducts": 1,
+          "hash": "b8d328c6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 61,
+          "activeProducts": 0,
+          "hash": "17d6642d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "frost-needle-seam.webp"
+    },
+    {
+      "id": "catalyst:frost:cold-bearing",
+      "form": "locked rollers",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "e9de07ae",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "1591e478",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "96bbd3db",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "c4172f57",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "frost-cold-bearing.webp"
+    },
+    {
+      "id": "catalyst:frost:hoar-ladder",
+      "form": "rimed feather ladder",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "53998619",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "bf4c0e67",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "3c90b055",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "8f1c1168",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 3,
+          "hash": "4a823d7e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 2,
+          "hash": "758fe48f",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 63,
+          "activeProducts": 0,
+          "hash": "49025d18",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "frost-hoar-ladder.webp"
+    },
+    {
+      "id": "catalyst:storm:coil-heart",
+      "form": "wound copper coil",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "a5806be3",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 10,
+          "activeProducts": 1,
+          "hash": "d0cfe621",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 21,
+          "activeProducts": 1,
+          "hash": "d3f339c9",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 36,
+          "activeProducts": 1,
+          "hash": "2be035a5",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 41,
+          "activeProducts": 0,
+          "hash": "07afdf33",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "storm-coil-heart.webp"
+    },
+    {
+      "id": "catalyst:storm:grounding-comb",
+      "form": "forked corona teeth",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "7ee8148f",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 4,
+          "activeProducts": 1,
+          "hash": "403218d6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 8,
+          "activeProducts": 1,
+          "hash": "cb2c12fa",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 14,
+          "activeProducts": 1,
+          "hash": "3f2ac909",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 16,
+          "activeProducts": 0,
+          "hash": "551501e7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "storm-grounding-comb.webp"
+    },
+    {
+      "id": "catalyst:storm:stepping-arc",
+      "form": "hopping leader filaments",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "45386768",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "b504f9b9",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "3808740b",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 2,
+          "hash": "d69894b4",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 2,
+          "hash": "5360e6ea",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 1,
+          "hash": "5b6f12b2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 36,
+          "activeProducts": 0,
+          "hash": "906e74b2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "storm-stepping-arc.webp"
+    },
+    {
+      "id": "catalyst:water:tide-lens",
+      "form": "convex water lens",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "fb941577",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "edcc8cd7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "19d28189",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "8abb8acd",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "water-tide-lens.webp"
+    },
+    {
+      "id": "catalyst:water:brake-basin",
+      "form": "folded hydraulic baffle",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "d662b1f9",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 6,
+          "activeProducts": 1,
+          "hash": "8b0b9872",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "3a851196",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "e2510c3e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 22,
+          "activeProducts": 0,
+          "hash": "5be97216",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "water-brake-basin.webp"
+    },
+    {
+      "id": "catalyst:water:capillary-stitch",
+      "form": "branching meniscus",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "e0b352ef",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "9da5bc4e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "ae1d1c34",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "1779bdc3",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 3,
+          "hash": "c2c6c189",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 2,
+          "hash": "d283e44b",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 51,
+          "activeProducts": 0,
+          "hash": "d1052113",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "water-capillary-stitch.webp"
+    },
+    {
+      "id": "catalyst:earth:vault-keystone",
+      "form": "compression arch",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "8bed58b3",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "a4c375bb",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "f0891ac5",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "e3f99769",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "earth-vault-keystone.webp"
+    },
+    {
+      "id": "catalyst:earth:scree-brake",
+      "form": "angled scree chute",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "b6917521",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 6,
+          "activeProducts": 1,
+          "hash": "a43a283a",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "ff6ce70e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "85a1a4a6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 22,
+          "activeProducts": 0,
+          "hash": "5be97216",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "earth-scree-brake.webp"
+    },
+    {
+      "id": "catalyst:earth:fault-zipper",
+      "form": "offset basalt teeth",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "2e9eb324",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "8eae2023",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "4ee3b457",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "b4a8c780",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "bdd3d20c",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "850089dc",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 35,
+          "activeProducts": 0,
+          "hash": "0b74c9da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "earth-fault-zipper.webp"
+    },
+    {
+      "id": "catalyst:crystal:facet-register",
+      "form": "tuned facet bank",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "21490d95",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "b04a8b6a",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "5fe2f4e2",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 40,
+          "activeProducts": 1,
+          "hash": "bd894ee4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 46,
+          "activeProducts": 0,
+          "hash": "989c0f90",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "crystal-facet-register.webp"
+    },
+    {
+      "id": "catalyst:crystal:split-prism",
+      "form": "cleaved triangular prisms",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 2,
+          "hash": "71d346c0",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 5,
+          "activeProducts": 2,
+          "hash": "38f603a4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 10,
+          "activeProducts": 2,
+          "hash": "5c00d438",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 16,
+          "activeProducts": 2,
+          "hash": "105e2a6e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 19,
+          "activeProducts": 0,
+          "hash": "46cc93b4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "crystal-split-prism.webp"
+    },
+    {
+      "id": "catalyst:crystal:seed-lattice",
+      "form": "dendritic seed nodes",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "0d9899e6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "87b892b2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "66c927a8",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "0006b6cf",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 3,
+          "hash": "14703755",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 2,
+          "hash": "45a3e0f1",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 36,
+          "activeProducts": 0,
+          "hash": "a461521b",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "crystal-seed-lattice.webp"
+    },
+    {
+      "id": "catalyst:wind:lift-pocket",
+      "form": "folded airfoil",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "8db76753",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "f9b22538",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "2bcfb5a9",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 53,
+          "activeProducts": 1,
+          "hash": "bb8a5f72",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 61,
+          "activeProducts": 0,
+          "hash": "17d6642d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "wind-lift-pocket.webp"
+    },
+    {
+      "id": "catalyst:wind:scent-shear",
+      "form": "swept vapor sheets",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "30dd2ecc",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 6,
+          "activeProducts": 1,
+          "hash": "0e2b9937",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "23132121",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "630afa59",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 22,
+          "activeProducts": 0,
+          "hash": "5be97216",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "wind-scent-shear.webp"
+    },
+    {
+      "id": "catalyst:wind:draft-stair",
+      "form": "staggered pressure fins",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "d2f72771",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "85f2fb03",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "def9f341",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "6798043c",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 2,
+          "hash": "1b8847f9",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 1,
+          "hash": "be99f0c8",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 36,
+          "activeProducts": 0,
+          "hash": "906e74b2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "wind-draft-stair.webp"
+    },
+    {
+      "id": "catalyst:sound:choir-lock",
+      "form": "paired organ reeds",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "1775da51",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "f3ce3a3e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "2857a12e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 40,
+          "activeProducts": 1,
+          "hash": "861cd740",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 46,
+          "activeProducts": 0,
+          "hash": "989c0f90",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "sound-choir-lock.webp"
+    },
+    {
+      "id": "catalyst:sound:null-beat",
+      "form": "opposed wave crests",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "87812fd0",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 4,
+          "activeProducts": 1,
+          "hash": "fc256329",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 8,
+          "activeProducts": 1,
+          "hash": "d5b89bbd",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 14,
+          "activeProducts": 1,
+          "hash": "7ac43cac",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 16,
+          "activeProducts": 0,
+          "hash": "551501e7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "sound-null-beat.webp"
+    },
+    {
+      "id": "catalyst:sound:echo-bridge",
+      "form": "struck tuning forks",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "145248a6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "e0eddd1c",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "c041f270",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "3a674b49",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "7f6d80cd",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "b62fde56",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 35,
+          "activeProducts": 0,
+          "hash": "0b74c9da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "sound-echo-bridge.webp"
+    },
+    {
+      "id": "catalyst:nature:sap-splint",
+      "form": "vascular bark splint",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "910d2744",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "34c99d66",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "a81d1828",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "d7dabe48",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "nature-sap-splint.webp"
+    },
+    {
+      "id": "catalyst:nature:root-sieve",
+      "form": "woven root sieve",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "3547741b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "1a783e9d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "eef39190",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "c610eb18",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "nature-root-sieve.webp"
+    },
+    {
+      "id": "catalyst:nature:burr-line",
+      "form": "barbed seed chain",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "67206340",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "fbcb970d",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "48756c6f",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "22cd0126",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 2,
+          "hash": "a3d99ba8",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 1,
+          "hash": "8b0fa6a7",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 51,
+          "activeProducts": 0,
+          "hash": "6bbee792",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "nature-burr-line.webp"
+    },
+    {
+      "id": "catalyst:poison:venom-ink",
+      "form": "ink sacs",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "59279248",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "d8020322",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "0f28940c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "eb56503c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "poison-venom-ink.webp"
+    },
+    {
+      "id": "catalyst:poison:nerve-latch",
+      "form": "barbed toxin latch",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "597f475a",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "edef04cc",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "83947927",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "ad2b1243",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "poison-nerve-latch.webp"
+    },
+    {
+      "id": "catalyst:poison:bloom-blister",
+      "form": "swelling membrane cells",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "b9ca3197",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 16,
+          "activeProducts": 1,
+          "hash": "0d0f820b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 33,
+          "activeProducts": 1,
+          "hash": "7d11f040",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 56,
+          "activeProducts": 1,
+          "hash": "56194a6f",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 64,
+          "activeProducts": 0,
+          "hash": "4be928ec",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "poison-bloom-blister.webp"
+    },
+    {
+      "id": "catalyst:light:sightline",
+      "form": "parallel aperture slats",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "3b679290",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 10,
+          "activeProducts": 1,
+          "hash": "d2d55588",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 21,
+          "activeProducts": 1,
+          "hash": "a189ca80",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 36,
+          "activeProducts": 1,
+          "hash": "a5d5d190",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 41,
+          "activeProducts": 0,
+          "hash": "07afdf33",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "light-sightline.webp"
+    },
+    {
+      "id": "catalyst:light:truth-seam",
+      "form": "separated spectral strips",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 2,
+          "hash": "0d216b09",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 5,
+          "activeProducts": 2,
+          "hash": "5911b035",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 10,
+          "activeProducts": 2,
+          "hash": "211b74f3",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 16,
+          "activeProducts": 2,
+          "hash": "613abbd5",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 19,
+          "activeProducts": 0,
+          "hash": "46cc93b4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "light-truth-seam.webp"
+    },
+    {
+      "id": "catalyst:light:mirror-relay",
+      "form": "pivoting mirror leaves",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "82405275",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "fd063495",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "6a4776a7",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "80eae28e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 3,
+          "hash": "9d159e08",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 2,
+          "hash": "81c23cb7",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 43,
+          "activeProducts": 0,
+          "hash": "4b7f07b2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "light-mirror-relay.webp"
+    },
+    {
+      "id": "catalyst:holy:oath-stitch",
+      "form": "gilded sutures",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "b7a5609d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 9,
+          "activeProducts": 1,
+          "hash": "8903ff35",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "ba63592a",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "d4899ce7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 37,
+          "activeProducts": 0,
+          "hash": "83653db0",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "holy-oath-stitch.webp"
+    },
+    {
+      "id": "catalyst:holy:absolution",
+      "form": "peeling tarnish scales",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "57c84ed5",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 4,
+          "activeProducts": 1,
+          "hash": "cc3b3eb4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 8,
+          "activeProducts": 1,
+          "hash": "f5281418",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 14,
+          "activeProducts": 1,
+          "hash": "84153f9b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 16,
+          "activeProducts": 0,
+          "hash": "551501e7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "holy-absolution.webp"
+    },
+    {
+      "id": "catalyst:holy:votive-chain",
+      "form": "successive votive flames",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "8faa06aa",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "975b143f",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "d6c45c9b",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "ad9d9ca4",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "5d899ed0",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "4985ae42",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 35,
+          "activeProducts": 0,
+          "hash": "0b74c9da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "holy-votive-chain.webp"
+    },
+    {
+      "id": "catalyst:cosmic:binary-anchor",
+      "form": "binary orbit trails",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "35195efe",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "d87dccd7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "b0e9c5e7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 40,
+          "activeProducts": 1,
+          "hash": "36d4cb0d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 46,
+          "activeProducts": 0,
+          "hash": "989c0f90",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "cosmic-binary-anchor.webp"
+    },
+    {
+      "id": "catalyst:cosmic:eclipse-shunt",
+      "form": "crossing occultation discs",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "a3aee9bb",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "cb645bbd",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "4c813cb0",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "5b32bd38",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "cosmic-eclipse-shunt.webp"
+    },
+    {
+      "id": "catalyst:cosmic:meteor-script",
+      "form": "staggered falling cinders",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "c5168309",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "10cacae6",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "032915ca",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "5abfa2a3",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "5172732b",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "848c4666",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 35,
+          "activeProducts": 0,
+          "hash": "0b74c9da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "cosmic-meteor-script.webp"
+    },
+    {
+      "id": "catalyst:gravity:mass-collar",
+      "form": "stacked compression collars",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "df9663d3",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 9,
+          "activeProducts": 1,
+          "hash": "9016179b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "da5bf2d4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "8dd73329",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 37,
+          "activeProducts": 0,
+          "hash": "83653db0",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "gravity-mass-collar.webp"
+    },
+    {
+      "id": "catalyst:gravity:vector-well",
+      "form": "curved vector channels",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "e54c08e9",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 6,
+          "activeProducts": 1,
+          "hash": "e8208e62",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "672c58c6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "1a0589ae",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 22,
+          "activeProducts": 0,
+          "hash": "5be97216",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "gravity-vector-well.webp"
+    },
+    {
+      "id": "catalyst:gravity:tidal-pinion",
+      "form": "rotating tidal lobes",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "19c5c888",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "a758a577",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "67eb2625",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "3b84e478",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 2,
+          "hash": "9a843364",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 1,
+          "hash": "a0773d7e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 36,
+          "activeProducts": 0,
+          "hash": "906e74b2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "gravity-tidal-pinion.webp"
+    },
+    {
+      "id": "catalyst:shadow:penumbra-fold",
+      "form": "pleated shadow curtain",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "72e74ae8",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "46cd7fc2",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "ff00452c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "35dc895c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "shadow-penumbra-fold.webp"
+    },
+    {
+      "id": "catalyst:shadow:blind-contact",
+      "form": "blacked sensor shutters",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "402a653b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "67dfd73d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "22e4a730",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "319627b8",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "shadow-blind-contact.webp"
+    },
+    {
+      "id": "catalyst:shadow:ink-trellis",
+      "form": "branching ink tendrils",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "a8961705",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "08ceabed",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "a3618d4f",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "c7deb186",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 3,
+          "hash": "199daa50",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 2,
+          "hash": "699ecde2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 51,
+          "activeProducts": 0,
+          "hash": "d1052113",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "shadow-ink-trellis.webp"
+    },
+    {
+      "id": "catalyst:void:hollow-rivet",
+      "form": "hollow pinned seams",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "44411387",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "28c00cbc",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "8b86fbf5",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 53,
+          "activeProducts": 1,
+          "hash": "cf87bde6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 61,
+          "activeProducts": 0,
+          "hash": "17d6642d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "void-hollow-rivet.webp"
+    },
+    {
+      "id": "catalyst:void:rune-erasure",
+      "form": "missing glyph segments",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "2e52a7d3",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 4,
+          "activeProducts": 1,
+          "hash": "57531882",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 8,
+          "activeProducts": 1,
+          "hash": "d90155ae",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 14,
+          "activeProducts": 1,
+          "hash": "7488e65d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 16,
+          "activeProducts": 0,
+          "hash": "551501e7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "void-rune-erasure.webp"
+    },
+    {
+      "id": "catalyst:void:lacuna-train",
+      "form": "linked negative cavities",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "07109b03",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "228a724f",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "17c0942b",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "29c35674",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "4e79f560",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "d40f038e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 35,
+          "activeProducts": 0,
+          "hash": "0b74c9da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "void-lacuna-train.webp"
+    },
+    {
+      "id": "catalyst:blood:marrow-braid",
+      "form": "bone and vascular braid",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "e37a1617",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "306195f7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "88a99829",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "2cc1f86d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "blood-marrow-braid.webp"
+    },
+    {
+      "id": "catalyst:blood:clot-gate",
+      "form": "thickening fibrin gate",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "97d39c95",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "7b76afb3",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "8a5969ee",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "fc0211e2",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "blood-clot-gate.webp"
+    },
+    {
+      "id": "catalyst:blood:pulse-suture",
+      "form": "pulsing bifurcated vein",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "a0128560",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "0f52cb8f",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "30f1572d",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "f6cd40f0",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 2,
+          "hash": "6f9f5f04",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 1,
+          "hash": "2808db16",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 51,
+          "activeProducts": 0,
+          "hash": "6bbee792",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "blood-pulse-suture.webp"
+    },
+    {
+      "id": "catalyst:arcane:rune-doubler",
+      "form": "nested crystal glyphs",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "d0b690fd",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 9,
+          "activeProducts": 1,
+          "hash": "b13bd995",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "5674e90a",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "dd5ce1c7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 37,
+          "activeProducts": 0,
+          "hash": "83653db0",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "arcane-rune-doubler.webp"
+    },
+    {
+      "id": "catalyst:arcane:unbinding",
+      "form": "unraveling ligatures",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 2,
+          "hash": "d8602a38",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 5,
+          "activeProducts": 2,
+          "hash": "6f48b71c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 10,
+          "activeProducts": 2,
+          "hash": "575c0440",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 16,
+          "activeProducts": 2,
+          "hash": "7b4bf1d6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 19,
+          "activeProducts": 0,
+          "hash": "46cc93b4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "arcane-unbinding.webp"
+    },
+    {
+      "id": "catalyst:arcane:relay-script",
+      "form": "circuit runes",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "6fadb817",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "612bef79",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "e1d5518d",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "0fbca3ce",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "090d05a6",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "1d424e7e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 35,
+          "activeProducts": 0,
+          "hash": "0b74c9da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "arcane-relay-script.webp"
+    },
+    {
+      "id": "catalyst:illusion:afterimage-loom",
+      "form": "offset woven profiles",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "30917628",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 12,
+          "activeProducts": 1,
+          "hash": "da0b5082",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 25,
+          "activeProducts": 1,
+          "hash": "6f63e2ec",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 43,
+          "activeProducts": 1,
+          "hash": "4c7a051c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 49,
+          "activeProducts": 0,
+          "hash": "687b427b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "illusion-afterimage-loom.webp"
+    },
+    {
+      "id": "catalyst:illusion:false-bearing",
+      "form": "reversed track impressions",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "e5981fd6",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 6,
+          "activeProducts": 1,
+          "hash": "4ea6a805",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "48ec30df",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "901d3f67",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 22,
+          "activeProducts": 0,
+          "hash": "5be97216",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "illusion-false-bearing.webp"
+    },
+    {
+      "id": "catalyst:illusion:whisper-copy",
+      "form": "repeating whisper masks",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "8efd82c7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "1b7e689b",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "861d8c89",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "85a6fb34",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 3,
+          "hash": "026f4d6a",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 2,
+          "hash": "4e68b081",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 51,
+          "activeProducts": 0,
+          "hash": "d1052113",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "illusion-whisper-copy.webp"
+    },
+    {
+      "id": "catalyst:time:dwell-anchor",
+      "form": "sediment time bands",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "e63fe79d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 10,
+          "activeProducts": 1,
+          "hash": "db5db13f",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 21,
+          "activeProducts": 1,
+          "hash": "5397804b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 36,
+          "activeProducts": 1,
+          "hash": "0dd9c83b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 41,
+          "activeProducts": 0,
+          "hash": "07afdf33",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "time-dwell-anchor.webp"
+    },
+    {
+      "id": "catalyst:time:interval-lock",
+      "form": "stalled arc segments",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "38fdf71b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "1e2ec19d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "c743ca90",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "9e612418",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "time-interval-lock.webp"
+    },
+    {
+      "id": "catalyst:time:seconds-hand",
+      "form": "stepped escapement teeth",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "80d52d93",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 4,
+          "activeProducts": 3,
+          "hash": "c975eee5",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "878353c1",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 16,
+          "activeProducts": 3,
+          "hash": "73dcc062",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 27,
+          "activeProducts": 3,
+          "hash": "53c075da",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 31,
+          "activeProducts": 2,
+          "hash": "2558cdc5",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 45,
+          "activeProducts": 0,
+          "hash": "04aff722",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "time-seconds-hand.webp"
+    },
+    {
+      "id": "catalyst:motion:flywheel",
+      "form": "weighted flywheel spokes",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "034a5579",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 9,
+          "activeProducts": 1,
+          "hash": "66b01dc1",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "12f76ebe",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "8622624b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 37,
+          "activeProducts": 0,
+          "hash": "83653db0",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "motion-flywheel.webp"
+    },
+    {
+      "id": "catalyst:motion:glancing-track",
+      "form": "banked deflection rails",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "0e9c5d5e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 6,
+          "activeProducts": 1,
+          "hash": "7166548d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 11,
+          "activeProducts": 1,
+          "hash": "9f7e55b7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 19,
+          "activeProducts": 1,
+          "hash": "0259056f",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 22,
+          "activeProducts": 0,
+          "hash": "5be97216",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "motion-glancing-track.webp"
+    },
+    {
+      "id": "catalyst:motion:slipstream",
+      "form": "peeling wake ribbons",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "c0be1d02",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "12d3d887",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "d7b073f5",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "eaae5d08",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 2,
+          "hash": "082f7c3d",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 1,
+          "hash": "05110d35",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 63,
+          "activeProducts": 0,
+          "hash": "d7b221d1",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "motion-slipstream.webp"
+    },
+    {
+      "id": "catalyst:tech:bus-coupler",
+      "form": "interleaved bus bars",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "d647d78c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 10,
+          "activeProducts": 1,
+          "hash": "424b6d6c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 21,
+          "activeProducts": 1,
+          "hash": "824680e4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 36,
+          "activeProducts": 1,
+          "hash": "93dd578c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 41,
+          "activeProducts": 0,
+          "hash": "07afdf33",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "tech-bus-coupler.webp"
+    },
+    {
+      "id": "catalyst:tech:phase-scrambler",
+      "form": "misaligned phase plates",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "20c32938",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 7,
+          "activeProducts": 1,
+          "hash": "d5207f6e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "c22bc719",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 24,
+          "activeProducts": 1,
+          "hash": "4c4c1171",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 28,
+          "activeProducts": 0,
+          "hash": "2c8a2b2c",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "tech-phase-scrambler.webp"
+    },
+    {
+      "id": "catalyst:tech:trace-via",
+      "form": "etched conductor vias",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "c024fd1b",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Front",
+          "tick": 2,
+          "activeProducts": 3,
+          "hash": "1a78700e",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Transform",
+          "tick": 8,
+          "activeProducts": 3,
+          "hash": "d700b3f4",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Peak",
+          "tick": 18,
+          "activeProducts": 3,
+          "hash": "1a844603",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Decay",
+          "tick": 30,
+          "activeProducts": 2,
+          "hash": "eb308136",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "Origin ended",
+          "tick": 34,
+          "activeProducts": 1,
+          "hash": "d7dc8458",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        },
+        {
+          "phase": "All ended",
+          "tick": 36,
+          "activeProducts": 0,
+          "hash": "906e74b2",
+          "secondaryEvents": 2,
+          "visibleSecondaryProducts": 2
+        }
+      ],
+      "file": "tech-trace-via.webp"
+    },
+    {
+      "id": "catalyst:force:rivet-plane",
+      "form": "riveted force panels",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "f76aa305",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 15,
+          "activeProducts": 1,
+          "hash": "f9a82e1e",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 32,
+          "activeProducts": 1,
+          "hash": "a14382bf",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 53,
+          "activeProducts": 1,
+          "hash": "ff711504",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 61,
+          "activeProducts": 0,
+          "hash": "17d6642d",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "force-rivet-plane.webp"
+    },
+    {
+      "id": "catalyst:force:impulse-sink",
+      "form": "telescoping dampers",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "188db681",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 4,
+          "activeProducts": 1,
+          "hash": "75bfafa8",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 8,
+          "activeProducts": 1,
+          "hash": "5b346ec4",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 14,
+          "activeProducts": 1,
+          "hash": "a2d26187",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 16,
+          "activeProducts": 0,
+          "hash": "551501e7",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "force-impulse-sink.webp"
+    },
+    {
+      "id": "catalyst:force:pressure-key",
+      "form": "depressed pressure keys",
+      "frames": [
+        {
+          "phase": "Activation",
+          "tick": 1,
+          "activeProducts": 1,
+          "hash": "e4fb640a",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Transform",
+          "tick": 16,
+          "activeProducts": 1,
+          "hash": "557ba948",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Peak",
+          "tick": 33,
+          "activeProducts": 1,
+          "hash": "d6cb672f",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Decay",
+          "tick": 56,
+          "activeProducts": 1,
+          "hash": "914fa0fc",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        },
+        {
+          "phase": "Ended",
+          "tick": 64,
+          "activeProducts": 0,
+          "hash": "4be928ec",
+          "secondaryEvents": 0,
+          "visibleSecondaryProducts": 0
+        }
+      ],
+      "file": "force-pressure-key.webp"
+    }
+  ]
+}

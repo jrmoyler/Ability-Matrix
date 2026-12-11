@@ -1,4 +1,7 @@
 import { App } from './core/App.js';
+import { CombatWorldBridge } from './catalyst/CombatWorldBridge.js';
+import { ReactionPresentation } from './catalyst/presentation.js';
+import { installReactionLab } from './catalyst/ReactionLab.js';
 import { installMatrixBridge } from './bridge/MatrixBridge.js';
 import { LoadingScreen } from './ui/HUD.js';
 import { PackAdapter } from './combat/ucsm/PackAdapter.js';
@@ -79,6 +82,18 @@ async function boot() {
       manager: app.combat.manager,
       engine: genesisEngine
     });
+    app.catalyst = new CombatWorldBridge({
+      manager: app.combat.manager, world: genesisEngine, genesisBridge,
+      presentation: new ReactionPresentation(app.scene),
+      generation: id => app.combat._dummyGenerations.get(app.combat._byId.get(id)) ?? 0,
+      targetable: id => {
+        if (!app.combat._expansionTargetable(id)) return false;
+        const duel = app.duel;
+        if (duel?.mode !== 'duel' || !duel.round) return true;
+        const side = id === 'caster' ? 'player' : id === duel.ownerId ? 'wizard' : null;
+        return !side || (!duel.round.over && duel.round.since[side] >= duel.round.grace);
+      }
+    });
     const genesisRecorder = new ReplayRecorder(genesisEngine);
     const genesisOverlay = new WorldStateOverlay(genesisEngine, { device: navigator });
     app.ground.attachWorldState(genesisOverlay);
@@ -100,7 +115,7 @@ async function boot() {
       panel: genesisPanel,
       tractionAt: (x, z) => genesisEngine.tractionAt(x, z),
       update: (dt, raw) => {
-        genesisBridge.step(dt);
+        if (!app.combat.enabled) genesisBridge.step(dt);
         genesisPanel.update(raw);
       },
       reset: () => {
@@ -115,6 +130,7 @@ async function boot() {
       }
     };
     installWorldStateBridge(app, app.worldState);
+    app.reactionLab = installReactionLab(app);
     // Compile and load everything in idle time so the first Cast never waits.
     window.matrix.warmup = () => ({ ...app.warmup });
     app.warmEverything();

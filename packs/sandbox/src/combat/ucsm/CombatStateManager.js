@@ -232,7 +232,7 @@ export class CombatStateManager {
    * Queue an event for the next tick (or a later one, via `tick`).
    * Returns its eventId. Ids are assigned here when the caller gives none.
    */
-  submit(event) {
+  submit(event, reaction = null) {
     const tick = Math.max(this.tick, event.tick ?? this.tick);
     const sequence = this.sequence++;
     const out = {
@@ -240,6 +240,7 @@ export class CombatStateManager {
       tick,
       sequence,
       type: event.type,
+      ...(reaction && this.catalyst ? { reaction } : {}),
       actorId: event.actorId ?? event.ownerId ?? null,
       ownerId: event.ownerId ?? null,
       teamId: event.teamId ?? 'neutral',
@@ -280,8 +281,10 @@ export class CombatStateManager {
 
   /** Remove queued events and invalidate events already extracted for this tick. */
   cancelEvents(predicate) {
-    this.queue = this.queue.filter((event) => !predicate(event));
-    for (const event of this._dueEvents ?? []) if (predicate(event)) this._cancelledEvents.add(event);
+    this.catalyst?.cancelMatching(predicate);
+    const matches = event => predicate(event) || (event.reaction && (predicate(event.reaction) || event.reaction.contributors?.some(predicate)));
+    this.queue = this.queue.filter((event) => !matches(event));
+    for (const event of this._dueEvents ?? []) if (matches(event)) this._cancelledEvents.add(event);
   }
 
   /** Advance by real seconds: as many fixed ticks as fit. */
@@ -289,11 +292,12 @@ export class CombatStateManager {
     this._acc += Math.max(0, dt);
     const step = 1 / this.budget.tickRate;
     let guard = 0;
-    while (this._acc >= step && guard++ < 8) {
-      this._acc -= step;
+    const tolerance = this.catalyst ? 1e-10 : 0;
+    while (this._acc + tolerance >= step && guard++ < 8) {
+      this._acc = Math.max(0, this._acc - step);
       this.advance();
     }
-    if (guard >= 8) this._acc = 0;
+    if (guard >= 8 && !this.catalyst) this._acc = 0;
   }
 
   /** Hand the outbox over and clear it. */
@@ -346,6 +350,7 @@ export class CombatStateManager {
       if (this._cancelledEvents.has(event)) continue;
       // A listener may replace a pooled target during the same fixed tick.
       this.expansionObserver?.filterEventTargets?.(event);
+      if (event.reaction) this.catalyst.filterTargets(event);
       const reason = this._validate(event);
       if (reason) {
         this._reject(event, reason);
@@ -358,11 +363,14 @@ export class CombatStateManager {
       // 4–7, per event
       const rawDamage = event.damage;
       this.mechanics?.beforeEvent(event);
-      const contacts = this._apply(event, tick);
+      if (event.reaction) this.catalyst.filterTargets(event);
+      const contacts = event.reaction ? [] : this._apply(event, tick);
+      if (event.reaction) this.catalyst.applyToTargets(event);
       this._damage(event, rawDamage);
       for (const contact of contacts) this._react(event, contact, tick);
       if (event.composition && event.type === 'cast-start') this._composed(event);
       this.mechanics?.afterEvent(event);
+      if (!event.reaction) this.catalyst?.observe(event, contacts);
       this.expansionObserver?.onEvent(event);
       for (const listener of this._listeners ?? []) {
         try {
@@ -375,6 +383,7 @@ export class CombatStateManager {
 
     this._dueEvents = null;
     this._cancelledEvents = null;
+    this.catalyst?.advance();
     this._record(tick);
     this.tick++;
   }
@@ -390,7 +399,7 @@ export class CombatStateManager {
       e.shields -= shield; e.health = Math.max(0, e.health - (amount - shield));
       if (e.health === 0) e.alive = false;
       const source = event.sourcePosition ?? event.position;
-      this.effects.push({ kind: 'damage', effectId: `damage:${event.eventId}:${id}`, targetId: id, amount, absorbed: shield, rawAmount: rawDamage, castId: event.castId, health: e.health, from: [source[0], source[2]], element: event.element, abilityUid: event.abilityUid, ...(event.hitForce ? {hitForce:{...event.hitForce}} : {}) });
+      this.effects.push({ kind: 'damage', effectId: `damage:${event.eventId}:${id}`, ...(event.reaction ? {reaction: event.reaction} : {}), targetId: id, amount, absorbed: shield, rawAmount: rawDamage, castId: event.castId, health: e.health, from: [source[0], source[2]], element: event.element, abilityUid: event.abilityUid, ...(event.hitForce ? {hitForce:{...event.hitForce}} : {}) });
     }
   }
 

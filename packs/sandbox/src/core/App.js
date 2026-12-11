@@ -88,6 +88,8 @@ export class App {
   constructor(canvas) {
     this.canvas = canvas;
     this.time = new Time();
+    this._resetVisibilityClock = () => this.time.reset();
+    document.addEventListener('visibilitychange', this._resetVisibilityClock);
     this.elapsed = 0;
     this.paused = false;
     this._raf = 0;
@@ -651,6 +653,8 @@ export class App {
     this.combat?.spectacle?.clear();
     this.combat?.volumes?.clear();
     this.combat?.manager.clearTerrainEffects();
+    this.catalyst?.reset();
+    this.reactionLab?.reset?.();
     this.worldState?.reset();
     this.aim.cancel();
     this.abilities.clear();
@@ -886,6 +890,7 @@ export class App {
     const gl = this.renderer.gl;
     gl.info.reset();
 
+    this.time.wallDelta = null; // Deterministic capture clocks may override tick().
     const raw = this.time.tick();
     const dt = this.paused ? 0 : raw * settings.global.timeScale;
     this.elapsed += dt;
@@ -977,7 +982,8 @@ export class App {
     this.duel?.afterBodies(dt);
     this.duelPanel?.update(raw);
     // Every hit is in by now: the combat state steps and issues its reactions.
-    this.combat?.update(dt);
+    const combatDelta = this.catalyst && !this.paused ? (this.time.wallDelta ?? raw) * settings.global.timeScale : dt;
+    this.combat?.update(dt, combatDelta);
     // Project Genesis spatial elemental world state steps alongside UCSM.
     this.worldState?.update(dt, raw);
     // The Ability Framework (framework/SandboxFramework.js): composed casts, passives.
@@ -1062,6 +1068,9 @@ export class App {
 
   dispose() {
     this.stop();
+    document.removeEventListener('visibilitychange', this._resetVisibilityClock);
+    this.reactionLab?.dispose?.();
+    this.catalyst?.dispose();
     this.worldState?.dispose();
     this.duelPanel?.dispose();
     this.duel?.dispose();

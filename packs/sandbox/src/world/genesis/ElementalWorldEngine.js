@@ -223,6 +223,7 @@ export class ElementalWorldEngine {
     abilityUid = null,
     castId = null,
     kind = 'terrain-impact',
+    adjustment = null,
     tags = []
   }) {
     if (!isElement(element)) throw new Error(`Invalid element: "${element}"`);
@@ -236,6 +237,10 @@ export class ElementalWorldEngine {
       throw new Error('Invalid impact intensity');
     }
 
+    if (adjustment && (!['temperature','moisture','charge','integrity','contamination','saturation'].includes(adjustment.channel)
+      || !Number.isFinite(adjustment.delta) || Math.abs(adjustment.delta) > 1)) {
+      throw new Error('Invalid normalized surface adjustment');
+    }
     const pos = [snap3(position[0]), snap3(position[1]), snap3(position[2])];
     const normalizedShape = shape
       ? shape.kind === 'capsule'
@@ -255,6 +260,7 @@ export class ElementalWorldEngine {
       abilityUid: abilityUid ?? null,
       castId: castId ?? null,
       kind,
+      ...(adjustment ? {adjustment:{channel:adjustment.channel,delta:adjustment.delta}} : {}),
       tags: [...tags]
     };
 
@@ -379,6 +385,15 @@ export class ElementalWorldEngine {
 
     for (const [ix, iz, falloff] of touched) {
       const cell = this.grid.getIndex(ix, iz, this.tick);
+      if (evt.adjustment) {
+        const { channel, delta } = evt.adjustment;
+        // Product deposition is a single recorded mutation. Re-running the
+        // original elemental imprint here would double the energy at this site.
+        cell[channel] += delta * falloff * (channel === 'temperature' ? 1320 : 1);
+        cell.revision++;
+        this.grid.derive(cell);
+        continue;
+      }
       // Saturation diminishing returns: repeated impacts on a saturated cell scale down smoothly.
       const prevElSat = cell.elementSaturation[evt.element] ?? 0;
       const damp = 1 / (1 + this.saturationDamping * (cell.saturation + prevElSat));

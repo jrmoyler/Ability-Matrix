@@ -1,0 +1,259 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 50,
+  "workloads": [
+    {
+      "arrivals": 1,
+      "ticks": 300,
+      "offered": 300,
+      "accepted": 300,
+      "resolved": 300,
+      "signatures": 300,
+      "descendants": 0,
+      "peakQueue": 0,
+      "peakProducts": 38,
+      "stepP95Ms": 0.08303599999999278,
+      "p50Ms": 0.03340000000000032,
+      "p95Ms": 0.1164760000000058,
+      "p99Ms": 0.30562100000000214,
+      "recordsPerWallSecond": 19218.16901072809,
+      "cpuMicroseconds": {
+        "user": 22175,
+        "system": 5897
+      },
+      "heapDeltaBytes": 582432,
+      "final": {
+        "tick": 300,
+        "queued": 0,
+        "activeProducts": 34,
+        "activeCharges": 0,
+        "activeChains": 0,
+        "receipts": 120,
+        "resolved": 300,
+        "deferred": 0,
+        "peakDepth": 0,
+        "stops": {}
+      }
+    },
+    {
+      "arrivals": 8,
+      "ticks": 300,
+      "offered": 2400,
+      "accepted": 2400,
+      "resolved": 2400,
+      "signatures": 2211,
+      "descendants": 0,
+      "peakQueue": 0,
+      "peakProducts": 256,
+      "stepP95Ms": 0.7059050000000013,
+      "p50Ms": 0.23961199999999394,
+      "p95Ms": 1.3337420000000009,
+      "p99Ms": 5.3143460000000005,
+      "recordsPerWallSecond": 17096.714088487402,
+      "cpuMicroseconds": {
+        "user": 171915,
+        "system": 11098
+      },
+      "heapDeltaBytes": 2098856,
+      "final": {
+        "tick": 300,
+        "queued": 0,
+        "activeProducts": 252,
+        "activeCharges": 0,
+        "activeChains": 0,
+        "receipts": 960,
+        "resolved": 2400,
+        "deferred": 0,
+        "peakDepth": 0,
+        "stops": {
+          "product-budget": 189
+        }
+      }
+    },
+    {
+      "arrivals": 32,
+      "ticks": 300,
+      "offered": 9600,
+      "accepted": 3072,
+      "resolved": 3072,
+      "signatures": 995,
+      "descendants": 0,
+      "peakQueue": 0,
+      "peakProducts": 256,
+      "stepP95Ms": 0.9080190000000812,
+      "p50Ms": 0.46014500000001135,
+      "p95Ms": 2.0193459999999277,
+      "p99Ms": 6.060051999999985,
+      "recordsPerWallSecond": 9233.448012737614,
+      "cpuMicroseconds": {
+        "user": 421836,
+        "system": 19728
+      },
+      "heapDeltaBytes": 1987728,
+      "final": {
+        "tick": 300,
+        "queued": 0,
+        "activeProducts": 64,
+        "activeCharges": 0,
+        "activeChains": 0,
+        "receipts": 1024,
+        "resolved": 3072,
+        "deferred": 0,
+        "peakDepth": 0,
+        "stops": {
+          "product-budget": 2077,
+          "receipt-capacity": 6528
+        }
+      }
+    },
+    {
+      "arrivals": 96,
+      "ticks": 300,
+      "offered": 28800,
+      "accepted": 3072,
+      "resolved": 3072,
+      "signatures": 746,
+      "descendants": 0,
+      "peakQueue": 192,
+      "peakProducts": 256,
+      "stepP95Ms": 0.9900239999999485,
+      "p50Ms": 1.0825230000000374,
+      "p95Ms": 3.5769450000000234,
+      "p99Ms": 8.062971999999945,
+      "recordsPerWallSecond": 6945.215836791335,
+      "cpuMicroseconds": {
+        "user": 407571,
+        "system": 11613
+      },
+      "heapDeltaBytes": 7888736,
+      "final": {
+        "tick": 300,
+        "queued": 0,
+        "activeProducts": 21,
+        "activeCharges": 0,
+        "activeChains": 0,
+        "receipts": 1024,
+        "resolved": 3072,
+        "deferred": 2208,
+        "peakDepth": 0,
+        "stops": {
+          "product-budget": 2326,
+          "queue-full": 224,
+          "receipt-capacity": 25504
+        }
+      }
+    }
+  ],
+  "conductiveNetwork": [
+    {
+      "arrivals": 1,
+      "ticks": 300,
+      "offered": 300,
+      "accepted": 300,
+      "resolved": 1196,
+      "signatures": 1196,
+      "descendants": 896,
+      "peakQueue": 3,
+      "peakProducts": 132,
+      "stepP95Ms": 0.21492399999988265,
+      "p50Ms": 0.10913499999992382,
+      "p95Ms": 0.27906099999995604,
+      "p99Ms": 0.8568920000000162,
+      "recordsPerWallSecond": 23226.070059614958,
+      "cpuMicroseconds": {
+        "user": 79487,
+        "system": 1
+      },
+      "heapDeltaBytes": -1741792,
+      "final": {
+        "tick": 300,
+        "queued": 3,
+        "activeProducts": 132,
+        "activeCharges": 0,
+        "activeChains": 2,
+        "receipts": 122,
+        "resolved": 1196,
+        "deferred": 0,
+        "peakDepth": 2,
+        "stops": {
+          "visited": 299
+        }
+      }
+    },
+    {
+      "arrivals": 8,
+      "ticks": 300,
+      "offered": 2400,
+      "accepted": 2400,
+      "resolved": 4312,
+      "signatures": 2368,
+      "descendants": 1912,
+      "peakQueue": 24,
+      "peakProducts": 256,
+      "stepP95Ms": 0.7266159999999218,
+      "p50Ms": 0.2635179999999764,
+      "p95Ms": 1.2950340000002143,
+      "p99Ms": 20.938665000000128,
+      "recordsPerWallSecond": 16486.297888752528,
+      "cpuMicroseconds": {
+        "user": 198089,
+        "system": 16067
+      },
+      "heapDeltaBytes": -1572368,
+      "final": {
+        "tick": 300,
+        "queued": 24,
+        "activeProducts": 256,
+        "activeCharges": 0,
+        "activeChains": 16,
+        "receipts": 960,
+        "resolved": 4312,
+        "deferred": 0,
+        "peakDepth": 2,
+        "stops": {
+          "visited": 592,
+          "product-budget": 1944
+        }
+      }
+    },
+    {
+      "arrivals": 32,
+      "ticks": 300,
+      "offered": 9600,
+      "accepted": 3072,
+      "resolved": 4152,
+      "signatures": 976,
+      "descendants": 1080,
+      "peakQueue": 256,
+      "peakProducts": 256,
+      "stepP95Ms": 0.6687389999999596,
+      "p50Ms": 0.49577799999997296,
+      "p95Ms": 2.0901430000001255,
+      "p99Ms": 4.482441999999992,
+      "recordsPerWallSecond": 18700.25751767918,
+      "cpuMicroseconds": {
+        "user": 186391,
+        "system": 18992
+      },
+      "heapDeltaBytes": 23644064,
+      "final": {
+        "tick": 300,
+        "queued": 0,
+        "activeProducts": 96,
+        "activeCharges": 0,
+        "activeChains": 0,
+        "receipts": 1024,
+        "resolved": 4152,
+        "deferred": 3752,
+        "peakDepth": 2,
+        "stops": {
+          "visited": 184,
+          "queue-full": 48,
+          "product-budget": 3176,
+          "receipt-capacity": 6484
+        }
+      }
+    }
+  ]
+}
