@@ -1,0 +1,42 @@
+# Release Gates & CI Quality Gate
+
+## Gate command
+
+```bash
+node tools/ascendant-quality-gate.mjs docs/phase-ii/project-ascendant/quality-manifests.json
+ASCENDANT_EXPECT_COMMIT=$(git rev-parse HEAD) node tools/ascendant-quality-gate.mjs
+```
+
+Exit 1 on: missing manifests/fields, invalid states, duplicate IDs, APPROVED
+entries below the 9.0 floor / 8.5 criterion floor / 9.0 key-criterion floor,
+APPROVED without evidence, independent reviewer, review date, mechanical /
+performance / accessibility review, APPROVED with outstanding defects, or
+stale evidence when `ASCENDANT_EXPECT_COMMIT` is set.
+
+Tests: `tests/ascendant-quality-gate.test.mjs` (schema, floor, independence,
+staleness, duplicates).
+
+## CI wiring
+
+Add to the repository's CI workflow (no workflow file exists in-repo at
+baseline; the gate is runnable today and this is the required step when CI is
+configured):
+
+```yaml
+- run: npm test
+- run: node tools/ascendant-quality-gate.mjs docs/phase-ii/project-ascendant/quality-manifests.json
+```
+
+## Limitations (disclosed, not hidden)
+
+- Repository permissions for protected-branch enforcement cannot be changed
+  from this PR; branch-protection must be enabled by a repo admin in GitHub
+  settings. Until then the gate is a required local/review check, documented
+  here, not a platform-enforced block.
+- CI validates manifest completeness and claim consistency. It does **not**
+  and cannot determine whether an effect is artistically 9/10 — independent
+  human review of actual gameplay evidence remains mandatory.
+- Unapproved new production content is detectable (new shipped content with
+  no manifest or an `UNREVIEWED` manifest marked release-eligible fails
+  review), but catalog-addition diffing is a reviewer duty until a catalog
+  hook is added.
