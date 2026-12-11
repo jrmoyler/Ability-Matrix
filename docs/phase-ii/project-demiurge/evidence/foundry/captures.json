@@ -23,13 +23,13 @@
           "events": [
             "release"
           ],
-          "draws": 68,
+          "draws": 72,
           "particles": 40
         },
         {
           "tick": 14,
           "events": [],
-          "draws": 69,
+          "draws": 75,
           "particles": 40
         },
         {
@@ -38,13 +38,13 @@
             "impact",
             "damage"
           ],
-          "draws": 73,
+          "draws": 79,
           "particles": 40
         },
         {
           "tick": 67,
           "events": [],
-          "draws": 69,
+          "draws": 75,
           "particles": 40
         },
         {
@@ -79,13 +79,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 72,
           "particles": 84
         },
         {
           "tick": 11,
           "events": [],
-          "draws": 69,
+          "draws": 75,
           "particles": 84
         },
         {
@@ -134,13 +134,13 @@
             "release",
             "deposit"
           ],
-          "draws": 64,
+          "draws": 68,
           "particles": 148
         },
         {
           "tick": 45,
           "events": [],
-          "draws": 65,
+          "draws": 71,
           "particles": 148
         },
         {
@@ -149,19 +149,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 75,
           "particles": 148
         },
         {
           "tick": 56,
           "events": [],
-          "draws": 71,
+          "draws": 77,
           "particles": 148
         },
         {
           "tick": 151,
           "events": [],
-          "draws": 66,
+          "draws": 72,
           "particles": 148
         },
         {
@@ -194,13 +194,13 @@
           "events": [
             "release"
           ],
-          "draws": 70,
+          "draws": 76,
           "particles": 40
         },
         {
           "tick": 9,
           "events": [],
-          "draws": 71,
+          "draws": 79,
           "particles": 40
         },
         {
@@ -209,13 +209,13 @@
             "impact",
             "damage"
           ],
-          "draws": 75,
+          "draws": 83,
           "particles": 40
         },
         {
           "tick": 62,
           "events": [],
-          "draws": 71,
+          "draws": 79,
           "particles": 40
         },
         {
@@ -250,7 +250,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 74,
           "particles": 84
         },
         {
@@ -260,25 +260,25 @@
             "damage",
             "mutation"
           ],
-          "draws": 69,
+          "draws": 77,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 69,
+          "draws": 77,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 69,
+          "draws": 77,
           "particles": 84
         },
         {
           "tick": 71,
           "events": [],
-          "draws": 65,
+          "draws": 73,
           "particles": 84
         },
         {
@@ -311,13 +311,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 70,
           "particles": 148
         },
         {
           "tick": 37,
           "events": [],
-          "draws": 65,
+          "draws": 73,
           "particles": 148
         },
         {
@@ -326,19 +326,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 77,
           "particles": 148
         },
         {
           "tick": 46,
           "events": [],
-          "draws": 72,
+          "draws": 79,
           "particles": 148
         },
         {
           "tick": 146,
           "events": [],
-          "draws": 67,
+          "draws": 75,
           "particles": 148
         },
         {
@@ -371,7 +371,7 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 69,
           "particles": 40
         },
         {
@@ -415,7 +415,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 73,
           "particles": 84
         },
         {
@@ -463,13 +463,13 @@
           "events": [
             "release"
           ],
-          "draws": 68,
+          "draws": 73,
           "particles": 148
         },
         {
           "tick": 49,
           "events": [],
-          "draws": 69,
+          "draws": 76,
           "particles": 148
         },
         {
@@ -478,19 +478,19 @@
             "impact",
             "damage"
           ],
-          "draws": 73,
+          "draws": 80,
           "particles": 148
         },
         {
           "tick": 56,
           "events": [],
-          "draws": 75,
+          "draws": 82,
           "particles": 148
         },
         {
           "tick": 130,
           "events": [],
-          "draws": 70,
+          "draws": 77,
           "particles": 148
         },
         {
@@ -515,7 +515,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 62,
+          "draws": 55,
           "particles": 0
         },
         {
@@ -523,13 +523,13 @@
           "events": [
             "release"
           ],
-          "draws": 70,
+          "draws": 71,
           "particles": 40
         },
         {
           "tick": 10,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 40
         },
         {
@@ -538,13 +538,13 @@
             "impact",
             "heal"
           ],
-          "draws": 75,
+          "draws": 78,
           "particles": 40
         },
         {
           "tick": 63,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 40
         },
         {
@@ -552,7 +552,7 @@
           "events": [
             "termination"
           ],
-          "draws": 56,
+          "draws": 49,
           "particles": 0
         }
       ],
@@ -579,13 +579,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 84
         },
         {
           "tick": 11,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -634,13 +634,13 @@
             "release",
             "deposit"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 148
         },
         {
           "tick": 41,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 148
         },
         {
@@ -649,19 +649,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 72,
           "particles": 148
         },
         {
           "tick": 58,
           "events": [],
-          "draws": 70,
+          "draws": 73,
           "particles": 148
         },
         {
           "tick": 190,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 148
         },
         {
@@ -694,13 +694,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 67,
           "particles": 40
         },
         {
           "tick": 25,
           "events": [],
-          "draws": 65,
+          "draws": 70,
           "particles": 40
         },
         {
@@ -709,13 +709,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 74,
           "particles": 40
         },
         {
           "tick": 78,
           "events": [],
-          "draws": 65,
+          "draws": 70,
           "particles": 40
         },
         {
@@ -750,13 +750,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 71,
           "particles": 84
         },
         {
           "tick": 12,
           "events": [],
-          "draws": 69,
+          "draws": 74,
           "particles": 84
         },
         {
@@ -798,13 +798,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 67,
           "particles": 148
         },
         {
           "tick": 70,
           "events": [],
-          "draws": 65,
+          "draws": 70,
           "particles": 148
         },
         {
@@ -813,19 +813,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 74,
           "particles": 148
         },
         {
           "tick": 93,
           "events": [],
-          "draws": 72,
+          "draws": 77,
           "particles": 148
         },
         {
           "tick": 199,
           "events": [],
-          "draws": 67,
+          "draws": 72,
           "particles": 148
         },
         {
@@ -850,7 +850,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 78,
+          "draws": 62,
           "particles": 0
         },
         {
@@ -858,7 +858,7 @@
           "events": [
             "release"
           ],
-          "draws": 80,
+          "draws": 66,
           "particles": 40
         },
         {
@@ -867,19 +867,19 @@
             "impact",
             "damage"
           ],
-          "draws": 85,
+          "draws": 73,
           "particles": 40
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 85,
+          "draws": 73,
           "particles": 40
         },
         {
           "tick": 22,
           "events": [],
-          "draws": 81,
+          "draws": 39,
           "particles": 40
         },
         {
@@ -887,7 +887,7 @@
           "events": [
             "termination"
           ],
-          "draws": 72,
+          "draws": 56,
           "particles": 0
         }
       ],
@@ -904,7 +904,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 78,
+          "draws": 62,
           "particles": 0
         },
         {
@@ -914,7 +914,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 84,
+          "draws": 70,
           "particles": 84
         },
         {
@@ -928,31 +928,31 @@
             "child",
             "mutation"
           ],
-          "draws": 87,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 88,
+          "draws": 76,
           "particles": 84
         },
         {
           "tick": 14,
           "events": [],
-          "draws": 88,
+          "draws": 76,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 88,
+          "draws": 76,
           "particles": 84
         },
         {
           "tick": 32,
           "events": [],
-          "draws": 84,
+          "draws": 71,
           "particles": 84
         },
         {
@@ -960,7 +960,7 @@
           "events": [
             "termination"
           ],
-          "draws": 72,
+          "draws": 56,
           "particles": 0
         }
       ],
@@ -987,25 +987,25 @@
             "impact",
             "damage"
           ],
-          "draws": 68,
+          "draws": 70,
           "particles": 148
         },
         {
           "tick": 40,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 148
         },
         {
           "tick": 48,
           "events": [],
-          "draws": 72,
+          "draws": 76,
           "particles": 148
         },
         {
           "tick": 134,
           "events": [],
-          "draws": 67,
+          "draws": 71,
           "particles": 148
         },
         {
@@ -1038,7 +1038,7 @@
           "events": [
             "release"
           ],
-          "draws": 68,
+          "draws": 71,
           "particles": 40
         },
         {
@@ -1047,13 +1047,13 @@
             "impact",
             "damage"
           ],
-          "draws": 73,
+          "draws": 78,
           "particles": 40
         },
         {
           "tick": 69,
           "events": [],
-          "draws": 69,
+          "draws": 74,
           "particles": 40
         },
         {
@@ -1078,7 +1078,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 78,
+          "draws": 62,
           "particles": 0
         },
         {
@@ -1088,7 +1088,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 84,
+          "draws": 71,
           "particles": 84
         },
         {
@@ -1098,25 +1098,25 @@
             "damage",
             "mutation"
           ],
-          "draws": 85,
+          "draws": 74,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 85,
+          "draws": 74,
           "particles": 84
         },
         {
           "tick": 16,
           "events": [],
-          "draws": 85,
+          "draws": 74,
           "particles": 84
         },
         {
           "tick": 29,
           "events": [],
-          "draws": 81,
+          "draws": 38,
           "particles": 84
         },
         {
@@ -1124,7 +1124,7 @@
           "events": [
             "termination"
           ],
-          "draws": 72,
+          "draws": 56,
           "particles": 0
         }
       ],
@@ -1141,7 +1141,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 78,
+          "draws": 62,
           "particles": 0
         },
         {
@@ -1151,25 +1151,25 @@
             "impact",
             "damage"
           ],
-          "draws": 84,
+          "draws": 71,
           "particles": 148
         },
         {
           "tick": 36,
           "events": [],
-          "draws": 85,
+          "draws": 69,
           "particles": 148
         },
         {
           "tick": 43,
           "events": [],
-          "draws": 87,
+          "draws": 43,
           "particles": 148
         },
         {
           "tick": 55,
           "events": [],
-          "draws": 82,
+          "draws": 35,
           "particles": 148
         },
         {
@@ -1177,7 +1177,7 @@
           "events": [
             "termination"
           ],
-          "draws": 72,
+          "draws": 56,
           "particles": 0
         }
       ],
@@ -1204,19 +1204,19 @@
             "impact",
             "damage"
           ],
-          "draws": 68,
+          "draws": 70,
           "particles": 40
         },
         {
           "tick": 21,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 40
         },
         {
           "tick": 27,
           "events": [],
-          "draws": 65,
+          "draws": 53,
           "particles": 40
         },
         {
@@ -1251,7 +1251,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 70,
           "particles": 84
         },
         {
@@ -1261,31 +1261,31 @@
             "damage",
             "mutation"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 14,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 60,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 84
         },
         {
@@ -1318,13 +1318,13 @@
           "events": [
             "release"
           ],
-          "draws": 70,
+          "draws": 72,
           "particles": 148
         },
         {
           "tick": 42,
           "events": [],
-          "draws": 71,
+          "draws": 75,
           "particles": 148
         },
         {
@@ -1333,19 +1333,19 @@
             "impact",
             "damage"
           ],
-          "draws": 75,
+          "draws": 79,
           "particles": 148
         },
         {
           "tick": 76,
           "events": [],
-          "draws": 76,
+          "draws": 80,
           "particles": 148
         },
         {
           "tick": 171,
           "events": [],
-          "draws": 71,
+          "draws": 75,
           "particles": 148
         },
         {
@@ -1370,7 +1370,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 62,
+          "draws": 55,
           "particles": 0
         },
         {
@@ -1378,13 +1378,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 68,
           "particles": 40
         },
         {
           "tick": 17,
           "events": [],
-          "draws": 65,
+          "draws": 71,
           "particles": 40
         },
         {
@@ -1393,13 +1393,13 @@
             "impact",
             "heal"
           ],
-          "draws": 69,
+          "draws": 75,
           "particles": 40
         },
         {
           "tick": 70,
           "events": [],
-          "draws": 65,
+          "draws": 71,
           "particles": 40
         },
         {
@@ -1407,7 +1407,7 @@
           "events": [
             "termination"
           ],
-          "draws": 56,
+          "draws": 49,
           "particles": 0
         }
       ],
@@ -1434,13 +1434,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 72,
           "particles": 84
         },
         {
           "tick": 12,
           "events": [],
-          "draws": 69,
+          "draws": 75,
           "particles": 84
         },
         {
@@ -1483,13 +1483,13 @@
             "release",
             "deposit"
           ],
-          "draws": 64,
+          "draws": 68,
           "particles": 148
         },
         {
           "tick": 47,
           "events": [],
-          "draws": 65,
+          "draws": 71,
           "particles": 148
         },
         {
@@ -1498,19 +1498,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 75,
           "particles": 148
         },
         {
           "tick": 67,
           "events": [],
-          "draws": 72,
+          "draws": 78,
           "particles": 148
         },
         {
           "tick": 189,
           "events": [],
-          "draws": 67,
+          "draws": 73,
           "particles": 148
         },
         {
@@ -1543,13 +1543,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 40
         },
         {
           "tick": 6,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 40
         },
         {
@@ -1593,13 +1593,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 84
         },
         {
           "tick": 11,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -1648,13 +1648,13 @@
             "release",
             "deposit"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 148
         },
         {
           "tick": 38,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 148
         },
         {
@@ -1663,19 +1663,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 72,
           "particles": 148
         },
         {
           "tick": 50,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 148
         },
         {
           "tick": 176,
           "events": [],
-          "draws": 66,
+          "draws": 69,
           "particles": 148
         },
         {
@@ -1700,7 +1700,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 62,
+          "draws": 55,
           "particles": 0
         },
         {
@@ -1708,13 +1708,13 @@
           "events": [
             "release"
           ],
-          "draws": 68,
+          "draws": 76,
           "particles": 40
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 69,
+          "draws": 79,
           "particles": 40
         },
         {
@@ -1723,13 +1723,13 @@
             "impact",
             "heal"
           ],
-          "draws": 73,
+          "draws": 83,
           "particles": 40
         },
         {
           "tick": 66,
           "events": [],
-          "draws": 69,
+          "draws": 79,
           "particles": 40
         },
         {
@@ -1737,7 +1737,7 @@
           "events": [
             "termination"
           ],
-          "draws": 56,
+          "draws": 49,
           "particles": 0
         }
       ],
@@ -1764,7 +1764,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 76,
           "particles": 84
         },
         {
@@ -1812,13 +1812,13 @@
           "events": [
             "release"
           ],
-          "draws": 68,
+          "draws": 76,
           "particles": 148
         },
         {
           "tick": 53,
           "events": [],
-          "draws": 69,
+          "draws": 79,
           "particles": 148
         },
         {
@@ -1827,19 +1827,19 @@
             "impact",
             "damage"
           ],
-          "draws": 73,
+          "draws": 83,
           "particles": 148
         },
         {
           "tick": 69,
           "events": [],
-          "draws": 76,
+          "draws": 86,
           "particles": 148
         },
         {
           "tick": 161,
           "events": [],
-          "draws": 71,
+          "draws": 81,
           "particles": 148
         },
         {
@@ -1864,7 +1864,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 62,
+          "draws": 55,
           "particles": 0
         },
         {
@@ -1872,13 +1872,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 66,
           "particles": 40
         },
         {
           "tick": 28,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 40
         },
         {
@@ -1887,13 +1887,13 @@
             "impact",
             "heal"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 40
         },
         {
           "tick": 81,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 40
         },
         {
@@ -1901,7 +1901,7 @@
           "events": [
             "termination"
           ],
-          "draws": 56,
+          "draws": 49,
           "particles": 0
         }
       ],
@@ -1928,19 +1928,19 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 70,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
@@ -1949,13 +1949,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 125,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 84
         },
         {
@@ -1989,13 +1989,13 @@
             "release",
             "deposit"
           ],
-          "draws": 64,
+          "draws": 66,
           "particles": 148
         },
         {
           "tick": 52,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 148
         },
         {
@@ -2004,19 +2004,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 148
         },
         {
           "tick": 73,
           "events": [],
-          "draws": 71,
+          "draws": 75,
           "particles": 148
         },
         {
           "tick": 221,
           "events": [],
-          "draws": 66,
+          "draws": 70,
           "particles": 148
         },
         {
@@ -2049,13 +2049,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 40
         },
         {
           "tick": 16,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 40
         },
         {
@@ -2099,19 +2099,19 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -2120,13 +2120,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
           "tick": 80,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -2159,13 +2159,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 148
         },
         {
           "tick": 44,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 148
         },
         {
@@ -2180,13 +2180,13 @@
         {
           "tick": 68,
           "events": [],
-          "draws": 72,
+          "draws": 73,
           "particles": 148
         },
         {
           "tick": 170,
           "events": [],
-          "draws": 67,
+          "draws": 70,
           "particles": 148
         },
         {
@@ -2219,13 +2219,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 66,
           "particles": 40
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 40
         },
         {
@@ -2234,13 +2234,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 40
         },
         {
           "tick": 66,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 40
         },
         {
@@ -2275,25 +2275,25 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 70,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 22,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
@@ -2302,13 +2302,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 113,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 84
         },
         {
@@ -2341,13 +2341,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 66,
           "particles": 148
         },
         {
           "tick": 62,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 148
         },
         {
@@ -2356,19 +2356,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 148
         },
         {
           "tick": 93,
           "events": [],
-          "draws": 71,
+          "draws": 75,
           "particles": 148
         },
         {
           "tick": 182,
           "events": [],
-          "draws": 66,
+          "draws": 70,
           "particles": 148
         },
         {
@@ -2401,13 +2401,13 @@
           "events": [
             "release"
           ],
-          "draws": 70,
+          "draws": 71,
           "particles": 40
         },
         {
           "tick": 11,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 40
         },
         {
@@ -2416,13 +2416,13 @@
             "impact",
             "damage"
           ],
-          "draws": 75,
+          "draws": 78,
           "particles": 40
         },
         {
           "tick": 64,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 40
         },
         {
@@ -2457,13 +2457,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 84
         },
         {
           "tick": 18,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -2511,19 +2511,19 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 148
         },
         {
           "tick": 35,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 148
         },
         {
           "tick": 40,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 148
         },
         {
@@ -2532,13 +2532,13 @@
             "impact",
             "damage"
           ],
-          "draws": 71,
+          "draws": 74,
           "particles": 148
         },
         {
           "tick": 140,
           "events": [],
-          "draws": 66,
+          "draws": 69,
           "particles": 148
         },
         {
@@ -2571,13 +2571,13 @@
           "events": [
             "release"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 40
         },
         {
           "tick": 11,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 40
         },
         {
@@ -2586,13 +2586,13 @@
             "impact",
             "damage"
           ],
-          "draws": 73,
+          "draws": 76,
           "particles": 40
         },
         {
           "tick": 64,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 40
         },
         {
@@ -2627,13 +2627,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 84
         },
         {
           "tick": 11,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -2681,13 +2681,13 @@
           "events": [
             "release"
           ],
-          "draws": 70,
+          "draws": 71,
           "particles": 148
         },
         {
           "tick": 51,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 148
         },
         {
@@ -2696,19 +2696,19 @@
             "impact",
             "damage"
           ],
-          "draws": 75,
+          "draws": 78,
           "particles": 148
         },
         {
           "tick": 67,
           "events": [],
-          "draws": 77,
+          "draws": 80,
           "particles": 148
         },
         {
           "tick": 177,
           "events": [],
-          "draws": 72,
+          "draws": 75,
           "particles": 148
         },
         {
@@ -2733,7 +2733,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 62,
+          "draws": 55,
           "particles": 0
         },
         {
@@ -2741,7 +2741,7 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 56,
           "particles": 40
         },
         {
@@ -2750,19 +2750,19 @@
             "impact",
             "heal"
           ],
-          "draws": 69,
+          "draws": 64,
           "particles": 40
         },
         {
           "tick": 12,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 40
         },
         {
           "tick": 19,
           "events": [],
-          "draws": 65,
+          "draws": 51,
           "particles": 40
         },
         {
@@ -2770,7 +2770,7 @@
           "events": [
             "termination"
           ],
-          "draws": 56,
+          "draws": 49,
           "particles": 0
         }
       ],
@@ -2797,19 +2797,19 @@
             "deposit",
             "reaction"
           ],
-          "draws": 72,
+          "draws": 73,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 73,
+          "draws": 76,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 73,
+          "draws": 76,
           "particles": 84
         },
         {
@@ -2818,19 +2818,19 @@
             "impact",
             "damage"
           ],
-          "draws": 73,
+          "draws": 76,
           "particles": 84
         },
         {
           "tick": 56,
           "events": [],
-          "draws": 73,
+          "draws": 76,
           "particles": 84
         },
         {
           "tick": 85,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -2863,13 +2863,13 @@
           "events": [
             "release"
           ],
-          "draws": 70,
+          "draws": 71,
           "particles": 148
         },
         {
           "tick": 23,
           "events": [],
-          "draws": 71,
+          "draws": 74,
           "particles": 148
         },
         {
@@ -2878,19 +2878,19 @@
             "impact",
             "damage"
           ],
-          "draws": 75,
+          "draws": 78,
           "particles": 148
         },
         {
           "tick": 33,
           "events": [],
-          "draws": 77,
+          "draws": 80,
           "particles": 148
         },
         {
           "tick": 137,
           "events": [],
-          "draws": 72,
+          "draws": 75,
           "particles": 148
         },
         {
@@ -2923,13 +2923,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 70,
           "particles": 40
         },
         {
           "tick": 25,
           "events": [],
-          "draws": 65,
+          "draws": 73,
           "particles": 40
         },
         {
@@ -2938,13 +2938,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 77,
           "particles": 40
         },
         {
           "tick": 78,
           "events": [],
-          "draws": 69,
+          "draws": 77,
           "particles": 40
         },
         {
@@ -2979,19 +2979,19 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 74,
           "particles": 84
         },
         {
           "tick": 13,
           "events": [],
-          "draws": 69,
+          "draws": 77,
           "particles": 84
         },
         {
           "tick": 15,
           "events": [],
-          "draws": 69,
+          "draws": 77,
           "particles": 84
         },
         {
@@ -3000,13 +3000,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 77,
           "particles": 84
         },
         {
           "tick": 110,
           "events": [],
-          "draws": 65,
+          "draws": 73,
           "particles": 84
         },
         {
@@ -3040,13 +3040,13 @@
             "release",
             "deposit"
           ],
-          "draws": 64,
+          "draws": 70,
           "particles": 148
         },
         {
           "tick": 50,
           "events": [],
-          "draws": 65,
+          "draws": 73,
           "particles": 148
         },
         {
@@ -3055,19 +3055,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 77,
           "particles": 148
         },
         {
           "tick": 79,
           "events": [],
-          "draws": 72,
+          "draws": 80,
           "particles": 148
         },
         {
           "tick": 184,
           "events": [],
-          "draws": 67,
+          "draws": 75,
           "particles": 148
         },
         {
@@ -3100,13 +3100,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 40
         },
         {
           "tick": 8,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 40
         },
         {
@@ -3115,13 +3115,13 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 72,
           "particles": 40
         },
         {
           "tick": 61,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 40
         },
         {
@@ -3156,7 +3156,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 84
         },
         {
@@ -3204,13 +3204,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 148
         },
         {
           "tick": 49,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 148
         },
         {
@@ -3219,7 +3219,7 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 72,
           "particles": 148
         },
         {
@@ -3231,7 +3231,7 @@
         {
           "tick": 147,
           "events": [],
-          "draws": 67,
+          "draws": 70,
           "particles": 148
         },
         {
@@ -3264,13 +3264,13 @@
           "events": [
             "release"
           ],
-          "draws": 70,
+          "draws": 72,
           "particles": 40
         },
         {
           "tick": 31,
           "events": [],
-          "draws": 71,
+          "draws": 75,
           "particles": 40
         },
         {
@@ -3279,13 +3279,13 @@
             "impact",
             "damage"
           ],
-          "draws": 75,
+          "draws": 79,
           "particles": 40
         },
         {
           "tick": 84,
           "events": [],
-          "draws": 71,
+          "draws": 75,
           "particles": 40
         },
         {
@@ -3320,13 +3320,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 70,
           "particles": 84
         },
         {
           "tick": 12,
           "events": [],
-          "draws": 69,
+          "draws": 73,
           "particles": 84
         },
         {
@@ -3368,13 +3368,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 66,
           "particles": 148
         },
         {
           "tick": 58,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 148
         },
         {
@@ -3383,19 +3383,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 73,
           "particles": 148
         },
         {
           "tick": 115,
           "events": [],
-          "draws": 70,
+          "draws": 74,
           "particles": 148
         },
         {
           "tick": 202,
           "events": [],
-          "draws": 65,
+          "draws": 69,
           "particles": 148
         },
         {
@@ -3512,7 +3512,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 78,
+          "draws": 62,
           "particles": 0
         },
         {
@@ -3522,25 +3522,25 @@
             "impact",
             "damage"
           ],
-          "draws": 84,
+          "draws": 68,
           "particles": 148
         },
         {
           "tick": 34,
           "events": [],
-          "draws": 85,
+          "draws": 57,
           "particles": 148
         },
         {
           "tick": 39,
           "events": [],
-          "draws": 87,
+          "draws": 40,
           "particles": 148
         },
         {
           "tick": 49,
           "events": [],
-          "draws": 82,
+          "draws": 32,
           "particles": 148
         },
         {
@@ -3548,7 +3548,7 @@
           "events": [
             "termination"
           ],
-          "draws": 72,
+          "draws": 56,
           "particles": 0
         }
       ],
@@ -3565,7 +3565,7 @@
           "events": [
             "telegraph"
           ],
-          "draws": 62,
+          "draws": 55,
           "particles": 0
         },
         {
@@ -3573,13 +3573,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 67,
           "particles": 40
         },
         {
           "tick": 16,
           "events": [],
-          "draws": 65,
+          "draws": 70,
           "particles": 40
         },
         {
@@ -3588,13 +3588,13 @@
             "impact",
             "heal"
           ],
-          "draws": 69,
+          "draws": 74,
           "particles": 40
         },
         {
           "tick": 69,
           "events": [],
-          "draws": 69,
+          "draws": 74,
           "particles": 40
         },
         {
@@ -3602,7 +3602,7 @@
           "events": [
             "termination"
           ],
-          "draws": 56,
+          "draws": 49,
           "particles": 0
         }
       ],
@@ -3629,7 +3629,7 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 71,
           "particles": 84
         },
         {
@@ -3637,7 +3637,7 @@
           "events": [
             "mutation"
           ],
-          "draws": 69,
+          "draws": 74,
           "particles": 84
         },
         {
@@ -3691,13 +3691,13 @@
           "events": [
             "release"
           ],
-          "draws": 68,
+          "draws": 71,
           "particles": 148
         },
         {
           "tick": 23,
           "events": [],
-          "draws": 69,
+          "draws": 74,
           "particles": 148
         },
         {
@@ -3706,19 +3706,19 @@
             "impact",
             "damage"
           ],
-          "draws": 73,
+          "draws": 78,
           "particles": 148
         },
         {
           "tick": 29,
           "events": [],
-          "draws": 76,
+          "draws": 81,
           "particles": 148
         },
         {
           "tick": 125,
           "events": [],
-          "draws": 71,
+          "draws": 76,
           "particles": 148
         },
         {
@@ -3753,19 +3753,19 @@
             "impact",
             "damage"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 40
         },
         {
           "tick": 19,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 40
         },
         {
           "tick": 22,
           "events": [],
-          "draws": 69,
+          "draws": 56,
           "particles": 40
         },
         {
@@ -3800,13 +3800,13 @@
             "deposit",
             "reaction"
           ],
-          "draws": 68,
+          "draws": 69,
           "particles": 84
         },
         {
           "tick": 11,
           "events": [],
-          "draws": 69,
+          "draws": 72,
           "particles": 84
         },
         {
@@ -3854,13 +3854,13 @@
           "events": [
             "release"
           ],
-          "draws": 64,
+          "draws": 65,
           "particles": 148
         },
         {
           "tick": 56,
           "events": [],
-          "draws": 65,
+          "draws": 68,
           "particles": 148
         },
         {
@@ -3869,19 +3869,19 @@
             "impact",
             "damage"
           ],
-          "draws": 69,
+          "draws": 72,
           "particles": 148
         },
         {
           "tick": 75,
           "events": [],
-          "draws": 72,
+          "draws": 75,
           "particles": 148
         },
         {
           "tick": 173,
           "events": [],
-          "draws": 67,
+          "draws": 70,
           "particles": 148
         },
         {

@@ -1,6 +1,34 @@
 # Independent visual review · Project Demiurge
 
-**Draft. No visual approvals.** A reviewer separate from the implementation and capture workstreams inspected the 184 time-sequenced strips linked below. These are assessments of what is legible in the recorded laboratories. The 9/10 release gate requires an additional full-speed, gameplay-distance review in combat.
+**The table below scores the strips captured before the readability pass. It is not a current approval.** Those strips granted zero visual approvals. Finish sat between 4 and 7. The 9/10 release gate still requires a recapture at combat distance, then a full-speed gameplay review.
+
+The pass after these scores:
+
+- The Foundry camera no longer frames the entire travel path. It holds a combat-distance shot on the caster and the live effect, and widens only for beams.
+- Beams, braided tethers, wakes and contact crowns have a minimum thickness that survives a 340×210 strip.
+- Each of the 23 elements has its own core (flame tongues, staggered icicles, a lightning bolt, an eddy, clock hands, a spindle, a door slab, a void pupil, glyph marks, and the others) so shared delivery shapes stop reading as the same pellet.
+- Area mantles open in the center so the actor is not buried.
+- Glass, ember and metal keep a dark-to-hot interior instead of adding white until the surface clips.
+- Catalyst signatures start larger. The mutation lab camera moves in and raises the smallest body radius.
+
+Recapture with `node tools/capture-demiurge.mjs` and `node tools/capture-catalyst.mjs`, then rescore. Do not average the old numbers into an approval.
+
+The Foundry webps linked below were recaptured after this pass. The integers in that table are the previous review, not scores of the new files. A direct look at the new strips:
+
+| Strip | Was | What the new frames show |
+|---|---|---|
+| Copper Tap | 4 across | A jagged bolt between the sentinels, not a tiny mote. |
+| Switchyard Rain | 4 across | Forked bolt plus swept streaks. Not one pale sphere. |
+| Cinder Tack | finish 5 | A thick beam ending in a flame crown and a contact plume. |
+| Sunken Clock | finish 4 | A face and two hands. It no longer matches the motion projectile. |
+| Spindle Rush | finish 4 | A long tapered spindle, separate from the clock. |
+| Pressure Door | finish 4 | A standing slab at the destination. The travel wake is still bulky. |
+| Lenticular Fault | 4 across | Crystal shards and both actors at midrange. They are not specks. |
+| Null Pupil | orig 4 | A dark pupil inside a ring on a thick beam. |
+| Proof Mark | 4 across | A ring of glyph marks over the receiver. |
+| Mantle of Kilns | finish 7 | Flame crown with both sentinels still readable beside it. |
+
+That sample clears the old “critical cue missing” failures. It is not a 9/10 release approval. Shader close-ups, continuous motion and live-arena integration are still unrated.
 
 ## Standard and evidence
 

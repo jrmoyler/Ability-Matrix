@@ -374,7 +374,7 @@ export class ReactionPresentation {
     setReactionAccent(slot.accent, element);
     mesh.position.set(x, y, z);
     mesh.rotation.y = Math.atan2(directionX, directionZ);
-    mesh.scale.setScalar(1.02 + 0.24 * clamp01(intensity));
+    mesh.scale.setScalar(1.32 + 0.42 * clamp01(intensity));
     mesh.visible = foot.visible = true;
     foot.position.set(x, y + 0.006, z);
     foot.rotation.z = -mesh.rotation.y;

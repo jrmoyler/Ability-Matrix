@@ -117,6 +117,132 @@ function oscillator(context, voice, impact) {
   osc.stop(now + 0.34);
 }
 
+function part(group, geometry, material, x, y, z, rx = 0, ry = 0, rz = 0) {
+  const m = new T.Mesh(geometry, material);
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  group.add(m);
+  return m;
+}
+
+// One readable silhouette per element, independent of the shared delivery marker.
+// These are what a 340px strip can still name.
+function identityCore(element, color) {
+  const group = new T.Group();
+  const body = new T.MeshStandardMaterial({
+    color,
+    emissive: color,
+    emissiveIntensity: 0.72,
+    roughness: 0.34,
+    metalness: 0.16,
+    flatShading: true,
+  });
+  const ink = new T.MeshStandardMaterial({ color: 0x070b14, roughness: 0.55, metalness: 0.04, flatShading: true });
+  const cone = (r, h, n = 5) => new T.ConeGeometry(r, h, n);
+  const box = (w, h, d) => new T.BoxGeometry(w, h, d);
+  const ring = (r, t) => new T.TorusGeometry(r, t, 8, 20);
+  const ball = (r) => new T.IcosahedronGeometry(r, 0);
+  const around = (n, spread, build) => {
+    for (let i = 0; i < n; i++) build(i, (i / n) * pi * 2);
+  };
+  switch (element) {
+    case 'fire':
+      around(5, 0.2, (i, a) => part(group, cone(0.18 - i * 0.02, 1.05 - i * 0.08), body, Math.cos(a) * 0.16, 0.62, Math.sin(a) * 0.16, 0.18, a, 0));
+      break;
+    case 'frost':
+      around(7, 0.34, (i, a) =>
+        part(group, cone(0.07, 0.55 + (i % 3) * 0.32, 4), body, Math.cos(a) * 0.36, 0.55 + (i % 2) * 0.38, Math.sin(a) * 0.36, 0.2, 0, Math.cos(a) * 0.25),
+      );
+      break;
+    case 'storm':
+      for (let i = 0; i < 6; i++)
+        part(group, box(0.08, 0.42, 0.08), body, (i - 2.5) * 0.18, 0.32 + i * 0.18, (i % 2 ? 0.14 : -0.14), 0, 0, i % 2 ? 0.65 : -0.55);
+      break;
+    case 'water':
+      part(group, ring(0.42, 0.09), body, 0, 0.55, 0, pi / 2, 0, 0);
+      part(group, ring(0.22, 0.05), body, 0.08, 0.55, 0.1, pi / 2.4, 0.4, 0);
+      break;
+    case 'earth':
+      around(4, 0.28, (i, a) => part(group, new T.DodecahedronGeometry(0.2 + (i % 2) * 0.08), body, Math.cos(a) * 0.28, 0.42 + (i % 2) * 0.22, Math.sin(a) * 0.22));
+      break;
+    case 'crystal':
+      around(3, 0.22, (i, a) => part(group, new T.OctahedronGeometry(0.28 + i * 0.06), body, Math.cos(a) * 0.2, 0.7, Math.sin(a) * 0.2, 0.4, a, 0.2));
+      break;
+    case 'wind':
+      for (let i = 0; i < 4; i++) part(group, box(0.1, 0.08, 0.7), body, Math.sin(i) * 0.2, 0.45 + i * 0.16, -0.2 * i, 0.4, i * 0.8, 0.6);
+      break;
+    case 'sound':
+      for (let i = 0; i < 3; i++) part(group, ring(0.22 + i * 0.16, 0.035), body, 0, 0.5, 0, pi / 2, 0, 0);
+      break;
+    case 'nature':
+      around(5, 0.3, (i, a) => part(group, cone(0.16, 0.55), body, Math.cos(a) * 0.32, 0.48, Math.sin(a) * 0.32, pi / 2.2, a, 0));
+      break;
+    case 'poison':
+      part(group, cone(0.05, 1.35, 4), body, 0, 0.55, 0.15, pi / 2, 0, 0);
+      part(group, ball(0.12), body, 0, 0.55, -0.45);
+      break;
+    case 'light':
+      around(8, 0.05, (i, a) => part(group, box(0.05, 0.06, 0.72), body, 0, 0.6, 0, 0, a, pi / 2));
+      part(group, ball(0.12), body, 0, 0.6, 0);
+      break;
+    case 'holy':
+      part(group, box(0.72, 0.08, 0.28), body, -0.38, 0.7, 0, 0, 0, 0.5);
+      part(group, box(0.72, 0.08, 0.28), body, 0.38, 0.7, 0, 0, 0, -0.5);
+      part(group, box(0.08, 0.7, 0.08), body, 0, 0.55, 0);
+      break;
+    case 'cosmic':
+      part(group, ring(0.46, 0.045), body, 0, 0.6, 0, pi / 2, 0, 0);
+      part(group, ring(0.32, 0.04), body, 0, 0.6, 0, 0.4, 0.8, 0);
+      break;
+    case 'gravity':
+      part(group, ball(0.34), body, -0.28, 0.55, 0);
+      part(group, ball(0.16), body, 0.38, 0.7, 0.12);
+      part(group, box(0.7, 0.04, 0.04), body, 0.05, 0.6, 0.04);
+      break;
+    case 'shadow':
+      part(group, ball(0.42), ink, 0, 0.62, 0);
+      part(group, ring(0.5, 0.04), body, 0, 0.4, 0, pi / 2, 0, 0);
+      break;
+    case 'void':
+      part(group, ring(0.38, 0.07), body, 0, 0.62, 0);
+      part(group, ball(0.16), ink, 0, 0.62, 0);
+      break;
+    case 'blood':
+      part(group, ring(0.28, 0.07), body, -0.12, 0.58, 0, 0.4, 0.2, 0);
+      part(group, ring(0.28, 0.07), body, 0.12, 0.58, 0, 0.9, 0.5, 0.4);
+      break;
+    case 'arcane':
+      part(group, ring(0.4, 0.035), body, 0, 0.7, 0);
+      around(6, 0.36, (i, a) => part(group, box(0.1, 0.16 + (i % 2) * 0.1, 0.04), body, Math.cos(a) * 0.36, 0.55 + (i % 3) * 0.12, Math.sin(a) * 0.36, 0, a, 0));
+      break;
+    case 'illusion':
+      part(group, ball(0.26), body, -0.16, 0.58, 0.05);
+      part(group, ball(0.22), ink, 0.28, 0.58, -0.12);
+      break;
+    case 'time':
+      part(group, ring(0.4, 0.045), body, 0, 0.65, 0);
+      part(group, box(0.05, 0.28, 0.04), body, 0.04, 0.78, 0.02);
+      part(group, box(0.22, 0.045, 0.04), body, 0.08, 0.65, 0.03);
+      break;
+    case 'motion':
+      part(group, cone(0.16, 1.45, 6), body, 0, 0.55, 0.1, pi / 2, 0, 0);
+      break;
+    case 'tech':
+      part(group, box(0.55, 0.34, 0.06), body, 0, 0.85, 0);
+      part(group, box(0.38, 0.22, 0.06), body, -0.22, 0.48, 0.08);
+      part(group, box(0.28, 0.18, 0.06), body, 0.26, 0.42, -0.06);
+      part(group, box(0.04, 0.7, 0.04), body, 0, 0.4, 0);
+      break;
+    case 'force':
+      part(group, box(0.1, 0.95, 0.7), body, 0, 0.6, 0.15);
+      part(group, box(0.08, 0.7, 0.5), body, 0.28, 0.48, -0.05, 0, 0.4, 0);
+      break;
+    default:
+      part(group, ball(0.3), body, 0, 0.6, 0);
+  }
+  return group;
+}
+
 // Never runs the simulation while dragging time. All geometry and sound cues
 // are reconstructed from a single authorized report, including descendants.
 export function mountPreview(container, { definition: d }, report) {
@@ -125,7 +251,7 @@ export function mountPreview(container, { definition: d }, report) {
   const high = d.quality === 'high';
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(40, 1, 0.04, 100);
-  const renderer = new T.WebGLRenderer({ antialias: high });
+  const renderer = new T.WebGLRenderer({ antialias: high, preserveDrawingBuffer: true });
   const canvas = renderer.domElement;
   canvas.dataset.foundryPreview = '';
   canvas.setAttribute('aria-label', d.name + ' · isolated combat replay');
@@ -133,7 +259,7 @@ export function mountPreview(container, { definition: d }, report) {
   container.append(canvas);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   scene.background = new T.Color(0x050a18);
-  scene.fog = new T.FogExp2(0x050a18, 0.055);
+  scene.fog = new T.FogExp2(0x050a18, 0.018);
   const key = new T.DirectionalLight(0xffedce, 2.2);
   key.position.set(3, 6, -3);
   const fill = new T.DirectionalLight(0x5fc0ff, 2.4);
@@ -151,21 +277,7 @@ export function mountPreview(container, { definition: d }, report) {
   scene.add(grid);
   const aim = report.events.find((e) => e.type === 'telegraph')?.position ?? [0, 0, 3];
   const targetZ = aim[2];
-  // Compute one fixed shot over the entire authorized trajectory. A long
-  // travelling pulse must not whip the camera away from a secondary cast.
-  let farZ = targetZ,
-    nearZ = 0,
-    side = 0;
-  for (const frame of report.frames)
-    for (const i of frame.instances)
-      if (i.uid === d.uid) {
-        farZ = Math.max(farZ, i.position[2]);
-        nearZ = Math.min(nearZ, i.position[2]);
-        side = Math.max(side, Math.abs(i.position[0]));
-      }
-  const extent = farZ - nearZ;
-  const focus = new T.Vector3(0, 0.76, (farZ + nearZ) / 2);
-  for (const r of [3.28, 3.34, 5.12]) circle(scene, r, 0.017, 0x3f4e60, 0.008).position.z = targetZ / 2;
+  for (const r of [3.28, 3.34, 5.12]) circle(scene, r, 0.028, 0x3f4e60, 0.008).position.z = targetZ / 2;
   const rim = circle(scene, d.radius, Math.min(0.041, d.radius / 8), d.color, 0.018);
   const wash = mesh(scene, new T.CircleGeometry(1, 80), glow(d.color, 0.12), 0, 0.016);
   wash.rotation.x = -pi / 2;
@@ -175,31 +287,15 @@ export function mountPreview(container, { definition: d }, report) {
   const mat = mantleMaterial(d, tint),
     geo = buildMantle(preset, high);
   const body = mesh(shell, geo, mat);
-  const heart = mesh(
-    shell,
-    {
-      ring: () => new T.TorusGeometry(0.32, 0.052, 10, 48),
-      cone: () => new T.ConeGeometry(0.25, 0.82, 6),
-      line: () => new T.CylinderGeometry(0.066, 0.066, 1.12, 9),
-      sphere: () => new T.IcosahedronGeometry(0.22, 1),
-      disc: () => new T.CylinderGeometry(0.45, 0.45, 0.077, 48),
-    }[d.shape](),
-    new T.MeshStandardMaterial({
-      color: d.color,
-      emissive: d.color,
-      emissiveIntensity: d.glow,
-      flatShading: true,
-    }),
-    0,
-    0.54,
-  );
-  if (['line', 'ring'].includes(d.shape)) heart.rotation.x = pi / 2;
+  const core = identityCore(d.element, d.color);
+  core.scale.setScalar(preset.wake ? 1.28 : 1.08);
+  shell.add(core);
   const particles = Math.min(d.particles, d.particleLimit, high ? 256 : 48);
   const xyz = new T.Float32BufferAttribute(new Float32Array(particles * 3), 3);
   const motes = new T.Points(
     new T.BufferGeometry().setAttribute('position', xyz),
     new T.PointsMaterial({
-      size: 0.034,
+      size: 0.09,
       color: tint,
       transparent: true,
       depthWrite: false,
@@ -215,16 +311,16 @@ export function mountPreview(container, { definition: d }, report) {
   );
   trail.frustumCulled = false;
   scene.add(trail);
-  const beam = mesh(scene, new T.CylinderGeometry(0.024, 0.045, 1, 10), glow(tint, 0.83));
+  const beam = mesh(scene, new T.CylinderGeometry(0.1, 0.16, 1, 12), glow(tint, 0.9));
   const braid = new T.CatmullRomCurve3(
     Array.from({ length: 49 }, (_, j) => {
       const a = (j * pi) / 6,
-        r = 0.13 * Math.sin((pi * j) / 48);
-      return new T.Vector3(r * Math.cos(a), j / 48 - 0.5, r * Math.sin(a));
+        r = 0.26 * Math.sin((pi * j) / 48);
+      return new T.Vector3(r * Math.cos(a * 1.7), j / 48 - 0.5, r * Math.sin(a));
     }),
   );
-  const filament = mesh(beam, new T.TubeGeometry(braid, 64, 0.026, 5, false), glow(tint, 0.94));
-  const aura = mesh(beam, new T.CylinderGeometry(0.094, 0.14, 1, 14), glow(d.color, 0.23));
+  const filament = mesh(beam, new T.TubeGeometry(braid, 64, 0.07, 6, false), glow(tint, 0.95));
+  const aura = mesh(beam, new T.CylinderGeometry(0.22, 0.32, 1, 14), glow(d.color, 0.26));
   // A short-lived contact crown uses the same pigment, but it is unbound
   // from the projectile so the last impact remains visible after despawn.
   const burst = mesh(scene, geo, glow(d.color));
@@ -246,10 +342,10 @@ export function mountPreview(container, { definition: d }, report) {
   );
   const aimLine = mesh(
     scene,
-    new T.PlaneGeometry(0.035, Math.max(0.1, targetZ)),
-    glow(d.color, 0.64),
+    new T.PlaneGeometry(0.1, Math.max(0.1, targetZ)),
+    glow(d.color, 0.7),
     0,
-    0.022,
+    0.03,
     targetZ / 2,
   );
   aimLine.rotation.x = -pi / 2;
@@ -263,6 +359,13 @@ export function mountPreview(container, { definition: d }, report) {
   const contacts = report.events.filter((e) =>
     ['impact', 'damage', 'heal', 'reaction', 'mutation', 'child'].includes(e.type),
   );
+  const ribbon = new T.Mesh(
+    new T.BufferGeometry(),
+    new T.MeshBasicMaterial({ color: tint, transparent: true, opacity: 0.45, depthWrite: false, side: T.DoubleSide }),
+  );
+  ribbon.frustumCulled = false;
+  ribbon.visible = false;
+  scene.add(ribbon);
   let audioContext,
     enabled = false,
     disposed = false,
@@ -307,40 +410,47 @@ export function mountPreview(container, { definition: d }, report) {
     const origin = line ? aim : (main?.position ?? hit?.position ?? aim);
     const radius = main?.radius ?? d.radius;
     const grow = still ? 1 : phase(clamp((tick - start + 1) / 7), d.curve);
-    const multiplier = sample('scale') * Math.max(0.2, Math.min(1.12, Math.sqrt(radius) * 0.77) * Math.sqrt(d.scale));
+    const multiplier =
+      sample('scale') * Math.max(0.82, Math.min(1.15, Math.sqrt(Math.max(radius, 0.45)) * 0.9) * Math.sqrt(d.scale || 1));
+    const area = ['field', 'aura', 'construct', 'summon'].includes(main?.delivery || d.delivery);
     aimLine.visible = tick < start && Number.isFinite(start);
     const energy = still ? 0.36 : recent;
     flare.visible = active && !!(main || recent);
-    flare.material.uniforms.power.value = glowGain * (0.24 + 0.42 * energy);
+    flare.material.uniforms.power.value = glowGain * (0.35 + 0.5 * energy);
     flare.position.fromArray(recent ? hit.position : origin);
-    flare.position.y += 0.65;
+    flare.position.y += 0.7;
     burst.visible = !!recent && !still && active;
     if (burst.visible) {
       burst.position.fromArray(hit.position);
-      burst.position.y += 0.21;
-      burst.scale.setScalar((1.62 - recent) * multiplier);
+      burst.position.y += 0.35;
+      burst.scale.setScalar((2.2 - recent * 0.35) * multiplier);
       burst.rotation.y = t * preset.spin;
-      burst.material.opacity = recent * 0.42;
+      burst.material.opacity = recent * 0.55;
     }
     shell.position.set(origin[0], Math.max(0, origin[1]), origin[2]);
     shell.visible = active && !!main;
-    shell.scale.setScalar(multiplier * (0.69 + 0.31 * grow));
+    shell.scale.setScalar(multiplier * (0.82 + 0.18 * grow));
     body.rotation[preset.wake ? 'z' : 'y'] = preset.spin * t;
     mat.uniforms.age.value = t;
     mat.uniforms.opening.value = grow;
+    mat.uniforms.aperture.value = area ? 1 : 0;
+    if (mat.depthWrite === area) {
+      mat.depthWrite = !area;
+      mat.needsUpdate = true;
+    }
     mat.uniforms.secondary.value.set(
       accents.get(main?.element !== d.element && main ? main.element : d.secondary || d.element),
     );
-    heart.rotation.y = t;
+    core.rotation.y = t;
     for (let j = 0; j < particles; j++) {
       const life = (j * 0.6180339 + t * 0.64) % 1;
       const angle = j * 2.399 + life * preset.curl;
-      const spread = 0.27 + life * 0.91;
+      const spread = 0.34 + life * 1.05;
       xyz.setXYZ(
         j,
         Math.cos(angle) * spread,
         life * preset.height,
-        Math.sin(angle) * spread - (preset.wake ? life : 0),
+        Math.sin(angle) * spread - (preset.wake ? life * 1.4 : 0),
       );
     }
     xyz.needsUpdate = true;
@@ -350,52 +460,90 @@ export function mountPreview(container, { definition: d }, report) {
       const child = (branches[i] ??= mesh(scene, geo, mat));
       child.visible = active;
       child.position.fromArray(b.position);
-      child.scale.setScalar(Math.min(1, Math.max(0.17, b.radius)) * d.scale);
+      child.scale.setScalar(Math.min(1.35, Math.max(0.55, b.radius)) * Math.max(d.scale || 1, 0.9));
       child.rotation.y = body.rotation.y + i * 2;
     });
     beam.visible = active && line;
     filament.visible = main?.delivery === 'tether';
     filament.rotation.y = t * 3;
-    beam.material.opacity = filament.visible ? 0.22 : 0.89;
+    beam.material.opacity = filament.visible ? 0.34 : 0.92;
     if (beam.visible) {
       const a = new T.Vector3().fromArray(frame.actors[0].position);
       const b = new T.Vector3().fromArray(origin);
       if (a.distanceToSquared(b) < 0.0001) b.z += d.range;
       beam.position.lerpVectors(a, b, 0.5);
-      beam.position.y += 0.66;
+      beam.position.y += 0.72;
       beam.scale.y = a.distanceTo(b);
-      aura.material.opacity = still ? 0.21 : 0.18 + 0.06 * Math.sin(t * 18);
+      aura.material.opacity = still ? 0.28 : 0.24 + 0.08 * Math.sin(t * 18);
       beam.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.sub(a).normalize());
     }
     let samples = 0;
     if (main && !still && active)
       for (let j = tick; j >= 0 && samples < Math.round(12 * d.trail); j--) {
-        const sample = report.frames[j].instances.find((b) => b.id === main.id);
-        if (!sample) break;
-        const [x, y, z] = sample.position;
-        trace.setXYZ(samples++, x, y + 0.5 * multiplier, z);
+        const prior = report.frames[j].instances.find((b) => b.id === main.id);
+        if (!prior) break;
+        const [x, y, z] = prior.position;
+        trace.setXYZ(samples++, x, y + 0.55 * multiplier, z);
       }
     trail.visible = samples > 1;
     trace.needsUpdate = true;
     trail.geometry.setDrawRange(0, samples);
+    if (samples > 1) {
+      const positions = new Float32Array(samples * 6);
+      const indices = [];
+      for (let s = 0; s < samples; s++) {
+        const x = trace.getX(s),
+          y = trace.getY(s),
+          z = trace.getZ(s);
+        const nx = s + 1 < samples ? trace.getX(s + 1) - x : x - trace.getX(Math.max(0, s - 1));
+        const nz = s + 1 < samples ? trace.getZ(s + 1) - z : z - trace.getZ(Math.max(0, s - 1));
+        const len = Math.hypot(nx, nz) || 1;
+        const ox = (-nz / len) * 0.08 * multiplier;
+        const oz = (nx / len) * 0.08 * multiplier;
+        positions.set([x + ox, y, z + oz, x - ox, y, z - oz], s * 6);
+        if (s) {
+          const i = (s - 1) * 2;
+          indices.push(i, i + 1, i + 2, i + 1, i + 3, i + 2);
+        }
+      }
+      ribbon.geometry.dispose();
+      ribbon.geometry = new T.BufferGeometry();
+      ribbon.geometry.setAttribute('position', new T.BufferAttribute(positions, 3));
+      ribbon.geometry.setIndex(indices);
+      ribbon.visible = true;
+    } else ribbon.visible = false;
     rim.visible = wash.visible = Number.isFinite(start) && tick < end;
     rim.position.set(origin[0], 0.018, origin[2]);
     wash.position.copy(rim.position);
     rim.scale.setScalar(radius / d.radius);
     wash.scale.setScalar(radius);
-    rim.material.opacity = active ? 0.45 : still ? 0.7 : 0.45 + 0.42 * clamp(tick / start);
+    rim.material.opacity = active ? 0.55 : still ? 0.7 : 0.45 + 0.42 * clamp(tick / start);
     ring.visible = recent > 0 && tick < end;
     if (ring.visible) {
       ring.position.fromArray(hit.position ?? origin);
-      ring.position.y = 0.064;
-      ring.scale.setScalar((still ? 0.83 : 1.31 - recent) * radius);
-      ring.material.opacity = still ? 0.4 : recent;
+      ring.position.y = 0.07;
+      ring.scale.setScalar((still ? 1 : 1.55 - recent * 0.3) * Math.max(radius, 0.8));
+      ring.material.opacity = still ? 0.45 : recent;
       ring.material.color.set(hit.type === 'heal' ? 0x31ffd1 : hit.type === 'reaction' ? tint : d.color);
     }
     flash.position.copy(shell.position);
     flash.position.y += 1;
-    flash.intensity = active ? glowGain * (2 + (still ? 0 : recent * 3)) : 0;
-    for (const effect of [burst,beam,ring,rim]) effect.material.opacity *= opacity;
+    flash.intensity = active ? glowGain * (2.4 + (still ? 0 : recent * 3.2)) : 0;
+    for (const effect of [burst, beam, ring, rim]) effect.material.opacity *= opacity;
+    const subject = new T.Vector3();
+    if (shell.visible) subject.copy(shell.position);
+    else if (beam.visible) subject.set(0, 0.75, targetZ * 0.55);
+    else subject.set(0, 0.85, Math.min(targetZ, 5) * 0.4);
+    const caster = new T.Vector3(0, 0.9, 0);
+    const gap = Math.max(1.6, caster.distanceTo(subject));
+    const bias = beam.visible ? 0.48 : gap > 8 ? 0.66 : 0.5;
+    const mid = caster.clone().lerp(subject, bias);
+    mid.y = 0.9;
+    camera.fov = beam.visible || gap > 9 ? 48 : 40;
+    const dist = Math.min(beam.visible ? 10.4 : 8.4, Math.max(4.7, 2.7 + gap * (beam.visible ? 0.4 : 0.32)));
+    camera.position.set(mid.x + dist * 0.74, 1.2 + dist * 0.42, mid.z - dist * 0.56);
+    camera.lookAt(mid);
+    camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }
   function resize() {
@@ -406,18 +554,6 @@ export function mountPreview(container, { definition: d }, report) {
     renderer.setPixelRatio(Math.min(high ? 1.5 : 1, devicePixelRatio || 1));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const span = Math.max(
-      1,
-      Math.min(3, d.radius * 0.41),
-      (extent + 3.1) / (3.9 * camera.aspect),
-      1.17 / camera.aspect,
-      0.74 + 0.35 * side,
-    );
-    // Very long trajectories can push the entire stage beyond a fixed fog bank.
-    scene.fog.density = span > 2.3 ? 0.063 / span : 0.055;
-    camera.position.set(5 * span, 3.25 * span, focus.z - 1.62 * span);
-    camera.lookAt(focus);
-    camera.updateProjectionMatrix();
     seek(Math.max(0, tick));
   }
   const observer = new ResizeObserver(resize);
