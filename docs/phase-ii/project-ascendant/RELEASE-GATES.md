@@ -18,14 +18,11 @@ staleness, duplicates).
 
 ## CI wiring
 
-Add to the repository's CI workflow (no workflow file exists in-repo at
-baseline; the gate is runnable today and this is the required step when CI is
-configured):
-
-```yaml
-- run: npm test
-- run: node tools/ascendant-quality-gate.mjs docs/phase-ii/project-ascendant/quality-manifests.json
-```
+Implemented in this PR: `.github/workflows/quality-gate.yml` runs on
+every pull request and on pushes to main — per-pack dependency install,
+full `npm test`, production build, and the manifest gate. Until branch
+protection is enabled by a repo admin, this workflow reports but does
+not platform-block merges.
 
 ## Limitations (disclosed, not hidden)
 
