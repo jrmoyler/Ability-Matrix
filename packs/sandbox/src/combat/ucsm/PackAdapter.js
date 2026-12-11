@@ -434,8 +434,7 @@ export class PackAdapter {
     }
     if (effect.kind !== 'kill') return;
     if (effect.targetId === CASTER) {
-      const caster = this.manager.entities.get(CASTER);
-      caster.health = 0; this.manager.setAlive(CASTER, false);
+      this.manager.confirmDeath(CASTER);
       this.mechanics.systems.cancel(CASTER);
       this.manager.settle(effect.effectId, CASTER);
       return;

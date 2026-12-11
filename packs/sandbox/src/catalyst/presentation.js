@@ -146,6 +146,14 @@ const fragmentShader = /* glsl */ `
       detail=pow(.5+.5*cos(length(vLocal.xz)*22.-vLocal.y*4.+grain*4.),6.);
       body*=.6+.47*grain;radiance+=uHot*(.12+band*.3)*detail;
     }
+    // Termination is a change of state (crust, soot, collapsed void), not the same pigment fading out.
+    float settle=smoothstep(.58,.94,uAge);
+    body=mix(body,uDark*(.28+.45*grain),settle*.78);
+    radiance*=1.-settle*.55;
+    if(uClass>6.5){
+      body=mix(uDark*.12,body,.42);
+      radiance+=uHot*rim*(.42+.35*(1.-settle));
+    }
     gl_FragColor=vec4(body+radiance,uFade);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

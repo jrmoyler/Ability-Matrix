@@ -39,13 +39,30 @@ import { MUTATION_GRAPH } from './graph.js';
 
 /** Two-tone element palette: body tone and core/rim tone. */
 export const PALETTE = Object.freeze({
-  fire: [0xd8420f, 0xffd38a], frost: [0x2f74b0, 0xe9ffff], storm: [0x6a46b8, 0xe8e6ff], water: [0x0a78b0, 0x9dffe8],
+  fire: [0xd8420f, 0xffd38a], frost: [0xb7e4ff, 0xf7fbff], storm: [0x6a46b8, 0xe8e6ff], water: [0x07556e, 0x2ee0b0],
   earth: [0x8a5d43, 0xffcf8a], crystal: [0x9a62c2, 0xffdcf6], wind: [0x2f9690, 0xcdfff4], sound: [0x7b52b5, 0xffd0f6],
   nature: [0x3a7a4f, 0xdaf79c], poison: [0x56782f, 0xdefa73], light: [0xd49a2a, 0xfff8cf], holy: [0xbe8d59, 0xffffe8],
   cosmic: [0x634c9b, 0xaeddff], gravity: [0x6e4a6d, 0xffcb9d], shadow: [0x553d82, 0xb8a5ff], void: [0x44327c, 0xdba2ff],
   blood: [0xa01a42, 0xffab95], arcane: [0x6457ac, 0xd9bcff], illusion: [0x287094, 0xffabf3], time: [0xa56628, 0xffe69d],
   motion: [0xbb4e37, 0xffd889], tech: [0x188b9d, 0xcaffff], force: [0x855e42, 0xffdbb9]
 });
+/** Push a second parent off a near-palette neighbour so a fusion braid stays two colours. */
+export function ensureBraidContrast(colors) {
+  if (!colors || colors.length < 2) return colors;
+  const a = colors[0];
+  const b = colors[1];
+  const ah = { h: 0, s: 0, l: 0 };
+  const bh = { h: 0, s: 0, l: 0 };
+  a.getHSL(ah);
+  b.getHSL(bh);
+  const hueDelta = Math.min(Math.abs(ah.h - bh.h), 1 - Math.abs(ah.h - bh.h));
+  const lightDelta = Math.abs(ah.l - bh.l);
+  if (hueDelta > 0.08 || lightDelta > 0.22) return colors;
+  const shifted = b.clone();
+  shifted.offsetHSL(ah.h > 0.5 ? -0.12 : 0.14, 0.18, ah.l > 0.62 ? -0.2 : 0.14);
+  return [a, shifted, ...colors.slice(2)];
+}
+
 const TEAM = { player: 0x6fc8ff, opponents: 0xff7a5c };
 
 const SHAPE_OF = { point: [1, 0, 0, 0], ring: [0, 1, 0, 0], disc: [0, 1, 0, 0], front: [0, 1, 0, 0], line: [0, 0, 1, 0], network: [0, 0, 1, 0], lattice: [0, 0, 0, 1] };
@@ -131,11 +148,14 @@ const bodyFragment = /* glsl */ `
     col = mix(col, vec3(dot(col, vec3(.3, .55, .15))) * .7, uGrey);
     float alpha = clamp(.55 + fres * .45, 0., 1.) * clamp(.45 + uEnergy, 0., 1.);
     alpha *= mix(1., fres * .9 + .08 * step(.5, fract(vLocal.y * 14. + flow)), uEthereal);
-    // Wide discs need saturated, opaque lowlights between moving ridges.
+    // Wide discs stay saturated and below clipping. Ridges read as structure, not a white flood.
     float field=length(vLocal.xz)+.07*(n1-.5);
     float ridges=pow(.5+.5*cos(field*21.+flow+n2*2.),6.);
-    alpha=mix(alpha, .36+.24*ridges+.11*n2,uWide*(1.-uEthereal));
-    col=mix(col, body*(.28+.68*n1+.85*ridges)+core*.22*smoothstep(.92,1.,field),uWide);
+    float wideLift = ridges * (1. - .62 * uWide);
+    alpha=mix(alpha, .26+.16*wideLift+.07*n2,uWide*(1.-uEthereal));
+    col=mix(col, body*(.2+.5*n1+.4*wideLift)+core*.06*smoothstep(.92,1.,field),uWide);
+    float peak = max(col.r, max(col.g, col.b));
+    col = mix(col, col * (0.82 / max(peak, 0.82)), uWide * step(0.82, peak));
     float d = n1 * .6 + n2 * .4;
     if (d < uDissolve) discard;
     col += core * smoothstep(uDissolve + .06, uDissolve, d) * step(.001, uDissolve) * 1.5;
@@ -1218,7 +1238,7 @@ const PAYOFF = {
   },
   fuse({ rec, P, fade, anim, self }, m) {
     // two parent colours braided through one body
-    const cols = m.parentColors?.length > 1 ? m.parentColors : (rec.el2 ? [rec.colB, self.pal(rec.el2).b] : [rec.colB, rec.colA]);
+    const cols = ensureBraidContrast(m.parentColors?.length > 1 ? m.parentColors : (rec.el2 ? [rec.colB, self.pal(rec.el2).b] : [rec.colB, rec.colA]));
     const at = V().copy(rec.pos).setY(rec.flat ? 0.08 : rec.pos.y);
     const R = rec.body;
     for (let s = 0; s < cols.length; s++) {

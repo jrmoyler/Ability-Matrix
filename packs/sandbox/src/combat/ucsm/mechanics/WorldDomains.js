@@ -277,10 +277,16 @@ export function domainPulse(s, r, spec, c) {
         .filter((e) => e.health < e.maxHealth)
         .sort((a, b) => a.health / a.maxHealth - b.health / b.maxHealth)[0];
       if (bleeding && patient) {
-        patient.health = Math.min(patient.maxHealth, patient.health + 0.16);
-        marked.push(patient.id);
-        focus.push([...patient.position]);
-        note = 'transfusion';
+        const healed = m.commitHeal({
+          ownerId: r.ownerId, targetId: patient.id, amount: 0.16, abilityUid: spec.uid,
+          element: 'blood', castId: c.id, mechanic: 'worldshape', position: patient.position,
+          tags: ['transfusion']
+        });
+        if (healed.ok) {
+          marked.push(patient.id);
+          focus.push([...patient.position]);
+          note = 'transfusion';
+        }
       }
       break;
     }

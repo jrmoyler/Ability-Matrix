@@ -146,8 +146,11 @@ export function prepareFinale(s, c, ingredients, seen) {
       };
     case 'blood': {
       const deposit = Math.min(owner.maxHealth * 0.18, Math.max(0, owner.health - owner.maxHealth * 0.2));
-      owner.health -= deposit;
-      return { deposit };
+      const spent = deposit > 0 ? s.m.commitSpend({
+        ownerId: owner.id, amount: deposit, abilityUid: s.preset(c).uid, element: 'blood',
+        castId: c.id, mechanic: 'convergence', tags: ['blood-deposit']
+      }) : { ok: true, amount: 0 };
+      return { deposit: spent.ok ? spent.amount : 0 };
     }
     case 'time':
       return { recorded: seen };
@@ -249,7 +252,13 @@ export function stepFinale(s, cast, age) {
       return false;
     cast.deviceId = 'rg:' + c.id + ':spawn';
   } else if (stage.action === 'heal') {
-    if (cast.drewBlood) owner.health = Math.min(owner.maxHealth, owner.health + cast.deposit / 2);
+    if (cast.drewBlood && cast.deposit > 0 && owner?.alive) {
+      s.m.commitHeal({
+        ownerId: owner.id, targetId: owner.id, amount: cast.deposit / 2, abilityUid: preset.uid,
+        element: preset.element, castId: command.id, mechanic: 'convergence', position: owner.position,
+        tags: ['blood-return']
+      });
+    }
   } else {
     if (stage.action === 'relay' && !s.m.regions.has(cast.deviceId)) return false;
     const signature = cast.signatures?.[cast.next];

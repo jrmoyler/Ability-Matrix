@@ -391,6 +391,99 @@ export class CombatStateManager {
     this.tick++;
   }
 
+  /**
+   * Immediate authorized heal. Same checks and ledger as a submitted `heal`
+   * event, committed on this tick so a mechanic that already resolved keeps
+   * its tested timing. Returns `{ ok, amount, reason }`.
+   */
+  commitHeal({ ownerId, targetId, amount, abilityUid, element, castId, mechanic = 'standard', position, tags = [] }) {
+    const patient = this.entities.get(targetId);
+    const event = {
+      eventId: `ev:heal:${this.tick}:${this.sequence++}`,
+      tick: this.tick,
+      sequence: this.sequence,
+      type: 'heal',
+      actorId: ownerId ?? null,
+      ownerId: ownerId ?? null,
+      teamId: this.entities.get(ownerId)?.teamId ?? 'neutral',
+      abilityUid: abilityUid ?? null,
+      castId: castId ?? `heal:${this.tick}:${this.sequence}`,
+      element,
+      mechanic,
+      targetIds: [targetId],
+      position: (position ?? patient?.position ?? [0, 0, 0]).map(snap),
+      shape: null,
+      tags: [...tags, 'authorized-vitality'],
+      intensity: 1,
+      durationTicks: 0,
+      parentReactionId: null,
+      depth: 0,
+      heal: amount,
+      damage: null,
+      consumeRegions: []
+    };
+    const reason = this._validate(event);
+    if (reason) {
+      this._reject(event, reason);
+      return { ok: false, amount: 0, reason };
+    }
+    this._remember(event);
+    this.stats.events++;
+    this.recentEvents.push(event);
+    if (this.recentEvents.length > 64) this.recentEvents.shift();
+    const before = patient.health;
+    this._heal(event);
+    return { ok: true, amount: patient.health - before, reason: null };
+  }
+
+  /**
+   * Voluntary health price (blood forge, convergence deposit). Not a hit:
+   * same-team damage is refused by `_damage`, and a raw write skipped the
+   * ledger. Refused when the owner is dead, protected, or cannot pay.
+   */
+  commitSpend({ ownerId, amount, abilityUid, element, castId, mechanic = 'standard', tags = [] }) {
+    const owner = this.entities.get(ownerId);
+    const paid = Number.isFinite(amount) ? amount : 0;
+    const eventId = `ev:spend:${this.tick}:${this.sequence++}`;
+    const protectedOwner = owner?.invulnerable || owner?.tags?.some((t) => t === 'invulnerable' || t === 'immune:spend');
+    let reason = null;
+    if (!owner?.alive) reason = 'invalid spender';
+    else if (!(paid > 0) || paid - owner.health > 1e-9) reason = 'invalid spend';
+    else if (protectedOwner) reason = 'protected spender';
+    if (reason) {
+      this._reject({ eventId, type: 'spend', ownerId, abilityUid }, reason);
+      return { ok: false, amount: 0, reason };
+    }
+    owner.health -= paid;
+    this.effects.push({
+      kind: 'spend', effectId: `spend:${eventId}`, eventId, amount: paid, health: owner.health,
+      targetId: ownerId, ownerId, teamId: owner.teamId, castId: castId ?? null,
+      abilityUid: abilityUid ?? null, element: element ?? null, mechanic, tags: [...tags, 'authorized-vitality']
+    });
+    return { ok: true, amount: paid, reason: null };
+  }
+
+  /** Structure HP (weave anchors) is not an entity. One writer, one ledger row. */
+  commitStructureDamage(structure, amount, meta = {}) {
+    if (!structure || !Number.isFinite(structure.health)) return { ok: false, amount: 0 };
+    const dealt = Math.min(structure.health, Math.max(0, Number.isFinite(amount) ? amount : 0));
+    if (!(dealt > 0)) return { ok: false, amount: 0 };
+    structure.health -= dealt;
+    this.effects.push({
+      kind: 'structure-damage', amount: dealt, health: structure.health,
+      targetId: structure.id ?? null, ...meta
+    });
+    return { ok: true, amount: dealt };
+  }
+
+  /** Mirror a kill the manager already committed. Not a new damage source. */
+  confirmDeath(id) {
+    const e = this.entities.get(id);
+    if (!e) return;
+    e.health = 0;
+    e.alive = false;
+  }
+
   _heal(event) {
     const targetId = event.targetIds[0];
     const patient = this.entities.get(targetId);
