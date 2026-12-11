@@ -6,6 +6,7 @@ import { elementOf } from '../config/elements.js';
 
 export function installArena(app) {
   const host=new TerritoryHost(app.combat.manager,app.worldState.engine);
+  if (matchMedia('(max-width:900px) and (max-height:480px)').matches) app.editor.gui.close();
   const view=new DomainPresentation(app.scene);
   host.fold=()=>attemptFold(app,host);
   const foldKey=e=>{

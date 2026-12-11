@@ -46,3 +46,7 @@ In the 600 × 380 direct sandbox, Q selected and armed `collective/tempest`. The
 With a mouse and keyboard at 600 × 380, pressing G to hide the editor and Q to arm `collective/tempest`, then clicking the verified canvas at (236, 119), produced [Tide Exchange](evidence/arena/q-cast.jpg). The [keyboard trace](evidence/arena/q-cast.json) shows activation at tick 63 and 362 reserve at tick 240. The mutation port was enabled with zero transformations. This controlled render used the same stepped approach as the overlap check.
 
 These captures precede the final host changes to preview suspension, directional alignment and disarming. Recheck those paths against the final build before release.
+
+## Landscape correction
+
+The initial 600 × 380 capture also showed the stick covering Genesis and part of Targets. In short standalone landscape layouts with Sovereignty loaded, the editor now starts collapsed and the three side panels form a row at widths 540–900. In a fresh [600 × 380 touch-emulated capture](evidence/arena/landscape-fixed.jpg) the collapsed row ends at y=158 and the stick begins at y=250. Opening the editor can still cover the aim point. Use G to collapse it. Verify device safe areas and expanded panels on hardware.

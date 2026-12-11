@@ -1,0 +1,9 @@
+# Combat and transformation boundaries
+
+The live bridge is opt-in. Bind the next cast under Domains. A standard player start needs a live caster, matching team and ability. A mechanic start waits for successful activation. Rejected convergence, cancellation, removal and interruption have regression coverage. Activation and regeneration use the normal mechanic account. Local spending records actual payment for refunds. Territory formation and upkeep have separate reserves.
+
+UCSM reads attack amplification and suppression at the source, then mitigation, exposure and resistance at the target. A combined change is limited to 0.1–2 times the submitted amount, capped at ten. Existing shields and stance behavior run through the ordinary damage path. Target permission precedes hit and status application when the adapter is installed. Healing respects the existing attribution and patient checks plus the local gate. These limits cannot alter older vendored damage committed outside UCSM.
+
+MutationEngine owns changes. Admission checks suppression, stability costs, delayed charges and existing lineage caps. A committed mutation keeps its own persistence policy after exit. Temporary speed, steering and planar drift stop outside the region. The new direction can persist. Homing uses acquisition and visibility as a range predicate, with no camera blackout. The grounded arena has no vertical fall simulation. Local time scales eligible projectile travel only.
+
+A swept probe uses the proposed straight flight step. It cannot resolve every subsequent accelerated or curved subsegment in the same tick. Domain entry does not generally schedule new ascension, reversal, decay or delivery mutations. Domain rule changes alone never transfer control of a shadow. The headless harness owns all simulated casts. Enabled live takeover requires an actual mutation on a supported cast.
