@@ -1,0 +1,240 @@
+[
+  {
+    "input": "arm",
+    "tick": 416,
+    "mutation": {
+      "enabled": false,
+      "reason": "opt-in required"
+    },
+    "last": {
+      "ok": true,
+      "id": "[\"domain/storm\",\"cast:2\"]",
+      "reason": null
+    },
+    "domains": [
+      {
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "state": "ACTIVE",
+        "abilityId": "linear/ice",
+        "castId": "cast:2",
+        "ownerId": "caster",
+        "budget": 662
+      }
+    ],
+    "events": [
+      {
+        "tick": 370,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "REQUESTED",
+        "state": "VALIDATING",
+        "reason": null
+      },
+      {
+        "tick": 370,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "VALIDATING",
+        "state": "FORMING",
+        "reason": null
+      },
+      {
+        "tick": 388,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "FORMING",
+        "state": "ACTIVE",
+        "reason": null
+      }
+    ],
+    "player": {
+      "id": "caster",
+      "teamId": "player",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "input": "keyboard",
+    "tick": 976,
+    "mutation": {
+      "enabled": false,
+      "reason": "opt-in required"
+    },
+    "last": {
+      "ok": true,
+      "armed": "domain/water"
+    },
+    "domains": [],
+    "events": [
+      {
+        "tick": 370,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "REQUESTED",
+        "state": "VALIDATING",
+        "reason": null
+      },
+      {
+        "tick": 370,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "VALIDATING",
+        "state": "FORMING",
+        "reason": null
+      },
+      {
+        "tick": 388,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "FORMING",
+        "state": "ACTIVE",
+        "reason": null
+      },
+      {
+        "tick": 745,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "ACTIVE",
+        "state": "UNSTABLE",
+        "reason": null
+      },
+      {
+        "tick": 748,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "UNSTABLE",
+        "state": "EXPIRED",
+        "reason": "lifetime"
+      },
+      {
+        "tick": 749,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "EXPIRED",
+        "state": "DISPOSED",
+        "reason": "lifetime"
+      }
+    ],
+    "player": {
+      "id": "caster",
+      "teamId": "player",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "input": "cast",
+    "tick": 1296,
+    "mutation": {
+      "enabled": false,
+      "reason": "opt-in required"
+    },
+    "last": {
+      "ok": true,
+      "id": "[\"domain/frost\",\"cast:3\"]",
+      "reason": null
+    },
+    "domains": [
+      {
+        "id": "[\"domain/frost\",\"cast:3\"]",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "state": "ACTIVE",
+        "abilityId": "linear/ice",
+        "castId": "cast:3",
+        "ownerId": "caster",
+        "budget": 464
+      }
+    ],
+    "events": [
+      {
+        "tick": 370,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "VALIDATING",
+        "state": "FORMING",
+        "reason": null
+      },
+      {
+        "tick": 388,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "FORMING",
+        "state": "ACTIVE",
+        "reason": null
+      },
+      {
+        "tick": 745,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "ACTIVE",
+        "state": "UNSTABLE",
+        "reason": null
+      },
+      {
+        "tick": 748,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "UNSTABLE",
+        "state": "EXPIRED",
+        "reason": "lifetime"
+      },
+      {
+        "tick": 749,
+        "id": "[\"domain/storm\",\"cast:2\"]",
+        "type": "state",
+        "from": "EXPIRED",
+        "state": "DISPOSED",
+        "reason": "lifetime"
+      },
+      {
+        "tick": 1266,
+        "id": "[\"domain/frost\",\"cast:3\"]",
+        "type": "state",
+        "from": "REQUESTED",
+        "state": "VALIDATING",
+        "reason": null
+      },
+      {
+        "tick": 1266,
+        "id": "[\"domain/frost\",\"cast:3\"]",
+        "type": "state",
+        "from": "VALIDATING",
+        "state": "FORMING",
+        "reason": null
+      },
+      {
+        "tick": 1281,
+        "id": "[\"domain/frost\",\"cast:3\"]",
+        "type": "state",
+        "from": "FORMING",
+        "state": "ACTIVE",
+        "reason": null
+      }
+    ],
+    "player": {
+      "id": "caster",
+      "teamId": "player",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+]

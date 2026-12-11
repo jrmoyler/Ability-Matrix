@@ -558,7 +558,7 @@ function boot(query = '') {
   // The Arch-Wizard duel and the Targets field take their URL straight
   // through: index.html?duel=1&cpu=linear/meteor&difficulty=adept works here too.
   const own = new URLSearchParams(location.search);
-  const pass = ['foundry', 'metamorphosis', 'mutations', 'duel', 'watch', 'cpu', 'difficulty', 'mechanics', 'loadout', 'element', 'targets', 'formation', 'mix']
+  const pass = ['sovereignty', 'foundry', 'metamorphosis', 'mutations', 'duel', 'watch', 'cpu', 'difficulty', 'mechanics', 'loadout', 'element', 'targets', 'formation', 'mix']
     .filter((k) => own.has(k)).map((k) => `&${k}=${encodeURIComponent(own.get(k))}`).join('');
   const q = (query || '') + pass;
   wasmBinSuffix().then((suffix) => {

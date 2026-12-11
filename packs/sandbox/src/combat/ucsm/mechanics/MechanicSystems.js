@@ -1082,6 +1082,7 @@ export class MechanicSystems {
     return !ids.length || this.emit(c, { type: 'hit', targetIds: ids, shape, damage });
   }
   result(c, reason) {
+    this.m.territory?.activation(c.id,reason);
     this.results.push({ id: c.id, ownerId: c.ownerId, family: c.family, uid: c.uid, tick: this.m.tick, ok: !reason, reason: reason ?? null });
     if (this.results.length > 64) this.results.shift();
     if (reason) this.cue('refused', { ...c, reason });
@@ -1095,7 +1096,7 @@ export class MechanicSystems {
     this.weave.update();
     for (const [id, a] of this.actors)
       if (!this.stance.active.has(id))
-        a.energy = Math.min(this.b.energy, a.energy + this.b.regen / this.m.budget.tickRate);
+        a.energy = Math.min(this.b.energy, a.energy + this.b.regen * (this.m.territory?.values(id).resourceRegeneration ?? 1) / this.m.budget.tickRate);
     // Interrupted/dead casts cannot later materialize.
     const ready = this.pending.filter((c) => c.readyTick <= this.m.tick);
     this.pending = this.pending.filter((c) => c.readyTick > this.m.tick);
@@ -1107,7 +1108,7 @@ export class MechanicSystems {
       const reason = this[c.family].activate(c);
       if (reason) {
         const a = this.actor(c.ownerId);
-        a.energy = Math.min(this.b.energy, a.energy + this.preset(c).cost);
+        a.energy = Math.min(this.b.energy, a.energy + (c.paidCost ?? this.preset(c).cost));
         a.cooldowns[c.family] = this.m.tick;
       }
       this.result(c, reason);
@@ -1125,11 +1126,14 @@ export class MechanicSystems {
         this.result(c, ok ? null : (c.family === 'stance' ? this.stance.lastFinishFailure : 'no active stance'));
         continue;
       }
+      const laws = this.m.territory?.values(c.ownerId, p.element);
+      const paidCost = p.cost * (laws?.resourceConsumption ?? 1);
       let reason;
       if (!this.alive(c.ownerId)) reason = 'owner died';
       else if (a.recoveryUntil > this.m.tick) reason = 'recovering';
       else if ((a.cooldowns[c.family] ?? 0) > this.m.tick) reason = 'cooldown';
-      else if (a.energy < p.cost) reason = 'insufficient sovereignty';
+      else if (laws?.abilityEligibility === false) reason = 'territory suppression';
+      else if (a.energy < paidCost) reason = 'insufficient sovereignty';
       else if (
         dist(this.m.entities.get(c.ownerId).position, c.position) > p.range ||
         Math.hypot(c.position[0], c.position[2]) > this.b.arenaRadius
@@ -1140,11 +1144,11 @@ export class MechanicSystems {
         this.result(c, reason);
         continue;
       }
-      a.energy -= p.cost;
+      a.energy -= paidCost;
       a.recoveryUntil = this.m.tick + this.t(p.anticipation + p.recovery);
       const ownAnchors = [...this.weave.anchors.values()].filter((x) => x.ownerId === c.ownerId).length;
       a.cooldowns[c.family] = this.m.tick + this.t(c.family === 'weave' && ownAnchors < 2 ? 0.8 : p.cooldown);
-      this.pending.push({ ...c, readyTick: this.m.tick + this.t(p.anticipation) });
+      this.pending.push({ ...c, paidCost, readyTick: this.m.tick + this.t(p.anticipation) });
       this.emit(c, { type: 'cast-start' });
       this.cue('anticipation', c);
     }
@@ -1206,6 +1210,7 @@ export class MechanicSystems {
     return slow * (this.stance.active.has(id) ? this.preset(this.stance.active.get(id)).speed * (this.stance.active.get(id).heavy ? .53 : 1) : 1) * draft;
   }
   cancel(id) {
+    this.m.territory?.interrupt(id);
     this.convergence.responses.delete(id);
     this.commands = this.commands.filter((c) => c.ownerId !== id);
     // A queued finisher or convergence can be interrupted before any of its

@@ -1,0 +1,2072 @@
+{
+  "fire": {
+    "id": "fire",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 22,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 36,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 50,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 94,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 100,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 114,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "19b80ce4",
+      "commands": 119
+    }
+  },
+  "frost": {
+    "id": "frost",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 10,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 20,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 34,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 48,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 78,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 92,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 98,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 112,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "5221cca8",
+      "commands": 117
+    }
+  },
+  "storm": {
+    "id": "storm",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 24,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 38,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 52,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 96,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 116,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "384b0cf9",
+      "commands": 121
+    }
+  },
+  "water": {
+    "id": "water",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 10,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 20,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 34,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 48,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 78,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 92,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 98,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 112,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "9aae1eb0",
+      "commands": 117
+    }
+  },
+  "earth": {
+    "id": "earth",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 14,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 26,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 40,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 54,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 86,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 98,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 104,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 118,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "49677eb8",
+      "commands": 123
+    }
+  },
+  "crystal": {
+    "id": "crystal",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 24,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 38,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 52,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 96,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 116,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "4f722ea5",
+      "commands": 121
+    }
+  },
+  "wind": {
+    "id": "wind",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 10,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 18,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 32,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 46,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 76,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 78,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 90,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 96,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 110,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "75b000b3",
+      "commands": 115
+    }
+  },
+  "sound": {
+    "id": "sound",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 10,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 20,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 34,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 48,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 78,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 92,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 98,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 112,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "5cbea631",
+      "commands": 117
+    }
+  },
+  "nature": {
+    "id": "nature",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 24,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 38,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 52,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 96,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 116,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "6c0b201e",
+      "commands": 121
+    }
+  },
+  "poison": {
+    "id": "poison",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 22,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 36,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 50,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 94,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 100,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 114,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "1823b812",
+      "commands": 119
+    }
+  },
+  "light": {
+    "id": "light",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 24,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 38,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 52,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 96,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 116,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "03d89021",
+      "commands": 121
+    }
+  },
+  "holy": {
+    "id": "holy",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 14,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 28,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 42,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 56,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 86,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 88,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 100,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 106,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 120,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "bb27ae60",
+      "commands": 125
+    }
+  },
+  "cosmic": {
+    "id": "cosmic",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 14,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 28,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 42,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 56,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 86,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 88,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 100,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 106,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 120,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "ca2d940b",
+      "commands": 125
+    }
+  },
+  "gravity": {
+    "id": "gravity",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 14,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 26,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 40,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 54,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 86,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 98,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 104,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 118,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "b44466bd",
+      "commands": 123
+    }
+  },
+  "shadow": {
+    "id": "shadow",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 22,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 36,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 50,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 94,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 100,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 114,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "c6ac2e45",
+      "commands": 119
+    }
+  },
+  "void": {
+    "id": "void",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 16,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 30,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 44,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 58,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 88,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 90,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 108,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 122,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "7f4d3537",
+      "commands": 127
+    }
+  },
+  "blood": {
+    "id": "blood",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 10,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 20,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 34,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 48,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 78,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 92,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 98,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 112,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "83b32646",
+      "commands": 117
+    }
+  },
+  "arcane": {
+    "id": "arcane",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 24,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 38,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 52,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 96,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 116,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "c4c680be",
+      "commands": 121
+    }
+  },
+  "illusion": {
+    "id": "illusion",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 12,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 24,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 38,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 52,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 82,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 84,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 96,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 116,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "3788d873",
+      "commands": 121
+    }
+  },
+  "time": {
+    "id": "time",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 14,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 28,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 42,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 56,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 86,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 88,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 100,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 106,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 120,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "e08af808",
+      "commands": 125
+    }
+  },
+  "motion": {
+    "id": "motion",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 10,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 20,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 34,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 48,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 78,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 80,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 92,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 98,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 112,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "c51061bd",
+      "commands": 117
+    }
+  },
+  "tech": {
+    "id": "tech",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 14,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 28,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 42,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 56,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 86,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 88,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 100,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 106,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 120,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "81cc817f",
+      "commands": 125
+    }
+  },
+  "force": {
+    "id": "force",
+    "trace": [
+      {
+        "tick": 2,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 123,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 16,
+        "state": "FORMING",
+        "domains": 1,
+        "draws": 127,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 30,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 130,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 44,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 134,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 58,
+        "state": "ACTIVE",
+        "domains": 1,
+        "draws": 137,
+        "geometry": 52,
+        "textures": 37
+      },
+      {
+        "tick": 88,
+        "state": "ACTIVE",
+        "domains": 2,
+        "draws": 143,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 90,
+        "state": "SUPPRESSED",
+        "domains": 2,
+        "draws": 146,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 102,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 150,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 108,
+        "state": "COLLAPSING",
+        "domains": 2,
+        "draws": 153,
+        "geometry": 54,
+        "textures": 37
+      },
+      {
+        "tick": 122,
+        "state": null,
+        "domains": 0,
+        "draws": 154,
+        "geometry": 50,
+        "textures": 37
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "hash": "8764d2f9",
+      "commands": 127
+    }
+  }
+}

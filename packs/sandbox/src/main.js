@@ -170,6 +170,10 @@ async function boot() {
     labDock().append(foundry);
     if (metaParams.get('foundry') === '1') foundry.click();
     if (metaParams.get('metamorphosis') === '1') app.metamorphosis.enable((metaParams.get('mutations') ?? '').split(',').filter(Boolean));
+    if (metaParams.get('sovereignty') === '1') {
+      app.territory = (await import('./sovereignty/arena.js')).installArena(app);
+      window.matrix.territory = app.territory;
+    }
     window.matrix.metamorphosis = {
       enable: ids => app.metamorphosis.enable(ids),
       disable: () => app.metamorphosis.disable(),

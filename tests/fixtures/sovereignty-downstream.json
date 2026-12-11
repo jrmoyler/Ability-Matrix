@@ -1,0 +1,127 @@
+{
+  "biome": {
+    "repo": "biome-triad",
+    "path": "extensions/surface-state/src/materials.mjs",
+    "blob": "4d3d0e2da268581e1611bb826fb114143783faa4",
+    "data": {
+      "elements": [
+        "fire",
+        "frost",
+        "storm",
+        "water",
+        "earth",
+        "crystal",
+        "wind",
+        "sound",
+        "nature",
+        "poison",
+        "light",
+        "holy",
+        "cosmic",
+        "gravity",
+        "shadow",
+        "void",
+        "blood",
+        "arcane",
+        "illusion",
+        "time",
+        "motion",
+        "tech",
+        "force"
+      ]
+    }
+  },
+  "character": {
+    "repo": "charcater-forge",
+    "path": "data/skeleton-contract.json",
+    "blob": "783d7a65ad1920fbf8596ab7fb94a9512014d445",
+    "data": {
+      "units": "meters",
+      "up": "Y",
+      "attachmentSockets": [
+        "vfx.feet"
+      ],
+      "requiredAnimationEvents": [
+        "cast-release"
+      ]
+    }
+  },
+  "arsenal": {
+    "repo": "Aresenal-Forge",
+    "path": "data/manifest.json",
+    "blob": "df7e8988903a24b03584f149d119b7a4fbd36ed2",
+    "data": {
+      "schemaVersion": "arsenal-forge/1.0.0",
+      "coordinateSystem": {
+        "units": "meters",
+        "upAxis": "Y",
+        "handedness": "right"
+      },
+      "authority": "host"
+    }
+  },
+  "combat": {
+    "repo": "combat-dynamics",
+    "path": "src/core/vendor/ability-matrix/combat/ucsm/ontology.js",
+    "blob": "8fff34bd6560ae4127d45e93eae0154f3cbfb9d4",
+    "data": {
+      "elements": [
+        "fire",
+        "frost",
+        "storm",
+        "water",
+        "earth",
+        "crystal",
+        "wind",
+        "sound",
+        "nature",
+        "poison",
+        "light",
+        "holy",
+        "cosmic",
+        "gravity",
+        "shadow",
+        "void",
+        "blood",
+        "arcane",
+        "illusion",
+        "time",
+        "motion",
+        "tech",
+        "force"
+      ]
+    }
+  },
+  "aetherion": {
+    "repo": "Aetherion-The-Fifteen-Oaths",
+    "path": "runtime/ability-matrix/packs/sandbox/src/combat/ucsm/ontology.js",
+    "blob": "8fff34bd6560ae4127d45e93eae0154f3cbfb9d4",
+    "data": {
+      "elements": [
+        "fire",
+        "frost",
+        "storm",
+        "water",
+        "earth",
+        "crystal",
+        "wind",
+        "sound",
+        "nature",
+        "poison",
+        "light",
+        "holy",
+        "cosmic",
+        "gravity",
+        "shadow",
+        "void",
+        "blood",
+        "arcane",
+        "illusion",
+        "time",
+        "motion",
+        "tech",
+        "force"
+      ]
+    }
+  }
+}

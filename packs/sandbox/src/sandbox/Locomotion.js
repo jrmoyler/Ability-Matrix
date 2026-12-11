@@ -100,7 +100,7 @@ export class Locomotion {
    * @param {number} dt simulation delta (0 while paused: nothing moves)
    * @param {object} state { aiming, aimFacing, locked }
    */
-  update(dt, { aiming = false, locked = false, abilities = [], speedMultiplier = 1, traction = 1 } = {}) {
+  update(dt, { aiming = false, locked = false, abilities = [], speedMultiplier = 1, accelerationScale = 1, localGravity, traction = 1 } = {}) {
     const c = settings.move;
     const character = this.ctx.character;
     const keys = this.ctx.input.keys;
@@ -184,10 +184,16 @@ export class Locomotion {
       }
     } else {
       /* ---- walk / run ---- */
-      const rate = (hasInput ? c.acceleration : c.deceleration) * traction;
+      const rate = (hasInput ? c.acceleration * accelerationScale : c.deceleration) * traction;
       _dir.copy(_wish).sub(this.velocity);
       const gap = _dir.length();
       if (gap > 1e-5) this.velocity.addScaledVector(_dir, Math.min(1, (rate * dt) / gap));
+      if (localGravity && speedMultiplier>0) {
+        // XZ-only locomotion. Resolve bounded drift before existing body and arena collision.
+        this.velocity.x += localGravity[0]*dt;
+        this.velocity.z += localGravity[2]*dt;
+        this.velocity.clampLength(0, Math.max(1,topSpeed)*1.25);
+      }
       character.position.addScaledVector(this.velocity, dt);
     }
 
