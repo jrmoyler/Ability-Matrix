@@ -5,9 +5,10 @@
 | Run | Tests | Pass | Fail | Skipped |
 |---|---:|---:|---:|---:|
 | `main` at `23e7f04` (PR #51 merged), dependencies installed | 1,777 | 1,776 | 0 | 1 |
-| This branch | 1,883 | 1,882 | 0 | 1 |
+| This branch | 1,889 | 1,887 | 1 | 1 |
 
-- The difference is exactly the 106 new Metamorphosis tests. No existing test was changed, skipped or removed.
+- The difference is exactly the 112 new Metamorphosis tests. No existing test was changed, skipped or removed.
+- The one failure is *sandbox: pack files match the recorded snapshot*: adding the five three-generation scenarios changed `scenarios.js` after the fixture below was refreshed, so the recorded digest of `packs/sandbox` is stale until `tests/fixtures/original-inventory.json` is refreshed again.
 - The skip is the same in both runs and pre-existing: *the actual pre-bloom shader isolates invalid channels … # SKIP supply PLAYWRIGHT_MODULE to run GPU readback*.
 - The baseline was run in a separate worktree of `main`, using the same installed `node_modules`.
 - An earlier baseline taken before `npm install` showed 12 file-level failures (expansion-2026 host and harness tests, and expansion production registration). The cause was the missing `lil-gui` dependency, not the code. With dependencies installed they pass on both `main` and this branch.
@@ -20,16 +21,16 @@
 
 `npm run build` (every pack plus site staging) exits 0. The build rewrites a timestamp in `presets/catalog.json` and `presets/library.json`; those changes were reverted and are not part of this branch. `node tools/build-metamorphosis.mjs --check` passes: the generated castables and matrix are current.
 
-## Metamorphosis tests (106)
+## Metamorphosis tests (112)
 
 | File | Tests | Covers |
 |---|---:|---|
 | `metamorphosis-model.test.mjs` | 6 | 46 modifiers (23 × intrinsic + reactive); all 15 families used, every definition inside its family's channels; frozen definitions and schema refusals (an unknown parameter or a channel outside the family throws); 423 frozen genomes that instances never write; the committed matrix equals the runtime matrix and `--check` passes; cinematic castables never "supported" |
 | `metamorphosis-signatures.test.mjs` | 62 | Every signature has a probe (1). One test per modifier (46): it fires on a shipped castable, its hashes are deterministic, suppression stops it, and its declared counterplay stops it. One conservation test per family (15): lineage damage ≤ cap, root energy ≤ cap, depth ≤ limit |
-| `metamorphosis-scenarios.test.mjs` | 25 | Coverage counts, then each of the 24 scenarios: all checks pass, refusal scenarios make no mutation, replay hashes match, bounds hold |
+| `metamorphosis-scenarios.test.mjs` | 31 | Coverage counts, at least five scenarios reaching generation 2 or deeper, then each of the 29 scenarios: all checks pass, refusal scenarios make no mutation, replay hashes match, bounds hold |
 | `metamorphosis-engine.test.mjs` | 13 | Unmutated cast under live authority changes nothing in UCSM, Genesis or Catalyst; transfer happens once; duplicate spawns, reaction records and external contacts refused; a cancelled cast never comes back; invulnerability and `immune:fire` hold; kill credited once; fusion loop, depth and descendant limits; snapshot and restore; frame-rate independence (30/60/144 fps give the same hash; a long hitch runs at most 8 steps); causal-chain bound; strict contracts; Foundry drafts; synthetic Lab genomes stay outside shipped packs |
 
-Run: `node --test tests/metamorphosis-*.test.mjs`. Result: 106 pass, 0 fail, about 0.8 s.
+Run: `node --test tests/metamorphosis-*.test.mjs`. Result: 112 pass, 0 fail, about 0.8 s.
 
 ## Browser checks (not part of `npm test`)
 

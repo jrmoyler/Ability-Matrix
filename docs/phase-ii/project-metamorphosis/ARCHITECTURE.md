@@ -72,7 +72,7 @@ The presentation layer receives events and reads instances. It never writes the 
 | Group | Controls |
 |---|---|
 | Transport | Cast, Run/Pause, Step, Step 10, speed (¼×, ½×, 1×, 2×), Replay, Reset |
-| Load | 24 scenarios and 46 probes; quick buttons for the fusion (confluence), bifurcation (leader-fork) and transmutation (hollow-conversion) tests |
+| Load | 29 scenarios and 46 probes; quick buttons for the fusion (confluence), bifurcation (leader-fork) and transmutation (hollow-conversion) tests |
 | Carrier | element, castable (all 423), stability, seed |
 | Modifiers | family filter, sequential or simultaneous application, all 46 modifiers with their static eligibility for the chosen castable |
 | Second cast | castable, ally or rival, resistance (collision scenarios) |

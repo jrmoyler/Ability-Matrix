@@ -9,11 +9,16 @@ const registry = createGenomeRegistry(CASTABLES);
 
 test('metamorphosis scenarios: the required coverage exists', () => {
   const count = c => SCENARIOS.filter(s => s.categories.includes(c)).length;
-  assert.ok(SCENARIOS.length >= 23, `${SCENARIOS.length} scenarios`);
+  assert.ok(SCENARIOS.length >= 29, `${SCENARIOS.length} scenarios`);
   assert.ok(count('world') >= 12, 'world (Genesis + Catalyst) scenarios');
   assert.ok(count('ability') >= 10, 'ability × ability scenarios');
   assert.ok(count('lineage') >= 5, 'multi-generation lineage scenarios');
   assert.equal(new Set(SCENARIOS.map(s => s.id)).size, SCENARIOS.length);
+});
+
+test('metamorphosis scenarios: at least five reach three generations (root → child → grandchild)', () => {
+  const deep = SCENARIOS.filter(s => s.categories.includes('lineage')).map(s => [s.id, runScenario(s, { registry }).maxGeneration]).filter(([, g]) => g >= 2);
+  assert.ok(deep.length >= 5, `scenarios reaching generation 2 or deeper: ${JSON.stringify(deep)}`);
 });
 
 for (const scenario of SCENARIOS) {

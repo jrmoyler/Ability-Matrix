@@ -15,9 +15,9 @@ A cast is no longer a fixed bundle of settings. While it is in flight it is an *
 | Signature modifiers | 46 (one intrinsic and one reactive for each of 23 elements) | `signatures.js` |
 | Castables with a genome | 423 (0 excluded) | `data/castables.js`, generated from `presets/catalog.json`, `presets/expansion` and `presets/atelier` |
 | Compatibility cells | 19,458 = 423 × 46 | `data/compatibility.json`, recomputed in tests |
-| Gameplay scenarios | 24 | `scenarios.js` |
+| Gameplay scenarios | 29 | `scenarios.js` |
 | Signature probes | 46 (each also run suppressed and countered) | `probes.js` |
-| Metamorphosis tests | 106 | `tests/metamorphosis-*.test.mjs` |
+| Metamorphosis tests | 112 | `tests/metamorphosis-*.test.mjs` |
 
 ## Try it
 
@@ -40,7 +40,7 @@ A cast is no longer a fixed bundle of settings. While it is in flight it is an *
 | [WORLD-REACTION-INTEGRATION](WORLD-REACTION-INTEGRATION.md) | Genesis and Catalyst, loop safety |
 | [COMPATIBILITY-MATRIX](COMPATIBILITY-MATRIX.md) | Castable × modifier audit |
 | [ENGINE-CONTRACTS](ENGINE-CONTRACTS.md) | Biome Triad, Character Forge, Arsenal Forge, Combat Dynamics, Aetherion |
-| [GAMEPLAY-SCENARIOS](GAMEPLAY-SCENARIOS.md) | The 24 scenarios and their checks |
+| [GAMEPLAY-SCENARIOS](GAMEPLAY-SCENARIOS.md) | The 29 scenarios and their checks |
 | [PERFORMANCE-REPORT](PERFORMANCE-REPORT.md) | Measured CPU cost |
 | [VISUAL-SCORECARD](VISUAL-SCORECARD.md) | Honest visual review |
 | [TEST-REPORT](TEST-REPORT.md) | Baseline vs final suite |

@@ -15,11 +15,6 @@ The PR stays in **draft** because of the blocking items below. Each entry says w
    - that the vendored effects disappear cleanly;
    - that interrupt cancels the instance;
    - that `disable()` restores the original behaviour.
-3. **Multi-generation lineage scenarios.** Six scenarios produce a parent → child generation, but only one (`fork-then-accrete`) reaches a third generation. The stress runs do reach generation 4. If the brief's "≥ 5 multi-generation" means three or more generations, four more scenarios are needed, for example:
-   - Facet Split shards that each hit a void sink;
-   - an Echo Choir relay that forks;
-   - a fused child that then splits;
-   - a recursive relay chain.
 
 ## Known gaps
 
@@ -34,4 +29,5 @@ The PR stays in **draft** because of the blocking items below. Each entry says w
 - **Static matrix.** S and C cells are static results. One carrier per modifier is proven to fire by its probe; the rest of the 1,275 S and C pairs are not individually run in tests (any one can be loaded in the Lab).
 - **Lab: scenarios run in one go.** A loaded scenario runs its own script to the end in a single step. Its intermediate frames therefore do not reach the stage, and the **Before / after** view stays empty for it. Probes and manual casts go through the Lab's tick loop and populate both. The carrier controls also keep their previous values instead of showing the scenario's castables. Remaining work: drive scenarios tick by tick through the Lab loop.
 - **Mobile layout.** The Lab has responsive and coarse-pointer CSS, but it was not checked on a phone or a phone-sized viewport.
+- **Lineage chains the shipped modifiers cannot build.** Six scenarios reach generation 2 or deeper (one reaches the depth bound of 4; see [Gameplay scenarios](GAMEPLAY-SCENARIOS.md)). Every bifurcation and recursion signature is `inherit: false`, so a split child never splits again and a fused child never re-splits; and no fusion signature accepts a tech or storm construct, so a Drone Fabrication turret cannot fuse. Deeper chains are built from fusions (Confluence, Symbiosis, Accretion Merge), which do inherit.
 - **Spell Foundry.** Preparation only: no authoring UI, no persistence. See the [handoff](SPELL-FOUNDRY-HANDOFF.md).

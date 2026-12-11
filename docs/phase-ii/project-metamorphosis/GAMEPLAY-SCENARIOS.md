@@ -1,8 +1,8 @@
 # Gameplay scenarios
 
-`scenarios.js` defines 24 scenarios. Each one builds a real UCSM + Genesis + Catalyst simulation (`createSimulation`, seed 7), casts **shipped** castables with modifiers armed, and returns named checks.
+`scenarios.js` defines 29 scenarios. Each one builds a real UCSM + Genesis + Catalyst simulation (`createSimulation`, seed 7), casts **shipped** castables with modifiers armed, and returns named checks.
 
-`tests/metamorphosis-scenarios.test.mjs` runs each scenario and requires four things:
+`tests/metamorphosis-scenarios.test.mjs` checks the coverage counts, requires at least five scenarios to reach generation 2 or deeper, then runs each scenario and requires four things:
 
 - every check passes;
 - a scenario marked `expects: 'refusal'` produces no mutation;
@@ -13,11 +13,24 @@
 
 | Requirement | Required | Delivered | Notes |
 |---|---:|---:|---|
-| Genesis and Catalyst | ≥ 12 | 13 | 8 are driven by Genesis cells (seeded ground or observed cells), including `fork-then-accrete`, which is also a lineage scenario. 4 are driven by a Catalyst reaction. 1 (`feedback-loop-guard`) uses both. |
-| Ability versus ability | ≥ 10 | 11 | contact, fusion, conversion, blessing, seizure, misdirection, phasing, blocking, decay |
-| Multi-generation lineage | ≥ 5 | 6 with a parent → child generation, **1 with three generations** | See below |
+| Genesis and Catalyst | ≥ 12 | 15 | 10 are driven by Genesis cells (seeded ground or observed cells), including the lineage scenarios `fork-then-accrete`, `fork-then-symbiosis` (charged ground) and `echo-accretion` (hard ground). 4 are driven by a Catalyst reaction. 1 (`feedback-loop-guard`) uses both. |
+| Ability versus ability | ≥ 10 | 16 | contact, fusion, conversion, blessing, seizure, misdirection, phasing, blocking, decay, accretion of split children |
+| Multi-generation lineage | ≥ 5 | 11 with a parent → child generation, **6 with three or more generations** | See below |
 
-**On multi-generation lineage.** Six scenarios produce generation-1 descendants: `leader-fork`, `confluence`, `symbiosis`, `entropic-volley`, `fork-then-accrete` and `shard-hit-window`. Only `fork-then-accrete` reaches generation 2, where a storm fork child is swallowed by an Accretion Merge. If "multi-generation" means three or more generations, the brief's target of five is **not met**; one is delivered. [Known limitations](KNOWN-LIMITATIONS.md) records this as remaining work.
+**On multi-generation lineage.** Eleven scenarios produce descendants. Six of them reach generation 2 or deeper (root → child → grandchild); `tests/metamorphosis-scenarios.test.mjs` requires at least five:
+
+| Scenario | Max generation | Chain |
+|---|---:|---|
+| `fork-then-accrete` | 2 | storm bolt → Leader Fork child → swallowed by an allied gravity bolt (Accretion Merge) |
+| `fork-then-symbiosis` | 2 | light bolt → Leader Fork leaders, which inherit Symbiosis → one leader merges with an allied water bolt into a mending field; a sibling leader that reaches the field is refused with `fusion-loop` |
+| `shard-accretion-bloom` | 3 | crystal volley → Facet Split shards → an allied earth bolt swallows a shard (Accretion Merge) → the mass carries Symbiosis into an allied water bolt: a gen-3 field with three roots |
+| `tidal-cascade` | 4 | water + allied frost (Confluence) → gen-1 pool → three more allied bolts carrying Confluence deepen it to gen 4 (five roots) → the fifth merge is refused with `max-lineage-depth` |
+| `echo-accretion` | 2 | sound bolt over hard ground → Echo Choir pulse → swallowed by an allied gravity bolt |
+| `decoy-accretion` | 2 | illusion bolt → Mirror Decoys → an allied gravity bolt swallows an empty decoy; the merged mass gains no payload from it |
+
+Every one of these checks the generation reached, the parents and roots of the deep node, and that every root's live energy and spent damage stay under its ceilings on every tick. All use shipped castables and the existing 46 modifiers; the engine was not changed.
+
+What drives the deeper chains: a child inherits its parents' armed modifiers except the one that produced it and any marked `inherit: false`. Every bifurcation and recursion signature (Leader Fork, Facet Split, Mirror Decoys, Arc Relay, Echo Choir, Drone Fabrication) is `inherit: false`, so splits never chain into splits; the fusion signatures (Confluence, Symbiosis, Accretion Merge) do inherit, and a fusion partner can bring its own. Two chains from the brief cannot be built with the shipped modifiers: a fused child that splits again (its split modifier is not inherited), and a Drone Fabrication turret that fuses (no fusion accepts a tech or storm construct).
 
 Every scenario loads in the Lab (*Scenario · …* in the list, or `?mutationLab=scenario:<id>`). Replay reproduces it.
 
@@ -55,3 +68,8 @@ Generated from the current code. Every check passes.
 | 22 | **A rival crystal volley splits into shards; a void sink degrades every shard that crosses it** `entropic-volley` | ability, lineage | ✓ the volley split<br>✓ the sink degraded shards (gen 1) | 3 | 1 |
 | 23 | **A storm fork child (gen 1) is swallowed by an allied gravity bolt: a gen-2 node with two roots** `fork-then-accrete` | lineage, world, ability | ✓ the bolt forked<br>✓ a generation-2 node exists<br>✓ it has two roots | 2 | 2 |
 | 24 | **Facet shards striking one body share one lineage hit window: splitting never multiplies damage** `shard-hit-window` | lineage | ✓ split into shards<br>✓ lineage damage never exceeds its cap<br>✓ repeat hits on one body were held by the hit window | 1 | 1 |
+| 25 | **A light bolt forks over charged ground; one leader inherits Symbiosis and merges with an allied tide into a gen-2 mending field** `fork-then-symbiosis` | lineage, world, ability | ✓ the bolt forked into leaders (gen 1)<br>✓ leaders inherited Symbiosis, not Leader Fork<br>✓ a gen-2 field descends from one leader and the allied tide<br>✓ its roots are the bolt and the tide<br>✓ the gen-2 field mends<br>✓ a sibling leader was refused re-merging with its own lineage<br>✓ every root stayed under its energy and damage ceilings on every tick | 2 | 2 |
+| 26 | **A facet shard is swallowed by an allied earth bolt (gen 2), and the mass carries Symbiosis into an allied tide (gen 3)** `shard-accretion-bloom` | lineage, ability | ✓ the volley split into shards (gen 1)<br>✓ the earth bolt swallowed one shard: a gen-2 mass of the boulder and a shard<br>✓ the mass carried Symbiosis on (Accretion Merge was spent)<br>✓ a gen-3 field descends from the mass and the tide, with three roots<br>✓ the gen-3 field holds no more than its tightest root ceiling<br>✓ every root stayed under its energy and damage ceilings on every tick | 3 | 3 |
+| 27 | **Allied flows pour into one tide pool, generation by generation, until the lineage depth bound (4) refuses the fifth merge** `tidal-cascade` | lineage, ability | ✓ four merges, each one generation deeper than the pool it joined<br>✓ the gen-4 pool has five roots<br>✓ the fifth merge was refused at the depth bound<br>✓ the refused bolt stayed its own root, with no children<br>✓ five casts poured in, yet the pool holds no more than its tightest root ceiling<br>✓ every root stayed under its energy and damage ceilings on every tick | 4 | 4 |
+| 28 | **A sound bolt over hard ground throws an echo (gen 1); an allied gravity bolt swallows the echo into a gen-2 mass** `echo-accretion` | lineage, world, ability | ✓ hard ground threw an echo pulse (gen 1)<br>✓ the gravity bolt swallowed the echo, not the bolt: a gen-2 mass<br>✓ its roots are the sound bolt and the gravity bolt<br>✓ the mass carries the echo's sound<br>✓ every root stayed under its energy and damage ceilings on every tick | 3 | 2 |
+| 29 | **An allied gravity bolt swallows an empty mirror decoy (gen 2): the merged mass gains no payload from the copy** `decoy-accretion` | lineage, ability | ✓ three copies, exactly one carrying the payload<br>✓ the gravity bolt swallowed a decoy: a gen-2 mass<br>✓ no payload stacking: the mass hits exactly as hard as the gravity bolt alone<br>✓ every root stayed under its energy and damage ceilings on every tick | 2 | 2 |

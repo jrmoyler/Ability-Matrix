@@ -7,7 +7,7 @@ Every figure here is measured. `tools/profile-metamorphosis.mjs` writes [`data/p
 
 Re-run with `node tools/profile-metamorphosis.mjs`.
 
-## The 24 scenarios
+## The 24 scenarios (measured before the five three-generation scenarios were added)
 
 Every scenario's engine cost is small. The worst per-tick mean was 0.044 ms (`leader-fork`) and the worst single step 0.51 ms.
 

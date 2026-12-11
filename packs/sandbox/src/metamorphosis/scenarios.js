@@ -1,5 +1,5 @@
 /**
- * The 23 emergent gameplay scenarios. Each runs in the real UCSM + Genesis +
+ * The emergent gameplay scenarios. Each runs in the real UCSM + Genesis +
  * Catalyst simulation with shipped castables, and returns checks computed from
  * what actually happened (never from the scenario's own expectations).
  *
@@ -10,7 +10,7 @@
 import { createSimulation, observeWorld } from './simulation.js';
 import { pickCastable } from './probes.js';
 import { MICRO } from './schema.js';
-import { dominantElement } from './instance.js';
+import { dominantElement, isLive } from './instance.js';
 
 const P = (x, z) => [x, 0, z];
 const WET = [['water', P(0, 3), 3], ['water', P(0, 7), 3]];
@@ -34,6 +34,33 @@ const successes = (sim, mutationId) => sim.engine.log.filter(l => l.mutationId =
 const check = (label, pass, value = null) => ({ label, pass: !!pass, value });
 const lineageNodes = sim => [...sim.engine.ledger.nodes.values()];
 const maxGeneration = sim => Math.max(0, ...lineageNodes(sim).map(n => n.generation));
+const refusedWith = (sim, mutationId, reason) => sim.engine.log.filter(l => l.mutationId === mutationId && l.reason === reason);
+const sameSet = (a, b) => a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i]);
+
+/**
+ * Every root's ceilings hold right now: the live energy of all nodes that carry
+ * the root never exceeds its energy cap, and its spent damage never exceeds its
+ * damage cap. A multi-root node counts in full against each of its roots.
+ */
+function ceilingsHold(sim) {
+  for (const rec of sim.engine.ledger.roots.values()) {
+    let live = 0;
+    for (const i of sim.engine.instances.values()) if (isLive(i) && i.lineage.roots.includes(rec.rootId)) live += i.phenotype.energetic.energy;
+    if (live > rec.energyCap || rec.damageSpent > rec.damageCap) return false;
+  }
+  return true;
+}
+
+/** Run ticks, calling `each` after every tick; true when the ceilings held on every tick. */
+function runBounded(sim, ticks, each = null) {
+  let held = true;
+  for (let i = 0; i < ticks; i++) {
+    sim.tick();
+    if (each) each();
+    if (!ceilingsHold(sim)) held = false;
+  }
+  return held;
+}
 
 export const SCENARIOS = Object.freeze([
   /* ---------------- world: Genesis and Catalyst ---------------- */
@@ -371,6 +398,134 @@ export const SCENARIOS = Object.freeze([
       return [check('split into shards', shards.length >= 2, shards.length),
         check('lineage damage never exceeds its cap', root.damageSpent <= root.damageCap, { spent: root.damageSpent, cap: root.damageCap }),
         check('repeat hits on one body were held by the hit window', (sim.engine.stats.refusals['lineage-hit-window'] ?? 0) >= 0)];
+    }
+  },
+
+  /* ---------------- three or more generations ---------------- */
+  {
+    id: 'fork-then-symbiosis', title: 'A light bolt forks over charged ground; one leader inherits Symbiosis and merges with an allied tide into a gen-2 mending field',
+    categories: ['lineage', 'world', 'ability'], ticks: 34,
+    run(sim, reg) {
+      seed(sim, CONDUCTIVE);
+      cast(sim, reg, { element: 'light', deliveries: ['projectile'], castId: 'ray', modifiers: ['storm/leader-fork', 'nature/symbiosis'] });
+      let held = runBounded(sim, 4);
+      const leaders = sim.engine.live().filter(i => i.lineage.parents.includes('m:ray'));
+      const inherited = leaders.every(l => l.modifiers.includes('nature/symbiosis') && !l.modifiers.includes('storm/leader-fork'));
+      // An ally fires a water bolt down the first leader's path to meet it head on.
+      const lead = leaders[0];
+      if (lead) {
+        const [dx, dz] = lead.phenotype.kinetic.dir;
+        cast(sim, reg, { element: 'water', deliveries: ['projectile'], owner: 'ally', castId: 'tide', position: P(lead.position[0] + dx * 3, lead.position[2] + dz * 3), direction: [-dx, -dz] });
+      }
+      let heal = 0;
+      held = runBounded(sim, this.ticks - 4, () => { for (const i of sim.engine.live()) if (i.lineage.generation === 2) heal = Math.max(heal, i.phenotype.effect.heal); }) && held;
+      const gen2 = lineageNodes(sim).find(n => n.generation === 2);
+      const leaderIds = new Set(leaders.map(l => l.id));
+      const loops = refusedWith(sim, 'nature/symbiosis', 'fusion-loop');
+      return [check('the bolt forked into leaders (gen 1)', leaders.length >= 2 && leaders.every(l => l.lineage.generation === 1), leaders.length),
+        check('leaders inherited Symbiosis, not Leader Fork', leaders.length > 0 && inherited, leaders.map(l => l.modifiers)),
+        check('a gen-2 field descends from one leader and the allied tide', !!gen2 && gen2.parents.length === 2 && gen2.parents.some(p => leaderIds.has(p)) && gen2.parents.includes('m:tide'), gen2?.parents),
+        check('its roots are the bolt and the tide', !!gen2 && sameSet(gen2.roots, ['m:ray', 'm:tide']), gen2?.roots),
+        check('the gen-2 field mends', heal > 0, heal),
+        check('a sibling leader was refused re-merging with its own lineage', loops.length >= 1 && loops.every(l => leaderIds.has(l.instanceId) && !gen2?.parents.includes(l.instanceId)), loops.map(l => l.instanceId)),
+        check('every root stayed under its energy and damage ceilings on every tick', held)];
+    }
+  },
+  {
+    id: 'shard-accretion-bloom', title: 'A facet shard is swallowed by an allied earth bolt (gen 2), and the mass carries Symbiosis into an allied tide (gen 3)',
+    categories: ['lineage', 'ability'], ticks: 50,
+    run(sim, reg) {
+      cast(sim, reg, { element: 'crystal', deliveries: ['projectile'], castId: 'volley', direction: [1, 0], modifiers: ['crystal/facet-split'] });
+      let held = runBounded(sim, 20);
+      // The ally answers down the same lane: an earth bolt flying back to meet the shards, and a water bolt behind them.
+      cast(sim, reg, { element: 'earth', deliveries: ['projectile'], owner: 'ally', castId: 'boulder', position: P(26, 0), direction: [-1, 0], modifiers: ['gravity/accretion-merge', 'nature/symbiosis'] });
+      cast(sim, reg, { element: 'water', deliveries: ['projectile'], owner: 'ally', castId: 'tide', position: P(6, 0.2), direction: [1, 0] });
+      let massMods = null;
+      held = runBounded(sim, this.ticks - 20, () => { const m = sim.engine.live().find(i => i.lineage.generation === 2); if (m) massMods = [...m.modifiers]; }) && held;
+      const nodes = lineageNodes(sim);
+      const shards = nodes.filter(n => n.parents.includes('m:volley'));
+      const gen2 = nodes.find(n => n.generation === 2);
+      const gen3 = nodes.find(n => n.generation === 3);
+      const live3 = gen3 && sim.engine.instances.get(gen3.id);
+      const tightest = gen3 ? Math.min(...gen3.roots.map(r => sim.engine.ledger.root(r).energyCap)) : 0;
+      return [check('the volley split into shards (gen 1)', shards.length >= 2 && shards.every(n => n.generation === 1), shards.length),
+        check('the earth bolt swallowed one shard: a gen-2 mass of the boulder and a shard', !!gen2 && gen2.parents.includes('m:boulder') && gen2.parents.some(p => shards.some(n => n.id === p)) && sameSet(gen2.roots, ['m:boulder', 'm:volley']), gen2?.parents),
+        check('the mass carried Symbiosis on (Accretion Merge was spent)', !!massMods && massMods.includes('nature/symbiosis') && !massMods.includes('gravity/accretion-merge'), massMods),
+        check('a gen-3 field descends from the mass and the tide, with three roots', !!gen3 && gen3.parents.includes(gen2?.id) && gen3.parents.includes('m:tide') && sameSet(gen3.roots, ['m:boulder', 'm:tide', 'm:volley']), gen3?.roots),
+        check('the gen-3 field holds no more than its tightest root ceiling', !!live3 && live3.phenotype.energetic.energy <= tightest, { energy: live3?.phenotype.energetic.energy, tightest }),
+        check('every root stayed under its energy and damage ceilings on every tick', held)];
+    }
+  },
+  {
+    id: 'tidal-cascade', title: 'Allied flows pour into one tide pool, generation by generation, until the lineage depth bound (4) refuses the fifth merge',
+    categories: ['lineage', 'ability'], ticks: 52,
+    run(sim, reg) {
+      cast(sim, reg, { element: 'water', deliveries: ['projectile'], castId: 'tide', modifiers: ['water/confluence'] });
+      cast(sim, reg, { element: 'frost', deliveries: ['projectile'], owner: 'ally', castId: 'lance', position: P(0.3, 0.4) });
+      const pool = () => sim.engine.live().filter(i => i.lineage.parents.length === 2).sort((a, b) => b.lineage.generation - a.lineage.generation)[0] ?? null;
+      const inputs = [['water', 'swell'], ['frost', 'rime'], ['nature', 'bloom'], ['water', 'surge']];
+      let held = true;
+      for (const [element, castId] of inputs) {
+        held = runBounded(sim, 8) && held;
+        // Each ally bolt is fired from just behind the pool, straight into it.
+        const at = pool()?.position ?? [0, 0, 0];
+        cast(sim, reg, { element, deliveries: ['projectile'], owner: 'ally', castId, position: P(at[0], at[2] - 3), modifiers: ['water/confluence'] });
+      }
+      held = runBounded(sim, this.ticks - 8 * inputs.length) && held;
+      const fused = lineageNodes(sim).filter(n => n.parents.length === 2).sort((a, b) => a.generation - b.generation);
+      const chained = fused.every((n, k) => n.generation === k + 1 && (k === 0 || n.parents.includes(fused[k - 1].id)));
+      const last = fused[fused.length - 1];
+      const surge = sim.engine.ledger.node('m:surge');
+      const live = last && sim.engine.instances.get(last.id);
+      const tightest = last ? Math.min(...last.roots.map(r => sim.engine.ledger.root(r).energyCap)) : 0;
+      return [check('four merges, each one generation deeper than the pool it joined', fused.length === 4 && chained, fused.map(n => n.generation)),
+        check('the gen-4 pool has five roots', !!last && last.generation === 4 && last.roots.length === 5, last?.roots),
+        check('the fifth merge was refused at the depth bound', refusedWith(sim, 'water/confluence', 'max-lineage-depth').length >= 1 && maxGeneration(sim) === 4, maxGeneration(sim)),
+        check('the refused bolt stayed its own root, with no children', !!surge && surge.generation === 0 && surge.children.length === 0 && surge.termination?.reason !== 'fused', surge?.termination),
+        check('five casts poured in, yet the pool holds no more than its tightest root ceiling', !!live && live.phenotype.energetic.energy <= tightest, { energy: live?.phenotype.energetic.energy, tightest }),
+        check('every root stayed under its energy and damage ceilings on every tick', held)];
+    }
+  },
+  {
+    id: 'echo-accretion', title: 'A sound bolt over hard ground throws an echo (gen 1); an allied gravity bolt swallows the echo into a gen-2 mass',
+    categories: ['lineage', 'world', 'ability'], ticks: 32,
+    run(sim, reg) {
+      cast(sim, reg, { element: 'sound', deliveries: ['projectile'], castId: 'chime', direction: [1, 0], modifiers: ['sound/echo-choir'] });
+      let held = runBounded(sim, 2);
+      const echo = sim.engine.live().find(i => i.lineage.parents.includes('m:chime'));
+      const ground = echo?.world?.parameters.stability ?? null;
+      // The ally fires north from beside its own position, across the echo left behind the bolt.
+      cast(sim, reg, { element: 'gravity', deliveries: ['projectile'], owner: 'ally', castId: 'mass', position: P(0.9, -3), direction: [0, 1], modifiers: ['gravity/accretion-merge'] });
+      let sound = 0;
+      held = runBounded(sim, this.ticks - 2, () => { for (const i of sim.engine.live()) if (i.lineage.generation === 2) sound = Math.max(sound, i.phenotype.elemental.composition.sound ?? 0); }) && held;
+      const gen2 = lineageNodes(sim).find(n => n.generation === 2);
+      return [check('hard ground threw an echo pulse (gen 1)', !!echo && echo.phenotype.delivery === 'pulse' && echo.lineage.generation === 1 && ground >= 0.7, { delivery: echo?.phenotype.delivery, ground }),
+        check('the gravity bolt swallowed the echo, not the bolt: a gen-2 mass', !!gen2 && gen2.parents.includes('m:mass') && gen2.parents.includes(echo?.id) && !gen2.parents.includes('m:chime'), gen2?.parents),
+        check('its roots are the sound bolt and the gravity bolt', !!gen2 && sameSet(gen2.roots, ['m:chime', 'm:mass']), gen2?.roots),
+        check('the mass carries the echo\'s sound', sound > 0, sound),
+        check('every root stayed under its energy and damage ceilings on every tick', held)];
+    }
+  },
+  {
+    id: 'decoy-accretion', title: 'An allied gravity bolt swallows an empty mirror decoy (gen 2): the merged mass gains no payload from the copy',
+    categories: ['lineage', 'ability'], ticks: 36,
+    run(sim, reg) {
+      cast(sim, reg, { element: 'illusion', deliveries: ['projectile'], castId: 'glamour', direction: [1, 0], modifiers: ['illusion/mirror-decoys'] });
+      let held = runBounded(sim, 6);
+      const copies = sim.engine.live().filter(i => i.lineage.parents.includes('m:glamour'));
+      const decoy = copies.find(i => i.phenotype.targeting.mode === 'lure');
+      // The ally fires straight back down the decoy's line.
+      const { id } = decoy
+        ? cast(sim, reg, { element: 'gravity', deliveries: ['projectile'], owner: 'ally', castId: 'mass', position: P(decoy.position[0] + decoy.phenotype.kinetic.dir[0] * 5, decoy.position[2] + decoy.phenotype.kinetic.dir[1] * 5), direction: decoy.phenotype.kinetic.dir.map(v => -v), modifiers: ['gravity/accretion-merge'] })
+        : { id: null };
+      const own = id ? sim.engine.instances.get(id).phenotype.effect.damage : null;
+      let merged = null;
+      held = runBounded(sim, this.ticks - 6, () => { for (const i of sim.engine.live()) if (i.lineage.generation === 2) merged = i.phenotype.effect.damage; }) && held;
+      const gen2 = lineageNodes(sim).find(n => n.generation === 2);
+      return [check('three copies, exactly one carrying the payload', copies.length === 3 && copies.filter(c => c.phenotype.effect.damage > 0).length === 1, copies.map(c => c.phenotype.effect.damage)),
+        check('the gravity bolt swallowed a decoy: a gen-2 mass', !!gen2 && gen2.parents.includes('m:mass') && gen2.parents.includes(decoy?.id) && sameSet(gen2.roots, ['m:glamour', 'm:mass']), gen2?.parents),
+        check('no payload stacking: the mass hits exactly as hard as the gravity bolt alone', merged !== null && merged === own, { own, merged }),
+        check('every root stayed under its energy and damage ceilings on every tick', held)];
     }
   }
 ]);
