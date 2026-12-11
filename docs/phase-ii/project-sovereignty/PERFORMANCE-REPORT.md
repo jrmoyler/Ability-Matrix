@@ -2,7 +2,7 @@
 
 Run `node --expose-gc tools/profile-sovereignty.mjs`. This sample used v24.24.0 on an AMD EPYC 9V74 80-Core Processor in a shared Linux environment. Elapsed CPU workload times include scheduler and garbage collection pauses. Each percentile is the nearest rank. These are headless measurements. No rendering, GPU memory, thermal, actual touch or input-to-display measurements were taken by this script.
 
-## Domain tick costs in milliseconds
+## Initial draft domain tick costs in milliseconds
 
 The 60 Hz timer covers the domain step, a contest action every 15 ticks and a batch of entity observations. The budget is 16.67 ms before other gameplay and rendering. Grid rows use static cylinders 24 units apart. Clusters have coincident cylinders following drifting owners, up to 16 per cluster. All cases cycle the signature rules with common four-unit geometry and extended maintenance budgets for controlled comparisons. Swept probes cross 14 units per tick. The long run alternates challengers rather than transferring ownership repeatedly. Max affected counts probes with at least one active rule. Each 120-tick run represents two simulated seconds.
 
@@ -38,7 +38,7 @@ Every third tick a separate pass rebuilds the same DomainIndex, queries and narr
 
 Every row asserts zero remaining domain instances and zero memberships after cancellation plus 13 ticks. The core permits 64 domains, 16 overlapping and 192 sampled entities. These are admission ceilings. Keep dense workloads behind the development flag pending tail-latency and hardware verification.
 
-## Combined simulation
+## Initial draft combined simulation
 
 The same deterministic cast stream drives 180 UCSM ticks per row with live genomes, all modifiers armed, two opposing teams, initial Genesis deposits and repeated Catalyst contact pairs. Each row has a separate 45-tick warmup. The enabled host runs two domain ticks per UCSM tick. Counts are cumulative over six simulated seconds at 30 Hz. Cast and trigger submission happen outside the timer. The mixed run measures the headless simulation with the territory host attached. It does not measure regular arena rendering or manual input.
 
@@ -66,8 +66,22 @@ Values are milliseconds. [All paired observations](stress.json) include schedule
 
 [Ten sampled frames per element](evidence/arena-frames.json) include renderer calls and geometry and texture counts. Each strip drives a real Linear ice cast, adds a rival, suppresses, cancels and checks zero remaining territories and a matching detached replay. Sampling deliberately advances UCSM between draws. These captures cannot measure display FPS, wall-clock input latency or GPU memory. Some initial attempts crashed under concurrent browser workloads. Disabling background warmup and splitting the capture into smaller batches allowed completion. The individual mesh disposal tests cover resources owned by the domain renderer.
 
-Observed draws ranged from 122 to 154 across the entire scene.
+Observed draws ranged from 123 to 154 across the entire scene.
 
-Observed geometry ranged from 50 to 52 across the entire scene.
+Observed geometry ranged from 50 to 54 across the entire scene.
 
 The renderer reported 37 textures throughout.
+
+## Pre-merge retest
+
+[Three full runs after hardening](remediation-performance.json) use the same headless profiler. Each moving cluster had 64 domains, 192 affected probes, 480 pairs and zero remaining instances after teardown. Times in milliseconds.
+
+| Run | Moving p50 | Moving p95 | Moving p99 | Moving max | Mixed host on p95 | Mixed host on max |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 3.92 | 62.01 | 191.54 | 221.33 | 4.65 | 6.96 |
+| 2 | 3.87 | 10.26 | 120.59 | 171.56 | 4.08 | 7.20 |
+| 3 | 3.79 | 5.26 | 6.85 | 8.95 | 4.04 | 16.48 |
+
+Two runs exceeded the 16.67 ms domain budget. The measurements do not isolate scheduler pauses from simulation costs. Do not certify the ceiling from the third run. The enabled mixed workload now produced 76 peak instances, 871 mutations, 49 resolved reactions and three deposits. Those counters differ from the initial draft after contact and controller lifetime changes. Treat timing comparisons as different gameplay outcomes. The 46 fixed scenario reports remained unchanged.
+
+The signal renderer adds one draw per visible territory. It reuses a 33-point buffer and probes at most 256 perimeter points in total per refreshed observation. The relief geometry tests cap high and reduced detail at 22,000 and 6,000 triangles per canonical signature. These are geometry bounds, not frame-rate guarantees. One concurrent software WebGL batch crashed. All eight missing cases succeeded on retry.

@@ -227,3 +227,119 @@ test('every signature round-trips moving poses and escrow through natural expiry
     assert.deepEqual(e.instances,[]);
   }
 });
+
+test('recomputed checksums cannot admit forged geometry, clocks, lineage, escrow or anchors',async()=>{
+  const {hashOf}=await import('../packs/sandbox/src/metamorphosis/determinism.js');
+  const e=new DomainEngine();
+  e.create(def,cast('A'));
+  e.create(def,cast('B'));
+  e.step();
+  const before=e.hash();
+  for (const edit of [
+    d=>d.boundary={kind:'sphere',r:20},
+    d=>d.previousBoundary={kind:'cylinder',r:1e20},
+    d=>d.expirationTick++,
+    d=>d.createdTick=-1,
+    d=>d.state='FORMING',
+    d=>d.integrity=0,
+    d=>d.budget+=1,
+    d=>d.ownerId=null,
+    d=>d.anchor.integrity=0,
+    d=>d.anchor=null,
+    d=>d.depth=5,
+    d=>d.parentId=d.id,
+    d=>d.rootId='fake',
+    d=>d.capture={teamId:'B',actorId:'e',tick:1,progress:999},
+    d=>d.absorbedBy='nobody',
+    d=>d.conflict={type:'fragment',otherId:'fake'},
+    (_,s)=>s.instances.reverse(),
+    (d,s)=>s.pending.push({id:d.id,tick:99999,action:{}}),
+    (_,s)=>s.tick=Number.MAX_SAFE_INTEGER
+  ]){
+    const snapshot=e.snapshot();
+    edit(snapshot.data.instances[0],snapshot.data);
+    snapshot.checksum=hashOf(snapshot.data);
+    assert.throws(()=>e.restore(snapshot));
+    assert.equal(e.hash(),before);
+  }
+});
+
+test('removal withdraws a multi-anchor dependency and capture keeps explicit follow targets',()=>{
+  const e=new DomainEngine();
+  const follows={...def,boundary:{...def.boundary,motion:'follow'}};
+  const multi=e.create({...follows,boundary:{...follows.boundary,followIds:['left','right']}},cast('a'));
+  const single=e.create(follows,{...cast('b'),followId:'cart'});
+  e.step({left:[-1,0,0],right:[1,0,0],cart:[5,0,0]});
+  e.removeOwner('right');
+  assert.equal(e.instances.find(d=>d.id===multi.id).state,'COLLAPSING');
+  const transfer={type:'transfer',actorId:'ally',ownerId:'new',teamId:'B'};
+  assert.equal(e.action(single.id,{...transfer,ownerId:null}).ok,false);
+  assert.ok(e.action(single.id,transfer).ok);
+  e.removeOwner('ally');
+  e.step({cart:[6,0,0],new:[10,0,0]});
+  assert.deepEqual(e.instances.find(d=>d.id===single.id).origin,[6,0,0]);
+  assert.equal(new DomainEngine().restore(e.snapshot()).hash(),e.hash());
+  e.removeOwner('cart');
+  assert.deepEqual(e.facts([6,0,0]).domainIds,[]);
+});
+
+test('surviving descendants reserve their original causal identity',()=>{
+  const e=new DomainEngine();
+  const parent={...def,duration:1,formation:0};
+  const {id}=e.create(parent,cast('root'));
+  assert.ok(e.create(def,{...cast('child'),parentId:id}).ok);
+  run(e,2);
+  assert.equal(e.create(parent,cast('root')).reason,'duplicate-cast');
+  assert.equal(new DomainEngine().restore(e.snapshot()).hash(),e.hash());
+  run(e,12);
+  assert.ok(e.create(parent,cast('root')).ok);
+});
+
+test('structural results survive rollback and do not depend on simultaneous admission order',()=>{
+  for(const conflict of ['fragment','fuse','displace','collapse']){
+    const play=reverse=>{
+      const e=new DomainEngine(),definition={...def,conflict};
+      const requests=[cast('A'),cast('B',conflict==='fuse'?'ally':'other',[1,0,0])];
+      if(reverse)requests.reverse();
+      e.createBatch(requests.map(request=>({definition,request})));
+      e.step();
+      const copy=new DomainEngine().restore(JSON.parse(JSON.stringify(e.snapshot())));
+      if(conflict==='fuse'){
+        const action={type:'suppress',ticks:3,actorId:'enemy'};
+        for(const engine of [copy,e]) assert.ok(engine.action(engine.instances[1].id,action).ok);
+        assert.deepEqual(first(e).boundary,def.boundary);
+      }
+      for(let i=0;i<15;i++){
+        copy.step();
+        e.step();
+        assert.equal(copy.hash(),e.hash());
+      }
+      return e.hash();
+    };
+    assert.equal(play(false),play(true));
+  }
+});
+
+test('neutral contact cannot trigger an authored hostile collapse or fragment',()=>{
+  const e=new DomainEngine();
+  e.create({...def,conflict:'collapse'},cast('A'));
+  e.create({...def,conflict:'fragment'},{...cast('B','other'),teamId:null});
+  e.step();
+  assert.ok(e.instances.every(d=>d.state==='ACTIVE' && !d.conflict));
+});
+
+test('a separate structural probe cannot clear the movement density guard',()=>{
+  const e=new DomainEngine();
+  const entries=[{definition:{...def,conflict:'fuse'},request:cast('remote','remote',[500,0,0])}];
+  const positions={};
+  for(let i=0;i<=LIMITS.overlap;i++){
+    const id='follower'+i;
+    entries.push({definition:{...def,boundary:{...def.boundary,motion:'follow'}},request:cast(id,id,[i*8,0,0])});
+    positions[id]=zero;
+  }
+  assert.ok(e.createBatch(entries).every(r=>r.ok));
+  e.step(positions);
+  assert.equal(e.facts(zero).domainIds.length,LIMITS.overlap);
+  assert.equal(e.instances.filter(d=>d.terminationReason==='movement-overflow').length,1);
+  assert.equal(new DomainEngine().restore(e.snapshot()).hash(),e.hash());
+});

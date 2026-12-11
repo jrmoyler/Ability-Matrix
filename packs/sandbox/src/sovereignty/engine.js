@@ -21,7 +21,7 @@ const stateOf = (d,t) => d.suppressedUntil > t || d.absorbedBy ? 'SUPPRESSED'
 const volume = d => !terminal.has(d.state);
 const snapshotVersion = 'ability-matrix/territories@1';
 
-function copyData(obj,left=1024) {
+export function copyData(obj,left=1024) {
   // No functions, NaN, cyclic references, class instances or lossy JSON coercions.
 
   function check(v,depth) {
@@ -30,7 +30,8 @@ function copyData(obj,left=1024) {
     if (!v || typeof v !== 'object' || !(Array.isArray(v) || Object.getPrototypeOf(v) === Object.prototype))
       throw Error('invalid-data');
     const keys=Object.keys(v);
-    if (keys.length > left || (Array.isArray(v) && keys.length !== v.length)) throw Error('data-budget');
+    if (keys.length > left || (Array.isArray(v) && (keys.length !== v.length ||
+        keys.some((k,index)=>k!==String(index))))) throw Error('data-budget');
     for (const key of keys) {
       if (key.length>128 || !Object.hasOwn(Object.getOwnPropertyDescriptor(v,key),'value')) throw Error('invalid-data');
       check(v[key],depth+1);
@@ -38,6 +39,123 @@ function copyData(obj,left=1024) {
   }
   check(obj,0);
   return structuredClone(obj);
+}
+
+// The same constructor checks structural geometry at commit and restoration.
+// Only a union depends on a surviving peer. Concessions remain after it leaves.
+function structuralBoundary(d,other) {
+  const {conflict:type,boundary:b}=d.definition;
+  if (b.kind!=='cylinder' || (b.motion && b.motion!=='static')) return null;
+  const {r,height=2*r}=b;
+  let offset;
+  if (other) {
+    const peer=other.definition.boundary;
+    offset=other.origin.map((x,i)=>x-d.origin[i]);
+    if (Math.hypot(offset[0],offset[2])>r+peer.r ||
+        Math.abs(offset[1])>(height+(peer.height??2*peer.r))/2) return null;
+  }
+  if (type==='fuse') {
+    if (!other || canonicalStringify(d.definition)!==canonicalStringify(other.definition)) return null;
+    const union={kind:'composite',r,parts:[b,{...b,offset}]};
+    try { validateBoundary(union); } catch { return null; }
+    return union;
+  }
+  if (type==='fragment' && r>=.3) return {kind:'composite',r,parts:[-1,1].map(sign=>({
+    kind:'cylinder',r:r*.4,height,offset:[sign*r*.55,0,0]
+  }))};
+  if (type==='displace' && r>=.2) return {...b,r:r*.5,height};
+  return type==='collapse' ? b : null;
+}
+
+function checkSnapshot(ok) {
+  if (!ok) throw Error('invalid-snapshot');
+}
+const integerIn=(x,min,max)=>Number.isSafeInteger(x) && x>=min && x<=max;
+const within=(x,min,max)=>Number.isFinite(x) && x>=min && x<=max;
+const sameData=(a,b)=>canonicalStringify(a)===canonicalStringify(b);
+
+function validatePose(d,byId,tick) {
+  const b=d.definition.boundary;
+  checkSnapshot(point(d.origin));
+  const moving=b.motion && b.motion!=='static';
+  if (moving && volume(d) && tick>d.createdTick) checkSnapshot(d.previousOrigin && d.previousBoundary);
+  if (d.previousOrigin!=null || d.previousBoundary!=null) {
+    checkSnapshot(moving && point(d.previousOrigin) && d.previousBoundary);
+    validateBoundary(d.previousBoundary);
+    // Follow has translation only. Scaling and rotation also keep the same
+    // origin, and cannot substitute a different shape for the previous sweep.
+    if (b.motion==='follow') checkSnapshot(sameData(b,d.previousBoundary));
+    else {
+      checkSnapshot(sameData(d.previousOrigin,d.origin));
+      const age=Math.min(tick,d.expirationTick-1,d.collapseTick??Infinity)-d.createdTick;
+      const pose=t=>t===0?b:advanceBoundary(d,t).boundary;
+      checkSnapshot([1,2,3].some(n=>age>=n && sameData(d.previousBoundary,pose(age-n))));
+    }
+  }
+  validateBoundary(d.boundary);
+  if (d.conflict) {
+    const {type,otherId}=d.conflict;
+    checkSnapshot(type===d.definition.conflict && typeof otherId==='string' && otherId!==d.id);
+    const peer=type==='fuse'?byId.get(otherId):null;
+    if (type==='fuse') {
+      checkSnapshot(live.has(d.state) && peer?.conflict?.type==='fuse' && peer.conflict.otherId===d.id &&
+        d.teamId!==null && peer.teamId===d.teamId && d.suppressedUntil<=tick &&
+        (d.absorbedBy===otherId ? !peer.absorbedBy && order(peer,d)<0 : peer.absorbedBy===d.id && order(d,peer)<0));
+    } else checkSnapshot(!d.absorbedBy && (type!=='collapse' || d.state==='COLLAPSING'));
+    const generated=structuralBoundary(d,peer);
+    checkSnapshot(generated && sameData(d.boundary,d.absorbedBy?b:generated));
+  } else {
+    checkSnapshot(!d.absorbedBy);
+    const age=Math.min(tick,d.expirationTick-1,d.collapseTick??Infinity)-d.createdTick;
+    const matches=t=>sameData(t?advanceBoundary(d,t).boundary:b,d.boundary);
+    checkSnapshot(matches(age) || (d.state==='COLLAPSING' && age>0 && matches(age-1)));
+  }
+}
+
+function validateInstance(d,byId,{tick,seed,accounts}) {
+  const def=d.definition;
+  validateDefinition(def);
+  checkSnapshot(token(d.castId) && token(d.abilityId) && d.id===JSON.stringify([def.id,d.castId]) &&
+    d.randomState===seedFrom(seed,d.id) && token(d.originalOwnerId) && Object.hasOwn(accounts,d.originalOwnerId) &&
+    (d.ownerId===null ? d.teamId===null : token(d.ownerId) && (d.teamId===null || token(d.teamId))) &&
+    (d.followId===null || token(d.followId)) && (d.pinnedFollowId==null || (token(d.pinnedFollowId) && d.followId===d.pinnedFollowId)));
+  checkSnapshot(integerIn(d.createdTick,0,tick) && d.activationTick===d.createdTick+def.formation &&
+    d.expirationTick===d.activationTick+def.duration && integerIn(d.lockedUntil,0,tick+60) &&
+    integerIn(d.suppressedUntil,0,tick+180));
+  checkSnapshot(within(d.budget,0,def.budget) && within(d.spent,def.cost,def.cost+def.budget+1e-6) &&
+    Math.abs(d.spent+d.budget-def.cost-def.budget)<1e-5 && within(d.integrity,0,def.integrity));
+  if (d.state==='COLLAPSING') {
+    checkSnapshot(token(d.terminationReason) && integerIn(d.collapseTick,Math.max(d.createdTick,tick-LIMITS.collapse+1),
+      Math.min(d.expirationTick,tick)));
+  } else if (d.state==='EXPIRED') {
+    checkSnapshot(d.expirationTick===tick && d.terminationReason==='lifetime');
+  } else {
+    checkSnapshot(d.integrity>0 && d.terminationReason===null && d.collapseTick==null && tick<d.expirationTick &&
+      d.state===(tick<d.activationTick?'FORMING':stateOf(d,tick)) &&
+      d.budget<=def.budget-def.maintenance*Math.max(0,tick-d.activationTick+1)+1e-6);
+  }
+  if (d.capture) {
+    const c=d.capture;
+    checkSnapshot(def.contestable && token(c.actorId) && token(c.teamId) && c.actorId!==d.ownerId &&
+      c.teamId!==d.teamId && c.progress>0 && c.progress<100 && Number.isFinite(c.progress) &&
+      integerIn(c.tick,d.activationTick,tick));
+  }
+  if (def.anchor) {
+    checkSnapshot(d.anchor && (token(d.anchor.id) || d.anchor.id===d.id+'@anchor') && point(d.anchor.position) &&
+      within(d.anchor.integrity,0,def.integrity) && (!volume(d) || d.anchor.integrity>0));
+  } else checkSnapshot(d.anchor===null);
+  checkSnapshot(integerIn(d.children,0,LIMITS.children) && integerIn(d.depth,0,LIMITS.depth));
+  if (!d.depth) checkSnapshot(d.rootId===d.id && d.parentId===null);
+  else {
+    checkSnapshot(typeof d.parentId==='string' && typeof d.rootId==='string' && d.parentId!==d.id && d.rootId!==d.id &&
+      (d.parentId===d.rootId)===(d.depth===1));
+    const parent=byId.get(d.parentId), root=byId.get(d.rootId);
+    // A child may be intentionally persistent after its creator has expired.
+    if (parent) checkSnapshot(parent.depth===d.depth-1 && parent.rootId===d.rootId && parent.createdTick<=d.createdTick);
+    if (root) checkSnapshot(root.depth===0 && root.createdTick<=d.createdTick);
+  }
+  validatePose(d,byId,tick);
+  deepFreeze(def);
 }
 
 export class DomainEngine {
@@ -128,7 +246,8 @@ export class DomainEngine {
     const {ownerId,teamId=ownerId,castId,origin} = req;
     const all = this.#s.instances;
     const id = JSON.stringify([def.id,castId]);
-    if (all.some(d => d.id === id)) return result(id,'duplicate-cast');
+    // A surviving descendant still owns its recorded parent and root identity.
+    if (all.some(d => d.id === id || d.parentId===id || d.rootId===id)) return result(id,'duplicate-cast');
     if (all.length >= LIMITS.domains) return result(id,'domain-limit');
     if (all.filter(d=>d.ownerId===ownerId).length >= LIMITS.owner) return result(id,'owner-limit');
     if (!Object.hasOwn(this.#s.accounts,ownerId) && Object.keys(this.#s.accounts).length >= LIMITS.accounts)
@@ -142,6 +261,7 @@ export class DomainEngine {
     const d = {
       id,definition:def,castId,abilityId:req.abilityId??def.id,origin,boundary:def.boundary,
       originalOwnerId:ownerId,ownerId,teamId,followId:req.followId??def.boundary.followId??ownerId,
+      ...(req.followId?{pinnedFollowId:req.followId}:{}),
       parentId:parent?.id??null,rootId:parent?.rootId??id,depth:parent?parent.depth+1:0,children:0,
       createdTick:this.tick,activationTick,expirationTick:activationTick+def.duration,
       integrity:def.integrity,budget:def.budget,spent:def.cost,randomState:seedFrom(this.#s.seed,id),
@@ -200,8 +320,12 @@ export class DomainEngine {
     return result(id);
   }
   removeOwner(ownerId) {
-    for (const d of this.#s.instances) if (volume(d) && (d.anchor?.id===ownerId || d.ownerId===ownerId ||
-      (d.boundary.motion==='follow' && d.followId===ownerId))) this.#collapse(d,'owner-removed');
+    if (!token(ownerId) && !this.#s.instances.some(d=>d.anchor && d.anchor.id===ownerId)) return;
+    for (const d of this.#s.instances) {
+      const dependency=d.boundary.motion==='follow' && (d.boundary.followIds??[d.followId]).includes(ownerId);
+      if (volume(d) && (d.anchor?.id===ownerId || d.ownerId===ownerId || dependency))
+        this.#collapse(d,'owner-removed');
+    }
   }
   queue(id,action,tick=this.tick+1) {
     if (!this.#accept()) return result(id,'command-limit');
@@ -230,7 +354,13 @@ export class DomainEngine {
     d.teamId=teamId;
     d.capture=null;
     d.lockedUntil=this.tick+60;
-    if (d.boundary.motion==='follow' && !d.definition.boundary.followId) d.followId=ownerId;
+    if (d.boundary.motion==='follow' && !d.definition.boundary.followId && !d.pinnedFollowId && !d.boundary.followIds) {
+      d.followId=ownerId;
+      // An abandoned volume holds its current pose, never the preceding sweep.
+      d.previousOrigin=d.origin;
+      d.previousBoundary=d.boundary;
+      this.#invalidate(true);
+    }
     this.#state(d,stateOf(d,this.tick));
     return result(d.id);
   }
@@ -243,7 +373,7 @@ export class DomainEngine {
     this.#invalidate();
     switch(type) {
       case 'transfer': case 'abandon':
-        if (!owner || d.lockedUntil>this.tick || !d.definition.contestable || d.conflict?.type==='fuse')
+        if (!owner || (type==='transfer' && !token(a.ownerId)) || d.lockedUntil>this.tick || !d.definition.contestable || d.conflict?.type==='fuse')
           return result(id,'transfer-denied');
         return type==='abandon' ? this.#transfer(d,null,null,actorId)
           : this.#transfer(d,a.ownerId,a.teamId,actorId);
@@ -305,30 +435,20 @@ export class DomainEngine {
       this.#reindex();
       for (const other of this.#index.overlaps(d).sort(order)) {
         if (!eligible(other) || occupied.has(other.id)) continue;
-        const same=d.teamId!==null && d.teamId===other.teamId;
-        if (same !== (type==='fuse')) continue;
-        const {r,height=2*r}=d.boundary;
-        const b=other.boundary;
-        const offset=other.origin.map((x,i)=>x-d.origin[i]);
-        if (Math.hypot(offset[0],offset[2])>r+b.r || Math.abs(offset[1])>(height+(b.height??2*b.r))/2) continue;
+        // Neutral territory has no hostile allegiance. An owner cannot
+        // automatically splinter their own second field by changing teams.
+        if (d.teamId===null || other.teamId===null) continue;
+        const same=d.teamId===other.teamId;
+        if (same !== (type==='fuse') || (!same && d.ownerId===other.ownerId)) continue;
+        const boundary=structuralBoundary(d,other);
+        if (!boundary) continue;
         if (type==='fuse') {
-          if (other.definition.conflict!=='fuse' || d.definition.id!==other.definition.id ||
-              canonicalStringify(d.definition)!==canonicalStringify(other.definition)) continue;
-          const union={kind:'composite',r,parts:[d.boundary,{...b,offset}]};
-          try {validateBoundary(union);} catch {continue;}
-          d.boundary=union;
           other.absorbedBy=d.id;
           other.conflict={type,otherId:d.id};
           this.#state(other,'SUPPRESSED','fuse');
-        } else if (type==='fragment' && r>=.3) {
-          d.boundary={kind:'composite',r,parts:[-1,1].map(sign=>({
-            kind:'cylinder',r:r*.4,height,offset:[sign*r*.55,0,0]
-          }))};
-        } else if (type==='displace' && r>=.2) {
-          // Concede the outer band, without moving actors or extending influence.
-          d.boundary={...d.boundary,r:r*.5};
-        } else if (type==='collapse') this.#collapse(d,'conflict');
-        else continue;
+        }
+        if (type==='collapse') this.#collapse(d,'conflict');
+        else d.boundary=boundary;
         this.#event(d.id,type,{otherId:other.id});
         d.conflict={type,otherId:other.id};
         occupied.add(d.id);
@@ -386,8 +506,11 @@ export class DomainEngine {
       this.#state(d,stateOf(d,s.tick));
     }
     s.instances=s.instances.filter(d=>d.state!=='DISPOSED');
+    // Structural candidate queries may rebuild (and clear) the dirty index
+    // even when they find no actual contact. Density still needs admission.
+    const spatialChanged=this.#dirty;
     this.#conflicts();
-    if (this.#dirty) {
+    if (spatialChanged || this.#dirty) {
       this.#reindex();
       // Simultaneous movement may exceed admission density. Retire excess
       // volumes in reverse stable order, independent of insertion history.
@@ -432,27 +555,39 @@ export class DomainEngine {
   hash() { return hashOf(this.#s); }
   restore(snapshot) {
     const {version,data,checksum}=copyData(snapshot,500000);
-    if (version!==snapshotVersion || hashOf(data)!==checksum || !Number.isSafeInteger(data.tick) || data.tick<0 ||
-        data.instances.length>LIMITS.domains || data.history.length>LIMITS.history || data.pending.length>LIMITS.pending ||
-        new Set(data.instances.map(d=>d.id)).size!==data.instances.length) throw Error('invalid-snapshot');
-    if (!Number.isInteger(data.commands) || data.commands<0 || data.commands>LIMITS.commands ||
-        data.pending.some(item=>!Number.isSafeInteger(item.tick) || item.tick<=data.tick ||
-          !data.instances.some(d=>d.id===item.id && volume(d)))) throw Error('invalid-snapshot');
-    // A checksum detects replay corruption, not a hostile host. Recheck the
-    // authored limits before making any restored geometry queryable.
+    checkSnapshot(version===snapshotVersion && hashOf(data)===checksum &&
+      integerIn(data.tick,0,Number.MAX_SAFE_INTEGER-3900) && integerIn(data.commands,0,LIMITS.commands) &&
+      Number.isSafeInteger(data.seed) && data.accounts && !Array.isArray(data.accounts) &&
+      Array.isArray(data.instances) && data.instances.length<=LIMITS.domains &&
+      Array.isArray(data.history) && data.history.length<=LIMITS.history &&
+      Array.isArray(data.pending) && data.pending.length<=LIMITS.pending);
+    // A checksum detects corruption. Independently enforce the runtime invariants
+    // before admitting even a correctly checksummed snapshot to the spatial index.
     new DomainEngine({seed:data.seed,resources:data.accounts});
-    for (const d of data.instances) {
-      validateDefinition(d.definition);
-      if (['expand','contract','rotate'].includes(d.definition.boundary.motion)) {
-        const age=Math.min(data.tick,d.expirationTick-1,d.collapseTick??Infinity)-d.createdTick;
-        const matches=t=>canonicalStringify(t?advanceBoundary(d,t).boundary:d.definition.boundary)===canonicalStringify(d.boundary);
-        if (!matches(age) && !(d.state==='COLLAPSING' && age>0 && matches(age-1))) throw Error('invalid-motion');
-      } else validateBoundary(d.boundary);
-      if (!point(d.origin) || (d.previousOrigin && !point(d.previousOrigin)) ||
-          !['FORMING','EXPIRED','COLLAPSING',...live].includes(d.state) ||
-          d.budget<0 || d.budget>d.definition.budget || d.integrity<0 || d.integrity>d.definition.integrity)
-        throw Error('invalid-instance');
-      deepFreeze(d.definition);
+    const byId=new Map(data.instances.map(d=>[d.id,d]));
+    const counts=new Map(), children=new Map();
+    for (const [i,d] of data.instances.entries()) {
+      checkSnapshot(!i || order(data.instances[i-1],d)<0);
+      validateInstance(d,byId,data);
+      if (d.ownerId!==null) {
+        counts.set(d.ownerId,(counts.get(d.ownerId)??0)+1);
+        checkSnapshot(counts.get(d.ownerId)<=LIMITS.owner);
+      }
+      if (byId.has(d.parentId)) {
+        children.set(d.parentId,(children.get(d.parentId)??0)+1);
+        checkSnapshot(children.get(d.parentId)<=byId.get(d.parentId).children);
+      }
+    }
+    for (const item of data.pending) {
+      checkSnapshot(integerIn(item.tick,data.tick+1,data.tick+3900) && byId.has(item.id) &&
+        volume(byId.get(item.id)) && Object.hasOwn(item,'action') && canonicalStringify(item.action).length<=1024);
+    }
+    for (const event of data.history) checkSnapshot(integerIn(event.tick,0,data.tick) &&
+      typeof event.id==='string' && token(event.type));
+    if (data.instances.length>LIMITS.overlap) {
+      const index=new DomainIndex();
+      index.rebuild(data.instances.filter(volume));
+      for (const d of data.instances.filter(volume)) checkSnapshot(index.overlaps(d).length<LIMITS.overlap);
     }
     data.history.forEach(deepFreeze);
     this.#s=data;

@@ -5,7 +5,7 @@ import { mkdir,writeFile } from 'node:fs/promises';
 const { chromium }=await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const out=process.argv[2] || '/tmp/territory-strips';
 await mkdir(out,{recursive:true});
-const server=await createServer({root:'packs/sandbox',server:{host:'127.0.0.1',port:5216}});
+const server=await createServer({root:'packs/sandbox',server:{host:'127.0.0.1',port:5216,hmr:false}});
 await server.listen();
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--enable-unsafe-swiftshader']});
 try {
@@ -16,6 +16,7 @@ try {
     const source=await (await fetch(location.href)).text();
     const T=await import(source.match(/from "([^"]+three[^"]+)"/)[1]);
     const {DomainPresentation}=await import('/src/sovereignty/presentation.js');
+    const {observeEdges}=await import('/src/sovereignty/signals.js');
     const {DOMAINS}=await import('/src/sovereignty/catalog.js');
     const {DomainEngine}=await import('/src/sovereignty/engine.js');
     const {contains}=await import('/src/sovereignty/spatial.js');
@@ -48,9 +49,10 @@ try {
       const clips=[], span=new T.Box3();
       const p=new T.Vector3(), m=new T.Matrix4();
       const frame=label=>{
-        const f=primary()?engine.facts(inside(),{id:'away',teamId:'away',element:d.element}):null;
-        view.update(engine.instances,engine.tick,engine.history,false,f);
-        clips.push({label,instances:engine.instances,tick:engine.tick,history:engine.history,f});
+        const observer={id:'away',teamId:'away',element:d.element};
+        const edges=observeEdges(engine,observer,engine.instances);
+        view.update(engine.instances,engine.tick,engine.history,false,null,observer,edges);
+        clips.push({label,instances:engine.instances,tick:engine.tick,history:engine.history,observer,edges});
         for(const {mesh} of view.views.values()){
           mesh.updateMatrixWorld();
           m.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld);
@@ -81,8 +83,8 @@ try {
       camera.left=c.x-h*1.6;camera.right=c.x+h*1.6;
       camera.top=c.y+h;camera.bottom=c.y-h;
       camera.updateProjectionMatrix();
-      clips.forEach(({label,instances,tick,history,f},j)=>{
-        view.update(instances,tick,history,false,f);
+      clips.forEach(({label,instances,tick,history,observer,edges},j)=>{
+        view.update(instances,tick,history,false,null,observer,edges);
         renderer.render(scene,camera);
         const x=(j%5)*480,y=48+Math.floor(j/5)*344;
         ctx.drawImage(renderer.domElement,x,y);

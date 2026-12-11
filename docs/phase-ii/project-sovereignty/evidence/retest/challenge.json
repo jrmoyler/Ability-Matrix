@@ -1,0 +1,187 @@
+{
+  "attempts": [
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 40,
+        "progress": 25
+      },
+      "frame": {
+        "tick": 20,
+        "position": [
+          4.748,
+          0,
+          1.495
+        ],
+        "speed": 0,
+        "laws": {
+          "projectileVelocity": 0.72
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "rival",
+            "ability": "domain/water",
+            "origin": [
+              4.748,
+              0,
+              1.495
+            ],
+            "radius": 2.8,
+            "state": "CONTESTED",
+            "budget": 532
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ]
+      }
+    },
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 68,
+        "progress": 50
+      },
+      "frame": {
+        "tick": 48,
+        "position": [
+          4.748,
+          0,
+          1.495
+        ],
+        "speed": 0,
+        "laws": {
+          "projectileVelocity": 0.72
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "rival",
+            "ability": "domain/water",
+            "origin": [
+              4.748,
+              0,
+              1.495
+            ],
+            "radius": 2.8,
+            "state": "CONTESTED",
+            "budget": 504
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ]
+      }
+    },
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 96,
+        "progress": 75
+      },
+      "frame": {
+        "tick": 76,
+        "position": [
+          4.748,
+          0,
+          1.495
+        ],
+        "speed": 0,
+        "laws": {
+          "projectileVelocity": 0.72
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "rival",
+            "ability": "domain/water",
+            "origin": [
+              4.748,
+              0,
+              1.495
+            ],
+            "radius": 2.8,
+            "state": "CONTESTED",
+            "budget": 476
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ]
+      }
+    },
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 124,
+        "progress": 100
+      },
+      "frame": {
+        "tick": 104,
+        "position": [
+          4.748,
+          0,
+          1.495
+        ],
+        "speed": 0,
+        "laws": {
+          "movementSpeed": 1.23,
+          "resourceConsumption": 0.89
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "caster",
+            "ability": "domain/water",
+            "origin": [
+              4.748,
+              0,
+              1.495
+            ],
+            "radius": 2.8,
+            "state": "ACTIVE",
+            "budget": 448
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ]
+      }
+    }
+  ],
+  "blocked": {
+    "ok": false,
+    "reason": "challenge cooldown"
+  },
+  "replay": {
+    "ok": true,
+    "hash": "e6bfc936",
+    "commands": 109
+  },
+  "errors": []
+}

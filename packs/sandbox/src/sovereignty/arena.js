@@ -1,3 +1,4 @@
+import { observeEdges } from './signals.js';
 import { attemptFold } from './fold.js';
 import { TerritoryHost } from './host.js';
 import { DomainPresentation } from './presentation.js';
@@ -9,25 +10,44 @@ export function installArena(app) {
   if (matchMedia('(max-width:900px) and (max-height:480px)').matches) app.editor.gui.close();
   const view=new DomainPresentation(app.scene);
   host.fold=()=>attemptFold(app,host);
-  const foldKey=e=>{
-    if(e.code!=='KeyJ'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
+  host.playerChallenge=()=>{
+    if(app.paused || !app.combat.enabled || !app.character.root.visible || app._summonOut() ||
+       app.locomotion.dashing || app.abilities.active.length)
+      return host.lastResult={ok:false,reason:'challenge unavailable'};
+    return host.challenge();
+  };
+  const territoryKey=e=>{
+    if(!['KeyJ','KeyL'].includes(e.code)||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
       document.querySelector('dialog[open]')||e.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    if(e.code==='KeyL'){
+      const r=host.playerChallenge();
+      app.hud.showToast(!r.ok?r.reason:r.type==='damageAnchor'?'Anchor integrity · '+r.remaining:
+        r.progress===100?'Territory secured':'Capture · '+r.progress+'%');
+      return;
+    }
     const result=host.fold();
     app.hud.showToast(result.ok?'Crossed Twin Horizons':result.reason);
   };
-  window.addEventListener('keydown',foldKey);
+  window.addEventListener('keydown',territoryKey);
   const lab=installDomainLab(app,host);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   host.allowed=uid=>!app.combat.enabled || host.values('caster',elementOf(uid)).abilityEligibility!==false;
+  let observed;
   host.render=()=>{
     host.attachMutation(app.metamorphosis.engine);
     const {engine,manager}=host;
     const actor=manager.entities.get('caster');
-    const facts=actor && engine.facts(actor.position,{id:actor.id,teamId:actor.teamId});
+    const observer=actor && {id:actor.id,teamId:actor.teamId};
     const visible=app.combat.enabled && (!host.paused || document.querySelector('dialog.sv-lab[open]'));
-    view.update(visible?engine.instances:[],engine.tick,engine.history,reduced.matches||host.paused,facts);
+    const instances=visible?engine.instances:[];
+    // DomainEngine replaces this immutable view on every invalidation,
+    // including same-tick actions. Extra render frames reuse the observation.
+    if(observed?.instances!==instances || observed?.team!==observer?.teamId){
+      observed={instances,team:observer?.teamId,edges:observeEdges(engine,observer,instances)};
+    }
+    view.update(instances,engine.tick,engine.history,reduced.matches||host.paused,null,observer,observed.edges);
   };
   const stop=host.dispose.bind(host);
-  host.dispose=()=>{window.removeEventListener('keydown',foldKey);lab?.dispose();view.dispose();stop();};
+  host.dispose=()=>{window.removeEventListener('keydown',territoryKey);lab?.dispose();observed=null;view.dispose();stop();};
   return host;
 }

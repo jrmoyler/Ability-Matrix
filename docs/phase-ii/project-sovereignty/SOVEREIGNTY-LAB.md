@@ -21,3 +21,9 @@ Challenge a rival while the player is inside its boundary. Challenging a player 
 ## Matrix
 
 Select the first and second signature, including identical choices, and choose allied or hostile teams. **Compare all 23 columns** evaluates the current row on demand. Each cell creates a fresh DomainEngine, submits the ordered pair at a shared origin and advances past both formation windows. A radial sample search finds a common ground point, or marks the lack of a sample and uses the origin. This is a discrete probe, not a proof of disjointness. Results show both actors' effective values, suppressed contributors, resources, ownership, expiry and transition history. Swap the pair to examine ordering. These probes cannot alter the live battlefield.
+
+## Reading a live contest
+
+The diamond over a territory has a circular center for allies, a cross for rivals or a dash for neutral ownership. Gold tabs locate an anchor. The lower bar shows remaining anchor integrity where present and territory integrity otherwise. The upper bar shows active capture progress. Nearby marks separate horizontally in screen space. Very dense groups can exhaust the available slots.
+
+The perimeter receives small diamonds where another territory covers a sampled point. A plus indicates reinforcement, a cross indicates a contested rule and parallel bars indicate a suppressed rule. Suppression takes display priority over contest, then reinforcement. These samples use the observer's team and ID. Element-specific predicates require inspection with the matching subject. The signal is local to the sampled arc. Thin intersections between samples can go unmarked. See [player intervention](TERRITORY-OWNERSHIP.md) for the L binding.

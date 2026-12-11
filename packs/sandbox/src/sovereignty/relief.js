@@ -24,7 +24,7 @@ function carve(element, i, sweep) {
       pearl(.08,1.49,.1,.055);
       break;
     case 'frost':
-      for (const j of [-1,0,1]) {
+      for (const j of (i%3===0 ? [-1,0,1] : [0,side])) {
         sweep(4,5,t => [j*.46*t, t*(1.36-.65*Math.abs(j)), -.22*t], .16, t => t < .7 ? 1-.36*t : tip(t)*2);
         for (const k of [-1,1]) sweep(2,4,t=>[j*.2+k*.17*t,.4+.28*t,-.1],.047,tip);
       }
@@ -94,9 +94,11 @@ function carve(element, i, sweep) {
       pearl(0,.73+.5*cos(-.53),.5*sin(-.53),.059);
       break;
     case 'gravity':
-      for(let j=0;j<3;j++) for(const s of [-1,1])
-        sweep(3,4,t=>[s*t*.36,.17+.34*j+t*.21,.09*j],.086,flat,.47);
-      loop(.28,.09,PI/2,.043);
+      // Suspended ballast, paired with the descending field lines.
+      for(let j=0;j<3;j++) {
+        const y=.2+j*.41;
+        sweep(2,5,t=>[.09*j,y+.28*t,.066*j],.26-.043*j,pod);
+      }
       break;
     case 'shadow':
       for(const s of [-1,1]) sweep(14,5,t=>[
@@ -150,7 +152,7 @@ function carve(element, i, sweep) {
   }
 }
 
-export function reliefGeometry(boundary, element, anchor, detailed = true) {
+export function reliefGeometry(boundary, element, anchor, detailed = true, definition=null) {
   const positions=[], params=[], indices=[];
   const loops=outline({...boundary,yaw:0}, detailed ? 64 : 32);
   const vertex = (p, role, u, v, phase) => {
@@ -235,7 +237,7 @@ export function reliefGeometry(boundary, element, anchor, detailed = true) {
       while(k+1<path.length && lengths[k+1]<d) k++;
       const a=path[k], b=path[(k+1)%path.length];
       const center=a.clone().lerp(b,(d-lengths[k])/Math.max(1e-6,lengths[k+1]-lengths[k]));
-      const size=Math.min(1,total/stations*.59)*(.81+.17*cos(j*2.39));
+      const size=Math.min(1,total/stations*.59)*(.81+.17*cos(j*2.39))*(element==="frost"?1+.48*sin(j*7.12):1);
       const tangent=b.clone().sub(a);
       contact(center,size*.91,j);
       if(detailed){
@@ -267,6 +269,207 @@ export function reliefGeometry(boundary, element, anchor, detailed = true) {
         }
       }
       carve(element,j,station(center,tangent,size,j*2.39,2));
+    }
+  }
+  // Secondary forms carry the characteristic direction and height of each
+  // topology. The local station's third coordinate points along negative Z.
+  // Always keep player and targeting clearance through the central lane.
+  const {kind,r,inner=r/2,length=2*r,width=2*r,angle=PI/2}=boundary;
+  const origin=new Vector3(), east=new Vector3(1,0,0);
+  function trace(phase,path,w,steps=24,profile=pod){
+    const sweep=station(origin,east,1,phase,6);
+    sweep(steps,3,t=>{
+      const [x,y,z]=path(t);
+      return [x,y,-z];
+    },w,profile);
+  }
+  function sail(phase,path,steps=20){
+    const count=detailed?steps:Math.ceil(steps/2);
+    for(let i=0;i<=count;i++){
+      const t=i/count;
+      const n=vertex(path(t,0),7,t,0,phase);
+      vertex(path(t,1),7,t,1,phase);
+      if(i)indices.push(n-2,n-1,n,n,n-1,n+1);
+    }
+  }
+  if(kind==='sphere'&&element==='gravity'){
+    // Use the horizontal projection of the registered gravity offset to
+    // orient descending paths. The upper envelope follows the actual r.
+    const [gx,gy,gz]=definition?.rules?.find(rule=>rule.channel==='gravityVector')?.value??[3,-4,0];
+    const tilt=Math.atan2(gz,gx)+(boundary.yaw??0);
+    const axis=(s,y,q)=>[s*cos(tilt)-q*sin(tilt),y,q*cos(tilt)+s*sin(tilt)];
+    for(let i=-2;i<=2;i++){
+      const z=i*r*.38,rad=Math.sqrt(r*r-z*z);
+      trace(i,t=>axis(rad*sin(PI*t*.5),rad*cos(PI*t*.5),z),.037,24,flat);
+      const pull=Math.min(.87,Math.hypot(gx,gz)/Math.max(.1,Math.abs(gy)));
+      trace(i+.34,t=>axis(rad*(-.42+pull*t*t),rad*.86*(1-t),z),.054);
+    }
+  }
+  if(kind==='hemisphere' && element==='sound'){
+    // Latitude strings carry the wave front up from the receiver array.
+    for(let j=1;j<=3;j++){
+      const y=r*j*.295,rad=Math.sqrt(r*r-y*y);
+      for(let i=0;i<4;i++) trace(i+j*.34,t=>{
+        const a=(i+.055+.89*t+j*.21)*PI/2;
+        return [rad*cos(a),y+.043*sin(5*PI*t),rad*sin(a)];
+      },.035,16);
+    }
+    for(let i=0;i<4;i++) trace(i,t=>{
+      const a=i*PI/2;
+      return [r*cos(a)*cos(t*PI/2),r*sin(t*PI/2),r*sin(a)*cos(t*PI/2)];
+    },.027);
+  }
+  if(kind==='hemisphere' && element==='arcane'){
+    for(let i=0;i<6;i++){
+      const vault=(t,h)=>{
+        const a=i*PI/3+1.66*t+h*.24*arch(t);
+        return [r*cos(a)*cos(t*PI/2),r*sin(t*PI/2),r*sin(a)*cos(t*PI/2)];
+      };
+      sail(i,vault);
+      trace(i,t=>vault(t,0),.039);
+    }
+    for(let i=0;i<2;i++) trace(i,t=>{
+      const a=t*tau,rad=r*(.16+.08*i);
+      return [rad*cos(a),r*(.975-.038*i),rad*sin(a)];
+    },.032,28,flat);
+  }
+  if(kind==='cone'){
+    if(element==='fire'){
+      for(let j=0;j<5;j++) sail(j,(t,h)=>{
+        const a=((j+t)/5-.5)*angle;
+        const span=r-.42*arch(t)*h;
+        return [span*sin(a),h*(.21+1.25*arch(t)),span*cos(a)];
+      });
+      for(let i=-3;i<=3;i++) trace(i,t=>{
+        const a=i*angle*.124+.05*sin(17*t+i)*arch(t);
+        return [r*t*sin(a),.046+.044*arch(t),r*t*cos(a)];
+      },.065);
+    }
+    if(element==='light'){
+      for(let i=-3;i<=3;i++){
+        const a=i*angle/6;
+        sail(i,(t,h)=>[r*t*sin(a),.11+h*(.6+1.74*t),r*t*cos(a)]);
+        trace(i,t=>[r*t*sin(a),.11+.18*t,r*t*cos(a)],.034);
+      }
+    }
+  }
+  if(kind==='corridor'){
+    for(const side of [-1,1]){
+      if(element==='storm'){
+        for(let j=0;j<4;j++) trace(j,t=>[
+          side*width*(.465+.025*sin(t*83)*arch(t)),
+          .67+.33*arch(t)+.24*arch(t)*sin(42*t+j),
+          length*(j+t)/4
+        ],.045,16);
+      } else if(element==='wind'){
+        for(let j=0;j<3;j++) trace(j,t=>[
+          side*width*(.32+.055*j+.05*sin(8*t+j)),
+          .11+(.25+.36*j)*t+.15*arch(t*3),length*t
+        ],.075,36);
+      }
+    }
+  }
+  if(kind==='capsule'){
+    for(const side of [-1,1]){
+      if(element==='water'){
+        for(let i=0;i<3;i++) sail(i,(t,h)=>[
+          side*r*(.58+.14*i+.043*sin(t*13+i)-.12*h),
+          .033+h*(.2+.21*i+.15*cos(17*t+i)),length*(t-.5)
+        ],28);
+      } else if(element==='shadow'){
+        for(let j=0;j<7;j++) sail(j,(t,h)=>[
+          side*r*(.92-.25*t),h*arch(t)*(.71+.7*sin(j)**2),length*((j+t)/7-.5)+.51*h
+        ],9);
+      } else if(element==='motion'){
+        for(let j=0;j<3;j++) trace(j,t=>[
+          side*r*(.55+.16*j),.075+.11*j,length*(t-.5)
+        ],.048,8);
+        for(const end of [-1,1]) trace(1,t=>[
+          r*cos(PI*t),.14+.28*arch(t),end*(length/2+r*sin(PI*t))
+        ],.069);
+      }
+    }
+  }
+  if(kind==='ring'){
+    const count=element==='holy'?8:11;
+    for(let j=0;j<count;j++){
+      if(element==='holy') trace(j,t=>{
+        const a=(j+.5)*tau/count;
+        return [cos(a)*(inner+(r-inner)*t),.06+.14*arch(t),sin(a)*(inner+(r-inner)*t)];
+      },.046,10);
+      if(element==='void') sail(j,(t,h)=>{
+        const a=(j+t)*tau/count+.16*h;
+        return [(inner+.46*h)*sin(a),h*(.32+arch(t)),(inner+.46*h)*cos(a)];
+      });
+    }
+  }
+  if(kind==='composite' && element==='cosmic'){
+    for(const part of boundary.parts){
+      const [x,y,z]=part.offset??[0,0,0];
+      for(const k of [-1,1]) trace(k,t=>[
+        x+.26*k*arch(t),y+part.r*.89*arch(t),z+part.r*.88*cos(t*PI)
+      ],.047);
+    }
+  }
+  if(kind==='terrain' && element==='nature'){
+    const [dx,dz]=boundary.slope??[0,0];
+    for(let j=0;j<9;j++){
+      const root=(t,branch)=>{
+        const a=j*tau/9+.16*sin(t*8+j)+branch*(t-.57)*.41;
+        const x=r*t*cos(a),z=r*t*sin(a);
+        return [x,x*dx+z*dz+.046+.077*arch(t*4)**2,z];
+      };
+      trace(j,t=>root(t,0),.132,26,tip);
+      for(const s of [-1,1]) trace(j,t=>root(.57+.38*t,s),.068,10,tip);
+    }
+  }
+  if(kind==='terrain'&&element==='frost'){
+    const [dx,dz]=boundary.slope??[0,0];
+    for(let j=0;j<9;j++) trace(j,t=>{
+      const a=j*tau/9+.058*sin(43*t+j);
+      const x=r*(1-.62*t)*cos(a),z=r*(1-.62*t)*sin(a);
+      return [x,x*dx+z*dz+.031,z];
+    },.079,9,tip);
+  }
+  if(kind==='cylinder'){
+    if(element==='poison') for(let i=0;i<9;i++) sail(i,(t,h)=>{
+      const a=(i+t)*tau/9,rad=r*(.87+.09*h);
+      return [rad*sin(a),(.41+.67*arch(t))*h,rad*cos(a)];
+    });
+    if(element==='time') for(let i=0;i<12;i++) trace(i,t=>{
+      const a=i*tau/12;
+      const span=r*(1-(i%3===0?.41:.21)*t);
+      return [span*cos(a),.04,span*sin(a)];
+    },i%3===0?.066:.037,5,flat);
+  }
+  if(kind==='box'){
+    for(const side of [-1,1]){
+      if(element==='earth') for(let i=0;i<3;i++) trace(i,t=>[
+        width*(t-.5),.04+.17*i+.11*arch(t*6)**2,side*(length*.5-.29+.11*i)
+      ],.132,24,flat);
+      if(element==='tech') for(let i=-1;i<=1;i++) trace(i,t=>[
+        side*width*(.5-.33*t),.065,length*(.22*i+.072*Math.min(1,Math.max(0,6*t-2)))
+      ],.046,12,flat);
+      if(element==='illusion') for(let i=0;i<4;i++) sail(i,(t,h)=>[
+        side*width*(.47-.042*h),.12+1.64*h,length*((i+.12+.76*t)/4-.5)
+      ],5);
+    }
+  }
+  if(kind==='polygon'){
+    const pts=boundary.points;
+    for(let j=0;j<pts.length;j++){
+      const [x,z]=pts[j], [nx,nz]=pts[(j+1)%pts.length];
+      if(element==='crystal'){
+        for(const s of [-1,1]) sail(j,(t,h)=>[
+          x+((nx-x)*.21*t)*s,h*(1.84-1.29*t),z+(nz-z)*.21*t*s
+        ],4);
+      }
+      if(element==='force') for(let i=0;i<3;i++) trace(i,t=>[
+        x+(nx-x)*t,.08+.32*i+.36*arch(t),z+(nz-z)*t+.16*i
+      ],.074,12);
+      if(element==='blood') for(const s of [-1,1]) trace(j,t=>[
+        x*t+.25*s*arch(t*3),.045+.055*arch(t*4)**2,z*t+.22*s*arch(t*4)
+      ],.083,18);
     }
   }
   if(anchor){

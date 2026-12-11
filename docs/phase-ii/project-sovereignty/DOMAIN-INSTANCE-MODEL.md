@@ -11,3 +11,5 @@ Use `engine.instances` for an immutable view. Its ID serializes the authored def
 | What changed? | conflict, terminationReason and matching engine history events |
 
 A definition may have active and suppressed rows simultaneously for different subjects. These cannot be represented accurately as one domain-wide multiplier. Renderers can inspect suppressed rows without adjudicating priority. The presentation object and GPU resources never enter the snapshot.
+
+Restore checks full-precision state before replacing the active simulation. It validates clock relationships, reserve accounting, parent references, reciprocal fusion links, prior poses, anchors, occupancy limits and queued command bounds. A surviving descendant reserves the original root ID against reuse. Validation is independent of the checksum. Only a trusted producer can establish provenance.

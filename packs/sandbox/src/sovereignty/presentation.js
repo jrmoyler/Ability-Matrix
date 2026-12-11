@@ -1,3 +1,4 @@
+import { packSignals, signals, syncSignals } from './signals.js';
 import { Mesh, Color, Vector3, Vector4, DoubleSide, ShaderMaterial } from 'three';
 import { LAYER } from '../core/Layers.js';
 import { ELEMENT_IDS } from '../combat/ucsm/ontology.js';
@@ -38,10 +39,11 @@ function createMesh(d,boundary,high){
       uBody:{value:new Color(COLLECTION[element][0])},uHot:{value:new Color(ramp.hot)}
     }
   });
-  const mesh=new Mesh(reliefGeometry(boundary,element,anchor,high),material);
+  const mesh=new Mesh(reliefGeometry(boundary,element,anchor,high,d.definition),material);
   mesh.name='Sovereignty '+d.id;
   mesh.layers.set(LAYER.VFX);
   mesh.renderOrder=2;
+  mesh.add(signals());
   // Anchor position is supplied as a uniform. A moving anchor can outlive
   // the boundary's original frustum.
   mesh.frustumCulled=!anchor;
@@ -56,13 +58,14 @@ export class DomainPresentation {
     this.high=high;
     this.views=new Map();
   }
-  update(instances,tick,history=[],reducedMotion=false,facts=null){
+  update(instances,tick,history=[],reducedMotion=false,facts=null,observer=null,edges=null){
     const keep=new Set();
     const changed=new Map();
     for(let i=history.length-1;i>=0 && history[i].tick>=tick-24;i--){
       const e=history[i];
       if(e.type==='ownership' && !changed.has(e.id)) changed.set(e.id,e.tick);
     }
+    if(edges) facts=null; // Point predicates cannot tint the entire volume.
     const muted=new Set(facts?.suppressed?.map(r=>r.domainId));
     const links=new Set(), contests=new Set();
     for(const row of facts?.active??[]){
@@ -77,7 +80,7 @@ export class DomainPresentation {
       // Expansion, rotation and translation reuse the same vertex buffers.
       const shape=d.conflict ? b : def.boundary;
       const high=this.high && instances.length<=8;
-      const key=JSON.stringify([def.element,def.intensity,def.anchor,shape,high]);
+      const key=JSON.stringify([def.element,def.intensity,def.anchor,shape,high,def.rules.find(r=>r.channel==="gravityVector")?.value]);
       let view=this.views.get(d.id);
       if(view?.key!==key){
         if(view) this.retire(d.id);
@@ -105,16 +108,17 @@ export class DomainPresentation {
       u.uLink.value=Number(d.conflict?.type==='fuse'||links.has(d.id));
       u.uMark.value=changed.has(d.id)?(reducedMotion?1:1-(tick-changed.get(d.id))/24):0;
       u.uCharge.value=d.anchor?clamp(d.anchor.integrity/def.integrity):0;
+      syncSignals(mesh,d,observer,edges?.get(d.id));
       if(d.anchor) u.uAnchor.value.fromArray(d.anchor.position).sub(mesh.position)
         .applyAxisAngle(up,-yaw).divide(mesh.scale);
     }
     for (const id of this.views.keys()) if(!keep.has(id)) this.retire(id);
+    if(this.views.size) packSignals(this.views);
   }
   retire(id){
     const {mesh}=this.views.get(id);
     mesh.removeFromParent();
-    mesh.geometry.dispose();
-    mesh.material.dispose();
+    mesh.traverse(node=>{node.geometry.dispose();node.material.dispose();});
     this.views.delete(id);
   }
   dispose(){

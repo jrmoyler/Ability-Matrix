@@ -80,7 +80,9 @@ export function installDomainLab(app,host) {
         </div>
         <button class="sv-main" data-sv="arm">Bind to next arena cast</button>
         <div class="sv-grid"><button data-sv="place">Place for player</button><button data-sv="rival">Place for rival</button></div>
-        <button data-sv="fold">Attempt spatial fold</button>
+        <button data-sv="fold">Attempt spatial fold (J)</button>
+        <button data-sv="challenge">Challenge rival (L)</button>
+        <p>Circle means allied, cross means rival. Gold tabs mark an anchor. Move within 3 units to strike it or stand inside a rival territory to capture it.</p>
         <details><summary>Channels and targeting</summary><pre data-sv="rules"></pre></details>
         <h3>Territory experiment</h3>
         <div class="sv-grid"><label>Seed<input data-sv="seed" type="number" required min="0" max="4294967295" value="1"></label>
@@ -249,6 +251,8 @@ export function installDomainLab(app,host) {
       const result=fn();
       if(result?.hash) say((result.ok?'Replay matched':'Replay diverged')+' · '+result.hash+' · '+result.commands+' inputs');
       else if(result?.ok===false) say('Refused · '+result.reason);
+      else if(result?.ok && result.type==='damageAnchor') say('Anchor integrity · '+result.remaining);
+      else if(result?.ok && result.type==='capture') say('Capture · '+result.progress+'%');
       else if(result?.ok) say('Accepted · '+(result.id??'territory updated'));
       refresh();
     } catch(err) { say(err.message); }
@@ -262,6 +266,7 @@ export function installDomainLab(app,host) {
         say(host.paused?'Suspended · arena effects off. Step previews territory state only.':'Territories resumed.');
         return;
       case 'fold': return host.fold();
+      case 'challenge': return host.playerChallenge();
       case 'step': host.paused=true; host.step(); say('Preview step · arena effects suspended.'); return;
       case 'reset': host.reset(seed()); say('Territories reset.'); return;
       case 'replay': say('Replaying domain inputs.'); return host.replay();
