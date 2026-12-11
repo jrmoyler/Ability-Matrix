@@ -63,6 +63,11 @@ export class PackAdapter {
     const next = !!value;
     if (this._enabled !== undefined && next !== this._enabled) {
       this.manager?.catalyst?.reset();
+      const territory=this.manager?.territory;
+      if(territory) {
+        territory.reset(territory.seed);
+        territory.disabled=!next;
+      }
       this._combatModeEpoch = (this._combatModeEpoch ?? 0) + 1;
       // A pending expansion event belongs to the prior mode even if the user
       // toggles back before the next fixed tick. Preserve legacy events.

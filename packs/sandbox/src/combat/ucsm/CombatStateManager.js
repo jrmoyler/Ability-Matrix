@@ -335,6 +335,7 @@ export class CombatStateManager {
     this._tickReactions = 0;
     this._entityReactions = new Map();
 
+    this.territory?.advance();
     this.mechanics?.beforeTick();
 
     // 1. ingest, in (tick, sequence) order
@@ -408,7 +409,8 @@ export class CombatStateManager {
     for (const id of event.targetIds) {
       const e = this.entities.get(id);
       if (!e?.alive || e.teamId === event.teamId) continue;
-      const amount = event.damageByTarget?.[id] ?? event.damage;
+      const base = event.damageByTarget?.[id] ?? event.damage;
+      const amount = this.territory?.damage(event,id,base) ?? base;
       const phased = event.mechanic === 'stance' && event.abilityUid === 'mechanics/stance/the-unwritten-form' && event.tags.includes('phase-cut');
       const shield = phased ? 0 : Math.min(e.shields, amount);
       e.shields -= shield; e.health = Math.max(0, e.health - (amount - shield));
@@ -432,6 +434,7 @@ export class CombatStateManager {
           !Number.isFinite(event.heal) || event.heal <= 0 || event.heal > 10) return 'invalid heal';
       const source = this.entities.get(event.ownerId);
       const target = this.entities.get(event.targetIds[0]);
+      if (this.territory?.values(event.targetIds[0],event.element).healingEligibility === false) return 'territory inhibits healing';
       if (!source?.alive || source.pendingKill || source.teamId !== event.teamId || source.teamId === 'neutral') return 'invalid healer';
       if (!target?.alive || target.pendingKill || target.teamId !== source.teamId ||
           target.health <= 0 || !Number.isFinite(target.health) || !Number.isFinite(target.maxHealth) ||
@@ -440,6 +443,13 @@ export class CombatStateManager {
           t === 'immune:' + event.element)) return 'protected patient';
     }
     event.targetIds = [...new Set(event.targetIds.filter((id) => this.entities.has(id)))].sort();
+    if (event.type==='hit' || event.type==='status') {
+      event.targetIds=event.targetIds.filter(id=>{
+        const target=this.entities.get(id);
+        return !target.invulnerable && !target.tags.includes('invulnerable') &&
+          !target.tags.includes('immune:'+event.element) && !target.tags.includes('immune:'+event.type);
+      });
+    }
     if ((event.type === 'hit' || event.type === 'status') && event.targetIds.length === 0) return `${event.type} with no known target`;
     if ((event.type === 'terrain-impact' || event.type === 'spawn') && !event.shape) return 'impact with no footprint';
     return null;
@@ -473,7 +483,8 @@ export class CombatStateManager {
 
   _addStatus(entity, tag, event, ticks, intensity = 1) {
     const existing = entity.statuses.find((s) => s.tag === tag);
-    const expiresTick = this.tick + ticks;
+    const duration = this.territory?.values(entity.id,event.element).statusDuration ?? 1;
+    const expiresTick = this.tick + (duration===1 ? ticks : Math.max(1, Math.round(ticks*duration)));
     if (existing) {
       existing.stacks = Math.min(this.budget.maxStacks, existing.stacks + 1);
       existing.expiresTick = Math.max(existing.expiresTick, expiresTick);

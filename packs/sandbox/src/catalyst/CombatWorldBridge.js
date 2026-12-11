@@ -151,7 +151,8 @@ export class CombatWorldBridge {
         const reagents=elements.map(i=>i.element);
         const context={mode:simultaneous?'simultaneous':'sequential',targetKind,parameters,generation:id?this.generation(id):0,
           inhibitors:[...resident.keys()].filter(k=>!reagents.includes(k))};
-        const preview=REACTION_GRAPH.evaluateReaction(elements,context);
+        const laws=this.manager.territory?.at(position,event.ownerId,event.teamId);
+        const preview=REACTION_GRAPH.evaluateReaction(elements,{...context,domainThreshold:laws?.reactionThreshold??1});
         if (!preview.definition) continue;
         const rank=(preview.consequence ? 100000:0)+preview.definition.priority;
         if (!winner || rank>winner.rank || (rank===winner.rank && preview.definition.id<winner.definition.id)) {

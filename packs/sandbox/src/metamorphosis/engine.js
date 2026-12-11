@@ -324,6 +324,11 @@ export class MutationEngine {
     return left;
   }
 
+  _territorial(inst,point=inst.position,previous=inst.history?.at(-1)) {
+    return this.territory?.at(point,inst.control.ownerId,inst.control.teamId,
+      dominantElement(inst.phenotype.elemental.composition),previous);
+  }
+
   _move(inst, triggers) {
     const ph = inst.phenotype, k = ph.kinetic;
     const before = inst.position;
@@ -350,7 +355,10 @@ export class MutationEngine {
     if (k.speed <= 0 && k.curve !== 'orbit') return;
     if (ph.targeting.mode === 'homing' && ph.targeting.targetId) {
       const target = this._target(ph.targeting.targetId);
-      if (!target || !target.alive || (ph.temporal.ageTicks % 10 === 0 && !this.ports.lineOfSight(inst.position, target.position))) {
+      const sight = this.territory && this._territorial(inst);
+      const visible = !sight || !target || (sight.visibility===undefined && sight.targetAcquisition===undefined) ||
+        Math.hypot(target.position[0]-before[0],target.position[2]-before[2]) <= 18*(sight.visibility??1)*(sight.targetAcquisition??1);
+      if (!visible || !target || !target.alive || (ph.temporal.ageTicks % 10 === 0 && !this.ports.lineOfSight(inst.position, target.position))) {
         ph.targeting.targetId = null; ph.targeting.mode = 'aimed';
       } else {
         const want = normalize2(target.position[0] - inst.position[0], target.position[2] - inst.position[2]);
@@ -361,7 +369,15 @@ export class MutationEngine {
       }
     }
     k.speed = snap(Math.max(0, Math.min(60, k.speed + k.accel * DT)));
-    const step = k.speed * DT;
+    // A swept probe never grants a shadow ownership of a vendored cast.
+    let step = k.speed * DT;
+    if (this.territory && this.isAuthoritative(inst) && ph.delivery==='projectile' && k.curve!=='orbit') {
+      const laws=this._territorial(inst,[before[0]+step*k.dir[0],before[1],before[2]+step*k.dir[1]],before);
+      const gravity=laws.gravityVector??[0,0,0];
+      const turn=(laws.projectileSteering??0)+(k.dir[0]*gravity[2]-k.dir[1]*gravity[0])/Math.max(1,k.speed);
+      if(turn) k.dir=rotate(k.dir,turn*DT);
+      step*=Math.min(2,(laws.projectileVelocity??1)*(laws.localTime??1));
+    }
     let [x, , z] = inst.position;
     if (k.curve === 'orbit') {
       const anchor = (k.orbitAnchor === 'owner' && this.ports.combat.positionOf(inst.control.ownerId)) || inst.origin;
@@ -598,6 +614,7 @@ export class MutationEngine {
   _eligible(def, carrier, subject, ctx) {
     if (!['active', 'expiring'].includes(subject.state)) return REFUSALS.LIFECYCLE;
     if (this._claimed.has(subject.id) || (ctx.other && this._claimed.has(ctx.other.id) && STRUCTURAL.has(def.family))) return REFUSALS.DUPLICATE;
+    if (this.territory && this._territorial(subject).mutationEligibility===false) return REFUSALS.SUPPRESSED;
     if (subject.control.suppressedUntil >= this.tick || carrier.control.suppressedUntil >= this.tick) return REFUSALS.SUPPRESSED;
     const genome = this.genomeOf(subject.genomeUid);
     const deliveries = def.subject === 'other' ? (def.subjectDeliveries ?? def.deliveries) : def.deliveries;
@@ -611,7 +628,7 @@ export class MutationEngine {
     const cond = conditionRefusal(def.when, carrier, ctx, def.subject === 'other' ? subject : ctx.other);
     if (cond) return cond;
     if (subject.phenotype.energetic.energy < Math.round(def.cost.energy * MICRO)) return REFUSALS.RESOURCES;
-    if (subject.phenotype.energetic.stability < Math.round(def.cost.stability * MILLI)) return REFUSALS.STABILITY;
+    if (subject.phenotype.energetic.stability < this._stabilityCost(subject,def)) return REFUSALS.STABILITY;
     if (def.subject === 'other') {
       // Hostile transformations meet a deterministic threshold: a subject whose
       // mutation resistance reaches the modifier's power is untouched. Allied
@@ -623,11 +640,15 @@ export class MutationEngine {
     return null;
   }
 
+  _stabilityCost(subject,def) {
+    return Math.round(def.cost.stability * MILLI / (this._territorial(subject)?.mutationStability??1));
+  }
+
   _pay(subject, def) {
     const e = subject.phenotype.energetic;
     const energy = Math.min(e.energy, Math.round(def.cost.energy * MICRO));
     e.energy -= energy;
-    e.stability = Math.max(0, e.stability - Math.round(def.cost.stability * MILLI));
+    e.stability = Math.max(0, e.stability - this._stabilityCost(subject,def));
     this.ledger.creditConsumption(subject.id, energy);
     return energy;
   }
@@ -668,7 +689,7 @@ export class MutationEngine {
       const subject = this.instances.get(p.subjectId), carrier = this.instances.get(p.carrierId) ?? subject;
       if (!isLive(subject) || !def) { this._count('interrupted'); continue; }
       // Interrupted evolution: suppression at any point during the charge fizzles it.
-      if (subject.control.suppressedUntil >= p.scheduledTick) {
+      if (subject.control.suppressedUntil >= p.scheduledTick || this._territorial(subject)?.mutationEligibility===false) {
         subject.phenotype.energetic.energy += Math.floor(Math.round(def.cost.energy * MICRO) / 2);
         this._outcome(subject, def, { status: 'interrupted', reason: REFUSALS.SUPPRESSED, detail: 'charge interrupted; half the cost refunded' });
         this._present('fizzle', subject, { mutationId: def.id });

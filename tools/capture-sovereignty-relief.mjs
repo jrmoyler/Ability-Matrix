@@ -1,0 +1,87 @@
+// Isolated renderer evidence. No arena actors, castables, or device claims.
+// PLAYWRIGHT_MODULE=... CHROMIUM_EXECUTABLE=... node tools/capture-sovereignty-relief.mjs /tmp/territory-strips
+import { createServer } from 'vite';
+import { mkdir,writeFile } from 'node:fs/promises';
+const { chromium }=await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const out=process.argv[2] || '/tmp/territory-strips';
+await mkdir(out,{recursive:true});
+const server=await createServer({root:'packs/sandbox',server:{host:'127.0.0.1',port:5216}});
+await server.listen();
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--enable-unsafe-swiftshader']});
+try {
+  const page=await browser.newPage(), errors=[];
+  page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
+  await page.goto(server.resolvedUrls.local[0]+'src/sovereignty/presentation.js');
+  const count=await page.evaluate(async()=>{
+    const source=await (await fetch(location.href)).text();
+    const T=await import(source.match(/from "([^"]+three[^"]+)"/)[1]);
+    const {DomainPresentation}=await import('/src/sovereignty/presentation.js');
+    const {DOMAINS}=await import('/src/sovereignty/catalog.js');
+    const {DomainEngine}=await import('/src/sovereignty/engine.js');
+    const {contains}=await import('/src/sovereignty/spatial.js');
+    const scene=new T.Scene(), view=new DomainPresentation(scene);
+    const camera=new T.PerspectiveCamera(53,480/300,.1,100);
+    camera.layers.enable(1);
+    const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+    renderer.setSize(480,300);
+    renderer.setClearColor(0x101827);
+    scene.add(new T.GridHelper(40,40,0x253149,0x1a263b));
+    window.strip=i=>{
+      const d=DOMAINS[i], engine=new DomainEngine({seed:73});
+      const sheet=document.createElement('canvas');
+      sheet.width=2400;sheet.height=740;
+      const ctx=sheet.getContext('2d');
+      ctx.fillStyle='#080f1e';ctx.fillRect(0,0,sheet.width,sheet.height);
+      ctx.font='bold 24px sans-serif';ctx.fillStyle='#fff';
+      ctx.fillText(d.name+'   /   '+d.element.toUpperCase()+'   •   Isolated DomainEngine   /   software WebGL   /   seed 73',18,33);
+      const accept=result=>{if(!result.ok) throw new Error(result.reason);return result.id;};
+      const id=accept(engine.create(d,{origin:[0,0,0],ownerId:'home',castId:'origin'}));
+      const step=n=>{for(let k=0;k<n;k++) engine.step();};
+      const primary=()=>engine.instances.find(a=>a.id===id);
+      function inside(){
+        for(let x=0;x<6;x+=.5) for(let z=.5;z<8;z+=.5) if(contains(primary(),[x,0,z])) return [x,0,z];
+        throw Error('missing interior');
+      }
+      let j=0;
+      const frame=label=>{
+        const f=primary()?engine.facts(inside(),{id:'away',teamId:'away',element:d.element}):null;
+        view.update(engine.instances,engine.tick,engine.history,false,f);
+        camera.position.set(3.5,8.6,-10);
+        camera.lookAt(0,.1,['cone','corridor'].includes(d.boundary.kind)?3:0);
+        renderer.render(scene,camera);
+        const x=(j%5)*480,y=48+Math.floor(j/5)*344;
+        ctx.drawImage(renderer.domElement,x,y);
+        ctx.fillStyle='#bfdce6';ctx.font='17px monospace';
+        ctx.fillText('T'+engine.tick+'   '+label,x+14,y+26+300);
+        j++;
+      };
+      frame('Request');
+      step(Math.floor(d.formation/2));frame('Formation');
+      step(d.formation-engine.tick);frame('Activation');
+      step(30);frame('Active');
+      const pos=inside();
+      const other=accept(engine.create(DOMAINS[i===4?1:4],{origin:pos,ownerId:'away',castId:'rival'}));
+      step(25);frame('Overlap');
+      accept(engine.action(id,{type:'capture',actorId:'away',teamId:'away',amount:25,position:inside()}));
+      frame('Contested');
+      accept(engine.cancel(other));step(13);
+      accept(engine.action(id,{type:'suppress',actorId:'away',ticks:12}));frame('Suppressed');
+      step(13);frame('Recovery');
+      accept(engine.action(id,{type:d.anchor?'damageAnchor':'damage',actorId:'away',amount:d.integrity}));
+      step(6);frame('Collapse');
+      step(7);frame('Disposed');
+      if(scene.children.length!==1 || engine.instances.length) throw Error('leaked territory');
+      return [d.element,sheet.toDataURL('image/webp',.86).split(',')[1]];
+    };
+    return DOMAINS.length;
+  });
+  for(let i=0;i<count;i++){
+    const [element,data]=await page.evaluate(i=>window.strip(i),i);
+    if(errors.length) throw new Error(errors.join('\n'));
+    await writeFile(out+'/'+element+'.webp',Buffer.from(data,'base64'));
+    console.log(element);
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}

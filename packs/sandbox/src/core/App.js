@@ -580,6 +580,10 @@ export class App {
     if (!uid) return false;
     if (uid !== this.slot?.uid) await this.select(uid);
     if (uid !== this.slot?.uid) return false;
+    if (this.territory && !this.territory.allowed(uid)) {
+      this.hud.showToast('Suppressed in this territory');
+      return false;
+    }
     if (this.freeCast) this.cooldowns.set(uid, 0);
     else if ((this.cooldowns.get(uid) ?? 0) > 0) {
       this.hud.showToast('Not ready');
@@ -626,6 +630,7 @@ export class App {
 
   _cast(origin, direction, distance) {
     const element = this.element;
+    if (this.territory && !this.territory.allowed(this.uidOf(element))) return;
     this.abilities.cast(origin, direction, distance, element);
     this.cooldowns.set(this.uidOf(element), Math.max(0, settings[element].cooldown) * (this.framework?.cooldownScale() ?? 1));
     this._throwBody(this.aim.facing, settings[element].castAnim);
@@ -634,6 +639,7 @@ export class App {
   _castVendor(runtime, origin, direction, distance) {
     const id = this.slot?.runtime === runtime ? this.slot.id : null;
     if (!id) return;
+    if (this.territory && !this.territory.allowed(runtime.pack + '/' + id)) return;
     runtime.cast(id, origin, direction, distance);
     const block = runtime.settings[id] ?? {};
     this.cooldowns.set(`${runtime.pack}/${id}`, Math.max(0, block.cooldown ?? 0) * (this.framework?.cooldownScale() ?? 1));
@@ -649,6 +655,7 @@ export class App {
   }
 
   clearEffects() {
+    this.territory?.reset(this.territory.seed);
     this.combat?.mechanics.clear();
     this.combat?.spectacle?.clear();
     this.combat?.volumes?.clear();
@@ -915,8 +922,11 @@ export class App {
     const aim = this.activeAim;
     const moveFrom = this.character.position.toArray();
     const worldTraction = this.worldState?.tractionAt ? this.worldState.tractionAt(moveFrom[0], moveFrom[2]) : 1;
+    const territory = this.combat?.enabled && this.territory?.values('caster');
     this.locomotion.update(dt, {
-      speedMultiplier: this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') : 1,
+      accelerationScale: territory?.acceleration ?? 1,
+      localGravity: territory?.gravityVector,
+      speedMultiplier: this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') * (territory?.movementSpeed ?? 1) : 1,
       traction: Math.min(
         this.combat?.enabled ? this.combat.mechanics.systems.worldshape.tractionAt(moveFrom) : 1,
         worldTraction
@@ -988,6 +998,7 @@ export class App {
     // Project Genesis spatial elemental world state steps alongside UCSM.
     this.worldState?.update(dt, raw);
     // Project Metamorphosis (opt-in): mutated casts step after UCSM, Catalyst and Genesis.
+    this.territory?.render();
     this.metamorphosis?.update(dt);
     // The Ability Framework (framework/SandboxFramework.js): composed casts, passives.
     this.framework?.update(dt);
@@ -1082,6 +1093,7 @@ export class App {
     this.expansionDev?.dispose();
     this.expansionLive?.dispose();
     this.framework?.dispose();
+    this.territory?.dispose();
     this.combat?.dispose();
     this.input.dispose();
     this.aim.dispose();
