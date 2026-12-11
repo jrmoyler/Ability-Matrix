@@ -126,7 +126,9 @@ export class WeavingManager {
       const owner = this.s.m.entities.get(a.ownerId);
       if (e.teamId === owner?.teamId) continue;
       if ((e.shape && shapeContains(e.shape, a.position[0], a.position[2])) || e.targetIds.includes(a.id)) {
-        a.health -= Math.min(2, Math.max(0, e.intensity));
+        this.s.m.commitStructureDamage(a, Math.min(2, Math.max(0, e.intensity)), {
+          abilityUid: a.uid, element: e.element, ownerId: e.ownerId, castId: e.castId
+        });
         if (a.health <= 0) this.breakAnchor(a);
       }
     }

@@ -10,5 +10,9 @@ alone) and independent re-scoring under the Ascendant rubric. Presentation
 must distinguish incoming source, resident state, reaction onset, primary
 and secondary products, propagation front, persistent residue, and
 termination; existing cast effects must not obscure the reaction payoff.
-No entry is approved in this PR; per-entry blockers are the reviewer's
-named "next visual proof" items carried in the scorecard.
+No entry is approved in this PR. The shared reaction shader now darkens into
+a crust on termination (ash, soot, collapsed matter) and keeps a rim on
+void/cosmic/gravity so absence has an edge. That is the systemic half of the
+scorecard's "next visual proof." Per-signature cause/payoff staging still
+needs a fresh capture and an independent score. Visual scores stay null.
+

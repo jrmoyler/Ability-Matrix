@@ -35,6 +35,19 @@ test('stale evidence after material change blocks approval', () => {
   assert.deepEqual(validateManifest(m, { currentCommit: 'abc' }), []);
 });
 
+test('release eligibility cannot outrun an unapproved manifest', () => {
+  const m = { ...base, releaseEligibility: 'eligible' };
+  const errs = validateManifest(m);
+  assert.ok(errs.some((e) => e.includes('releaseEligibility')));
+  assert.equal(errs.length, 1);
+});
+
+test('APPROVED rejects criterion scores outside 0–10', () => {
+  const m = { ...base, visualStatus: 'APPROVED', visualScore: 9.5, criterionScores: { ...approvedScores, geometry: 95 }, performanceStatus: 'reviewed', accessibilityStatus: 'reviewed', evidenceReferences: ['e'], reviewer: 'reviewer-b', reviewDate: '2026-12-11', releaseEligibility: 'eligible' };
+  const errs = validateManifest(m);
+  assert.ok(errs.some((e) => e.includes('geometry') && e.includes('outside')));
+});
+
 test('duplicate contentIds are rejected', () => {
   assert.ok(validateManifestSet([base, base]).some((e) => e.includes('duplicate')));
 });

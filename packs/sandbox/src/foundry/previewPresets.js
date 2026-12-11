@@ -222,6 +222,8 @@ export function mantleMaterial(d, accent) {
         vec3 color=mix(body,shine,edge*clamp(strength,.15,.8)*.55);
         float hole=mix(1.,smoothstep(.22,.7,radial),aperture);
         color*=mix(.38,1.,hole);
+        float peak=max(color.r,max(color.g,color.b));
+        if(peak>0.9) color*=0.9/peak;
         gl_FragColor=vec4(color,mix(.32,1.,hole));
         #include <colorspace_fragment>
       }`,

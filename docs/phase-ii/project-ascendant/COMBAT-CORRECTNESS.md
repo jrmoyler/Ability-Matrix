@@ -19,16 +19,32 @@ passing test.
 ## Confirmed direct health writes bypassing UCSM submit (audit, 2026-12-11)
 
 Damage/heal authority is `CombatStateManager.submit()` -> `_validate` ->
-`_damage`/`_heal` (packs/sandbox/src/combat/ucsm/CombatStateManager.js).
-The following direct `.health` writes bypass that path and are recorded
-as outstanding defects requiring per-site justification or migration,
-each with a regression test before any is claimed fixed:
-SovereignActions.js (owner pays/heals back), WorldDomains.js:280
-(transfusion `patient.health += 0.16`), WeaveNetwork.js:87,
-WeaveFinal.js:356, ConvergenceFinale.js:149/252, MechanicSystems.js:129
-(weave anchor damage), PackAdapter.js:433 (caster clear),
-framework/SandboxFramework.js:580, framework/casting.js (multiple),
-framework/ai.js (multiple). Lifecycle resets (CombatStateManager.js:215
-revive, Duel.js resets) are classified separately as state resets, not
-combat damage/healing. Foundry runtime itself avoids direct wounding
-(runtime.js: "A health edit would bypass UCSM").
+`_damage`/`_heal`, plus the same-tick ledger methods `commitHeal` and
+`commitSpend` (they run that validator immediately so a pulse that already
+resolved this tick keeps its timing). Structure HP that is not an entity
+goes through `commitStructureDamage`. A kill the manager already committed
+is mirrored with `confirmDeath`, not a fresh wound.
+
+Migrated in this pass, each covered by `tests/ucsm-vitality.test.mjs` plus
+the existing mechanic suites:
+
+- SovereignActions sanguine price and refund
+- WorldDomains transfusion (`0.16`)
+- WeaveNetwork root-conduit heal
+- WeaveFinal transfusion recovery
+- ConvergenceFinale blood deposit and return
+- MechanicSystems weave-anchor damage
+- PackAdapter caster death mirror
+- SandboxFramework passive `heal` (damage was already `submit`)
+
+Still direct, and not combat authority:
+
+- `framework/casting.js` and `framework/ai.js` mutate a session ledger or an
+  AI lookahead clone. They are not live UCSM entities. When a
+  CombatStateManager is attached, the session already reports casts through
+  `submit`; copying those local numbers into entity health would double-apply.
+- Lifecycle resets (`CombatStateManager.setAlive` revive,
+  `Duel.js` match resets) are state resets, not damage or healing.
+
+Foundry runtime itself avoids direct wounding (runtime.js: "A health edit
+would bypass UCSM").

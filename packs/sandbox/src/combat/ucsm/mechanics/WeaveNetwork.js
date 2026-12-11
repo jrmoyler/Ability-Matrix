@@ -84,8 +84,11 @@ function pulse(s, network) {
           !links.some((l) => contains(l.shape, e.position))
         )
           continue;
-        e.health = Math.min(e.maxHealth, e.health + p.heal);
-        emitCue(s, network, e.position, { key: e.id });
+        const healed = s.m.commitHeal({
+          ownerId: c.ownerId, targetId: e.id, amount: p.heal, abilityUid: p.uid ?? c.uid,
+          element: p.element, castId: c.id, mechanic: 'weave', position: e.position, tags: ['root-conduit']
+        });
+        if (healed.ok) emitCue(s, network, e.position, { key: e.id });
       }
     }
   }

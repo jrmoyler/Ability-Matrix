@@ -352,8 +352,13 @@ export function finishFinalWeaveHit(s, event) {
   };
   if (s.preset(anchor).behavior === 'transfusion' && owner.alive) {
     const vitality = Math.max(0, before - body.health) * 0.5;
-    extra.recovered = Math.min(owner.maxHealth - owner.health, vitality);
-    owner.health += extra.recovered;
+    const room = Math.max(0, owner.maxHealth - owner.health);
+    const recovered = Math.min(room, vitality);
+    const healed = recovered > 0 ? s.m.commitHeal({
+      ownerId: owner.id, targetId: owner.id, amount: recovered, abilityUid: s.preset(anchor).uid,
+      element, castId: event.castId, mechanic: 'weave', position: owner.position, tags: ['transfusion']
+    }) : { ok: true, amount: 0 };
+    extra.recovered = healed.ok ? healed.amount : 0;
     const actor = s.actor(owner.id);
     extra.energy = Math.min(s.b.energy - actor.energy, 12 * (vitality - extra.recovered));
     actor.energy += extra.energy;

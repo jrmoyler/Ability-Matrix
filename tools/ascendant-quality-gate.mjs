@@ -18,6 +18,9 @@ export function validateManifest(m, { currentCommit } = {}) {
   const need = ['contentId', 'contentVersion', 'sourceCommit', 'contentFamily', 'element', 'mechanicalStatus', 'visualStatus', 'visualScore', 'criterionScores', 'performanceStatus', 'accessibilityStatus', 'liveArenaStatus', 'evidenceReferences', 'reviewer', 'reviewDate', 'outstandingDefects', 'releaseEligibility', 'owner'];
   for (const k of need) if (!(k in m)) errors.push(`${m.contentId ?? '?'}: missing field ${k}`);
   if (!STATES.includes(m.visualStatus)) errors.push(`${m.contentId}: invalid visualStatus ${m.visualStatus}`);
+  if (m.releaseEligibility === 'eligible' && m.visualStatus !== 'APPROVED') {
+    errors.push(`${m.contentId}: releaseEligibility=eligible requires visualStatus=APPROVED`);
+  }
   if (m.visualStatus === 'APPROVED') {
     if (m.mechanicalStatus !== 'validated') errors.push(`${m.contentId}: APPROVED requires mechanicalStatus=validated`);
     if (m.performanceStatus !== 'reviewed') errors.push(`${m.contentId}: APPROVED requires performanceStatus=reviewed`);
@@ -25,7 +28,8 @@ export function validateManifest(m, { currentCommit } = {}) {
     if (!(m.visualScore >= FLOOR)) errors.push(`${m.contentId}: APPROVED requires visualScore >= ${FLOOR}, got ${m.visualScore}`);
     for (const c of CRITERIA) {
       const v = m.criterionScores?.[c];
-      if (typeof v !== 'number') errors.push(`${m.contentId}: missing criterion score ${c}`);
+      if (typeof v !== 'number' || !Number.isFinite(v)) errors.push(`${m.contentId}: missing criterion score ${c}`);
+      else if (v < 0 || v > 10) errors.push(`${m.contentId}: criterion ${c}=${v} outside 0–10`);
       else if (v < CRITERION_FLOOR) errors.push(`${m.contentId}: criterion ${c}=${v} below ${CRITERION_FLOOR}`);
     }
     for (const c of ['gameplayReadability', 'elementalIdentity', 'motionQuality'])

@@ -81,15 +81,22 @@ const actions = {
     active.instability = unstable ? 0 : (active.instability ?? 0) + 1;
     strike(lane(origin, aim, 0.77), unstable ? 0.28 : 0.55, unstable ? 'vent-instability' : 'phase-cut');
   },
-  sanguine({ active, close, owner, aim, origin, strike, systems }) {
+  sanguine({ active, close, owner, aim, origin, strike, systems, preset, cast }) {
     active.bloodMode = close ? 'sabre' : 'lance';
-    const paid = Math.min(0.12, Math.max(0, owner.health - 0.05));
-    owner.health -= paid;
+    const price = Math.min(0.12, Math.max(0, owner.health - 0.05));
+    const spent = price > 0 ? systems.m.commitSpend({
+      ownerId: owner.id, amount: price, abilityUid: preset.uid, element: preset.element,
+      castId: cast.id, mechanic: 'stance', tags: ['blood-price']
+    }) : { ok: true, amount: 0 };
+    const paid = spent.ok ? spent.amount : 0;
     owner.shields += Math.min(paid, Math.max(0, 0.6 - owner.shields));
     const shape = close ? disc(aim, 1.6) : lane(origin, aim, 0.55);
     const ids = strike(shape, close ? 0.52 : 0.7, close ? 'blood-sabre' : 'blood-lance');
     if (ids.some((id) => dist(systems.m.entities.get(id).position, aim) <= 0.58)) {
-      owner.health = Math.min(owner.maxHealth, owner.health + paid * 0.65);
+      if (paid * 0.65 > 0) systems.m.commitHeal({
+        ownerId: owner.id, targetId: owner.id, amount: paid * 0.65, abilityUid: preset.uid,
+        element: preset.element, castId: cast.id, mechanic: 'stance', position: owner.position, tags: ['blood-refund']
+      });
       active.precisionHits = (active.precisionHits ?? 0) + 1;
     }
   },

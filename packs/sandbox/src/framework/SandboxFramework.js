@@ -577,8 +577,15 @@ export class SandboxFramework {
         case 'heal':
           if (!target?.alive) why = 'no live target';
           else {
-            target.health = Math.min(target.maxHealth, target.health + amount * UCSM_DAMAGE_SCALE);
-            applied = true;
+            const heal = clamp(amount * UCSM_DAMAGE_SCALE, 0, 10);
+            const healed = heal > 0 ? m.commitHeal({
+              ownerId: application.ownerId, targetId: target.id, amount: heal,
+              abilityUid: `passive/${application.passiveId}`,
+              element: element ?? this._lastElement(application.ownerId),
+              castId: base.castId, mechanic: 'standard', position: target.position, tags: ['passive']
+            }) : { ok: false, reason: 'no heal' };
+            applied = healed.ok;
+            if (!healed.ok) why = healed.reason ?? 'refused heal';
           }
           break;
         case 'cleanse':
