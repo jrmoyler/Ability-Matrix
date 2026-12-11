@@ -100,6 +100,12 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
   // ---------------------------------------------------------------- state
   let sim, playing = false, last = 0, frame = 0, view = 'phenotype', selected = null, disposed = false, stage = null;
   let commands = [], changes = [], prev = new Map(), seqQueue = [], seqCurrent = null, seqSince = 0, matrix = null, dtAcc = 0, refreshAt = 0;
+  // Playback: a scenario (or a full probe) runs to completion first, exactly as
+  // the headless runner does, while a read-only frame is copied after every
+  // tick. The stage and the Before/after view then walk those frames through
+  // the Lab's tick loop, so every intermediate tick is seen. The simulation is
+  // never touched by the copy; at the last frame the Lab continues on it.
+  let playback = null, capturing = null;
   const seed = () => clamp(Math.floor(Number(find('[data-seed]').value) || 0), 0, 0xffffffff);
 
   function fillCastables() {
@@ -131,10 +137,64 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
   // ---------------------------------------------------------------- simulation
   function fresh() {
     sim = createSimulation({ genomes: registry, seed: seed() });
-    commands = []; changes = []; prev = new Map(); seqQueue = []; seqCurrent = null; selected = null;
+    commands = []; changes = []; prev = new Map(); seqQueue = []; seqCurrent = null; selected = null; playback = null; capturing = null;
     stage?.reset();
   }
-  function record(op, args) { commands.push({ tick: sim.engine.tick, op, args }); apply(sim, op, args); }
+  function record(op, args) {
+    if (playback && op !== 'tick') endPlayback();
+    commands.push({ tick: sim.engine.tick, op, args }); apply(sim, op, args);
+  }
+
+  /** A read-only copy of what the stage draws (instances, Genesis cells, UCSM bodies) and this tick's events. */
+  function frameOf(s) {
+    const cells = new Map();
+    for (const [k, c] of s.world.cells) {
+      cells.set(k, { x: c.x, z: c.z, temperature: c.temperature, moisture: c.moisture, ice: c.ice, snow: c.snow, scorch: c.scorch, burn: c.burn, charge: c.charge,
+        contamination: c.contamination, saturation: c.saturation, growth: c.growth, luminance: c.luminance, dominantElement: c.dominantElement });
+    }
+    const entities = new Map();
+    for (const [id, e] of s.manager.entities) entities.set(id, { id, teamId: e.teamId, position: [...e.position], health: e.health, maxHealth: e.maxHealth, alive: e.alive });
+    return {
+      tick: s.engine.tick, revision: s.world.revision, cellSize: s.world.cellSize, cells, entities,
+      instances: new Map([...s.engine.instances].map(([id, i]) => [id, structuredClone(i)])),
+      presentation: structuredClone(s.lastOutbox?.presentation ?? []),
+      reactions: reactionsOf(s)
+    };
+  }
+  function reactionsOf(s) {
+    return (s.records ?? []).filter(r => r?.position).map(r => ({
+      tick: r.tick, position: [...r.position],
+      resolution: { definition: { element: r.resolution?.definition?.element ?? null }, products: (r.resolution?.products ?? []).map(p => ({ element: p.element })), consequence: { activated: r.resolution?.consequence?.activated !== false } }
+    }));
+  }
+  function viewOf(f) {
+    return {
+      engine: { tick: f.tick, instances: f.instances, ports: { combat: { positionOf: id => f.entities.get(id)?.position ?? null } } },
+      world: { cells: f.cells, revision: f.revision, cellSize: f.cellSize },
+      manager: { entities: f.entities }
+    };
+  }
+  function startPlayback(frames, title, at = 0) {
+    playback = { frames, index: 0, title };
+    stage?.reset();
+    for (let i = 0; i < Math.min(at, frames.length - 1); i++) tick();
+  }
+  function endPlayback() { playback = null; }
+  function playbackTick() {
+    const before = playback.frames[playback.index];
+    playback.index++;
+    const f = playback.frames[playback.index];
+    stage?.accept(f.presentation, { reactions: f.reactions });
+    for (const e of f.presentation) {
+      if (e.kind !== 'mutate' && e.kind !== 'revert') continue;
+      changes.unshift({ tick: e.tick, id: e.id, mutationId: e.detail.mutationId ?? e.kind, before: before.instances.get(e.id)?.phenotype ?? null, after: f.instances.get(e.id)?.phenotype ?? null });
+      if (changes.length > 30) changes.pop();
+    }
+    if (playback.index >= playback.frames.length - 1) {
+      status.textContent = `${playback.title} · replayed tick by tick to tick ${f.tick}; continuing live`;
+      playback = null;
+    }
+  }
   function apply(s, op, args) {
     if (op === 'arm') s.engine.arm(args.owner, args.ids);
     if (op === 'cast') {
@@ -186,6 +246,7 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
     status.textContent = 'Two terrain impacts submitted to UCSM; Catalyst resolves them over the next ticks';
   }
   function tick() {
+    if (playback) { playbackTick(); return; }
     // sequential application: the next modifier attaches once the previous resolved
     const carrier = selected && sim.engine.instances.get(selected);
     if (carrier && carrier.state !== 'terminated' && (seqQueue.length || seqCurrent)) {
@@ -198,7 +259,8 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
     for (const inst of sim.engine.instances.values()) if (inst.state !== 'terminated') prev.set(inst.id, structuredClone(inst.phenotype));
     record('tick', {});
     const out = sim.lastOutbox;
-    stage?.accept(out.presentation);
+    if (capturing) { capturing.push(frameOf(sim)); return; }
+    stage?.accept(out.presentation, { reactions: reactionsOf(sim) });
     for (const e of out.presentation) {
       if (e.kind !== 'mutate' && e.kind !== 'revert') continue;
       const inst = sim.engine.instances.get(e.id);
@@ -227,11 +289,19 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
     fresh();
     if (kind === 'scenario') {
       const s = SCENARIOS.find(x => x.id === id);
-      // scenarios drive the simulation themselves; the Lab records the result as one command
-      record('scenario', { id });
+      // scenarios drive the simulation themselves; the Lab records the result as one
+      // command and copies a read-only frame after each of the scenario's own ticks
+      const frames = [frameOf(sim)];
+      const realTick = sim.tick;
+      sim.tick = () => { realTick(); frames.push(frameOf(sim)); };
+      try { record('scenario', { id }); } finally { sim.tick = realTick; }
       const live = [...sim.engine.instances.values()].filter(i => i.state !== 'terminated').map(i => i.id).sort();
       selected = live[live.length - 1] ?? null;
-      status.textContent = `Ran scenario ${s.title} for ${sim.engine.tick} ticks`;
+      status.textContent = `Ran scenario ${s.title} for ${sim.engine.tick} ticks · replaying it tick by tick (the inspector shows the end state)`;
+      if (frames.length > 1) {
+        startPlayback(frames, `Scenario ${s.title}`, Number.isFinite(ticks) ? ticks : 0);
+        playing = !Number.isFinite(ticks);
+      }
     } else if (kind === 'probe') {
       const p = PROBES[id];
       const def = graph.lookup(id);
@@ -247,10 +317,15 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
         const o = pickCastable(registry, p.other.element, p.other.deliveries);
         if (o) record('cast', { uid: o.uid, castId: 'other', owner: p.other.owner, position: p.other.position ?? [0.3, 0, 0.4], direction: p.other.direction ?? [0, 1] });
       }
+      // a complete probe is captured and replayed tick by tick; a paused one (`ticks`) stays live
+      const full = !Number.isFinite(ticks);
+      const frames = full ? (capturing = [frameOf(sim)]) : null;
       for (let t = 1; t <= Math.min(p.ticks, ticks); t++) {
         if (p.reaction && t === p.reaction.tick) record('react', { first: p.reaction.pair[0], second: p.reaction.pair[1], position: p.reaction.position });
         tick();
       }
+      capturing = null;
+      if (full && frames.length > 1) { startPlayback(frames, `Probe ${def.name}`); playing = true; }
       const fired = sim.engine.log.some(l => l.mutationId === id && (l.status === 'success' || l.status === 'partial'));
       status.textContent = `Probe ${def.name}: ${fired ? 'mutated' : ticks < p.ticks ? `not yet mutated (paused at tick ${sim.engine.tick} of ${p.ticks})` : 'did not mutate'} · ${def.consequence}`;
     }
@@ -448,8 +523,9 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
     if (!shell.open) return;
     find('[data-play]').textContent = playing ? 'Pause' : 'Run';
     const e = sim.engine, m = e.metrics, info = stage?.info() ?? {};
+    const shown = playback ? `Replay tick ${playback.frames[playback.index].tick} of ${e.tick}` : `Tick ${e.tick}`;
     // measured in this browser: the engine's own step timer and the renderer's counters
-    metrics.textContent = `Tick ${e.tick} · ${e.live().length} live · ${e.stats.mutations} mutations · ${e.stats.lastTickEvents} events last tick · step ${m.lastStepMs.toFixed(3)} ms (max ${m.maxStepMs.toFixed(3)}) · ${info.calls ?? 0} draws · ${info.triangles ?? 0} tris`;
+    metrics.textContent = `${shown} · ${e.live().length} live · ${e.stats.mutations} mutations · ${e.stats.lastTickEvents} events last tick · step ${m.lastStepMs.toFixed(3)} ms (max ${m.maxStepMs.toFixed(3)}) · ${info.calls ?? 0} draws · ${info.triangles ?? 0} tris`;
     if (full || ['phenotype', 'accounting', 'refusals', 'lineage'].includes(view)) inspect();
   }
   function selectView(v) {
@@ -467,7 +543,7 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
       while (dtAcc >= 1 && n++ < 8) { dtAcc -= 1; tick(); }
       if (n >= 8) dtAcc = 0;
     }
-    stage?.draw(sim, dt);
+    stage?.draw(playback ? viewOf(playback.frames[playback.index]) : sim, dt);
     if (time - refreshAt > 250) { refreshAt = time; refresh(false); }
     frame = requestAnimationFrame(loop);
   }
@@ -512,7 +588,7 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
 
   return {
     open, close, step, cast, castOther, react, seedWorld, replay, loadScenario, reset: () => { fresh(); refresh(); }, selectView,
-    state: () => ({ tick: sim.engine.tick, hashes: sim.hashes(), stats: structuredClone(sim.engine.stats), commands: commands.length, selected, metrics: { ...sim.engine.metrics }, stage: stage?.info() ?? null }),
+    state: () => ({ tick: playback ? playback.frames[playback.index].tick : sim.engine.tick, playback: playback ? { index: playback.index, of: playback.frames.length - 1 } : null, hashes: sim.hashes(), stats: structuredClone(sim.engine.stats), commands: commands.length, selected, metrics: { ...sim.engine.metrics }, stage: stage?.info() ?? null }),
     get simulation() { return sim; },
     dispose() { disposed = true; close(); document.removeEventListener('visibilitychange', pauseHidden); launcher.remove(); shell.remove(); }
   };
