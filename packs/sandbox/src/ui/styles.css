@@ -1286,9 +1286,56 @@ body.is-touch-aiming .touch-slots { visibility: hidden; } /* nothing to mis-tap 
 
 .touch-cast-status:empty { display: none; }
 
+/* Under the duel HP bars (combat/duel/duel.css) rather than on top of them. */
+.matrix-embedded .touch-cast-status {
+  top: calc(max(10px, env(safe-area-inset-top)) + 108px);
+}
+/* Phones: the top center is taken by the panel tabs and the lab dock, so the
+   line sits left-aligned under the tabs, clear of the contact portrait. */
+@media (max-width: 599px) {
+  .matrix-embedded .touch-cast-status {
+    left: max(8px, env(safe-area-inset-left));
+    transform: none;
+    max-width: calc(100vw - max(8px, env(safe-area-inset-left)) - 96px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    padding: 4px 10px;
+    font-size: 12px;
+    top: calc(max(10px, env(safe-area-inset-top)) + 96px);
+  }
+}
+/* Taller narrow stages keep the duel/Targets tabs in a column (duel.css). */
+@media (max-width: 599px) and (min-height: 421px) and (pointer: coarse) {
+  .matrix-embedded .touch-cast-status {
+    top: calc(max(10px, env(safe-area-inset-top)) + 150px);
+  }
+}
+
 /* The look pad and the contact card make room for the quick-slot bar. */
 body:has(.touch-slots) .touch-look {
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + 132px);
+}
+/* The look pad starts under the lab dock's row (ui/labDock.css) so the lab
+   launchers and the Labs toggle stay tappable; on phones it also stops short
+   of the contact portrait's column (66px + its 14px inset + a gap). */
+body:has(.hud-labs) .touch-look {
+  top: calc(max(10px, env(safe-area-inset-top)) + 54px);
+}
+@media (max-width: 479px) {
+  body:has(.touch-slots) .touch-look {
+    right: max(88px, min(360px, max(0px, calc(100% - max(52%, 168px) - 140px))));
+  }
+}
+/* Short phones lay the duel and Targets tabs side by side under Combat
+   mechanics (combat/duel/duel.css), reaching ~236px in: cut that corner out
+   of the look pad (it starts at max(52%, 168px)) so the tabs take the tap. */
+@media (pointer: coarse) and (max-height: 420px) {
+  .matrix-embedded body:has(.hud-labs) .touch-look {
+    --tabs-cut: calc(240px - max(52vw, 168px));
+    clip-path: polygon(var(--tabs-cut) 0, 100% 0, 100% 100%, 0 100%, 0 48px, var(--tabs-cut) 48px);
+  }
 }
 body:has(.touch-slots) .hud__contact {
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + 136px);

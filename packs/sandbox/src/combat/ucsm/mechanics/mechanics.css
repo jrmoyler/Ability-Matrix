@@ -126,3 +126,14 @@
     max-height: calc(100vh - 16px);
   }
 }
+/* Coarse pointers: the closed tab is a full 44px touch target. The duel and
+   Targets tabs under it (duel.css) step down by the same 44px + 4px gap. */
+@media (pointer: coarse) {
+  .matrix-embedded .mechanic-controls:not([open]) {
+    padding: 0 10px;
+  }
+  .matrix-embedded .mechanic-controls:not([open]) summary {
+    min-height: 42px;
+    line-height: 42px;
+  }
+}

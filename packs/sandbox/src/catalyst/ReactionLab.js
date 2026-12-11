@@ -4,6 +4,7 @@ import { evaluateReaction, PARAMETERS, TARGET_KINDS } from './graph.js';
 import { ReactionEngine } from './engine.js';
 import { createLabStage } from './labStage.js';
 import './reactionLab.css';
+import { labDock } from '../ui/labDock.js';
 
 const elementOptions = ELEMENT_IDS.map(e => '<option value="'+e+'">'+ELEMENT_LABEL[e]+'</option>').join('');
 const signatureById = new Map(SIGNATURE_REACTIONS.map(d => [d.id,d]));
@@ -35,7 +36,8 @@ export function installReactionLab(app = {}) {
   launcher.className = 'catalyst-launch';
   launcher.type = 'button';
   launcher.setAttribute('aria-haspopup','dialog');
-  document.body.append(launcher, shell);
+  labDock().append(launcher);
+  document.body.append(shell);
   for (const d of SIGNATURE_REACTIONS) find('[data-scenario]').add(new Option(ELEMENT_LABEL[d.element]+' / '+d.name, d.id));
   for (const kind of TARGET_KINDS) find('[data-target]').add(new Option(title(kind),kind));
   const slots = ['Resident','Incoming','Third input'].map((name,index) => {
