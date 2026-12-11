@@ -7,14 +7,45 @@ attribute vec4 aRelief;
 uniform float uTime, uGrowth, uStill, uMode, uFall;
 uniform vec3 uAnchor;
 varying vec4 vRelief;
-varying vec3 vPosition, vEye;
+varying vec3 vPosition, vEye, vWorld;
 void main() {
   vec3 p = position;
   float t = aRelief.y;
   float phase = uTime * 2. + aRelief.w;
   float moving=1.-uStill;
   float phaseOffset=aRelief.w*2.37;
-  if (aRelief.x > 5.5) {
+  if(aRelief.x>7.5){
+    if(uFall<=0. || uStill>.5){gl_Position=vec4(2.,2.,2.,1.);return;}
+    float seed=fract(phaseOffset*.381966);
+    float age=clamp((uFall-.27*seed)*1.43,0.,1.);
+    float arc=4.*age*(1.-age);
+    vec2 dir=vec2(cos(phaseOffset),sin(phaseOffset));
+    float reach=.42+seed*1.54;
+    p.y+=arc*reach;
+    p.xz+=dir*reach*age;
+    if(uMode==0.||uMode==9.||uMode==14.){
+      p.y+=age*(uMode==0.?2.7:uMode==9.?1.2:.38);
+      p.xz+=dir.yx*sin(age*6.)*.32;
+    }else if(uMode==2.||uMode==6.||uMode==20.){
+      p.z+=age*(uMode==2.?-3.:uMode==6.?3.:5.);
+      p.y*=uMode==2.?.76:.26;
+    }else if(uMode==3.||uMode==7.||uMode==11.){
+      p.xz*=1.+arc*(uMode==7.?.48:.17);
+      p.y*=uMode==3.?.6:.14;
+    }else if(uMode==8.||uMode==16.||uMode==13.){
+      p.xz*=1.-age*age;
+      p.y*=uMode==13.?1.-age:.23;
+    }else if(uMode==12.||uMode==15.||uMode==17.||uMode==19.){
+      float a=uMode==19.?floor(age*6.)*-.18:age*(uMode==12.?2.:uMode==15.?-2.:1.);
+      p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz*(1.-age*.83);
+    }else if(uMode==10.||uMode==18.||uMode==21.){
+      p.y+=age*(uMode==10.?3.:1.);
+      p.xz=mix(p.xz,floor(p.xz*2.)*.5,age);
+    }else if(uMode==4.||uMode==22.){
+      p.y*=.32;
+      p.xz*=1.+age*(uMode==22.?.52:.14);
+    }
+  } else if (aRelief.x > 5.5) {
     float sail=aRelief.z;
     float travel=(1.-uStill)*uGrowth;
     float wave=sin(t*13.-uTime*3.+phaseOffset);
@@ -57,7 +88,8 @@ void main() {
   // The collider is already inert during collapse. The border remains
   // registered to its last footprint. Physical forms retire by material.
   float loss=uFall*moving;
-  if(loss>0. && aRelief.x>1.5 && abs(aRelief.x-4.)>.4){
+  if(loss>0. && aRelief.x<7.5 && aRelief.x>1.5 && abs(aRelief.x-4.)>.4){
+    loss=smoothstep(.24*fract(phaseOffset*.61),1.,loss);
     float lift=sin(3.14159*loss);
     vec2 release=vec2(cos(phaseOffset),sin(phaseOffset));
     if(uMode==0. || uMode==6. || uMode==9. || uMode==14.){
@@ -82,6 +114,7 @@ void main() {
       p.xz+=loss*.22*release;
     }
   }
+  vWorld=(modelMatrix*vec4(p,1.)).xyz;
   vPosition = p;
   vRelief = aRelief;
   vec4 eye = modelViewMatrix*vec4(p,1.);
@@ -95,10 +128,14 @@ ${noiseGLSL}
 uniform vec3 uDark,uBody,uHot;
 uniform float uTime,uGrowth,uMode,uFall,uIntegrity,uOwner,uCharge,uContest,uMute,uLink,uMark,uPower;
 varying vec4 vRelief;
-varying vec3 vPosition,vEye;
+varying vec3 vPosition,vEye,vWorld;
+uniform sampler2D uStone,uWorldState,uWorldDetail;
+uniform vec2 uWorldOrigin;
+uniform vec4 uActor;
+uniform float uTile,uWorldStrength,uWorldExtent,uSpeed,uCrowd,uSide,uStill;
 uniform vec4 uShape,uEdges[16];
 uniform int uProfile,uCount;
-uniform float uAngle;
+uniform float uAngle,uMouth;
 float segment(vec2 p, vec2 a, vec2 b){
   vec2 v=b-a;
   return length(p-a-v*clamp(dot(p-a,v)/max(dot(v,v),.000001),0.,1.));
@@ -209,6 +246,67 @@ void main() {
     } else if(uMode==12.||uMode==17.||uMode==7.||uMode==13.){
       opacity*=.51+.41*tide;
     }
+    // Ground's plane is rotated -90 degrees about X. Sample the same
+    // stone crevices even under rotating or translating territories.
+    vec2 uv=(vec2(vWorld.x,-vWorld.z)/400.+.5)*uTile;
+    float cavity=uTile>0.?1.-texture2D(uStone,uv).r:0.;
+    vec2 cell=(vWorld.xz-uWorldOrigin)/(2.*max(1.,uWorldExtent))+.5;
+    float response=0.;
+    if(uWorldStrength>0. && all(lessThan(abs(cell-.5),vec2(.5)))){
+      vec4 state=texture2D(uWorldState,cell), detail=texture2D(uWorldDetail,cell);
+      float heat=max(max(detail.r,detail.b),max(0.,state.r-.53)*2.15);
+      response=uMode==0.?heat:uMode==1.?detail.g:uMode==2.?state.b:
+        uMode==3.?state.g:uMode==9.?state.a:0.;
+      response=clamp(response*uWorldStrength*2.4,0.,1.);
+    }
+    float vein=smoothstep(.05,.48,cavity+.11*grain);
+    color=mix(color*(1.-.54*vein),uHot,response*(.28+.66*vein));
+    opacity=(opacity+.38*response*uGrowth)*uCrowd;
+    float contact=1.-smoothstep(.035,.12,dist);
+    opacity=max(opacity,contact*.76*uGrowth);
+    color=mix(color,uHot,contact*.68);
+    if(uFall>0. && uStill<.5){
+      // Fracture across grain, drain along flow or fold around
+      // the local origin. None of these fronts indicate live collision.
+      float az=atan(vPosition.z,vPosition.x+.00001);
+      float depth=dist, span=min(3.,uShape.x);
+      if(uMode==0.) depth+=.38*haze+.22*sin(13.*az);
+      else if(uMode==1.) depth+=.22*floor(3.*grain);
+      else if(uMode==2.) {depth=uShape.w*2.-vPosition.z+.25*grain;span=2.*uShape.w;}
+      else if(uMode==3.) depth+=.36*sin(3.*vPosition.z+2.*haze);
+      else if(uMode==4.) depth+=.18*floor(vPosition.x*1.65);
+      else if(uMode==5.) depth+=.4*abs(sin(5.*az));
+      else if(uMode==6.) {depth=vPosition.z+.54*haze;span=2.*uShape.w;}
+      else if(uMode==7.) depth=mod(dist,1.4)*2.;
+      else if(uMode==8.) depth+=.72*sin(7.*az+radius);
+      else if(uMode==9.) depth+=.8*haze;
+      else if(uMode==10.) {depth=radius;span=uShape.x;}
+      else if(uMode==11.) {depth=radius-uShape.y;span=uShape.x-uShape.y;}
+      else if(uMode==12.) depth=length(vec2(abs(vPosition.x)-uMouth,vPosition.z));
+      else if(uMode==13.) depth+=.4*vPosition.x;
+      else if(uMode==14.) depth+=.42*grain+.27*vPosition.z;
+      else if(uMode==15.) depth+=.74*sin(3.*az+radius);
+      else if(uMode==16.) depth+=.7*mark;
+      else if(uMode==17.) depth+=.54*cos(6.*az-radius);
+      else if(uMode==18.) depth+=.56*sin(vPosition.z*3.);
+      else if(uMode==19.) {depth=(az+3.14159)*.477465;span=3.;}
+      else if(uMode==20.) {depth=vPosition.z+uShape.w+abs(vPosition.x);span=uShape.w*2.+uShape.x;}
+      else if(uMode==21.) depth+=.17*floor(4.*haze);
+      else depth+=.4*cos(6.*az);
+      float front=depth-.03*haze-uFall*span;
+      float wake=1.-smoothstep(.02,.19,abs(front));
+      opacity=opacity*smoothstep(-.1,.14,front)+.72*wake;
+      color=mix(color,uHot,wake);
+    }
+    if(uSpeed!=1. && uActor.w>.5){
+      vec2 foot=vWorld.xz-uActor.xz;
+      float band=length(foot)-.52;
+      float clock=uStill>.5?0.:fract(t*1.65)-.5;
+      float stripe=1.-smoothstep(.045,.1,abs(band-.23*clock*sign(uSpeed-1.)));
+      stripe*=.76+.24*cos(clock*6.283);
+      color=mix(color,uSpeed>1.?vec3(.06,1.,.69):vec3(1.,.31,.05),stripe);
+      opacity=max(opacity,stripe*.97);
+    }
   } else if(role<1.5){
     float mist=snoise(vec3(s*.96,h*2.2-t*.58,uMode*.31));
     float flux=sin(s*3.-t*2.+mist*1.5);
@@ -239,6 +337,19 @@ void main() {
     opacity=clamp(foot*(.36+.35*rim)+tooth*.51+thread*.34+plume*.43+crossed*.67+link*.63,0.,1.);
     opacity*=mix(.31,1.,step(fract(s*.38),uIntegrity));
     opacity*=1.-smoothstep(.72,1.,h);
+    // A solid allied seam and a notched rival seam survive both
+    // desaturation and bloom. The outer smoke stays subordinate.
+    float seam=1.-smoothstep(.025,.065,h);
+    float dash=uSide<0.?step(.31,fract(s*1.35)):1.;
+    vec3 team=uSide>0.?vec3(.09,.97,.77):uSide<0.?vec3(1.,.32,.05):uHot;
+    color=mix(color,team,seam*dash*.88);
+    opacity=max(opacity*mix(uCrowd,1.,foot),seam*(.32+.62*dash));
+    if(uFall>0.) opacity*=.27;
+  } else if(role>7.5){
+    float chip=fract(vRelief.w*2.37*.381966);
+    float age=clamp((uFall-.27*chip)*1.43,0.,1.);
+    color=mix(uBody,uHot,.24+.64*h+.12*s);
+    opacity=smoothstep(.0,.16,age)*(1.-smoothstep(.63,1.,age));
   } else if(role>6.5) {
     // Low-opacity curtains. Their vertical span and cross section are
     // independently sampled from the physical boundary and authored medium.
@@ -291,6 +402,11 @@ void main() {
     color=mix(uBody,uHot,.26+.69*head);
     if(uMode==2.){
       trace=.46+.47*pow(.5+.5*cos(t*8.-lane*2.+s*4.),3.);
+      if(lane>=10.){
+        float gate=.5+.5*cos(t*4.2-(lane-10.)*2.0944);
+        trace=pow(gate,5.)*.96;
+        color=mix(uBody,uHot,gate);
+      }
     } else if(uMode==4.){
       trace=.94;
       color=mix(uDark,uBody,.46+.31*sin(6.*s+lane));
@@ -355,7 +471,18 @@ void main() {
     color=mix(color,vec3(.25,.32,.37),uMute*.82);
     opacity*=1.-uMute*.76*step(.45,fract((vPosition.x+vPosition.z)*1.87));
   }
-  opacity*=1.-uFall;
+  if(role<7.5) opacity*=1.-uFall;
+  // Feather only foreground ornament along the camera-to-caster ray.
+  // Keep the tactical floor and rim visible across a crossing.
+  if(role>1.5 && role<7.5 && abs(role-4.)>.4){
+    opacity*=mix(.48,1.,uCrowd);
+    if(uActor.w>.5){
+      vec3 ray=uActor.xyz+vec3(0.,.97,0.)-cameraPosition;
+      float along=dot(vWorld-cameraPosition,ray)/max(.001,dot(ray,ray));
+      float gap=length(vWorld-cameraPosition-ray*along);
+      opacity*=mix(.13,1.,max(smoothstep(.64,1.46,gap),smoothstep(.99,1.035,along)));
+    }
+  }
   if(opacity<.008) discard;
   gl_FragColor=vec4(color*(.79+.23*uPower),opacity);
   #include <tonemapping_fragment>

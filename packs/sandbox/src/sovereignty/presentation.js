@@ -1,5 +1,5 @@
 import { packSignals, signals, syncSignals } from './signals.js';
-import { Mesh, Color, Vector3, Vector4, DoubleSide, ShaderMaterial } from 'three';
+import { Mesh, Color, Vector2, Vector3, Vector4, DoubleSide, ShaderMaterial } from 'three';
 import { LAYER } from '../core/Layers.js';
 import { ELEMENT_IDS } from '../combat/ucsm/ontology.js';
 import { LOOK } from '../combat/ucsm/comboPlan.js';
@@ -17,7 +17,7 @@ function ownerGlyph(id) {
   return h%5+1;
 }
 
-function createMesh(d,boundary,high){
+function createMesh(d,boundary,high,ground){
   const {element,anchor,intensity}=d.definition;
   const ramp=LOOK[element];
   const {r,inner=r*.5,width=2*r,length=2*r,angle=Math.PI/2,points=[]}=boundary;
@@ -29,6 +29,14 @@ function createMesh(d,boundary,high){
   const material=new ShaderMaterial({
     vertexShader,fragmentShader,side:DoubleSide,transparent:true,depthWrite:false,
     forceSinglePass:true,uniforms:{
+      uWorldOrigin:ground?.uniforms.uWorldOrigin??{value:new Vector2()},
+      uWorldExtent:ground?.uniforms.uWorldExtent??{value:1},
+      uWorldStrength:ground?.uniforms.uWorldStrength??{value:0},
+      uWorldState:ground?.uniforms.uWorldState??{value:null},
+      uWorldDetail:ground?.uniforms.uWorldDetail??{value:null},
+      uStone:{value:null},uTile:{value:0},uActor:{value:new Vector4()},
+      uSpeed:{value:1},uCrowd:{value:1},uSide:{value:0},
+      uMouth:{value:Math.abs(boundary.parts?.[0]?.offset?.[0]??0)},
       uShape:{value:new Vector4(r,inner,width*.5,length*.5)},
       uProfile:{value:profile},uAngle:{value:angle*.5},uCount:{value:points.length},uEdges:{value:edges},
       uTime:{value:0},uStill:{value:0},uGrowth:{value:0},uFall:{value:0},
@@ -53,7 +61,8 @@ function createMesh(d,boundary,high){
 /** Arena renderer. The optional facts are the observer's committed snapshot.
  * No simulated contests, inferred dominance, clock reads or world writes. */
 export class DomainPresentation {
-  constructor(scene,{high=true}={}){
+  constructor(scene,{high=true,ground=null}={}){
+    this.ground=ground;
     this.scene=scene;
     this.high=high;
     this.views=new Map();
@@ -65,6 +74,8 @@ export class DomainPresentation {
       const e=history[i];
       if(e.type==='ownership' && !changed.has(e.id)) changed.set(e.id,e.tick);
     }
+    const speedSources=new Set(facts?.active?.filter(r=>r.channel==='movementSpeed').map(r=>r.domainId));
+    const speed=facts?.values?.movementSpeed??1;
     if(edges) facts=null; // Point predicates cannot tint the entire volume.
     const muted=new Set(facts?.suppressed?.map(r=>r.domainId));
     const links=new Set(), contests=new Set();
@@ -84,7 +95,7 @@ export class DomainPresentation {
       let view=this.views.get(d.id);
       if(view?.key!==key){
         if(view) this.retire(d.id);
-        view={mesh:createMesh(d,shape,high),key};
+        view={mesh:createMesh(d,shape,high,this.ground),key};
         this.views.set(d.id,view);
         this.scene.add(view.mesh);
       }
@@ -96,6 +107,11 @@ export class DomainPresentation {
       mesh.position.y+=.026;
       mesh.rotation.y=yaw;
       const u=mesh.material.uniforms;
+      u.uStone.value=this.ground?.material.aoMap??null;
+      u.uTile.value=u.uStone.value?.repeat.x??0;
+      u.uActor.value.set(...(observer?.position??[0,0,0]),Number(!!observer?.position));
+      u.uSpeed.value=speedSources.has(d.id)?speed:1;
+      u.uCrowd.value=1/Math.sqrt(Math.max(1,instances.length));
       u.uTime.value=reducedMotion?0:(tick-d.createdTick)/60;
       u.uStill.value=Number(reducedMotion);
       u.uFall.value=d.state==='COLLAPSING'?clamp((tick-d.collapseTick)/12):0;
@@ -109,6 +125,7 @@ export class DomainPresentation {
       u.uMark.value=changed.has(d.id)?(reducedMotion?1:1-(tick-changed.get(d.id))/24):0;
       u.uCharge.value=d.anchor?clamp(d.anchor.integrity/def.integrity):0;
       syncSignals(mesh,d,observer,edges?.get(d.id));
+      u.uSide.value=mesh.children[0].material.uniforms.side.value;
       if(d.anchor) u.uAnchor.value.fromArray(d.anchor.position).sub(mesh.position)
         .applyAxisAngle(up,-yaw).divide(mesh.scale);
     }

@@ -110,3 +110,48 @@ test('Conflict signals come from committed observations and control, not proximi
   view.dispose();
   assert.equal(scene.children.length,0);
 });
+
+import { localCues } from '../packs/sandbox/src/sovereignty/feedback.js';
+import { flightWake } from '../packs/sandbox/src/sovereignty/signals.js';
+
+test('Local readout prioritizes blocked actions and preserves units',()=>{
+  assert.deepEqual(localCues({}),[]);
+  assert.deepEqual(localCues({movementSpeed:1.23,damageMitigation:.14,mutationEligibility:true,
+    healingEligibility:false,resourceConsumption:.83}),['Healing blocked','Speed ×1.23','Guard 14%','Cost ×0.83','Mutation on']);
+  assert.deepEqual(localCues({reactionInhibition:true,gravityVector:[3,-4,0],projectileSteering:-1.24}),
+    ['Reactions blocked','Turn -1.24 rad/s','Gravity 3/-4/0']);
+});
+
+test('Ground and speed cues follow the current mirror and contributing domain only',()=>{
+  const scene=new Scene(),aoMap={repeat:{x:17}},uWorldStrength={value:.5};
+  const view=new DomainPresentation(scene,{ground:{material:{aoMap},uniforms:{uWorldStrength}}});
+  const a=resident(DOMAINS[3]),b=resident(DOMAINS[17],'two');
+  const observer={position:[1,0,2],teamId:'allies'};
+  view.update([a,b],20,[],false,{values:{movementSpeed:1.23},active:[
+    {domainId:a.id,channel:'movementSpeed'}]},observer,new Map());
+  const [first,second]=scene.children.map(m=>m.material.uniforms);
+  assert.equal(first.uWorldStrength,uWorldStrength);
+  assert.equal(first.uTile.value,17);
+  assert.equal(first.uSpeed.value,1.23);
+  assert.equal(second.uSpeed.value,1);
+  assert.deepEqual(first.uActor.value.toArray(),[1,0,2,1]);
+  assert.equal(first.uSide.value,1);
+  view.update([a,b],21);
+  assert.equal(first.uSpeed.value,1);
+  assert.equal(first.uActor.value.w,0);
+  view.dispose();
+});
+
+test('Wake draws only recorded positions and hides in reduced motion',()=>{
+  const scene=new Scene(),wake=flightWake(scene);
+  const engine={correctedFlights:()=>[{history:[[0,0,0],[1,0,1]],position:[2,0,1]}]};
+  wake.update(engine,false);
+  const [mesh]=scene.children;
+  assert.equal(mesh.geometry.drawRange.count,3);
+  assert.equal(mesh.geometry.attributes.position.getX(2),2);
+  wake.update(engine,true);
+  assert.equal(mesh.visible,false);
+  assert.equal(mesh.geometry.drawRange.count,0);
+  wake.dispose();
+  assert.equal(scene.children.length,0);
+});

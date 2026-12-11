@@ -240,6 +240,18 @@ export function reliefGeometry(boundary, element, anchor, detailed = true, defin
       const size=Math.min(1,total/stations*.59)*(.81+.17*cos(j*2.39))*(element==="frost"?1+.48*sin(j*7.12):1);
       const tangent=b.clone().sub(a);
       contact(center,size*.91,j);
+      // Four-sided chips share the parent draw. Phase is constant across
+      // each chip, so fracture never stretches a face between trajectories.
+      for(let chip=0;chip<(detailed?5:2);chip++){
+        const seed=j*5+chip+1;
+        const foot=center.clone().addScaledVector(tangent.clone().normalize(),.66*sin(seed*7.9));
+        const w=.035+.045*(1+cos(seed*5.6));
+        const n=vertex(foot.toArray(),8,0,0,seed);
+        vertex([foot.x+w,foot.y+.04,foot.z+w],8,.2,1,seed);
+        vertex([foot.x-w,foot.y+.06,foot.z+w],8,.3,0,seed);
+        vertex([foot.x,foot.y+2*w,foot.z-w],8,1,1,seed);
+        indices.push(n,n+1,n+2,n,n+3,n+1,n,n+2,n+3,n+1,n+3,n+2);
+      }
       if(detailed){
         // The feet transition into roots, striated fans, scree or mechanical
         // braces instead of ending abruptly above the surface.
@@ -354,6 +366,17 @@ export function reliefGeometry(boundary, element, anchor, detailed = true, defin
     }
   }
   if(kind==='corridor'){
+    if(element==='storm'){
+      for(let j=0;j<3;j++) trace(10+j,t=>[
+        width*(t-.5)*.94,.67+arch(t)*(.35+.15*sin(t*58+j)),
+        length*(j+1)/4+.21*sin(83*t+j)*arch(t)
+      ],.054,26);
+    }
+    if(element==='wind'){
+      for(const side of [-1,1]) trace(8+side,t=>[
+        side*(.44+.23*sin(t*9)),.046+.09*arch(t),length*t
+      ],.041,32);
+    }
     for(const side of [-1,1]){
       if(element==='storm'){
         for(let j=0;j<4;j++) trace(j,t=>[

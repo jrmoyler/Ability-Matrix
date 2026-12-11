@@ -33,7 +33,7 @@ try {
     window.strip=i=>{
       const d=DOMAINS[i], engine=new DomainEngine({seed:73});
       const sheet=document.createElement('canvas');
-      sheet.width=2400;sheet.height=740;
+      sheet.width=1920;sheet.height=1080;
       const ctx=sheet.getContext('2d');
       ctx.fillStyle='#080f1e';ctx.fillRect(0,0,sheet.width,sheet.height);
       ctx.font='bold 24px sans-serif';ctx.fillStyle='#fff';
@@ -73,10 +73,12 @@ try {
       accept(engine.action(id,{type:'suppress',actorId:'away',ticks:12}));frame('Suppressed');
       step(13);frame('Recovery');
       accept(engine.action(id,{type:d.anchor?'damageAnchor':'damage',actorId:'away',amount:d.integrity}));
-      step(6);frame('Collapse');
-      step(7);frame('Disposed');
+      step(2);frame("Break");
+      step(4);frame("Collapse");
+      step(4);frame("Residue");
+      step(3);frame("Disposed");
       if(scene.children.length!==1 || engine.instances.length) throw Error('leaked territory');
-      // Lock one camera for all ten phases, including the widest rotation
+      // Lock one camera for all twelve phases, including the widest rotation
       // and opposing perimeter. Use no camera motion to simulate growth.
       const c=span.getCenter(new T.Vector3()),extent=span.getSize(new T.Vector3());
       const h=Math.max(extent.y,extent.x/1.6)*.5+.5;
@@ -86,7 +88,7 @@ try {
       clips.forEach(({label,instances,tick,history,observer,edges},j)=>{
         view.update(instances,tick,history,false,null,observer,edges);
         renderer.render(scene,camera);
-        const x=(j%5)*480,y=48+Math.floor(j/5)*344;
+        const x=(j%4)*480,y=48+Math.floor(j/4)*344;
         ctx.drawImage(renderer.domElement,x,y);
         ctx.fillStyle='#bfdce6';ctx.font='17px monospace';
         ctx.fillText('T'+tick+'   '+label,x+14,y+26+300);

@@ -1,5 +1,7 @@
 # Independent art review · Project Sovereignty
 
+> [Subsequent ground and combat pass](ground-pass/) includes 23 new twelve-frame sheets, 23 arena placements and a recorded player crossing. The independent scores below predate this pass. No new independent score has been assigned.
+
 **Hold in draft. 0 of 23 signatures clear 9/10.** I reviewed all 23 revised ten-frame [isolated strips](relief/) and all 23 ten-frame [arena strips](evidence/) from the software WebGL renderer independently of the implementation team. Each isolated sequence shows a request, formation, activation, an active frame, overlap, contested control, suppression, recovery, collapse and disposal. The actor-free grid reveals silhouettes, timing samples and footprint changes. It cannot establish combat quality.
 
 I compared the strips with the original [Linear sheet 1](../../castables/handoff/standard-review/linear-01.jpg) and [Glacial Crown](../../castables/handoff/standard-review/linear-02.jpg), plus the [Fire](../../castables/handoff/linear-review/atelier/fire.webp) and [Storm](../../castables/handoff/linear-review/atelier/storm.webp) Atelier sequences. Glacial Crown reads through irregular crystal mass, thickness and a clear progression from impact to enclosure. Kiln Shutters and Jacob’s Lift show how distinct mechanical structures carry a theme across multiple moments. Territories need quieter interiors to preserve aim. Their perimeter ornaments, floor treatment and collapse can still tell these different stories.

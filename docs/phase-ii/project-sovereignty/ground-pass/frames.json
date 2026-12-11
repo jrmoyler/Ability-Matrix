@@ -1,0 +1,2813 @@
+{
+  "frames": [
+    {
+      "input": "start",
+      "tick": 52,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [],
+      "mutations": 0,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "control",
+      "tick": 56,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": false,
+          "delivery": "projectile",
+          "topology": "point",
+          "position": [
+            0.878,
+            0,
+            -1.284
+          ],
+          "distance": 1.555,
+          "stability": 1000,
+          "energy": 1000000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 0,
+      "transfers": 0,
+      "shadows": 1,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "control",
+      "tick": 60,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": false,
+          "delivery": "projectile",
+          "topology": "point",
+          "position": [
+            1.782,
+            0,
+            -2.604
+          ],
+          "distance": 3.155,
+          "stability": 1000,
+          "energy": 1000000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 0,
+      "transfers": 0,
+      "shadows": 1,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "control",
+      "tick": 64,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            2.934,
+            0,
+            -4.288
+          ],
+          "distance": 5.196,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 68,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            3.432,
+            0,
+            -5.014
+          ],
+          "distance": 6.076,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 72,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            3.93,
+            0,
+            -5.74
+          ],
+          "distance": 6.956,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 76,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            4.428,
+            0,
+            -6.466
+          ],
+          "distance": 7.836,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 80,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            4.926,
+            0,
+            -7.192
+          ],
+          "distance": 8.716,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 84,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            5.424,
+            0,
+            -7.918
+          ],
+          "distance": 9.596,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 88,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            5.922,
+            0,
+            -8.644
+          ],
+          "distance": 10.476,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 92,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            6.42,
+            0,
+            -9.37
+          ],
+          "distance": 11.356,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 96,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            6.918,
+            0,
+            -10.096
+          ],
+          "distance": 12.236,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 100,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            7.416,
+            0,
+            -10.822
+          ],
+          "distance": 13.116,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 104,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [
+        {
+          "cast": "cast:2",
+          "id": "m:cast:2",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            7.914,
+            0,
+            -11.548
+          ],
+          "distance": 13.996,
+          "stability": 900,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 1,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "settle",
+      "tick": 108,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [],
+      "units": [],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "archive",
+      "tick": 112,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "FORMING",
+          "budget": 1020
+        }
+      ],
+      "units": [],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "archive",
+      "tick": 116,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "FORMING",
+          "budget": 1020
+        }
+      ],
+      "units": [],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "archive",
+      "tick": 120,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "FORMING",
+          "budget": 1020
+        }
+      ],
+      "units": [],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "archive",
+      "tick": 124,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {},
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "FORMING",
+          "budget": 1020
+        }
+      ],
+      "units": [],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "archive",
+      "tick": 128,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 1016
+        }
+      ],
+      "units": [],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "archive-cast",
+      "tick": 132,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 1008
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "FORMING",
+          "budget": 540
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": false,
+          "delivery": "projectile",
+          "topology": "point",
+          "position": [
+            0.841,
+            0,
+            -1.309
+          ],
+          "distance": 1.556,
+          "stability": 1000,
+          "energy": 1000000,
+          "hits": 0,
+          "local": {
+            "damageMitigation": 0.14,
+            "mutationEligibility": true,
+            "mutationStability": 1.34,
+            "resourceConsumption": 0.83
+          }
+        }
+      ],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 1,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "archive-cast",
+      "tick": 136,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 1000
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "FORMING",
+          "budget": 540
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": false,
+          "delivery": "projectile",
+          "topology": "point",
+          "position": [
+            1.706,
+            0,
+            -2.655
+          ],
+          "distance": 3.156,
+          "stability": 1000,
+          "energy": 1000000,
+          "hits": 0,
+          "local": {
+            "damageMitigation": 0.14,
+            "mutationEligibility": true,
+            "mutationStability": 1.34,
+            "resourceConsumption": 0.83
+          }
+        }
+      ],
+      "mutations": 1,
+      "transfers": 0,
+      "shadows": 1,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "archive-cast",
+      "tick": 140,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 992
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "FORMING",
+          "budget": 540
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            2.809,
+            0,
+            -4.371
+          ],
+          "distance": 5.196,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {
+            "damageMitigation": 0.14,
+            "mutationEligibility": true,
+            "mutationStability": 1.34,
+            "resourceConsumption": 0.83
+          }
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "inside",
+      "tick": 144,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 984
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 538
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            3.285,
+            0,
+            -5.111
+          ],
+          "distance": 6.076,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {
+            "damageMitigation": 0.14,
+            "mutationEligibility": true,
+            "mutationStability": 1.34,
+            "resourceConsumption": 0.83
+          }
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 148,
+      "position": [
+        0.055,
+        0,
+        0.035
+      ],
+      "speed": 0.9803999999999999,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 976
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 534
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            3.761,
+            0,
+            -5.851
+          ],
+          "distance": 6.956,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {
+            "damageMitigation": 0.14,
+            "mutationEligibility": true,
+            "mutationStability": 1.34,
+            "resourceConsumption": 0.83
+          }
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 152,
+      "position": [
+        0.165,
+        0,
+        0.106
+      ],
+      "speed": 1.9607998012957584,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 968
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 530
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            4.237,
+            0,
+            -6.591
+          ],
+          "distance": 7.836,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {
+            "damageMitigation": 0.14,
+            "mutationEligibility": true,
+            "mutationStability": 1.34,
+            "resourceConsumption": 0.83
+          }
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 156,
+      "position": [
+        0.33,
+        0,
+        0.212
+      ],
+      "speed": 2.941195604627526,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 960
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 526
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            4.713,
+            0,
+            -7.331
+          ],
+          "distance": 8.716,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 160,
+      "position": [
+        0.549,
+        0,
+        0.354
+      ],
+      "speed": 3.921561822169507,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 952
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 522
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            5.189,
+            0,
+            -8.071
+          ],
+          "distance": 9.596,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 164,
+      "position": [
+        0.823,
+        0,
+        0.533
+      ],
+      "speed": 4.901784998636128,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 944
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 518
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            5.665,
+            0,
+            -8.811
+          ],
+          "distance": 10.476,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 168,
+      "position": [
+        1.15,
+        0,
+        0.749
+      ],
+      "speed": 5.881445526375582,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 936
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 514
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            6.141,
+            0,
+            -9.551
+          ],
+          "distance": 11.356,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 172,
+      "position": [
+        1.528,
+        0,
+        1.007
+      ],
+      "speed": 6.859055131350786,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 928
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 510
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            6.617,
+            0,
+            -10.291
+          ],
+          "distance": 12.236,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 176,
+      "position": [
+        1.954,
+        0,
+        1.309
+      ],
+      "speed": 7.828806764021664,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 920
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 506
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            7.093,
+            0,
+            -11.031
+          ],
+          "distance": 13.116,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 180,
+      "position": [
+        2.417,
+        0,
+        1.664
+      ],
+      "speed": 8.758862065509495,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 912
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 502
+        }
+      ],
+      "units": [
+        {
+          "cast": "cast:3",
+          "id": "m:cast:3",
+          "authoritative": true,
+          "delivery": "pulse",
+          "topology": "front",
+          "position": [
+            7.569,
+            0,
+            -11.771
+          ],
+          "distance": 13.996,
+          "stability": 925,
+          "energy": 950000,
+          "hits": 0,
+          "local": {}
+        }
+      ],
+      "mutations": 2,
+      "transfers": 1,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 184,
+      "position": [
+        2.873,
+        0,
+        2.039
+      ],
+      "speed": 8.856000000000002,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 904
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 498
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 188,
+      "position": [
+        3.316,
+        0,
+        2.429
+      ],
+      "speed": 8.856000000000002,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 896
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 494
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 192,
+      "position": [
+        3.744,
+        0,
+        2.835
+      ],
+      "speed": 8.856,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 888
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 490
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 196,
+      "position": [
+        4.155,
+        0,
+        3.259
+      ],
+      "speed": 8.856,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 880
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 486
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    },
+    {
+      "input": "Shift+D",
+      "tick": 200,
+      "position": [
+        4.548,
+        0,
+        3.7
+      ],
+      "speed": 8.856000000000002,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 872
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 482
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 204,
+      "position": [
+        4.894,
+        0,
+        4.087
+      ],
+      "speed": 7.777452620077262,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 864
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 478
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 208,
+      "position": [
+        5.194,
+        0,
+        4.417
+      ],
+      "speed": 6.699922943992793,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 856
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 474
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 212,
+      "position": [
+        5.45,
+        0,
+        4.691
+      ],
+      "speed": 5.6247845358806,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 848
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 470
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 216,
+      "position": [
+        5.663,
+        0,
+        4.907
+      ],
+      "speed": 4.554644570670451,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 840
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 466
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 220,
+      "position": [
+        5.835,
+        0,
+        5.065
+      ],
+      "speed": 3.495113896160843,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 832
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 462
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 224,
+      "position": [
+        5.967,
+        0,
+        5.162
+      ],
+      "speed": 2.4610291548650625,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 824
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 458
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 228,
+      "position": [
+        6.061,
+        0,
+        5.199
+      ],
+      "speed": 1.506843904861868,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 816
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 454
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 232,
+      "position": [
+        6.117,
+        0,
+        5.174
+      ],
+      "speed": 0.9265406834861919,
+      "laws": {},
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 808
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 450
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": ""
+    },
+    {
+      "input": "Shift+A",
+      "tick": 236,
+      "position": [
+        6.138,
+        0,
+        5.087
+      ],
+      "speed": 1.3486154897909153,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 800
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 446
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 240,
+      "position": [
+        6.125,
+        0,
+        4.936
+      ],
+      "speed": 2.268741175770952,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 792
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 442
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 244,
+      "position": [
+        6.078,
+        0,
+        4.721
+      ],
+      "speed": 3.291900347948804,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 784
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 438
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 248,
+      "position": [
+        5.999,
+        0,
+        4.443
+      ],
+      "speed": 4.344684790107302,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 776
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 434
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 252,
+      "position": [
+        5.888,
+        0,
+        4.1
+      ],
+      "speed": 5.4082381250570135,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 768
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 430
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 256,
+      "position": [
+        5.743,
+        0,
+        3.693
+      ],
+      "speed": 6.47427706668945,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 760
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 426
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 260,
+      "position": [
+        5.572,
+        0,
+        3.245
+      ],
+      "speed": 7.2,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 752
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 422
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 264,
+      "position": [
+        5.393,
+        0,
+        2.799
+      ],
+      "speed": 7.2,
+      "laws": {
+        "damageMitigation": 0.14,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.83
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 744
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 418
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Guard 14%  \u00b7  Cost \u00d70.83  \u00b7  Stability \u00d71.34"
+    },
+    {
+      "input": "Shift+A",
+      "tick": 268,
+      "position": [
+        5.205,
+        0,
+        2.358
+      ],
+      "speed": 7.200000000000001,
+      "laws": {
+        "damageMitigation": 0.14,
+        "movementSpeed": 1.23,
+        "mutationEligibility": true,
+        "mutationStability": 1.34,
+        "resourceConsumption": 0.7125699999999999
+      },
+      "domains": [
+        {
+          "id": "[\"domain/arcane\",\"lab-1\"]",
+          "owner": "caster",
+          "ability": "domain/arcane",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "state": "ACTIVE",
+          "budget": 736
+        },
+        {
+          "id": "[\"domain/water\",\"cast:3\"]",
+          "owner": "caster",
+          "ability": "codex/solarlash",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.8,
+          "state": "ACTIVE",
+          "budget": 414
+        }
+      ],
+      "units": [],
+      "mutations": 2,
+      "transfers": 0,
+      "shadows": 0,
+      "armed": [
+        "fire/ignition-front"
+      ],
+      "readout": "Speed \u00d71.23  \u00b7  Guard 14%  \u00b7  Cost \u00d70.71"
+    }
+  ],
+  "replay": {
+    "ok": true,
+    "hash": "649cf3dc",
+    "commands": 270
+  },
+  "errors": []
+}

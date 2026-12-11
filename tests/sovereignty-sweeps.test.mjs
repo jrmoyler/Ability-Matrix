@@ -121,3 +121,14 @@ test('a narrow steering channel cannot indefinitely hold a straight projectile',
   assert.ok(shot.travelled>=16);
   assert.equal(e.stats.refusals['territory-sweep-limit'],undefined);
 });
+
+test('Only confirmed corrections expose wakes and they retire at the next unaffected step',()=>{
+  const {e,shot}=launch([boost]);
+  const hash=e.stateHash();
+  assert.deepEqual([...e.correctedFlights()],[shot]);
+  assert.equal(e.stateHash(),hash);
+  assert.deepEqual([...launch([boost],{authority:'mutated'}).e.correctedFlights()],[]);
+  assert.deepEqual([...launch([]).e.correctedFlights()],[]);
+  e.step();
+  assert.deepEqual([...e.correctedFlights()],[]);
+});

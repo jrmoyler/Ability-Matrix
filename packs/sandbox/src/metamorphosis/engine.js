@@ -1045,6 +1045,18 @@ export class MutationEngine {
   /* inspection, snapshot, hashing                                       */
   /* ------------------------------------------------------------------ */
 
+  // Bounded presentation query. Only the current step owns this cache.
+  *correctedFlights() {
+    if (!this._territoryShots) return;
+    let count=0;
+    for (const id of this._territoryShots.keys()) {
+      const shot=this.instances.get(id);
+      if (!shot || !isLive(shot) || shot.phenotype.delivery!=='projectile' || !this.isAuthoritative(shot)) continue;
+      yield shot;
+      if (++count===8) break;
+    }
+  }
+
   live() {
     return this._sorted().filter(isLive);
   }

@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-out = Path('docs/phase-ii/project-sovereignty/evidence/retest')
+out = Path(os.environ.get('TERRITORY_OUTPUT','docs/phase-ii/project-sovereignty/evidence/retest'))
 out.mkdir(exist_ok=True, parents=True)
 url = os.environ.get('MATRIX_URL', 'http://127.0.0.1:5290').rstrip('/')
 query = '?sovereignty=1&metamorphosis=1&mutations=fire%2Fignition-front#linear_ice'
@@ -56,6 +56,11 @@ with sync_playwright() as api:
 
     def frame(action):
         row = f.evaluate(sample)
+        row['readout']=f.evaluate("document.querySelector('[data-territory-rules]').textContent")
+        if action.startswith('Shift'):
+            assert ('Speed ×1.23' in row['readout']) == (row['laws'].get('movementSpeed')==1.23)
+            if os.environ.get('CAPTURE_STEPS'):
+                p.screenshot(path=str(out/('walk%03d.jpg'%len(rows))),quality=90)
         rows.append(dict(input=action, **row))
         print(action,row['tick'],round(row['speed'],2),row['laws'].get('movementSpeed'),row['mutations'],
               [(i['cast'],i['delivery'],i['stability']) for i in row['units']], flush=True)

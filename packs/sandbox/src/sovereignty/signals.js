@@ -151,3 +151,55 @@ export function packSignals(views){
   }
   for(const {mesh} of views.values()) mesh.children[0].onBeforeRender=project;
 }
+
+// Render a short wake only on a simulation-confirmed flight correction.
+// Sample the actual previous positions, never extrapolate past a collision.
+export function flightWake(scene){
+  const geometry=new BufferGeometry();
+  const position=new BufferAttribute(new Float32Array(8*7*3),3);
+  const strength=new BufferAttribute(new Float32Array(8*7),1);
+  geometry.setAttribute('position',position);
+  geometry.setAttribute('strength',strength);
+  const material=new ShaderMaterial({
+    transparent:true,depthWrite:false,
+    vertexShader:`
+      attribute float strength;
+      varying float v;
+      void main(){
+        v=strength;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        gl_PointSize=4.+6.*strength;
+      }`,
+    fragmentShader:`
+      varying float v;
+      void main(){
+        float r=length(gl_PointCoord-.5);
+        vec3 c=mix(vec3(.04,.08,.16),vec3(.52,.94,1.),1.-smoothstep(.22,.32,r));
+        gl_FragColor=vec4(c,v*(1.-smoothstep(.35,.5,r)));
+      }`
+  });
+  const node=new Points(geometry,material);
+  node.layers.set(LAYER.VFX);
+  node.renderOrder=8;
+  node.frustumCulled=false;
+  node.visible=false;
+  scene.add(node);
+  return {
+    update(engine,still){
+      let n=0;
+      if(!still && engine) for(const shot of engine.correctedFlights()){
+        const path=shot.history;
+        const count=Math.min(6,path.length);
+        for(let j=count;j>=0;j--){
+          const [x,y,z]=j?path[path.length-j]:shot.position;
+          position.setXYZ(n,x,y+.17,z);
+          strength.setX(n++,1-j/7);
+        }
+      }
+      geometry.setDrawRange(0,n);
+      node.visible=n>0;
+      if(n) position.needsUpdate=strength.needsUpdate=true;
+    },
+    dispose(){node.removeFromParent();geometry.dispose();material.dispose();}
+  };
+}

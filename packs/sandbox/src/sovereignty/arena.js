@@ -1,4 +1,5 @@
-import { observeEdges } from './signals.js';
+import { ruleReadout } from './feedback.js';
+import { observeEdges, flightWake } from './signals.js';
 import { attemptFold } from './fold.js';
 import { TerritoryHost } from './host.js';
 import { DomainPresentation } from './presentation.js';
@@ -8,7 +9,9 @@ import { elementOf } from '../config/elements.js';
 export function installArena(app) {
   const host=new TerritoryHost(app.combat.manager,app.worldState.engine);
   if (matchMedia('(max-width:900px) and (max-height:480px)').matches) app.editor.gui.close();
-  const view=new DomainPresentation(app.scene);
+  const view=new DomainPresentation(app.scene,{ground:app.ground});
+  const wake=flightWake(app.scene);
+  const readout=ruleReadout();
   host.fold=()=>attemptFold(app,host);
   host.playerChallenge=()=>{
     if(app.paused || !app.combat.enabled || !app.character.root.visible || app._summonOut() ||
@@ -37,17 +40,20 @@ export function installArena(app) {
     host.attachMutation(app.metamorphosis.engine);
     const {engine,manager}=host;
     const actor=manager.entities.get('caster');
-    const observer=actor && {id:actor.id,teamId:actor.teamId};
+    const observer=actor?.alive && !actor.pendingKill ? {id:actor.id,teamId:actor.teamId,position:actor.position,element:elementOf(app.slot?.uid)} : null;
     const visible=app.combat.enabled && (!host.paused || document.querySelector('dialog.sv-lab[open]'));
     const instances=visible?engine.instances:[];
     // DomainEngine replaces this immutable view on every invalidation,
     // including same-tick actions. Extra render frames reuse the observation.
-    if(observed?.instances!==instances || observed?.team!==observer?.teamId){
-      observed={instances,team:observer?.teamId,edges:observeEdges(engine,observer,instances)};
+    if(observed?.instances!==instances || observed?.team!==observer?.teamId || observed?.element!==observer?.element){
+      observed={instances,team:observer?.teamId,element:observer?.element,edges:observeEdges(engine,observer??{},instances)};
     }
-    view.update(instances,engine.tick,engine.history,reduced.matches||host.paused,null,observer,observed.edges);
+    const local=observer && instances.length && !host.paused ? engine.facts(actor.position,observer) : null;
+    readout.update(local);
+    wake.update(app.metamorphosis.engine,reduced.matches || host.paused || !instances.length);
+    view.update(instances,engine.tick,engine.history,reduced.matches||host.paused,local,observer,observed.edges);
   };
   const stop=host.dispose.bind(host);
-  host.dispose=()=>{window.removeEventListener('keydown',territoryKey);lab?.dispose();observed=null;view.dispose();stop();};
+  host.dispose=()=>{window.removeEventListener('keydown',territoryKey);lab?.dispose();observed=null;wake.dispose();readout.dispose();view.dispose();stop();};
   return host;
 }
