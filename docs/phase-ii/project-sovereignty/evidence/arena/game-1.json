@@ -1,0 +1,165 @@
+[
+  {
+    "input": "cast",
+    "tick": 240,
+    "mutation": {
+      "enabled": true,
+      "mutations": 0
+    },
+    "last": {
+      "ok": true,
+      "id": "[\"domain/frost\",\"cast:2\"]",
+      "reason": null
+    },
+    "domains": [
+      {
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "state": "ACTIVE",
+        "abilityId": "linear/ice",
+        "castId": "cast:2",
+        "ownerId": "caster",
+        "budget": 304
+      }
+    ],
+    "events": [
+      {
+        "tick": 50,
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "type": "state",
+        "from": "REQUESTED",
+        "state": "VALIDATING",
+        "reason": null
+      },
+      {
+        "tick": 50,
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "type": "state",
+        "from": "VALIDATING",
+        "state": "FORMING",
+        "reason": null
+      },
+      {
+        "tick": 65,
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "type": "state",
+        "from": "FORMING",
+        "state": "ACTIVE",
+        "reason": null
+      }
+    ],
+    "player": {
+      "id": "caster",
+      "teamId": "player",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "input": "arm",
+    "tick": 420,
+    "mutation": {
+      "enabled": true,
+      "mutations": 0
+    },
+    "last": {
+      "ok": true,
+      "id": "[\"domain/storm\",\"cast:3\"]",
+      "reason": null
+    },
+    "domains": [
+      {
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "state": "ACTIVE",
+        "abilityId": "linear/ice",
+        "castId": "cast:2",
+        "ownerId": "caster",
+        "budget": 124
+      },
+      {
+        "id": "[\"domain/storm\",\"cast:3\"]",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "state": "ACTIVE",
+        "abilityId": "linear/ice",
+        "castId": "cast:3",
+        "ownerId": "caster",
+        "budget": 430
+      }
+    ],
+    "events": [
+      {
+        "tick": 50,
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "type": "state",
+        "from": "REQUESTED",
+        "state": "VALIDATING",
+        "reason": null
+      },
+      {
+        "tick": 50,
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "type": "state",
+        "from": "VALIDATING",
+        "state": "FORMING",
+        "reason": null
+      },
+      {
+        "tick": 65,
+        "id": "[\"domain/frost\",\"cast:2\"]",
+        "type": "state",
+        "from": "FORMING",
+        "state": "ACTIVE",
+        "reason": null
+      },
+      {
+        "tick": 258,
+        "id": "[\"domain/storm\",\"cast:3\"]",
+        "type": "state",
+        "from": "REQUESTED",
+        "state": "VALIDATING",
+        "reason": null
+      },
+      {
+        "tick": 258,
+        "id": "[\"domain/storm\",\"cast:3\"]",
+        "type": "state",
+        "from": "VALIDATING",
+        "state": "FORMING",
+        "reason": null
+      },
+      {
+        "tick": 276,
+        "id": "[\"domain/storm\",\"cast:3\"]",
+        "type": "state",
+        "from": "FORMING",
+        "state": "ACTIVE",
+        "reason": null
+      }
+    ],
+    "player": {
+      "id": "caster",
+      "teamId": "player",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+]

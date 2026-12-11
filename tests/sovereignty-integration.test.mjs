@@ -84,3 +84,86 @@ test('optional motion ports fail visibly on unsupported host revisions',()=>{
   host.place(DOMAINS[19]);
   assert.ok(host.inspect().metamorphosis.unsupported.includes('localTime'));
 });
+
+test('blood denies recovery inside its boundary, UCSM admits the same heal after exit',()=>{
+  const {host,m}=setup();
+  host.place({...DOMAINS[16],formation:0},true);
+  m.submit({...event,type:'hit',ownerId:'rival',teamId:'opponents',targetIds:['caster'],damage:1});
+  const heal={...event,type:'heal',targetIds:['caster'],heal:.5,element:'water'};
+  m.submit(heal);
+  m.advance();
+  assert.equal(m.entities.get('caster').health,4);
+  assert.equal(m.rejected.at(-1).reason,'territory inhibits healing');
+  m.setPosition('caster',12,0,0);
+  m.submit(heal);
+  m.advance();
+  assert.equal(m.entities.get('caster').health,4.5);
+});
+test('directional territory uses the actual aim and pending cancel consumes nothing',()=>{
+  const {host,m}=setup();
+  host.arm(DOMAINS[0]);
+  host.disarm();
+  m.submit({...event,type:'cast-start'});
+  m.advance();
+  assert.equal(host.engine.balance('caster'),1000);
+  host.arm({...DOMAINS[0],formation:0});
+  host.aim({x:1,z:0});
+  m.submit({...event,type:'cast-start',castId:'east'});
+  m.advance();
+  assert.equal(host.at([4,0,0],'caster','player','fire').elementalAmplification,1.36);
+  assert.equal(host.at([-4,0,0],'caster','player','fire').elementalAmplification,undefined);
+});
+test('missing member of a multi-anchor boundary withdraws its rules',()=>{
+  const {host,m}=setup();
+  host.place({...DOMAINS[7],formation:0,boundary:{...DOMAINS[7].boundary,followIds:['caster','ally']}});
+  m.advance();
+  assert.deepEqual(host.engine.instances[0].origin,[0,0,-1.5]);
+  m.setAlive('ally',false);
+  m.advance();
+  assert.equal(host.engine.instances[0].state,'COLLAPSING');
+});
+test('pause suspends output, including stepping across an imprint pulse',()=>{
+  const {host,m}=setup();
+  host.place({...DOMAINS[0],formation:1});
+  host.paused=true;
+  m.advance();
+  assert.equal(host.engine.tick,0);
+  host.step();
+  assert.equal(host.metrics.deposits,0);
+  assert.deepEqual(host.values('caster','fire'),{});
+});
+test('eligible projectiles receive bounded local motion and retain the same global age',async()=>{
+  const {syntheticGenome}=await import('../packs/sandbox/src/metamorphosis/genome.js');
+  const {host,s}=setup();
+  host.attachMutation(s.engine);
+  const g=syntheticGenome({element:'fire',delivery:'projectile'});
+  s.register(g);
+  host.place({...DOMAINS[19],formation:0});
+  const id=s.cast(g.uid,{castId:'local-clock'});
+  const other=s.cast(g.uid,{castId:'exterior',position:[20,0,0]});
+  s.tick();
+  const a=s.engine.instances.get(id), b=s.engine.instances.get(other);
+  assert.ok(a.position[2]>b.position[2]);
+  assert.equal(a.phenotype.temporal.ageTicks,b.phenotype.temporal.ageTicks);
+  assert.equal(a.phenotype.temporal.lifeTicks,b.phenotype.temporal.lifeTicks);
+  assert.equal(a.control.cooldownLockUntil,b.control.cooldownLockUntil);
+});
+test('a hostile void suppresses ignition, the same registered mutation works outside it',async()=>{
+  const {CASTABLES}=await import('../packs/sandbox/src/metamorphosis/data/castables.js');
+  const {createGenomeRegistry}=await import('../packs/sandbox/src/metamorphosis/genome.js');
+  const {pickCastable}=await import('../packs/sandbox/src/metamorphosis/probes.js');
+  const genomes=createGenomeRegistry(CASTABLES);
+  const uid=pickCastable(genomes,'fire',['projectile']).uid;
+  function count(inside){
+    const sim=createSimulation({genomes});
+    const host=new TerritoryHost(sim.manager,sim.world);
+    host.attachMutation(sim.engine);
+    host.place({...DOMAINS[15],formation:0,boundary:{kind:'cylinder',r:12}},true);
+    sim.engine.arm('caster',['fire/ignition-front']);
+    sim.cast(uid,{castId:'front',position:[inside?0:18,0,0]});
+    sim.run(10);
+    return sim.engine.stats.mutations;
+  }
+  assert.equal(count(true),0);
+  assert.ok(count(false)>0);
+});

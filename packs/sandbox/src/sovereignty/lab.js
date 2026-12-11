@@ -257,9 +257,12 @@ export function installDomainLab(app,host) {
     const d=selected();
     switch(key) {
       case 'close': shell.close(); return;
-      case 'pause': host.paused=!host.paused; return;
+      case 'pause':
+        host.paused=!host.paused;
+        say(host.paused?'Suspended · arena effects off. Step previews territory state only.':'Territories resumed.');
+        return;
       case 'fold': return host.fold();
-      case 'step': host.paused=true; host.step(); return;
+      case 'step': host.paused=true; host.step(); say('Preview step · arena effects suspended.'); return;
       case 'reset': host.reset(seed()); say('Territories reset.'); return;
       case 'replay': say('Replaying domain inputs.'); return host.replay();
       case 'arm': {

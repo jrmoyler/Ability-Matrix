@@ -20,7 +20,10 @@ try {
     const {DomainEngine}=await import('/src/sovereignty/engine.js');
     const {contains}=await import('/src/sovereignty/spatial.js');
     const scene=new T.Scene(), view=new DomainPresentation(scene);
-    const camera=new T.PerspectiveCamera(53,480/300,.1,100);
+    const camera=new T.OrthographicCamera(-8,8,5,-5,.1,100);
+    camera.position.set(6,16,-18);
+    camera.lookAt(0,0,0);
+    camera.updateMatrixWorld();
     camera.layers.enable(1);
     const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
     renderer.setSize(480,300);
@@ -42,18 +45,18 @@ try {
         for(let x=0;x<6;x+=.5) for(let z=.5;z<8;z+=.5) if(contains(primary(),[x,0,z])) return [x,0,z];
         throw Error('missing interior');
       }
-      let j=0;
+      const clips=[], span=new T.Box3();
+      const p=new T.Vector3(), m=new T.Matrix4();
       const frame=label=>{
         const f=primary()?engine.facts(inside(),{id:'away',teamId:'away',element:d.element}):null;
         view.update(engine.instances,engine.tick,engine.history,false,f);
-        camera.position.set(3.5,8.6,-10);
-        camera.lookAt(0,.1,['cone','corridor'].includes(d.boundary.kind)?3:0);
-        renderer.render(scene,camera);
-        const x=(j%5)*480,y=48+Math.floor(j/5)*344;
-        ctx.drawImage(renderer.domElement,x,y);
-        ctx.fillStyle='#bfdce6';ctx.font='17px monospace';
-        ctx.fillText('T'+engine.tick+'   '+label,x+14,y+26+300);
-        j++;
+        clips.push({label,instances:engine.instances,tick:engine.tick,history:engine.history,f});
+        for(const {mesh} of view.views.values()){
+          mesh.updateMatrixWorld();
+          m.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld);
+          const a=mesh.geometry.attributes.position;
+          for(let k=0;k<a.count;k++) span.expandByPoint(p.fromBufferAttribute(a,k).applyMatrix4(m));
+        }
       };
       frame('Request');
       step(Math.floor(d.formation/2));frame('Formation');
@@ -71,6 +74,21 @@ try {
       step(6);frame('Collapse');
       step(7);frame('Disposed');
       if(scene.children.length!==1 || engine.instances.length) throw Error('leaked territory');
+      // Lock one camera for all ten phases, including the widest rotation
+      // and opposing perimeter. Use no camera motion to simulate growth.
+      const c=span.getCenter(new T.Vector3()),extent=span.getSize(new T.Vector3());
+      const h=Math.max(extent.y,extent.x/1.6)*.5+.5;
+      camera.left=c.x-h*1.6;camera.right=c.x+h*1.6;
+      camera.top=c.y+h;camera.bottom=c.y-h;
+      camera.updateProjectionMatrix();
+      clips.forEach(({label,instances,tick,history,f},j)=>{
+        view.update(instances,tick,history,false,f);
+        renderer.render(scene,camera);
+        const x=(j%5)*480,y=48+Math.floor(j/5)*344;
+        ctx.drawImage(renderer.domElement,x,y);
+        ctx.fillStyle='#bfdce6';ctx.font='17px monospace';
+        ctx.fillText('T'+tick+'   '+label,x+14,y+26+300);
+      });
       return [d.element,sheet.toDataURL('image/webp',.86).split(',')[1]];
     };
     return DOMAINS.length;

@@ -23,7 +23,8 @@ export function installArena(app) {
     const {engine,manager}=host;
     const actor=manager.entities.get('caster');
     const facts=actor && engine.facts(actor.position,{id:actor.id,teamId:actor.teamId});
-    view.update(app.combat.enabled?engine.instances:[],engine.tick,engine.history,reduced.matches,facts);
+    const visible=app.combat.enabled && (!host.paused || document.querySelector('dialog.sv-lab[open]'));
+    view.update(visible?engine.instances:[],engine.tick,engine.history,reduced.matches||host.paused,facts);
   };
   const stop=host.dispose.bind(host);
   host.dispose=()=>{window.removeEventListener('keydown',foldKey);lab?.dispose();view.dispose();stop();};

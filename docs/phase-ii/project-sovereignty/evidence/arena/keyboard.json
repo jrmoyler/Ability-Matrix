@@ -1,0 +1,22 @@
+{
+  "tick": 240,
+  "mutation": {
+    "enabled": true,
+    "mutations": 0
+  },
+  "last": {
+    "ok": true,
+    "armed": "domain/water"
+  },
+  "domains": [],
+  "events": [],
+  "player": {
+    "id": "caster",
+    "teamId": "player",
+    "position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

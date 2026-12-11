@@ -1,0 +1,62 @@
+{
+  "tick": 240,
+  "mutation": {
+    "enabled": true,
+    "mutations": 0
+  },
+  "last": {
+    "ok": true,
+    "id": "[\"domain/water\",\"cast:1\"]",
+    "reason": null
+  },
+  "domains": [
+    {
+      "id": "[\"domain/water\",\"cast:1\"]",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "state": "ACTIVE",
+      "abilityId": "collective/tempest",
+      "castId": "cast:1",
+      "ownerId": "caster",
+      "budget": 362
+    }
+  ],
+  "events": [
+    {
+      "tick": 50,
+      "id": "[\"domain/water\",\"cast:1\"]",
+      "type": "state",
+      "from": "REQUESTED",
+      "state": "VALIDATING",
+      "reason": null
+    },
+    {
+      "tick": 50,
+      "id": "[\"domain/water\",\"cast:1\"]",
+      "type": "state",
+      "from": "VALIDATING",
+      "state": "FORMING",
+      "reason": null
+    },
+    {
+      "tick": 63,
+      "id": "[\"domain/water\",\"cast:1\"]",
+      "type": "state",
+      "from": "FORMING",
+      "state": "ACTIVE",
+      "reason": null
+    }
+  ],
+  "player": {
+    "id": "caster",
+    "teamId": "player",
+    "position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

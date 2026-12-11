@@ -278,11 +278,15 @@ export class App {
         const uid = this.uidOf(element);
         // Pressing the *same* key again puts an armed cast away, as it does in a
         // MOBA; pressing a different one swaps the slot without disarming.
-        if (this.activeAim.isArmed && uid === this.slot?.uid) this.activeAim.cancel();
+        if (this.activeAim.isArmed && uid === this.slot?.uid) {
+          this.activeAim.cancel();
+          this.territory?.disarm();
+        }
         else this.arm(uid);
         break;
       }
       case 'cancel':
+        this.territory?.disarm();
         this.activeAim.cancel();
         break;
       case 'toggleHelp':
@@ -631,6 +635,7 @@ export class App {
   _cast(origin, direction, distance) {
     const element = this.element;
     if (this.territory && !this.territory.allowed(this.uidOf(element))) return;
+    this.territory?.aim(direction);
     this.abilities.cast(origin, direction, distance, element);
     this.cooldowns.set(this.uidOf(element), Math.max(0, settings[element].cooldown) * (this.framework?.cooldownScale() ?? 1));
     this._throwBody(this.aim.facing, settings[element].castAnim);
@@ -640,6 +645,7 @@ export class App {
     const id = this.slot?.runtime === runtime ? this.slot.id : null;
     if (!id) return;
     if (this.territory && !this.territory.allowed(runtime.pack + '/' + id)) return;
+    this.territory?.aim(direction);
     runtime.cast(id, origin, direction, distance);
     const block = runtime.settings[id] ?? {};
     this.cooldowns.set(`${runtime.pack}/${id}`, Math.max(0, block.cooldown ?? 0) * (this.framework?.cooldownScale() ?? 1));

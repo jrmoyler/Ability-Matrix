@@ -443,7 +443,7 @@ export class CombatStateManager {
           t === 'immune:' + event.element)) return 'protected patient';
     }
     event.targetIds = [...new Set(event.targetIds.filter((id) => this.entities.has(id)))].sort();
-    if (event.type==='hit' || event.type==='status') {
+    if (this.territory && (event.type==='hit' || event.type==='status')) {
       event.targetIds=event.targetIds.filter(id=>{
         const target=this.entities.get(id);
         return !target.invulnerable && !target.tags.includes('invulnerable') &&

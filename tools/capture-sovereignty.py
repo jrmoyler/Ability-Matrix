@@ -5,12 +5,12 @@ from playwright.sync_api import sync_playwright
 out=Path('docs/phase-ii/project-sovereignty/evidence')
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path=os.environ['CHROMIUM_EXECUTABLE'],args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ b=w.chromium.launch(executable_path=os.environ['CHROMIUM_EXECUTABLE'],args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  p=b.new_page(viewport={'width':416,'height':256})
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('console',lambda m:errors.append(m.text[:600]) if m.type=='error' else None)
- p.goto('http://127.0.0.1:5199/?sovereignty=1',wait_until='domcontentloaded')
+ p.goto('http://127.0.0.1:5199/?sovereignty=1&warm=0',wait_until='domcontentloaded')
  p.wait_for_function('window.matrix?.territory',timeout=120000)
  p.evaluate("""async()=>{
    app.stop(); app.time.tick=function(){this.wallDelta=1/30;return 1/30};

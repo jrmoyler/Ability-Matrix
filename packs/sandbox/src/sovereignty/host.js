@@ -17,6 +17,7 @@ export class TerritoryHost {
   reset(seed=7) {
     this.engine=new DomainEngine({seed});
     this.seed=seed;
+    this.aimYaw=null;
     this.awaiting=new Map();
     this.serial=0;
     this.lastFoldTick=null;
@@ -57,9 +58,15 @@ export class TerritoryHost {
   }
   arm(definition) {
     if(this.disabled) return this.lastResult={ok:false,reason:'combat disabled'};
+    this.aimYaw=null;
     this.pending=deepFreeze(structuredClone(definition));
     return this.lastResult={ok:true,armed:definition.id};
   }
+  aim(direction) {
+    if(this.pending && Number.isFinite(direction?.x) && Number.isFinite(direction?.z) &&
+        Math.hypot(direction.x,direction.z)>.001) this.aimYaw=Math.atan2(direction.x,direction.z);
+  }
+  disarm() { this.pending=null;this.aimYaw=null; }
   action(id,action) {return this.record('action',id,action);}
   cancel(id) {return this.record('cancel',id);}
   interrupt(id) {
@@ -77,8 +84,11 @@ export class TerritoryHost {
     if(event.type==='interrupt') for(const id of event.targetIds) this.interrupt(id);
     if(!this.pending || event.type!=='cast-start' || event.ownerId!==player || this.paused) return;
     const actor=this.manager.entities.get(player);
-    const def=this.pending;
-    this.pending=null;
+    let def=this.pending;
+    if(this.aimYaw!=null && ['cone','corridor'].includes(def.boundary.kind)) {
+      def={...def,boundary:{...def.boundary,yaw:(def.boundary.yaw??0)+this.aimYaw}};
+    }
+    this.disarm();
     if(event.mechanic!=='standard') {
       // Cast-start records anticipation. Capture the actual activation receipt too.
       if(!this.manager.mechanics?.pending.some(c=>c.id===event.castId && c.ownerId===player))
@@ -134,12 +144,16 @@ export class TerritoryHost {
         if(anchor?.alive) positions[d.anchor.id]=[...anchor.position];
         else if(anchor) this.cancel(d.id);
       }
-      const entity=this.manager.entities.get(d.followId);
-      if(entity?.alive) positions[d.followId]=[...entity.position];
-      else if(d.followId==='rival') positions.rival=d.origin;
+      if(d.boundary.motion==='follow') for(const id of d.boundary.followIds??[d.followId]) {
+        const entity=this.manager.entities.get(id);
+        if(entity?.alive) positions[id]=[...entity.position];
+        else if(id==='rival' && !entity) positions.rival=d.origin;
+        else if(id) this.cancel(d.id);
+      }
     }
     this.record('step',positions,continueSweep);
     this.metrics.steps++;
+    if(this.paused || this.disabled) return;
     // One pulse per second per territory. Only contributors to the resolved deposit
     // may emit. Never resubmit contacts as domain creations.
     const tick=this.engine.tick;
