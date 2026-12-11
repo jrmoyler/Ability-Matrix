@@ -30,6 +30,11 @@ not platform-block merges.
   from this PR; branch-protection must be enabled by a repo admin in GitHub
   settings. Until then the gate is a required local/review check, documented
   here, not a platform-enforced block.
+- First CI run of the workflow on PR #55 (2026-12-11) did not start: GitHub
+  reported the account locked due to a billing issue. The workflow is
+  therefore committed but not yet observed green in CI; local runs of the
+  identical steps pass (see TEST-REPORT.md). Resolve billing, re-run the
+  workflow, and only then treat CI enforcement as active.
 - CI validates manifest completeness and claim consistency. It does **not**
   and cannot determine whether an effect is artistically 9/10 — independent
   human review of actual gameplay evidence remains mandatory.
