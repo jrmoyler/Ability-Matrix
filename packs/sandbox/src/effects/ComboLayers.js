@@ -75,7 +75,7 @@ class PlumeLayer {
     const flaming = fire && !steam;
     // What the body of the cloud is made of.
     const body = pick(S, steam ? ['water', 'frost'] : ['water', 'poison', 'shadow', 'blood', 'frost', 'void']) ?? (fire ? 'fire' : 'earth');
-    const accent = [...S.elements].find((x) => x !== body && x !== 'fire') ?? body;
+    const accent = S.orderedElements.find((x) => x !== body && x !== 'fire') ?? body;
     const look = lookOf(body);
     const hot = lookOf(accent);
     _p.set(S.x, 0, S.z);
@@ -84,7 +84,7 @@ class PlumeLayer {
       this.burst = true;
       const a = _c.set(lookOf(fire ? 'fire' : body).mid).clone();
       this.ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.5, life: 0.8, width: 0.12, intensity: 1.3, colorA: a, colorB: new Color(hot.hot), height: 0.05 });
-      if (flaming) this.ctx.app.decals.spawn(DecalType.SCORCH, _p, { radius: R * 1.05, life: 5.5, intensity: 0.9, colorA: a, colorB: new Color(look.hot), height: 0.03 });
+      if (flaming) this.releaseScorch = this.ctx.app.decals.spawnOwned(DecalType.SCORCH, _p, { radius: R * 1.05, life: 5.5, intensity: 0.9, colorA: a, colorB: new Color(look.hot), height: 0.03 });
       this.ctx.app.bursts.spawn(flaming ? BurstMode.FIRE : BurstMode.AIR, _p.setY(0.5), { radius: R * 0.25, endRadius: R * 1.4, life: 0.5, intensity: 1.0, opacity: 0.6, squash: 0.5, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
       this.ctx.shake(0.2 * S.power, 3, 12);
       for (let i = 0; i < 26; i++) {
@@ -150,7 +150,16 @@ class PlumeLayer {
     }
   }
 
-  dispose() { if (this.light) { this.ctx.app.lights.release(this.light); this.light = null; } }
+  retarget(S) {
+    if (S.elements.has('water') || S.elements.has('frost')) {
+      this.releaseScorch?.();
+      this.releaseScorch = null;
+      if (this.light) this.ctx.app.lights.release(this.light);
+      this.light = null;
+    }
+  }
+
+  dispose() { this.releaseScorch?.(); if (this.light) { this.ctx.app.lights.release(this.light); this.light = null; } }
 }
 
 /* ------------------------------------------------------------------ bloom */
@@ -198,9 +207,31 @@ class BloomLayer {
     const { app } = ctx;
     _p.set(S.x, 0, S.z);
     const a = new Color(lookOf(kind).mid);
-    app.decals.spawn(kind === 'earth' || kind === 'nature' ? DecalType.CRACK : DecalType.FROST, _p, { radius: R * 1.2, life: this.total + 0.5, intensity: 1, colorA: a, colorB: new Color(lookOf(kind).hot), height: 0.03 });
+    this.retarget(S);
     app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.3, life: 0.7, width: 0.1, intensity: 1.1, colorA: a, colorB: new Color(lookOf(kind).hot), height: 0.05 });
     ctx.shake(0.22 * S.power, 3, 12);
+  }
+
+  retarget(S) {
+    const kind = pick(S, SPIKE_ORDER) ?? 'crystal';
+    const spec = SPIKE[kind];
+    const mat = this.mesh.material;
+    mat.color.set(spec.color).lerp(S.blend, 0.22);
+    mat.emissive.set(spec.emissive).lerp(S.blendHot, 0.35);
+    mat.roughness = spec.rough;
+    mat.metalness = spec.metal;
+    mat.transparent = spec.opacity < 1;
+    mat.opacity = spec.opacity;
+    if (!this.releaseDecal || kind !== this.kind) {
+      this.releaseDecal?.();
+      const type = kind === 'earth' || kind === 'nature' ? DecalType.CRACK : DecalType.FROST;
+      const look = lookOf(kind);
+      this.releaseDecal = this.ctx.app.decals.spawnOwned(type, _p.set(S.x, 0, S.z), {
+        radius: S.radius * 1.2, life: this.total + 0.5, intensity: 1,
+        colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.03
+      });
+    }
+    this.kind = kind;
   }
 
   update(dt, S) {
@@ -224,7 +255,6 @@ class BloomLayer {
     }
     this.mesh.instanceMatrix.needsUpdate = true;
     this.mesh.material.emissiveIntensity = SPIKE[this.kind].glow * (0.8 + 0.2 * Math.sin(age * 4.0)) + 1.2 * S.pulse;
-    if (!this.tinted) { this.tinted = true; this.mesh.material.color.lerp(S.blend, 0.22); this.mesh.material.emissive.lerp(S.blendHot, 0.35); }
     if (!this.shatter && age > this.total - 0.9) {
       this.shatter = true;
       const { emit } = this.ctx;
@@ -248,7 +278,7 @@ class BloomLayer {
     }
   }
 
-  dispose(S) { S.group.remove(this.mesh); this.mesh.material.dispose(); this.mesh.dispose(); }
+  dispose(S) { this.releaseDecal?.(); S.group.remove(this.mesh); this.mesh.material.dispose(); this.mesh.dispose(); }
 }
 
 /* ------------------------------------------------------------------- arcs */
@@ -328,14 +358,19 @@ class ArcsLayer {
     this.bolts = [];
     const kind = pick(S, ['storm', 'tech']) ?? 'storm';
     const look = lookOf(kind);
-    this.mat.uniforms.uCore.value.set(look.hot).lerp(S.blendHot, 0.6);
-    this.mat.uniforms.uEdge.value.set(look.mid).lerp(S.blend, 0.75);
+    this.retarget(S);
     _p.set(S.x, 0, S.z);
     const { app } = ctx;
-    app.decals.spawn(DecalType.ARC, _p, { radius: S.radius * 1.15, life: this.total + 1.2, intensity: 1, colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.03 });
+    this.releaseDecal = app.decals.spawnOwned(DecalType.ARC, _p, { radius: S.radius * 1.15, life: this.total + 1.2, intensity: 1, colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.03 });
     app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: S.radius * 1.4, life: 0.6, width: 0.1, intensity: 1.4, colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.05 });
     app.bursts.spawn(BurstMode.STORM, _p.setY(0.8), { radius: S.radius * 0.3, endRadius: S.radius * 1.3, life: 0.45, intensity: 1.2, opacity: 0.7, squash: 0.6, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
     ctx.shake(0.3 * S.power, 4, 16);
+  }
+
+  retarget(S) {
+    const look = lookOf(pick(S, ['storm', 'tech']) ?? 'storm');
+    this.mat.uniforms.uCore.value.set(look.hot).lerp(S.blendHot, 0.6);
+    this.mat.uniforms.uEdge.value.set(look.mid).lerp(S.blend, 0.75);
   }
 
   _regen(S, flash) {
@@ -413,6 +448,7 @@ class ArcsLayer {
 
   dispose(S) {
     if (this.light) { this.ctx.app.lights.release(this.light); this.light = null; }
+    this.releaseDecal();
     S.group.remove(this.mesh); this.geo.dispose(); this.mat.dispose();
   }
 }
@@ -487,16 +523,9 @@ class NovaLayer {
     this.total = 4.2;
     this.done = false;
     this.acc = 0;
-    const novas = [...S.elements].filter((e) => !['fire', 'water', 'poison', 'blood', 'frost', 'earth', 'crystal', 'nature', 'storm', 'tech', 'wind', 'motion'].includes(e));
-    this.novas = novas.length ? novas : [...S.elements];
-    const la = { ...lookOf(this.novas[0]) };
-    const lb = { ...lookOf(this.novas[1] ?? this.novas[0]) };
-    la.mid = '#' + new Color(la.mid).lerp(S.blend, 0.3).getHexString();
-    lb.hot = '#' + new Color(lb.hot).lerp(S.blendHot, 0.3).getHexString();
-    this.mode = this.novas.some((e) => NOVA_PULSE.includes(e)) ? 2 : this.novas.some((e) => NOVA_INWARD.includes(e)) ? 1 : 0;
     this.sigil = new Mesh(new CircleGeometry(1, 64).rotateX(-Math.PI / 2), new ShaderMaterial({
       transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false, side: DoubleSide,
-      uniforms: sharedUniforms({ uAge: { value: 0 }, uPower: { value: 0 }, uMode: { value: this.mode }, uA: { value: new Color(la.mid) }, uB: { value: new Color(lb.hot) } }),
+      uniforms: sharedUniforms({ uAge: { value: 0 }, uPower: { value: 0 }, uMode: { value: 0 }, uA: { value: new Color() }, uB: { value: new Color() } }),
       vertexShader: NOVA_VERTEX, fragmentShader: NOVA_FRAGMENT
     }));
     this.sigil.position.set(S.x, 0.05, S.z);
@@ -504,16 +533,31 @@ class NovaLayer {
     this.sigil.layers.set(LAYER.VFX);
     this.pillar = new Mesh(new CylinderGeometry(1, 1, 1, 40, 1, true).translate(0, 0.5, 0), new ShaderMaterial({
       transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false, side: DoubleSide,
-      uniforms: sharedUniforms({ uPower: { value: 0 }, uA: { value: new Color(la.hot) }, uB: { value: new Color(lb.mid) } }),
+      uniforms: sharedUniforms({ uPower: { value: 0 }, uA: { value: new Color() }, uB: { value: new Color() } }),
       vertexShader: NOVA_VERTEX, fragmentShader: PILLAR_FRAGMENT
     }));
     this.pillar.position.set(S.x, 0, S.z);
     this.pillar.renderOrder = 12;
     this.pillar.layers.set(LAYER.VFX);
     S.group.add(this.sigil, this.pillar);
+    this.retarget(S);
     _p.set(S.x, 0, S.z);
-    ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: S.radius * 1.6, life: 0.9, width: 0.12, intensity: 1.4, colorA: new Color(la.mid), colorB: new Color(lb.hot), height: 0.05 });
+    ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: S.radius * 1.6, life: 0.9, width: 0.12, intensity: 1.4, colorA: this.sigil.material.uniforms.uA.value, colorB: this.sigil.material.uniforms.uB.value, height: 0.05 });
     ctx.shake(0.14 * S.power, 3, 12);
+  }
+
+  retarget(S) {
+    const novas = S.orderedElements.filter((e) => !['fire', 'water', 'poison', 'blood', 'frost', 'earth', 'crystal', 'nature', 'storm', 'tech', 'wind', 'motion'].includes(e));
+    this.novas = novas.length ? novas : S.orderedElements;
+    this.mode = this.novas.some((e) => NOVA_PULSE.includes(e)) ? 2 : this.novas.some((e) => NOVA_INWARD.includes(e)) ? 1 : 0;
+    const la = lookOf(this.novas[0]);
+    const lb = lookOf(this.novas[1] ?? this.novas[0]);
+    const u = this.sigil.material.uniforms;
+    u.uMode.value = this.mode;
+    u.uA.value.set(la.mid).lerp(S.blend, 0.3);
+    u.uB.value.set(lb.hot).lerp(S.blendHot, 0.3);
+    this.pillar.material.uniforms.uA.value.set(la.hot);
+    this.pillar.material.uniforms.uB.value.set(lb.mid);
   }
 
   update(dt, S) {

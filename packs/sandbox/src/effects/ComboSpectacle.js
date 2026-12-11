@@ -79,7 +79,7 @@ class Scene {
   }
 
   _palette() {
-    const els = [...this.elements];
+    const els = this.orderedElements;
     this.blend.setRGB(0, 0, 0);
     this.blendHot.setRGB(0, 0, 0);
     for (const e of els) {
@@ -118,17 +118,34 @@ class Scene {
       this.height = Math.max(this.height, spot.height);
       this.power = Math.max(this.power, spot.power);
     }
-    this.sync();
+    if (fresh.length) this.sync();
     for (const e of fresh) this._fuse(e);
   }
 
   sync() {
+    this.orderedElements = [...this.elements].sort();
     this._palette();
-    const plan = planSpectacle([...this.elements]);
+    const plan = planSpectacle(this.orderedElements);
+    this.plan = plan;
+    for (let i = this.layers.length - 1; i >= 0; i--) {
+      const layer = this.layers[i];
+      if (layer.done || !plan.forms.includes(layer.form)) {
+        layer.dispose(this);
+        this.layers.splice(i, 1);
+      }
+    }
     for (const form of plan.forms) {
-      if (this.layers.some((l) => l.form === form && !l.done)) continue;
-      const layer = makeLayer(form, this.spectacle.ctx, this);
-      if (layer) this.layers.push(layer);
+      const retained = this.layers.find((layer) => layer.form === form);
+      if (retained) {
+        // Give a late arrival time to read without replaying the entrance.
+        if (retained.total !== undefined) {
+          retained.total = Math.max(retained.total, this.age - retained.t0 + 2.4);
+        }
+        retained.retarget?.(this);
+      } else {
+        const layer = makeLayer(form, this.spectacle.ctx, this);
+        if (layer) this.layers.push(layer);
+      }
     }
   }
 
@@ -138,7 +155,7 @@ class Scene {
     const { ctx } = this.spectacle;
     const k = (ctx.reduced ? 0.5 : 1) * this.power * Math.min(1, this.age / 0.4);
     const R = this.radius;
-    const els = [...this.elements];
+    const els = this.orderedElements;
     this.col.setRGB(0, 0, 0);
     for (const e of els) {
       const a = ACCENT[e];

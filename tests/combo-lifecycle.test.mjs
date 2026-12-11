@@ -1,0 +1,195 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Group, Vector3 } from 'three';
+import { ComboSpectacle } from '../packs/sandbox/src/effects/ComboSpectacle.js';
+import { DecalSystem, DecalType } from '../packs/sandbox/src/effects/GroundDecals.js';
+import { ParticleEngine } from '../packs/sandbox/src/particles/ParticleEngine.js';
+import { resolvePair, TIER } from '../packs/sandbox/src/combat/ucsm/reactions.js';
+import { LOOK, planSpectacle } from '../packs/sandbox/src/combat/ucsm/comboPlan.js';
+
+function fixture(t) {
+  let seed = 12345;
+  const random = Math.random;
+  t.after(() => { Math.random = random; });
+  Math.random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+  const scene = new Group();
+  const lights = new Set();
+  const app = {
+    scene, elapsed: 0, camera: { position: new Vector3(0, 6, 12) },
+    particles: new ParticleEngine(scene), decals: new DecalSystem(scene),
+    shake: { add() {} }, bursts: { spawn() {} },
+    lights: {
+      acquire() { const light = {}; lights.add(light); return light; },
+      set(light) { assert.ok(lights.has(light)); },
+      release(light) { assert.ok(lights.delete(light)); }
+    }
+  };
+  const fx = new ComboSpectacle(app);
+  t.after(() => {
+    fx.dispose();
+    assert.equal(lights.size, 0);
+    app.decals.dispose();
+    app.particles.dispose();
+  });
+  return { fx, app, lights };
+}
+
+function checkForms(scene, elements) {
+  assert.deepEqual(scene.layers.map(l => l.form).sort(), planSpectacle(elements).forms.slice().sort(), elements.join('+'));
+}
+
+test('all 253 pairs and all 5,313 distinct third-element arrivals reconcile in the live scene', t => {
+  const { fx, app, lights } = fixture(t);
+  const elements = Object.keys(LOOK);
+  for (const [i, a] of elements.entries()) {
+    for (const b of elements.slice(i + 1)) {
+      for (const c of elements.filter(e => e !== a && e !== b)) {
+        const scene = fx.show([a, b]);
+        fx.update(1 / 30);
+        checkForms(scene, [a, b]);
+        const previous = scene.layers.slice();
+        assert.equal(fx.show([c]), scene);
+        fx.update(1 / 30);
+        checkForms(scene, [a, b, c]);
+        for (const layer of previous) {
+          if (scene.plan.forms.includes(layer.form)) assert.ok(scene.layers.includes(layer));
+          else if (layer.mesh) assert.equal(layer.mesh.parent, null);
+        }
+        fx.clear();
+        app.decals.clear();
+        assert.equal(scene.group.children.length, 0);
+        assert.equal(lights.size, 0);
+      }
+    }
+  }
+});
+
+test('late mud heats continuously in place, keeps its resources, and releases its light', t => {
+  const { fx, app, lights } = fixture(t);
+  const scene = fx.show(['earth', 'water']);
+  const pool = scene.layers[0];
+  const { mesh, mat, geo } = pool;
+  fx.update(5.8);
+  const oldGlow = mat.uniforms.uGlow.value.clone();
+  fx.show(['fire']);
+  assert.equal(pool.kind, 'lava');
+  const start = pool.remaining;
+  fx.update(start / 2);
+  assert.equal(mat.uniforms.uMolten.value, 0.5);
+  assert.ok(!oldGlow.equals(mat.uniforms.uGlow.value));
+  fx.show(['fire']);
+  assert.equal(pool.remaining, start / 2);
+  fx.update(start / 2);
+  assert.equal(mat.uniforms.uMolten.value, 1);
+  assert.ok(mat.uniforms.uAlpha.value > 0.8);
+  assert.ok(lights.has(pool.light));
+  assert.ok(scene.layers.includes(pool));
+  assert.equal(pool.mesh, mesh);
+  assert.equal(pool.mat, mat);
+  assert.equal(pool.geo, geo);
+  assert.equal(app.particles.systems.size, 8);
+  fx.update(20);
+  assert.equal(fx.active, 0);
+  assert.equal(lights.size, 0);
+});
+
+test('melting clears the frost mesh and owned decal before the next frame', t => {
+  const { fx, app } = fixture(t);
+  const scene = fx.show(['earth', 'frost']);
+  const ice = scene.layers[0];
+  let disposed = 0;
+  ice.mesh.material.addEventListener('dispose', () => disposed++);
+  assert.ok(app.decals.active.some(d => d.type === DecalType.FROST));
+  fx.show(['fire']);
+  checkForms(scene, ['earth', 'frost', 'fire']);
+  assert.equal(disposed, 1);
+  assert.equal(ice.mesh.parent, null);
+  assert.ok(!app.decals.active.some(d => d.type === DecalType.FROST));
+});
+
+test('contamination, electrification and rapid reheating keep the same pool and finite colors', t => {
+  const { fx } = fixture(t);
+  const scene = fx.show(['earth', 'water']);
+  const pool = scene.layers[0];
+  const u = pool.mat.uniforms;
+  fx.show(['poison']);
+  fx.update(0.5);
+  assert.equal(pool.kind, 'poison');
+  const acidGlow = u.uGlow.value.clone();
+  fx.show(['storm']);
+  fx.update(0.1);
+  assert.ok(!acidGlow.equals(u.uGlow.value));
+  fx.show(['fire']);
+  fx.update(0.5);
+  assert.equal(pool.kind, 'lava');
+  assert.ok(u.uGlow.value.equals(pool.target.glow));
+  assert.ok(scene.layers.includes(pool));
+  checkForms(scene, ['earth', 'water', 'poison', 'storm', 'fire']);
+});
+
+test('expired decal ownership cannot release a recycled mark', t => {
+  const { app } = fixture(t);
+  const pos = new Vector3();
+  const release = app.decals.spawnOwned(DecalType.FROST, pos, { life: 0.1 });
+  const first = app.decals.active[0];
+  app.decals.update(0.2);
+  assert.equal(app.decals.spawn(DecalType.FROST, pos), first);
+  release();
+  assert.deepEqual(app.decals.active, [first]);
+});
+
+test('a retained bloom, nova and arc each take on the new material identity', t => {
+  const { fx } = fixture(t);
+  const ice = fx.show(['earth', 'frost']).layers[0];
+  const iceMaterial = ice.mesh.material;
+  const oldColor = iceMaterial.color.clone();
+  fx.show(['crystal']);
+  assert.equal(ice.kind, 'crystal');
+  assert.equal(ice.mesh.material, iceMaterial);
+  assert.ok(!iceMaterial.color.equals(oldColor));
+  fx.clear();
+
+  const nova = fx.show(['holy', 'light']).layers[0];
+  const sigil = nova.sigil.material;
+  fx.show(['void']);
+  assert.equal(sigil.uniforms.uMode.value, 1);
+  fx.show(['sound']);
+  assert.equal(nova.sigil.material, sigil);
+  assert.equal(sigil.uniforms.uMode.value, 2);
+  assert.ok(nova.novas.includes('sound'));
+  fx.clear();
+
+  const arcs = fx.show(['tech', 'water']).layers.find(l => l.form === 'arcs');
+  const edge = arcs.mat.uniforms.uEdge.value.clone();
+  fx.show(['storm']);
+  assert.ok(!arcs.mat.uniforms.uEdge.value.equals(edge));
+});
+
+test('reduced-motion heating finishes in 120 ms and tolerates exhausted lights', t => {
+  const { fx, app } = fixture(t);
+  fx.ctx.reduced = true;
+  app.lights.acquire = () => null;
+  const scene = fx.show(['earth', 'water']);
+  const pool = scene.layers[0];
+  fx.show(['fire']);
+  fx.update(0.12);
+  assert.equal(pool.mat.uniforms.uMolten.value, 1);
+  assert.equal(pool.light, null);
+});
+
+test('real landing cues respect refused pairs and same-element fields', t => {
+  const { fx, app } = fixture(t);
+  const elements = Object.keys(LOOK);
+  const land = element => fx.observeRegion({ kind: 'region', element, depth: 0, shape: { kind: 'disc', x: 0, z: 0, r: 2 } });
+  for (const a of elements) for (const b of elements) {
+    land(a);
+    land(b);
+    if (a === b || resolvePair(a, b).tier === TIER.INCOMPATIBLE) assert.equal(fx.active, 0);
+    else checkForms(fx.scenes[0], [a, b]);
+    fx.clear();
+    app.decals.clear();
+  }
+});
