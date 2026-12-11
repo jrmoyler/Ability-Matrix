@@ -1,0 +1,63 @@
+{
+  "input": "cast",
+  "tick": 224,
+  "mutation": {
+    "enabled": false,
+    "reason": "opt-in required"
+  },
+  "last": {
+    "ok": true,
+    "id": "[\"domain/frost\",\"cast:2\"]",
+    "reason": null
+  },
+  "domains": [
+    {
+      "id": "[\"domain/frost\",\"cast:2\"]",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "state": "ACTIVE",
+      "abilityId": "linear/ice",
+      "castId": "cast:2",
+      "ownerId": "caster",
+      "budget": 464
+    }
+  ],
+  "events": [
+    {
+      "tick": 194,
+      "id": "[\"domain/frost\",\"cast:2\"]",
+      "type": "state",
+      "from": "REQUESTED",
+      "state": "VALIDATING",
+      "reason": null
+    },
+    {
+      "tick": 194,
+      "id": "[\"domain/frost\",\"cast:2\"]",
+      "type": "state",
+      "from": "VALIDATING",
+      "state": "FORMING",
+      "reason": null
+    },
+    {
+      "tick": 209,
+      "id": "[\"domain/frost\",\"cast:2\"]",
+      "type": "state",
+      "from": "FORMING",
+      "state": "ACTIVE",
+      "reason": null
+    }
+  ],
+  "player": {
+    "id": "caster",
+    "teamId": "player",
+    "position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

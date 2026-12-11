@@ -1,0 +1,191 @@
+{
+  "attempts": [
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 40,
+        "progress": 25
+      },
+      "frame": {
+        "tick": 20,
+        "position": [
+          4.781,
+          0,
+          1.363
+        ],
+        "speed": 0,
+        "laws": {
+          "projectileVelocity": 0.72
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "rival",
+            "ability": "domain/water",
+            "origin": [
+              4.781,
+              0,
+              1.363
+            ],
+            "radius": 2.8,
+            "state": "CONTESTED",
+            "budget": 532
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ],
+        "readout": "Shot speed \u00d70.72"
+      }
+    },
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 68,
+        "progress": 50
+      },
+      "frame": {
+        "tick": 48,
+        "position": [
+          4.781,
+          0,
+          1.363
+        ],
+        "speed": 0,
+        "laws": {
+          "projectileVelocity": 0.72
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "rival",
+            "ability": "domain/water",
+            "origin": [
+              4.781,
+              0,
+              1.363
+            ],
+            "radius": 2.8,
+            "state": "CONTESTED",
+            "budget": 504
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ],
+        "readout": "Shot speed \u00d70.72"
+      }
+    },
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 96,
+        "progress": 75
+      },
+      "frame": {
+        "tick": 76,
+        "position": [
+          4.781,
+          0,
+          1.363
+        ],
+        "speed": 0,
+        "laws": {
+          "projectileVelocity": 0.72
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "rival",
+            "ability": "domain/water",
+            "origin": [
+              4.781,
+              0,
+              1.363
+            ],
+            "radius": 2.8,
+            "state": "CONTESTED",
+            "budget": 476
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ],
+        "readout": "Shot speed \u00d70.72"
+      }
+    },
+    {
+      "receipt": {
+        "ok": true,
+        "id": "[\"domain/water\",\"lab-1\"]",
+        "type": "capture",
+        "nextTick": 124,
+        "progress": 100
+      },
+      "frame": {
+        "tick": 104,
+        "position": [
+          4.781,
+          0,
+          1.363
+        ],
+        "speed": 0,
+        "laws": {
+          "movementSpeed": 1.23,
+          "resourceConsumption": 0.89
+        },
+        "domains": [
+          {
+            "id": "[\"domain/water\",\"lab-1\"]",
+            "owner": "caster",
+            "ability": "domain/water",
+            "origin": [
+              4.781,
+              0,
+              1.363
+            ],
+            "radius": 2.8,
+            "state": "ACTIVE",
+            "budget": 448
+          }
+        ],
+        "units": [],
+        "mutations": 2,
+        "transfers": 0,
+        "shadows": 0,
+        "armed": [
+          "fire/ignition-front"
+        ],
+        "readout": "Speed \u00d71.23  \u00b7  Cost \u00d70.89"
+      }
+    }
+  ],
+  "blocked": {
+    "ok": false,
+    "reason": "challenge cooldown"
+  },
+  "replay": {
+    "ok": true,
+    "hash": "b97f60db",
+    "commands": 109
+  },
+  "errors": []
+}

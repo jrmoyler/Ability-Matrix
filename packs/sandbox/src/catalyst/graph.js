@@ -150,7 +150,9 @@ function matchOrder(def, inputs, mode) {
 }
 
 function blockedBy(def, inputs, ctx) {
-  if (inputs.some((i,n) => i.intensity < def.threshold || i.quantity <= 0 || i.quantity < (def.minQuantities?.[n] ?? 0))) return 'insufficient input';
+  const scale = ctx.domainThreshold ?? 1;
+  if (!Number.isFinite(scale) || scale < .5 || scale > 2) return 'invalid domain threshold';
+  if (inputs.some((i,n) => i.intensity < def.threshold * scale || i.quantity <= 0 || i.quantity < (def.minQuantities?.[n] ?? 0))) return 'insufficient input';
   if (def.targetKinds && !def.targetKinds.includes(ctx.targetKind)) return 'target kind';
   if (def.inhibitors.some(i => ctx.inhibitors.includes(i))) return 'inhibitor present';
   if (!def.catalysts.every(c => ctx.catalysts.includes(c))) return 'missing catalyst';
@@ -219,6 +221,7 @@ export function createReactionGraph(definitions = [...SIGNATURE_REACTIONS, ...SH
     if (inputs.some(i => i.intensity === 0 || i.quantity === 0)) return outcome('neutral', 'No exposure', 'zero energy or material');
     if (inputs.length === 1) return outcome('neutral', 'Isolated element', 'single substrate');
     if (ctx.mode === 'simultaneous') inputs.sort((a,b) => compare(a.element,b.element) || compare(a.productId ?? '',b.productId ?? '') || a.intensity-b.intensity || a.quantity-b.quantity);
+    if (ctx.domainInhibited === true) return outcome('rejection', 'Suppressed', 'territory inhibits reaction');
     if (inputs.length === 2) return contact(inputs,ctx);
     const direct = contact(inputs,ctx);
     if (direct.consequence || (direct.classification === 'conditional' && ctx.mode === 'simultaneous')) return direct;

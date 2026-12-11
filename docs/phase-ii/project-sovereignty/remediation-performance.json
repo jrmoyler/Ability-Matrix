@@ -1,0 +1,1355 @@
+[
+  {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "forcedGC": true,
+    "rows": [
+      {
+        "count": 1,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 10,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1304,
+          "p95": 0.2018,
+          "p99": 0.4118,
+          "max": 0.5192
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0413,
+          "p95": 0.0726,
+          "p99": 0.5183,
+          "max": 0.5183
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0011,
+          "p95": 0.0023,
+          "p99": 0.02,
+          "max": 0.02
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1825,
+          "p95": 0.297,
+          "p99": 1.2386,
+          "max": 1.2386
+        },
+        "remaining": 0,
+        "history": 14,
+        "heapDelta": -145896
+      },
+      {
+        "count": 4,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 13,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1227,
+          "p95": 0.2023,
+          "p99": 0.2226,
+          "max": 0.3542
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0447,
+          "p95": 0.0943,
+          "p99": 0.0979,
+          "max": 0.0979
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0028,
+          "p95": 0.0057,
+          "p99": 0.0229,
+          "max": 0.0229
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1571,
+          "p95": 0.2621,
+          "p99": 0.5386,
+          "max": 0.5386
+        },
+        "remaining": 0,
+        "history": 29,
+        "heapDelta": 64280
+      },
+      {
+        "count": 8,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 17,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1652,
+          "p95": 0.2291,
+          "p99": 0.2949,
+          "max": 0.4266
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.07,
+          "p95": 0.0933,
+          "p99": 0.4456,
+          "max": 0.4456
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0087,
+          "p95": 0.0094,
+          "p99": 0.0116,
+          "max": 0.0116
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1644,
+          "p95": 0.2025,
+          "p99": 0.5954,
+          "max": 0.5954
+        },
+        "remaining": 0,
+        "history": 49,
+        "heapDelta": 100384
+      },
+      {
+        "count": 16,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1684,
+          "p95": 0.2688,
+          "p99": 0.6531,
+          "max": 0.6568
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.075,
+          "p95": 0.1101,
+          "p99": 0.1194,
+          "max": 0.1194
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0079,
+          "p95": 0.0287,
+          "p99": 0.0467,
+          "max": 0.0467
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1023,
+          "p95": 0.1492,
+          "p99": 0.2303,
+          "max": 0.2303
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 128928
+      },
+      {
+        "count": 32,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 41,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1964,
+          "p95": 0.3303,
+          "p99": 0.6587,
+          "max": 0.9098
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0814,
+          "p95": 0.111,
+          "p99": 0.1649,
+          "max": 0.1649
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0165,
+          "p95": 0.036,
+          "p99": 0.0709,
+          "max": 0.0709
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.0957,
+          "p95": 0.1886,
+          "p99": 0.8068,
+          "max": 0.8068
+        },
+        "remaining": 0,
+        "history": 169,
+        "heapDelta": 167288
+      },
+      {
+        "count": 64,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 73,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.2191,
+          "p95": 0.4475,
+          "p99": 1.0668,
+          "max": 1.0672
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.1152,
+          "p95": 0.1842,
+          "p99": 0.4108,
+          "max": 0.4108
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0309,
+          "p95": 0.0729,
+          "p99": 0.1316,
+          "max": 0.1316
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.0952,
+          "p95": 0.1516,
+          "p99": 0.2465,
+          "max": 0.2465
+        },
+        "remaining": 0,
+        "history": 329,
+        "heapDelta": 185400
+      },
+      {
+        "count": 16,
+        "clusterSize": 16,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 120,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.7788,
+          "p95": 1.3799,
+          "p99": 2.1713,
+          "max": 2.3523
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.2168,
+          "p95": 0.4422,
+          "p99": 0.6257,
+          "max": 0.6257
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0638,
+          "p95": 0.1336,
+          "p99": 0.2154,
+          "max": 0.2154
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.9469,
+          "p95": 2.3733,
+          "p99": 2.4689,
+          "max": 2.4689
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 178024
+      },
+      {
+        "count": 16,
+        "clusterSize": 16,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": true,
+        "maxAffected": 32,
+        "pairs": 120,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 1.2003,
+          "p95": 2.1871,
+          "p99": 2.596,
+          "max": 2.8096
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.6096,
+          "p95": 1.5145,
+          "p99": 1.7974,
+          "max": 1.7974
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0523,
+          "p95": 0.0904,
+          "p99": 0.3512,
+          "max": 0.3512
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.8875,
+          "p95": 1.3894,
+          "p99": 2.0909,
+          "max": 2.0909
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 219152
+      },
+      {
+        "count": 64,
+        "clusterSize": 16,
+        "entityCount": 192,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 192,
+        "pairs": 480,
+        "events": 73,
+        "tickMs": {
+          "n": 120,
+          "p50": 3.9193,
+          "p95": 62.0054,
+          "p99": 191.5428,
+          "max": 221.3264
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 1.1331,
+          "p95": 16.7371,
+          "p99": 18.8599,
+          "max": 18.8599
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.1779,
+          "p95": 1.3292,
+          "p99": 1.9845,
+          "max": 1.9845
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 5.6267,
+          "p95": 59.2398,
+          "p99": 68.1691,
+          "max": 68.1691
+        },
+        "remaining": 0,
+        "history": 329,
+        "heapDelta": 53216
+      },
+      {
+        "count": 4,
+        "clusterSize": 4,
+        "entityCount": 4,
+        "ticks": 3599,
+        "swept": false,
+        "maxAffected": 4,
+        "pairs": 6,
+        "events": 248,
+        "tickMs": {
+          "n": 3599,
+          "p50": 0.0498,
+          "p95": 0.1182,
+          "p99": 0.1836,
+          "max": 1.2967
+        },
+        "indexAndQueryMs": {
+          "n": 1200,
+          "p50": 0.0117,
+          "p95": 0.0222,
+          "p99": 0.0556,
+          "max": 0.2763
+        },
+        "overlapScanMs": {
+          "n": 1200,
+          "p50": 0.0045,
+          "p95": 0.0093,
+          "p99": 0.0411,
+          "max": 0.1349
+        },
+        "uncachedRulesMs": {
+          "n": 1200,
+          "p50": 0.0326,
+          "p95": 0.072,
+          "p99": 0.1393,
+          "max": 0.5386
+        },
+        "remaining": 0,
+        "history": 264,
+        "heapDelta": 262088
+      }
+    ],
+    "mixed": [
+      {
+        "enabled": false,
+        "peakDomains": 0,
+        "peakInstances": 81,
+        "mutations": 862,
+        "reactionRecords": 50,
+        "resolved": 50,
+        "deposits": 0,
+        "tickMs": {
+          "n": 180,
+          "p50": 1.8825,
+          "p95": 4.0634,
+          "p99": 5.2187,
+          "max": 5.3255
+        }
+      },
+      {
+        "enabled": true,
+        "peakDomains": 4,
+        "peakInstances": 76,
+        "mutations": 871,
+        "reactionRecords": 49,
+        "resolved": 49,
+        "deposits": 3,
+        "tickMs": {
+          "n": 180,
+          "p50": 1.9385,
+          "p95": 4.6475,
+          "p99": 6.2391,
+          "max": 6.9555
+        }
+      }
+    ]
+  },
+  {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "forcedGC": true,
+    "rows": [
+      {
+        "count": 1,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 10,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1136,
+          "p95": 0.2159,
+          "p99": 0.3068,
+          "max": 0.5286
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0337,
+          "p95": 0.0548,
+          "p99": 0.0914,
+          "max": 0.0914
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0012,
+          "p95": 0.0019,
+          "p99": 0.0277,
+          "max": 0.0277
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1708,
+          "p95": 0.3154,
+          "p99": 2.9558,
+          "max": 2.9558
+        },
+        "remaining": 0,
+        "history": 14,
+        "heapDelta": -147872
+      },
+      {
+        "count": 4,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 13,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1444,
+          "p95": 0.3612,
+          "p99": 0.4473,
+          "max": 0.4699
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0547,
+          "p95": 0.1691,
+          "p99": 0.4266,
+          "max": 0.4266
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0033,
+          "p95": 0.0064,
+          "p99": 0.0076,
+          "max": 0.0076
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1758,
+          "p95": 0.5184,
+          "p99": 0.8015,
+          "max": 0.8015
+        },
+        "remaining": 0,
+        "history": 29,
+        "heapDelta": 64184
+      },
+      {
+        "count": 8,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 17,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1712,
+          "p95": 0.2884,
+          "p99": 0.4632,
+          "max": 0.5767
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0711,
+          "p95": 0.118,
+          "p99": 0.1225,
+          "max": 0.1225
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0086,
+          "p95": 0.013,
+          "p99": 0.1276,
+          "max": 0.1276
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.17,
+          "p95": 0.3651,
+          "p99": 0.6774,
+          "max": 0.6774
+        },
+        "remaining": 0,
+        "history": 49,
+        "heapDelta": 100728
+      },
+      {
+        "count": 16,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1743,
+          "p95": 0.2748,
+          "p99": 0.6748,
+          "max": 0.7665
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0746,
+          "p95": 0.0932,
+          "p99": 0.1199,
+          "max": 0.1199
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.008,
+          "p95": 0.0288,
+          "p99": 0.0408,
+          "max": 0.0408
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1031,
+          "p95": 0.161,
+          "p99": 0.2467,
+          "max": 0.2467
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 128848
+      },
+      {
+        "count": 32,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 41,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.2104,
+          "p95": 0.3422,
+          "p99": 0.5272,
+          "max": 0.6558
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0816,
+          "p95": 0.1362,
+          "p99": 0.4295,
+          "max": 0.4295
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0161,
+          "p95": 0.0387,
+          "p99": 0.5845,
+          "max": 0.5845
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1046,
+          "p95": 0.1523,
+          "p99": 0.2564,
+          "max": 0.2564
+        },
+        "remaining": 0,
+        "history": 169,
+        "heapDelta": 167000
+      },
+      {
+        "count": 64,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 73,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.2156,
+          "p95": 0.3883,
+          "p99": 1.0875,
+          "max": 1.2827
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.1085,
+          "p95": 0.1734,
+          "p99": 0.4082,
+          "max": 0.4082
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0331,
+          "p95": 0.0715,
+          "p99": 0.0829,
+          "max": 0.0829
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.0952,
+          "p95": 0.1292,
+          "p99": 0.1984,
+          "max": 0.1984
+        },
+        "remaining": 0,
+        "history": 329,
+        "heapDelta": 185400
+      },
+      {
+        "count": 16,
+        "clusterSize": 16,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 120,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.7492,
+          "p95": 1.3004,
+          "p99": 1.9601,
+          "max": 2.2124
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.2141,
+          "p95": 0.3513,
+          "p99": 0.4955,
+          "max": 0.4955
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0613,
+          "p95": 0.2095,
+          "p99": 0.3456,
+          "max": 0.3456
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.9586,
+          "p95": 2.09,
+          "p99": 2.3865,
+          "max": 2.3865
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 177800
+      },
+      {
+        "count": 16,
+        "clusterSize": 16,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": true,
+        "maxAffected": 32,
+        "pairs": 120,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 1.2182,
+          "p95": 1.9697,
+          "p99": 2.3596,
+          "max": 2.9076
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.5935,
+          "p95": 1.4177,
+          "p99": 1.7161,
+          "max": 1.7161
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0521,
+          "p95": 0.1202,
+          "p99": 0.4124,
+          "max": 0.4124
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.9156,
+          "p95": 1.5019,
+          "p99": 3.7679,
+          "max": 3.7679
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 219152
+      },
+      {
+        "count": 64,
+        "clusterSize": 16,
+        "entityCount": 192,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 192,
+        "pairs": 480,
+        "events": 73,
+        "tickMs": {
+          "n": 120,
+          "p50": 3.8705,
+          "p95": 10.2618,
+          "p99": 120.5914,
+          "max": 171.5638
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 1.1915,
+          "p95": 9.8378,
+          "p99": 61.8856,
+          "max": 61.8856
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.1789,
+          "p95": 0.6893,
+          "p99": 3.6384,
+          "max": 3.6384
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 5.5417,
+          "p95": 23.8716,
+          "p99": 235.2975,
+          "max": 235.2975
+        },
+        "remaining": 0,
+        "history": 329,
+        "heapDelta": 53456
+      },
+      {
+        "count": 4,
+        "clusterSize": 4,
+        "entityCount": 4,
+        "ticks": 3599,
+        "swept": false,
+        "maxAffected": 4,
+        "pairs": 6,
+        "events": 248,
+        "tickMs": {
+          "n": 3599,
+          "p50": 0.0477,
+          "p95": 0.0867,
+          "p99": 0.1672,
+          "max": 3.116
+        },
+        "indexAndQueryMs": {
+          "n": 1200,
+          "p50": 0.0105,
+          "p95": 0.0157,
+          "p99": 0.0403,
+          "max": 0.2697
+        },
+        "overlapScanMs": {
+          "n": 1200,
+          "p50": 0.004,
+          "p95": 0.0084,
+          "p99": 0.0287,
+          "max": 0.4138
+        },
+        "uncachedRulesMs": {
+          "n": 1200,
+          "p50": 0.0324,
+          "p95": 0.0561,
+          "p99": 0.1058,
+          "max": 1.6727
+        },
+        "remaining": 0,
+        "history": 264,
+        "heapDelta": 262408
+      }
+    ],
+    "mixed": [
+      {
+        "enabled": false,
+        "peakDomains": 0,
+        "peakInstances": 81,
+        "mutations": 862,
+        "reactionRecords": 50,
+        "resolved": 50,
+        "deposits": 0,
+        "tickMs": {
+          "n": 180,
+          "p50": 1.9428,
+          "p95": 3.7748,
+          "p99": 5.2989,
+          "max": 9.4112
+        }
+      },
+      {
+        "enabled": true,
+        "peakDomains": 4,
+        "peakInstances": 76,
+        "mutations": 871,
+        "reactionRecords": 49,
+        "resolved": 49,
+        "deposits": 3,
+        "tickMs": {
+          "n": 180,
+          "p50": 1.7615,
+          "p95": 4.0821,
+          "p99": 6.4799,
+          "max": 7.2041
+        }
+      }
+    ]
+  },
+  {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "forcedGC": true,
+    "rows": [
+      {
+        "count": 1,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 10,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1235,
+          "p95": 0.1928,
+          "p99": 0.3607,
+          "max": 0.4363
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0413,
+          "p95": 0.0629,
+          "p99": 0.0689,
+          "max": 0.0689
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0011,
+          "p95": 0.0023,
+          "p99": 0.0165,
+          "max": 0.0165
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1891,
+          "p95": 0.2806,
+          "p99": 1.183,
+          "max": 1.183
+        },
+        "remaining": 0,
+        "history": 14,
+        "heapDelta": -148552
+      },
+      {
+        "count": 4,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 13,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.1281,
+          "p95": 0.2559,
+          "p99": 0.3651,
+          "max": 0.3989
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0456,
+          "p95": 0.128,
+          "p99": 0.1406,
+          "max": 0.1406
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0029,
+          "p95": 0.0064,
+          "p99": 0.0099,
+          "max": 0.0099
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1632,
+          "p95": 0.3164,
+          "p99": 0.5092,
+          "max": 0.5092
+        },
+        "remaining": 0,
+        "history": 29,
+        "heapDelta": 63760
+      },
+      {
+        "count": 8,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 0,
+        "events": 17,
+        "tickMs": {
+          "n": 120,
+          "p50": 1.7866,
+          "p95": 5.9605,
+          "p99": 20.2862,
+          "max": 29.257
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.8566,
+          "p95": 2.7441,
+          "p99": 15.0132,
+          "max": 15.0132
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0679,
+          "p95": 0.326,
+          "p99": 2.5455,
+          "max": 2.5455
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 1.823,
+          "p95": 10.2766,
+          "p99": 72.7303,
+          "max": 72.7303
+        },
+        "remaining": 0,
+        "history": 49,
+        "heapDelta": 69568
+      },
+      {
+        "count": 16,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 1.0477,
+          "p95": 2.6017,
+          "p99": 12.0386,
+          "max": 26.582
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.4086,
+          "p95": 1.3532,
+          "p99": 1.6082,
+          "max": 1.6082
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0546,
+          "p95": 0.2234,
+          "p99": 0.3222,
+          "max": 0.3222
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.6978,
+          "p95": 1.5399,
+          "p99": 1.9502,
+          "max": 1.9502
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 131120
+      },
+      {
+        "count": 32,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 41,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.2546,
+          "p95": 0.4721,
+          "p99": 0.7055,
+          "max": 0.817
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.0786,
+          "p95": 0.1993,
+          "p99": 0.6233,
+          "max": 0.6233
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0148,
+          "p95": 0.0357,
+          "p99": 0.1249,
+          "max": 0.1249
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.1279,
+          "p95": 0.3156,
+          "p99": 0.3822,
+          "max": 0.3822
+        },
+        "remaining": 0,
+        "history": 169,
+        "heapDelta": 139928
+      },
+      {
+        "count": 64,
+        "clusterSize": 1,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 30,
+        "pairs": 0,
+        "events": 73,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.2158,
+          "p95": 0.4833,
+          "p99": 0.7924,
+          "max": 0.8711
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.1035,
+          "p95": 0.2257,
+          "p99": 1.2342,
+          "max": 1.2342
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0304,
+          "p95": 0.0867,
+          "p99": 0.2598,
+          "max": 0.2598
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.0964,
+          "p95": 0.1363,
+          "p99": 0.2243,
+          "max": 0.2243
+        },
+        "remaining": 0,
+        "history": 329,
+        "heapDelta": 200552
+      },
+      {
+        "count": 16,
+        "clusterSize": 16,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 32,
+        "pairs": 120,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 0.7095,
+          "p95": 1.1331,
+          "p99": 1.365,
+          "max": 1.5276
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.218,
+          "p95": 0.3374,
+          "p99": 0.8132,
+          "max": 0.8132
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0592,
+          "p95": 0.1046,
+          "p99": 0.1206,
+          "max": 0.1206
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.9121,
+          "p95": 1.2128,
+          "p99": 2.0455,
+          "max": 2.0455
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 198856
+      },
+      {
+        "count": 16,
+        "clusterSize": 16,
+        "entityCount": 32,
+        "ticks": 120,
+        "swept": true,
+        "maxAffected": 32,
+        "pairs": 120,
+        "events": 25,
+        "tickMs": {
+          "n": 120,
+          "p50": 1.1609,
+          "p95": 2.2214,
+          "p99": 2.8294,
+          "max": 2.9663
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 0.5518,
+          "p95": 1.3667,
+          "p99": 1.4577,
+          "max": 1.4577
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.0525,
+          "p95": 0.0833,
+          "p99": 0.4066,
+          "max": 0.4066
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 0.8796,
+          "p95": 1.7144,
+          "p99": 1.9879,
+          "max": 1.9879
+        },
+        "remaining": 0,
+        "history": 89,
+        "heapDelta": 267936
+      },
+      {
+        "count": 64,
+        "clusterSize": 16,
+        "entityCount": 192,
+        "ticks": 120,
+        "swept": false,
+        "maxAffected": 192,
+        "pairs": 480,
+        "events": 73,
+        "tickMs": {
+          "n": 120,
+          "p50": 3.7931,
+          "p95": 5.2615,
+          "p99": 6.8547,
+          "max": 8.9503
+        },
+        "indexAndQueryMs": {
+          "n": 40,
+          "p50": 1.0806,
+          "p95": 1.9196,
+          "p99": 2.5688,
+          "max": 2.5688
+        },
+        "overlapScanMs": {
+          "n": 40,
+          "p50": 0.1759,
+          "p95": 0.2583,
+          "p99": 2.2539,
+          "max": 2.2539
+        },
+        "uncachedRulesMs": {
+          "n": 40,
+          "p50": 5.3029,
+          "p95": 8.9029,
+          "p99": 10.5519,
+          "max": 10.5519
+        },
+        "remaining": 0,
+        "history": 329,
+        "heapDelta": 101112
+      },
+      {
+        "count": 4,
+        "clusterSize": 4,
+        "entityCount": 4,
+        "ticks": 3599,
+        "swept": false,
+        "maxAffected": 4,
+        "pairs": 6,
+        "events": 248,
+        "tickMs": {
+          "n": 3599,
+          "p50": 0.0474,
+          "p95": 0.0943,
+          "p99": 0.1595,
+          "max": 0.4187
+        },
+        "indexAndQueryMs": {
+          "n": 1200,
+          "p50": 0.0107,
+          "p95": 0.0195,
+          "p99": 0.0429,
+          "max": 0.393
+        },
+        "overlapScanMs": {
+          "n": 1200,
+          "p50": 0.0042,
+          "p95": 0.0093,
+          "p99": 0.0324,
+          "max": 0.0868
+        },
+        "uncachedRulesMs": {
+          "n": 1200,
+          "p50": 0.0316,
+          "p95": 0.059,
+          "p99": 0.1138,
+          "max": 0.5122
+        },
+        "remaining": 0,
+        "history": 264,
+        "heapDelta": 229776
+      }
+    ],
+    "mixed": [
+      {
+        "enabled": false,
+        "peakDomains": 0,
+        "peakInstances": 81,
+        "mutations": 862,
+        "reactionRecords": 50,
+        "resolved": 50,
+        "deposits": 0,
+        "tickMs": {
+          "n": 180,
+          "p50": 2.5357,
+          "p95": 26.0206,
+          "p99": 148.3118,
+          "max": 224.6925
+        }
+      },
+      {
+        "enabled": true,
+        "peakDomains": 4,
+        "peakInstances": 76,
+        "mutations": 871,
+        "reactionRecords": 49,
+        "resolved": 49,
+        "deposits": 3,
+        "tickMs": {
+          "n": 180,
+          "p50": 1.8585,
+          "p95": 4.0383,
+          "p99": 8.4592,
+          "max": 16.4768
+        }
+      }
+    ]
+  }
+]

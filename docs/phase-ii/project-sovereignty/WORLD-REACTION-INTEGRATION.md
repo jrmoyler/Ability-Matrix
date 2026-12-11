@@ -1,0 +1,7 @@
+# World and reaction bridge
+
+TerritoryHost reads the existing Catalyst sampleWorld observation at the caster. It includes material, elemental identity, temperature, moisture, conductivity, saturation, contamination, stability, volatility, weather and traction. A live environmental contributor can enqueue a Genesis impact on activation and at 60-tick intervals. Zero-formation domains first pulse on the next step. The host caps each radius at two world units, divides the resolved deposit among contributing sources, and reports refusals after 16 submissions per substep. The source identity includes instance and tick. Genesis decides persistence. Expiration does not reverse earned deposits.
+
+Catalyst ranks contact candidates with the local threshold and checks eligibility again at the destination of each queued reaction. Inhibition returns a suppressed reaction with no products. Malformed input positions fail before admission. The existing product budget, debit accounting and causal frontier remain authoritative. Neither propagated products nor mutation events create domains automatically.
+
+This version samples a center point for deposition. A hollow footprint with an exterior center will not deposit there. Genesis may spread a committed imprint outside the originating shape. General substrate withdrawal, arbitrary material transition requests, per-domain product retention, selective propagation edges, richer connectivity and full hazard subscriptions are open.

@@ -48,6 +48,11 @@ function cleanInput(input) {
   if (!json || json.length > MAX_INPUT_BYTES) throw new RangeError('reaction input size');
   const data = canonical(JSON.parse(json));
   validateElements(data.elements);
+  const checkPosition = point => {
+    if(point!=null && (!Array.isArray(point) || point.length!==3 ||
+      !point.every(n=>Number.isFinite(n) && Math.abs(n)<=1e6))) throw new RangeError('reaction position');
+  };
+  checkPosition(data.position);
   for (const field of ['eventId','castId','sourceId','regionId','targetId','scope']) {
     if (data[field] != null) identifier(data[field], field);
   }
@@ -64,6 +69,7 @@ function cleanInput(input) {
   }
   for (const [region, at] of Object.entries(data.regions ?? {})) {
     identifier(region, 'region');
+    checkPosition(at.position);
     if (at.targetId != null) identifier(at.targetId, 'region target');
     if (at.elements) validateElements(at.elements);
   }
@@ -234,7 +240,10 @@ export class ReactionEngine {
       const parameters = { ...event.context.parameters };
       if (stored) parameters.saturation = Math.max(parameters.saturation ?? 0, stored.charge);
       const stock = this._feedstock(event);
+      // Sample at the receiving cell on this tick, including propagated arrivals.
+      const laws = this.territory?.at(event.position,event.sourceId,event.attribution?.teamId);
       let resolution = stock ? this.evaluate(stock.elements, { ...event.context, parameters, seed: this.seed,
+        domainThreshold:laws?.reactionThreshold ?? 1, domainInhibited:laws?.reactionInhibition === true,
         tick: this.tick, intensity: event.intensity }) : {
         reactionId: null, name: 'Unavailable feedstock', classification: 'rejection',
         reason: 'missing, duplicate or incompatible persistent product', products: [], consequence: null, definition: null

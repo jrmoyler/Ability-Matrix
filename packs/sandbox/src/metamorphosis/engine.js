@@ -247,6 +247,8 @@ export class MutationEngine {
     this._reverts();
     const triggers = [];
     for (const inst of this._sorted()) if (isLive(inst)) this._age(inst, triggers);
+    this._territoryShots?.clear();
+    this._flightTargets=null;
     for (const inst of this._sorted()) if (isLive(inst)) this._move(inst, triggers);
     this._broadPhase();
     this._observe(triggers);
@@ -324,6 +326,104 @@ export class MutationEngine {
     return left;
   }
 
+  _territorial(inst,point=inst.position,previous=inst.history?.at(-1)) {
+    return this.territory?.at(point,inst.control.ownerId,inst.control.teamId,
+      dominantElement(inst.phenotype.elemental.composition),previous);
+  }
+
+  // Clip before the contact phase. A barrier beyond the first eligible body
+  // cannot intercept a shot that has already landed. The original capsule
+  // proves contact before millimetre snapping can move the tip off a tangent.
+  _clipFlight(inst,flight) {
+    const ph=inst.phenotype;
+    if(ph.effect.damage<=0 && ph.effect.heal<=0) return flight;
+    const fp=footprintOf(inst);
+    if(fp.kind!=='disc') return flight;
+    const [ax,,az]=inst.position, [bx,,bz]=flight.position;
+    const dx=bx-ax, dz=bz-az, length=Math.hypot(dx,dz);
+    const healing=ph.targeting.allegiance==='allied';
+    const targets=this._flightTargets ??= (this.ports.combat.targets() ?? []).slice().sort((a,b)=>compare(a.id,b.id));
+    let first=Infinity;
+    for(const t of targets) {
+      if(!t.alive || (t.teamId===inst.control.teamId)!==healing || t.invulnerable ||
+        t.tags?.includes('invulnerable') || t.tags?.includes('immune:'+dominantElement(ph.elemental.composition)) ||
+        (this.hitWindows.get(inst.lineage.rootId+'|'+t.id)??-1)>this.tick) continue;
+      const r=fp.r+(t.radius??.45);
+      if(!shapeContains({kind:'capsule',ax,az,bx,bz,r},t.position[0],t.position[2])) continue;
+      const x=t.position[0]-ax, z=t.position[2]-az;
+      const perpendicular=length ? (dx*z-dz*x)/length : 0;
+      const entry=length ? Math.max(0,(x*dx+z*dz)/length-Math.sqrt(Math.max(0,r*r-perpendicular**2))) : 0;
+      if(entry>=first) continue;
+      first=entry;
+      flight.target=t.id;
+    }
+    if(flight.target!=null) {
+      const f=length ? Math.min(first/length,1) : 0;
+      flight.position=[snap(ax+dx*f),0,snap(az+dz*f)];
+      flight.end=false;
+    }
+    return flight;
+  }
+
+  // Territory impulses can move a projectile into a second volume. Re-evaluate
+  // every corrected segment, always from the original kinetic state. Probes
+  // are read-only: only the final segment spends range or produces contacts.
+  _territoryFlight(inst,step) {
+    const ph=inst.phenotype, k=ph.kinetic, before=inst.position;
+    const left=Math.max(0,(inst.range ?? this.genomeOf(inst.genomeUid).base.range)-inst.travelled);
+    const sway=k.curve==='helix' ? Math.cos(ph.temporal.ageTicks*(k.curveRate || .3))*.12 : 0;
+    function proposal(dir,forward) {
+      const dx=dir[0]*forward-dir[1]*sway, dz=dir[1]*forward+dir[0]*sway;
+      const distance=Math.hypot(dx,dz), end=distance>=left;
+      const scale=end && distance>0 ? left/distance : 1;
+      return {dir,forward,end,position:[snap(before[0]+dx*scale),0,snap(before[2]+dz*scale)]};
+    }
+    let probe=proposal(k.dir,step), prefix, crossing;
+    for(let pass=0;pass<4;pass++) {
+      const laws=this._territorial(inst,probe.position,before);
+      const g=laws.gravityVector;
+      const turn=(laws.projectileSteering??0)+(g ? (k.dir[0]*g[2]-k.dir[1]*g[0])/Math.max(1,k.speed) : 0);
+      const multiplier=Math.min(2,(laws.projectileVelocity??1)*(laws.localTime??1));
+      if(!pass && !turn && multiplier===1) return null;
+      const dir=turn ? rotate(k.dir,turn*DT) : k.dir;
+      const next=this._clipFlight(inst,proposal(dir,step*multiplier));
+      if(pass>0 && probe.dir===k.dir && turn && probe.forward<=step && multiplier>=1)
+        crossing={probe,dir};
+      if(next.position[0]===probe.position[0] && next.position[2]===probe.position[2]) return next;
+      // If a distant slow field drops out of a shortened sweep, avoid a
+      // boost/slow cycle. Only a previously probed prefix whose actual laws
+      // authorize both its heading and at least its speed can be retained.
+      if(pass>0 && probe.dir[0]===dir[0] && probe.dir[1]===dir[1] && probe.forward<=next.forward &&
+        (!prefix || probe.forward>prefix.forward)) prefix=probe;
+      probe=next;
+    }
+    // Steering can make a narrow field disappear from its own corrected
+    // sweep. Advance to the first sampled entry on the checked approach and
+    // turn there, carrying no unused distance or extra impulse into next tick.
+    // Twelve bisections resolve a <=2.12 unit approach to the 1 mm lattice.
+    if(!prefix && crossing) {
+      const approach=crossing.probe, end=approach.position;
+      let low=0, high=1, position=end, dir=crossing.dir;
+      for(let i=0;i<12;i++) {
+        const mid=(low+high)/2;
+        const p=end.map((v,j)=>snap(before[j]+(v-before[j])*mid));
+        if(p[0]===before[0] && p[2]===before[2]) { low=mid; continue; }
+        const laws=this._territorial(inst,p,before);
+        const g=laws.gravityVector;
+        const turn=(laws.projectileSteering??0)+(g ? (k.dir[0]*g[2]-k.dir[1]*g[0])/Math.max(1,k.speed) : 0);
+        if(turn && (laws.projectileVelocity??1)*(laws.localTime??1)>=1) {
+          high=mid;
+          position=p;
+          dir=rotate(k.dir,turn*DT);
+        } else low=mid;
+      }
+      const complete=position[0]===end[0] && position[2]===end[2];
+      return {position,dir,end:complete && approach.end,target:complete?approach.target:null};
+    }
+    this._refuse(inst,'territory-sweep-limit',prefix?'conservative prefix':'held for one tick');
+    return prefix ?? {dir:k.dir,position:before,end:false};
+  }
+
   _move(inst, triggers) {
     const ph = inst.phenotype, k = ph.kinetic;
     const before = inst.position;
@@ -350,7 +450,10 @@ export class MutationEngine {
     if (k.speed <= 0 && k.curve !== 'orbit') return;
     if (ph.targeting.mode === 'homing' && ph.targeting.targetId) {
       const target = this._target(ph.targeting.targetId);
-      if (!target || !target.alive || (ph.temporal.ageTicks % 10 === 0 && !this.ports.lineOfSight(inst.position, target.position))) {
+      const sight = this.territory && this._territorial(inst);
+      const visible = !sight || !target || (sight.visibility===undefined && sight.targetAcquisition===undefined) ||
+        Math.hypot(target.position[0]-before[0],target.position[2]-before[2]) <= 18*(sight.visibility??1)*(sight.targetAcquisition??1);
+      if (!visible || !target || !target.alive || (ph.temporal.ageTicks % 10 === 0 && !this.ports.lineOfSight(inst.position, target.position))) {
         ph.targeting.targetId = null; ph.targeting.mode = 'aimed';
       } else {
         const want = normalize2(target.position[0] - inst.position[0], target.position[2] - inst.position[2]);
@@ -362,8 +465,17 @@ export class MutationEngine {
     }
     k.speed = snap(Math.max(0, Math.min(60, k.speed + k.accel * DT)));
     const step = k.speed * DT;
+    const flight=this.territory && this.isAuthoritative(inst) && ph.delivery==='projectile' && k.curve!=='orbit'
+      ? this._territoryFlight(inst,step) : null;
     let [x, , z] = inst.position;
-    if (k.curve === 'orbit') {
+    if (flight) {
+      k.dir=flight.dir;
+      x=flight.position[0];
+      z=flight.position[2];
+      // One transient footprint per corrected shot. No snapshot or lineage
+      // changes are needed for this within-step collision cache.
+      (this._territoryShots ??= new Map()).set(inst.id,flight.target);
+    } else if (k.curve === 'orbit') {
       const anchor = (k.orbitAnchor === 'owner' && this.ports.combat.positionOf(inst.control.ownerId)) || inst.origin;
       const a = Math.atan2(z - anchor[2], x - anchor[0]) + (k.curveRate || 0.2);
       const r = 2.6;
@@ -378,7 +490,8 @@ export class MutationEngine {
     inst.position = [snap(x), 0, snap(z)];
     inst.travelled = snap(inst.travelled + Math.hypot(inst.position[0] - before[0], inst.position[2] - before[2]));
     const genome = this.genomeOf(inst.genomeUid);
-    if (!inst.rangeEnded && ['projectile', 'pulse'].includes(ph.delivery) && k.curve !== 'orbit' && inst.travelled >= (inst.range ?? genome.base.range)) {
+    if (flight?.end) inst.travelled=inst.range ?? genome.base.range;
+    if (flight?.target==null && !inst.rangeEnded && ['projectile', 'pulse'].includes(ph.delivery) && k.curve !== 'orbit' && inst.travelled >= (inst.range ?? genome.base.range)) {
       inst.rangeEnded = true;
       inst.impactPending = 'range-end';
       triggers.push({ inst, trigger: 'impact', ctx: { impact: { kind: 'range-end', targetId: null } } });
@@ -391,7 +504,11 @@ export class MutationEngine {
     this._footprints = new Map();
     for (const inst of this._sorted()) {
       if (!isLive(inst)) continue;
-      const fp = footprintOf(inst);
+      let fp = footprintOf(inst);
+      if (this._territoryShots?.has(inst.id) && fp.kind==='disc') {
+        const [ax,,az]=inst.history.at(-1);
+        fp={kind:'capsule',ax,az,bx:fp.x,bz:fp.z,r:fp.r};
+      }
       this._footprints.set(inst.id, fp);
       this.hash.insert(inst.id, fp);
     }
@@ -484,7 +601,8 @@ export class MutationEngine {
   }
 
   _hits(triggers) {
-    const targets = (this.ports.combat.targets() ?? []).slice().sort((a, b) => compare(a.id, b.id));
+    const targets = this._flightTargets ?? (this.ports.combat.targets() ?? []).slice().sort((a, b) => compare(a.id, b.id));
+    this._flightTargets=null;
     if (!targets.length) return;
     for (const inst of this._sorted()) {
       if (!isLive(inst)) continue;
@@ -493,10 +611,13 @@ export class MutationEngine {
       if (ph.effect.damage <= 0 && ph.effect.heal <= 0) continue;
       const cadence = ph.delivery === 'projectile' ? 1 : ph.effect.pulseEvery || 6;
       if (ph.delivery !== 'projectile' && ph.temporal.ageTicks % cadence !== 0) continue;
-      const shape = footprintOf(inst);
+      const swept=this._territoryShots?.has(inst.id);
+      const shape = swept ? this._footprints.get(inst.id) : footprintOf(inst);
+      const clipped=swept ? this._territoryShots.get(inst.id) : null;
       const healing = ph.targeting.allegiance === 'allied';
       for (const t of targets) {
-        if (!t.alive || !shapeContains({ ...shape, r: shape.r + (t.radius ?? 0.45) }, t.position[0], t.position[2])) continue;
+        if (!t.alive || (clipped!=null ? t.id!==clipped :
+          !shapeContains({ ...shape, r: shape.r + (t.radius ?? 0.45) }, t.position[0], t.position[2]))) continue;
         const ally = t.teamId === inst.control.teamId;
         if (healing ? !ally : ally) continue;
         // Combat protections are never bypassed by any phase or mutation.
@@ -518,7 +639,7 @@ export class MutationEngine {
           eventId: `metamorphosis/${this.tick}/${inst.id}/${t.id}`, tick: this.tick, instanceId: inst.id, rootId: inst.lineage.rootId,
           castId: inst.castId, abilityUid: root?.abilityUid ?? inst.abilityUid, ownerId: inst.control.ownerId, originalOwnerId: inst.control.casterId,
           teamId: inst.control.teamId, element: dominantElement(ph.elemental.composition), targetId: t.id, position: [...t.position],
-          sourcePosition: [...inst.position], damage, heal, statuses: [...ph.effect.statuses], displacement: ph.effect.displacement ?? 0,
+          sourcePosition: [...(swept ? inst.history.at(-1) : inst.position)], damage, heal, statuses: [...ph.effect.statuses], displacement: ph.effect.displacement ?? 0,
           generation: inst.lineage.generation, mutated: inst.mutations.count > 0
         };
         inst.accounting.hits++;
@@ -598,6 +719,7 @@ export class MutationEngine {
   _eligible(def, carrier, subject, ctx) {
     if (!['active', 'expiring'].includes(subject.state)) return REFUSALS.LIFECYCLE;
     if (this._claimed.has(subject.id) || (ctx.other && this._claimed.has(ctx.other.id) && STRUCTURAL.has(def.family))) return REFUSALS.DUPLICATE;
+    if (this.territory && this._territorial(subject).mutationEligibility===false) return REFUSALS.SUPPRESSED;
     if (subject.control.suppressedUntil >= this.tick || carrier.control.suppressedUntil >= this.tick) return REFUSALS.SUPPRESSED;
     const genome = this.genomeOf(subject.genomeUid);
     const deliveries = def.subject === 'other' ? (def.subjectDeliveries ?? def.deliveries) : def.deliveries;
@@ -611,7 +733,7 @@ export class MutationEngine {
     const cond = conditionRefusal(def.when, carrier, ctx, def.subject === 'other' ? subject : ctx.other);
     if (cond) return cond;
     if (subject.phenotype.energetic.energy < Math.round(def.cost.energy * MICRO)) return REFUSALS.RESOURCES;
-    if (subject.phenotype.energetic.stability < Math.round(def.cost.stability * MILLI)) return REFUSALS.STABILITY;
+    if (subject.phenotype.energetic.stability < this._stabilityCost(subject,def)) return REFUSALS.STABILITY;
     if (def.subject === 'other') {
       // Hostile transformations meet a deterministic threshold: a subject whose
       // mutation resistance reaches the modifier's power is untouched. Allied
@@ -623,11 +745,15 @@ export class MutationEngine {
     return null;
   }
 
+  _stabilityCost(subject,def) {
+    return Math.round(def.cost.stability * MILLI / (this._territorial(subject)?.mutationStability??1));
+  }
+
   _pay(subject, def) {
     const e = subject.phenotype.energetic;
     const energy = Math.min(e.energy, Math.round(def.cost.energy * MICRO));
     e.energy -= energy;
-    e.stability = Math.max(0, e.stability - Math.round(def.cost.stability * MILLI));
+    e.stability = Math.max(0, e.stability - this._stabilityCost(subject,def));
     this.ledger.creditConsumption(subject.id, energy);
     return energy;
   }
@@ -668,7 +794,7 @@ export class MutationEngine {
       const subject = this.instances.get(p.subjectId), carrier = this.instances.get(p.carrierId) ?? subject;
       if (!isLive(subject) || !def) { this._count('interrupted'); continue; }
       // Interrupted evolution: suppression at any point during the charge fizzles it.
-      if (subject.control.suppressedUntil >= p.scheduledTick) {
+      if (subject.control.suppressedUntil >= p.scheduledTick || this._territorial(subject)?.mutationEligibility===false) {
         subject.phenotype.energetic.energy += Math.floor(Math.round(def.cost.energy * MICRO) / 2);
         this._outcome(subject, def, { status: 'interrupted', reason: REFUSALS.SUPPRESSED, detail: 'charge interrupted; half the cost refunded' });
         this._present('fizzle', subject, { mutationId: def.id });
@@ -918,6 +1044,18 @@ export class MutationEngine {
   /* ------------------------------------------------------------------ */
   /* inspection, snapshot, hashing                                       */
   /* ------------------------------------------------------------------ */
+
+  // Bounded presentation query. Only the current step owns this cache.
+  *correctedFlights() {
+    if (!this._territoryShots) return;
+    let count=0;
+    for (const id of this._territoryShots.keys()) {
+      const shot=this.instances.get(id);
+      if (!shot || !isLive(shot) || shot.phenotype.delivery!=='projectile' || !this.isAuthoritative(shot)) continue;
+      yield shot;
+      if (++count===8) break;
+    }
+  }
 
   live() {
     return this._sorted().filter(isLive);
