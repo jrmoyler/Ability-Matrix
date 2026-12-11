@@ -52,7 +52,7 @@ try {
   });
   await server.listen();
   const url = server.resolvedUrls?.local?.[0];
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 0.75 });
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
@@ -85,6 +85,12 @@ try {
     app.contactShadows.render(app.scene); app.post.render(); app.renderLayers?.();
   }, n);
 
+  if (flags.seed !== undefined) await page.evaluate((seed) => {
+    Math.random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 2 ** 32;
+    };
+  }, Number(flags.seed));
   await tick(3);
   let spot = null;
   let now = 0;
@@ -98,6 +104,10 @@ try {
       spot = { x: spot.x, z: spot.z };
     } else {
       if (flags.debug) console.log('t=', ev.t, JSON.stringify(await page.evaluate(() => ({ active: app.abilities.active.map((a) => a.constructor.name), runtimes: [...app.runtimes.values()].map((r) => r.active?.length ?? 0).filter(Boolean), auto: !!app.combat.mechanics?.auto?._session, scenes: app.combat.spectacle.scenes.map((s) => ({ el: [...s.elements], layers: s.layers.map((l) => l.form), age: +s.age.toFixed(2) })), particlesLive: app.particles.countLive(app.elapsed), systems: Object.fromEntries(Object.entries(app.combat.spectacle.systems).map(([k, v]) => [k, v.countLive?.(app.elapsed)])), duel: app.duel?.mode ?? null }))));
+      if (flags.metrics) console.log('resources', ev.t, await page.evaluate(() => {
+        const info = app.renderer.gl.info;
+        return { ...info.memory, programs: info.programs.length, particles: app.particles.countLive(app.elapsed) };
+      }));
       if (flags.eval) console.log('eval', JSON.stringify(await page.evaluate(flags.eval)));
       const file = `${label}-t${String(ev.t).replace('.', '_')}.png`;
       await page.screenshot({ path: `${outDir}/${file}`, timeout: 120000 });

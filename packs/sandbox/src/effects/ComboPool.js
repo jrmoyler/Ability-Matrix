@@ -30,6 +30,8 @@ const POOL_FRAGMENT = /* glsl */ `
   uniform float uSeed;
   uniform float uMolten;
   uniform float uPulse;
+  uniform float uToxin;
+  uniform float uCharge;
   uniform vec3 uDeep;
   uniform vec3 uBody;
   uniform vec3 uGlow;
@@ -55,7 +57,14 @@ const POOL_FRAGMENT = /* glsl */ `
     vec3 sheen = uGlow * (0.18 * smoothstep(0.55, 0.95, fine) + 0.35 * rim);
     // A strike, a fusion or a reaction pulse lights the whole surface and runs along the cracks.
     vec3 flash = uGlow * uPulse * (0.28 + 0.9 * crack + 0.5 * rim);
-    vec3 col = surface + mix(sheen, glow, uMolten) + flash;
+    // The ignition front follows the shoreline and opens the fissures from the impact outward.
+    float front = smoothstep(shore - 0.12, shore + 0.12, mix(-0.4, 1.3, uMolten));
+    vec3 col = surface + mix(sheen, glow, front) + flash;
+    // Contaminant follows the flow contours. Conduction branches along the wet ridges.
+    float slick = 1.0 - smoothstep(0.02, 0.14, abs(flow + fine * 0.16 - 0.22));
+    col += vec3(0.27, 0.64, 0.035) * slick * uToxin * (1.0 - front);
+    float filament = smoothstep(0.91, 0.99, ridge) * smoothstep(-0.45, 0.25, fine);
+    col += vec3(0.33, 0.58, 1.1) * filament * uCharge * (0.35 + 1.6 * uPulse);
     float a = body * uAlpha * mix(0.92, 1.0, uMolten);
     gl_FragColor = vec4(col, a);
   }
@@ -72,27 +81,19 @@ export class PoolLayer {
     this.acc = 0;
     this.acc2 = 0;
 
-    const has = (e) => S.elements.has(e);
-    const molten = has('fire');
-    // Body and glow colours come from the elements that are actually there.
-    const liquid = ['poison', 'blood', 'shadow', 'earth', 'water'].find(has) ?? 'water';
-    const other = [...S.elements].find((e) => e !== liquid && e !== 'fire') ?? liquid;
-    const deep = lookOf(molten ? (has('earth') ? 'earth' : liquid) : liquid);
-    const body = molten ? lookOf('fire') : lookOf(liquid);
-    const tint = lookOf(molten ? 'fire' : other);
-    this.kind = molten ? 'lava' : liquid;
-    this.molten = molten;
-
+    this.target = { deep: new Color(), body: new Color(), glow: new Color() };
+    this.remaining = 0;
     this.mat = new ShaderMaterial({
       transparent: true, depthWrite: false, toneMapped: false, blending: NormalBlending,
       uniforms: sharedUniforms({
-        uAlpha: { value: 0 }, uSeed: { value: Math.random() * 20 }, uMolten: { value: molten ? 1 : 0 }, uPulse: { value: 0 },
-        uDeep: { value: new Color(deep.dark).multiplyScalar(molten ? 0.55 : 0.8) },
-        uBody: { value: new Color(molten ? deep.mid : body.mid).multiplyScalar(molten ? 0.45 : 0.7) },
-        uGlow: { value: new Color(molten ? tint.mid : tint.hot).multiplyScalar(molten ? 1.6 : 0.8) }
+        uAlpha: { value: 0 }, uSeed: { value: Math.random() * 20 }, uMolten: { value: 0 }, uPulse: { value: 0 },
+        uToxin: { value: 0 }, uCharge: { value: 0 }, uDeep: { value: new Color() },
+        uBody: { value: new Color() }, uGlow: { value: new Color() }
       }),
       vertexShader: POOL_VERTEX, fragmentShader: POOL_FRAGMENT
     });
+    this.retarget(S);
+    this.advanceSurface(this.remaining);
     this.geo = new CircleGeometry(1, 72).rotateX(-Math.PI / 2);
     this.mesh = new Mesh(this.geo, this.mat);
     this.mesh.position.set(S.x, 0.04, S.z);
@@ -102,9 +103,41 @@ export class PoolLayer {
     S.group.add(this.mesh);
 
     const { app } = ctx;
+    const tint = lookOf(this.molten ? 'fire' : this.kind);
     const a = new Color(tint.mid);
     app.decals.spawn(DecalType.SHOCKWAVE, _p.set(S.x, 0, S.z), { radius: S.radius * 1.5, life: 0.7, width: 0.1, intensity: 1.0, colorA: a, colorB: new Color(tint.hot), height: 0.05 });
     ctx.shake(0.12 * S.power, 3, 10);
+  }
+
+  retarget(S) {
+    const has = (e) => S.elements.has(e);
+    this.molten = has('fire');
+    const liquid = ['poison', 'blood', 'shadow', 'earth', 'water'].find(has) ?? 'water';
+    const other = [...S.elements].sort().find((e) => e !== liquid && e !== 'fire') ?? liquid;
+    const deep = lookOf(this.molten && has('earth') ? 'earth' : liquid);
+    const accent = lookOf(this.molten ? 'fire' : other);
+    this.kind = this.molten ? 'lava' : liquid;
+    this.target.deep.set(deep.dark).multiplyScalar(this.molten ? 0.55 : 0.8);
+    this.target.body.set(deep.mid).multiplyScalar(this.molten ? 0.45 : 0.7);
+    this.target.glow.set(this.molten ? accent.mid : accent.hot).multiplyScalar(this.molten ? 1.6 : 0.8);
+    this.charged = has('storm') || has('tech');
+    if (this.charged) {
+      this.target.glow.lerp(_c.set(lookOf(has('storm') ? 'storm' : 'tech').mid), 0.4);
+    }
+    this.remaining = this.ctx.reduced ? 0.12 : 0.45;
+  }
+
+  advanceSurface(dt) {
+    if (this.remaining <= 0) return;
+    const t = Math.min(1, dt / this.remaining);
+    const u = this.mat.uniforms;
+    u.uDeep.value.lerp(this.target.deep, t);
+    u.uBody.value.lerp(this.target.body, t);
+    u.uGlow.value.lerp(this.target.glow, t);
+    u.uMolten.value += (Number(this.molten) - u.uMolten.value) * t;
+    u.uToxin.value += (Number(this.kind === 'poison') - u.uToxin.value) * t;
+    u.uCharge.value += (Number(this.charged) - u.uCharge.value) * t;
+    this.remaining = Math.max(0, this.remaining - dt);
   }
 
   update(dt, S) {
@@ -116,7 +149,7 @@ export class PoolLayer {
     this.mesh.scale.set(R * 1.15, 1, R * 1.15);
     this.mat.uniforms.uAlpha.value = grow * fade * 0.96;
     this.mat.uniforms.uPulse.value = S.pulse * fade;
-    if (!this.charged && (S.elements.has('storm') || S.elements.has('tech'))) { this.charged = true; this.mat.uniforms.uGlow.value.lerp(_c.set(lookOf(S.elements.has('storm') ? 'storm' : 'tech').mid), 0.4); }
+    this.advanceSurface(dt);
     this.mesh.visible = !this.done;
     if (this.done || dt <= 0) return;
     const { emit, reduced } = this.ctx;
@@ -140,11 +173,13 @@ export class PoolLayer {
       _c.set(this.molten ? '#6a5f58' : lookOf(this.kind).smoke);
       emit('mist', 1, { position: _p.set(S.x + Math.cos(th) * rr, 0.2, S.z + Math.sin(th) * rr), direction: UP, speed: 1.0, spread: 0.3, size: R * 0.4, sizeVariance: 0.4, life: 2.4, tint: _c });
     }
-    if (this.molten) {
+    if (this.molten && fade > 0.01) {
       if (!this.light) this.light = this.ctx.app.lights.acquire();
       _c.set(lookOf('fire').mid);
-      this.ctx.app.lights.set(this.light, _p.set(S.x, 1.0, S.z), _c, 5 * grow * fade * S.power, 8, dt);
-      if (fade <= 0.01) { this.ctx.app.lights.release(this.light); this.light = null; }
+      if (this.light) this.ctx.app.lights.set(this.light, _p.set(S.x, 1.0, S.z), _c, 5 * this.mat.uniforms.uMolten.value * grow * fade * S.power, 8, dt);
+    } else if (this.light) {
+      this.ctx.app.lights.release(this.light);
+      this.light = null;
     }
   }
 

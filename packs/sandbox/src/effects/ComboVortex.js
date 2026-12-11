@@ -20,7 +20,7 @@ import { sharedUniforms } from '../core/FrameUniforms.js';
 import { LAYER } from '../core/Layers.js';
 import { BurstMode } from './BurstSphere.js';
 import { DecalType } from './GroundDecals.js';
-import { lookOf, planSpectacle, vortexState, VORTEX } from '../combat/ucsm/comboPlan.js';
+import { lookOf, vortexState, VORTEX } from '../combat/ucsm/comboPlan.js';
 
 /**
  * The vortex form: a funnel of swirling matter, the sequence from the
@@ -357,7 +357,7 @@ export class VortexLayer {
   /** Called every frame by the scene while this layer is alive. */
   update(dt, S) {
     const age = S.age - this.t0;
-    const plan = planSpectacle([...S.elements]);
+    const plan = S.plan;
     this._recolor(plan);
     if (plan.overlay && this.igniteAt == null) this.igniteAt = age < 0.35 ? 0.55 : age + 0.02;
     const st = vortexState(age, this.igniteAt);
@@ -408,9 +408,7 @@ export class VortexLayer {
   }
 
   _recolor(plan) {
-    const key = `${plan.base}/${plan.overlay}/${(plan.mix ?? []).join(',')}/${plan.carrier}`;
-    if (this.planKey === key) return;
-    this.planKey = key;
+    if (this.plan === plan) return;
     this.plan = plan;
     this.looks = looksOf(plan);
     const { base, over } = this.looks;
