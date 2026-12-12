@@ -12,7 +12,7 @@ The review covers all 607 entries in the Ascendant inventory. Each entry has a s
 | [Metamorphosis](mutations.md) | 46 | Camera framing, overlapping carriers and transformation cues |
 | [Foundry](foundry.md) | 69 | Receiver visibility, impact shapes and wake placement |
 
-Run `node tools/check-review57.mjs` to check row coverage and evidence links. The formal quality manifest stays unchanged. The 253 [elemental combinations](../permafrost/pairs.md) are separate from these 607 records.
+Run `node tools/check-review57.mjs` to check row coverage and evidence links. The [Ascendant cards](../phase-ii/project-ascendant/quality-manifests.json) track the five follow-ups separately from historical scores. The 253 [elemental combinations](../permafrost/pairs.md) are separate from these 607 records.
 
 ## What to verify next
 
@@ -23,3 +23,9 @@ Check simultaneous casts at normal gameplay speed, then reduced motion and mobil
 [Crosscut, Hollow Volley and Sling Volley](codex-followup.jpg) appear in that order at frames 7, 19, 32 and 46 at 30 Hz. These isolated WebGL captures use a 7 m cast, a plain floor and simulated support systems. Crosscut keeps the torn edges of the X visible. Hollow Volley has narrower, lower stone rims and brighter spiral crests, though overlapping wells still read as a dark cluster. Sling Volley uses brighter grazing light and avoids undefined GLSL powers on the inside of crater and skid edges.
 
 [Smart Seeker](tech-smart-seeker.jpg) shows the larger corner marks in the mutation lab at tick 4. [Glacial Prison](glacial-followup.jpg) at frames 12, 32 and 52 reduces central pane glare, mist opacity, foot light and the glow behind the target. The older arena strip in core.md predates these changes. Full-speed arena and mobile review remain open.
+
+## Hollow Volley in the arena
+
+[Before](hollow-before.jpg) and [after](hollow-after.jpg) show frames 7, 19, 32 and 46 at 30 Hz with clustered targets and an 11.5 m camera distance. The historical [card](../castables/handoff/catalog-nine/README.md#codex) calls for visible gaps and dark centers. The earlier isolated strip above predates the fix. Seven overlapping black impacts obscured the lane because the Void renderer masked the cast’s own wells. The renderer now uses each seed’s actual landing and limits the rim radius to leave space between neighbors.
+
+Reproduce with `node tools/capture-cast.mjs out codex/hollowvolley --frames=7,19,32,46 --sheet --distance=11.5`. The two runs use the same settings with independent simulation randomness.
