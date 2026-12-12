@@ -297,25 +297,18 @@ class LanceRig extends VoidRig {
 class VolleyRig extends VoidRig {
   constructor(ab) {
     super(ab, 31);
-    this.N = 7;
-    this.land = new Float32Array(this.N).fill(-1);
-    this.shots = [];
-    this.bites = [];
-    this.tears = [];
-    this.biteMat = this.matter({ seed: 5, offset: true, noiseScale: 1.8 });
-    this.tearMat = this.matter({ seed: 6, noiseScale: 2.2 });
-    this.biteGeo = createBiteGeometry(1, 15, 0.34);
-    this.tearGeo = createTearGeometry(1, 1, 7);
-    for (let i = 0; i < this.N; i++) {
-      this.shots.push(new Singularity(this.root, 40 + i, { disc: 2.6 }));
-      this.bites.push(addMesh(this.root, this.biteGeo, this.biteMat, 12));
-      this.tears.push(addMesh(this.root, this.tearGeo, this.tearMat, 19));
-    }
+    // The ability already animates one hollow per hit. Mount those meshes
+    // inside the identity root so the generic body stays masked and the
+    // rendered wells follow the same landing clock as the hit queries.
+    this.borrowed = ab._seedRecs.flatMap(({ seed, implode, well, lip }) => [seed, implode, well, lip]);
+    this.root.add(...this.borrowed);
     this.motes = new Motes(this.root, 24, 14);
   }
 
-  reset() {
-    this.land.fill(-1);
+  dispose() {
+    // HollowVolleyAbility owns the pooled geometry and materials.
+    this.root.remove(...this.borrowed);
+    super.dispose();
   }
 
   update(s, ab) {
@@ -323,38 +316,6 @@ class VolleyRig extends VoidRig {
     const width = Math.max(0.7, (c?.hitRadius ?? 0.6) * 1.4);
     const u = s.travel ? ab.u : 1;
     const live = s.phase !== 'idle';
-    for (let i = 0; i < this.N; i++) {
-      const sh = this.shots[i];
-      const sI = 0.36 + 0.64 * (i / (this.N - 1));
-      const lat = (rnd(i, 2) - 0.5) * 2.4 * width;
-      const p = sat((u - i * 0.06) / 0.5);
-      if (p >= 1 && this.land[i] < 0) this.land[i] = ab.age;
-      const since = this.land[i] < 0 ? -1 : ab.age - this.land[i];
-      ab.pointAt(sI * p, _a);
-      _a.addScaledVector(ab.side, lat * p);
-      const arc = Math.sin(Math.PI * p) * 0.9;
-      const sink = since < 0 ? 0 : sat(since / 0.22);
-      _a.y = lerp(1.3, 0.38, easeOut(p)) + arc - sink * 0.5;
-      const rad = (0.3 + 0.1 * rnd(i, 7)) * (1 - sink * 0.85);
-      sh.update(_a, live && p > 0.001 ? rad : 0, 1, s.erase * 0.8, s.cam, s.age);
-      // landing point
-      ab.pointAt(sI, _b);
-      _b.addScaledVector(ab.side, lat);
-      const bite = this.bites[i];
-      const g = since < 0 ? 0 : easeOut(since / 0.3);
-      bite.visible = live && g > 0.01;
-      bite.position.set(_b.x, 0.02 + i * 0.0006, _b.z);
-      const br = (0.85 + 0.4 * rnd(i, 4)) * width * g;
-      bite.scale.set(br, 1, br);
-      const tear = this.tears[i];
-      tear.visible = live && g > 0.01;
-      tear.position.set(_b.x, 0.02, _b.z);
-      faceCamera(tear, s.cam);
-      const th = easeOut(since / 0.25) * (1 - smooth((since - 0.3) / 0.7));
-      tear.scale.set(width * 0.55 * Math.max(0.01, th), 1.7 * Math.max(0.01, th), 1);
-    }
-    this.biteMat.uniforms.uErode.value = Math.max(s.erase, 0.05);
-    this.tearMat.uniforms.uErode.value = s.erase;
     ab.pointAt(0.7, _focus);
     this.motes.update(_focus, width * 4, 2, live ? sat((u - 0.3) * 2) * (1 - s.erase) : 0, s.age, 'in', 0.8);
   }

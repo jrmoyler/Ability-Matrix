@@ -157,3 +157,29 @@ test('masslance: the lance rides the line, the trench grows behind it, it drives
   for (const k of Object.keys(masslance.settings)) if (NEW_KEY.test(k)) assert.ok(keys.has(k), `editor exposes ${k}`);
   a.dispose();
 });
+
+test('Hollow Volley keeps one camera-visible, separate well per authored landing', () => {
+  const { a } = arena(HollowVolleyAbility, []);
+  for (const range of [4, 9, 16]) {
+    a.spawn(new Vector3(), new Vector3(0, 0, 1), range);
+    let simultaneous = false;
+    run(a, () => {
+      const wells = a._seedRecs.filter(r => r.well.visible);
+      if (wells.length !== settings.hollowvolley.count) return;
+      simultaneous = true;
+      for (const [i, { well, lip }] of wells.entries()) {
+        assert.equal(well.parent, a.voidRig.root);
+        assert.ok(well.layers.mask && lip.layers.mask && a.group.visible);
+        const target = a._partPoint(i, wells.length, new Vector3());
+        assert.ok(Math.hypot(well.position.x - target.x, well.position.z - target.z) < 1e-5);
+        if (i) {
+          const previous = wells[i - 1].well;
+          assert.ok(previous.position.distanceTo(well.position) > previous.scale.x + well.scale.x);
+        }
+      }
+    });
+    assert.ok(simultaneous);
+    a.destroy();
+  }
+  a.dispose();
+});

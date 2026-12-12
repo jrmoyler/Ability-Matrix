@@ -4,7 +4,8 @@
 // authoritative registries. New entries start UNREVIEWED with visualScore
 // null: this tool never assigns artistic scores. Reviewers edit the
 // reviewed fields; tools/ascendant-quality-gate.mjs validates promotion.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { attachHistory, readCardHistory } from './ascendant-card-history.mjs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { SIGNATURE_REACTIONS } from '../packs/sandbox/src/catalyst/signatures.js';
 import { SIGNATURE_MUTATIONS } from '../packs/sandbox/src/metamorphosis/signatures.js';
@@ -50,5 +51,18 @@ const out = {
   total: manifests.length, manifests,
 };
 const dest = new URL('../docs/phase-ii/project-ascendant/quality-manifests.json', import.meta.url);
+// Refresh registry attributes without discarding review work or re-dating evidence.
+if (existsSync(dest)) {
+  const saved = JSON.parse(readFileSync(dest, 'utf8'));
+  const byId = new Map(saved.manifests.map(m => [m.contentId, m]));
+  for (const m of manifests) {
+    const prior = byId.get(m.contentId);
+    if (!prior) continue;
+    for (const key of Object.keys(skeleton(m.contentId, m.contentFamily, m.element))) {
+      if (!['contentId', 'contentFamily', 'element'].includes(key)) m[key] = prior[key];
+    }
+  }
+}
+attachHistory(manifests, readCardHistory());
 writeFileSync(dest, JSON.stringify(out, null, 1) + '\n');
 console.log('wrote', dest.pathname, JSON.stringify(counts), 'total', manifests.length);
