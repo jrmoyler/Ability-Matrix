@@ -144,6 +144,10 @@ async function boot() {
     app.metamorphosis = installLiveMetamorphosis(app, { registry: mutationRegistry });
     app.mutationLab = installMetamorphosisLab(app, { registry: mutationRegistry, live: app.metamorphosis });
     const metaParams = new URLSearchParams(location.search);
+    if (metaParams.get("foundryTraining") === "1") {
+      const { installTraining } = await import("./foundry/training.js");
+      app.foundryTraining = installTraining(app);
+    }
     const foundry = document.createElement('button');
     foundry.className = 'catalyst-launch';
     foundry.type = 'button';

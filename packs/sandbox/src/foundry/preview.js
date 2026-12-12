@@ -1,5 +1,6 @@
 import { contactMark } from './contactMarks.js';
 import { finishSurface } from '../materials/SurfaceFinish.js';
+import { createContact } from './contact.js';
 import {sampleTrack} from './timeline.js';
 import * as T from 'three';
 import { ELEMENT_GROUPS } from '../config/elements.js';
@@ -340,16 +341,19 @@ export function mountPreview(container, { definition: d }, report) {
   // Wake geometry extends back along the flight path. Expanding it at a
   // contact sent solid strips through the camera, even on a deposit.
   const crest = PRESENTATION_PRESETS[d.element + '-crest'];
-  const contact = mantleMaterial(d, tint);
-  contact.depthWrite = false;
-  contact.uniforms.aperture.value = 1;
-  const burst = mesh(scene, preset.wake ? buildMantle(crest, high) : geo, contact);
+  const burstMaterial = mantleMaterial(d, tint);
+  burstMaterial.depthWrite = false;
+  burstMaterial.uniforms.aperture.value = 1;
+  const burst = mesh(scene, preset.wake ? buildMantle(crest, high) : geo, burstMaterial);
   for (const layer of [beam, filament, aura]) {
     layer.material.side = T.FrontSide;
     layer.material.blending = T.NormalBlending;
   }
   beam.material.color.lerp(new T.Color(d.color), 0.45);
   filament.material.color.lerp(new T.Color(0xffffff), 0.38);
+  const contact = createContact(scene, d.uid);
+  const impacts = report.events.filter(e => e.type === 'impact');
+  const cancelledAt = report.events.find(e => e.type === 'cancel')?.tick ?? Infinity;
   const flare = mesh(
     scene,
     new T.PlaneGeometry(1, 1),
@@ -464,9 +468,9 @@ export function mountPreview(container, { definition: d }, report) {
       const spread = (1.58 - recent * 0.44) * contactSize;
       burst.scale.set(spread, (0.42 + recent * 0.58) * contactSize, spread);
       burst.rotation.y = t * crest.spin;
-      contact.uniforms.opening.value = 1;
-      contact.uniforms.age.value = t;
-      contact.uniforms.coverage.value = recent * opacity * 0.82;
+      burstMaterial.uniforms.opening.value = 1;
+      burstMaterial.uniforms.age.value = t;
+      burstMaterial.uniforms.coverage.value = recent * opacity * 0.82;
     }
     shell.position.set(origin[0], Math.max(0, origin[1]), origin[2]);
     shell.visible = active && !!main;
@@ -600,6 +604,21 @@ export function mountPreview(container, { definition: d }, report) {
     camera.position.set(mid.x + dist * 0.74, 1.2 + dist * 0.42, mid.z - dist * 0.56);
     camera.lookAt(mid);
     camera.updateProjectionMatrix();
+    if (contact) {
+      const impact = impacts.findLast(e => e.tick <= tick);
+      const age = active && tick < cancelledAt && impact ? tick - impact.tick : -1;
+      const position = impact?.position ?? origin;
+      contact({ position, caster: frame.actors[0].position, age, still, opacity, camera: camera.position });
+      burst.visible = false;
+      body.scale.setScalar(0.38);
+      if (d.uid === "foundry/lenticular-fault") core.scale.setScalar(0.67);
+      branches.forEach(b => { if (b.visible) b.scale.multiplyScalar(0.38); });
+      if (age >= 0 && age < 16) {
+        flash.position.fromArray(position);
+        flash.position.y += 0.55;
+        flash.intensity = glowGain * (still ? 1.2 : 3 * (1 - age / 16));
+      }
+    }
     renderer.render(scene, camera);
   }
   function resize() {
