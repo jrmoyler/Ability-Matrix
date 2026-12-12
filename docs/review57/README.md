@@ -17,3 +17,9 @@ Run `node tools/check-review57.mjs` to check row coverage and evidence links. Th
 ## What to verify next
 
 Check simultaneous casts at normal gameplay speed, then reduced motion and mobile. Prioritize late frames of Sling Volley, Hollow Volley and Crosscut, small Smart Seeker brackets, and dense ice impacts. The source inventories were refreshed for intentional presentation edits. No changes to catalog entries, preset values or gameplay timing were required.
+
+## Follow-up on the five flagged effects
+
+[Crosscut, Hollow Volley and Sling Volley](codex-followup.jpg) appear in that order at frames 7, 19, 32 and 46 at 30 Hz. These isolated WebGL captures use a 7 m cast, a plain floor and simulated support systems. Crosscut keeps the torn edges of the X visible. Hollow Volley has narrower, lower stone rims and brighter spiral crests, though overlapping wells still read as a dark cluster. Sling Volley uses brighter grazing light and avoids undefined GLSL powers on the inside of crater and skid edges.
+
+[Smart Seeker](tech-smart-seeker.jpg) shows the larger corner marks in the mutation lab at tick 4. [Glacial Prison](glacial-followup.jpg) at frames 12, 32 and 52 reduces central pane glare, mist opacity, foot light and the glow behind the target. The older arena strip in core.md predates these changes. Full-speed arena and mobile review remain open.

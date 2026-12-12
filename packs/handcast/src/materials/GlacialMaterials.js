@@ -451,7 +451,12 @@ const WALL_FRAGMENT = /* glsl */ `
     // Thin the face-on panes while keeping the grazing silhouette and fracture web.
     float pane = smoothstep(0.23, 0.87, NdotV) * (1.0 - clamp(cracks + foot, 0.0, 1.0));
     alpha *= 1.0 - 0.78 * pane;
+    // Compress overlapping fracture highlights across the receiver's torso.
+    float windowMask = smoothstep(0.08, 0.32, vH) * (1.0 - smoothstep(0.68, 0.94, vH))
+                     * smoothstep(0.32, 0.88, NdotV);
+    alpha *= 1.0 - 0.42 * windowMask;
     glow *= (1.0 - 0.81 * pane) * 0.66;
+    glow /= 1.0 + (0.22 + windowMask) * max(max(glow.r, glow.g), glow.b);
     alpha = max(alpha, max(rime, grow) * 0.8) * uFade;
     glow *= uFade;
     if (alpha < 0.003) discard;

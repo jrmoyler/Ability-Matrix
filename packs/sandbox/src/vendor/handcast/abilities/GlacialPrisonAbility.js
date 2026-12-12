@@ -890,7 +890,7 @@ export class GlacialPrisonAbility extends Ability {
       u.uStriaScale.value = c.wallStriaScale * g.noiseFrequency;
       u.uFlow.value = c.wallFlow * g.noiseSpeed;
       u.uCaustic.value = c.wallCaustic * g.glow;
-      u.uFootGlow.value = c.wallFootGlow * g.glow;
+      u.uFootGlow.value = c.wallFootGlow * g.glow * 0.64;
       u.uCrackAmount.value = c.wallCracks;
       u.uBurn.value = this.burn;
       u.uFade.value = 1;
@@ -929,7 +929,7 @@ export class GlacialPrisonAbility extends Ability {
       const size = R * c.glowRadius * 2;
       u.uWidth.value = size;
       u.uHeight.value = size * 0.7;
-      u.uIntensity.value = c.glowIntensity * g.glow * g.shaderIntensity * Easing.outQuad(saturate(this.fieldAge / 0.5));
+      u.uIntensity.value = c.glowIntensity * g.glow * g.shaderIntensity * 0.52 * Easing.outQuad(saturate(this.fieldAge / 0.5));
       u.uPulse.value = c.glowPulse;
       u.uPulseSpeed.value = c.glowPulseSpeed;
       u.uFade.value = fade * g.opacity;
@@ -945,7 +945,7 @@ export class GlacialPrisonAbility extends Ability {
       u.uSizeScale.value = c.mistSize * g.particleSize;
       u.uLifeScale.value = c.mistLifetime * 0.5 * g.particleLifetime;
       u.uSpeedScale.value = c.mistSpeed * g.particleSpeed;
-      u.uOpacity.value = c.mistOpacity * g.opacity * 0.56;
+      u.uOpacity.value = c.mistOpacity * g.opacity * 0.26;
       u.uTurbulence.value = c.mistTurbulence * 0.5 * g.turbulence;
       u.uSwirl.value = c.mistSwirl;
       u.uSwirlExpand.value = c.mistSwirlExpand;

@@ -1459,14 +1459,14 @@ const PAYOFF = {
     for (let i = 0; i < n; i += 2) P.seg(V().lerpVectors(rec.pos, target, i / n), V().lerpVectors(rec.pos, target, (i + 1) / n), rec.colB, .9 * fade, .047);
     // Keep the target visible between the four brackets.
     P.ring(V().copy(target).setY(.06), UP, .82, .12, rec.colA, .85 * fade, 4, 0, .68);
-    const close = 1.4 - 0.7 * smooth(age / 10);
+    const close = 1.62 - 0.72 * smooth(age / 10);
     for (let k = 0; k < 4; k++) {
       const a = k * Math.PI / 2 + Math.PI / 4 + (1 - smooth(age / 10)) * 0.8;
       const c = V().copy(target).add(V().set(Math.cos(a) * close, 0, Math.sin(a) * close));
-      const t1 = V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.3);
-      P.seg(V().copy(c).add(t1), c, rec.colB, fade, 0.05);
-      P.seg(V().copy(c).sub(t1), c, rec.colB, fade, 0.05);
-      P.seg(c, V().copy(c).setY(c.y + 0.35), rec.colB, fade, 0.05);
+      const t1 = V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.42);
+      P.seg(V().copy(c).add(t1), c, rec.colB, fade, 0.075);
+      P.seg(V().copy(c).sub(t1), c, rec.colB, fade, 0.075);
+      P.seg(c, V().copy(c).setY(c.y + 0.56), rec.colB, fade, 0.075);
     }
   },
   reshape({ rec, P, fade, anim, self }, m) {

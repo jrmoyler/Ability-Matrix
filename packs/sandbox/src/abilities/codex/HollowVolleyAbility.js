@@ -339,7 +339,7 @@ export class HollowVolleyAbility extends Ability {
         r.lip.rotation.y = r.dice;
         const rise = Easing.outBack(saturate(open * 1.1));
         // The lip mesh is ~0.18 tall at its crest: scale it to `wellLip` × the well radius.
-        r.lip.scale.set(radius, (c.wellLip * c.wellRadius * rise * (1 - 0.85 * close)) / 0.18, radius);
+        r.lip.scale.set(radius * 0.84, (c.wellLip * radius * rise * 0.52) / 0.18, radius * 0.84);
         lipHeat = Math.max(lipHeat, heat * (1 - close));
       }
     }
