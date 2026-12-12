@@ -1,5 +1,7 @@
 # Permafrost
 
+[Browse all 253 mixed pairs with rendered previews](pairs.md)
+
 Wind and fire create a vortex. At the same location, frost and earth open a seam in the ground. Stone rises on both sides, followed by a travelling line of ice. The nearer bank stays low so the player can see across it.
 
 ![Wind and fire followed by Permafrost in the same spot](transition.jpg)

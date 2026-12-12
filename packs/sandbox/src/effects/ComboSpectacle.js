@@ -94,7 +94,7 @@ class Scene {
   _fuse(el) {
     if (this.fused.has(el)) return;
     this.fused.add(el);
-    if (this.elements.size < 2) return;
+    if (this.elements.size < 2 || this.plan.tier >= TIER.GENERIC) return;
     const { app } = this.spectacle;
     const others = [...this.elements].filter((e) => e !== el);
     const a = new Color(lookOf(others[0]).mid);
@@ -150,7 +150,7 @@ class Scene {
 
   /** Every element in the scene adds a few particles of its own, and the scene lights its surroundings in their blended colour. */
   _accents(dt) {
-    if (!(dt > 0) || this.layers.length === 0) return;
+    if (!(dt > 0) || this.layers.length === 0 || this.plan.tier >= TIER.GENERIC) return;
     const { ctx } = this.spectacle;
     const k = (ctx.reduced ? 0.5 : 1) * this.power * Math.min(1, this.age / 0.4);
     const R = this.radius;
@@ -268,8 +268,8 @@ export class ComboSpectacle {
       const spot = meetingOf(f, fp);
       if (!spot) continue;
       const r = resolvePair(f.element, cue.element);
-      if (r.tier === TIER.INCOMPATIBLE) break;
-      this._spawn({ elements: [f.element, cue.element], x: spot.x, z: spot.z, radius: spot.r, tier: r.tier, intensity: 1, name: r.tier <= TIER.RULE ? r.name : null });
+      if (r.tier === TIER.INCOMPATIBLE) { this._retireAt(spot.x, spot.z); break; }
+      this._spawn({ elements: [f.element, cue.element], x: spot.x, z: spot.z, radius: spot.r, tier: r.tier, intensity: r.intensity, name: r.tier <= TIER.RULE ? r.name : null });
       break;
     }
     this.fields.push({ element: cue.element, x: fp.x, z: fp.z, r: fp.r, born: this.clock });
@@ -282,9 +282,19 @@ export class ComboSpectacle {
     this._spawn({ elements: cue.elements, x: cue.position[0], z: cue.position[2], radius: cue.radius, tier: cue.tier ?? TIER.RULE, intensity: cue.intensity, name: cue.name });
   }
 
+  _retireAt(x, z) {
+    for (let i = this.scenes.length - 1; i >= 0; i--) {
+      const scene = this.scenes[i];
+      if (Math.hypot(scene.x - x, scene.z - z) > scene.radius) continue;
+      scene.dispose();
+      this.scenes.splice(i, 1);
+    }
+  }
+
   /** Two elements that refuse to combine: a dull discharge and nothing else. */
   refused(cue) {
     if (!this.enabled) return;
+    this._retireAt(cue.position[0], cue.position[2]);
     const [a, b] = cue.elements;
     const la = lookOf(a);
     const lb = lookOf(b);
@@ -299,13 +309,21 @@ export class ComboSpectacle {
    * Elements added to a scene already standing at the spot upgrade it, so
    * `show(['wind','earth'])` and then `show(['fire'])` plays the whole sequence.
    */
-  show(elements, { x = 0, z = 0, radius = 2.6, tier = TIER.RULE, intensity = 1, name = null } = {}) {
+  show(elements, { x = 0, z = 0, radius = 2.6, tier = TIER.RULE, intensity, name = null } = {}) {
     return this._spawn({ elements, x, z, radius, tier, intensity, name });
   }
 
   /* ---------------------------------------------------------------- scenes */
 
   _spawn({ elements, x, z, radius, tier, intensity, name }) {
+    if (!elements.length || elements.some(e => !Object.hasOwn(ACCENT, e))) return null;
+    if (elements.length === 2) {
+      const resolution = resolvePair(...elements);
+      tier = resolution.tier;
+      intensity ??= resolution.intensity;
+      name ??= resolution.name;
+      if (elements[0] === elements[1]) { this._retireAt(x, z); return null; }
+    }
     const sc = scaleOf({ radius, tier, intensity });
     const spot = { x, z, radius: sc.radius, height: sc.height, power: sc.power };
     // A complete recipe owns its ingredients. Only explicit single-element

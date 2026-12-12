@@ -1,3 +1,4 @@
+import { ReactionTraces } from './ReactionTraces.js';
 import {
   AdditiveBlending,
   BufferGeometry,
@@ -72,7 +73,7 @@ class PlumeLayer {
     const wet = S.elements.has('water');
     // Fire on water or ice is steam: a pale, billowing column with no flame carpet.
     const steam = fire && (wet || S.elements.has('frost'));
-    const flaming = fire && !steam;
+    const flaming = fire && !steam && !S.elements.has('poison');
     // What the body of the cloud is made of.
     const body = pick(S, steam ? ['water', 'frost'] : ['water', 'poison', 'shadow', 'blood', 'frost', 'void']) ?? (fire ? 'fire' : 'earth');
     const accent = S.orderedElements.find((x) => x !== body && x !== 'fire') ?? body;
@@ -199,7 +200,8 @@ class BloomLayer {
     this.form = 'bloom';
     this.ctx = ctx;
     this.t0 = S.age;
-    this.total = 4.6;
+    this.total = S.plan.forms.includes('fracture') || S.plan.reaction === 'Thermal Shock' ||
+      S.plan.reaction === 'Crush Shatter' ? 1.55 : 4.6;
     this.done = false;
     this.shatter = false;
     const kind = pick(S, SPIKE_ORDER) ?? 'crystal';
@@ -432,14 +434,16 @@ class ArcsLayer {
 
   _regen(S, flash) {
     const R = S.radius;
-    const apex = Math.min(S.height * 0.72, 2.6 + R);
+    const ground = S.elements.has('water') || S.elements.has('frost') || S.elements.has('tech');
+    const prism = S.elements.has('crystal');
+    const apex = Math.min(S.height * 0.48, 1.8 + R * .5);
     const cam = this.ctx.app.camera.position;
     for (let b = 0; b < ARC_BOLTS; b++) {
       const th = Math.random() * TAU;
       const rr = R * (0.55 + Math.random() * 0.55);
       const sx = S.x + Math.cos(th) * rr;
       const sz = S.z + Math.sin(th) * rr;
-      const toSpire = b < 6;
+      const toSpire = !ground && b < (prism ? 6 : 3);
       let ex; let ey; let ez;
       if (toSpire) {
         ex = S.x + (Math.random() - 0.5) * 0.4; ez = S.z + (Math.random() - 0.5) * 0.4; ey = apex * (0.6 + Math.random() * 0.4);
@@ -447,8 +451,18 @@ class ArcsLayer {
         const th2 = th + (0.7 + Math.random() * 1.4) * (Math.random() < 0.5 ? 1 : -1);
         ex = S.x + Math.cos(th2) * rr; ez = S.z + Math.sin(th2) * rr; ey = 0.12;
       }
+      if (prism) {
+        const facet = TAU * (b % 6) / 6;
+        ex = S.x + Math.cos(facet) * R * .46;
+        ez = S.z + Math.sin(facet) * R * .46;
+        ey = 1.15;
+      } else if (S.elements.has('motion')) {
+        ex = S.x + R;
+        ez = S.z + (b % 2 ? .32 : -.32) * R;
+        ey = .18;
+      }
       const sy = 0.08;
-      const width = (0.13 + 0.09 * Math.random()) * (0.8 + 0.2 * R / 2.5);
+      const width = (0.065 + 0.055 * Math.random()) * (0.8 + 0.2 * R / 2.5);
       const jag = (toSpire ? 0.5 : 0.35) * (0.7 + 0.3 * R / 2.5);
       let px = sx; let py = sy; let pz = sz;
       for (let s = 0; s <= ARC_SEGMENTS; s++) {
@@ -478,8 +492,8 @@ class ArcsLayer {
     if (this.done) return;
     const look = lookOf(pick(S, ['storm', 'tech']) ?? 'storm');
     if (age >= this.nextRegen) {
-      this.nextRegen = age + 0.045 + Math.random() * 0.05;
-      const strike = Math.random() > 0.2;
+      this.nextRegen = age + (this.ctx.reduced ? .4 : 0.045 + Math.random() * 0.05);
+      const strike = !this.ctx.reduced && Math.random() > 0.2;
       this._regen(S, strike);
       if (strike) {
         // The strike lights everything else here, and throws sparks where it lands.
@@ -488,7 +502,7 @@ class ArcsLayer {
         _p.set(S.x + Math.cos(th) * S.radius * 0.7, 0.12, S.z + Math.sin(th) * S.radius * 0.7);
         this.ctx.emit('glow', 4, { position: _p, direction: UP, speed: 2.4, spread: 0.9, size: 0.12, life: 0.5, tint: _c.copy(S.blendHot) });
       }
-      this.mat.uniforms.uPower.value = (Math.random() < 0.12 ? 0.25 : 0.7 + Math.random() * 0.5) * env(age, 0.1, this.total, 0.8);
+      this.mat.uniforms.uPower.value = (this.ctx.reduced ? .48 : Math.random() < 0.12 ? 0.25 : 0.7 + Math.random() * 0.5) * env(age, 0.1, this.total, 0.8);
     }
     if (!this.light) this.light = this.ctx.app.lights.acquire();
     if (this.light) {
@@ -659,6 +673,6 @@ export function makeLayer(form, ctx, S) {
     case 'bloom': return new BloomLayer(ctx, S);
     case 'arcs': return new ArcsLayer(ctx, S);
     case 'nova': return new NovaLayer(ctx, S);
-    default: return null;
+    default: return new ReactionTraces(ctx, S, form);
   }
 }

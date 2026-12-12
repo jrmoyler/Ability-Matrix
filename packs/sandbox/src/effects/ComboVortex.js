@@ -364,7 +364,7 @@ export class VortexLayer {
     this.state = st;
     this.done = !st.alive;
 
-    const burning = st.front >= 0 && this.plan.overlay;
+    const burning = st.front >= 0 && this.plan.overlay === 'fire';
     const power = S.power;
     const R = S.radius;
     const H = S.height;

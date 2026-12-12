@@ -152,7 +152,7 @@ test('a retained bloom, nova and arc each take on the new material identity', t 
   assert.ok(!iceMaterial.color.equals(oldColor));
   fx.clear();
 
-  const nova = fx.show(['holy', 'light']).layers[0];
+  const nova = fx.show(['holy', 'light', 'arcane']).layers[0];
   const sigil = nova.sigil.material;
   fx.show(['void']);
   assert.equal(sigil.uniforms.uMode.value, 1);
@@ -162,7 +162,7 @@ test('a retained bloom, nova and arc each take on the new material identity', t 
   assert.ok(nova.novas.includes('sound'));
   fx.clear();
 
-  const arcs = fx.show(['tech', 'water']).layers.find(l => l.form === 'arcs');
+  const arcs = fx.show(['tech', 'water', 'light']).layers.find(l => l.form === 'arcs');
   const edge = arcs.mat.uniforms.uEdge.value.clone();
   fx.show(['storm']);
   assert.ok(!arcs.mat.uniforms.uEdge.value.equals(edge));
@@ -264,4 +264,56 @@ test('idle warm-up never presents hidden abilities and restores visibility on a 
   assert.equal(root.visible, false);
   assert.equal(root.frustumCulled, true);
   assert.equal(composer.renderToScreen, true);
+});
+
+test('all 529 ordered inputs follow the combat tiers and preserve both materials', t => {
+  const { fx, app } = fixture(t);
+  const ids = Object.keys(LOOK);
+  const totals = [0,0,0,0,0];
+  for (const a of ids) for (const b of ids) {
+    const r = resolvePair(a,b);
+    const plan = planSpectacle([a,b]);
+    assert.deepEqual(plan, planSpectacle([b,a]));
+    assert.equal(plan.tier, r.tier);
+    assert.equal(plan.reaction, r.name);
+    const scene = fx.show([a,b]);
+    if (a === b) {
+      assert.equal(scene, null);
+      assert.deepEqual(plan.forms, []);
+      continue;
+    }
+    totals[r.tier]++;
+    if (r.tier === TIER.INCOMPATIBLE) assert.deepEqual(plan.forms, ['refusal']);
+    if (r.tier === TIER.GENERIC && r.key !== 'earth|wind') assert.deepEqual(plan.forms, ['parallel']);
+    if (r.tier <= TIER.RULE) assert.ok(!plan.forms.some(f => ['parallel','refusal'].includes(f)));
+    if (plan.forms.includes('vortex')) assert.ok(['earth|wind','fire|wind'].includes(r.key));
+    if (plan.overlay === 'fire') assert.equal(r.key,'fire|wind');
+    fx.update(.27);
+    for (const layer of scene.layers) {
+      if (layer.parts) {
+        assert.deepEqual(layer.parts.map(p => p.mesh.name.split('/')[1]), [a,b].sort());
+        for (const { mesh, ribbon } of layer.parts) {
+          assert.ok(mesh.instanceMatrix.array.every(Number.isFinite));
+          assert.ok(ribbon.geometry.attributes.position.array.every(Number.isFinite));
+        }
+      }
+      if (layer.molten) assert.equal(r.key,'earth|fire');
+    }
+    if (r.tier >= TIER.GENERIC) assert.equal(scene.pulse, 0);
+    fx.clear();
+    app.decals.clear();
+    assert.equal(scene.group.children.length,0);
+  }
+  assert.deepEqual(totals, [0,30,140,330,6]);
+});
+
+test('air cannot ignite a wet, frozen or unheated mixture', () => {
+  for (const third of ['water','frost']) {
+    assert.ok(!planSpectacle(['wind','fire',third]).forms.includes('vortex'));
+    assert.notEqual(planSpectacle(['wind','earth','fire',third]).overlay, 'fire');
+  }
+  assert.deepEqual(planSpectacle(['motion','time']).forms, ['echo']);
+  assert.deepEqual(planSpectacle(['motion','gravity']).forms, ['orbit']);
+  assert.deepEqual(planSpectacle(['wind','poison']).forms, ['sweep','plume']);
+  assert.deepEqual(planSpectacle(['wind','frost']).forms, ['sweep','bloom']);
 });
