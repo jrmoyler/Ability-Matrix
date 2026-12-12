@@ -632,13 +632,13 @@ export function createIonGroundMaterial() {
     u.uOpacity.value = c.groundOpacity * g.opacity;
     u.uRingWidth.value = c.ringWidth;
     u.uRingGlow.value = c.ringGlow * g.shaderIntensity;
-    u.uPoolGlow.value = c.poolGlow * g.shaderIntensity;
+    u.uPoolGlow.value = c.poolGlow * 0.78 * g.shaderIntensity;
     u.uArcGlow.value = c.arcGlow * g.shaderIntensity;
     u.uArcScale.value = c.arcScale * g.noiseFrequency;
     u.uArcSharp.value = c.arcSharpness;
     u.uArcSpeed.value = c.arcSpeed * g.noiseSpeed;
     u.uArcDensity.value = c.arcDensity;
-    u.uStrikeGlow.value = c.strikeGlow * g.shaderIntensity;
+    u.uStrikeGlow.value = c.strikeGlow * 0.7 * g.shaderIntensity;
     u.uColorRing.value.copy(getColor(c.colorRing));
     u.uColorArc.value.copy(getColor(c.colorArc));
     u.uColorHot.value.copy(getColor(c.colorCore));

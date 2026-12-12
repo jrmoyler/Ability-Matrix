@@ -261,7 +261,7 @@ export function createGeodeShellMaterial() {
     u.uAgateGlow.value = c.agateGlow * g.glow;
     u.uDrusy.value = c.drusy * g.glow;
     u.uSeamWidth.value = Math.max(0.005, c.seamWidth);
-    u.uSeamGlow.value = c.seamGlow; // uGlobalGlow already applies the global gain in the fragment.
+    u.uSeamGlow.value = c.seamGlow * 0.76; // uGlobalGlow already applies the global gain in the fragment.
     u.uFlicker.value = c.seamFlicker * g.turbulence;
     u.uDissolveEdge.value = Math.max(0.005, c.plateDissolve);
     u.uColorStone.value.copy(getColor(c.colorStone));

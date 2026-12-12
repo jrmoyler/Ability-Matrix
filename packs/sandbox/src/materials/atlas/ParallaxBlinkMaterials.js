@@ -251,7 +251,7 @@ export function createParallaxIrisMaterial() {
     u.uTunnelFreq.value = c.portalRings;
     u.uTunnelSpeed.value = c.portalSpeed * g.noiseSpeed;
     u.uSwirl.value = c.portalSwirl;
-    u.uPortalGlow.value = c.portalGlow * g.glow;
+    u.uPortalGlow.value = c.portalGlow * 0.64 * g.glow;
     u.uPortalAlpha.value = c.portalOpacity;
     u.uFresnel.value = c.irisFresnel * g.fresnel;
     u.uColorMetal.value.copy(getColor(c.colorChrome));
@@ -465,7 +465,7 @@ export function createParallaxRingMaterial() {
     u.uGlow.value = c.ringGlow * g.glow;
     u.uDashes.value = Math.max(1, Math.round(c.ringDashes));
     u.uDashSpeed.value = c.ringDashSpeed * g.animationSpeed;
-    u.uPulseGlow.value = c.ringPulseGlow;
+    u.uPulseGlow.value = c.ringPulseGlow * 0.8;
     u.uFresnel.value = c.ringFresnel * g.fresnel;
     u.uColorRing.value.copy(getColor(c.colorRing));
     u.uColorPulse.value.copy(getColor(c.colorRingPulse));

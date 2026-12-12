@@ -79,7 +79,7 @@ import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from './presets.js';
 const PALETTE = {
   ...counterPalettes,
   'backdraft-reprisal': { core: '#ff8a3a', edge: '#ffd27a' },
-  'feedback-execution': { core: '#7756dd', edge: '#e1cfff' },
+  'feedback-execution': { core: '#5737bc', edge: '#b7a1fb' },
   'undertow-reversal': { core: '#3cc4f0', edge: '#bff1ff' },
   'faultline-retort': { core: '#d29a5e', edge: '#ffcf73' },
   'facet-reprisal': { core: '#8047b9', edge: '#69dce9' },

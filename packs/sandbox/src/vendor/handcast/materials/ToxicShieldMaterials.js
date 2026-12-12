@@ -1212,11 +1212,11 @@ export function createGlassBodyMaterial(environment, toxic) {
     uniforms.uCrackWidth.value = c.bodyCrackWidth;
     uniforms.uCrackGlow.value = c.crackGlowBody * g.glow;
     uniforms.uSeamWidth.value = c.bodySeamWidth;
-    uniforms.uSeamGlow.value = c.bodySeamGlow * g.glow;
+    uniforms.uSeamGlow.value = c.bodySeamGlow * 0.79 * g.glow;
     uniforms.uSeamSet.value = c.bodySeamSet;
     uniforms.uSwirl.value = c.bodySwirl * g.glow;
     uniforms.uSwirlScale.value = c.bodySwirlScale * g.noiseFrequency;
-    uniforms.uGlassGlow.value = c.glassGlow * g.glow;
+    uniforms.uGlassGlow.value = c.glassGlow * 0.71 * g.glow;
     uniforms.uGlassRim.value = c.glassRim;
     uniforms.uGlassClearcoat.value = c.glassClearcoat;
     uniforms.uGlassRough.value = c.glassRough;

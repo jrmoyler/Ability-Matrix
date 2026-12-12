@@ -225,3 +225,31 @@ test('Stormground draws its pulsing leaders as one pooled channel beside both co
   assert.equal(channel.visible, false);
   view.dispose();
 });
+
+test('23 field previews preserve each radius and restore their own contour on a pooled material', async () => {
+  const { MECHANIC_VARIANTS } = await import('../packs/sandbox/src/combat/ucsm/mechanics/presets.js');
+  const { buildWorldshapeTelegraph } = await import('../packs/sandbox/src/combat/ucsm/mechanics/worldshapeVisuals.js');
+  const { Group } = await import('three');
+  const specs = [MECHANIC_PRESETS.worldshape, ...Object.values(MECHANIC_VARIANTS).filter(p => p.family === 'worldshape')];
+  const { view } = setup(specs[0]);
+  try {
+    const ids = new Set();
+    const previews = specs.map(spec => {
+      const group = new Group();
+      buildWorldshapeTelegraph(view, group, spec, true);
+      const ring = group.getObjectByName('field-boundary');
+      assert.equal(ring.scale.x, spec.radius);
+      assert.equal(ring.material, view.mat.surveyBoundary);
+      ring.onBeforeRender();
+      const id = ring.material.uniforms.field.value;
+      assert.ok(id >= 0, spec.uid);
+      ids.add(id);
+      return { ring, id };
+    });
+    assert.equal(ids.size, 23);
+    for (const {ring, id} of previews.reverse()) {
+      ring.onBeforeRender();
+      assert.equal(ring.material.uniforms.field.value, id);
+    }
+  } finally { view.dispose(); }
+});

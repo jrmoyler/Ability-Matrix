@@ -767,7 +767,7 @@ export function createVoidBeamMaterial(spine) {
     u.uPulse.value = c.beamPulse;
     u.uPulseFreq.value = c.beamPulseFreq;
     u.uPulseSpeed.value = c.beamPulseSpeed * g.noiseSpeed;
-    u.uHeadGlow.value = c.beamHeadGlow;
+    u.uHeadGlow.value = c.beamHeadGlow * 0.72;
     u.uIntensity.value = c.beamIntensity;
     u.uOpacity.value = c.beamOpacity * g.opacity;
     u.uSoftFade.value = c.beamSoftFade;
@@ -1335,7 +1335,7 @@ export function createVoidRibbonMaterial(spine) {
     u.uFiberSpeed.value = c.ribbonFiberSpeed * g.noiseSpeed;
     u.uHem.value = c.ribbonHem;
     u.uHemGlow.value = c.ribbonHemGlow;
-    u.uHeadGlow.value = c.ribbonHeadGlow;
+    u.uHeadGlow.value = c.ribbonHeadGlow * 0.75;
     u.uPulse.value = c.ribbonPulse;
     u.uPulseFreq.value = c.ribbonPulseFreq;
     u.uPulseSpeed.value = c.ribbonPulseSpeed * g.noiseSpeed;

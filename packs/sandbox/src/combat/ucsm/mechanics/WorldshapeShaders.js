@@ -59,17 +59,10 @@ const ANIM = { value: 1 };
 /** Emissive multiplier common to every lit-by-itself layer. */
 const glowOf = (g) => g.glow * g.shaderIntensity;
 
-/**
- * Retract mask. `dissolveMask()` from the common lib keeps fragments above
- * the threshold, but its edge term is always zero (smoothstep − step never
- * goes positive), so the burning rim of the retract is computed here, and is
- * suppressed while nothing is dissolving.
- */
+// Use the shared one-sided edge, including its zero-width guard.
 const BURN_GLSL = /* glsl */ `
   vec2 burnMask(float n, float threshold, float width) {
-    vec2 d = dissolveMask(n, threshold, width);
-    d.y = d.x * (1.0 - smoothstep(threshold, threshold + width, n)) * step(0.001, threshold);
-    return d;
+    return dissolveMask(n, threshold, width);
   }
 `;
 
@@ -412,7 +405,10 @@ const GROUND_FRAGMENT = /* glsl */ `
 
     vec3 crust = mix(uTail, uEdge, body * 0.45);
     vec3 light = mix(tint, uCore, clamp(glow - 0.4, 0.0, 1.0)) * glow * uGlow * charge * gutter;
-    vec3 col = crust + light + uCore * (front + d.y) * 2.0;
+    // The charge travels toward the boundary before the timed pulse.
+    float leading = 1.0 - smoothstep(0.0, 0.055 + fwidth(r), abs(r - uCharge));
+    float cue = leading * uCharge * shown * (1.0 - smoothstep(0.96, 1.0, r));
+    vec3 col = crust + light + uCore * ((front + d.y) * 1.5 + cue * uGlow * 0.65);
     float alpha = (0.19 * body + 0.72 * clamp(glow, 0.0, 1.0)) * rim * shown * d.x * uOpacity + (front + d.y) * rim;
     if (k == 3) {
       // A continuous shallow water surface carries the broken crests. Its

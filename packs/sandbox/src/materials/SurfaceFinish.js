@@ -7,7 +7,7 @@ const cuts = {
 };
 
 export function finishSurface(material, kind) {
-  material.customProgramCacheKey = () => 'surface-cut-v1-' + kind;
+  material.customProgramCacheKey = () => 'surface-cut-v2-' + kind;
   material.onBeforeCompile = shader => {
     shader.vertexShader = 'varying vec3 vCutPos;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\nvCutPos = position;');
@@ -19,7 +19,10 @@ export function finishSurface(material, kind) {
         float resolveCut = 1. - smoothstep(.65, 3., fwidth(phase));
         float seam = smoothstep(.52,.98,cos(phase))*resolveCut;
         float lip = smoothstep(.65,.99,cos(phase-.98))*resolveCut;
-        diffuseColor.rgb *= 1. - seam*.32 + lip*.14;
+        // Broad planes remain readable after the engraved lines minify.
+        float plane = .5 + .5*sin(phase*.16 + p.x*1.7);
+        float relief = plane * (1. - smoothstep(.8, 3., fwidth(phase*.16)));
+        diffuseColor.rgb *= .91 + .18*relief - seam*.34 + lip*.19;
         roughnessFactor = clamp(roughnessFactor + seam*.23 - lip*.14,.09,1.);
         totalEmissiveRadiance *= 1. - seam*.38 + lip*.15;
       }`);

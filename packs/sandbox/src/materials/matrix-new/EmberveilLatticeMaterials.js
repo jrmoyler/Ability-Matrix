@@ -563,8 +563,8 @@ export function createEmberFloorMaterial() {
     u.uSeamGlow.value = c.seamGlow * g.shaderIntensity;
     u.uSeamCrawl.value = c.seamCrawl * g.noiseSpeed;
     u.uPoolSize.value = c.poolSize;
-    u.uPoolGlow.value = c.poolGlow * g.shaderIntensity;
-    u.uWash.value = c.washGlow * g.shaderIntensity;
+    u.uPoolGlow.value = c.poolGlow * 0.75 * g.shaderIntensity;
+    u.uWash.value = c.washGlow * 0.64 * g.shaderIntensity;
     u.uNoiseScale.value = c.floorNoiseScale * g.noiseFrequency;
     u.uColorChar.value.copy(getColor(c.colorChar));
     u.uColorSeam.value.copy(getColor(c.colorSeam));

@@ -233,8 +233,8 @@ export function createPetalMaterial() {
     u.uFlow.value = s.flow;
     u.uVeins.value = c.veinCount;
     u.uVeinGlow.value = c.veinGlow * g.glow;
-    u.uEdgeGlow.value = c.edgeGlow * g.glow;
-    u.uRimGlow.value = c.petalRim * g.glow * g.fresnel;
+    u.uEdgeGlow.value = c.edgeGlow * 1.15 * g.glow;
+    u.uRimGlow.value = c.petalRim * 1.32 * g.glow * g.fresnel;
     u.uFlare.value = s.flare;
     u.uRampLight.value = c.petalRampLight;
     u.uRimWidth.value = c.petalRimWidth;
@@ -560,7 +560,7 @@ export function createSeedMaterial() {
     const u = material.uniforms;
     u.uCenter.value.copy(s.center);
     u.uSize.value = Math.max(0.02, s.size);
-    u.uGlow.value = c.edgeGlow * g.glow;
+    u.uGlow.value = c.edgeGlow * 1.15 * g.glow;
     u.uFade.value = s.fade * g.opacity;
     u.uColorCore.value.copy(getColor(c.colorPetal));
     u.uColorRim.value.copy(getColor(c.colorVein));

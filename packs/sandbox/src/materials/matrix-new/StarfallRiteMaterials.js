@@ -176,7 +176,7 @@ export function createStarPointMaterial() {
     u.uHaloSize.value = c.starHaloSize;
     u.uSpikeLength.value = c.spikeLength;
     u.uSpikeSharp.value = c.spikeSharpness;
-    u.uSpikeGlow.value = c.spikeGlow;
+    u.uSpikeGlow.value = c.spikeGlow * 0.8;
     u.uSpikeTurn.value = c.spikeTurn * g.animationSpeed;
     u.uTwinkle.value = c.twinkle * g.noiseStrength;
     u.uTwinkleSpeed.value = c.twinkleSpeed * g.noiseSpeed;
@@ -711,7 +711,7 @@ export function createStarBurstMaterial() {
     const c = settings.starfall;
     const g = settings.global;
     const u = material.uniforms;
-    u.uGlow.value = c.burstGlow * g.shaderIntensity;
+    u.uGlow.value = c.burstGlow * 0.68 * g.shaderIntensity;
     u.uOpacity.value = g.opacity;
     u.uRaySharp.value = c.burstRaySharpness;
     u.uRayJitter.value = c.burstRayJitter * g.randomness;

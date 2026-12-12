@@ -86,17 +86,10 @@ const ANIM = { value: 1 };
 /** Emissive multiplier common to every lit-by-itself layer. */
 const glowOf = (g) => g.glow * g.shaderIntensity;
 
-/**
- * Burn-out mask for the graceful exit. `dissolveMask()` from the common lib
- * keeps fragments above the threshold; its edge term is always zero
- * (smoothstep − step never goes positive), so the hot rim just above the
- * threshold is computed here, and suppressed while nothing is burning.
- */
+// Use the shared one-sided edge, including its zero-width guard.
 const BURN_GLSL = /* glsl */ `
   vec2 burnMask(float n, float threshold, float width) {
-    vec2 d = dissolveMask(n, threshold, width);
-    d.y = d.x * (1.0 - smoothstep(threshold, threshold + width, n)) * step(0.001, threshold);
-    return d;
+    return dissolveMask(n, threshold, width);
   }
 `;
 
@@ -668,7 +661,10 @@ const SIGIL_FRAGMENT = /* glsl */ `
     vec2 gone = burnMask(fract(cell.y * 7.13) * 0.6 + 0.4 * snoise01(vec3(vPos * 3.0, character)), (1.0 - uExit) * 1.05, 0.1);
 
     vec3 col = gradient4(uCore, tint, uEdge, uTail, 1.0 - core * 0.8 + vBand * 0.1) * glow * uGlow * gutter;
-    col += uCore * (burn * 2.0 + gone.y * 2.5 * line) * uGlow;
+    // Give each enamel strand a dark shoulder and a fine raised spine.
+    float ridge = 1.0 - smoothstep(0.0, max(0.12, fwidth(across)), across);
+    col *= 0.68 + 0.32 * core;
+    col += uCore * (0.42 * ridge * line * shown + burn * 1.6 + gone.y * 1.9 * line) * uGlow;
     float alpha = ((glow * shown * gutter + burn) * gone.x + gone.y * line) * uOpacity;
     if (alpha < 0.002) discard;
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));

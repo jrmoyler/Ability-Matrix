@@ -214,7 +214,7 @@ const PILLAR_FRAGMENT = /* glsl */ `
     color += uColorCore * front * 2.2 * live;
     color *= uIntensity * uFade;
 
-    float alpha = clamp(energy * 0.9 + rim * 0.5 + front, 0.0, 1.0) * uFade * uOpacity;
+    float alpha = clamp(energy * 0.58 + rim * 0.5 + front, 0.0, 1.0) * uFade * uOpacity;
     vec2 screenUV = gl_FragCoord.xy / uResolution;
     alpha *= softFade(uSceneDepth, screenUV, vViewZ, uCameraNear, uCameraFar, uSoftFade);
     if (alpha < 0.003) discard;
@@ -482,7 +482,7 @@ const STAR_FRAGMENT = /* glsl */ `
 
     float alpha = clamp(energy, 0.0, 1.0) * uFade * uOpacity;
     color *= uGlow * uGlobalGlow;
-    color /= 1.0 + color * 0.22;
+    color /= 1.0 + 0.46 * max(color.r, max(color.g, color.b));
     gl_FragColor = vec4(color, alpha);
   }
 `;

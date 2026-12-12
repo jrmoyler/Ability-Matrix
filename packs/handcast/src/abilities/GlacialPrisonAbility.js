@@ -864,7 +864,7 @@ export class GlacialPrisonAbility extends Ability {
       u.uCrackGlow.value = c.crackGlow * g.glow * g.shaderIntensity;
       u.uDepth.value = c.crackDepth;
       u.uSpokes.value = Math.max(1, Math.round(c.spokes));
-      u.uFootGlow.value = c.footGlow * g.glow * this.reveal;
+      u.uFootGlow.value = c.footGlow * g.glow * this.reveal * 0.62;
       u.uSparkle.value = c.floorSparkle;
       u.uPulse.value = c.floorPulse;
       u.uFade.value = 1 - Easing.inCubic(this.burn) * 0.85;
@@ -929,7 +929,7 @@ export class GlacialPrisonAbility extends Ability {
       const size = R * c.glowRadius * 2;
       u.uWidth.value = size;
       u.uHeight.value = size * 0.7;
-      u.uIntensity.value = c.glowIntensity * g.glow * g.shaderIntensity * 0.52 * Easing.outQuad(saturate(this.fieldAge / 0.5));
+      u.uIntensity.value = c.glowIntensity * g.glow * g.shaderIntensity * 0.25 * Easing.outQuad(saturate(this.fieldAge / 0.5));
       u.uPulse.value = c.glowPulse;
       u.uPulseSpeed.value = c.glowPulseSpeed;
       u.uFade.value = fade * g.opacity;

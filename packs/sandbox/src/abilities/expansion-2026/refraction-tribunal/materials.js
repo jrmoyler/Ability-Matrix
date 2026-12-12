@@ -544,7 +544,7 @@ export function createSealMaterial() {
     u.uWave.value = s.wave;
     u.uDissolve.value = s.dissolve;
     u.uFade.value = s.fade * g.opacity;
-    u.uGlow.value = c.sealGlow * g.glow;
+    u.uGlow.value = c.sealGlow * 0.72 * g.glow;
     u.uOpacity.value = c.sealOpacity;
     u.uLine.value = c.sealLine;
     u.uCaustic.value = c.causticGlow * g.noiseStrength;
@@ -623,7 +623,7 @@ export function createColumnMaterial() {
     const u = material.uniforms;
     u.uClock.value = s.clock * g.noiseSpeed;
     u.uPower.value = s.power * g.opacity;
-    u.uGlow.value = c.columnGlow * g.glow;
+    u.uGlow.value = c.columnGlow * 0.65 * g.glow;
     u.uFresnel.value = g.fresnel;
     u.uScale.value = g.noiseFrequency;
     syncRamp(u, c);
