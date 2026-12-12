@@ -1464,8 +1464,10 @@ const PAYOFF = {
       const a = k * Math.PI / 2 + Math.PI / 4 + (1 - smooth(age / 10)) * 0.8;
       const c = V().copy(target).add(V().set(Math.cos(a) * close, 0, Math.sin(a) * close));
       const t1 = V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.42);
-      P.seg(V().copy(c).add(t1), c, rec.colB, fade, 0.075);
-      P.seg(V().copy(c).sub(t1), c, rec.colB, fade, 0.075);
+      // Fold both arms inward to make a right angle in the target plane.
+      const elbow = V().copy(c).lerp(target, 0.42 / close);
+      P.seg(V().copy(elbow).add(t1), c, rec.colB, fade, 0.095);
+      P.seg(V().copy(elbow).sub(t1), c, rec.colB, fade, 0.095);
       P.seg(c, V().copy(c).setY(c.y + 0.56), rec.colB, fade, 0.075);
     }
   },

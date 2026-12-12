@@ -1514,10 +1514,14 @@ const BLADE_FRAGMENT = /* glsl */ `
                + uColorBody * fres * 0.6
                + uColorTint * streak * uStreak * 0.25) * uShaderIntensity;
     // Burning in at the edge as it dissolves.
-    float burn = smoothstep(uDissolve * 1.1 + 0.16, uDissolve * 1.1 + 0.04, dn) * step(0.01, uDissolve);
+    float burn = (1.0 - smoothstep(0.04, 0.16, dn - uDissolve * 1.1)) * step(0.01, uDissolve);
     glow += uColorTint * burn * 1.2 * uShaderIntensity;
     float alpha = uOpacity * (0.78 + 0.22 * streak) * (1.0 - 0.5 * fray) * smoothstep(0.0, 0.04, vU);
-    alpha = max(alpha, cut * keep);
+    // A dark bevel separates the mint edge from sunlit foliage.
+    float bevel = smoothstep(0.54, 0.72, vV) * (1.0 - cut);
+    col = mix(col, uColorDeep, 0.72 * bevel);
+    glow *= 1.0 - 0.65 * bevel;
+    alpha = max(alpha, max(cut, bevel * 0.82) * uOpacity);
     col *= mix(vec3(.43,.66,.67),vec3(1.07),clamp(fres * .55 + streak * .35 + cut,0.0,1.0));
     gl_FragColor = vec4((col + glow) * uGlobalGlow, clamp(alpha * keep, 0.0, 1.0));
   }

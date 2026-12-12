@@ -1274,7 +1274,9 @@ const WELL_FRAGMENT = /* glsl */ `
     // A narrow inner crest follows the spiral as the outer light cools.
     float crest = smoothstep(0.72, 1.0, arm) * smoothstep(0.18, 0.48, r);
     col += uColorRim * uGlow * crest * (0.24 + 0.32 * band);
-    col *= 1.0 - 0.6 * hole * (1.0 - arm);
+    // Keep spiral light outside the throat and break up the rim per seed.
+    col *= 1.0 - 0.44 * band * (1.0 - smoothstep(0.18, 0.6, n));
+    col = mix(uColorDeep * 0.28, col, smoothstep(0.23, 0.49, r));
     float alpha = uOpacity * (1.0 - smoothstep(0.9, 1.0, r)) * clamp(0.85 + hole + arm * 0.3, 0.0, 1.0);
     gl_FragColor = vec4(col, alpha);
   }

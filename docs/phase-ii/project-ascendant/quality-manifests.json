@@ -2248,7 +2248,9 @@
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "opt-in",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/review57/retakes/light-sightline-lock.jpg"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
@@ -2799,6 +2801,7 @@
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "opt-in",
    "evidenceReferences": [
+    "docs/review57/retakes/tech-smart-seeker.jpg",
     "docs/review57/tech-smart-seeker.jpg"
    ],
    "reviewer": null,
@@ -5980,6 +5983,7 @@
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "unverified",
    "evidenceReferences": [
+    "docs/review57/retakes/codex__crosscut-sheet.jpg",
     "docs/review57/codex-followup.jpg"
    ],
    "reviewer": null,
@@ -6841,6 +6845,7 @@
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "unverified",
    "evidenceReferences": [
+    "docs/review57/retakes/codex__hollowvolley-sheet.jpg",
     "docs/review57/hollow-after.jpg"
    ],
    "reviewer": null,
@@ -9385,6 +9390,7 @@
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "unverified",
    "evidenceReferences": [
+    "docs/review57/retakes/codex__slingvolley-sheet.jpg",
     "docs/review57/codex-followup.jpg"
    ],
    "reviewer": null,
@@ -10741,6 +10747,7 @@
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "unverified",
    "evidenceReferences": [
+    "docs/review57/retakes/handcast__frost-sheet.jpg",
     "docs/review57/glacial-followup.jpg"
    ],
    "reviewer": null,
@@ -10776,7 +10783,9 @@
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "unverified",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/review57/retakes/handcast__glacial-sheet.jpg"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [

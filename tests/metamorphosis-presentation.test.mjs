@@ -56,3 +56,32 @@ test('Mutation presentation preserves probe hashes and finite bounds in both mot
     view.dispose();
   }
 });
+
+test('Smart Seeker draws four right angles around the receiver', () => {
+  const view = new MetamorphosisPresentation(new Scene());
+  try {
+    const id = 'tech/smart-seeker';
+    const { carrier, successes } = runProbe(id, { registry });
+    const sim = createSimulation({ genomes: registry, seed: 7 });
+    sim.engine.arm('caster', [id]);
+    const uid = sim.cast(carrier.uid, { castId: 'probe', direction: PROBES[id].carrier.direction ?? [0, 1] });
+    sim.run(successes[0].tick);
+    const edges = [];
+    const draw = view.paint.seg.bind(view.paint);
+    view.paint.seg = (a, b, ...args) => {
+      edges.push([a.clone(), b.clone()]);
+      draw(a, b, ...args);
+    };
+    view.sync(sim.engine, 1 / 30);
+    const target = view.positionOf(view.records.get(uid).morphInfo.detail.targetId);
+    const corners = edges.filter(([a, b], i) => {
+      const next = edges[i + 1];
+      if (!next || !b.equals(next[1]) || Math.abs(b.distanceTo(target) - 1.62) > 1e-5) return false;
+      const u = a.clone().sub(b), v = next[0].clone().sub(b);
+      return u.length() > .5 && v.length() > .5 && Math.abs(u.dot(v)) < 1e-5;
+    });
+    assert.equal(corners.length, 4);
+  } finally {
+    view.dispose();
+  }
+});
