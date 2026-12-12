@@ -23,12 +23,14 @@ try {
       '--enable-unsafe-swiftshader',
     ],
   });
-  for (const scenario of ['stationary', 'concurrent']) {
+  for (const scenario of process.env.PASS === 'reduced' ? ['stationary'] : ['stationary', 'concurrent']) {
     const section = 'foundry';
-    if (!['before', 'after'].includes(process.env.PASS)) throw Error('Set PASS=before or after');
+    if (!['before', 'after', 'revision', 'reduced'].includes(process.env.PASS))
+      throw Error('Use PASS=before, after, revision or reduced');
     const dest = resolve('docs/phase-ii/project-ascendant/seven', process.env.PASS, scenario);
     await mkdir(dest, { recursive: true });
-    const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
+    const reducedMotion = process.env.PASS === 'reduced' ? 'reduce' : 'no-preference';
+    const page = await browser.newPage({ reducedMotion, viewport: { width: 800, height: 500 } });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => {
@@ -82,6 +84,8 @@ try {
               active.at(-1).tick,
               r.ticks,
             ];
+            for (const e of r.events.filter((e) => e.type === 'impact' && e.tick !== impact))
+              sampleTicks.push(e.tick, e.tick + 4);
             for (const e of ['mutation', 'child', 'reaction']) {
               const at = r.events.find((x) => x.type === e);
               if (at) sampleTicks.push(at.tick + 3);
@@ -131,7 +135,7 @@ try {
     await writeFile(
       resolve(dest, 'captures.json'),
       JSON.stringify(
-        { section, scenario, seed: 7, rate: 30, renderer: 'Chromium SwiftShader', entries },
+        { section, scenario, reducedMotion, seed: 7, rate: 30, renderer: 'Chromium SwiftShader', entries },
         null,
         2,
       ) + '\n',

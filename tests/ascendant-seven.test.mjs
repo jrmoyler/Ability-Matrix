@@ -65,3 +65,70 @@ test('unrelated content never borrows contact geometry', () => {
   assert.equal(createContact(scene, 'ambient/copper-tap'), null);
   assert.equal(createContact(scene, 'foundry/copper-tap/copy'), null);
 });
+
+import { Vector3 } from 'three';
+import { startPractice } from '../packs/sandbox/src/foundry/training.js';
+import { stepEncounter } from '../packs/sandbox/src/foundry/runtime.js';
+
+function host() {
+  const dummy = { alive: true, position: new Vector3(0, 0, -3), generation: 0 };
+  return {
+    dummy,
+    app: {
+      character: { position: new Vector3() },
+      camera: { position: new Vector3(4, 6, 8) },
+      scene: new Scene(),
+      dummies: { standGeneration: (d) => d.generation, group: { visible: true }, slots: [{ dummy }] },
+    },
+  };
+}
+
+for (const key of Object.keys(baseline)) {
+  const c = compiled.get('foundry/' + key);
+  test(key + ' streamed training preserves every tick and frees all graphics', () => {
+    const expected = simulate(c);
+    const { app, dummy } = host();
+    const cast = startPractice(app, c, dummy);
+    const events = [];
+    for (const frame of expected.frames) {
+      const step = cast.step(false);
+      assert.deepEqual(step.frame, frame);
+      events.push(...step.events);
+    }
+    assert.deepEqual(events, expected.events);
+    assert.equal(cast.step(false), null);
+    assert.equal(app.scene.children.length, 0);
+    assert.deepEqual(dummy.position.toArray(), [0, 0, -3]);
+  });
+}
+test('a replacement body cannot inherit an active contact or a delayed hit', () => {
+  const { app, dummy } = host();
+  const casts = Object.keys(baseline).map((k) => startPractice(app, compiled.get('foundry/' + k), dummy));
+  for (let i = 0; i <= 12; i++) for (const c of casts) c.step(true);
+  assert.equal(app.scene.children.length, 7);
+  dummy.generation++;
+  for (const c of casts) assert.equal(c.step(true), null);
+  assert.equal(app.scene.children.length, 0);
+});
+test('range checks and moving receiver affect training before resolution', () => {
+  const { app, dummy } = host();
+  const proof = compiled.get('foundry/proof-mark');
+  dummy.position.z = -60;
+  assert.equal(startPractice(app, proof, dummy), null);
+  const moving = stepEncounter(proof, {}, { distance: 3, position: () => [6, 0, 3] });
+  const events = [];
+  for (const step of moving) events.push(...step.events);
+  assert.equal(
+    events.some((e) => e.type === 'damage'),
+    false,
+  );
+});
+test('proof glyph faces an orbiting camera without moving its world anchor', () => {
+  const scene = new Scene(),
+    draw = createContact(scene, 'foundry/proof-mark');
+  for (const camera of [new Vector3(-4, 3, 0), new Vector3(3, 0, 4)]) {
+    draw({ position: [0, 0, 0], caster: [1, 0, 3], age: 4, still: true, opacity: 1, camera });
+    const normal = new Vector3(0, 0, -1).applyQuaternion(scene.children[0].quaternion);
+    assert.ok(normal.dot(camera.setY(0).normalize()) > 0.999);
+  }
+});

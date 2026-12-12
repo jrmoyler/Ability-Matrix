@@ -35,7 +35,14 @@ try {
     const draws = ids.map((id) => createContact(app.scene, 'foundry/' + id));
     function sample(indices) {
       draws.forEach((draw, i) =>
-        draw({ position, caster, age: indices.includes(i) ? 5 : -1, still: false, opacity: 1 }),
+        draw({
+          position,
+          caster,
+          camera: app.camera.position,
+          age: indices.includes(i) ? 5 : -1,
+          still: false,
+          opacity: 1,
+        }),
       );
       app.post.render();
       return app.renderer.gl.domElement.toDataURL('image/webp', 0.9);
@@ -48,7 +55,7 @@ try {
     ]);
   });
   const { mkdir, writeFile } = await import('node:fs/promises');
-  const dir = 'docs/phase-ii/project-ascendant/seven/stage';
+  const dir = 'docs/phase-ii/project-ascendant/seven/revision-stage';
   await mkdir(dir, { recursive: true });
   for (const [id, data] of Object.entries(captures))
     await writeFile(dir + '/' + id + '.webp', Buffer.from(data.split(',')[1], 'base64'));

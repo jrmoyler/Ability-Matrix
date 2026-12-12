@@ -534,21 +534,6 @@ export function mountPreview(container, { definition: d }, report) {
     flash.position.y += 1;
     flash.intensity = active ? glowGain * (2.4 + (still ? 0 : recent * 3.2)) : 0;
     for (const effect of [burst, beam, ring, rim]) effect.material.opacity *= opacity;
-    if (contact) {
-      const impact = impacts.findLast(e => e.tick <= tick);
-      const age = active && tick < cancelledAt && impact ? tick - impact.tick : -1;
-      const position = impact?.position ?? origin;
-      contact({ position, caster: frame.actors[0].position, age, still, opacity });
-      burst.visible = false;
-      body.scale.setScalar(0.38);
-      if (d.uid === "foundry/lenticular-fault") core.scale.setScalar(0.67);
-      branches.forEach(b => { if (b.visible) b.scale.multiplyScalar(0.38); });
-      if (age >= 0 && age < 16) {
-        flash.position.fromArray(position);
-        flash.position.y += 0.55;
-        flash.intensity = glowGain * (still ? 1.2 : 3 * (1 - age / 16));
-      }
-    }
     const subject = new T.Vector3();
     if (shell.visible) subject.copy(shell.position);
     else if (beam.visible) subject.set(0, 0.75, targetZ * 0.55);
@@ -563,6 +548,21 @@ export function mountPreview(container, { definition: d }, report) {
     camera.position.set(mid.x + dist * 0.74, 1.2 + dist * 0.42, mid.z - dist * 0.56);
     camera.lookAt(mid);
     camera.updateProjectionMatrix();
+    if (contact) {
+      const impact = impacts.findLast(e => e.tick <= tick);
+      const age = active && tick < cancelledAt && impact ? tick - impact.tick : -1;
+      const position = impact?.position ?? origin;
+      contact({ position, caster: frame.actors[0].position, age, still, opacity, camera: camera.position });
+      burst.visible = false;
+      body.scale.setScalar(0.38);
+      if (d.uid === "foundry/lenticular-fault") core.scale.setScalar(0.67);
+      branches.forEach(b => { if (b.visible) b.scale.multiplyScalar(0.38); });
+      if (age >= 0 && age < 16) {
+        flash.position.fromArray(position);
+        flash.position.y += 0.55;
+        flash.intensity = glowGain * (still ? 1.2 : 3 * (1 - age / 16));
+      }
+    }
     renderer.render(scene, camera);
   }
   function resize() {
