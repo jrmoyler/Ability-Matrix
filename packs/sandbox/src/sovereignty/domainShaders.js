@@ -296,7 +296,12 @@ void main() {
       float front=depth-.03*haze-uFall*span;
       float wake=1.-smoothstep(.02,.19,abs(front));
       opacity=opacity*smoothstep(-.1,.14,front)+.72*wake;
-      color=mix(color,uHot,wake);
+      // The intact side fractures just ahead of the collapsing edge.
+      float fissure=front-.26-.12*(grain-.5);
+      float aa=max(.012,fwidth(fissure));
+      float split=(1.-smoothstep(.018,.044+aa,abs(fissure)))*(1.-smoothstep(.08,.3,aa));
+      color=mix(color,uDark,split*.74);
+      color=mix(color,uHot,wake*(.66+.34*haze));
     }
     if(uSpeed!=1. && uActor.w>.5){
       vec2 foot=vWorld.xz-uActor.xz;

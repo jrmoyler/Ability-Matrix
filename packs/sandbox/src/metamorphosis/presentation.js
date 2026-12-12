@@ -82,7 +82,7 @@ const NOISE = /* glsl */ `
 const bodyVertex = /* glsl */ `
   uniform vec4 uShape;
   uniform float uTime, uStability, uMorph, uEthereal, uGrounded, uStill, uRing, uSeed;
-  varying vec3 vNormalW, vViewW, vLocal;
+  varying vec3 vNormalW, vViewW, vLocal, vSurface;
   varying float vFacet;
   ${NOISE}
   void main(){
@@ -111,7 +111,8 @@ const bodyVertex = /* glsl */ `
     p.y = mix(p.y, p.y * .25 - .1, uGrounded);
     vLocal = p;
     vec4 world = modelMatrix * vec4(p, 1.);
-    vNormalW = normalize(mat3(modelMatrix) * n);
+    vSurface = world.xyz;
+    vNormalW = normalize((vec4(normalMatrix * n, 0.) * viewMatrix).xyz);
     vViewW = cameraPosition - world.xyz;
     gl_Position = projectionMatrix * viewMatrix * world;
   }`;
@@ -119,15 +120,15 @@ const bodyVertex = /* glsl */ `
 const bodyFragment = /* glsl */ `
   uniform vec3 uColorA, uColorB, uColorC;
   uniform float uTime, uMix, uEnergy, uStability, uMorph, uEthereal, uDissolve, uStill, uSeed, uOpacity, uGrey, uWide;
-  varying vec3 vNormalW, vViewW, vLocal;
+  varying vec3 vNormalW, vViewW, vLocal, vSurface;
   varying float vFacet;
   ${NOISE}
   void main(){
     vec3 v = normalize(vViewW);
     vec3 nrm = normalize(vNormalW);
-    vec3 flatN = normalize(cross(dFdx(vLocal), dFdy(vLocal)));
+    vec3 flatN = normalize(cross(dFdx(vSurface), dFdy(vSurface)));
     nrm = normalize(mix(nrm, flatN * sign(dot(flatN, v)), vFacet * .85));
-    float fres = pow(1. - abs(dot(nrm, v)), 2.2);
+    float fres = pow(max(0., 1. - abs(dot(nrm, v))), 2.2);
     float flow = (1. - uStill) * uTime * 1.6;
     float n1 = vnoise(vLocal * 4.2 + vec3(0., 0., -flow) + uSeed);
     float n2 = vnoise(vLocal * 9.5 + vec3(flow * .6, 0., 0.) + uSeed * 1.7);
@@ -140,9 +141,15 @@ const bodyFragment = /* glsl */ `
     // wide ground fields keep their element body colour; only the rim burns hot
     vec3 col = mix(body, core, inner * (.45 + .5 * uEnergy) * (1. - .75 * uWide));
     col += core * fres * (.7 + .6 * uEnergy);
-    float crack = smoothstep(.93, .985, fract(n2 * 7. + n1 * 3.)) * (1. - uStability);
-    col += core * crack * 1.4;
-    float sweep = smoothstep(.1, 0., abs(fract(vLocal.z * .5 + .5 - uMorph) - .5)) * uMorph;
+    // Preserve a thin luminous boundary between parents as the seam migrates.
+    float joinLight = 4.*vein*(1.-vein)*smoothstep(0.,.12,uMix);
+    float fault = n2*3. + n1*1.7;
+    float pixel = max(.012,fwidth(fault));
+    float fissure = abs(fract(fault)-.5);
+    float crack = (1.-smoothstep(.01,.01+pixel,fissure))*(1.-smoothstep(.06,.36,pixel));
+    col *= .82 + .24*n1;
+    col += core*(crack*(1.-uStability)*.93 + joinLight*.48);
+    float sweep = (1.-smoothstep(0.,.1,abs(fract(vLocal.z*.5+.5-uMorph)-.5)))*uMorph;
     col = mix(col, core * 1.3, sweep * .8);
     // decay: colour drains to grey ash
     col = mix(col, vec3(dot(col, vec3(.3, .55, .15))) * .7, uGrey);
@@ -158,7 +165,7 @@ const bodyFragment = /* glsl */ `
     col = mix(col, col * (0.82 / max(peak, 0.82)), uWide * step(0.82, peak));
     float d = n1 * .6 + n2 * .4;
     if (d < uDissolve) discard;
-    col += core * smoothstep(uDissolve + .06, uDissolve, d) * step(.001, uDissolve) * 1.5;
+    col += core * (1. - smoothstep(uDissolve, uDissolve + .06, d)) * step(.001, uDissolve) * 1.5;
     gl_FragColor = vec4(col, alpha * uOpacity);
     #include <colorspace_fragment>
   }`;
@@ -181,15 +188,15 @@ const glowFragment = /* glsl */ `
     float r = length(vUv);
     float a = exp(-r * r * 5.) * (1. - smoothstep(.75, 1., r));
     float core = exp(-r * r * 40.);
-    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .35), a * vCol.a * .8);
+    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .35), a * vCol.a * .46);
     #include <colorspace_fragment>
   }`;
 const smokeFragment = /* glsl */ `
   varying vec2 vUv; varying vec4 vCol;
   void main(){
     float r = length(vUv);
-    float a = smoothstep(1., .2, r);
-    gl_FragColor = vec4(vCol.rgb, a * a * vCol.a);
+    float a = (1. - smoothstep(.2, 1., r));
+    gl_FragColor = vec4(vCol.rgb, a * a * vCol.a * .76);
     #include <colorspace_fragment>
   }`;
 
@@ -211,8 +218,8 @@ const segFragment = /* glsl */ `
   varying float vS; varying vec4 vCol;
   void main(){
     float a = 1. - vS * vS;
-    float core = smoothstep(.5, 0., abs(vS));
-    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .45), a * a * vCol.a);
+    float core = (1. - smoothstep(0., .5, abs(vS)));
+    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .45), a * a * vCol.a * .76);
     #include <colorspace_fragment>
   }`;
 
@@ -238,10 +245,10 @@ const bladeFragment = /* glsl */ `
   varying vec2 vUv; varying vec4 vA; varying vec3 vB;
   void main(){
     float edge = 1. - abs(vUv.x);
-    float a = smoothstep(0., .55, edge) * smoothstep(1., .7, vUv.y) * smoothstep(0., .08, vUv.y);
+    float a = smoothstep(0., .55, edge) * (1. - smoothstep(.7, 1., vUv.y)) * smoothstep(0., .08, vUv.y);
     vec3 col = mix(vA.rgb, vB, smoothstep(.1, .9, vUv.y));
     col = mix(col, vec3(1.), smoothstep(.75, 1., edge) * .35);
-    gl_FragColor = vec4(col, a * vA.a);
+    gl_FragColor = vec4(col, a * vA.a * .72);
     #include <colorspace_fragment>
   }`;
 
@@ -293,17 +300,23 @@ const ringFragment = /* glsl */ `
   varying vec2 vUv; varying vec4 vCol; varying vec3 vDash; varying float vThick;
   void main(){
     float r = length(vUv);
+    float pixel = max(.001,fwidth(r));
     if (r > 1.) discard;
     float a;
-    if (vThick >= 1.) a = (.25 + .75 * r * r) * smoothstep(1., .9, r);
+    if (vThick >= 1.) a = (.12 + .49 * r * r) * (1. - smoothstep(.9, 1., r));
     else {
       float w = max(vThick, .02);
-      a = smoothstep(1. - w - .04, 1. - w * .5, r) * smoothstep(1., 1. - w * .5, r);
+      // Thin inner cutting edge and a softer trailing band. Keep the
+      // outside radius fixed so the marked reach stays truthful.
+      float d = 1.-r;
+      float edge = 1.-smoothstep(.002,.008+pixel,abs(d-.014));
+      float trail = 1.-smoothstep(.0,w+.02,abs(d-w*.62));
+      a = (.68*edge + .32*trail)*smoothstep(0.,pixel,d);
     }
     if (vDash.x > 0.) {
       float ang = atan(vUv.y, vUv.x) / 6.2831853 + .5;
       float f = fract(ang * vDash.x + vDash.y);
-      a *= smoothstep(vDash.z, vDash.z - .05, f);
+      a *= (1. - smoothstep(vDash.z - .05, vDash.z, f));
     }
     gl_FragColor = vec4(vCol.rgb, a * vCol.a);
     #include <colorspace_fragment>

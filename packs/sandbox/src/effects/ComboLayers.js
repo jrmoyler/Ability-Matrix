@@ -86,26 +86,27 @@ class PlumeLayer {
       const a = _c.set(lookOf(fire ? 'fire' : body).mid).clone();
       this.ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.5, life: 0.8, width: 0.12, intensity: 1.3, colorA: a, colorB: new Color(hot.hot), height: 0.05 });
       if (flaming) this.releaseScorch = this.ctx.app.decals.spawnOwned(DecalType.SCORCH, _p, { radius: R * 1.05, life: 5.5, intensity: 0.9, colorA: a, colorB: new Color(look.hot), height: 0.03 });
-      this.ctx.app.bursts.spawn(flaming ? BurstMode.FIRE : BurstMode.AIR, _p.setY(0.5), { radius: R * 0.25, endRadius: R * 1.4, life: 0.5, intensity: 1.0, opacity: 0.6, squash: 0.5, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
+      this.ctx.app.bursts.spawn(flaming ? BurstMode.FIRE : BurstMode.AIR, _p.setY(0.5), { radius: R * 0.25, endRadius: R * (steam ? .82 : 1.4), life: 0.5, intensity: steam ? .48 : 1.0, opacity: steam ? .18 : .6, squash: 0.5, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
       this.ctx.shake(0.2 * S.power, 3, 12);
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < (steam ? 11 : 26); i++) {
         const th = Math.random() * TAU;
         _d.set(Math.cos(th), 0.25, Math.sin(th));
         _p.set(S.x + Math.cos(th) * R * 0.3, 0.2, S.z + Math.sin(th) * R * 0.3);
-        emit('mist', 1, { position: _p, direction: _d, speed: 2.2, spread: 0.2, size: R * 0.5, life: 2.6, tint: _c.set(look.smoke) });
+        emit('mist', 1, { position: _p, direction: _d, speed: 2.2, spread: 0.2, size: R * (steam ? .23 : .5), life: steam ? 1.3 : 2.6, tint: _c.set(look.smoke) });
       }
     }
 
     // The column of cloud.
     this.acc.smoke += 30 * k * e * dt;
     let n = Math.floor(this.acc.smoke); this.acc.smoke -= n;
-    const dense = wet && fire ? 1.35 : 1;
+    // Leave the contact point open. Steam rises from the outer annulus.
+    const dense = steam ? .54 : 1;
     for (let i = 0; i < n; i++) {
       const th = Math.random() * TAU;
-      const rr = Math.sqrt(Math.random()) * R * 0.85;
+      const rr = Math.sqrt(steam ? .44 + .56 * Math.random() : Math.random()) * R * .85;
       _p.set(S.x + Math.cos(th) * rr, 0.2, S.z + Math.sin(th) * rr);
       _d.set(Math.cos(th) * 0.35, 1, Math.sin(th) * 0.35);
-      emit('mist', 1, { position: _p, direction: _d, speed: 1.7, spread: 0.18, size: R * 0.55 * dense, sizeVariance: 0.35, life: 3.0, tint: _c.set(look.smoke).lerp(_c2.set(look.hot), wet && fire ? 0.55 : 0.4).lerp(S.blend, 0.22) });
+      emit('mist', 1, { position: _p, direction: _d, speed: 1.7, spread: 0.18, size: R * 0.55 * dense, sizeVariance: 0.35, life: 3.0, tint: _c.set(look.smoke).lerp(_c2.set(look.hot), steam ? .22 : .4).lerp(S.blend, 0.22) });
     }
 
     // Fire: a carpet of flame across the floor and a column in the middle.

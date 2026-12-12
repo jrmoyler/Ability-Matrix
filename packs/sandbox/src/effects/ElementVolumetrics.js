@@ -195,13 +195,15 @@ const FRAGMENT = /* glsl */ `
       t += dt;
     }
 
-    float k = uFade * uIntensity;
+    float k = uFade;
     acc *= k * mix(uGlobalGlow, 1.0, uAbsorb);
     // Roll the glow off so stacked layers deepen in colour instead of clipping to white.
     acc = acc / (1.0 + dot(acc, vec3(0.299, 0.587, 0.114)) * 0.75);
     float alpha = (1.0 - T) * uAbsorb * k;
     if (acc.r + acc.g + acc.b + alpha < 0.002) discard;
-    gl_FragColor = vec4(acc, clamp(alpha, 0.0, 1.0));
+    // Apply exposure after compression so very bright layers cannot
+    // defeat the budget as they approach the shoulder.
+    gl_FragColor = vec4(acc * uIntensity, clamp(alpha * uIntensity, 0.0, 1.0));
   }
 `;
 
@@ -341,10 +343,13 @@ export class ElementVolumetrics {
     // A reaction stands on top of both casts' own layers, so it is thin and mostly
     // body (the steam, the ash), not more glow.
     const k = Math.min(1, intensity) * 0.5;
-    this.spawn({ ...layersA[0], edge: layersB[0].edge, absorb: Math.max(layersA[0].absorb, layersB[0].absorb, 0.45), density: layersA[0].density * k, life: layersA[0].life * 1.4 }, x, z, r * 0.8);
-    this.spawn({ ...layersB[0], kind: VOLUME_KIND.SHELL, grow: 2.6, life: 0.9, core: layersA[0].core, density: layersB[0].density * k }, x, z, r);
+    // Three overlapping reaction volumes share one exposure budget. The
+    // shell grows furthest, so it gets the smallest share of the foreground.
+    const gain = .32 / r;
+    this.spawn({ ...layersA[0], gain, edge: layersB[0].edge, absorb: Math.max(layersA[0].absorb, layersB[0].absorb, 0.45), density: layersA[0].density * k, life: layersA[0].life * 1.4 }, x, z, r * 0.8);
+    this.spawn({ ...layersB[0], gain: gain * .55, kind: VOLUME_KIND.SHELL, grow: 2.6, life: 0.9, core: layersA[0].core, density: layersB[0].density * k }, x, z, r);
     const slab = layersB.find((l) => l.kind === VOLUME_KIND.SLAB) ?? layersA.find((l) => l.kind === VOLUME_KIND.SLAB);
-    if (slab) this.spawn({ ...slab, core: layersA[0].core, density: slab.density * k }, x, z, r);
+    if (slab) this.spawn({ ...slab, gain: gain * .85, core: layersA[0].core, density: slab.density * k }, x, z, r);
   }
 
   /** Every layer of one event, at one place. */
@@ -376,6 +381,8 @@ export class ElementVolumetrics {
     v.rise = layer.rise;
     v.age = 0;
     v.trail = isTrail;
+    // Reset on every pool checkout. Cap broad native impacts as well.
+    v.gain = layer.gain ?? Math.min(1, 1.45 / Math.max(.1, radius * layer.grow));
     m.position.set(x, sy * radius * layer.lift, z);
     m.rotation.set(0, direction ? Math.atan2(-direction.z, direction.x) : Math.random() * Math.PI * 2, 0);
     u.uKind.value = layer.kind;
@@ -425,7 +432,7 @@ export class ElementVolumetrics {
     u.uAge.value = f;
     u.uShell.value = 0.25 + 0.6 * easeOut(f);
     u.uSteps.value = this.steps;
-    u.uIntensity.value = this.intensity;
+    u.uIntensity.value = this.intensity * v.gain;
     u.uHasDepth.value = frame.uSceneDepth.value ? 1 : 0;
   }
 
@@ -477,6 +484,20 @@ export class ElementVolumetrics {
       }
       v.mesh.position.y += v.rise * dt;
       this._place(v);
+    }
+    // Spatially local normalization. Distant effects retain their contrast.
+    // At most 40 pooled volumes, with no per-frame allocations.
+    for (const v of this.live) {
+      let overlap = 0;
+      const p = v.mesh.position;
+      for (const other of this.live) {
+        const q = other.mesh.position;
+        const dx = p.x-q.x, dz = p.z-q.z;
+        const reach = Math.max(.1, other.mesh.scale.x, other.mesh.scale.z);
+        const weight = Math.max(0, 1 - (dx*dx + dz*dz)/(reach*reach));
+        overlap += weight * other.mesh.material.uniforms.uFade.value;
+      }
+      v.mesh.material.uniforms.uIntensity.value /= 1 + 1.8 * Math.max(0, overlap - 1);
     }
     if (this.hitsPerCast.size > 256) this.hitsPerCast.clear();
   }

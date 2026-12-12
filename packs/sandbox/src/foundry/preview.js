@@ -1,3 +1,4 @@
+import { finishSurface } from '../materials/SurfaceFinish.js';
 import {sampleTrack} from './timeline.js';
 import * as T from 'three';
 import { ELEMENT_GROUPS } from '../config/elements.js';
@@ -137,6 +138,8 @@ function identityCore(element, color) {
     metalness: 0.16,
     flatShading: true,
   });
+  const mineral = ['earth', 'nature', 'poison'].includes(element);
+  finishSurface(body, mineral ? 'stone' : ['tech', 'time', 'force'].includes(element) ? 'alloy' : 'gem');
   const ink = new T.MeshStandardMaterial({ color: 0x070b14, roughness: 0.55, metalness: 0.04, flatShading: true });
   const cone = (r, h, n = 5) => new T.ConeGeometry(r, h, n);
   const box = (w, h, d) => new T.BoxGeometry(w, h, d);

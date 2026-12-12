@@ -146,6 +146,15 @@ const fragmentShader = /* glsl */ `
       detail=pow(.5+.5*cos(length(vLocal.xz)*22.-vLocal.y*4.+grain*4.),6.);
       body*=.6+.47*grain;radiance+=uHot*(.12+band*.3)*detail;
     }
+    // A dark leading cut and coloured afterglow separate the reactants
+    // even where their broad highlights would otherwise meet at white.
+    float offsetFront = vFront - progress + .075*(grain2-.5);
+    float footprint = max(.008,fwidth(offsetFront));
+    float incision = 1.-smoothstep(.008,.021+footprint,abs(offsetFront-.046));
+    float ember = 1.-smoothstep(.004,.018+footprint,abs(offsetFront+.015));
+    float relief = (1.-smoothstep(.04,.16,footprint))*(1.-smoothstep(.56,.88,t));
+    body *= 1.-.47*incision*relief;
+    radiance = radiance*(1.-.55*incision*relief) + mix(uHot,uReagent,.38)*ember*relief*.48;
     // Termination is a change of state (crust, soot, collapsed void), not the same pigment fading out.
     float settle=smoothstep(.58,.94,uAge);
     body=mix(body,uDark*(.28+.45*grain),settle*.78);

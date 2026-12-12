@@ -1,3 +1,4 @@
+import { finishSurface } from '../../../materials/SurfaceFinish.js';
 import { addInvocation, poseInvocation } from './MechanicInvocation.js';
 import { buildAdaptiveModule } from './CounterFinaleArt.js';
 import { addRoyalDouble, addRoyalImpact, addRoyalTools, poseRoyalTools } from './SovereignActionArt.js';
@@ -62,6 +63,11 @@ export class MechanicPresentation {
         roughness: 0.36,
         metalness
       });
+      if (!name.startsWith('terrain') && !name.endsWith('Ground')) {
+        const stone = name === 'rock' || name === 'strata';
+        if (stone) m.roughness = .78;
+        finishSurface(m, stone ? 'stone' : metalness >= .45 ? 'alloy' : 'gem');
+      }
       this.mat[name] = m;
       this.resources.push(m);
     };
