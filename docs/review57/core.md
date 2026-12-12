@@ -90,3 +90,57 @@ Each row refers to archived sandbox frames. Eight interventions address screenin
 | atlas/reversal | [3](../castables/handoff/standard-review/atlas-02.jpg) | Hex tiles assemble into the barrier |
 | atlas/stillpoint | [4](../castables/handoff/standard-review/atlas-02.jpg) | Violet dome retains dark interior detail |
 | atlas/refractor | [5](../castables/handoff/standard-review/atlas-02.jpg) | Faceted prism releases a spectral beam |
+
+## Arena follow-up
+
+Production WebGL, 480 × 300 per frame at 30 simulation steps per second with reduced shadow resolution. These captures show eight selected changes from the sandbox. Frame samples cannot certify full-motion or mobile quality.
+
+### handcast/frost
+
+Frames 8, 24, 60, 108
+
+![handcast/frost](arena/handcast__frost.jpg)
+
+The second pass also reduced mist and floor emission. The first flash and center still run bright. Recheck a moving receiver inside the wall.
+
+### handcast/toxic
+
+Frames 8, 24, 60, 108
+
+![handcast/toxic](arena/handcast__toxic.jpg)
+
+### atlas/parallax
+
+Frames 8, 24, 48
+
+![atlas/parallax](arena/atlas__parallax.jpg)
+
+### collective/sonic
+
+Frames 8, 24, 60, 108
+
+![collective/sonic](arena/collective__sonic.jpg)
+
+### linear-extended/rend
+
+Frames 8, 24, 60, 108
+
+![linear-extended/rend](arena/linear-extended__rend.jpg)
+
+### vfx-shots/spore
+
+Frames 18, 60, 98, 142
+
+![vfx-shots/spore](arena/vfx-shots__spore.jpg)
+
+### vfx-shots/djinn
+
+Frames 18, 60, 98, 142
+
+![vfx-shots/djinn](arena/vfx-shots__djinn.jpg)
+
+### vfx-shots-2/horizon
+
+Frames 18, 60, 98, 142
+
+![vfx-shots-2/horizon](arena/vfx-shots-2__horizon.jpg)
