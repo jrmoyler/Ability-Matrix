@@ -1,0 +1,480 @@
+{
+  "section": "foundry",
+  "scenario": "concurrent",
+  "seed": 7,
+  "rate": 30,
+  "renderer": "Chromium SwiftShader",
+  "entries": [
+    {
+      "id": "foundry/copper-tap",
+      "hash": "1cb3c1e2",
+      "damage": 0.34,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 3,
+          "events": [
+            "release",
+            "partner",
+            "contact"
+          ],
+          "draws": 69,
+          "particles": 40
+        },
+        {
+          "tick": 4,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 8,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 61,
+          "events": [],
+          "draws": 60,
+          "particles": 0
+        },
+        {
+          "tick": 71,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-copper-tap.webp"
+    },
+    {
+      "id": "foundry/switchyard-rain",
+      "hash": "8bb50319",
+      "damage": 0.28,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "partner",
+            "deposit",
+            "contact",
+            "reaction"
+          ],
+          "draws": 71,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 20,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 80,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-switchyard-rain.webp"
+    },
+    {
+      "id": "foundry/lenticular-fault",
+      "hash": "2f70c651",
+      "damage": 0.21,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "partner",
+            "deposit",
+            "contact",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage",
+            "child",
+            "child",
+            "child",
+            "child",
+            "mutation"
+          ],
+          "draws": 72,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 75,
+          "particles": 84
+        },
+        {
+          "tick": 14,
+          "events": [],
+          "draws": 75,
+          "particles": 84
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 75,
+          "particles": 84
+        },
+        {
+          "tick": 20,
+          "events": [],
+          "draws": 79,
+          "particles": 84
+        },
+        {
+          "tick": 62,
+          "events": [],
+          "draws": 60,
+          "particles": 0
+        },
+        {
+          "tick": 92,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-lenticular-fault.webp"
+    },
+    {
+      "id": "foundry/proof-mark",
+      "hash": "58a55291",
+      "damage": 0.195,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 20,
+          "events": [
+            "release",
+            "partner",
+            "contact"
+          ],
+          "draws": 70,
+          "particles": 40
+        },
+        {
+          "tick": 25,
+          "events": [],
+          "draws": 73,
+          "particles": 40
+        },
+        {
+          "tick": 47,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 76,
+          "particles": 40
+        },
+        {
+          "tick": 51,
+          "events": [],
+          "draws": 76,
+          "particles": 40
+        },
+        {
+          "tick": 56,
+          "events": [],
+          "draws": 76,
+          "particles": 40
+        },
+        {
+          "tick": 78,
+          "events": [],
+          "draws": 76,
+          "particles": 40
+        },
+        {
+          "tick": 88,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-proof-mark.webp"
+    },
+    {
+      "id": "foundry/sunken-clock",
+      "hash": "868fe036",
+      "damage": 0.44,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "partner",
+            "deposit",
+            "contact",
+            "reaction"
+          ],
+          "draws": 68,
+          "particles": 84
+        },
+        {
+          "tick": 13,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 17,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 22,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 63,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-sunken-clock.webp"
+    },
+    {
+      "id": "foundry/vector-slip",
+      "hash": "61958fad",
+      "damage": 0.41,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 2,
+          "events": [
+            "release",
+            "partner",
+            "contact"
+          ],
+          "draws": 64,
+          "particles": 40
+        },
+        {
+          "tick": 3,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 7,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 12,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 60,
+          "events": [],
+          "draws": 60,
+          "particles": 0
+        },
+        {
+          "tick": 70,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-vector-slip.webp"
+    },
+    {
+      "id": "foundry/spindle-rush",
+      "hash": "dd1359ee",
+      "damage": 0.415322,
+      "healing": 0,
+      "frames": [
+        {
+          "tick": 0,
+          "events": [
+            "telegraph"
+          ],
+          "draws": 62,
+          "particles": 0
+        },
+        {
+          "tick": 10,
+          "events": [
+            "release",
+            "partner",
+            "deposit",
+            "contact",
+            "reaction"
+          ],
+          "draws": 66,
+          "particles": 84
+        },
+        {
+          "tick": 11,
+          "events": [
+            "impact",
+            "damage"
+          ],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 13,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 15,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 20,
+          "events": [],
+          "draws": 64,
+          "particles": 0
+        },
+        {
+          "tick": 68,
+          "events": [],
+          "draws": 60,
+          "particles": 0
+        },
+        {
+          "tick": 86,
+          "events": [
+            "termination"
+          ],
+          "draws": 56,
+          "particles": 0
+        }
+      ],
+      "file": "foundry-spindle-rush.webp"
+    }
+  ]
+}
