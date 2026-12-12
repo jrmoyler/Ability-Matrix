@@ -17,12 +17,11 @@ import { makeLayer } from './ComboLayers.js';
  *             tornado, water and frost an ice bloom. Pairs the spec leaves as
  *             independent effects are drawn smaller and shorter.
  *   reaction  a committed reaction (Firestorm, Wildfire, Storm Conduction …)
- *             takes the same scene and *upgrades* it: a fire reaction lands on
- *             the dust tornado and the tornado catches fire.
+ *             reuses a matching scene or replaces a different recipe.
  *   refused   an incompatible pair (lightning into earth): a dull discharge,
  *             nothing combines.
  *
- * One `Scene` per place. Elements that meet there are added to it, and the
+ * Single-element preview additions can extend a scene. The
  * scene's layers (vortex, plume, bloom, arcs, nova — see comboPlan.js) read the
  * element set each frame, so a layer can change what it is wearing mid-life.
  * Presentation only: nothing here deals damage or touches combat state.
@@ -101,8 +100,8 @@ class Scene {
     const a = new Color(lookOf(others[0]).mid);
     const b = new Color(lookOf(el).hot);
     _v.set(this.x, 0, this.z);
-    app.decals.spawn(DecalType.SHOCKWAVE, _v, { radius: this.radius * 1.9, life: 0.75, width: 0.14, intensity: 1.5, colorA: a, colorB: b, height: 0.06 });
-    app.bursts.spawn(BurstMode.AIR, _v.setY(0.7), { radius: this.radius * 0.3, endRadius: this.radius * 1.4, life: 0.45, intensity: 1.1, opacity: 0.65, squash: 0.55, colorA: this.blendHot.clone(), colorB: this.blend.clone(), colorC: a.clone().multiplyScalar(0.5) });
+    app.decals.spawn(DecalType.SHOCKWAVE, _v, { radius: this.radius * 1.35, life: 0.75, width: 0.14, intensity: 1.5, colorA: a, colorB: b, height: 0.06 });
+    app.bursts.spawn(BurstMode.AIR, _v.setY(0.7), { radius: this.radius * 0.3, endRadius: this.radius * 1.4, life: 0.45, intensity: 1.1, opacity: 0.48 * this.spectacle.detail, squash: 0.55, colorA: this.blendHot.clone(), colorB: this.blend.clone(), colorC: a.clone().multiplyScalar(0.5) });
     this.pulse = 1;
     this.spectacle.ctx.shake(0.15 * this.power, 3, 10);
   }
@@ -214,6 +213,7 @@ export class ComboSpectacle {
   constructor(app) {
     this.app = app;
     this.enabled = true;
+    this.detail = 0.45;
     this.group = new Group();
     this.group.name = 'ComboSpectacle';
     app.scene.add(this.group);
@@ -240,8 +240,15 @@ export class ComboSpectacle {
       app,
       reduced: this.reduced,
       rate: 1,
-      emit(key, count, params) { self.systems[key].emit(count, { time: app.elapsed, ...params }); },
-      shake(amount, a, b) { if (!self.reduced) app.shake.add(amount, a, b); }
+      emit(key, count, params) {
+        const gain = self.detail * (self.reduced ? 0.5 : 1);
+        self.systems[key].emit(Math.ceil(count * gain), {
+          time: app.elapsed, ...params,
+          ...(params.size != null && { size: params.size * Math.sqrt(gain) }),
+          ...(params.life != null && { life: params.life * (0.5 + gain * 0.5) })
+        });
+      },
+      shake(amount, a, b) { if (!self.reduced) app.shake.add(amount * self.detail, a, b); }
     };
   }
 
@@ -253,13 +260,17 @@ export class ComboSpectacle {
     const fp = footprintOf(cue.shape);
     if (!fp || !(fp.r > 0)) return;
     this.fields = this.fields.filter((f) => this.clock - f.born < WINDOW);
-    for (const f of this.fields) {
+    // Preview only the most recent overlapping landing. The simulation
+    // still evaluates every field and sends its committed reactions.
+    for (let i = this.fields.length - 1; i >= 0; i--) {
+      const f = this.fields[i];
       if (f.element === cue.element) continue;
       const spot = meetingOf(f, fp);
       if (!spot) continue;
       const r = resolvePair(f.element, cue.element);
-      if (r.tier === TIER.INCOMPATIBLE) continue;
+      if (r.tier === TIER.INCOMPATIBLE) break;
       this._spawn({ elements: [f.element, cue.element], x: spot.x, z: spot.z, radius: spot.r, tier: r.tier, intensity: 1, name: r.tier <= TIER.RULE ? r.name : null });
+      break;
     }
     this.fields.push({ element: cue.element, x: fp.x, z: fp.z, r: fp.r, born: this.clock });
     if (this.fields.length > MAX_FIELDS) this.fields.shift();
@@ -297,7 +308,23 @@ export class ComboSpectacle {
   _spawn({ elements, x, z, radius, tier, intensity, name }) {
     const sc = scaleOf({ radius, tier, intensity });
     const spot = { x, z, radius: sc.radius, height: sc.height, power: sc.power };
-    const near = this.scenes.find((s) => !s.leaving && Math.hypot(s.x - x, s.z - z) < Math.max(s.radius, sc.radius) + 0.4);
+    // A complete recipe owns its ingredients. Only explicit single-element
+    // additions can extend a standing recipe (e.g. the console sequence).
+    let near;
+    let best = Infinity;
+    for (let i = this.scenes.length - 1; i >= 0; i--) {
+      const s = this.scenes[i];
+      const distance = Math.hypot(s.x - x, s.z - z);
+      if (distance >= Math.max(s.radius, sc.radius) + 0.4) continue;
+      if (elements.length > 1 && (s.elements.size !== elements.length ||
+          elements.some(e => !s.elements.has(e)))) {
+        s.dispose();
+        this.scenes.splice(i, 1);
+      } else if (distance < best) {
+        near = s;
+        best = distance;
+      }
+    }
     if (near) {
       near.absorb(elements, name, spot, tier);
       return near;

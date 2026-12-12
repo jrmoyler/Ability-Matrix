@@ -874,15 +874,23 @@ export class App {
       });
     }
 
-    // Same order as `frame()`, so every pass sees what it will see in flight.
-    this.renderer.gl.shadowMap.needsUpdate = true;
-    this.contactShadows.render(this.scene);
-    this.post.sync(this.elapsed, this.flash);
-    this.post.render();
+    // Idle warm-up can run after the visible frame. Keep its forced-visible
+    // meshes in the composer's buffers, even when the main loop is paused.
+    const composer = this.post.composer;
+    const screen = composer.renderToScreen;
+    try {
+      composer.renderToScreen = false;
+      this.renderer.gl.shadowMap.needsUpdate = true;
+      this.contactShadows.render(this.scene);
+      this.post.sync(this.elapsed, this.flash);
+      this.post.render();
+    } finally {
+      composer.renderToScreen = screen;
+      for (const node of hidden) node.visible = false;
+      for (const node of culled) node.frustumCulled = true;
+      this.renderer.gl.shadowMap.needsUpdate = true;
+    }
     this.renderLayers();
-
-    for (const node of hidden) node.visible = false;
-    for (const node of culled) node.frustumCulled = true;
   }
 
   start() {

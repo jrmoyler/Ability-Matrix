@@ -193,3 +193,75 @@ test('real landing cues respect refused pairs and same-element fields', t => {
     app.decals.clear();
   }
 });
+
+test('Permafrost replaces a fire tornado in either landing order without affecting distant scenes', t => {
+  const { fx, app } = fixture(t);
+  const land = element => fx.observeRegion({ kind: 'region', depth: 0, element,
+    shape: { kind: 'disc', x: 0, z: 0, r: 2 } });
+  for (const pair of [['frost', 'earth'], ['earth', 'frost']]) {
+    const remote = fx.show(['wind', 'earth'], { x: 20 });
+    land('wind');
+    land('fire');
+    fx.update(0.5);
+    fx.update(0.3);
+    assert.ok(app.decals.active.some(d => d.type === DecalType.SCORCH));
+    const tornado = fx.scenes[1];
+    assert.equal(tornado.plan.overlay, 'fire');
+    pair.forEach(land);
+    fx.update(0.7);
+    assert.equal(tornado.group.parent, null);
+    assert.ok(!app.decals.active.some(d => d.type === DecalType.SCORCH));
+    assert.equal(fx.active, 2);
+    assert.equal(fx.scenes[0], remote);
+    const ice = fx.scenes[1];
+    assert.deepEqual(ice.orderedElements, ['earth', 'frost']);
+    assert.deepEqual(ice.plan.forms, ['bloom']);
+    const { rock, mesh } = ice.layers[0];
+    assert.ok(rock.instanceMatrix.array.every(Number.isFinite));
+    assert.equal(rock.count, mesh.count);
+    assert.ok(app.decals.active.some(d => d.type === DecalType.CRACK));
+    fx.reaction({ kind: 'reaction', elements: pair.slice().reverse(), position: [0, 0, 0], radius: 2, intensity: 1 });
+    assert.equal(fx.scenes[1], ice);
+    fx.clear();
+    assert.equal(rock.parent, null);
+    app.decals.clear();
+  }
+});
+
+test('committed pairs cannot inherit a carrier or ignition from a previous scene', t => {
+  const { fx, app } = fixture(t);
+  const elements = Object.keys(LOOK);
+  for (const [i, a] of elements.entries()) for (const b of elements.slice(i + 1)) {
+    fx.show(['wind', 'fire']);
+    fx.reaction({ kind: 'reaction', elements: [a, b], position: [0, 0, 0], radius: 2, intensity: 1 });
+    assert.equal(fx.active, 1);
+    assert.deepEqual(fx.scenes[0].plan, planSpectacle([a, b].sort()));
+    fx.clear();
+    app.decals.clear();
+  }
+});
+
+test('idle warm-up never presents hidden abilities and restores visibility on a failed draw', async () => {
+  const { App } = await import('../packs/sandbox/src/core/App.js');
+  const root = new Group();
+  root.visible = false;
+  const composer = { renderToScreen: true };
+  let fail = false;
+  const host = {
+    renderer: { gl: { shadowMap: {} } },
+    contactShadows: { render() {} },
+    post: { composer, sync() {}, render() {
+      assert.equal(root.visible, true);
+      assert.equal(composer.renderToScreen, false);
+      if (fail) throw new Error('draw failed');
+    } },
+    renderLayers() { assert.equal(root.visible, false); }
+  };
+  const draw = () => App.prototype._warmDraw.call(host, [root]);
+  draw();
+  fail = true;
+  assert.throws(draw, /draw failed/);
+  assert.equal(root.visible, false);
+  assert.equal(root.frustumCulled, true);
+  assert.equal(composer.renderToScreen, true);
+});

@@ -165,6 +165,26 @@ class PlumeLayer {
 /* ------------------------------------------------------------------ bloom */
 
 let coneGeo = null;
+let basaltGeo = null;
+
+// Permafrost: two broken banks of basalt lift first. Ice wedges follow
+// the fracture from the centre out, leaving a sightline through the seam.
+function fracture(S, count) {
+  return Array.from({ length: count }, (_, i) => {
+    const side = i % 2 ? 1 : -1;
+    const t = 2 * Math.floor(i / 2) / (Math.ceil(count / 2) - 1) - 1;
+    const ridge = 1 - Math.abs(t);
+    const cut = Math.sin(i * 23.7);
+    return {
+      x: S.x + S.radius * (t * 0.95 + 0.04 * side),
+      z: S.z + S.radius * (side * (0.22 + 0.13 * ridge + 0.05 * cut) + 0.25 * t),
+      h: (0.42 + ridge * 0.84 + cut * 0.22) * (side > 0 ? 0.63 : 1),
+      w: S.radius * (0.072 + 0.018 * cut),
+      delay: Math.abs(t) * 0.38, th: side * Math.PI / 2,
+      tilt: 0.31 + 0.2 * cut, twist: cut * 0.35
+    };
+  });
+}
 const SPIKE = {
   crystal: { color: '#c9a8ff', emissive: '#7a4cff', glow: 0.55, rough: 0.12, metal: 0.1, opacity: 0.92 },
   frost: { color: '#cdeaff', emissive: '#4a9ad8', glow: 0.4, rough: 0.1, metal: 0.0, opacity: 0.88 },
@@ -214,6 +234,22 @@ class BloomLayer {
 
   retarget(S) {
     const kind = pick(S, SPIKE_ORDER) ?? 'crystal';
+    const frozen = S.elements.size === 2 && S.elements.has('earth') && S.elements.has('frost');
+    if (frozen && !this.rock) {
+      basaltGeo ??= new CylinderGeometry(0.72, 1, 1, 5).translate(0, 0.5, 0);
+      this.rock = new InstancedMesh(basaltGeo, new MeshStandardMaterial({
+        color: '#67594d', roughness: 0.94, flatShading: true
+      }), this.mesh.count);
+      this.rock.frustumCulled = false;
+      this.rock.castShadow = true;
+      this.rock.layers.set(LAYER.WORLD);
+      S.group.add(this.rock);
+      this.original = this.spikes;
+      this.spikes = fracture(S, this.mesh.count);
+      this.releaseCracks = this.ctx.app.decals.spawnOwned(DecalType.CRACK, _p.set(S.x, 0, S.z),
+        { radius: S.radius, life: this.total, intensity: 0.85,
+          colorA: new Color('#453a31'), colorB: new Color('#8fdcff'), height: 0.045 });
+    } else if (!frozen && this.rock) this.clearRock(S);
     const spec = SPIKE[kind];
     const mat = this.mesh.material;
     mat.color.set(spec.color).lerp(S.blend, 0.22);
@@ -242,7 +278,17 @@ class BloomLayer {
     const look = lookOf(this.kind);
     for (let i = 0; i < this.spikes.length; i++) {
       const s = this.spikes[i];
-      const g = Math.min(1, Math.max(0, (age - s.delay) / 0.38));
+      if (this.rock) {
+        const lift = this.ctx.reduced ? 1 : Math.min(1, Math.max(0, (age - s.delay) / 0.22));
+        _o.position.set(s.x, 0, s.z);
+        _o.rotation.set(s.tilt * Math.sin(s.th), s.twist, s.twist * 0.5);
+        const w = s.w * 1.65 * lift * (1 - out);
+        _o.scale.set(w, (0.15 + 0.35 * s.h) * lift * (1 - out), w);
+        _o.updateMatrix();
+        this.rock.setMatrixAt(i, _o.matrix);
+      }
+      const g = this.rock && this.ctx.reduced ? 1 :
+        Math.min(1, Math.max(0, (age - s.delay - (this.rock ? 0.17 : 0)) / 0.38));
       const ease = 1 + 2.4 * Math.pow(g - 1, 3) + 1.4 * Math.pow(g - 1, 2); // out-back
       const scale = Math.max(0, ease) * (1 - out);
       _o.position.set(s.x, 0, s.z);
@@ -254,6 +300,7 @@ class BloomLayer {
       this.mesh.setMatrixAt(i, _o.matrix);
     }
     this.mesh.instanceMatrix.needsUpdate = true;
+    if (this.rock) this.rock.instanceMatrix.needsUpdate = true;
     this.mesh.material.emissiveIntensity = SPIKE[this.kind].glow * (0.8 + 0.2 * Math.sin(age * 4.0)) + 1.2 * S.pulse;
     if (!this.shatter && age > this.total - 0.9) {
       this.shatter = true;
@@ -274,11 +321,21 @@ class BloomLayer {
     if (dt > 0 && (this.kind === 'frost' || S.elements.has('water')) && Math.random() < 0.55) {
       const th = Math.random() * TAU;
       _p.set(S.x + Math.cos(th) * S.radius * Math.random(), 0.15, S.z + Math.sin(th) * S.radius * Math.random());
-      this.ctx.emit('smoke', 1, { position: _p, direction: UP, speed: 0.5, spread: 0.7, size: S.radius * 0.6, life: 2.2, tint: _c.set(lookOf(S.elements.has('water') ? 'water' : 'frost').smoke) });
+      this.ctx.emit('mist', 1, { position: _p, direction: UP, speed: 0.5, spread: 0.7, size: S.radius * 0.6, life: 2.2, tint: _c.set(lookOf(S.elements.has('water') ? 'water' : 'frost').smoke) });
     }
   }
 
-  dispose(S) { this.releaseDecal?.(); S.group.remove(this.mesh); this.mesh.material.dispose(); this.mesh.dispose(); }
+  clearRock(S) {
+    if (!this.rock) return;
+    this.releaseCracks?.();
+    S.group.remove(this.rock);
+    this.rock.material.dispose();
+    this.rock.dispose();
+    this.rock = null;
+    this.spikes = this.original;
+  }
+
+  dispose(S) { this.clearRock(S); this.releaseDecal?.(); S.group.remove(this.mesh); this.mesh.material.dispose(); this.mesh.dispose(); }
 }
 
 /* ------------------------------------------------------------------- arcs */
