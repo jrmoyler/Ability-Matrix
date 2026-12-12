@@ -3037,50 +3037,66 @@
   {
    "contentId": "foundry/copper-tap",
    "contentVersion": 1,
-   "sourceCommit": "23c6463f4e7a0e4b16ffc6f32e830096019488d6",
+   "sourceCommit": "a27771f1e225e167cf09cffd7659f74eb019c68d",
    "contentFamily": "foundry-ability",
    "element": "storm",
    "mechanicalStatus": "unvalidated",
-   "visualStatus": "UNREVIEWED",
+   "visualStatus": "IN_REMEDIATION",
    "visualScore": null,
    "previousScore": null,
    "criterionScores": {},
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "proxy-only",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/phase-ii/project-ascendant/seven/before/stationary/foundry-copper-tap.webp",
+    "docs/phase-ii/project-ascendant/seven/after/stationary/foundry-copper-tap.webp",
+    "docs/phase-ii/project-ascendant/seven/before/concurrent/foundry-copper-tap.webp",
+    "docs/phase-ii/project-ascendant/seven/after/concurrent/foundry-copper-tap.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/copper-tap.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/overlap-a.webp"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
-    "Independent Ascendant review not yet performed"
+    "The two conductors merge to white at the receiver in the wider camera.",
+    "Live gameplay capture, device performance, accessibility and independent Ascendant review pending."
    ],
    "releaseEligibility": "not-eligible",
-   "owner": "unassigned",
+   "owner": "Codex",
    "name": "Copper Tap",
    "role": "tactical"
   },
   {
    "contentId": "foundry/switchyard-rain",
    "contentVersion": 1,
-   "sourceCommit": "23c6463f4e7a0e4b16ffc6f32e830096019488d6",
+   "sourceCommit": "a27771f1e225e167cf09cffd7659f74eb019c68d",
    "contentFamily": "foundry-ability",
    "element": "storm",
    "mechanicalStatus": "unvalidated",
-   "visualStatus": "UNREVIEWED",
+   "visualStatus": "IN_REMEDIATION",
    "visualScore": null,
    "previousScore": null,
    "criterionScores": {},
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "proxy-only",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/phase-ii/project-ascendant/seven/before/stationary/foundry-switchyard-rain.webp",
+    "docs/phase-ii/project-ascendant/seven/after/stationary/foundry-switchyard-rain.webp",
+    "docs/phase-ii/project-ascendant/seven/before/concurrent/foundry-switchyard-rain.webp",
+    "docs/phase-ii/project-ascendant/seven/after/concurrent/foundry-switchyard-rain.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/switchyard-rain.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/overlap-b.webp"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
-    "Independent Ascendant review not yet performed"
+    "Outer forks lose separation where the spindle crosses the feet in overlap B.",
+    "Live gameplay capture, device performance, accessibility and independent Ascendant review pending."
    ],
    "releaseEligibility": "not-eligible",
-   "owner": "unassigned",
+   "owner": "Codex",
    "name": "Switchyard Rain",
    "role": "systemic"
   },
@@ -3287,25 +3303,33 @@
   {
    "contentId": "foundry/lenticular-fault",
    "contentVersion": 1,
-   "sourceCommit": "23c6463f4e7a0e4b16ffc6f32e830096019488d6",
+   "sourceCommit": "a27771f1e225e167cf09cffd7659f74eb019c68d",
    "contentFamily": "foundry-ability",
    "element": "crystal",
    "mechanicalStatus": "unvalidated",
-   "visualStatus": "UNREVIEWED",
+   "visualStatus": "IN_REMEDIATION",
    "visualScore": null,
    "previousScore": null,
    "criterionScores": {},
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "proxy-only",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/phase-ii/project-ascendant/seven/before/stationary/foundry-lenticular-fault.webp",
+    "docs/phase-ii/project-ascendant/seven/after/stationary/foundry-lenticular-fault.webp",
+    "docs/phase-ii/project-ascendant/seven/before/concurrent/foundry-lenticular-fault.webp",
+    "docs/phase-ii/project-ascendant/seven/after/concurrent/foundry-lenticular-fault.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/lenticular-fault.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/overlap-a.webp"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
-    "Independent Ascendant review not yet performed"
+    "Foreground shards hide the lower legs and intersect the clock face in overlap A.",
+    "Live gameplay capture, device performance, accessibility and independent Ascendant review pending."
    ],
    "releaseEligibility": "not-eligible",
-   "owner": "unassigned",
+   "owner": "Codex",
    "name": "Lenticular Fault",
    "role": "systemic"
   },
@@ -4162,25 +4186,33 @@
   {
    "contentId": "foundry/proof-mark",
    "contentVersion": 1,
-   "sourceCommit": "23c6463f4e7a0e4b16ffc6f32e830096019488d6",
+   "sourceCommit": "a27771f1e225e167cf09cffd7659f74eb019c68d",
    "contentFamily": "foundry-ability",
    "element": "arcane",
    "mechanicalStatus": "unvalidated",
-   "visualStatus": "UNREVIEWED",
+   "visualStatus": "IN_REMEDIATION",
    "visualScore": null,
    "previousScore": null,
    "criterionScores": {},
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "proxy-only",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/phase-ii/project-ascendant/seven/before/stationary/foundry-proof-mark.webp",
+    "docs/phase-ii/project-ascendant/seven/after/stationary/foundry-proof-mark.webp",
+    "docs/phase-ii/project-ascendant/seven/before/concurrent/foundry-proof-mark.webp",
+    "docs/phase-ii/project-ascendant/seven/after/concurrent/foundry-proof-mark.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/proof-mark.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/overlap-b.webp"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
-    "Independent Ascendant review not yet performed"
+    "The fixed oblique seal has no camera-facing correction and tangles with the helix in overlap B.",
+    "Live gameplay capture, device performance, accessibility and independent Ascendant review pending."
    ],
    "releaseEligibility": "not-eligible",
-   "owner": "unassigned",
+   "owner": "Codex",
    "name": "Proof Mark",
    "role": "tactical"
   },
@@ -4337,25 +4369,33 @@
   {
    "contentId": "foundry/sunken-clock",
    "contentVersion": 1,
-   "sourceCommit": "23c6463f4e7a0e4b16ffc6f32e830096019488d6",
+   "sourceCommit": "a27771f1e225e167cf09cffd7659f74eb019c68d",
    "contentFamily": "foundry-ability",
    "element": "time",
    "mechanicalStatus": "unvalidated",
-   "visualStatus": "UNREVIEWED",
+   "visualStatus": "IN_REMEDIATION",
    "visualScore": null,
    "previousScore": null,
    "criterionScores": {},
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "proxy-only",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/phase-ii/project-ascendant/seven/before/stationary/foundry-sunken-clock.webp",
+    "docs/phase-ii/project-ascendant/seven/after/stationary/foundry-sunken-clock.webp",
+    "docs/phase-ii/project-ascendant/seven/before/concurrent/foundry-sunken-clock.webp",
+    "docs/phase-ii/project-ascendant/seven/after/concurrent/foundry-sunken-clock.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/sunken-clock.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/overlap-a.webp"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
-    "Independent Ascendant review not yet performed"
+    "The inner hand disappears behind foreground crystal in overlap A.",
+    "Live gameplay capture, device performance, accessibility and independent Ascendant review pending."
    ],
    "releaseEligibility": "not-eligible",
-   "owner": "unassigned",
+   "owner": "Codex",
    "name": "Sunken Clock",
    "role": "systemic"
   },
@@ -4387,50 +4427,66 @@
   {
    "contentId": "foundry/vector-slip",
    "contentVersion": 1,
-   "sourceCommit": "23c6463f4e7a0e4b16ffc6f32e830096019488d6",
+   "sourceCommit": "a27771f1e225e167cf09cffd7659f74eb019c68d",
    "contentFamily": "foundry-ability",
    "element": "motion",
    "mechanicalStatus": "unvalidated",
-   "visualStatus": "UNREVIEWED",
+   "visualStatus": "IN_REMEDIATION",
    "visualScore": null,
    "previousScore": null,
    "criterionScores": {},
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "proxy-only",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/phase-ii/project-ascendant/seven/before/stationary/foundry-vector-slip.webp",
+    "docs/phase-ii/project-ascendant/seven/after/stationary/foundry-vector-slip.webp",
+    "docs/phase-ii/project-ascendant/seven/before/concurrent/foundry-vector-slip.webp",
+    "docs/phase-ii/project-ascendant/seven/after/concurrent/foundry-vector-slip.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/vector-slip.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/overlap-b.webp"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
-    "Independent Ascendant review not yet performed"
+    "The rear chevrons cross the caster silhouette at the staged camera angle.",
+    "Live gameplay capture, device performance, accessibility and independent Ascendant review pending."
    ],
    "releaseEligibility": "not-eligible",
-   "owner": "unassigned",
+   "owner": "Codex",
    "name": "Vector Slip",
    "role": "tactical"
   },
   {
    "contentId": "foundry/spindle-rush",
    "contentVersion": 1,
-   "sourceCommit": "23c6463f4e7a0e4b16ffc6f32e830096019488d6",
+   "sourceCommit": "a27771f1e225e167cf09cffd7659f74eb019c68d",
    "contentFamily": "foundry-ability",
    "element": "motion",
    "mechanicalStatus": "unvalidated",
-   "visualStatus": "UNREVIEWED",
+   "visualStatus": "IN_REMEDIATION",
    "visualScore": null,
    "previousScore": null,
    "criterionScores": {},
    "performanceStatus": "unreviewed",
    "accessibilityStatus": "unreviewed",
    "liveArenaStatus": "proxy-only",
-   "evidenceReferences": [],
+   "evidenceReferences": [
+    "docs/phase-ii/project-ascendant/seven/before/stationary/foundry-spindle-rush.webp",
+    "docs/phase-ii/project-ascendant/seven/after/stationary/foundry-spindle-rush.webp",
+    "docs/phase-ii/project-ascendant/seven/before/concurrent/foundry-spindle-rush.webp",
+    "docs/phase-ii/project-ascendant/seven/after/concurrent/foundry-spindle-rush.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/spindle-rush.webp",
+    "docs/phase-ii/project-ascendant/seven/stage/overlap-b.webp"
+   ],
    "reviewer": null,
    "reviewDate": null,
    "outstandingDefects": [
-    "Independent Ascendant review not yet performed"
+    "The pale strands converge in silhouette at the receiver under storm lighting in overlap B.",
+    "Live gameplay capture, device performance, accessibility and independent Ascendant review pending."
    ],
    "releaseEligibility": "not-eligible",
-   "owner": "unassigned",
+   "owner": "Codex",
    "name": "Spindle Rush",
    "role": "systemic"
   },
