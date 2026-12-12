@@ -1,5 +1,6 @@
 // From repository root after installing root and sandbox dependencies.
 // node tools/capture-standard-catalog.mjs output [pack-or-uid ...] [--frames=8,24,48] [--resume] [--dist]
+// --simulate exercises selection and casts without drawing frames. Writes separate simulation records.
 // --dist serves a built sandbox. CAPTURE_DIST_DIR overrides packs/sandbox/dist.
 // --resume reuses successful matching samples. Omit it after changing a move.
 // Optional PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE select locally installed tools.
@@ -17,6 +18,9 @@ const frameOption = args.find((arg) => arg.startsWith('--frames='));
 const requestedFrames = frameOption?.slice(9).split(',').map(Number);
 if (requestedFrames?.some((f, i) => !Number.isInteger(f) || f < 1 || f <= (requestedFrames[i - 1] ?? 0)))
   throw Error('Expected ascending positive frame numbers');
+const simulate = args.includes('--simulate');
+if (simulate && (args.includes('--resume') || args.includes('--field-contact')))
+  throw Error('Simulation requires a fresh run without field-contact captures');
 const fieldContact = args.includes('--field-contact');
 const contactFields = ['matrix-expansion/antiphase', 'matrix-expansion/lagrange-trap'];
 if (fieldContact && (!filter.length || filter.some((uid) => !contactFields.includes(uid))))
@@ -152,10 +156,10 @@ async function openPage() {
 }
 async function capture(move, frames) {
   return await page.evaluate(
-    async ({move, frames, fieldContact}) => {
+    async ({move, frames, fieldContact, simulate}) => {
       const {settings} = app._vendorHost;
       matrix.clear();
-      window.gc?.();
+      if (!simulate) window.gc?.();
       app.input.keys.delete('Space');
       app.paused = false;
       app.cooldowns.clear();
@@ -164,7 +168,7 @@ async function capture(move, frames) {
       app.rig.controls.target.set(0, settings.camera.targetHeight, 0);
       app.camera.position.set(-6.5, 6, 9.5);
       app.rig.controls.update();
-      stepCatalog(180);
+      stepCatalog(simulate ? 6 : 180);
       matrix.clear();
       app.dummies.reset();
       stepCatalog(2);
@@ -227,34 +231,36 @@ async function capture(move, frames) {
         }
         stepCatalog(f - tick);
         tick = f;
-        // Three's WebGPU node frame advances on animation frames, including on
-        // its WebGL fallback. Let its postprocessing passes see a fresh frame.
-        await new Promise((resolve) => requestAnimationFrame(resolve));
-        const layered = move.pack.startsWith('vfx-shots');
-        drawCatalog(sheet, i * 480, layered);
-        if (move.pack === 'matrix-atelier') {
-          const context = sheet.getContext('2d');
-          const hasScene = () => {
-            const pixels = context.getImageData(i * 480, 0, 480, 300).data;
-            for (let pixel = 0; pixel < pixels.length; pixel += 4 * 97) {
-              if (Math.max(pixels[pixel], pixels[pixel + 1], pixels[pixel + 2]) > 24) return true;
+        if (!simulate) {
+          // Three's WebGPU node frame advances on animation frames, including on
+          // its WebGL fallback. Let its postprocessing passes see a fresh frame.
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+          const layered = move.pack.startsWith('vfx-shots');
+          drawCatalog(sheet, i * 480, layered);
+          if (move.pack === 'matrix-atelier') {
+            const context = sheet.getContext('2d');
+            const hasScene = () => {
+              const pixels = context.getImageData(i * 480, 0, 480, 300).data;
+              for (let pixel = 0; pixel < pixels.length; pixel += 4 * 97) {
+                if (Math.max(pixels[pixel], pixels[pixel + 1], pixels[pixel + 2]) > 24) return true;
+              }
+              return false;
+            };
+            for (let retry = 0; retry < 2 && !hasScene(); retry++) {
+              await new Promise((resolve) => requestAnimationFrame(resolve));
+              drawCatalog(sheet, i * 480, false);
             }
-            return false;
-          };
-          for (let retry = 0; retry < 2 && !hasScene(); retry++) {
-            await new Promise((resolve) => requestAnimationFrame(resolve));
-            drawCatalog(sheet, i * 480, false);
+            if (!hasScene()) throw Error('Empty gameplay panel at frame ' + f);
           }
-          if (!hasScene()) throw Error('Empty gameplay panel at frame ' + f);
-        }
-        if (layered) {
-          console.debug('capture: reading ' + move.uid + ' f' + f);
-          // The browser compositor presents the stacked canvases, including
-          // additive light over clear pixels that a 2D canvas can discard.
-          const image = new Image();
-          image.src = 'data:image/png;base64,' + (await window.captureLayeredViewport());
-          await image.decode();
-          sheet.getContext('2d').drawImage(image, i * 480, 0);
+          if (layered) {
+            console.debug('capture: reading ' + move.uid + ' f' + f);
+            // The browser compositor presents the stacked canvases, including
+            // additive light over clear pixels that a 2D canvas can discard.
+            const image = new Image();
+            image.src = 'data:image/png;base64,' + (await window.captureLayeredViewport());
+            await image.decode();
+            sheet.getContext('2d').drawImage(image, i * 480, 0);
+          }
         }
         const active = app.slot?.runtime?.active ?? app.abilities.active;
         const phase = active?.[0]?.phase;
@@ -275,6 +281,7 @@ async function capture(move, frames) {
           state.returned = field?.captures.filter((shot) => shot.spent).length ?? 0;
         }
         states.push(state);
+        if (simulate) continue;
         const ctx = sheet.getContext('2d');
         ctx.fillStyle = '#142331';
         ctx.fillRect(i * 480, 300, 480, 25);
@@ -298,9 +305,10 @@ async function capture(move, frames) {
           throw Error('No visible interception and payoff in the requested frames: ' + JSON.stringify(states));
         app.combat.mechanics.drill = false;
       }
+      if (simulate) return {states};
       return {jpeg: sheet.toDataURL('image/jpeg', 0.87).split(',')[1], states};
     },
-    {move, frames, fieldContact}
+    {move, frames, fieldContact, simulate}
   );
 }
 try {
@@ -322,7 +330,7 @@ try {
           ? [8, 24, 60, 108]
           : [8, 24, 48]);
     const base = join(out, move.uid.replace('/', '__')),
-      record = base + '.json';
+      record = base + (simulate ? '.simulation.json' : '.json');
     if (args.includes('--resume') && existsSync(base + '.jpg') && existsSync(record)) {
       const previous = JSON.parse(readFileSync(record));
       if (
@@ -336,7 +344,7 @@ try {
     let issue, states;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        if (!page || count >= (move.pack === 'matrix-atelier' ? 24 : 7) || pack !== move.pack) await openPage();
+        if (!page || (simulate ? count >= 155 : count >= (move.pack === 'matrix-atelier' ? 24 : 7) || pack !== move.pack)) await openPage();
         pack = move.pack;
         count++;
         errors.length = 0;
@@ -354,8 +362,10 @@ try {
           clearTimeout(timeout);
         }
         if (errors.length) throw Error(errors.join('\n'));
-        writeFileSync(base + '.part', Buffer.from(result.jpeg, 'base64'));
-        renameSync(base + '.part', base + '.jpg');
+        if (!simulate) {
+          writeFileSync(base + '.part', Buffer.from(result.jpeg, 'base64'));
+          renameSync(base + '.part', base + '.jpg');
+        }
         states = result.states;
         issue = null;
         break;
@@ -369,7 +379,7 @@ try {
     writeFileSync(
       record + '.part',
       JSON.stringify(
-        {pipelineVersion: 3, uid: move.uid, ok: !issue, ...(fieldContact ? {fieldContact: true} : {}), frames: states ?? [], ...(issue ? {issue} : {})},
+        {...(simulate ? {mode: 'simulation'} : {pipelineVersion: 3}), uid: move.uid, ok: !issue, ...(fieldContact ? {fieldContact: true} : {}), frames: states ?? [], ...(issue ? {issue} : {})},
         null,
         2
       ) + '\n'

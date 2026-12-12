@@ -32,7 +32,7 @@ import { join, resolve } from 'node:path';
 
 // Playwright is not a project dependency: use a local install if there is one,
 // otherwise the machine's global one (require honours NODE_PATH, import does not).
-const { chromium } = await import('playwright').catch(() => createRequire(import.meta.url)('playwright'));
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright').catch(() => createRequire(import.meta.url)('playwright'));
 
 const args = process.argv.slice(2);
 const flags = Object.fromEntries(args.filter((a) => a.startsWith('--')).map((a) => {
@@ -87,6 +87,7 @@ try {
   await server.listen();
   const url = server.resolvedUrls?.local?.[0] ?? `http://127.0.0.1:${port}/`;
   browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     headless: true,
     args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });

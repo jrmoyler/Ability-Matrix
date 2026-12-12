@@ -126,7 +126,7 @@ const authored = [
             float band=pow(0.5+0.5*cos(40.0*filmUv.y-8.0*clock),4.0);
             float rim=pow(1.0-filmUv.y,2.0), seam=pow(abs(cos(filmUv.x*37.699)),9.0);
             vec3 tint=mix(vec3(0.34,0.10,0.055),vec3(1.0,0.71,0.37),band);
-            gl_FragColor=vec4(tint,0.13+0.3*rim+0.15*band*seam);
+            gl_FragColor=vec4(tint,0.045+0.24*rim+0.21*band*seam);
           }`
       });
       const breaths = many(3, () => hoop(g, hot, 0, 1.15, 0, 1, 0.048));

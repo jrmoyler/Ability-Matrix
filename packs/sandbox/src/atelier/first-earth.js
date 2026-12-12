@@ -140,8 +140,10 @@ export const earthSpells=[
       a.mark('bedBlock',0,0,height-.34,z,5.9,.62,.95,0,0,0);a.mark('splitShale',3,0,height-.62,z,5.5,.4,1.15,0,0,0);
       for(let j=0;j<4;j++){
         const k=j*.58,phase=ease(ramp(t,.17+i*.16+j*.014,.41+i*.16+j*.014)),x=s*(2.32-k-(4.64-2*k)*phase);
-        a.mark(j%2?'bedBlock':'splitShale',j===3?4:j===0?3:1,x,height+.1,z,.98+.12*(j%2),.78,.92,j*.4,j*1.3+i,.16*(j-1.5));
-        boulder(a,j%3,x,height+.1,z,1.3+.12*(j%2),i*5+j,j);
+        // The .58 m pitch needs daylight between counters, even after
+        // chunky() magnifies their profile. Inlay marks the leading face.
+        a.mark('bedBlock',j===3?4:j===0?3:1,x,height+.35,z,.31,.57,.65,0,0,0);
+        a.mark('splitShale',j===3?1:5,x,height+.78,z,.24,.09,.62,0,0,0);
         dust(a,x+s*.5,z,p*(1-p)*4,3.4,2.4,i+j);
         if(p>.06&&p<.95)hit(i,x,z,.74);
       }
@@ -172,5 +174,5 @@ export const earthSpells=[
         }
       }
     }
-  },1.5)),
+  },1.15)),
 ];

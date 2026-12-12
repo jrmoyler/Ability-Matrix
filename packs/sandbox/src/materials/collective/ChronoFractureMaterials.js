@@ -401,7 +401,7 @@ export function createChronoClockMaterial() {
     u.uSweep.value = c.clockSweep;
     u.uSweepGlow.value = c.clockSweepGlow * g.glow;
     u.uCoreGlow.value = c.clockCoreGlow * g.glow;
-    u.uHaloGlow.value = c.clockHaloGlow * g.glow * g.shaderIntensity;
+    u.uHaloGlow.value = c.clockHaloGlow * 0.63 * g.glow * g.shaderIntensity;
     u.uOpacity.value = c.clockOpacity * g.opacity;
     u.uColorCore.value.copy(getColor(c.colorClockCore));
     u.uColorGlow.value.copy(getColor(c.colorClockGlow));
@@ -692,7 +692,7 @@ export function createChronoShellMaterial() {
     u.uSeed.value = state.seed ?? 0;
     u.uOpacity.value = c.shellOpacity * g.opacity;
     u.uFresnel.value = Math.max(0.2, c.shellFresnel / Math.max(g.fresnel, 0.05));
-    u.uGlow.value = c.shellGlow * g.glow;
+    u.uGlow.value = c.shellGlow * 0.7 * g.glow;
     u.uHex.value = c.shellHex * g.shaderIntensity;
     u.uHexScale.value = c.shellHexScale;
     u.uCrackScale.value = c.crackScale * g.noiseFrequency;

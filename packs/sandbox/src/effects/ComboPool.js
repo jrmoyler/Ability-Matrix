@@ -111,7 +111,7 @@ export class PoolLayer {
 
   retarget(S) {
     const has = (e) => S.elements.has(e);
-    this.molten = has('fire');
+    this.molten = has('fire') && has('earth');
     const liquid = ['poison', 'blood', 'shadow', 'earth', 'water'].find(has) ?? 'water';
     const other = [...S.elements].sort().find((e) => e !== liquid && e !== 'fire') ?? liquid;
     const deep = lookOf(this.molten && has('earth') ? 'earth' : liquid);

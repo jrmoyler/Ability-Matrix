@@ -67,13 +67,14 @@ export const shadows=[
   shadow('nightgnomon','Night Gnomon','A black sundial casts a rotating shadow. Only the sweeping hand strikes the dial face.','zone',20,3.4,2.45,(b,t,d,hit)=>{
     const q=phase(t,.16,.8),a=q*TAU-.84;
     b.put('shadeDial',0,.079,0,2.94,1,2.94,0);
+    b.put('hoop',0,.104,0,2.87,2.87,.48,1,Math.PI/2);
 
     b.put('gem',0,1.12,0,.36,1.5,.64,2,-.31);
     b.put('panel',0,.95,0,.94,.88,.78,0,0,.95,.23);
     b.put('orb',-1.30*cos(a),1.37,-1.30*sin(a),.105,.105,.105,0);
     for(let i=0;i<12;i++){
       const u=i*TAU/12,alignment=Math.max(0,1-Math.abs(Math.atan2(sin(a-u),cos(a-u)))*4.2);
-      b.put('slab',2.56*cos(u),.12,2.56*sin(u),.11,.09,.47,0,0,Math.PI/2-u);
+      b.put('slab',2.56*cos(u),.12,2.56*sin(u),.14,.12,.47,1,0,Math.PI/2-u);
       if(alignment>0){
         b.put('gem',2.55*cos(u),.18,2.55*sin(u),.12,.09+.31*alignment,.25,1,0,Math.PI/2-u);
         b.put('pinholeprint',2.55*cos(u),.14,2.55*sin(u),.66*alignment,1,.55*alignment,3);

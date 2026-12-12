@@ -197,7 +197,7 @@ export class CombatWorldBridge {
           targetIds:[targetId],parentReactionId:record.rootId
         },reaction);
       }
-      this.presentation?.accept({key:record.regionId,id:definition.id,form:definition.presentation.form,role:definition.role,element:definition.element,
+      this.presentation?.accept({key:record.regionId,eventId:record.eventId,parentId:record.parentId,id:definition.id,form:definition.presentation.form,role:definition.role,element:definition.element,
         x:position[0],y:position[1],z:position[2],intensity:p,tick:this.engine.tick,durationTicks:definition.durationTicks});
     }
     this.presentation?.advance(this.engine.tick);

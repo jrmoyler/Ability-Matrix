@@ -3,7 +3,7 @@ import { Color, Vector3 } from 'three';
 import { Dummy } from '../Dummy.js';
 import { DummyField } from '../DummyField.js';
 import { DecalType } from '../../effects/GroundDecals.js';
-import { BurstMode } from '../../effects/BurstSphere.js';
+
 import { settings, CastShape, castShapeOf, zoneRadiusOf } from '../../config/settings.js';
 import { elementOf, ELEMENT_GROUPS } from '../../config/elements.js';
 import { CombatStateManager, DEFAULT_BUDGET } from './CombatStateManager.js';
@@ -50,7 +50,6 @@ const TARGETS = 'targets';
 
 const ACCENT = Object.fromEntries(ELEMENT_GROUPS.map((g) => [g.id, g.accent]));
 const _a = new Color();
-const _b = new Color();
 const _p = new Vector3();
 const _q = new Vector3();
 
@@ -469,14 +468,11 @@ export class PackAdapter {
     if (cue.kind === 'region') this.spectacle.observeRegion(cue);
     if (cue.kind === 'reaction') {
       this.spectacle.reaction(cue);
-      this.volumes?.reaction(cue.elements, cue.position[0], cue.position[2], cue.radius, cue.intensity);
-      const [a, b] = cue.elements;
-      _a.set(ACCENT[a] ?? '#ffffff');
-      _b.set(ACCENT[b] ?? '#ffffff');
-      _p.set(cue.position[0], 0, cue.position[2]);
-      app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: cue.radius * 1.2, life: 1.1, width: 0.1, intensity: 1.2, colorA: _a, colorB: _b, height: 0.04 });
-      app.bursts.spawn(BurstMode.AIR, _p.setY(0.6), { radius: 0.2, endRadius: Math.min(3, cue.radius * 0.8), life: 0.5, intensity: 0.9, opacity: 0.35, squash: 0.4, colorA: _b, colorB: _a, colorC: _a.clone().multiplyScalar(0.3) });
-      app.shake.add(0.15 * cue.intensity, 3, 14);
+      // The spectacle already supplies a contact ring, flash and shake.
+      if (this.spectacle.enabled && !this.spectacle.reduced) {
+        this.volumes?.reaction(cue.elements, cue.position[0], cue.position[2],
+          cue.radius, Math.min(1, cue.intensity ?? 1) * this.spectacle.detail);
+      }
     } else if (cue.kind === 'region' && cue.depth > 0) {
       // A reaction's lingering field (steam, wildfire, ice …): mark it on the floor.
       _a.set(ACCENT[cue.element] ?? '#ffffff');
@@ -548,8 +544,11 @@ export class PackAdapter {
   buildEditor(gui) {
     const folder = gui.addFolder('Combat — unified state');
     folder.add(this, 'enabled').name('on');
-    folder.add(this, 'cues').name('reaction VFX');
-    folder.add(this.spectacle, 'enabled').name('combo spectacle');
+    folder.add(this, 'cues').name('reaction VFX').onChange(on => { if (!on) this.spectacle.clear(); });
+    folder.add(this.spectacle, 'enabled').name('combo spectacle').onChange(on => {
+      if (!on) this.spectacle.clear();
+    });
+    folder.add(this.spectacle, 'detail', 0.1, 1, 0.05).name('combo accents');
     this.volumes?.buildEditor(folder);
     folder.add(this.feed, 'visible').name('reaction feed');
     folder.add(this.feed, 'showBadges').name('status badges');

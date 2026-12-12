@@ -165,6 +165,7 @@ export function mantleMaterial(d, accent) {
       finish: { value: ['glass', 'ember', 'metal'].indexOf(d.material) },
       opening: { value: 0 },
       aperture: { value: 0 },
+      coverage: { value: 1 },
     },
     side: DoubleSide,
     transparent: true,
@@ -185,7 +186,8 @@ export function mantleMaterial(d, accent) {
       }`,
     fragmentShader: /*glsl*/ `
       uniform vec3 tint,secondary;
-      uniform float age,strength,style,finish,aperture;
+      uniform mat4 modelMatrix;
+      uniform float age,strength,style,finish,aperture,coverage;
       varying vec2 st;
       varying vec3 world;
       varying float radial;
@@ -224,7 +226,11 @@ export function mantleMaterial(d, accent) {
         color*=mix(.38,1.,hole);
         float peak=max(color.r,max(color.g,color.b));
         if(peak>0.9) color*=0.9/peak;
-        gl_FragColor=vec4(color,mix(.32,1.,hole));
+        // Reserve the near side of a hollow field for the receiver silhouette.
+        vec3 offset=world-modelMatrix[3].xyz;
+        float facing=dot(v.xz,offset.xz)/max(length(offset.xz),.001);
+        float cutaway=1.-aperture*.85*smoothstep(.06,.68,facing);
+        gl_FragColor=vec4(color,mix(.16,1.,hole)*cutaway*coverage);
         #include <colorspace_fragment>
       }`,
   });

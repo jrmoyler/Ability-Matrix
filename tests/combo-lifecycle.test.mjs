@@ -152,7 +152,7 @@ test('a retained bloom, nova and arc each take on the new material identity', t 
   assert.ok(!iceMaterial.color.equals(oldColor));
   fx.clear();
 
-  const nova = fx.show(['holy', 'light']).layers[0];
+  const nova = fx.show(['holy', 'light', 'arcane']).layers[0];
   const sigil = nova.sigil.material;
   fx.show(['void']);
   assert.equal(sigil.uniforms.uMode.value, 1);
@@ -162,7 +162,7 @@ test('a retained bloom, nova and arc each take on the new material identity', t 
   assert.ok(nova.novas.includes('sound'));
   fx.clear();
 
-  const arcs = fx.show(['tech', 'water']).layers.find(l => l.form === 'arcs');
+  const arcs = fx.show(['tech', 'water', 'light']).layers.find(l => l.form === 'arcs');
   const edge = arcs.mat.uniforms.uEdge.value.clone();
   fx.show(['storm']);
   assert.ok(!arcs.mat.uniforms.uEdge.value.equals(edge));
@@ -192,4 +192,128 @@ test('real landing cues respect refused pairs and same-element fields', t => {
     fx.clear();
     app.decals.clear();
   }
+});
+
+test('Permafrost replaces a fire tornado in either landing order without affecting distant scenes', t => {
+  const { fx, app } = fixture(t);
+  const land = element => fx.observeRegion({ kind: 'region', depth: 0, element,
+    shape: { kind: 'disc', x: 0, z: 0, r: 2 } });
+  for (const pair of [['frost', 'earth'], ['earth', 'frost']]) {
+    const remote = fx.show(['wind', 'earth'], { x: 20 });
+    land('wind');
+    land('fire');
+    fx.update(0.5);
+    fx.update(0.3);
+    assert.ok(app.decals.active.some(d => d.type === DecalType.SCORCH));
+    const tornado = fx.scenes[1];
+    assert.equal(tornado.plan.overlay, 'fire');
+    pair.forEach(land);
+    fx.update(0.7);
+    assert.equal(tornado.group.parent, null);
+    assert.ok(!app.decals.active.some(d => d.type === DecalType.SCORCH));
+    assert.equal(fx.active, 2);
+    assert.equal(fx.scenes[0], remote);
+    const ice = fx.scenes[1];
+    assert.deepEqual(ice.orderedElements, ['earth', 'frost']);
+    assert.deepEqual(ice.plan.forms, ['bloom']);
+    const { rock, mesh } = ice.layers[0];
+    assert.ok(rock.instanceMatrix.array.every(Number.isFinite));
+    assert.equal(rock.count, mesh.count);
+    assert.ok(app.decals.active.some(d => d.type === DecalType.CRACK));
+    fx.reaction({ kind: 'reaction', elements: pair.slice().reverse(), position: [0, 0, 0], radius: 2, intensity: 1 });
+    assert.equal(fx.scenes[1], ice);
+    fx.clear();
+    assert.equal(rock.parent, null);
+    app.decals.clear();
+  }
+});
+
+test('committed pairs cannot inherit a carrier or ignition from a previous scene', t => {
+  const { fx, app } = fixture(t);
+  const elements = Object.keys(LOOK);
+  for (const [i, a] of elements.entries()) for (const b of elements.slice(i + 1)) {
+    fx.show(['wind', 'fire']);
+    fx.reaction({ kind: 'reaction', elements: [a, b], position: [0, 0, 0], radius: 2, intensity: 1 });
+    assert.equal(fx.active, 1);
+    assert.deepEqual(fx.scenes[0].plan, planSpectacle([a, b].sort()));
+    fx.clear();
+    app.decals.clear();
+  }
+});
+
+test('idle warm-up never presents hidden abilities and restores visibility on a failed draw', async () => {
+  const { App } = await import('../packs/sandbox/src/core/App.js');
+  const root = new Group();
+  root.visible = false;
+  const composer = { renderToScreen: true };
+  let fail = false;
+  const host = {
+    renderer: { gl: { shadowMap: {} } },
+    contactShadows: { render() {} },
+    post: { composer, sync() {}, render() {
+      assert.equal(root.visible, true);
+      assert.equal(composer.renderToScreen, false);
+      if (fail) throw new Error('draw failed');
+    } },
+    renderLayers() { assert.equal(root.visible, false); }
+  };
+  const draw = () => App.prototype._warmDraw.call(host, [root]);
+  draw();
+  fail = true;
+  assert.throws(draw, /draw failed/);
+  assert.equal(root.visible, false);
+  assert.equal(root.frustumCulled, true);
+  assert.equal(composer.renderToScreen, true);
+});
+
+test('all 529 ordered inputs follow the combat tiers and preserve both materials', t => {
+  const { fx, app } = fixture(t);
+  const ids = Object.keys(LOOK);
+  const totals = [0,0,0,0,0];
+  for (const a of ids) for (const b of ids) {
+    const r = resolvePair(a,b);
+    const plan = planSpectacle([a,b]);
+    assert.deepEqual(plan, planSpectacle([b,a]));
+    assert.equal(plan.tier, r.tier);
+    assert.equal(plan.reaction, r.name);
+    const scene = fx.show([a,b]);
+    if (a === b) {
+      assert.equal(scene, null);
+      assert.deepEqual(plan.forms, []);
+      continue;
+    }
+    totals[r.tier]++;
+    if (r.tier === TIER.INCOMPATIBLE) assert.deepEqual(plan.forms, ['refusal']);
+    if (r.tier === TIER.GENERIC && r.key !== 'earth|wind') assert.deepEqual(plan.forms, ['parallel']);
+    if (r.tier <= TIER.RULE) assert.ok(!plan.forms.some(f => ['parallel','refusal'].includes(f)));
+    if (plan.forms.includes('vortex')) assert.ok(['earth|wind','fire|wind'].includes(r.key));
+    if (plan.overlay === 'fire') assert.equal(r.key,'fire|wind');
+    fx.update(.27);
+    for (const layer of scene.layers) {
+      if (layer.parts) {
+        assert.deepEqual(layer.parts.map(p => p.mesh.name.split('/')[1]), [a,b].sort());
+        for (const { mesh, ribbon } of layer.parts) {
+          assert.ok(mesh.instanceMatrix.array.every(Number.isFinite));
+          assert.ok(ribbon.geometry.attributes.position.array.every(Number.isFinite));
+        }
+      }
+      if (layer.molten) assert.equal(r.key,'earth|fire');
+    }
+    if (r.tier >= TIER.GENERIC) assert.equal(scene.pulse, 0);
+    fx.clear();
+    app.decals.clear();
+    assert.equal(scene.group.children.length,0);
+  }
+  assert.deepEqual(totals, [0,30,140,330,6]);
+});
+
+test('air cannot ignite a wet, frozen or unheated mixture', () => {
+  for (const third of ['water','frost']) {
+    assert.ok(!planSpectacle(['wind','fire',third]).forms.includes('vortex'));
+    assert.notEqual(planSpectacle(['wind','earth','fire',third]).overlay, 'fire');
+  }
+  assert.deepEqual(planSpectacle(['motion','time']).forms, ['echo']);
+  assert.deepEqual(planSpectacle(['motion','gravity']).forms, ['orbit']);
+  assert.deepEqual(planSpectacle(['wind','poison']).forms, ['sweep','plume']);
+  assert.deepEqual(planSpectacle(['wind','frost']).forms, ['sweep','bloom']);
 });

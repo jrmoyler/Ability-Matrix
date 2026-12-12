@@ -34,7 +34,12 @@ function withBentSpace(spec) {
     build(group) {
       const state = spec.build(group);
       state.bentGroup = group;
-      state.bent = new GravitySignature(null, group, spec.id, { defaults: bent.set });
+      // The authored moon, plates and jaws carry the mass. A second black
+      // core and full-strength grid covered those silhouettes at contact.
+      state.bent = new GravitySignature(null, group, spec.id, { defaults: {
+        ...bent.set, gsMass: 0, gsWell: .24, gsGlow: .8, gsRings: 6,
+        gsSpokes: 14, gsLens: .36, gsRing: bent.set.gsRing * .46
+      } });
       return state;
     },
     update(state, t, reach, strike) {

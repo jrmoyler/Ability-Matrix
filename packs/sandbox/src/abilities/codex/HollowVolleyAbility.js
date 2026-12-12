@@ -268,6 +268,10 @@ export class HollowVolleyAbility extends Ability {
     const implodeDelay = c.implodeDelay * life;
     const implodeTime = Math.max(0.02, c.implodeTime * life);
     const close = committed ? Easing.inOutCubic(saturate((fadeT - c.wellCloseAt) / Math.max(0.05, 2 - c.wellCloseAt))) : 0;
+    // _partPoint spaces landings evenly along a diagonal. Keep the jagged
+    // outer lip inside half a step even when the player aims close.
+    const spacing = Math.hypot(this.length, 2 * c.sweep) / n;
+    const wellSize = n === 1 ? c.wellRadius : Math.min(c.wellRadius, spacing * 0.46);
     let lipHeat = 0;
     for (let i = 0; i < MAX_SEEDS; i++) {
       const r = this._seedRecs[i];
@@ -324,7 +328,7 @@ export class HollowVolleyAbility extends Ability {
       }
       // The well opens as the husk goes, turns for the linger, folds shut in the fade.
       const open = Easing.outCubic(saturate((k - implodeDelay - implodeTime * 0.55) / Math.max(0.02, c.wellOpen * life)));
-      const radius = c.wellRadius * open * (1 - close);
+      const radius = wellSize * open * (1 - close);
       const heat = 1 - saturate((k - implodeDelay - implodeTime) / (1.6 * life)) * 0.7;
       r.well.visible = radius > 0.02 && c.wellOpacity > 0.01;
       if (r.well.visible) {
@@ -339,7 +343,7 @@ export class HollowVolleyAbility extends Ability {
         r.lip.rotation.y = r.dice;
         const rise = Easing.outBack(saturate(open * 1.1));
         // The lip mesh is ~0.18 tall at its crest: scale it to `wellLip` × the well radius.
-        r.lip.scale.set(radius, (c.wellLip * c.wellRadius * rise * (1 - 0.85 * close)) / 0.18, radius);
+        r.lip.scale.set(radius * 0.84, (c.wellLip * radius * rise * 0.52) / 0.18, radius * 0.84);
         lipHeat = Math.max(lipHeat, heat * (1 - close));
       }
     }

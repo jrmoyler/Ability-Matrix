@@ -1142,7 +1142,8 @@ const STONE_FRAGMENT = /* glsl */ `
 
     vec3 col = albedo * (uAmbient + ndl * 1.05) * (1.0 - 0.32 * pit);
     col += uColorTint * spec * (0.4 + 0.6 * (1.0 - depthT));
-    col += uColorBody * fres * 0.8;
+    col += mix(uColorBody, uColorTint, 0.49 + 0.27 * heat) * fres * (0.72 + 0.68 * ndl);
+    col *= 1.0 - 0.22 * (1.0 - ndl) * (1.0 - fres);
     float flicker = 0.75 + 0.25 * sin(uTime * 9.0 + vo.y * 20.0);
     vec3 hot = mix(uColorBody * 1.6, uColorCore * 1.4, heat * heat);
     col += hot * seam * heat * uCrackGlow * flicker * uShaderIntensity;
@@ -1238,7 +1239,8 @@ const BLUR_FRAGMENT = /* glsl */ `
     float band = smoothstep(vBlur.z, vBlur.z + 0.35, r) * (1.0 - smoothstep(0.78, 1.0, r)) * smoothstep(0.0, 0.9, r);
     // Combed into fine streaks by radius: the grain of a fast whirl.
     float comb = 0.6 + 0.4 * snoise(vec3(r * 22.0, behind * 1.5, vBlur.y * 0.1));
-    float k = smear * band * comb;
+    // Keep a short hot leading edge even where the comb cuts a deep groove.
+    float k = smear * band * mix(comb, 1.0, 0.64 * smear);
     vec3 col = gradient4(uColorDeep, uColorBody, uColorTint, uColorCore, clamp(k * 1.25, 0.0, 1.0));
     gl_FragColor = vec4(col * k * uOpacity * vBlur.x * uGlobalGlow, 1.0);
   }
@@ -1339,7 +1341,7 @@ const CRATER_FRAGMENT = /* glsl */ `
       float cr = s * uCrater * grow;
       // The crater: a filled bowl, deepest in the middle, a heaped lip.
       float bowl = 1.0 - smoothstep(cr * 0.15, cr, dist);
-      float lip = exp(-pow((dist - cr * 1.05) / max(0.02, cr * 0.22), 2.0));
+      float lip = exp(-pow(abs(dist - cr * 1.05) / max(0.02, cr * 0.22), 2.0));
       // The spin scuff: the pointed tips scribe a filled, finely grained disc.
       float scuffR = s * 1.05;
       float scuff = (1.0 - smoothstep(scuffR * 0.85, scuffR, dist)) * (0.55 + 0.45 * snoise(vec3(dist * 30.0, atan(d.y, d.x) * 0.5, R.w)));
@@ -1347,7 +1349,7 @@ const CRATER_FRAGMENT = /* glsl */ `
       float g = segDist(p, T.xy, R.xy);
       float gw = s * uGouge;
       float gouge = (1.0 - smoothstep(gw * 0.3, gw, g)) * (0.6 + 0.4 * snoise(vec3(p * 6.0, 1.0)));
-      float gougeLip = exp(-pow((g - gw) / max(0.02, gw * 0.35), 2.0)) * 0.6;
+      float gougeLip = exp(-pow(abs(g - gw) / max(0.02, gw * 0.35), 2.0)) * 0.6;
       // Radial cracks out of the crater, glowing while the stone is hot.
       float ang = atan(d.y, d.x);
       float crackN = abs(snoise(vec3(ang * 3.2 + float(i) * 5.0, dist * 0.6, float(i))));
@@ -1369,7 +1371,11 @@ const CRATER_FRAGMENT = /* glsl */ `
     vec3 col = mix(uColorDeep * 2.2 + vec3(0.03), uColorDeep * 0.6, clamp(dark * 0.95 + grain * 0.25, 0.0, 1.0));
     float sun = 0.55 + 0.45 * max(uLightDir.y, 0.0);
     // The heaped lip: lighter dust, not a glowing ring.
-    col = mix(col, mix(uColorDeep, uColorTint, 0.12) * sun, rim * (1.0 - dark) * 0.5);
+    col = mix(col, mix(uColorDeep, uColorTint, 0.24 + 0.24 * grain) * sun, rim * (1.0 - dark) * 0.83);
+    // Broken sun-facing bank and a cool lee side survive the dust.
+    float slope = dot(p / max(length(p), 0.001), uLightDir.xz);
+    col *= 1.0 + rim * slope * 0.48;
+    col += uColorTint * rim * smoothstep(0.1, 0.65, slope) * grain * 0.26;
     float flick = 0.8 + 0.2 * sin(uTime * 7.0 + p.x * 3.0 + p.y * 2.0);
     col += mix(uColorBody, uColorTint, hot * hot) * hot * uGlow * flick * uShaderIntensity;
     float alpha = clamp(cover * uOpacity, 0.0, 1.0);

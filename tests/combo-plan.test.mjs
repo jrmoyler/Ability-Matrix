@@ -21,11 +21,11 @@ test('wind + earth is a dust vortex; fire ignites it (the reference sequence)', 
   assert.equal(fire.key, planSpectacle(['wind', 'fire', 'earth']).key);
 });
 
-test('only wind or motion makes a tornado; fire on it ignites it', () => {
+test('only wind carries a tornado; fire on it ignites it', () => {
   const p = planSpectacle(['wind', 'earth', 'fire']);
   assert.deepEqual([p.forms[0], p.base, p.overlay], ['vortex', 'earth', 'fire']);
   assert.equal(planSpectacle(['wind', 'fire']).base, 'wind');
-  const all = Object.keys(LOOK).filter((e) => e !== 'wind' && e !== 'motion');
+  const all = Object.keys(LOOK).filter((e) => e !== 'wind');
   for (const a of all) for (const b of all) {
     if (a >= b) continue;
     assert.ok(!planSpectacle([a, b]).forms.includes('vortex'), `${a}+${b} must not be a tornado`);
@@ -37,12 +37,12 @@ test('pairs draw what they would physically do', () => {
   assert.deepEqual(forms('fire', 'water'), ['plume']);      // steam
   assert.deepEqual(forms('earth', 'fire'), ['pool', 'plume']); // lava with flame and smoke
   assert.deepEqual(forms('earth', 'water'), ['pool']);      // mud
-  assert.deepEqual(forms('fire', 'shadow'), ['plume']);     // black flame
+  assert.deepEqual(forms('fire', 'shadow'), ['parallel']);  // no fused gameplay effect
   assert.deepEqual(forms('nature', 'fire'), ['plume', 'bloom']); // burning thorns
   assert.deepEqual(forms('storm', 'water'), ['arcs', 'pool']);   // electrified water
   assert.deepEqual(forms('frost', 'water'), ['pool', 'bloom']); // a freezing pool
   assert.deepEqual(forms('frost', 'earth'), ['bloom']);
-  assert.deepEqual(forms('holy', 'void'), ['nova']);
+  assert.deepEqual(forms('holy', 'void'), ['implosion']);
 });
 
 test('every pair of elements draws something', () => {

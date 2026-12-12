@@ -9,7 +9,7 @@ validated by `tools/ascendant-quality-gate.mjs`.
 | `contentId` | string | Stable public ID (unique; duplicates rejected) |
 | `contentVersion` | number | Content version |
 | `sourceCommit` | string | Commit the evidence was captured against; mismatch with current commit = stale evidence |
-| `contentFamily` | enum | `catalyst-reaction` \| `metamorphosis-mutation` \| `foundry-ability` \| `shipped-castable` |
+| `contentFamily` | enum | `catalyst-reaction` \| `metamorphosis-mutation` \| `foundry-ability` \| `shipped-castable` \| `shipped-mechanic` |
 | `element` | string | Canonical element ID |
 | `mechanicalStatus` | string | `unvalidated` \| `validated` |
 | `visualStatus` | enum | `UNREVIEWED` \| `IN_REMEDIATION` \| `MECHANICALLY_VALIDATED` \| `VISUALLY_REVIEWED` \| `PERFORMANCE_REVIEWED` \| `APPROVED` \| `BLOCKED` |
@@ -23,8 +23,16 @@ validated by `tools/ascendant-quality-gate.mjs`.
 | `reviewDate` | string\|null | ISO date |
 | `outstandingDefects` | string[] | Must be empty for APPROVED |
 | `releaseEligibility` | string | `not-eligible` \| `eligible` |
+| `previousScore` | number or null | Historical grade for the same UID. Excluded from approval calculations. |
+| `previousReview` | optional object | Historical scorecard source, evidence path and sheet row. Look up the original note and hash by contentId. |
 | `owner` | string | Implementing owner |
 
 Approval rules are enforced in code, not prose: see the gate tool and its
 tests. CI cannot judge artistry; it enforces that approval claims carry the
 required human review fields and fresh evidence.
+
+For selectable content, optional `mechanicalValidation` stores the tested
+runtime revision in `sourceCommit` and the repository path of the activation
+log in `evidence`. Look up the record by matching its `uid` to `contentId`.
+This revision is separate from the visual review revision. Keep pending
+defects and all review fields intact when refreshing technical evidence.

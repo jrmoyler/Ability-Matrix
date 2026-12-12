@@ -38,7 +38,7 @@ export function createLabStage(host) {
     if (!def?.role || !record.resolution.consequence?.activated) return;
     const x = record.regionId === 'west' ? -1.7 : record.regionId === 'east' ? 1.7 : 0;
     presentation.accept({
-      key: record.eventId, id: def.id, form: def.presentation.form, element: def.element, role: def.role,
+      key: record.eventId, eventId: record.eventId, parentId: record.parentId, id: def.id, form: def.presentation.form, element: def.element, role: def.role,
       x, y: .035, z: 0, intensity: record.intensity, tick: record.tick,
       durationTicks: def.durationTicks, directionX: x < 0 ? -1 : 1, directionZ: 0,
     });

@@ -150,3 +150,26 @@ test('skipping intermediate visual frames preserves the sampled product and term
     sparse.dispose();
   }
 });
+
+test('propagated accents follow their live parent and clear on pooled reuse', (t) => {
+  const fx = new ReactionPresentation(new Group(), {capacity: 2, reducedMotion: () => false});
+  t.after(() => fx.dispose());
+  const primary = SIGNATURE_REACTIONS.find(d => d.product === 'wick-bridge');
+  const secondary = SIGNATURE_REACTIONS.find(d => d.product === 'grounding-comb');
+  fx.accept({...event(primary, 'west'), eventId:'origin'});
+  fx.accept({...event(secondary, 'east'), eventId:'hop', parentId:'origin', x:3, tick:4});
+  const origin = fx.active.get('west'), child = fx.active.get('east');
+  assert.ok(child.mesh.scale.x < origin.mesh.scale.x);
+  assert.equal(child.mesh.rotation.y, Math.PI / 2);
+  assert.equal(child.foot.rotation.z, child.mesh.rotation.y);
+  assert.ok(child.u.uMovement.value > 0);
+  assert.equal(child.accent.material.uniforms.uLink, child.u.uLink);
+  assert.ok(Math.abs(child.u.uLink.value * child.mesh.scale.x - 2) < 1e-6);
+  fx.accept({...event(primary, 'east'), eventId:'new', x:3, tick:5});
+  assert.equal(child.u.uLink.value, 0);
+  assert.equal(child.u.uMovement.value, 0);
+  assert.equal(child.mesh.scale.x, origin.mesh.scale.x);
+  fx.end('west');
+  fx.accept({...event(secondary, 'east'), parentId:'origin', x:3, tick:6});
+  assert.equal(child.u.uLink.value, 0);
+});

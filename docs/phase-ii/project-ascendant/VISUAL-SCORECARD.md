@@ -1,15 +1,7 @@
-# Visual Scorecard (Ascendant)
+# Ascendant visual scorecard
 
-The authoritative scorecard is machine-readable:
-quality-manifests.json (one row per entry: previous score where the
-inherited scorecards recorded one, baseline evidence, deficiencies,
-corrections, updated evidence, ten criterion scores, overall, reviewer,
-review date, approval status, blockers). At this PR's baseline every
-entry is UNREVIEWED with visualScore null — the inherited integer scores
-( Catalyst 5–8, Metamorphosis 6–8, Foundry ≤7 pre-readability-pass) are
-recorded as previousScore context, not carried forward as Ascendant
-scores. No entry meets the 9/10 floor, none is approved, and no score
-was assigned by the implementing agent. Independent review of fresh
-gameplay motion (not stills, not lab isolation alone, including
-representative concurrent encounters) is the only path to VISUALLY_REVIEWED
-and APPROVED.
+[Quality cards](quality-manifests.json) · [Historical score mapping](SHIPPED-CATALOG-AUDIT.md) · [PR 57 captures](../../review57/README.md)
+
+All 423 shipped castables have historical scores. Five entries are in remediation, including four castables and Smart Seeker. The other 602 entries await formal Ascendant review. No independent approvals are recorded.
+
+The prior score is evidence of an earlier review. A current visual score requires independent gameplay motion review under the [ten-criterion rubric](QUALITY-RUBRIC.md).

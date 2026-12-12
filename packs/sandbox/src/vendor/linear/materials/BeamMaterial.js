@@ -589,7 +589,7 @@ export function createBeamMaterial(pass = BeamPass.CORE) {
     u.uShellFill.value = c.shellFill;
     u.uHaloRim.value = c.haloRim;
 
-    u.uMouthGlow.value = c.mouthGlow;
+    u.uMouthGlow.value = c.mouthGlow * 0.65;
     u.uMouthLength.value = c.mouthLength;
     u.uTipGlow.value = c.tipGlow;
     u.uTipLength.value = c.tipLength;
@@ -650,7 +650,7 @@ export function createBeamMaterial(pass = BeamPass.CORE) {
       default:
         u.uRadiusScale.value = 1;
         u.uPassOpacity.value = c.orbOpacity;
-        u.uGlow.value = c.orbGlow;
+        u.uGlow.value = c.orbGlow * 0.69;
         break;
     }
 

@@ -1,13 +1,5 @@
-# Shipped Catalog Audit
+# Shipped catalog audit
 
-Method: every live entry in presets/catalog.json is enumerated into
-quality-manifests.json by tools/ascendant-inventory.mjs and classified
-A–G (A approved ≥9; B minor corrective; C substantial visual; D mechanical;
-E performance; F accessibility; G blocked by missing evidence). At
-baseline every entry is G/UNREVIEWED: representative sampling was used in
-prior projects, and Ascendant does not claim catalog approval from
-samples. Final approval requires an individual inventory row plus
-evidence per entry. The five advanced mechanic families (Covenant
-Weaving, Sovereign Stances, Resonant Counters, Worldshaping, Convergence
-Casting) are audited as shipped castables; public IDs, authored
-identities, mechanical behavior and pinned assets are preserved.
+The Ascendant inventory follows the 423 shipped UIDs in the [legacy inventory](../project-demiurge/legacy-inventory.csv). For historical scores, 308 match the [catalog review](../../castables/handoff/catalog-nine/README.md) and 115 match the [Atelier review](../../castables/handoff/atelier-review/scorecard.json). The catalog review also contains 115 mechanics outside this inventory. Their scores remain attached to their original IDs.
+
+The inventory generator matches exact UIDs and verifies each archived image against its SHA-256 digest. Each shipped card stores the prior score, scorecard path, capture path and sheet row. Current review evidence and release eligibility follow the [Ascendant rubric](QUALITY-RUBRIC.md).

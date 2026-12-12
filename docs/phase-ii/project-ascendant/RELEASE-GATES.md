@@ -42,3 +42,39 @@ not platform-block merges.
   no manifest or an `UNREVIEWED` manifest marked release-eligible fails
   review), but catalog-addition diffing is a reviewer duty until a catalog
   hook is added.
+
+## Selectable catalog
+
+Run `node tools/certify-catalog.mjs <reviewed-source-commit>` for a release
+decision covering the selectable castables and mechanics. A pending entry,
+omitted ID, duplicate, family mismatch or invalid approval fails this command.
+The schema check above permits work in progress. Reviewers must still verify
+identity, gameplay evidence and scores directly.
+
+To refresh activation evidence, start from a clean runtime checkout, install
+the pack dependencies and use a new output directory. If the build refreshed
+generated catalog timestamps, verify and revert those timestamp changes first.
+
+```sh
+npm run build
+out=$(mktemp -d)
+node tools/capture-standard-catalog.mjs "$out" --simulate --dist
+node tools/record-catalog-validation.mjs "$out"
+node tools/check-review57.mjs
+node tools/ascendant-quality-gate.mjs
+```
+
+The recorder runs the mechanic tests itself. It requires one successful
+simulation per live castable. A buff command can succeed without occupying
+an active slot. This procedure does not measure image quality or performance.
+
+Run the audio and mobile layout checks separately in a built sandbox with Playwright.
+
+```sh
+node tools/capture-mechanics.mjs "$out" --dist --audio-only
+node tools/capture-mechanics.mjs "$out" --dist --picker-only
+```
+
+The audio check renders one OfflineAudioContext per preset and rejects silence,
+out-of-range peaks and duplicate waveforms. The picker check counts the buttons
+under each filter at 390 × 844 and hit-tests the first and last of each list.

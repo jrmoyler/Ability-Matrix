@@ -101,3 +101,34 @@ test('a cancelled cast clears its budget without drawing an endpoint; a finished
   assert.deepEqual(impacts, [[10, 0], [10, 0]]);
   fx.dispose();
 });
+
+test('wide reaction layers share exposure and release it on reuse for all ordered pairs', () => {
+  const fx = new ElementVolumetrics({});
+  for (const a of ELEMENT_IDS) for (const b of ELEMENT_IDS) {
+    if (a === b) continue;
+    fx.reaction([a, b], 0, 0, 4);
+    const gain = fx.live.reduce((sum, v) => sum + v.mesh.material.uniforms.uIntensity.value, 0);
+    assert.ok(gain > 0 && gain <= .2, a + '/' + b);
+    fx.clear();
+    const small = fx.spawn(volumeLayers(a, 'impact')[0], 0, 0, .1);
+    assert.equal(small.mesh.material.uniforms.uIntensity.value, 1);
+    fx.clear();
+  }
+  fx.dispose();
+});
+
+test('overlap attenuates a local cluster without dimming a distant cast or compounding', () => {
+  const fx = new ElementVolumetrics({});
+  const layer = volumeLayers('water', 'impact')[0];
+  const near = fx.spawn(layer, 0, 0, .5);
+  const far = fx.spawn(layer, 12, 0, .5);
+  fx.spawn(layer, 0, 0, .5);
+  fx.update(.25);
+  const intensity = v => v.mesh.material.uniforms.uIntensity.value;
+  const first = intensity(near);
+  assert.ok(first > 0 && first < intensity(far));
+  assert.equal(intensity(far), 1);
+  fx.update(0);
+  assert.equal(intensity(near), first);
+  fx.dispose();
+});

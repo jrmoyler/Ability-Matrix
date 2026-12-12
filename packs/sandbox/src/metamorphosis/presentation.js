@@ -30,7 +30,7 @@
  * arrangement for their duration and colour/shape changes cross-fade at once.
  */
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Group, IcosahedronGeometry,
+  AdditiveBlending, CustomBlending, OneMinusDstColorFactor, OneFactor, BufferAttribute, BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Group, IcosahedronGeometry,
   InstancedBufferAttribute, InstancedBufferGeometry, Mesh, NormalBlending, OctahedronGeometry, PlaneGeometry, PointLight,
   ShaderMaterial, Vector3
 } from 'three';
@@ -82,7 +82,7 @@ const NOISE = /* glsl */ `
 const bodyVertex = /* glsl */ `
   uniform vec4 uShape;
   uniform float uTime, uStability, uMorph, uEthereal, uGrounded, uStill, uRing, uSeed;
-  varying vec3 vNormalW, vViewW, vLocal;
+  varying vec3 vNormalW, vViewW, vLocal, vSurface;
   varying float vFacet;
   ${NOISE}
   void main(){
@@ -109,9 +109,13 @@ const bodyVertex = /* glsl */ `
     float nz = vnoise(n * 3.1 + vec3(uSeed, uTime * .7, 0.));
     p += n * (unstable * .22 * (nz - .5) + wave * .16 * sin(dot(n, vec3(0, 0, 1)) * 9. - uMorph * 12.));
     p.y = mix(p.y, p.y * .25 - .1, uGrounded);
+    // Keep the lens above the floor when the transformation wave runs
+    // through it. The lower surface otherwise z-fights with world decals.
+    p.y = mix(p.y, max(.012, .075 + .54 * p.y), uShape.y);
     vLocal = p;
     vec4 world = modelMatrix * vec4(p, 1.);
-    vNormalW = normalize(mat3(modelMatrix) * n);
+    vSurface = world.xyz;
+    vNormalW = normalize((vec4(normalMatrix * n, 0.) * viewMatrix).xyz);
     vViewW = cameraPosition - world.xyz;
     gl_Position = projectionMatrix * viewMatrix * world;
   }`;
@@ -119,15 +123,15 @@ const bodyVertex = /* glsl */ `
 const bodyFragment = /* glsl */ `
   uniform vec3 uColorA, uColorB, uColorC;
   uniform float uTime, uMix, uEnergy, uStability, uMorph, uEthereal, uDissolve, uStill, uSeed, uOpacity, uGrey, uWide;
-  varying vec3 vNormalW, vViewW, vLocal;
+  varying vec3 vNormalW, vViewW, vLocal, vSurface;
   varying float vFacet;
   ${NOISE}
   void main(){
     vec3 v = normalize(vViewW);
     vec3 nrm = normalize(vNormalW);
-    vec3 flatN = normalize(cross(dFdx(vLocal), dFdy(vLocal)));
+    vec3 flatN = normalize(cross(dFdx(vSurface), dFdy(vSurface)));
     nrm = normalize(mix(nrm, flatN * sign(dot(flatN, v)), vFacet * .85));
-    float fres = pow(1. - abs(dot(nrm, v)), 2.2);
+    float fres = pow(max(0., 1. - abs(dot(nrm, v))), 2.2);
     float flow = (1. - uStill) * uTime * 1.6;
     float n1 = vnoise(vLocal * 4.2 + vec3(0., 0., -flow) + uSeed);
     float n2 = vnoise(vLocal * 9.5 + vec3(flow * .6, 0., 0.) + uSeed * 1.7);
@@ -138,11 +142,17 @@ const bodyFragment = /* glsl */ `
     vec3 core = mix(uColorB, vec3(1.), .15);
     float inner = pow(abs(dot(nrm, v)), 3.);
     // wide ground fields keep their element body colour; only the rim burns hot
-    vec3 col = mix(body, core, inner * (.45 + .5 * uEnergy) * (1. - .75 * uWide));
-    col += core * fres * (.7 + .6 * uEnergy);
-    float crack = smoothstep(.93, .985, fract(n2 * 7. + n1 * 3.)) * (1. - uStability);
-    col += core * crack * 1.4;
-    float sweep = smoothstep(.1, 0., abs(fract(vLocal.z * .5 + .5 - uMorph) - .5)) * uMorph;
+    vec3 col = mix(body, core, inner * (.22 + .32 * uEnergy) * (1. - .75 * uWide));
+    col += core * fres * (.45 + .36 * uEnergy);
+    // Preserve a thin luminous boundary between parents as the seam migrates.
+    float joinLight = 4.*vein*(1.-vein)*smoothstep(0.,.12,uMix);
+    float fault = n2*3. + n1*1.7;
+    float pixel = max(.012,fwidth(fault));
+    float fissure = abs(fract(fault)-.5);
+    float crack = (1.-smoothstep(.01,.01+pixel,fissure))*(1.-smoothstep(.06,.36,pixel));
+    col *= .82 + .24*n1;
+    col += core*(crack*(1.-uStability)*.93 + joinLight*.48);
+    float sweep = (1.-smoothstep(0.,.1,abs(fract(vLocal.z*.5+.5-uMorph)-.5)))*uMorph;
     col = mix(col, core * 1.3, sweep * .8);
     // decay: colour drains to grey ash
     col = mix(col, vec3(dot(col, vec3(.3, .55, .15))) * .7, uGrey);
@@ -158,7 +168,7 @@ const bodyFragment = /* glsl */ `
     col = mix(col, col * (0.82 / max(peak, 0.82)), uWide * step(0.82, peak));
     float d = n1 * .6 + n2 * .4;
     if (d < uDissolve) discard;
-    col += core * smoothstep(uDissolve + .06, uDissolve, d) * step(.001, uDissolve) * 1.5;
+    col += core * (1. - smoothstep(uDissolve, uDissolve + .06, d)) * step(.001, uDissolve) * 1.5;
     gl_FragColor = vec4(col, alpha * uOpacity);
     #include <colorspace_fragment>
   }`;
@@ -181,15 +191,15 @@ const glowFragment = /* glsl */ `
     float r = length(vUv);
     float a = exp(-r * r * 5.) * (1. - smoothstep(.75, 1., r));
     float core = exp(-r * r * 40.);
-    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .35), a * vCol.a * .8);
+    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .35), a * vCol.a * .46);
     #include <colorspace_fragment>
   }`;
 const smokeFragment = /* glsl */ `
   varying vec2 vUv; varying vec4 vCol;
   void main(){
     float r = length(vUv);
-    float a = smoothstep(1., .2, r);
-    gl_FragColor = vec4(vCol.rgb, a * a * vCol.a);
+    float a = (1. - smoothstep(.2, 1., r));
+    gl_FragColor = vec4(vCol.rgb, a * a * vCol.a * .76);
     #include <colorspace_fragment>
   }`;
 
@@ -211,8 +221,8 @@ const segFragment = /* glsl */ `
   varying float vS; varying vec4 vCol;
   void main(){
     float a = 1. - vS * vS;
-    float core = smoothstep(.5, 0., abs(vS));
-    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .45), a * a * vCol.a);
+    float core = (1. - smoothstep(0., .5, abs(vS)));
+    gl_FragColor = vec4(mix(vCol.rgb, vec3(1.), core * .17), a * a * vCol.a * .76);
     #include <colorspace_fragment>
   }`;
 
@@ -238,10 +248,10 @@ const bladeFragment = /* glsl */ `
   varying vec2 vUv; varying vec4 vA; varying vec3 vB;
   void main(){
     float edge = 1. - abs(vUv.x);
-    float a = smoothstep(0., .55, edge) * smoothstep(1., .7, vUv.y) * smoothstep(0., .08, vUv.y);
+    float a = smoothstep(0., .55, edge) * (1. - smoothstep(.7, 1., vUv.y)) * smoothstep(0., .08, vUv.y);
     vec3 col = mix(vA.rgb, vB, smoothstep(.1, .9, vUv.y));
-    col = mix(col, vec3(1.), smoothstep(.75, 1., edge) * .35);
-    gl_FragColor = vec4(col, a * vA.a);
+    col = mix(col, vec3(1.), smoothstep(.75, 1., edge) * .15);
+    gl_FragColor = vec4(col, a * vA.a * .72);
     #include <colorspace_fragment>
   }`;
 
@@ -293,17 +303,23 @@ const ringFragment = /* glsl */ `
   varying vec2 vUv; varying vec4 vCol; varying vec3 vDash; varying float vThick;
   void main(){
     float r = length(vUv);
+    float pixel = max(.001,fwidth(r));
     if (r > 1.) discard;
     float a;
-    if (vThick >= 1.) a = (.25 + .75 * r * r) * smoothstep(1., .9, r);
+    if (vThick >= 1.) a = (.12 + .49 * r * r) * (1. - smoothstep(.9, 1., r));
     else {
       float w = max(vThick, .02);
-      a = smoothstep(1. - w - .04, 1. - w * .5, r) * smoothstep(1., 1. - w * .5, r);
+      // Thin inner cutting edge and a softer trailing band. Keep the
+      // outside radius fixed so the marked reach stays truthful.
+      float d = 1.-r;
+      float edge = 1.-smoothstep(.002,.008+pixel,abs(d-.014));
+      float trail = 1.-smoothstep(.0,w+.02,abs(d-w*.62));
+      a = (.68*edge + .32*trail)*smoothstep(0.,pixel,d);
     }
     if (vDash.x > 0.) {
       float ang = atan(vUv.y, vUv.x) / 6.2831853 + .5;
       float f = fract(ang * vDash.x + vDash.y);
-      a *= smoothstep(vDash.z, vDash.z - .05, f);
+      a *= (1. - smoothstep(vDash.z - .05, vDash.z, f));
     }
     gl_FragColor = vec4(vCol.rgb, a * vCol.a);
     #include <colorspace_fragment>
@@ -345,7 +361,15 @@ class Pool {
     g.instanceCount = 0;
     this.base = base;
     this.geometry = g;
-    this.material = new ShaderMaterial({ uniforms, vertexShader, fragmentShader, transparent, depthWrite, depthTest, blending, side: DoubleSide });
+    // Screen the luminous pools in the target colour space. Overlapping
+    // strands retain hue and detail rather than saturating at a sum of one.
+    const luminous = blending === AdditiveBlending;
+    this.material = new ShaderMaterial({
+      uniforms, vertexShader, transparent, depthWrite, depthTest, side: DoubleSide,
+      fragmentShader: luminous ? fragmentShader.replace('#include <colorspace_fragment>',
+        '#include <colorspace_fragment>\n gl_FragColor.rgb *= clamp(gl_FragColor.a, 0., 1.);') : fragmentShader,
+      ...(luminous ? { blending: CustomBlending, blendSrc: OneMinusDstColorFactor, blendDst: OneFactor } : { blending })
+    });
     this.mesh = new Mesh(g, this.material);
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = renderOrder;
@@ -781,7 +805,7 @@ export class MetamorphosisPresentation {
       for (let i = 0; i < n; i++) P.ring(this._tmp[1].copy(at).addScaledVector(side, (i / (n - 1) - 0.5) * rec.len * 0.92), UP, 0.75, 1, rec.colA, 0.3 * fade);
     } else if (rec.flat) {
       const R = rec.body;
-      P.ring(at, UP, R * 1.05, 0.1, rec.colB, 0.75 * fade);
+      P.ring(at, UP, R * 1.05, 0.06, rec.colA, 0.68 * fade);
       P.ring(at, UP, R, 1, rec.colA, 0.32 * fade);
     } else {
       P.ring(at, UP, rec.body * 1.7, 1, rec.colA, 0.28 * fade);
@@ -831,7 +855,28 @@ export class MetamorphosisPresentation {
   /** Bounding region of what is drawn (bodies, live stagings) for camera framing. */
   focus() {
     const pts = [];
-    for (const rec of this.records.values()) if (rec.pos && !rec.hidden) pts.push([rec.pos.x, rec.pos.z, Math.max(rec.r, rec.len / 2)]);
+    for (const rec of this.records.values()) {
+      if (!rec.pos || rec.hidden) continue;
+      const m = rec.morphInfo;
+      // Long beams need endpoint bounds. Treating length as a circular
+      // radius loses the aperture and over-zooms the view on narrow screens.
+      if (rec.len && !rec.flat) {
+        for (const end of [0, rec.len]) {
+          pts.push([rec.inst.origin[0] + rec.dir.x * end, rec.inst.origin[2] + rec.dir.z * end, 1]);
+        }
+        continue;
+      }
+      const radius = Math.max(1, rec.r * 1.14, rec.len / 2, m?.motif === 'fuse' ? 2.1 : 0);
+      pts.push([rec.pos.x, rec.pos.z, radius]);
+      if (m?.detail?.curve === 'orbit') {
+        const anchor = this.positionOf(rec.inst.control.ownerId);
+        if (anchor) pts.push([anchor.x, anchor.z, 3]);
+      }
+      if (m?.motif === 'lock') {
+        const target = this.positionOf(m.detail?.targetId ?? rec.inst?.phenotype?.targeting?.targetId);
+        if (target) pts.push([target.x, target.z, 1.5]);
+      }
+    }
     for (const s of this.stagings) if (s.at) pts.push([s.at.x, s.at.z, 1]);
     return pts;
   }
@@ -934,7 +979,7 @@ const DRESS = {
         const c = V().copy(rec.pos).addScaledVector(rec.dir, -k * rec.body * 4);
         pts.push(c.addScaledVector(across(rec.dir), Math.cos(a) * rec.body * (0.9 + k * 0.4)).add(V().set(0, Math.sin(a) * rec.body * (0.9 + k * 0.4), 0)));
       }
-      P.line(pts, rec.colB, 0.7 * fade, 0.035, 0.01, 0.05 * fade);
+      P.line(pts, rec.colB, .87 * fade, .073, .014, .14 * fade);
     }
   },
   sound({ rec, P, fade, anim }) {
@@ -957,8 +1002,8 @@ const DRESS = {
     for (let i = 0; i < 6; i++) {
       const f = (anim * 0.5 + hash(i + rec.seed)) % 1;
       const a = i * 1.05 + rec.seed * 5;
-      const p = V().copy(rec.pos).add(V().set(Math.cos(a) * rec.body * 0.9, f * rec.body * 2.2, Math.sin(a) * rec.body * 0.9));
-      P.ring(p, UP, rec.body * 0.16 * (1 - f * 0.5), 0.3, rec.colB, 0.8 * (1 - f) * fade);
+      const p = V().copy(rec.pos).add(V().set(Math.cos(a) * rec.body * 0.9, f * Math.min(2, rec.body * 2.2), Math.sin(a) * rec.body * 0.9));
+      P.ring(p, UP, Math.min(2, rec.body) * 0.16 * (1 - f * 0.5), 0.3, rec.colB, 0.8 * (1 - f) * fade);
       P.glow(p, rec.body * 0.35, rec.colA, 0.5 * (1 - f) * fade);
     }
     P.smoke(V().copy(rec.pos).setY(rec.pos.y + 0.1), rec.body * 2.6, rec.colA, 0.22 * fade);
@@ -989,11 +1034,11 @@ const DRESS = {
   },
   gravity({ rec, P, fade, anim }) {
     const at = rec.flat ? V().copy(rec.pos).setY(0.08) : rec.pos;
-    P.ring(at, V().set(0.15, 1, 0.1), rec.body * 1.9, 0.45, rec.colB, 0.55 * fade, 14, -anim * 0.4, 0.7);
+    P.ring(at, rec.flat ? UP : V().set(0.15, 1, 0.1), rec.body * (rec.flat ? 1.19 : 1.9), 0.16, rec.colB, 0.55 * fade, 14, -anim * 0.4, 0.7);
     for (let i = 0; i < 6; i++) {
       const f = (anim * 0.6 + i / 6) % 1;
       const a = i * 1.05 + f * 3;
-      P.glow(V().copy(at).add(V().set(Math.cos(a), 0.02, Math.sin(a)).multiplyScalar(rec.body * 2.4 * (1 - f))), rec.body * 0.3, rec.colB, 0.8 * f * fade);
+      P.glow(V().copy(at).add(V().set(Math.cos(a), 0.02, Math.sin(a)).multiplyScalar(rec.body * (rec.flat ? 1.18 : 2.4) * (1 - f))), rec.body * 0.3, rec.colB, 0.8 * f * fade);
     }
     P.smoke(at, rec.body * 1.3, new Color(0.02, 0.01, 0.03), 0.6 * fade);
   },
@@ -1063,6 +1108,8 @@ const DRESS = {
       const x = (i & 1 ? 1 : -1) * s, y = (i & 2 ? 1 : -1) * s, z = (i & 4 ? 1 : -1) * s;
       corners.push(V().set(x * Math.cos(a) - z * Math.sin(a), y, x * Math.sin(a) + z * Math.cos(a)).add(c));
     }
+    // Armoured corners make the rotating cage readable edge-on.
+    for (const corner of corners) P.shard(corner, s * .13 * fade, s * .2 * fade, s * .13 * fade, a, .5, 0, rec.colA, .21);
     for (const [i, j] of [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]) P.seg(corners[i], corners[j], rec.colB, 0.75 * fade, 0.022);
   },
   force({ rec, P, fade, anim }) {
@@ -1146,9 +1193,9 @@ const PAYOFF = {
       for (let i = 0; i < 7; i++) {
         const a = i / 7 * 6.283 + rec.seed;
         const to = V().copy(at).add(V().set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(R * (1.3 + hash(i) * 0.9) * grow));
-        P.bolt(at, to, self.pal('earth').b, 0.75 * fade, 0.03, i + 11, { steps: 6, amp: 0.12, branches: 1, core: false });
+        P.bolt(at, to, self.pal('earth').b, .88 * fade, .075, i + 11, { steps: 6, amp: 0.12, branches: 1, core: false });
       }
-      const canopy = smooth((age - 6) / 10);
+      const canopy = smooth((age - 3) / 9);
       for (let i = 0; i < 9; i++) {
         const a = i / 9 * 6.283 + rec.seed * 2;
         const d = V().set(Math.cos(a) * 0.55, 1, Math.sin(a) * 0.55).normalize().multiplyScalar(R * 1.4 * canopy);
@@ -1240,7 +1287,7 @@ const PAYOFF = {
     // two parent colours braided through one body
     const cols = ensureBraidContrast(m.parentColors?.length > 1 ? m.parentColors : (rec.el2 ? [rec.colB, self.pal(rec.el2).b] : [rec.colB, rec.colA]));
     const at = V().copy(rec.pos).setY(rec.flat ? 0.08 : rec.pos.y);
-    const R = rec.body;
+    const R = Math.max(.76, rec.body);
     for (let s = 0; s < cols.length; s++) {
       const pts = [];
       for (let i = 0; i <= 18; i++) {
@@ -1272,14 +1319,25 @@ const PAYOFF = {
       if (!h) break;
       P.smoke(V().copy(h).setY(0.2 + i * 0.08), rec.body * (1 + i * 0.35), dust, 0.38 * (1 - i / 6) * fade);
     }
-    if (rec.history.length > 2) P.seg(V().copy(rec.history[rec.history.length - 1]).setY(0.03), V().copy(rec.pos).setY(0.03), dust, 0.6 * fade, rec.body * 0.9);
+    // Two ruts and clods follow the travelled curve, even after a turn.
+    const side = across(rec.dir);
+    for (let i = 1; i < rec.history.length; i += 2) {
+      const life = fade * (1 - i / rec.history.length);
+      for (const sign of [-1, 1]) {
+        const at = V().copy(rec.history[i]).setY(.07).addScaledVector(side, sign * rec.body * .63);
+        P.shard(at, .14 * life, .13 * life, .21 * life, rec.yaw, i, sign, dust, .05);
+        P.seg(at, V().copy(rec.history[i - 1]).setY(.04).addScaledVector(side, sign * rec.body * .52), dust, .65 * life, .09, .025);
+      }
+    }
   },
   retime({ rec, P, fade, anim, self, inst }, m) {
     const def = MUTATION_GRAPH.lookup(m.mutationId);
     if (m.detail?.curve === 'orbit' || def?.element === 'cosmic') {
       // the trail bends into an orbit around its anchor
       const anchor = self.positionOf(inst?.control?.ownerId) ?? V().set(inst?.origin?.[0] ?? 0, 0.9, inst?.origin?.[2] ?? 0);
-      const R = Math.hypot(rec.pos.x - anchor.x, rec.pos.z - anchor.z);
+      // The drawn core eases back from maximum range. Its temporary
+      // distance from the owner cannot define the gameplay orbit.
+      const R = Math.min(2.6, Math.hypot(inst.position[0] - anchor.x, inst.position[2] - anchor.z));
       P.ring(V().set(anchor.x, rec.pos.y, anchor.z), UP, R, 0.03, rec.colB, 0.7 * fade, 40, -anim * 0.3, 0.6);
       P.glow(V().set(anchor.x, rec.pos.y, anchor.z), 0.6, rec.colB, 0.5 * fade);
       return;
@@ -1287,7 +1345,12 @@ const PAYOFF = {
     if (def?.element === 'earth' || def?.element === 'water') {
       // slumped, leaving a mud trail
       const mud = self.pal('earth').a;
-      for (let i = 0; i < rec.history.length - 1; i++) P.seg(V().copy(rec.history[i]).setY(0.03), V().copy(rec.history[i + 1]).setY(0.03), mud, 0.7 * fade, rec.body * 1.2);
+      for (let i = 0; i < rec.history.length; i += 2) {
+        const r = rec.body * (1 - i / rec.history.length) * (.8 + hash(i) * .4);
+        const at = V().copy(rec.history[i]).setY(.045);
+        P.smoke(at, r * 1.4, mud, .8 * fade);
+        P.ring(at, UP, r, .13, self.pal('water').a, .58 * fade, 3, hash(i), .39);
+      }
       P.smoke(V().copy(rec.pos).setY(0.3), rec.body * 2, mud, 0.45 * fade);
       return;
     }
@@ -1300,7 +1363,8 @@ const PAYOFF = {
         const rad = rec.body * (0.7 + k * 0.9);
         pts.push(V().copy(rec.pos).addScaledVector(rec.dir, -k * 3).addScaledVector(across(rec.dir), Math.cos(a) * rad).add(V().set(0, Math.sin(a) * rad, 0)));
       }
-      P.line(pts, rec.colB, 0.9 * fade, 0.05, 0.015, 0.1 * fade);
+      P.line(pts, rec.colB, .96 * fade, .085, .024, .22 * fade);
+      P.glow(pts[5 + s * 3], .26, rec.colA, .65 * fade);
     }
   },
   resonate({ rec, P, fade, anim, self }, m) {
@@ -1378,7 +1442,13 @@ const PAYOFF = {
       const a = i * 0.9 + rec.seed * 4 + anim * 0.3;
       const from = V().copy(rec.pos).add(V().set(Math.cos(a), 0.2 * Math.sin(a * 3), Math.sin(a)).multiplyScalar(rec.body));
       const to = V().copy(from).add(V().set(Math.cos(a + 0.7), -0.4, Math.sin(a + 0.7)).multiplyScalar(rec.body * (0.8 + hash(i) * 0.8)));
-      P.seg(from, to, rec.colB, 0.45 * fade, 0.03, 0.005);
+      if (rec.flat) {
+        from.y = .12;
+        to.y = .06;
+        to.lerp(from, .68);
+        P.smoke(to, .55, rec.colA, .45 * fade);
+      }
+      P.seg(from, to, rec.colB, .62 * fade, .075, .005);
     }
   },
   lock({ rec, P, fade, anim, self, inst }, m, age) {
@@ -1386,15 +1456,19 @@ const PAYOFF = {
     if (!target) return;
     // sightline then reticle brackets closing on the target
     const n = 14;
-    for (let i = 0; i < n; i += 2) P.seg(V().lerpVectors(rec.pos, target, i / n), V().lerpVectors(rec.pos, target, (i + 1) / n), rec.colB, 0.85 * fade, 0.025);
-    const close = 1.4 - 0.7 * smooth(age / 10);
+    for (let i = 0; i < n; i += 2) P.seg(V().lerpVectors(rec.pos, target, i / n), V().lerpVectors(rec.pos, target, (i + 1) / n), rec.colB, .9 * fade, .047);
+    // Keep the target visible between the four brackets.
+    P.ring(V().copy(target).setY(.06), UP, .82, .12, rec.colA, .85 * fade, 4, 0, .68);
+    const close = 1.62 - 0.72 * smooth(age / 10);
     for (let k = 0; k < 4; k++) {
       const a = k * Math.PI / 2 + Math.PI / 4 + (1 - smooth(age / 10)) * 0.8;
       const c = V().copy(target).add(V().set(Math.cos(a) * close, 0, Math.sin(a) * close));
-      const t1 = V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.3);
-      P.seg(V().copy(c).add(t1), c, rec.colB, fade, 0.05);
-      P.seg(V().copy(c).sub(t1), c, rec.colB, fade, 0.05);
-      P.seg(c, V().copy(c).setY(c.y + 0.35), rec.colB, fade, 0.05);
+      const t1 = V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.42);
+      // Fold both arms inward to make a right angle in the target plane.
+      const elbow = V().copy(c).lerp(target, 0.42 / close);
+      P.seg(V().copy(elbow).add(t1), c, rec.colB, fade, 0.095);
+      P.seg(V().copy(elbow).sub(t1), c, rec.colB, fade, 0.095);
+      P.seg(c, V().copy(c).setY(c.y + 0.56), rec.colB, fade, 0.075);
     }
   },
   reshape({ rec, P, fade, anim, self }, m) {
@@ -1419,11 +1493,13 @@ const PAYOFF = {
     const a = V().set(inst.origin[0], rec.pos.y, inst.origin[2]);
     const b = V().copy(a).addScaledVector(rec.dir, L);
     const lens = V().lerpVectors(a, b, 0.35);
-    P.ring(lens, rec.dir, 0.75, 0.25, rec.colB, 0.9 * fade);
+    P.ring(lens, rec.dir, .86, .22, rec.colB, .94 * fade);
+    P.ring(lens, rec.dir, 1.16, .14, rec.colA, .8 * fade, 6, 0, .66);
+    P.glow(lens, 1.2, rec.colA, .65 * fade);
     P.seg(lens, b, WHITE, 0.9 * fade, 0.08, 0.03);
     for (let i = 0; i < 6; i++) {
       const q = i / 6 * 6.283;
-      P.seg(V().copy(lens).addScaledVector(across(rec.dir), Math.cos(q) * 0.7).add(V().set(0, Math.sin(q) * 0.7, 0)), V().lerpVectors(a, b, 0.6), rec.colB, 0.45 * fade, 0.02, 0.005);
+      P.seg(V().copy(lens).addScaledVector(across(rec.dir), Math.cos(q) * 0.7).add(V().set(0, Math.sin(q) * 0.7, 0)), V().lerpVectors(a, b, 0.6), rec.colB, .72 * fade, .06, .008);
     }
   },
   ascend({ rec, P, fade, anim, self }, m, age) {
@@ -1442,13 +1518,27 @@ const PAYOFF = {
     }
     // ascended: a corona and rays; the release ring runs out once
     const f = clamp01(age / 14);
-    P.ring(V().copy(rec.pos).setY(Math.max(0.06, rec.pos.y)), UP, rec.body * (1 + f * 3.5), 0.12, rec.colB, 0.9 * (1 - f) * fade);
+    P.ring(V().copy(rec.pos).setY(Math.max(0.06, rec.pos.y)), UP, rec.body + f * Math.min(1.7, rec.body * 3.5), 0.12, rec.colB, 0.9 * (1 - f) * fade);
     for (let i = 0; i < 10; i++) {
       const q = i / 10 * 6.283 + anim * 0.2;
       const out = V().set(Math.cos(q), rec.flat ? 0.25 : 0.1 * Math.sin(q * 3), Math.sin(q)).normalize();
-      P.blade(V().copy(rec.pos).setY(Math.max(0.1, rec.pos.y)).addScaledVector(out, rec.body * 0.7), V().copy(out).multiplyScalar(rec.body * (i % 2 ? 0.9 : 1.5)), V().crossVectors(out, UP).normalize().multiplyScalar(0.1), rec.colA, rec.colB, 0.8 * fade, i);
+      P.blade(V().copy(rec.pos).setY(Math.max(0.1, rec.pos.y)).addScaledVector(out, rec.body * 0.7), V().copy(out).multiplyScalar(Math.min(1.6, rec.body) * (i % 2 ? .9 : 1.5)), V().crossVectors(out, UP).normalize().multiplyScalar(0.1), rec.colA, rec.colB, 0.8 * fade, i);
     }
-    P.glow(rec.pos, rec.body * 4.5, rec.colB, 0.45 * fade);
+    P.glow(rec.pos, Math.min(3.6, rec.body * 4.5), rec.colB, .62 * fade);
+    if (def?.element === 'blood') {
+      for (let i = 0; i < 7; i++) {
+        const a = i * .898 + rec.seed;
+        const at = V().copy(rec.pos).add(V().set(Math.cos(a), .04, Math.sin(a)).multiplyScalar(rec.body * .78));
+        P.bolt(at, rec.pos, rec.colA, .8 * fade, .092, i + 121, { steps: 7, amp: .15, branches: 1, core: false });
+      }
+    } else if (def?.element === 'cosmic') {
+      const at = V().copy(rec.pos).setY(.66);
+      for (let i = 0; i < 3; i++) {
+        const angle = anim * .65 + i * 2.094;
+        P.ring(at, V().set(Math.cos(angle), .92, Math.sin(angle)), 1.28, .09, rec.colB, .85 * fade);
+      }
+      P.glow(at, 1.35, WHITE, .95 * fade);
+    }
   },
   misdirect({ rec, P, fade, anim, still }, m, age) {
     // the old target line flickers out and swings away
@@ -1510,7 +1600,8 @@ const STAGE = {
     const col = self.pal(def?.element ?? rec?.el ?? 'force');
     const k = still ? 0.6 : p;
     // the change itself: a burst in the modifier's element
-    P.ring(V().copy(at).setY(Math.max(0.05, at.y)), UP, (rec?.body ?? 0.4) * (1 + k * 3), 0.1, col.b, 0.95 * (1 - p));
+    const span = rec?.body ?? .4;
+    P.ring(V().copy(at).setY(Math.max(.05, at.y)), UP, span + k * Math.min(1.4, span * 3), .08, col.b, .72 * (1 - p));
     P.glow(at, Math.min(1.4, (rec?.body ?? 0.4) * (2.6 - k)), col.b, 0.6 * (1 - p));
     // the cause: another cast (contact) is linked to the subject
     const hist = rec?.inst?.mutations?.history;
@@ -1589,7 +1680,7 @@ const STAGE = {
     }
     // the two casts are narrated spiralling into one another, then a seam ring runs out
     const n = s.paths.length;
-    const join = still ? 0.45 : smooth(p * 1.7);
+    const join = still ? 0.52 : 0.18 + 0.82 * smooth(p * 1.7);
     s.paths.forEach((path, i) => {
       const a0 = i / n * Math.PI * 2;
       const spiral = [];
