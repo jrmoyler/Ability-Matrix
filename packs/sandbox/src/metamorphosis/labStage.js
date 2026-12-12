@@ -224,6 +224,9 @@ export function createMutationStage(host, { reducedMotion = () => matchMedia('(p
   // Camera: from the caster's side, elevated, framing the live action and the bodies near it.
   const view = { center: new THREE.Vector3(0, 0, 6), dist: 15, snap: true };
   const goalCenter = new THREE.Vector3(), offset = new THREE.Vector3(-0.52, 0.78, -0.42).normalize();
+  const right = new THREE.Vector3().crossVectors(camera.up, offset).normalize();
+  const up = new THREE.Vector3().crossVectors(offset, right);
+  const delta = new THREE.Vector3();
   function frame(sim, dt) {
     const pts = presentation.focus();
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
@@ -237,16 +240,26 @@ export function createMutationStage(host, { reducedMotion = () => matchMedia('(p
         if (Math.hypot(x - cx, z - cz) < Math.max(5, (maxZ - minZ) / 2 + 3)) add(x, z, 0.6);
       }
     } else { add(-3, -1); add(3, 13); }
-    const spanZ = maxZ - minZ, spanX = maxX - minX;
-    const extent = Math.max(spanZ, spanX * 1.6, 4.2) + 1.6;
-    goalCenter.set((minX + maxX) / 2, 0, (minZ + maxZ) / 2);
-    const goalDist = Math.min(12.5, Math.max(6.2, extent * 0.58));
-    const k = view.snap || reducedMotion() ? 1 : 1 - Math.exp(-dt * 4);
-    view.center.lerp(goalCenter, k);
-    view.dist += (goalDist - view.dist) * k;
+    goalCenter.set((minX + maxX) / 2, .58, (minZ + maxZ) / 2);
+    const snap = view.snap || reducedMotion();
+    view.center.lerp(goalCenter, snap ? 1 : 1 - Math.exp(-dt * 11));
+    // Compute the minimum dolly distance from the smoothed camera centre.
+    // This includes tracking lag and the near side of the projected footprint.
+    const tanY = Math.tan(camera.fov * Math.PI / 360) * .91;
+    const tanX = tanY * camera.aspect;
+    let goalDist = pts.length ? 6.2 : 15;
+    for (const [x, z, r] of pts) {
+      delta.set(x - view.center.x, 0, z - view.center.z);
+      const near = delta.dot(offset);
+      const dx = (Math.abs(delta.dot(right)) + r) / tanX;
+      const dy = (Math.abs(delta.dot(up)) + r + .36) / tanY;
+      goalDist = Math.max(goalDist, near + Math.max(dx, dy));
+    }
+    goalDist = Math.min(48, goalDist);
+    view.dist += (goalDist - view.dist) * (snap || goalDist > view.dist ? 1 : 1 - Math.exp(-dt * 4));
     view.snap = false;
     camera.position.copy(view.center).addScaledVector(offset, view.dist);
-    camera.lookAt(view.center.x, 0.4, view.center.z);
+    camera.lookAt(view.center);
   }
 
   let lastCells = -1, time = 0, faulted = false;

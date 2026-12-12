@@ -1262,8 +1262,8 @@ const SCOUR_FRAGMENT = /* glsl */ `
     if (uErode > 0.0 && er < uErode) discard;
     // Torn earth: a dark gouge with teal-lit combed grooves, pale torn lips.
     vec3 col = mix(uColorBody * 0.22, uColorDeep * (1.0 - 0.75 * uDepth), gouge * uDepth);
-    col += uColorBody * comb * 0.32 * uShaderIntensity;
-    col += uColorTint * lip * 0.26 * uLip * uShaderIntensity;
+    col += mix(uColorBody, uColorTint, 0.38) * comb * 0.56 * uShaderIntensity;
+    col += uColorTint * lip * (0.39 + 0.27 * fresh) * uLip * uShaderIntensity;
     col += mix(uColorBody, uColorTint, fresh) * fresh * 0.4 * uGlow * uShaderIntensity;
     gl_FragColor = vec4(col * uGlobalGlow, clamp(cover * uOpacity * (0.8 + 0.2 * gouge), 0.0, 1.0));
   }

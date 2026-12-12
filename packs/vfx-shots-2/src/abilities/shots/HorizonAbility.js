@@ -1204,7 +1204,7 @@ export class HorizonAbility extends ShotAbility {
       const u = this.domeMat.uniforms;
       u.uShotTime.value = t;
       u.uProgress.value = prog;
-      u.uOpacity.value = domeFade;
+      u.uOpacity.value = domeFade * (1.0 - 0.64 * smoothstep(0.08, 0.38, prog));
       u.uGlow.value = cfg.domeGlow * compVioletLayer;
       u.uEarlyWhite.value = earlyWhite;
       u.uColorCore.value.copy(colVioletCore);
@@ -1236,7 +1236,7 @@ export class HorizonAbility extends ShotAbility {
       u.uShotTime.value = t;
       u.uOuterR.value = outerR;
       u.uInnerR.value = innerR;
-      u.uOpacity.value = waveOp;
+      u.uOpacity.value = waveOp * 0.65;
       u.uGlow.value = cfg.floorWaveGlow * compVioletLayer;
       u.uColorCore.value.copy(colVioletCore);
       u.uColorMid.value.copy(colVioletMid);

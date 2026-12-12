@@ -168,13 +168,15 @@ const IRIS_FRAGMENT = /* glsl */ `
       vec2 q = p - vt.xy / vt.z * uDepth * (L + 1.0) * 0.35;
       tunnel += tunnelLayer(q * (1.0 + L * 0.35), L) * (1.0 - L * 0.2);
     }
-    float core = exp(-r * r / max(a * a * 0.18, 1e-4));
+    float core = exp(-r * r / max(a * a * 0.064, 1e-4));
     tunnel += uColorCore * core * 1.5;
     tunnel *= uPortalGlow * uShaderIntensity;
+    // Roll off just the bore. The bezel keeps its narrow moving glints.
+    tunnel /= 1.0 + 0.58 * max(tunnel.r, max(tunnel.g, tunnel.b));
 
     /* --- compose --- */
     vec3 color = mix(tunnel, metal, blade) + uColorLip * lip * 3.0;
-    color *= 1.0 + uFlare * 2.0;
+    color *= 1.0 + uFlare * 0.84;
     float alpha = mix(uPortalAlpha * smoothstep(0.0, 0.1, uOpen), 1.0, blade);
     alpha = max(alpha, lip);
     alpha *= uFade * uOpacity * (1.0 - smoothstep(0.97, 1.0, r));

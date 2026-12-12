@@ -160,9 +160,14 @@ export function createCoilMaterial() {
           float crown = 0.75 + 0.25 * cos(vCoil.y * 6.2831853);
           // Mostly red-to-orange iron; only hot spots and the front reach white.
           float t = hot * uTemp * (0.3 + 0.55 * n * n) * crown + uPulse * hot * 0.3;
-          float lead = exp(-pow((s - uFront) / 0.02, 2.0)) * step(0.0005, uFront) * step(uFront, 0.999);
+          // Negative pow bases are undefined in GLSL. Keep both shoulders lit.
+          float distanceToFront = (s - uFront) / 0.02;
+          float lead = exp(-distanceToFront * distanceToFront) * step(0.0005, uFront) * step(uFront, 0.999);
           vec3 heat = heatRamp(t) * smoothstep(0.02, 0.18, t) * uHeatGlow
                     + heatRamp(1.0) * lead * uFrontGlow * uTemp;
+          // Copper reflection on the unheated crown traces the remaining debt.
+          float reflection = smoothstep(0.86, 1.0, crown) * (1.0 - hot) * uTemp;
+          heat += uBody * reflection * (0.15 + 0.18 * n);
           totalEmissiveRadiance += heat * uGlobalGlow2;
           // Glowing iron loses its dark albedo.
           diffuseColor.rgb *= 1.0 - 0.7 * clamp(t, 0.0, 1.0);
@@ -510,7 +515,11 @@ const SHEATH_FRAGMENT = /* glsl */ `
     float heat = (0.35 + 0.8 * tongue) * (0.55 + 0.6 * core) * (1.0 - up * 0.55);
     float a = live * tongue * (0.25 + 0.75 * core) * (1.0 - smoothstep(0.55, 1.0, up));
     if (a < 0.01) discard;
-    gl_FragColor = vec4(heatRamp(heat) * uGlow * uGlobalGlow * uShaderIntensity, clamp(a, 0.0, 1.0));
+    // The double-sided flame overlays the solid coil. Keep the nearest
+    // face warm and let the back face contribute only a trace.
+    vec3 flame = heatRamp(heat * 0.82) * uGlow * uGlobalGlow * uShaderIntensity;
+    flame /= 1.0 + 0.48 * max(max(flame.r, flame.g), flame.b);
+    gl_FragColor = vec4(flame, clamp(a, 0.0, 1.0) * (gl_FrontFacing ? 0.80 : 0.24));
   }
 `;
 

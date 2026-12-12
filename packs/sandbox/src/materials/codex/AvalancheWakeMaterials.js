@@ -219,7 +219,9 @@ const SHELL_FRAGMENT = /* glsl */ `
 
     vec3 color = (base + rim) * uGlobalGlow;
 
-    float alpha = uOpacity * core * edge * flank * keep * uFade;
+    // Open up the troughs between opaque snow crests so the ice cores read.
+    float crest = smoothstep(0.27, 0.78, vBillow * 0.75 + wisp * 0.25);
+    float alpha = uOpacity * core * edge * flank * keep * uFade * mix(0.38, 0.84, crest);
     if (alpha < 0.004) discard;
     vec2 screenUV = gl_FragCoord.xy / uResolution;
     alpha *= softFade(uSceneDepth, screenUV, vViewZ, uCameraNear, uCameraFar, uSoftFadeDist);

@@ -1141,7 +1141,7 @@ export function createHollowVolleyLipMaterial() {
   {
     float crack = 1.0 - smoothstep(0.0, 0.12, abs(snoise(vec3(atan(vLipLocal.z, vLipLocal.x) * 3.0, vLipLocal.y * 9.0, 1.7))));
     float crest = smoothstep(0.04, 0.16, vLipLocal.y);
-    totalEmissiveRadiance += uColorSeam * crack * crest * uHeat * uCrackGlow;
+    totalEmissiveRadiance += uColorSeam * (crack + 0.16 * crest) * crest * (0.32 + 0.68 * uHeat) * uCrackGlow;
   }`
         );
     },
@@ -1270,7 +1270,7 @@ const WELL_FRAGMENT = /* glsl */ `
     vec3 col = uColorDeep;
     col = mix(col, uColorArm * uGlow * (0.6 + 0.8 * uHeat), arm * (0.35 + 0.65 * smoothstep(0.2, 0.7, r)));
     float band = smoothstep(0.7, 0.9, r) * (1.0 - smoothstep(0.9, 1.0, r));
-    col += uColorRim * band * uGlow * (0.15 + 0.18 * uHeat) * (0.5 + 0.5 * n);
+    col += uColorRim * band * uGlow * (0.26 + 0.24 * uHeat + 0.36 * arm) * (0.66 + 0.34 * n);
     col *= 1.0 - 0.6 * hole * (1.0 - arm);
     float alpha = uOpacity * (1.0 - smoothstep(0.9, 1.0, r)) * clamp(0.85 + hole + arm * 0.3, 0.0, 1.0);
     gl_FragColor = vec4(col, alpha);

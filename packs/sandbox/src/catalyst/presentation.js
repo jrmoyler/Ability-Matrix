@@ -5,10 +5,20 @@ import {createReactionForms} from './reactionForms.js';
 
 import {createReactionAccentGeometry, createReactionAccent, setReactionAccent} from './reactionMotion.js';
 
+// Local mechanics for forms that need more than the base material response.
+const movements = new Map([
+  ['missing glyph segments', 1], ['cleaved triangular prisms', 2],
+  ['opposed wave crests', 3], ['barbed toxin latch', 4],
+  ['swelling membrane cells', 5], ['peeling tarnish scales', 6],
+  ['telescoping dampers', 7], ['forked corona teeth', 8],
+  ['reversed track impressions', 9], ['weighted flywheel spokes', 10],
+  ['depressed pressure keys', 11], ['crossing occultation discs', 12],
+]);
+
 const vertexShader = /* glsl */ `
   attribute float aFront, aLayer;
   attribute vec3 aCenter;
-  uniform float uAge, uRole, uStill, uEnergy, uClass;
+  uniform float uAge, uRole, uStill, uEnergy, uClass, uMovement;
   varying vec3 vNormal, vView, vLocal;
   varying float vFront;
   void main() {
@@ -69,6 +79,39 @@ const vertexShader = /* glsl */ `
     } else { // gravitational flexure
       p.y += .15 * flow * cos(phase + length(p.xz)*3.);
     }
+    float bind=smoothstep(.14,.52,uAge);
+    if(uMovement==1.) {
+      // Erase the glyph stroke by stroke, leaving a short broken arc.
+      float lane=.5+atan(aCenter.z,aCenter.x)/6.283185;
+      float erased=smoothstep(.19+.59*lane,.38+.59*lane,uAge)*live;
+      p=mix(position,aCenter*.76,erased);
+    } else if(uMovement==2.) {
+      p.x=mix(p.x*.25,p.x+.24*sign(aCenter.x),mix(bind,1.,uStill));
+    } else if(uMovement==3.) {
+      p.y=mix(p.y,.58,live*bind*.88);
+      p.z*=1.-live*bind*.78;
+    } else if(uMovement==4.) {
+      p.x+=sign(aCenter.x)*.38*(1.-bind)*live;
+    } else if(uMovement==5.) {
+      float burst=smoothstep(.56+.14*aLayer,.74+.14*aLayer,uAge);
+      p+=live*(p-aCenter)*(.32*bind-1.19*burst);
+    } else if(uMovement==6.) {
+      p.x+=sign(aCenter.x)*.26*bind*live;
+      p.y+=.52*bind*live*abs(aCenter.x);
+    } else if(uMovement==7.) {
+      p.y*=1.-.54*live*bind*(1.-retire);
+    } else if(uMovement==8.) {
+      p.y+=.27*live*exp(-65.*pow(abs(aCenter.x*.36+.5-uAge),2.))*position.y;
+    } else if(uMovement==9.) {
+      p.x+=.33*sign(aCenter.z)*live*(1.-2.*bind);
+    } else if(uMovement==10.) {
+      float turn=live*(uAge*3.6+bind);
+      p.xz=mat2(cos(turn),sin(turn),-sin(turn),cos(turn))*p.xz;
+    } else if(uMovement==11.) {
+      p.y*=1.-.71*live*exp(-48.*pow(abs(aCenter.x*.32+.5-uAge),2.));
+    } else if(uMovement==12.) {
+      p.x+=sign(aCenter.z)*(.62-1.16*bind)*live;
+    }
     p.y *= 1. - .62 * termination * (1. - uStill);
     vLocal = p;
     vFront = aFront;
@@ -110,7 +153,10 @@ const fragmentShader = /* glsl */ `
     float band=1.-smoothstep(.015,.16,abs(vFront-progress));
     // The second substrate remains recognizable at the trailing edge.
     float hinge=smoothstep(.44,.59,vFront+.18*(grain-.5));
-    vec3 pigment=mix(uBody,uReagent,.54*hinge);
+    float fusion=smoothstep(.09,.5,t);
+    vec3 pigment=mix(uBody,uReagent,mix(.88,.34,fusion)*hinge);
+    // Preserve low values behind the advancing seam, especially on near-white ice.
+    pigment*=.56+.44*smoothstep(.04,.72,diffuse);
     vec3 body=mix(uDark*.61,pigment,clamp(diffuse*(.48+.75*grain),0.,1.));
     vec3 radiance=uHot*(lobe*.81+rim*.28+seam*(.046+band*.23)+band*.29)*( .66+.34*uEnergy);
     float detail=0.;
@@ -156,13 +202,15 @@ const fragmentShader = /* glsl */ `
     body *= 1.-.47*incision*relief;
     radiance = radiance*(1.-.55*incision*relief) + mix(uHot,uReagent,.38)*ember*relief*.48;
     // Termination is a change of state (crust, soot, collapsed void), not the same pigment fading out.
-    float settle=smoothstep(.58,.94,uAge);
+    float settle=smoothstep(.58,.94,t);
     body=mix(body,uDark*(.28+.45*grain),settle*.78);
     radiance*=1.-settle*.55;
     if(uClass>6.5){
       body=mix(uDark*.12,body,.42);
       radiance+=uHot*rim*(.42+.35*(1.-settle));
     }
+    float edge=1.-smoothstep(.01,.09,abs(vFront-fusion));
+    radiance+=uHot*edge*(1.-fusion)*.59;
     gl_FragColor=vec4(body+radiance,uFade);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -230,6 +278,8 @@ let owners = 0;
 
 function createSlot(group, ground, accentGeometry) {
   const u = {
+    uMovement: {value: 0},
+    uLink: {value: 0},
     uBody: {value: new Color()},
     uReagent: {value: new Color()},
     uHot: {value: new Color()},
@@ -260,13 +310,15 @@ function createSlot(group, ground, accentGeometry) {
       uStill: u.uStill,
       uClass: u.uClass,
       uHot: u.uHot,
+      uReagent: u.uReagent,
+      uRole: u.uRole,
     },
     transparent: true,
     depthWrite: false,
     vertexShader:
       'varying vec2 vUV; void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `varying vec2 vUV;uniform float uOpacity;uniform vec3 uTint;
-    uniform float uClass,uAge,uStill;uniform vec3 uHot;
+    uniform float uClass,uAge,uStill,uRole;uniform vec3 uHot,uReagent;
     void main(){
       vec2 p=(vUV-.5)*2.;float d=dot(p,p);
       float age=mix(uAge,.47,uStill);
@@ -282,7 +334,15 @@ function createSlot(group, ground, accentGeometry) {
       float mask=(1.-smoothstep(.04,.22,veins))*(1.-smoothstep(.2,.96,r));
       float front=1.-smoothstep(.06,.25,abs(r-age*.95));
       float alpha=(1.-smoothstep(.05,1.,d))*uOpacity;
-      gl_FragColor=vec4(mix(uTint,uHot,mask*(.12+.31*front)),alpha);
+      // Two substrates meet before the product solidifies. Neutralization
+      // closes from both flanks, propagation travels down the local bearing.
+      float axis=uRole<.5?r:uRole<1.5?abs(p.x):.5-.5*p.y;
+      float locus=mix(1.,0.,smoothstep(0.,.36,age));
+      if(uRole>1.5) locus=1.-locus;
+      float trace=(1.-smoothstep(.03,.13,abs(axis-locus)))*(1.-smoothstep(.3,.58,age));
+      vec3 residue=mix(uTint,uReagent,.42*(1.-smoothstep(.1,.6,age)));
+      vec3 relief=mix(residue,uHot,mask*(.24+.43*front)+trace*.22);
+      gl_FragColor=vec4(relief,alpha);
     #include <colorspace_fragment>
     }`,
   });
@@ -328,6 +388,8 @@ export class ReactionPresentation {
 
   accept({
     key,
+    eventId = null,
+    parentId = null,
     id,
     element,
     role,
@@ -354,8 +416,25 @@ export class ReactionPresentation {
       return false;
     if (role === 'cascade') role = 'cascading';
     if (!Object.hasOwn(roles, role) || !Object.hasOwn(LOOK, element)) return false;
-    const geometry = sharedForms.get(form ?? byId.get(id)?.presentation.form);
+    const shape = form ?? byId.get(id)?.presentation.form;
+    const geometry = sharedForms.get(shape);
     if (!geometry) return false;
+    // Capture the live source before region retargeting or pool eviction.
+    // A missing parent has no trustworthy bearing, so skip the connector.
+    let parentDistance = 0;
+    if (parentId != null) {
+      for (const source of this.active.values()) {
+        if (source.eventId !== parentId || source.expires <= tick) continue;
+        const dx = x - source.mesh.position.x;
+        const dz = z - source.mesh.position.z;
+        if (Math.hypot(dx, dz) > .01) {
+          directionX = dx;
+          directionZ = dz;
+          parentDistance = Math.hypot(dx, dz);
+        }
+        break;
+      }
+    }
     const continuing = this.active.has(key);
     let slot = this.active.get(key);
     const instanceLimit = byId.get(id)?.policy.maxInstances;
@@ -384,17 +463,22 @@ export class ReactionPresentation {
     slot.target.set(LOOK[element].mid);
     slot.retarget = continuing;
     slot.key = key;
+    slot.eventId = eventId;
     slot.starts = tick;
     slot.expires = tick + durationTicks;
     slot.mesh.name = id ?? element;
     mesh.geometry = geometry;
+    u.uMovement.value = movements.get(shape) ?? 0;
     setReactionAccent(slot.accent, element);
     mesh.position.set(x, y, z);
     mesh.rotation.y = Math.atan2(directionX, directionZ);
-    mesh.scale.setScalar(1.32 + 0.42 * clamp01(intensity));
+    mesh.scale.setScalar((1.32 + 0.42 * clamp01(intensity)) * (parentId == null ? 1 : .73));
+    // Cap the trail at the near edge of the preceding region. Never span
+    // distant, unconnected regions or allocate geometry per propagation.
+    u.uLink.value = parentDistance > 0 && parentDistance < 5 ? parentDistance / mesh.scale.x : 0;
     mesh.visible = foot.visible = true;
     foot.position.set(x, y + 0.006, z);
-    foot.rotation.z = -mesh.rotation.y;
+    foot.rotation.z = mesh.rotation.y;
     foot.scale.setScalar(mesh.scale.x);
     u.uBody.value.copy(continuing ? slot.previous : slot.target);
     const partner=byId.get(id)?.inputs.find(e=>e!==element && Object.hasOwn(LOOK,e));
@@ -439,6 +523,7 @@ export class ReactionPresentation {
     if (!slot) return;
     slot.mesh.visible = slot.foot.visible = false;
     slot.key = null;
+    slot.eventId = null;
     this.active.delete(key);
   }
   reset() {

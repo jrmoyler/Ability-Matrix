@@ -292,7 +292,7 @@ const FLOOR_FRAGMENT = /* glsl */ `
     /* ---- alpha ---- */
     float alpha = clamp(sheet * uOpacity + frost * uFrost, 0.0, 1.0);
     alpha = max(alpha, front * 0.9) * uFade;
-    glow *= uFade;
+    glow *= uFade * 0.58;
     if (alpha < 0.003 && dot(glow, glow) < 1e-6) discard;
     gl_FragColor = vec4(lit * alpha + glow, alpha);
   }
@@ -448,6 +448,10 @@ const WALL_FRAGMENT = /* glsl */ `
       alpha *= 0.55;
       glow *= 0.5;
     }
+    // Thin the face-on panes while keeping the grazing silhouette and fracture web.
+    float pane = smoothstep(0.23, 0.87, NdotV) * (1.0 - clamp(cracks + foot, 0.0, 1.0));
+    alpha *= 1.0 - 0.78 * pane;
+    glow *= (1.0 - 0.81 * pane) * 0.66;
     alpha = max(alpha, max(rime, grow) * 0.8) * uFade;
     glow *= uFade;
     if (alpha < 0.003) discard;
@@ -700,7 +704,7 @@ const GLOW_FRAGMENT = /* glsl */ `
     float soft = pow(1.0 - d, 2.6);
     float core = pow(max(1.0 - d * 2.2, 0.0), 2.0);
     float shimmer = 0.85 + 0.15 * snoise(vec3(vUv * 2.0, uTime * 0.4));
-    vec3 col = (uColorGlow * soft + uColorFrost * core * 0.6) * shimmer * breath * uIntensity * uFade;
+    vec3 col = (uColorGlow * soft * 0.36 + uColorFrost * core * 0.13) * shimmer * breath * uIntensity * uFade;
     gl_FragColor = vec4(col, 1.0);
   }
 `;

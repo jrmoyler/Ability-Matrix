@@ -203,7 +203,7 @@ const PILLAR_FRAGMENT = /* glsl */ `
     float front = exp(-pow((vClimb - uGrown) / 0.055, 2.0)) * uFront;
 
     float beat = 1.0 + uPulse * 0.5 + uCharge * 0.7;
-    float energy = (body * combed + core) * live * top * foot * beat;
+    float energy = (0.54 * body * combed + 0.81 * core) * live * top * foot * beat;
 
     // Cool at the extreme rim and warm through the body — the sheet's column is
     // gold in its mass with blue-white light escaping off its edges.
@@ -220,7 +220,7 @@ const PILLAR_FRAGMENT = /* glsl */ `
     if (alpha < 0.003) discard;
 
     color *= uGlow * uGlobalGlow;
-    color /= 1.0 + color * 0.25;
+    color /= 1.0 + 0.45 * max(color.r, max(color.g, color.b));
     gl_FragColor = vec4(color, alpha);
   }
 `;

@@ -1,3 +1,4 @@
+import { contactMark } from './contactMarks.js';
 import { finishSurface } from '../materials/SurfaceFinish.js';
 import {sampleTrack} from './timeline.js';
 import * as T from 'three';
@@ -293,6 +294,16 @@ export function mountPreview(container, { definition: d }, report) {
   const core = identityCore(d.element, d.color);
   core.scale.setScalar(preset.wake ? 1.28 : 1.08);
   shell.add(core);
+  // Dense solids can sit on top of a receiver for an entire field lifetime.
+  if (['shadow', 'force', 'tech', 'crystal', 'illusion', 'fire'].includes(d.element)) {
+    core.traverse(({ material }) => {
+      if (material) {
+        material.transparent = true;
+        material.depthWrite = false;
+        material.opacity = 0.54;
+      }
+    });
+  }
   const particles = Math.min(d.particles, d.particleLimit, high ? 256 : 48);
   const xyz = new T.Float32BufferAttribute(new Float32Array(particles * 3), 3);
   const motes = new T.Points(
@@ -326,7 +337,19 @@ export function mountPreview(container, { definition: d }, report) {
   const aura = mesh(beam, new T.CylinderGeometry(0.22, 0.32, 1, 14), glow(d.color, 0.26));
   // A short-lived contact crown uses the same pigment, but it is unbound
   // from the projectile so the last impact remains visible after despawn.
-  const burst = mesh(scene, geo, glow(d.color));
+  // Wake geometry extends back along the flight path. Expanding it at a
+  // contact sent solid strips through the camera, even on a deposit.
+  const crest = PRESENTATION_PRESETS[d.element + '-crest'];
+  const contact = mantleMaterial(d, tint);
+  contact.depthWrite = false;
+  contact.uniforms.aperture.value = 1;
+  const burst = mesh(scene, preset.wake ? buildMantle(crest, high) : geo, contact);
+  for (const layer of [beam, filament, aura]) {
+    layer.material.side = T.FrontSide;
+    layer.material.blending = T.NormalBlending;
+  }
+  beam.material.color.lerp(new T.Color(d.color), 0.45);
+  filament.material.color.lerp(new T.Color(0xffffff), 0.38);
   const flare = mesh(
     scene,
     new T.PlaneGeometry(1, 1),
@@ -352,7 +375,19 @@ export function mountPreview(container, { definition: d }, report) {
     targetZ / 2,
   );
   aimLine.rotation.x = -pi / 2;
-  const ring = circle(scene, 1, 0.074, d.color, 0.06);
+  const ring = circle(scene, 1, 0.036, d.color, 0.06);
+  const stamp = contactMark(d.element);
+  const imprint = stamp && mesh(scene, stamp, glow(d.color));
+  if (imprint) {
+    imprint.material.blending = T.NormalBlending;
+    imprint.material.color.lerp(new T.Color(0xffffff), 0.45);
+  }
+  // Use the full lateral excursion once, avoiding camera pumping as a
+  // satellite crosses the centerline.
+  const lateralReach = report.frames.reduce((reach, frame) => {
+    const primary = frame.instances.find(i => i.uid === d.uid);
+    return Math.max(reach, Math.abs(primary?.position[0] ?? 0));
+  }, 0);
   const capacity = Math.max(...report.frames.map(f=>f.actors.length));
   const batch = capacity>4 ? crowdBatch(scene,capacity) : null;
   const actors = [],
@@ -425,15 +460,22 @@ export function mountPreview(container, { definition: d }, report) {
     burst.visible = !!recent && !still && active;
     if (burst.visible) {
       burst.position.fromArray(hit.position);
-      burst.position.y += 0.35;
-      burst.scale.setScalar((2.2 - recent * 0.35) * multiplier);
-      burst.rotation.y = t * preset.spin;
-      burst.material.opacity = recent * 0.55;
+      const contactSize = Math.min(1.28, multiplier) * (hit.type === 'reaction' ? 0.68 : 1);
+      const spread = (1.58 - recent * 0.44) * contactSize;
+      burst.scale.set(spread, (0.42 + recent * 0.58) * contactSize, spread);
+      burst.rotation.y = t * crest.spin;
+      contact.uniforms.opening.value = 1;
+      contact.uniforms.age.value = t;
+      contact.uniforms.coverage.value = recent * opacity * 0.82;
     }
     shell.position.set(origin[0], Math.max(0, origin[1]), origin[2]);
     shell.visible = active && !!main;
     shell.scale.setScalar(multiplier * (0.82 + 0.18 * grow));
-    body.rotation[preset.wake ? 'z' : 'y'] = preset.spin * t;
+    // Keep the elevated wake axis fixed. Rolling around the ground pivot
+    // swept the whole trail through the floor during long replays.
+    body.rotation.y = preset.wake ? 0 : preset.spin * t;
+    body.scale.z = preset.wake ? 0.52 : 1;
+    mat.uniforms.coverage.value = opacity;
     mat.uniforms.age.value = t;
     mat.uniforms.opening.value = grow;
     mat.uniforms.aperture.value = area ? 1 : 0;
@@ -446,7 +488,7 @@ export function mountPreview(container, { definition: d }, report) {
     );
     core.rotation.y = t;
     for (let j = 0; j < particles; j++) {
-      const life = (j * 0.6180339 + t * 0.64) % 1;
+      const life = (j * 0.41421356 + t * 0.64) % 1;
       const angle = j * 2.399 + life * preset.curl;
       const spread = 0.34 + life * 1.05;
       xyz.setXYZ(
@@ -522,6 +564,15 @@ export function mountPreview(container, { definition: d }, report) {
     wash.scale.setScalar(radius);
     rim.material.opacity = active ? 0.55 : still ? 0.7 : 0.45 + 0.42 * clamp(tick / start);
     ring.visible = recent > 0 && tick < end;
+    if (imprint) {
+      imprint.visible = ring.visible && hit.type !== 'child';
+      if (imprint.visible) {
+        imprint.position.fromArray(hit.position ?? origin);
+        imprint.position.y = 0.047;
+        imprint.scale.setScalar(Math.min(1.45, Math.max(0.94, radius)) * (still ? 1 : 1.21 - recent * 0.21));
+        imprint.material.opacity = (still ? 0.62 : recent) * opacity;
+      }
+    }
     if (ring.visible) {
       ring.position.fromArray(hit.position ?? origin);
       ring.position.y = 0.07;
@@ -532,9 +583,9 @@ export function mountPreview(container, { definition: d }, report) {
     flash.position.copy(shell.position);
     flash.position.y += 1;
     flash.intensity = active ? glowGain * (2.4 + (still ? 0 : recent * 3.2)) : 0;
-    for (const effect of [burst, beam, ring, rim]) effect.material.opacity *= opacity;
+    for (const effect of [beam, ring, rim]) effect.material.opacity *= opacity;
     const subject = new T.Vector3();
-    if (shell.visible) subject.copy(shell.position);
+    if (shell.visible || recent) subject.copy(shell.position);
     else if (beam.visible) subject.set(0, 0.75, targetZ * 0.55);
     else subject.set(0, 0.85, Math.min(targetZ, 5) * 0.4);
     const caster = new T.Vector3(0, 0.9, 0);
@@ -543,7 +594,9 @@ export function mountPreview(container, { definition: d }, report) {
     const mid = caster.clone().lerp(subject, bias);
     mid.y = 0.9;
     camera.fov = beam.visible || gap > 9 ? 48 : 40;
-    const dist = Math.min(beam.visible ? 10.4 : 8.4, Math.max(4.7, 2.7 + gap * (beam.visible ? 0.4 : 0.32)));
+    const framing = beam.visible ? 0 : Math.min(2.6, lateralReach) * 0.82;
+    const dist = Math.min(beam.visible ? 10.4 : 8.4,
+      framing + Math.max(4.7, 3.2 + gap * (beam.visible ? 0.4 : 0.32)));
     camera.position.set(mid.x + dist * 0.74, 1.2 + dist * 0.42, mid.z - dist * 0.56);
     camera.lookAt(mid);
     camera.updateProjectionMatrix();

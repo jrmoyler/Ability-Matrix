@@ -253,7 +253,9 @@ const STRAND_FRAGMENT = /* glsl */ `
 
     #ifdef FLAME
     color += uColorCore * (head + edge * 2.0);
-    float energy = uIntensity * (1.0 + uSurge * 1.5);
+    // Keep the crossing flames below the opaque iron's leading tip.
+    float energy = uIntensity * (0.78 + uSurge * 0.72);
+    energy /= 1.0 + 0.16 * energy * max(max(color.r, color.g), color.b);
     #else
       color += uColorBody * head * 1.5 + uColorCore * edge * 2.0;
       float energy = 1.0;

@@ -1142,7 +1142,7 @@ const STONE_FRAGMENT = /* glsl */ `
 
     vec3 col = albedo * (uAmbient + ndl * 1.05) * (1.0 - 0.32 * pit);
     col += uColorTint * spec * (0.4 + 0.6 * (1.0 - depthT));
-    col += uColorBody * fres * 0.8;
+    col += mix(uColorBody, uColorTint, 0.28 + 0.32 * heat) * fres * 0.94;
     float flicker = 0.75 + 0.25 * sin(uTime * 9.0 + vo.y * 20.0);
     vec3 hot = mix(uColorBody * 1.6, uColorCore * 1.4, heat * heat);
     col += hot * seam * heat * uCrackGlow * flicker * uShaderIntensity;
@@ -1238,7 +1238,8 @@ const BLUR_FRAGMENT = /* glsl */ `
     float band = smoothstep(vBlur.z, vBlur.z + 0.35, r) * (1.0 - smoothstep(0.78, 1.0, r)) * smoothstep(0.0, 0.9, r);
     // Combed into fine streaks by radius: the grain of a fast whirl.
     float comb = 0.6 + 0.4 * snoise(vec3(r * 22.0, behind * 1.5, vBlur.y * 0.1));
-    float k = smear * band * comb;
+    // Keep a short hot leading edge even where the comb cuts a deep groove.
+    float k = smear * band * mix(comb, 1.0, 0.64 * smear);
     vec3 col = gradient4(uColorDeep, uColorBody, uColorTint, uColorCore, clamp(k * 1.25, 0.0, 1.0));
     gl_FragColor = vec4(col * k * uOpacity * vBlur.x * uGlobalGlow, 1.0);
   }

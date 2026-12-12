@@ -100,7 +100,8 @@ const authored=[
       const left=[-1,0,1],middle=[1,-1,0],right=[0,1,-1],a=ease(.18,.38,t),b=ease(.39,.59,t),drop=ease(.67,.78,t);
       cards.forEach((p,i)=>{const x=(left[i]+(middle[i]-left[i])*a+(right[i]-middle[i])*b)*1.55;
         p.position.set(x,1.34+.52*Math.sin((a+b)*Math.PI)*(i===1?-1:1)-drop*(i?0:1.11),.38*Math.sin((a+b)*Math.PI)*(i===1?1:-1));
-        p.rotation.y=Math.PI+(a+b)*Math.PI*2;p.rotation.x=i?0:-drop*Math.PI/2;p.rotation.z=(i-1)*.08*(1-a);
+        // Bank into each exchange without turning the entire hand edge-on.
+        p.rotation.y=Math.PI+.58*Math.sin((a+b)*Math.PI)*(i===1?-1:1);p.rotation.x=i?0:-drop*Math.PI/2;p.rotation.z=(i-1)*.08*(1-a);
         p.scale.setScalar(1.23*breathe(t)*(i?1-ease(.61,.78,t):1+.48*drop));
       });
       const pop=ease(.71,.82,t);royal.visible=pop>.001;royal.position.set(cards[0].position.x,.18,0);
