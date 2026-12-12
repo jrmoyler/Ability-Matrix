@@ -24,9 +24,11 @@ export function readCardHistory() {
 
 export function attachHistory(manifests, cards) {
   for (const entry of manifests) {
-    if (entry.contentFamily !== 'shipped-castable') continue;
+    const mechanic = entry.contentFamily === 'shipped-mechanic';
+    if (!mechanic && entry.contentFamily !== 'shipped-castable') continue;
     const card = cards.get(entry.contentId);
-    if (!card || card.kind === 'mechanic') throw Error('Missing castable card ' + entry.contentId);
+    if (!card || (card.kind === 'mechanic') !== mechanic)
+      throw Error('Missing or mismatched review card ' + entry.contentId);
     entry.previousScore = card.score;
     entry.previousReview = { source: card.source, evidence: card.evidence, row: card.row ?? null };
   }

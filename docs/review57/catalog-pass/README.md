@@ -6,7 +6,11 @@ The 423 castables and 115 mechanics below are separate rosters. Each link opens 
 
 [Worldshape previews](worldshape.jpg) show all 23 production aim patterns at equal display size. Their world radii remain unchanged. [Bright Codex spells](glare.jpg) and [dark Codex spells](shadow.jpg) show frames 6, 17 and 39 at 30 Hz in an isolated WebGL scene with a 7 m cast, fixed lights and simulated support systems. They omit characters, particles and arena postprocessing.
 
-[Arena samples](arena.jpg) show Infernal Circuit, Diamond Sovereign, Feedback Execution, Stormground and Absolute Crystallization. At 8 m the forked return is distinct from the circular ground mark. The caster is still partially obscured at the center of the crystal mantle. The stance capture stopped short of a full bank during the practice drill, so the sheet only shows its opening. The captures use software rendering and different viewport sizes. They do not establish mobile frame rates.
+[Arena samples](arena.jpg) show Infernal Circuit, Diamond Sovereign, Feedback Execution, Stormground and Absolute Crystallization. At 8 m the forked return is distinct from the circular ground mark. The caster is still partially obscured at the center of the crystal mantle. The Diamond Sovereign panels show full charge and release after three crystal hits. Matching the element isolates the stance from the fire reaction that interrupted the earlier drill. The captures use software rendering and different viewport sizes. They do not establish mobile frame rates.
+
+## Technical verification
+
+The [activation log](../../phase-ii/project-ascendant/activation-evidence.json) records each cast, buff command and mechanic by ID. Cast samples describe runtime state with drawing disabled. Mechanics were exercised in both motion modes with scene geometry checks. These checks leave visual scores, review decisions and release eligibility unchanged.
 
 ## Screening method
 

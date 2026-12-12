@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 const dir = new URL('../docs/review57/', import.meta.url);
 const { manifests } = JSON.parse(readFileSync(new URL('../phase-ii/project-ascendant/quality-manifests.json', dir)));
 const groups = new Map([
+  ['shipped-mechanic', 'catalog-pass/README'],
   ['catalyst-reaction', 'catalyst'], ['metamorphosis-mutation', 'mutations'], ['foundry-ability', 'foundry'],
   ['codex', 'codex'], ['matrix-expansion', 'expansion'], ['matrix-new', 'expansion'], ['matrix-atelier', 'atelier']
 ]);
@@ -13,7 +14,7 @@ const rows = new Map();
 for (const group of new Set([...groups.values(), 'core'])) {
   const doc = readFileSync(new URL(group + '.md', dir), 'utf8');
   for (const [, path] of doc.matchAll(/\]\(([^)]+\.(?:webp|jpg|md))\)/g))
-    assert.ok(existsSync(new URL(path, dir)), 'Missing ' + path);
+    assert.ok(existsSync(new URL(path, new URL(group + '.md', dir))), 'Missing ' + path);
   rows.set(group, doc.split('\n').filter(line => line.startsWith('|')).map(line =>
     line.split('|').map(field => field.trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replaceAll('`', '').toLowerCase())));
 }

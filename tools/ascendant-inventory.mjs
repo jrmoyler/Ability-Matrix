@@ -44,6 +44,11 @@ for (const line of csv) {
     { delivery, castShape: cast, runtime, legacyClassification: classification, inLiveCatalog: catalog.abilities.some((a) => a.uid === uid && a.status === 'live') }));
 }
 
+// The mechanics catalog is separate from the legacy castable inventory.
+const mechanics = JSON.parse(readFileSync(new URL('../presets/mechanics/catalog.json', import.meta.url)));
+for (const {uid, element, label, family} of mechanics.abilities)
+  manifests.push(skeleton(uid, 'shipped-mechanic', element, {name: label, mechanicFamily: family}));
+
 const counts = {};
 for (const m of manifests) counts[m.contentFamily] = (counts[m.contentFamily] ?? 0) + 1;
 const out = {
@@ -58,6 +63,7 @@ if (existsSync(dest)) {
   for (const m of manifests) {
     const prior = byId.get(m.contentId);
     if (!prior) continue;
+    if (prior.mechanicalValidation) m.mechanicalValidation = prior.mechanicalValidation;
     for (const key of Object.keys(skeleton(m.contentId, m.contentFamily, m.element))) {
       if (!['contentId', 'contentFamily', 'element'].includes(key)) m[key] = prior[key];
     }

@@ -1,5 +1,7 @@
 // From the repository root after npm ci at root and in packs/sandbox:
 //   node tools/capture-mechanics.mjs [output-directory] [family-or-slug ...] [--crowd]
+// --audio-only verifies the offline Web Audio cues without capturing moves.
+// --picker-only runs the phone layout checks in a fresh arena without capturing moves.
 // --dist serves the built sandbox (CAPTURE_DIST_DIR can override packs/sandbox/dist).
 // --crowd repeats each command with six rigged practice targets and an opposing
 // orbit, writing a separate -crowd image so the primary review stays intact.
@@ -14,6 +16,9 @@ import { resolve, join } from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const args = process.argv.slice(2);
+const pickerOnly = args.includes('--picker-only');
+const audioOnly = args.includes('--audio-only');
+if (pickerOnly && audioOnly) throw Error('Choose one isolated check');
 const crowded = args.includes('--crowd');
 const dist = args.includes('--dist');
 const [directory = 'evidence/mechanics/quality-review', ...filter] = args.filter((arg) => !arg.startsWith('--'));
@@ -166,8 +171,9 @@ try {
       if (signatures.has(key)) throw Error('Duplicate audio cue for ' + move.uid);
       signatures.add(key);
     }
-  }, moves);
-  for (const { uid, family, id, element } of moves) {
+  }, pickerOnly ? [] : moves);
+  if (!pickerOnly) console.log(moves.length, 'distinct audio cues in range');
+  for (const { uid, family, id, element } of (pickerOnly || audioOnly ? [] : moves)) {
     await page.evaluate(() => {
       matrix.clear();
       app.combat.manager.setAlive('practice-attacker', false);
@@ -290,9 +296,9 @@ try {
           if (family === 'stance') m.entities.get('caster').shields = 50;
           const slug = uid.split('/').at(-1);
           const threat = slug === 'vacuum-riposte' ? 'melee' : slug === 'stellar-return' ? 'projectile' : 'pulse';
-          // Keep the root bed alive during the bank readout. A fire drill
-          // triggers its burn reaction and can interrupt the practice actor.
-          const element = slug === 'antivenom-paradox' ? 'poison' : slug === 'the-elderwild-avatar' ? 'nature' : 'fire';
+          // Match the held stance so the practice hits measure its bank.
+          // A cross-element reaction can kill the caster through the shield.
+          const element = preset?.element ?? (slug === 'antivenom-paradox' ? 'poison' : 'fire');
           const count = family === 'stance' ? 3 : 1;
           for (let i = 0; i < count; i++) {
             m.submit({ type: 'hit', ownerId: attacker, teamId: 'targets', targetIds: ['caster'],
@@ -322,38 +328,41 @@ try {
     }
     console.log(uid);
   }
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('.mechanic-controls summary').click();
-  const selector = page.locator('.mechanic-controls select');
-  if (!await selector.count()) {
-    throw Error('Missing mobile family picker: ' + await page.locator('.mechanic-controls').innerHTML());
-  }
-  const counts = new Map();
-  for (const {family} of catalog) counts.set(family, (counts.get(family) ?? 0) + 1);
-  for (const [family, count] of counts) {
-    await selector.selectOption(family);
-    const sections = page.locator('.mechanic-controls fieldset:visible');
-    const visible = await sections.count(), buttons = await sections.locator('button').count();
-    if (visible !== 1 || buttons !== count)
-      throw Error(`Family ${family} rendered ${visible} sections and ${buttons} buttons; expected one section and ${count} buttons.`);
-    // The expanded lists exceed the phone-height panel. Check that normal
-    // scrolling exposes the first and final controls to an actual tap.
-    const choices = sections.locator('button');
-    for (const button of [choices.first(), choices.last()]) {
-      await button.scrollIntoViewIfNeeded();
-      const tappable = await button.evaluate((element) => {
-        const r = element.getBoundingClientRect();
-        return element.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
-      });
-      if (!tappable) throw Error('Mechanic control is occluded: ' + await button.textContent());
+  if (!audioOnly) {
+    page.setDefaultTimeout(90000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.mechanic-controls summary').click();
+    const selector = page.locator('.mechanic-controls select');
+    if (!await selector.count()) {
+      throw Error('Missing mobile family picker: ' + await page.locator('.mechanic-controls').innerHTML());
     }
-    const bounds = await page.locator('.mechanic-controls').boundingBox();
-    if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > 391 || bounds.y + bounds.height > 845)
-      throw Error('Mobile controls outside viewport: ' + JSON.stringify(bounds));
+    const counts = new Map();
+    for (const {family} of catalog) counts.set(family, (counts.get(family) ?? 0) + 1);
+    for (const [family, count] of counts) {
+      await selector.selectOption(family);
+      const sections = page.locator('.mechanic-controls fieldset:visible');
+      const visible = await sections.count(), buttons = await sections.locator('button').count();
+      if (visible !== 1 || buttons !== count)
+        throw Error(`Family ${family} rendered ${visible} sections and ${buttons} buttons; expected one section and ${count} buttons.`);
+      // The expanded lists exceed the phone-height panel. Check that normal
+      // scrolling exposes the first and final controls to an actual tap.
+      const choices = sections.locator('button');
+      for (const button of [choices.first(), choices.last()]) {
+        await button.scrollIntoViewIfNeeded();
+        const tappable = await button.evaluate((element) => {
+          const r = element.getBoundingClientRect();
+          return element.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        });
+        if (!tappable) throw Error('Mechanic control is occluded: ' + await button.textContent());
+      }
+      const bounds = await page.locator('.mechanic-controls').boundingBox();
+      if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > 391 || bounds.y + bounds.height > 845)
+        throw Error('Mobile controls outside viewport: ' + JSON.stringify(bounds));
+    }
+    await selector.selectOption('');
+    await page.locator('.mechanic-controls summary').click();
+    console.log(`390x844: all ${catalog.length} move buttons reachable through the ${counts.size} family filters.`);
   }
-  await selector.selectOption('');
-  await page.locator('.mechanic-controls summary').click();
-  console.log(`390x844: all ${catalog.length} move buttons reachable through the ${counts.size} family filters.`);
   if (errors.length) throw Error(errors.join('\n'));
 } finally {
   await browser?.close();
