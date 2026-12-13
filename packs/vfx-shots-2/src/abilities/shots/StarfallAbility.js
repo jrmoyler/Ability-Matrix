@@ -667,12 +667,14 @@ export class StarfallAbility extends ShotAbility {
         start[i3 + 2] = Math.sin(az) * r0;
 
         vel[i3 + 0] = Math.cos(az) * vOut;
-        vel[i3 + 1] = vUp;
+        // Lift the central plume clear of the crater after contact.
+        // The three outer splashes and the descending wake stay independent.
+        vel[i3 + 1] = vUp + 3.6;
         vel[i3 + 2] = Math.sin(az) * vOut;
 
         params[i4 + 0] = T_CENTER_IMPACT + 0.06 + layerU * 0.12 + rng.random() * 0.06;
         params[i4 + 1] = life;
-        params[i4 + 2] = sz0;
+        params[i4 + 2] = sz0 * (isCrown ? 0.94 : 0.75);
         params[i4 + 3] = rng.random();
 
         extra[i4 + 0] = szEnd;

@@ -873,7 +873,8 @@ export class HorizonAbility extends ShotAbility {
       }
 
       const popIn = smoothstep(0.0, 0.08, age);
-      const sc = popIn * lingerFade;
+      // Smaller fragments over the fallen targets, full-size rocks on the perimeter.
+      const sc = popIn * lingerFade * lerp(0.48, 1, smoothstep(1.8, 4.5, Math.hypot(px, pz)));
       _pos.set(px, py, pz);
       _euler.set(d.rx + d.spinX * spinT, d.ry + d.spinY * spinT, d.rz + d.spinZ * spinT);
       _quat.setFromEuler(_euler);
@@ -1258,7 +1259,8 @@ export class HorizonAbility extends ShotAbility {
       const ringOp = smoothstep(0.0, 0.24, ringTau) * (1.0 - smoothstep(1.55, 2.85, ringTau));
       const u = this.floatRingMat.uniforms;
       u.uShotTime.value = t;
-      u.uOpacity.value = ringOp;
+      // Give the core room until the airborne strands clear the centre.
+      u.uOpacity.value = ringOp * lerp(0.48, 1, smoothstep(2.0, 3.6, ringR));
       u.uGlow.value = cfg.ringGlow * compVioletLayer;
       u.uColorCore.value.copy(colVioletCore);
       u.uColorMid.value.copy(colVioletMid);

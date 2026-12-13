@@ -308,7 +308,8 @@ const LANCE_VERTEX = /* glsl */ `
                           uBurstSpin * uBurstTime * TAU * (0.3 + r1)) * frame;
     // ...and gone. The fade is carried by scale, never by alpha, so the depth
     // buffer can be trusted while the pieces cross each other.
-    sz *= 1.0 - smoothstep(0.35, 1.0, uBurst);
+    // Open gaps as the glass separates. The intact blade retains its silhouette.
+    sz *= (1.0 - 0.46 * smoothstep(0.0, 0.12, uBurstTime)) * (1.0 - smoothstep(0.35, 1.0, uBurst));
 
     // Behind the caster is before the cast: the lance draws itself out of the
     // hand as the head flies forward.
@@ -396,7 +397,7 @@ const LANCE_FRAGMENT = /* glsl */ `
 
     // Blown off white-hot, briefly.
     float flash = smoothstep(0.0, 0.12, uBurst) * (1.0 - smoothstep(0.12, 0.7, uBurst));
-    color = mix(color, uColorHot, clamp(flash * uBurstHeat, 0.0, 1.0));
+    color = mix(color, uColorHot, clamp(flash * uBurstHeat, 0.0, 0.62));
 
     float alpha = uOpacity * uFade;
     vec2 screenUV = gl_FragCoord.xy / uResolution;
