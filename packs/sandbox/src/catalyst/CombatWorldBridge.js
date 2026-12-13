@@ -169,6 +169,7 @@ export class CombatWorldBridge {
     if (!this.enabled) return;
     this.flushArrivals();
     const records=this.engine.step();
+    this.manager.foundry?.observeReactions(records);
     for (const record of records) {
       const {definition,consequence}=record.resolution;
       if (!consequence?.activated) continue;
@@ -200,7 +201,7 @@ export class CombatWorldBridge {
       this.presentation?.accept({key:record.regionId,eventId:record.eventId,parentId:record.parentId,id:definition.id,form:definition.presentation.form,role:definition.role,element:definition.element,
         x:position[0],y:position[1],z:position[2],intensity:p,tick:this.engine.tick,durationTicks:definition.durationTicks});
     }
-    this.presentation?.advance(this.engine.tick);
+    this.presentation?.advance(this.engine.tick, this.manager.entities);
     this.genesisBridge.advance();
   }
 

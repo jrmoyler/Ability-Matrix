@@ -155,3 +155,17 @@ test('Wake draws only recorded positions and hides in reduced motion',()=>{
   wake.dispose();
   assert.equal(scene.children.length,0);
 });
+
+test('Twin Horizons shades both actual mouth boundaries independently',()=>{
+  const scene=new Scene();
+  const view=new DomainPresentation(scene);
+  const d=resident(DOMAINS.find(def=>def.element==='cosmic'));
+  view.update([d],32);
+  const u=scene.children[0].material.uniforms;
+  assert.equal(u.uProfile.value,6);
+  assert.equal(u.uCount.value,2);
+  d.boundary.parts.forEach(({offset,r},i)=>{
+    assert.deepEqual(u.uEdges.value[i].toArray(),[offset[0],offset[2],r,0]);
+  });
+  view.dispose();
+});

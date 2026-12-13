@@ -1487,6 +1487,9 @@ const BLADE_FRAGMENT = /* glsl */ `
 
   void main() {
     // Streaks race along the blade toward its trailing horn: the shear.
+    // Evaluate derivatives before the torn-edge discards. At long range
+    // keep a continuous cutting edge without widening a close-up blade.
+    float pixelSpan = min(fwidth(vV), 0.42);
     float flow = vU * 7.0 - uTime * uFlow;
     float n1 = snoise(vec3(flow, vV * 8.0, uSeed));
     float n2 = snoise(vec3(flow * 1.9 + 5.0, vV * 19.0, uSeed + 3.0));
@@ -1499,7 +1502,7 @@ const BLADE_FRAGMENT = /* glsl */ `
     float dn = snoise(vLocal * 1.4 + uSeed) * 0.5 + 0.5;
     float keep = smoothstep(uDissolve * 1.1 - 0.06, uDissolve * 1.1 + 0.06, dn);
     if (keep < 0.01) discard;
-    float cut = smoothstep(0.72, 0.98, vV);   // outer cutting edge
+    float cut = smoothstep(0.72 - 0.5 * pixelSpan, 0.98, vV);   // outer cutting edge
     float spine = (1.0 - smoothstep(0.0, 0.14, vV));  // inner edge
     vec3 N = vNormalW / max(1e-4, length(vNormalW));
     vec3 V = normalize(cameraPosition - vWorld);
@@ -1518,7 +1521,7 @@ const BLADE_FRAGMENT = /* glsl */ `
     glow += uColorTint * burn * 1.2 * uShaderIntensity;
     float alpha = uOpacity * (0.78 + 0.22 * streak) * (1.0 - 0.5 * fray) * smoothstep(0.0, 0.04, vU);
     // A dark bevel separates the mint edge from sunlit foliage.
-    float bevel = smoothstep(0.54, 0.72, vV) * (1.0 - cut);
+    float bevel = smoothstep(0.54 - 0.65 * pixelSpan, 0.72 - 0.5 * pixelSpan, vV) * (1.0 - cut);
     col = mix(col, uColorDeep, 0.72 * bevel);
     glow *= 1.0 - 0.65 * bevel;
     alpha = max(alpha, max(cut, bevel * 0.82) * uOpacity);

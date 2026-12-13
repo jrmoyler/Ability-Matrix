@@ -1,0 +1,22 @@
+[
+  {
+    "uid": "foundry/counterweight-court",
+    "name": "Counterweight Court · gravity",
+    "tick": 2179
+  },
+  {
+    "uid": "foundry/mnemonic-array",
+    "name": "Mnemonic Array · arcane",
+    "tick": 5544
+  },
+  {
+    "uid": "foundry/pilgrim-loom",
+    "name": "Pilgrim Loom · holy",
+    "tick": 6095
+  },
+  {
+    "uid": "foundry/sluice-return",
+    "name": "Sluice Return · water",
+    "tick": 8046
+  }
+]

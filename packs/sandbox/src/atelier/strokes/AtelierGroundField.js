@@ -142,6 +142,6 @@ export class AtelierGroundField {
     u.uTime.value = reduced ? 0 : age;
     u.uPulse.value = this.pulse;
     u.uPulseAge.value = reduced ? 1 : pulseAge;
-    u.uAlpha.value = fadeIn * fadeOut * settings.global.opacity * (this.struck ? 0.77 : 0.36);
+    u.uAlpha.value = fadeIn * fadeOut * settings.global.opacity * (this.struck ? 0.48 : 0.28);
   }
 }

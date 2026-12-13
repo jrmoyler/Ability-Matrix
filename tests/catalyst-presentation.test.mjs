@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {Group} from 'three';
+import {Color, Group} from 'three';
+import {LAYER} from '../packs/sandbox/src/core/Layers.js';
+import {LOOK} from '../packs/sandbox/src/combat/ucsm/comboPlan.js';
 import {SIGNATURE_REACTIONS} from '../packs/sandbox/src/catalyst/signatures.js';
 import {ReactionPresentation} from '../packs/sandbox/src/catalyst/presentation.js';
 
@@ -172,4 +174,126 @@ test('propagated accents follow their live parent and clear on pooled reuse', (t
   fx.end('west');
   fx.accept({...event(secondary, 'east'), parentId:'origin', x:3, tick:6});
   assert.equal(child.u.uLink.value, 0);
+});
+
+test('pooled reactions expose the resolved product palette on both mesh and floor', (t) => {
+  const fx = new ReactionPresentation(new Group(), {capacity: 1});
+  t.after(() => fx.dispose());
+  for (const def of SIGNATURE_REACTIONS) {
+    assert.ok(fx.accept(event(def)));
+    const {u, foot} = fx.active.get('region');
+    const product = LOOK[def.products[0].element];
+    assert.ok(u.uProduct.value.equals(new Color(product.mid)), def.id);
+    assert.ok(u.uProductHot.value.equals(new Color(product.hot)), def.id);
+    assert.ok(u.uProductDark.value.equals(new Color(product.dark)), def.id);
+    assert.equal(foot.material.uniforms.uProduct, u.uProduct);
+  }
+});
+
+test('foreground clearance follows only the live receiver and resets when a region reuses the slot', (t) => {
+  const fx = new ReactionPresentation(new Group(), {capacity: 1, reducedMotion: () => true});
+  t.after(() => fx.dispose());
+  const def = SIGNATURE_REACTIONS.find(d => d.product === 'tide-lens');
+  const body = {alive: true, position: [1, 0, 2]};
+  const entities = new Map([['target', body]]);
+  fx.accept(event(def, 'body/target'));
+  fx.advance(4, entities);
+  const slot = fx.active.get('body/target');
+  const centre = slot.u.uReceiver.value;
+  assert.equal(slot.accent.material.uniforms.uReceiver.value, centre);
+  assert.deepEqual(centre.toArray(), [1, 0, 2, 1]);
+  body.position = [2, 1, 4];
+  fx.advance(5, entities);
+  assert.deepEqual(centre.toArray(), [2, 1, 4, 1]);
+  assert.deepEqual(slot.mesh.position.toArray(), [1, 0, 2]);
+  body.pendingKill = true;
+  fx.advance(6, entities);
+  assert.equal(centre.w, 0);
+  body.pendingKill = false;
+  fx.advance(7, entities);
+  assert.equal(centre.w, 1);
+  fx.accept({...event(def, 'cell/target'), tick: 8});
+  assert.equal(centre.w, 0);
+  fx.advance(9, entities);
+  assert.equal(centre.w, 0);
+});
+
+test('coincident field reactions leave space only for nearby living recipients',t=>{
+  const fx = new ReactionPresentation(new Group(), {capacity:1, reducedMotion:()=>true});
+  t.after(()=>fx.dispose());
+  fx.accept(event(SIGNATURE_REACTIONS[0], 'cell/1'));
+  const entities = new Map([
+    ['prop',{kind:'prop',alive:true,position:[1,0,2]}],
+    ['far',{alive:true,position:[2,0,2]}],
+    ['near',{alive:true,position:[1.2,0,2]}]
+  ]);
+  const center = fx.active.get('cell/1').u.uReceiver.value;
+  fx.advance(4,entities);
+  assert.deepEqual(center.toArray(),[1.2,0,2,1]);
+  entities.delete('near');
+  fx.advance(5,entities);
+  assert.equal(center.w,0);
+});
+
+test('distinctive reaction profiles survive pooled retargeting and reduced motion', (t) => {
+  const fx = new ReactionPresentation(new Group(), {capacity: 1, reducedMotion: () => true});
+  t.after(() => fx.dispose());
+  function inspect(product) {
+    const def = SIGNATURE_REACTIONS.find(d => d.product === product);
+    assert.ok(fx.accept(event(def)), product);
+    const {mesh, u} = fx.active.get('region');
+    mesh.traverse(node => assert.equal(node.layers.mask, 1 << LAYER.VFX, 'exclude raw geometry from the world depth pass'));
+    mesh.geometry.computeBoundingBox();
+    assert.equal(u.uStill.value, 1);
+    return {height: mesh.geometry.boundingBox.max.y, movement: u.uMovement.value};
+  }
+  // Two tall arcane seals must remain distinguishable from the flat via array.
+  const relay = inspect('relay-script'), trace = inspect('trace-via');
+  assert.ok(relay.height > trace.height * 2);
+  assert.ok(inspect('hoar-ladder').height > 1);
+  assert.ok(inspect('seed-lattice').height > inspect('capillary-stitch').height);
+  const lens = inspect('tide-lens'), pinion = inspect('tidal-pinion');
+  assert.ok(lens.movement && pinion.movement);
+  assert.notEqual(lens.movement, pinion.movement);
+  assert.equal(inspect('wick-bridge').movement, 0);
+});
+
+test('only live overlapping Miasma lowers Scent Shear and repeated draws preserve the original fade', t => {
+  const fx = new ReactionPresentation(new Group(), { capacity: 2, reducedMotion: () => false });
+  t.after(() => fx.dispose());
+  const wind = SIGNATURE_REACTIONS.find(def => def.id === 'catalyst:wind:scent-shear');
+  fx.accept(event(wind));
+  fx.accept(event(SIGNATURE_REACTIONS[0], 'other'));
+  const slot = fx.active.get('region');
+  const other = fx.active.get('other');
+  const height = slot.mesh.scale.y;
+  const opacity = slot.u.uFade.value;
+  const field = {
+    position: [1, 0, 2], state: 'active',
+    presentation: { morph: { mutationId: 'poison/miasma' } },
+    phenotype: { spatial: { radius: 3 } }
+  };
+  const active = new Map([['miasma', field]]);
+  fx.fitMiasma(active);
+  const lower = slot.u.uFade.value;
+  assert.ok(lower > 0 && lower < opacity);
+  assert.ok(slot.mesh.scale.y < height);
+  assert.equal(slot.mesh.scale.x, height);
+  assert.equal(slot.foot.scale.x, height);
+  assert.equal(other.mesh.scale.y, other.mesh.scale.x);
+  fx.fitMiasma(active);
+  assert.equal(slot.u.uFade.value, lower);
+  field.position[0] = 12;
+  fx.fitMiasma(active);
+  assert.equal(slot.mesh.scale.y, height);
+  assert.equal(slot.u.uFade.value, opacity);
+  field.position[0] = 1;
+  field.state = 'terminated';
+  fx.fitMiasma(active);
+  assert.equal(slot.mesh.scale.y, height);
+  field.state = 'active';
+  fx.fitMiasma(active);
+  fx.fitMiasma(null);
+  assert.equal(slot.mesh.scale.y, height);
+  assert.equal(slot.u.uFade.value, opacity);
 });

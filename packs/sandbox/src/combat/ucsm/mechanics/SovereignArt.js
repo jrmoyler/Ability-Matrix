@@ -85,9 +85,9 @@ export function sculptMantle(b, el) {
       // prisms that lean apart from one root, not a fan of feathers.
       for(const [x,y,h,w,lean,z] of [[.40,1.52,.64,.105,.17,-.16],[.55,1.42,.47,.095,.24,-.2],[.29,1.80,.56,.09,.07,-.13],
         [.70,1.27,.37,.085,.27,-.23],[.82,1.14,.27,.075,.22,-.26],[.19,2.04,.42,.075,.03,-.1],[.50,1.05,.30,.08,.2,-.12]])
-        b.facet(side*x,y,z,w,h,w*1.15,side*lean,side*(.2+x*.5));
+        b.facet(side*(x+.4),y,z,w*.68,h,w*.8,side*lean,side*(.2+x*.5));
       // A jagged crown of shards over the head.
-      for(let j=0;j<3;j++) b.facet(side*(.1+j*.11),2.34+.04*(j%2),-.04,.045,.2+.07*(2-j),.05,side*.02,side*.4);
+      for(let j=0;j<3;j++) b.facet(side*(.26+j*.11),2.48+.04*(j%2),-.04,.045,.2+.07*(2-j),.05,side*.02,side*.4);
     } else if(el==='wind') {
       // Not a wing: a cloak of streamlines. Long, near-parallel, tapering air
       // ribbons leave the shoulders and sweep back and down in S-curves, the
@@ -119,7 +119,7 @@ export function sculptMantle(b, el) {
     } else if(el==='poison') {
       for(let j=0;j<5;j++) {
         const a=j*.47;
-        feather(side,.43+Math.sin(a)*.36,1.24+Math.cos(a)*.55,-.24-j*.038,.17,.27,.16);
+        feather(side,.59+Math.sin(a)*.36,1.24+Math.cos(a)*.55,-.24-j*.038,.17,.27,.16);
       }
       b.ribbon([[side*.6,1.57,.09],[side*.87,1.34,.11],[side*.9,.92,.12],[side*.7,.69,.13]],.073,'xy');
     } else if(el==='light') {

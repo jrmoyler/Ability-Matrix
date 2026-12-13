@@ -36,7 +36,8 @@ export function armMechanic(app, uid) {
  * Every three.js loader goes through `fetch` (three's FileLoader hands it a
  * Request), so one rewrite here covers them all.
  */
-const BIN_SUFFIX = new URLSearchParams(location.search).get('bin');
+const BIN_SUFFIX = new URLSearchParams(location.search).get('bin')
+  ?? globalThis.document?.querySelector?.('meta[name="matrix-binary-suffix"]')?.content;
 if (BIN_SUFFIX && /^[a-z0-9]+$/.test(BIN_SUFFIX)) {
   const nativeFetch = window.fetch.bind(window);
   const BINARY = /\.(fbx|glb|hdr|task)(?=$|[?#])/i;

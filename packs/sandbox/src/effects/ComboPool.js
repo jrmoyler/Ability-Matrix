@@ -105,7 +105,7 @@ export class PoolLayer {
     const { app } = ctx;
     const tint = lookOf(this.molten ? 'fire' : this.kind);
     const a = new Color(tint.mid);
-    app.decals.spawn(DecalType.SHOCKWAVE, _p.set(S.x, 0, S.z), { radius: S.radius * 1.5, life: 0.7, width: 0.1, intensity: 1.0, colorA: a, colorB: new Color(tint.hot), height: 0.05 });
+    if (!S.framed) app.decals.spawn(DecalType.SHOCKWAVE, _p.set(S.x, 0, S.z), { radius: S.radius * 1.5, life: 0.7, width: 0.1, intensity: 1.0, colorA: a, colorB: new Color(tint.hot), height: 0.05 });
     ctx.shake(0.12 * S.power, 3, 10);
   }
 

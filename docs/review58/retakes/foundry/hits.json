@@ -1,0 +1,322 @@
+[
+  {
+    "uid": "foundry/apsis-needle",
+    "name": "Apsis Needle · cosmic",
+    "tick": 59
+  },
+  {
+    "uid": "foundry/bell-of-storms",
+    "name": "Bell of Storms · storm",
+    "tick": 241
+  },
+  {
+    "uid": "foundry/bellwether-seam",
+    "name": "Bellwether Seam · sound",
+    "tick": 340
+  },
+  {
+    "uid": "foundry/bitter-needle",
+    "name": "Bitter Needle · poison",
+    "tick": 476
+  },
+  {
+    "uid": "foundry/blue-caliper",
+    "name": "Blue Caliper · frost",
+    "tick": 636
+  },
+  {
+    "uid": "foundry/borrowed-angle",
+    "name": "Borrowed Angle · illusion",
+    "tick": 752
+  },
+  {
+    "uid": "foundry/brine-stitch",
+    "name": "Brine Stitch · water",
+    "tick": 909
+  },
+  {
+    "uid": "foundry/buried-assembly",
+    "name": "Buried Assembly · earth",
+    "tick": 1118
+  },
+  {
+    "uid": "foundry/canopy-slip",
+    "name": "Canopy Slip · shadow",
+    "tick": 1188
+  },
+  {
+    "uid": "foundry/censer-convocation",
+    "name": "Censer Convocation · holy",
+    "tick": 1378
+  },
+  {
+    "uid": "foundry/choir-of-ledges",
+    "name": "Choir of Ledges · sound",
+    "tick": 1500
+  },
+  {
+    "uid": "foundry/cinder-tack",
+    "name": "Cinder Tack · fire",
+    "tick": 1612
+  },
+  {
+    "uid": "foundry/collapsed-exchange",
+    "name": "Collapsed Exchange · gravity",
+    "tick": 1818
+  },
+  {
+    "uid": "foundry/confluence-house",
+    "name": "Confluence House · water",
+    "tick": 1923
+  },
+  {
+    "uid": "foundry/copper-tap",
+    "name": "Copper Tap · storm",
+    "tick": 2013
+  },
+  {
+    "uid": "foundry/counterweight-court",
+    "name": "Counterweight Court · gravity",
+    "tick": 2174
+  },
+  {
+    "uid": "foundry/court-of-eaves",
+    "name": "Court of Eaves · shadow",
+    "tick": 2335
+  },
+  {
+    "uid": "foundry/crown-nursery",
+    "name": "Crown Nursery · nature",
+    "tick": 2492
+  },
+  {
+    "uid": "foundry/diadem-quarry",
+    "name": "Diadem Quarry · crystal",
+    "tick": 2604
+  },
+  {
+    "uid": "foundry/donor-knot",
+    "name": "Donor Knot · blood",
+    "tick": 2717
+  },
+  {
+    "uid": "foundry/dusk-transit",
+    "name": "Dusk Transit · cosmic",
+    "tick": 2866
+  },
+  {
+    "uid": "foundry/feint-loom",
+    "name": "Feint Loom · illusion",
+    "tick": 3000
+  },
+  {
+    "uid": "foundry/foundry-semaphore",
+    "name": "Foundry Semaphore · tech",
+    "tick": 3154
+  },
+  {
+    "uid": "foundry/glass-wedge",
+    "name": "Glass Wedge · crystal",
+    "tick": 3278
+  },
+  {
+    "uid": "foundry/hail-parliament",
+    "name": "Hail Parliament · frost",
+    "tick": 3451
+  },
+  {
+    "uid": "foundry/hollow-inflection",
+    "name": "Hollow Inflection · void",
+    "tick": 3561
+  },
+  {
+    "uid": "foundry/impact-key",
+    "name": "Impact Key · force",
+    "tick": 3703
+  },
+  {
+    "uid": "foundry/leap-calendar",
+    "name": "Leap Calendar · time",
+    "tick": 3911
+  },
+  {
+    "uid": "foundry/lee-notch",
+    "name": "Lee Notch · wind",
+    "tick": 3985
+  },
+  {
+    "uid": "foundry/lens-suture",
+    "name": "Lens Suture · light",
+    "tick": 4131
+  },
+  {
+    "uid": "foundry/lenticular-fault",
+    "name": "Lenticular Fault · crystal",
+    "tick": 4260
+  },
+  {
+    "uid": "foundry/mantle-of-kilns",
+    "name": "Mantle of Kilns · fire",
+    "tick": 4441
+  },
+  {
+    "uid": "foundry/march-of-pylons",
+    "name": "March of Pylons · force",
+    "tick": 4600
+  },
+  {
+    "uid": "foundry/marrow-meter",
+    "name": "Marrow Meter · blood",
+    "tick": 4694
+  },
+  {
+    "uid": "foundry/marsh-binding",
+    "name": "Marsh Binding · nature",
+    "tick": 4822
+  },
+  {
+    "uid": "foundry/masque-of-doors",
+    "name": "Masque of Doors · illusion",
+    "tick": 5003
+  },
+  {
+    "uid": "foundry/mass-pin",
+    "name": "Mass Pin · gravity",
+    "tick": 5109
+  },
+  {
+    "uid": "foundry/mercy-seat",
+    "name": "Mercy Seat · holy",
+    "tick": 5266
+  },
+  {
+    "uid": "foundry/missing-meridian",
+    "name": "Missing Meridian · void",
+    "tick": 5432
+  },
+  {
+    "uid": "foundry/mnemonic-array",
+    "name": "Mnemonic Array · arcane",
+    "tick": 5539
+  },
+  {
+    "uid": "foundry/noon-orrery",
+    "name": "Noon Orrery · light",
+    "tick": 5714
+  },
+  {
+    "uid": "foundry/null-pupil",
+    "name": "Null Pupil · void",
+    "tick": 5809
+  },
+  {
+    "uid": "foundry/orchard-kiln",
+    "name": "Orchard Kiln · fire",
+    "tick": 5941
+  },
+  {
+    "uid": "foundry/pilgrim-loom",
+    "name": "Pilgrim Loom · holy",
+    "tick": 6090
+  },
+  {
+    "uid": "foundry/pressure-door",
+    "name": "Pressure Door · force",
+    "tick": 6221
+  },
+  {
+    "uid": "foundry/prism-compass",
+    "name": "Prism Compass · light",
+    "tick": 6360
+  },
+  {
+    "uid": "foundry/proof-mark",
+    "name": "Proof Mark · arcane",
+    "tick": 6536
+  },
+  {
+    "uid": "foundry/quarter-rest",
+    "name": "Quarter Rest · sound",
+    "tick": 6645
+  },
+  {
+    "uid": "foundry/rattle-moraine",
+    "name": "Rattle Moraine · earth",
+    "tick": 6782
+  },
+  {
+    "uid": "foundry/red-survey",
+    "name": "Red Survey · earth",
+    "tick": 6943
+  },
+  {
+    "uid": "foundry/relay-of-arches",
+    "name": "Relay of Arches · motion",
+    "tick": 7078
+  },
+  {
+    "uid": "foundry/sailing-cathedral",
+    "name": "Sailing Cathedral · wind",
+    "tick": 7220
+  },
+  {
+    "uid": "foundry/satellite-choir",
+    "name": "Satellite Choir · cosmic",
+    "tick": 7379
+  },
+  {
+    "uid": "foundry/scarlet-consort",
+    "name": "Scarlet Consort · blood",
+    "tick": 7498
+  },
+  {
+    "uid": "foundry/second-lien",
+    "name": "Second Lien · time",
+    "tick": 7649
+  },
+  {
+    "uid": "foundry/service-swarm",
+    "name": "Service Swarm · tech",
+    "tick": 7773
+  },
+  {
+    "uid": "foundry/shade-staple",
+    "name": "Shade Staple · shadow",
+    "tick": 7909
+  },
+  {
+    "uid": "foundry/sluice-return",
+    "name": "Sluice Return · water",
+    "tick": 8041
+  },
+  {
+    "uid": "foundry/spindle-rime",
+    "name": "Spindle Rime · frost",
+    "tick": 8181
+  },
+  {
+    "uid": "foundry/spindle-rush",
+    "name": "Spindle Rush · motion",
+    "tick": 8320
+  },
+  {
+    "uid": "foundry/sunken-clock",
+    "name": "Sunken Clock · time",
+    "tick": 8462
+  },
+  {
+    "uid": "foundry/switchback-bus",
+    "name": "Switchback Bus · tech",
+    "tick": 8601
+  },
+  {
+    "uid": "foundry/switchyard-rain",
+    "name": "Switchyard Rain · storm",
+    "tick": 8740
+  },
+  {
+    "uid": "foundry/triage-moss",
+    "name": "Triage Moss · nature",
+    "tick": 8900
+  }
+]

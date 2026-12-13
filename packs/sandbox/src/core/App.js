@@ -1,5 +1,33 @@
+import { secondPolish } from './secondPolish.js';
+import { firstPolish } from './firstPolish.js';
 import { AtelierCache, hasLimitedGraphicsMemory } from '../atelier/AtelierCache.js';
 import { Vector3, MathUtils } from 'three';
+
+const floorCasts = new Map([['collective/blink', 0.52], ['atlas/recall', 0.57]]);
+const verticalCasts = new Map([
+  ['matrix-atelier/pilgrimstairs', 1.68], ['matrix-atelier/brimminggrail', 1.74],
+  ['matrix-atelier/tidalterrace', 1.23], ['matrix-atelier/bitter-capsule', 1.6],
+  ['matrix-expansion/false-victory', 1.05], ['matrix-expansion/thunderhead-parasite', 1.73],
+  ['matrix-expansion/glacier-bell', 2.3], ['matrix-expansion/spatial-excision', 1.52],
+  ['matrix-atelier/eyewall-iris', 1.4], ['matrix-atelier/leeward-ladder', 1.33],
+  ['matrix-expansion/heliostat-verdict', 1.22], ['matrix-expansion/mass-weft', 2.74],
+  ['matrix-expansion/skyhook-draft', 1.38], ['matrix-expansion/martyrs-accord', 1.78],
+  ['matrix-expansion/equivalence-engine', 1], ['matrix-expansion/hematite-arsenal', 1.3],
+  ['codex/riftpendulum', 1.45], ['codex/moment', 2.35], ['codex/vectorhalo', 1.35],
+  ['codex/kinethalo', 1.16], ['codex/quietus', .92],
+  ['linear/ice', 1.18], ['linear-ext/portal', 1.25], ['linear-ext/kraken', 3.4],
+  ['linear-ext/earth', 1.65], ['casting/dragon', 3.4],
+  ['linear-extended/quake', 3.0], ['linear-extended/astral', 1.53],
+  ['handcast/frost', 2.6], ['handcast/toxic', 1.5], ['vfx-shots-2/blades', 2.7],
+  ['codex/rotor', 2.3], ['codex/whisperwell', 2.15], ['codex/magnetar', 2.55],
+  ['codex/veinlattice', 1.35], ['codex/sigilgate', 2.6], ['codex/secondself', 1.85],
+  ['codex/pendulum', 2.45], ['codex/stasisbell', 1.3], ['codex/mindlattice', 1.3],
+  ['codex/hoarfrost', 1.57], ['codex/shearwall', 1.84],
+  ['codex/seraph', 2.0], ['codex/brine', 2.5], ['codex/vortexbell', 2.15],
+  ['codex/briar', 1.55], ['codex/dustmarch', 2.1], ['codex/whiteout', 1.5],
+  ['matrix-new/obsidianwall', 1.8],
+  ['matrix-expansion/pressure-inversion', 1],
+]);
 
 import { Renderer } from './Renderer.js';
 import { Time } from './Time.js';
@@ -86,6 +114,19 @@ async function waitFor(test, timeout) {
  */
 export class App {
   constructor(canvas) {
+    // Arena defaults only. Keep the original portable presets intact and
+    // let editor changes and imported presets take precedence after startup.
+    Object.assign(settings.crosscut, {
+      bladeThickness: .19, bladeFade: .58, bladeWisp: .48, debrisCount: 168
+    });
+    Object.assign(settings.hollowvolley, {
+      dustRate: 72, dustOpacity: .39, seedGlow: .94, seedRim: .29
+    });
+    Object.assign(settings.slingvolley, {
+      dustOpacity: .35, stoneFresnel: .71, stoneSpinDust: 17, blurOpacity: .17, landPuffs: 7
+    });
+    firstPolish(settings);
+    secondPolish(settings);
     this.canvas = canvas;
     this.time = new Time();
     this._resetVisibilityClock = () => this.time.reset();
@@ -401,6 +442,7 @@ export class App {
     if (this._runtimeLoads.has(pack)) return this._runtimeLoads.get(pack);
     const loadingNotice = quiet ? null : this.hud.showToast(`Loading ${VENDOR_PACKS[pack]?.title ?? pack}…`, 4000);
     const job = loadVendorRuntime(pack, this._vendorHost).then((runtime) => {
+      firstPolish(runtime.settings, pack);
       this.runtimes.set(pack, runtime);
       this.combat?._wrapRuntime(runtime);
       runtime.aim.on('cast', (origin, direction, distance) => this._castVendor(runtime, origin, direction, distance));
@@ -1027,7 +1069,9 @@ export class App {
     this.rig.setAnchor(this.character.position.x, 0, this.character.position.z);
     this.shake.update(raw);
     this.flash.update(raw);
-    this.rig.update(raw);
+    const framed = focus && this.slot?.uid;
+    this.rig.update(raw, verticalCasts.get(framed), floorCasts.get(framed));
+    this.foundryLive?.update();
     this.foundryTraining?.update(dt);
 
     this.contactShadows.setPosition(this.character.position.x, this.character.position.z);
@@ -1040,6 +1084,7 @@ export class App {
     this.post.render();
     // The WebGPU packs (VFX Shots) draw their stacked canvas over this frame.
     this.renderLayers();
+    this.rig.clearImpulse();
 
     /* ---- readouts ---- */
     for (const element of ELEMENTS) {
@@ -1108,6 +1153,7 @@ export class App {
     this.expansionDev?.dispose();
     this.expansionLive?.dispose();
     this.framework?.dispose();
+    this.foundryLive?.dispose();
     this.foundryTraining?.dispose();
     this.territory?.dispose();
     this.combat?.dispose();

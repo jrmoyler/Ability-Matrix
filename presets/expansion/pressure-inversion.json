@@ -46,7 +46,7 @@
     "colorAirCore": "#b3fff0",
     "colorAirEdge": "#0a6660",
     "colorGust": "#f2fffb",
-    "columnHeight": 4.2,
+    "columnHeight": 3.45,
     "columnBaseRadius": 0.2,
     "columnTopRadius": 0.5,
     "columnFlare": 1.6,

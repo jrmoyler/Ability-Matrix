@@ -1,0 +1,83 @@
+{
+  "poison/miasma": {
+    "carrier": "codex/acidchoir",
+    "trigger": "reaction",
+    "authority": "mutated",
+    "hit": {
+      "tick": 3,
+      "instanceId": "m:poison-miasma-caster",
+      "mutationId": "poison/miasma",
+      "status": "success",
+      "reason": null,
+      "detail": "transmuted 50% toward wind for 45 ticks",
+      "persistence": "reversible"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {},
+    "ticks": [
+      4,
+      9
+    ]
+  },
+  "gravity/accretion-merge": {
+    "carrier": "codex/masslance",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:gravity-accretion-merge-caster",
+      "mutationId": "gravity/accretion-merge",
+      "status": "success",
+      "reason": null,
+      "detail": "fused with m:gravity-accretion-merge-ally into f:71078344",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.72
+    ],
+    "termination": {
+      "tick": 1,
+      "reason": "fused",
+      "targetId": null
+    },
+    "refusals": {},
+    "ticks": [
+      2,
+      7
+    ]
+  },
+  "blood/hemophage": {
+    "carrier": "codex/arterial",
+    "trigger": "impact",
+    "authority": "mutated",
+    "confirmedDamage": 0.55,
+    "hit": {
+      "tick": 8,
+      "instanceId": "m:blood-hemophage-caster",
+      "mutationId": "blood/hemophage",
+      "status": "success",
+      "reason": null,
+      "detail": "absorbed 0.083 energy",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      7.2
+    ],
+    "refusals": {
+      "lineage-hit-window": 2
+    },
+    "ticks": [
+      9,
+      14
+    ]
+  }
+}

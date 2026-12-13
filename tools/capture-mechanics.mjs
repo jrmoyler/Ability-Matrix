@@ -11,11 +11,14 @@ import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
 import { createServer, preview } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { counterPracticeHit } from '../packs/sandbox/src/combat/ucsm/mechanics/CounterWave.js';
+import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
 import { stageWeaveCrowd } from './weave-crowd-fixture.mjs';
 import { resolve, join } from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const args = process.argv.slice(2);
+const compact = args.includes('--compact');
 const pickerOnly = args.includes('--picker-only');
 const audioOnly = args.includes('--audio-only');
 if (pickerOnly && audioOnly) throw Error('Choose one isolated check');
@@ -51,14 +54,14 @@ try {
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
-  const page = await browser.newPage({ viewport: { width: 832, height: 520 } });
+  const page = await browser.newPage({ viewport: compact ? { width: 384, height: 240 } : { width: 832, height: 520 } });
   if (dist) await applyCaptureShadowBudget(page);
   // This fixture executes in the sandbox and uses its registered opponents and live combat manager.
   await page.addInitScript({ content: 'window.stageWeaveCrowd = ' + stageWeaveCrowd.toString() });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
-  await page.goto(server.resolvedUrls.local[0] + '?hud=0', { waitUntil: 'domcontentloaded' });
+  await page.goto(server.resolvedUrls.local[0] + '?hud=0&warm=0&shotBackend=webgl2', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.matrix?.selectMechanic && window.app?.duel, null, { timeout: 120000 });
   await page.evaluate(async (crowded) => {
     app.stop();
@@ -74,6 +77,7 @@ try {
         count: 6, formation: 'line', mix: { standard: 2, armored: 2, caster: 2, runner: 0, giant: 0 }
       });
     }
+    window.captureOrigin = app.character.position.clone();
     app.dummies.reset();
     app.environment.sun.shadow.mapSize.set(512, 512);
     app.environment.sun.shadow.map?.dispose();
@@ -84,6 +88,14 @@ try {
       try {
         app.post.render = app.contactShadows.render = app.renderLayers = () => {};
         for (let i = 0; i < frames; i++) app.frame();
+        // A queued command may still fail admission on the simulation tick.
+        if (window.captureCommand) {
+          const result = app.combat.mechanics.systems.results.find(r => r.id === window.captureCommand);
+          if (result) {
+            window.captureCommand = null;
+            if (!result.ok) throw Error(result.uid + ' failed at tick ' + result.tick + ': ' + result.reason);
+          }
+        }
       } finally {
         app.post.render = post;
         app.contactShadows.render = shadow;
@@ -94,14 +106,22 @@ try {
       matrix.selectMechanic(uid);
       const point = app.character.position.clone().set(x, 0, z).project(app.camera);
       const box = app.canvas.getBoundingClientRect();
-      if (!app.combat.mechanics.castAt(box.left + (point.x + 1) * box.width / 2, box.top + (1 - point.y) * box.height / 2))
-        throw Error('Sandbox rejected aim');
+      const issued = app.combat.mechanics.castAt(
+        box.left + (point.x + 1) * box.width / 2, box.top + (1 - point.y) * box.height / 2
+      );
+      if (!issued?.ok) throw Error(uid + ' rejected: ' + (issued?.reason ?? 'invalid aim'));
+      window.captureCommand = issued.id;
     };
     window.captureAim = (uid, x, z) => {
       matrix.selectMechanic(uid);
-      const point = app.character.position.clone().set(x, 0, z).project(app.camera);
-      app.combat.mechanics.pointer.set(point.x, point.y);
-      captureSteps(2);
+      // A settling camera can change the ray cast from one frame to the next.
+      const point = app.character.position.clone();
+      for (let i = 0; i < 2; i++) {
+        app.camera.updateMatrixWorld();
+        point.set(x, 0, z).project(app.camera);
+        app.combat.mechanics.pointer.set(point.x, point.y);
+        captureSteps(1);
+      }
     };
     window.captureKinds = () => [...app.combat.mechanics.presentation.items.values()].map((i) => i.kind);
     captureSteps(5);
@@ -129,8 +149,14 @@ try {
       const h = app.combat.mechanics;
       const preview = (kind === 'terrain-aim' && h.worldshapePreview?.visible && !h.terrainPlacementReason)
         || (kind === 'weave-aim' && h.weavePreview.visible && !h.weavePlacement.reason && h.weavePlacement.links.length === 1)
-        || (kind === 'ingredient-aim' && h.convergencePreview.visible && h.convergenceIngredientCount === 1);
-      if (!preview && !captureKinds().includes(kind)) throw Error('Missing ' + kind + ': ' + JSON.stringify(app.combat.mechanics.systems.results));
+        || (kind === 'ingredient-aim' && h.convergencePreview.visible && h.convergenceIngredientCount > 0);
+      if (!preview && !captureKinds().includes(kind)) {
+        throw Error('Missing ' + kind + ': ' + JSON.stringify({
+          results: h.systems.results, selected: h.selectedUid, target: h.preview.position,
+          terrain: h.terrainPlacementReason, ingredients: h.convergenceIngredientCount,
+          regions: [...h.systems.m.regions.keys()]
+        }));
+      }
       if (!save) return null;
       if (crowded) {
         const nearScreen = app.dummies.ownSlots.filter(({ dummy }) => {
@@ -174,15 +200,18 @@ try {
   }, pickerOnly ? [] : moves);
   if (!pickerOnly) console.log(moves.length, 'distinct audio cues in range');
   for (const { uid, family, id, element } of (pickerOnly || audioOnly ? [] : moves)) {
-    await page.evaluate(() => {
+    await page.evaluate((cleanup) => {
       matrix.clear();
+      // Teleports persist after clearEffects. Restore the initial position and
+      // keep False Opening's destination clear for the next terrain placement.
+      app.character.position.copy(window.captureOrigin);
       app.combat.manager.setAlive('practice-attacker', false);
       app.paused = false;
-      captureSteps(180); // Retire UCSM reaction footprints, strike feedback and pooled lights.
+      captureSteps(cleanup); // Retire UCSM reaction footprints, strike feedback and pooled lights.
       matrix.clear();
       captureSteps(3);
       if (captureKinds().length) throw Error('Previous mechanic survived cleanup');
-    });
+    }, compact ? 60 : 180);
     if (crowded) await page.evaluate((family) => setCrowd(family), family);
     if (family === 'weave') {
       await page.evaluate((uid) => {
@@ -196,7 +225,11 @@ try {
       await frame(id, 'link', 'edge');
       await page.evaluate((uid) => {
         captureCast(uid, 0, -5.2); captureSteps(31);
-        if (app.combat.mechanics.systems.weave.links.length !== 3) throw Error('Incomplete weave');
+        const {weave, m, results} = app.combat.mechanics.systems;
+        if (weave.links.length !== 3) throw Error('Incomplete weave ' + uid + ': ' + JSON.stringify({
+          tick: m.tick, links: weave.links.length, results,
+          anchors: [...weave.anchors.values()].map(({position, health}) => ({position, health}))
+        }));
       }, uid);
       await frame(id, 'link');
       if (crowded) {
@@ -241,10 +274,22 @@ try {
           const preset = app.combat.mechanics.systems.preset({ uid, family: 'convergence' });
           const ingredient = preset.ingredientExample ?? (element === 'storm' ? 'water' : undefined);
           if (!ingredient) throw Error('Missing compatible ingredient example for ' + uid);
-          manager.submit({ eventId: 'sample:' + uid, type: 'terrain-impact', ownerId: 'caster', teamId: 'player',
+          // UCSM assigns a fresh event ID even if the same move is recaptured.
+          // Wait for the imprint to commit before testing its actual aim preview.
+          const eventId = manager.submit({ type: 'terrain-impact', ownerId: 'caster', teamId: 'player',
             abilityUid: 'practice/ingredient', element: ingredient, position: [1, 0, -3], shape: { kind: 'disc', x: 1, z: -3, r: 1 } });
           captureSteps(2);
+          const active = () => [...manager.regions.values()].some(region => region.sourceEventId === eventId);
+          for (let i = 0; i < 8 && !active(); i++) captureSteps(1);
+          if (!active()) throw Error('No committed ' + ingredient + ' imprint for ' + uid + ' at tick ' + manager.tick);
           captureAim(uid, 1, -3);
+          // Genesis may also produce a compatible surface (e.g. prismatic focus).
+          // Verify the actual seeded region and the complete preview count.
+          const host = app.combat.mechanics;
+          const tick = manager.tick + host.systems.t(preset.anticipation);
+          const matches = host.systems.convergence.ingredients(preset, host.preview.position.toArray(), tick);
+          if (!matches.some(r => r.sourceEventId === eventId) || matches.length !== host.convergenceIngredientCount)
+            throw Error('Ingredient preview did not include the seeded region for ' + uid);
         }, { uid, element });
         await frame(id, 'ingredient-aim', 'aim');
       }
@@ -281,7 +326,10 @@ try {
         await frame(id, family, 'sustained');
       }
       if (family === 'counter' || family === 'stance') {
-        await page.evaluate(({ uid, family, crowded }) => {
+        const practice = family === 'counter'
+          ? counterPracticeHit(MECHANIC_VARIANTS[uid] ?? MECHANIC_PRESETS.counter)
+          : null;
+        await page.evaluate(({ family, crowded, practice }) => {
           const s = app.combat.mechanics.systems, m = s.m;
           // In the crowd the counter returns to a rendered, registered arena opponent.
           // Solo captures seed a practice owner at a matched point.
@@ -294,23 +342,23 @@ try {
           }
           const held = s.stance.active.get('caster'), preset = held && s.preset(held);
           if (family === 'stance') m.entities.get('caster').shields = 50;
-          const slug = uid.split('/').at(-1);
-          const threat = slug === 'vacuum-riposte' ? 'melee' : slug === 'stellar-return' ? 'projectile' : 'pulse';
-          // Match the held stance so the practice hits measure its bank.
-          // A cross-element reaction can kill the caster through the shield.
-          const element = preset?.element ?? (slug === 'antivenom-paradox' ? 'poison' : 'fire');
+          // Use the practice controls' authored threat, including rush-only guards.
+          // Match the held stance so cross-element reactions cannot deplete its shield.
+          const hit = practice ?? {
+            element: preset.element, tags: ['pulse'],
+            damage: Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02)
+          };
           const count = family === 'stance' ? 3 : 1;
           for (let i = 0; i < count; i++) {
             m.submit({ type: 'hit', ownerId: attacker, teamId: 'targets', targetIds: ['caster'],
-              damage: preset ? Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02) : 0.4,
-              abilityUid: 'practice/strike', element, tags: [threat], sourcePosition: m.entities.get(attacker).position });
+              abilityUid: 'practice/strike', ...hit, sourcePosition: m.entities.get(attacker).position });
             captureSteps(3);
           }
           if (held) {
             captureSteps(40);
             if (held.bank < preset.bankCap - 0.001) throw Error('Incomplete stance bank ' + held.bank);
           }
-        }, { uid, family, crowded });
+        }, { family, crowded, practice });
         if (family === 'stance') {
           await frame(id, 'stance', 'charged');
           await page.evaluate((uid) => { matrix.selectMechanic(uid); captureSteps(6); }, uid);

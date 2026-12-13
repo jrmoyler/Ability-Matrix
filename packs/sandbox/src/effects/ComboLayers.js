@@ -84,7 +84,7 @@ class PlumeLayer {
     if (!this.burst) {
       this.burst = true;
       const a = _c.set(lookOf(fire ? 'fire' : body).mid).clone();
-      this.ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.5, life: 0.8, width: 0.12, intensity: 1.3, colorA: a, colorB: new Color(hot.hot), height: 0.05 });
+      if (!S.framed) this.ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.5, life: 0.8, width: 0.12, intensity: 1.3, colorA: a, colorB: new Color(hot.hot), height: 0.05 });
       if (flaming) this.releaseScorch = this.ctx.app.decals.spawnOwned(DecalType.SCORCH, _p, { radius: R * 1.05, life: 5.5, intensity: 0.9, colorA: a, colorB: new Color(look.hot), height: 0.03 });
       this.ctx.app.bursts.spawn(flaming ? BurstMode.FIRE : BurstMode.AIR, _p.setY(0.5), { radius: R * 0.25, endRadius: R * (steam ? .82 : 1.4), life: 0.5, intensity: steam ? .48 : 1.0, opacity: steam ? .18 : .6, squash: 0.5, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
       this.ctx.shake(0.2 * S.power, 3, 12);
@@ -231,7 +231,7 @@ class BloomLayer {
     _p.set(S.x, 0, S.z);
     const a = new Color(lookOf(kind).mid);
     this.retarget(S);
-    app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.3, life: 0.7, width: 0.1, intensity: 1.1, colorA: a, colorB: new Color(lookOf(kind).hot), height: 0.05 });
+    if (!S.framed) app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: R * 1.3, life: 0.7, width: 0.1, intensity: 1.1, colorA: a, colorB: new Color(lookOf(kind).hot), height: 0.05 });
     ctx.shake(0.22 * S.power, 3, 12);
   }
 
@@ -422,7 +422,7 @@ class ArcsLayer {
     _p.set(S.x, 0, S.z);
     const { app } = ctx;
     this.releaseDecal = app.decals.spawnOwned(DecalType.ARC, _p, { radius: S.radius * 1.15, life: this.total + 1.2, intensity: 1, colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.03 });
-    app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: S.radius * 1.4, life: 0.6, width: 0.1, intensity: 1.4, colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.05 });
+    if (!S.framed) app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: S.radius * 1.4, life: 0.6, width: 0.1, intensity: 1.4, colorA: new Color(look.mid), colorB: new Color(look.hot), height: 0.05 });
     app.bursts.spawn(BurstMode.STORM, _p.setY(0.8), { radius: S.radius * 0.3, endRadius: S.radius * 1.3, life: 0.45, intensity: 1.2, opacity: 0.7, squash: 0.6, colorA: new Color(look.hot), colorB: new Color(look.mid), colorC: new Color(look.dark) });
     ctx.shake(0.3 * S.power, 4, 16);
   }
@@ -614,7 +614,7 @@ class NovaLayer {
     S.group.add(this.sigil, this.pillar);
     this.retarget(S);
     _p.set(S.x, 0, S.z);
-    ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: S.radius * 1.6, life: 0.9, width: 0.12, intensity: 1.4, colorA: this.sigil.material.uniforms.uA.value, colorB: this.sigil.material.uniforms.uB.value, height: 0.05 });
+    if (!S.framed) ctx.app.decals.spawn(DecalType.SHOCKWAVE, _p, { radius: S.radius * 1.6, life: 0.9, width: 0.12, intensity: 1.4, colorA: this.sigil.material.uniforms.uA.value, colorB: this.sigil.material.uniforms.uB.value, height: 0.05 });
     ctx.shake(0.14 * S.power, 3, 12);
   }
 

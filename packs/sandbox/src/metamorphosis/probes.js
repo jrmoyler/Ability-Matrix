@@ -144,3 +144,9 @@ export function runProbe(id, { registry, seed = 7, mode = null, graph = MUTATION
     hashes: sim.hashes()
   };
 }
+
+// Keep the loadout shown by the arena picker identical to the probe's carrier.
+export function probeCarrier(registry, carrier) {
+  return registry.get(carrier.uid)?.uid ??
+    pickCastable(registry, carrier.element, carrier.deliveries)?.uid;
+}

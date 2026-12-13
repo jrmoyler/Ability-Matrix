@@ -236,3 +236,43 @@ test('an interrupted charge loses its anticipation ring without clearing unrelat
   assert.equal(v.effects.length,1);
   v.dispose();
 });
+
+test('counter launch clouds stay at the feet and a relocating guard closes at the intercept', async () => {
+  const { ElementVolumetrics } = await import('../packs/sandbox/src/effects/ElementVolumetrics.js');
+  for (const slug of ['nocturne-riposte', 'false-opening', 'heartbeat-reversal', 'backdraft-reprisal', 'briar-retribution']) {
+    const { s, m, v } = rig();
+    const fx = new ElementVolumetrics({});
+    const uid = 'mechanics/counter/' + slug;
+    const foe = m.upsertEntity({ id: 'foe', teamId: 'red', position: [1, 0, -3], health: 10 });
+    const submit = m.submit.bind(m);
+    m.submit = event => { fx.observe(event); return submit(event); };
+    const step = () => {
+      m.advance();
+      fx.update(1 / m.budget.tickRate);
+      for (const cue of m.cues) v.cue(cue);
+      v.update();
+    };
+    assert.ok(s.command({ family: 'counter', uid }).ok);
+    for (let i = 0; i < 12 && !s.counter.windows.has('caster'); i++) step();
+    const guard = v.items.get(s.counter.windows.get('caster').id);
+    const origin = guard.g.position.clone();
+    m.submit({ type: 'hit', ownerId: foe.id, teamId: foe.teamId, targetIds: ['caster'],
+      abilityUid: 'practice/strike', element: 'fire', damage: .4, tags: ['pulse'], sourcePosition: foe.position });
+    for (let i = 0; i < 7; i++) {
+      step();
+      assert.ok(fx.live.length, slug);
+      assert.ok(fx.live.every(p => p.mesh.position.y + p.mesh.scale.y < .5), slug);
+      assert.ok(guard.g.position.equals(origin), slug);
+    }
+    const reversal = [...v.items.values()].find(item => item.kind === 'reversal');
+    assert.ok(reversal, slug);
+    if (slug === 'nocturne-riposte' || slug === 'false-opening') {
+      const mesh = reversal.invocation.mesh;
+      mesh.onBeforeRender();
+      assert.ok(mesh.material.uniforms.source.value.y > 1, slug);
+      assert.ok(mesh.material.uniforms.destination.value.y > 1, slug);
+    }
+    fx.dispose();
+    v.dispose();
+  }
+});

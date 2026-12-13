@@ -23,6 +23,8 @@ done
 # the bridge rewrites their URLs when the matrix passes ?bin=wasm.
 find "$OUT/packs" -type f \( -name "*.fbx" -o -name "*.glb" -o -name "*.hdr" \) -exec sh -c 'mv "$1" "$1.wasm"' _ {} \;
 for f in "$OUT"/packs/*/index.html; do sed -i -E 's/\.(fbx|glb|hdr)"/.\1.wasm"/g' "$f"; done
+# Direct sandbox visits bypass the parent page that normally supplies ?bin=wasm.
+sed -i 's|<head>|<head><meta name="matrix-binary-suffix" content="wasm">|' "$OUT/packs/sandbox/index.html"
 # Hash everything the service worker may cache and stamp the release into sw.js.
 node "$ROOT/tools/make-precache.mjs" "$OUT"
 du -sh "$OUT"; find "$OUT" -type f | wc -l

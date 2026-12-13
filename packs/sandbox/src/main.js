@@ -1,4 +1,7 @@
+import { secondPolish } from './core/secondPolish.js';
+import { settings } from './config/settings.js';
 import { labDock } from './ui/labDock.js';
+import { installArenaBook } from './ui/arenaBook.js';
 import { App } from './core/App.js';
 import { CombatWorldBridge } from './catalyst/CombatWorldBridge.js';
 import { ReactionPresentation } from './catalyst/presentation.js';
@@ -52,12 +55,14 @@ async function boot() {
     if (hasLiveExpansion()) {
       const { installProductionExpansion } = await import('./abilities/expansion-2026/ProductionRegistration.js');
       installProductionExpansion(app);
+      secondPolish(settings);
     }
     if (new URLSearchParams(location.search).get('expansionDev') === '1') {
       const { installExpansionHarness } = await import('./dev/ExpansionHarness.js');
       installExpansionHarness(app);
     }
     installMatrixBridge(app, 'sandbox');
+
     window.matrix.combat = app.combat.api();
     // The Arch-Wizard duel and the Targets panel (combat/duel).
     const [{ Duel }, { DuelPanel }, { installDuelBridge }] = await Promise.all([
@@ -144,7 +149,7 @@ async function boot() {
     app.metamorphosis = installLiveMetamorphosis(app, { registry: mutationRegistry });
     app.mutationLab = installMetamorphosisLab(app, { registry: mutationRegistry, live: app.metamorphosis });
     const metaParams = new URLSearchParams(location.search);
-    if (metaParams.get("foundryTraining") === "1") {
+    if (metaParams.get('foundryLive') !== '1' && metaParams.get("foundryTraining") === "1") {
       const { installTraining } = await import("./foundry/training.js");
       app.foundryTraining = installTraining(app);
     }
@@ -174,10 +179,34 @@ async function boot() {
     labDock().append(foundry);
     if (metaParams.get('foundry') === '1') foundry.click();
     if (metaParams.get('metamorphosis') === '1') app.metamorphosis.enable((metaParams.get('mutations') ?? '').split(',').filter(Boolean));
-    if (metaParams.get('sovereignty') === '1') {
-      app.territory = (await import('./sovereignty/arena.js')).installArena(app);
-      window.matrix.territory = app.territory;
+    app.territory = (await import('./sovereignty/arena.js')).installArena(app);
+    window.matrix.territory = app.territory;
+    if (!app.foundryTraining) {
+      const launcher = document.createElement('button');
+      launcher.className = 'catalyst-launch';
+      launcher.type = 'button';
+      launcher.textContent = 'Live casts';
+      launcher.setAttribute('aria-expanded', 'false');
+      let loading;
+      app.openFoundry = async uid => {
+        launcher.disabled = true;
+        try {
+          loading ??= import('./foundry/liveBar.js').then(({ installLiveBar }) => installLiveBar(app, launcher));
+          app.foundryLive = await loading;
+          if (uid) app.foundryLive.show(uid);
+        } catch (error) {
+          loading = null;
+          app.hud.showToast('Unable to load live casts');
+          console.error(error);
+        } finally {
+          launcher.disabled = false;
+        }
+      };
+      launcher.onclick = () => app.foundryLive ? app.foundryLive.toggle() : app.openFoundry();
+      labDock().append(launcher);
+      if (metaParams.get('foundryLive') === '1') await launcher.onclick();
     }
+    installArenaBook(app, window.matrix);
     window.matrix.metamorphosis = {
       enable: ids => app.metamorphosis.enable(ids),
       disable: () => app.metamorphosis.disable(),

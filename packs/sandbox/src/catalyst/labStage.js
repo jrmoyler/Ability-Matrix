@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {LAYER} from '../core/Layers.js';
 import { ReactionPresentation } from './presentation.js';
 
 /** A WebGL context exists only while the lab is open. The arena keeps its own resources. */
@@ -7,6 +8,7 @@ export function createLabStage(host) {
   scene.background = new THREE.Color(0x0b1420);
   scene.fog = new THREE.FogExp2(0x0b1420, 0.052);
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 80);
+  camera.layers.enable(LAYER.VFX);
   camera.position.set(4.1, 3.4, 5.1);
   camera.lookAt(0, 0.65, 0);
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });

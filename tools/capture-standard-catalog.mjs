@@ -12,6 +12,8 @@ import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 
 const args = process.argv.slice(2);
+// Smaller software-rendered runs still draw the complete arena and stacked layers.
+const compact = args.includes('--compact');
 const [out, ...filter] = args.filter((arg) => !arg.startsWith('--'));
 if (!out) throw Error('Supply an output directory');
 const frameOption = args.find((arg) => arg.startsWith('--frames='));
@@ -74,6 +76,11 @@ let browser,
   pack;
 async function openPage() {
   await page?.close().catch(() => {});
+  // A single-process browser can remain "connected" briefly after losing its last page.
+  if (compact && browser) {
+    await browser.close().catch(() => {});
+    browser = null;
+  }
   if (!browser?.isConnected())
     browser = await chromium.launch({
       executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
@@ -86,7 +93,7 @@ async function openPage() {
         '--enable-unsafe-swiftshader'
       ]
     });
-  page = await browser.newPage({viewport: {width: 480, height: 300}});
+  page = await browser.newPage({viewport: compact ? {width: 352, height: 220} : {width: 480, height: 300}});
   if (dist) await applyCaptureShadowBudget(page);
   errors = [];
   await page.exposeFunction('captureLayeredViewport', async () => {
@@ -156,7 +163,7 @@ async function openPage() {
 }
 async function capture(move, frames) {
   return await page.evaluate(
-    async ({move, frames, fieldContact, simulate}) => {
+    async ({move, frames, fieldContact, simulate, compact}) => {
       const {settings} = app._vendorHost;
       matrix.clear();
       if (!simulate) window.gc?.();
@@ -168,7 +175,7 @@ async function capture(move, frames) {
       app.rig.controls.target.set(0, settings.camera.targetHeight, 0);
       app.camera.position.set(-6.5, 6, 9.5);
       app.rig.controls.update();
-      stepCatalog(simulate ? 6 : 180);
+      stepCatalog(simulate ? 6 : compact ? 45 : 180);
       matrix.clear();
       app.dummies.reset();
       stepCatalog(2);
@@ -259,7 +266,7 @@ async function capture(move, frames) {
             const image = new Image();
             image.src = 'data:image/png;base64,' + (await window.captureLayeredViewport());
             await image.decode();
-            sheet.getContext('2d').drawImage(image, i * 480, 0);
+            sheet.getContext('2d').drawImage(image, i * 480, 0, 480, 300);
           }
         }
         const active = app.slot?.runtime?.active ?? app.abilities.active;
@@ -308,7 +315,7 @@ async function capture(move, frames) {
       if (simulate) return {states};
       return {jpeg: sheet.toDataURL('image/jpeg', 0.87).split(',')[1], states};
     },
-    {move, frames, fieldContact, simulate}
+    {move, frames, fieldContact, simulate, compact}
   );
 }
 try {
@@ -334,7 +341,7 @@ try {
     if (args.includes('--resume') && existsSync(base + '.jpg') && existsSync(record)) {
       const previous = JSON.parse(readFileSync(record));
       if (
-        previous.ok && Boolean(previous.fieldContact) === fieldContact &&
+        previous.ok && Boolean(previous.compact) === compact && Boolean(previous.fieldContact) === fieldContact &&
         previous.frames.map((item) => item.frame).join(',') === frames.join(',') &&
         (!move.pack.startsWith('vfx-shots') || previous.pipelineVersion === 3)
       )
@@ -344,7 +351,7 @@ try {
     let issue, states;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        if (!page || (simulate ? count >= 155 : count >= (move.pack === 'matrix-atelier' ? 24 : 7) || pack !== move.pack)) await openPage();
+        if (!page || (simulate ? count >= 155 : count >= (move.pack === 'matrix-atelier' ? 24 : compact ? 16 : 7) || pack !== move.pack)) await openPage();
         pack = move.pack;
         count++;
         errors.length = 0;
@@ -379,7 +386,7 @@ try {
     writeFileSync(
       record + '.part',
       JSON.stringify(
-        {...(simulate ? {mode: 'simulation'} : {pipelineVersion: 3}), uid: move.uid, ok: !issue, ...(fieldContact ? {fieldContact: true} : {}), frames: states ?? [], ...(issue ? {issue} : {})},
+        {...(simulate ? {mode: 'simulation'} : {pipelineVersion: 3, compact}), uid: move.uid, ok: !issue, ...(fieldContact ? {fieldContact: true} : {}), frames: states ?? [], ...(issue ? {issue} : {})},
         null,
         2
       ) + '\n'

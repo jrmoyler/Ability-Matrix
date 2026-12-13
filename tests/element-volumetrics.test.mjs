@@ -132,3 +132,75 @@ test('overlap attenuates a local cluster without dimming a distant cast or compo
   assert.equal(intensity(near), first);
   fx.dispose();
 });
+
+test('launch volumes clear the caster’s knees and full-height impact shells remain available', () => {
+  const fx = new ElementVolumetrics({});
+  for (const reduced of [false, true]) {
+    fx.reduced = reduced;
+    for (const element of ['force', 'sound', 'time', 'motion', 'illusion']) {
+      fx.burst(element, 'cast', 0, 0, EVENT_RADIUS.cast);
+      assert.ok(fx.live.length > 0);
+      for (let tick = 0; tick < 90 && fx.live.length; tick++) {
+        fx.update(1 / 60);
+        for (const { mesh } of fx.live) {
+          assert.ok(mesh.position.y + mesh.scale.y < 0.5, element + ' launch height');
+        }
+      }
+      assert.equal(fx.live.length, 0, element + ' launch expires');
+    }
+  }
+  for (const element of ['force', 'sound', 'time']) {
+    const impact = volumeLayers(element, 'impact')[0];
+    assert.equal(impact.kind, VOLUME_KIND.SHELL);
+    assert.ok(impact.size[1] * EVENT_RADIUS.impact > 1);
+  }
+  fx.dispose();
+});
+
+test('counter returns keep overlapping vapour below the knees and respect displaced footprints', () => {
+  const fx = new ElementVolumetrics({});
+  const layers = [];
+  fx.spawn = (layer, x, z, radius) => layers.push({ layer, x, z, radius });
+  for (const element of Object.keys(VOLUME_PROFILES)) {
+    const event = { mechanic: 'counter', element, position: [1, 0, -3] };
+    layers.length = 0;
+    fx.observe({ ...event, type: 'hit' });
+    assert.ok(layers.length > 0);
+    assert.deepEqual([layers[0].x, layers[0].z], [1, -3]);
+    fx.observe({ ...event, type: 'terrain-impact', shape: { kind: 'disc', x: 0, z: -5, r: 4 } });
+    assert.deepEqual([layers.at(-1).x, layers.at(-1).z], [0, -5]);
+    for (const { layer, radius } of layers) {
+      const top = radius * layer.size[1] * (layer.lift + layer.grow) + Math.max(0, layer.rise) * layer.life;
+      assert.ok(top < 0.5 && layer.gain <= 0.34, element);
+    }
+    layers.length = 0;
+    fx.observe({ ...event, mechanic: 'stance', type: 'hit' });
+    assert.deepEqual(layers.map(l => l.layer), volumeLayers(element, 'hit'));
+  }
+  fx.dispose();
+});
+
+test('authored crystal and convergence silhouettes stay clear on every mechanic beat', () => {
+  const fx = new ElementVolumetrics({});
+  const layers = [];
+  fx.spawn = (layer, x, z, radius) => layers.push({ layer, radius });
+  for (const [abilityUid, element] of [
+    ['mechanics/stance/diamond-sovereign', 'crystal'],
+    ['mechanics/counter/facet-reprisal', 'crystal'],
+    ['mechanics/convergence/storm-catalyst', 'storm'],
+    ['mechanics/convergence/promethean-ignition', 'fire'],
+    ['mechanics/convergence/hydrodynamic-synthesis', 'water'],
+    ['mechanics/convergence/elemental-lithification', 'earth'],
+    ['mechanics/convergence/prismatic-multiplication', 'crystal']
+  ]) {
+    for (const type of ['cast-start', 'terrain-impact', 'hit', 'discharge']) {
+      layers.length = 0;
+      fx.observe({ abilityUid, mechanic: abilityUid.split('/')[1], type, element, position: [0, 0, 0] });
+      assert.ok(layers.length > 0);
+      for (const { layer, radius } of layers) {
+        assert.ok(layer.size[1] * radius <= 0.201 && layer.gain <= 0.34, abilityUid + ' ' + type);
+      }
+    }
+  }
+  fx.dispose();
+});

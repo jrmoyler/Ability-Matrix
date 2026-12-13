@@ -49,10 +49,18 @@ const POOLS = {
   chip: { shape: ParticleShape.CHIP, additive: false, lit: true, capacity: 900, u: { uGravity: [0, -9, 0], uDrag: 0.3, uTurbulence: 0.2, uEndSize: 0.8, uSizeIn: 0.03, uFadeIn: 0.02, uFadeOut: 0.7, uOpacity: 1, uGlow: 1, grad: [[1, 1, 1], [0.95, 0.95, 0.95], [0.8, 0.8, 0.8], [0.5, 0.5, 0.5]] } }
 };
 
+// These convergence rigs already draw a shock front and a full-height hero.
+const FRAMED_REACTIONS = new Set([
+  'mechanics/convergence/promethean-ignition', 'mechanics/convergence/storm-catalyst',
+  'mechanics/convergence/hydrodynamic-synthesis', 'mechanics/convergence/elemental-lithification',
+  'mechanics/convergence/prismatic-multiplication'
+]);
+
 class Scene {
   constructor(spectacle, id, spot, elements, tier, name) {
     this.spectacle = spectacle;
     this.id = id;
+    this.framed = spot.framed;
     this.x = spot.x;
     this.z = spot.z;
     this.radius = spot.radius;
@@ -94,7 +102,7 @@ class Scene {
   _fuse(el) {
     if (this.fused.has(el)) return;
     this.fused.add(el);
-    if (this.elements.size < 2 || this.plan.tier >= TIER.GENERIC) return;
+    if (this.framed || this.elements.size < 2 || this.plan.tier >= TIER.GENERIC) return;
     const { app } = this.spectacle;
     const others = [...this.elements].filter((e) => e !== el);
     const a = new Color(lookOf(others[0]).mid);
@@ -112,7 +120,7 @@ class Scene {
     for (const e of elements) this.elements.add(e);
     if (name) this.names.add(name);
     if (tier < this.tier) this.tier = tier;
-    if (spot) {
+    if (spot && !this.framed) {
       this.radius = Math.max(this.radius, spot.radius);
       this.height = Math.max(this.height, spot.height);
       this.power = Math.max(this.power, spot.power);
@@ -255,7 +263,7 @@ export class ComboSpectacle {
   /* ---------------------------------------------------------------- cues */
 
   /** An element landed. If another one landed here a moment ago, the two mingle. */
-  observeRegion(cue) {
+  observeRegion(cue, sourceUid) {
     if (!this.enabled || cue.kind !== 'region' || cue.depth > 0) return;
     const fp = footprintOf(cue.shape);
     if (!fp || !(fp.r > 0)) return;
@@ -269,7 +277,7 @@ export class ComboSpectacle {
       if (!spot) continue;
       const r = resolvePair(f.element, cue.element);
       if (r.tier === TIER.INCOMPATIBLE) { this._retireAt(spot.x, spot.z); break; }
-      this._spawn({ elements: [f.element, cue.element], x: spot.x, z: spot.z, radius: spot.r, tier: r.tier, intensity: r.intensity, name: r.tier <= TIER.RULE ? r.name : null });
+      this._spawn({ framed: FRAMED_REACTIONS.has(sourceUid), elements: [f.element, cue.element], x: spot.x, z: spot.z, radius: spot.r, tier: r.tier, intensity: r.intensity, name: r.tier <= TIER.RULE ? r.name : null });
       break;
     }
     this.fields.push({ element: cue.element, x: fp.x, z: fp.z, r: fp.r, born: this.clock });
@@ -315,7 +323,7 @@ export class ComboSpectacle {
 
   /* ---------------------------------------------------------------- scenes */
 
-  _spawn({ elements, x, z, radius, tier, intensity, name }) {
+  _spawn({ elements, x, z, radius, tier, intensity, name, framed = false }) {
     if (!elements.length || elements.some(e => !Object.hasOwn(ACCENT, e))) return null;
     if (elements.length === 2) {
       const resolution = resolvePair(...elements);
@@ -325,7 +333,7 @@ export class ComboSpectacle {
       if (elements[0] === elements[1]) { this._retireAt(x, z); return null; }
     }
     const sc = scaleOf({ radius, tier, intensity });
-    const spot = { x, z, radius: sc.radius, height: sc.height, power: sc.power };
+    const spot = { x, z, framed, radius: sc.radius, height: sc.height, power: sc.power };
     // A complete recipe owns its ingredients. Only explicit single-element
     // additions can extend a standing recipe (e.g. the console sequence).
     let near;
@@ -348,6 +356,11 @@ export class ComboSpectacle {
       return near;
     }
     while (this.scenes.length >= MAX_SCENES) this.scenes.shift().dispose();
+    if (framed) {
+      spot.radius *= .70;
+      spot.height *= .55;
+      spot.power *= .48;
+    }
     const scene = new Scene(this, ++this.counter, spot, elements, tier, name);
     this.scenes.push(scene);
     scene.sync();

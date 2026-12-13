@@ -136,3 +136,59 @@ test('a target flung to a non-finite place is stood back up', async () => {
   assert.equal(dummy.alive, true);
   assert.equal(dummy.root.visible, true);
 });
+
+test('tracking and repeated impacts preserve player orbit across frame rates', async () => {
+  const positions = [];
+  for (const hz of [30, 60, 120]) {
+    const rig = await makeRig();
+    rig.resize(390, 844);
+    const direction = () => rig.camera.position.clone().sub(rig.controls.target).normalize();
+    const start = direction();
+    for (let i = 0; i < hz; i++) {
+      rig.lookAt(new Vector3(35, 8, 24));
+      rig.shakeOffset.set(.4, -.3, .2);
+      rig.shakeRoll = .09;
+      rig.update(1 / hz);
+      rig.clearImpulse();
+      assert.ok(direction().distanceTo(start) < 1e-9);
+      const chest = new Vector3(0, 1.35, 0).project(rig.camera);
+      assert.ok(Math.max(Math.abs(chest.x), Math.abs(chest.y)) < .85);
+    }
+    positions.push(rig.camera.position.clone());
+    rig.dispose();
+  }
+  for (const p of positions) assert.ok(p.distanceTo(positions[0]) < 1e-8);
+});
+
+test('reduced motion suppresses tracking, shake and automatic zoom while retaining manual orbit', async () => {
+  const rig = await makeRig();
+  rig.motionPreference = { matches: true };
+  rig.update(1 / 60);
+  const start = rig.camera.position.clone();
+  rig.lookAt(new Vector3(10, 10, 10));
+  rig.shakeOffset.set(1, 1, 1);
+  rig.shakeRoll = .1;
+  rig.update(1 / 60, 3);
+  assert.ok(start.distanceTo(rig.camera.position) < 1e-9);
+  rig.applyLook(40, 20);
+  rig.update(1 / 60);
+  assert.ok(start.distanceTo(rig.camera.position) > .01);
+  rig.dispose();
+});
+
+test('rapid recall keeps the caster on screen in both directions', async () => {
+  const rig = await makeRig();
+  for (const [w, h] of [[480, 300], [390, 844]]) {
+    rig.resize(w, h);
+    for (const x of [0, 12, 0, -12, 0]) {
+      rig.setAnchor(x, 0, -x);
+      rig.update(1 / 30);
+      rig.camera.updateMatrixWorld();
+      for (const y of [0, 2]) {
+        const p = new Vector3(x, y, -x).project(rig.camera);
+        assert.ok(Math.max(Math.abs(p.x), Math.abs(p.y)) < .95);
+      }
+    }
+  }
+  rig.dispose();
+});

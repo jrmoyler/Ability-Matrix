@@ -1,0 +1,1223 @@
+{
+  "fire/ignition-front": {
+    "carrier": "codex/solarlash",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 5,
+      "instanceId": "m:fire-ignition-front-caster",
+      "mutationId": "fire/ignition-front",
+      "status": "success",
+      "reason": null,
+      "detail": "projectile → pulse",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      4
+    ],
+    "refusals": {
+      "condition-unmet": 4,
+      "unsupported-delivery": 6
+    },
+    "files": [
+      "fire-ignition-front-6.webp",
+      "fire-ignition-front-11.webp"
+    ]
+  },
+  "fire/fuel-draft": {
+    "carrier": "collective/swarm",
+    "trigger": "reaction",
+    "authority": "mutated",
+    "hit": {
+      "tick": 3,
+      "instanceId": "m:fire-fuel-draft-caster",
+      "mutationId": "fire/fuel-draft",
+      "status": "success",
+      "reason": null,
+      "detail": "absorbed 0.218 energy of fire",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {},
+    "files": [
+      "fire-fuel-draft-4.webp",
+      "fire-fuel-draft-9.webp"
+    ]
+  },
+  "frost/rime-dendrite": {
+    "carrier": "codex/avalanche",
+    "trigger": "impact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 20,
+      "instanceId": "m:frost-rime-dendrite-caster",
+      "mutationId": "frost/rime-dendrite",
+      "status": "success",
+      "reason": null,
+      "detail": "reshaped point → lattice",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      7.34
+    ],
+    "refusals": {},
+    "files": [
+      "frost-rime-dendrite-21.webp",
+      "frost-rime-dendrite-26.webp"
+    ]
+  },
+  "frost/hygroscopic-bloom": {
+    "carrier": "codex/calving",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:frost-hygroscopic-bloom-caster",
+      "mutationId": "frost/hygroscopic-bloom",
+      "status": "success",
+      "reason": null,
+      "detail": "renewed 20 ticks",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {},
+    "files": [
+      "frost-hygroscopic-bloom-2.webp",
+      "frost-hygroscopic-bloom-7.webp"
+    ]
+  },
+  "storm/arc-relay": {
+    "carrier": "atlas/relay",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 2,
+      "instanceId": "m:storm-arc-relay-caster",
+      "mutationId": "storm/arc-relay",
+      "status": "success",
+      "reason": null,
+      "detail": "manifested m:storm-arc-relay-caster.1",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      2
+    ],
+    "refusals": {
+      "condition-unmet": 1,
+      "mutation-cooldown": 5
+    },
+    "files": [
+      "storm-arc-relay-3.webp",
+      "storm-arc-relay-8.webp"
+    ]
+  },
+  "storm/leader-fork": {
+    "carrier": "atlas/relay",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:storm-leader-fork-caster",
+      "mutationId": "storm/leader-fork",
+      "status": "success",
+      "reason": null,
+      "detail": "divided into 3",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      1
+    ],
+    "refusals": {},
+    "files": [
+      "storm-leader-fork-2.webp",
+      "storm-leader-fork-7.webp"
+    ]
+  },
+  "water/undertow-recall": {
+    "carrier": "codex/glasstide",
+    "trigger": "expiring",
+    "authority": "mutated",
+    "hit": {
+      "tick": 15,
+      "instanceId": "m:water-undertow-recall-caster",
+      "mutationId": "water/undertow-recall",
+      "status": "success",
+      "reason": null,
+      "detail": "direction reversed",
+      "persistence": "permanent"
+    },
+    "focus": [
+      13.995,
+      0,
+      0
+    ],
+    "refusals": {},
+    "files": [
+      "water-undertow-recall-16.webp",
+      "water-undertow-recall-21.webp"
+    ]
+  },
+  "water/confluence": {
+    "carrier": "codex/glasstide",
+    "other": "codex/avalanche",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:water-confluence-caster",
+      "mutationId": "water/confluence",
+      "status": "success",
+      "reason": null,
+      "detail": "fused with m:water-confluence-ally into f:6825d494",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.933
+    ],
+    "refusals": {},
+    "files": [
+      "water-confluence-2.webp",
+      "water-confluence-7.webp"
+    ]
+  },
+  "earth/ballast-roll": {
+    "carrier": "codex/faultchoir",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 6,
+      "instanceId": "m:earth-ballast-roll-caster",
+      "mutationId": "earth/ballast-roll",
+      "status": "success",
+      "reason": null,
+      "detail": "material → grounded",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      4.002
+    ],
+    "refusals": {
+      "condition-unmet": 5,
+      "mutation-cooldown": 6
+    },
+    "files": [
+      "earth-ballast-roll-7.webp",
+      "earth-ballast-roll-12.webp"
+    ]
+  },
+  "earth/mudslide": {
+    "carrier": "codex/faultchoir",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:earth-mudslide-caster",
+      "mutationId": "earth/mudslide",
+      "status": "success",
+      "reason": null,
+      "detail": "speed ×0.55, roll",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.667
+    ],
+    "refusals": {
+      "mutation-cooldown": 1
+    },
+    "files": [
+      "earth-mudslide-2.webp",
+      "earth-mudslide-7.webp"
+    ]
+  },
+  "crystal/facet-split": {
+    "carrier": "codex/facetvolley",
+    "trigger": "impact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 23,
+      "instanceId": "m:crystal-facet-split-caster",
+      "mutationId": "crystal/facet-split",
+      "status": "success",
+      "reason": null,
+      "detail": "divided into 4",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      18.4
+    ],
+    "refusals": {},
+    "files": [
+      "crystal-facet-split-24.webp",
+      "crystal-facet-split-29.webp"
+    ]
+  },
+  "crystal/harmonic-lattice": {
+    "carrier": "codex/facetvolley",
+    "other": "codex/cadence",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:crystal-harmonic-lattice-caster",
+      "mutationId": "crystal/harmonic-lattice",
+      "status": "success",
+      "reason": null,
+      "detail": "resonance 2: potency 1.15",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.8
+    ],
+    "refusals": {},
+    "files": [
+      "crystal-harmonic-lattice-2.webp",
+      "crystal-harmonic-lattice-7.webp"
+    ]
+  },
+  "wind/shear-vortex": {
+    "carrier": "codex/crosscut",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 4,
+      "instanceId": "m:wind-shear-vortex-caster",
+      "mutationId": "wind/shear-vortex",
+      "status": "success",
+      "reason": null,
+      "detail": "speed ×1.15, helix",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      4.86
+    ],
+    "refusals": {
+      "condition-unmet": 3,
+      "mutation-cooldown": 2
+    },
+    "files": [
+      "wind-shear-vortex-5.webp",
+      "wind-shear-vortex-10.webp"
+    ]
+  },
+  "wind/carrier-current": {
+    "carrier": "codex/crosscut",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:wind-carrier-current-caster",
+      "mutationId": "wind/carrier-current",
+      "status": "partial",
+      "reason": null,
+      "detail": "partially transmuted 40% toward fire",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      1.215
+    ],
+    "refusals": {
+      "mutation-cooldown": 3
+    },
+    "files": [
+      "wind-carrier-current-2.webp",
+      "wind-carrier-current-7.webp"
+    ]
+  },
+  "sound/standing-wave": {
+    "carrier": "codex/cadence",
+    "trigger": "impact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 20,
+      "instanceId": "m:sound-standing-wave-caster",
+      "mutationId": "sound/standing-wave",
+      "status": "success",
+      "reason": null,
+      "detail": "projectile → field",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      18
+    ],
+    "refusals": {},
+    "files": [
+      "sound-standing-wave-21.webp",
+      "sound-standing-wave-26.webp"
+    ]
+  },
+  "sound/echo-choir": {
+    "carrier": "codex/cadence",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:sound-echo-choir-caster",
+      "mutationId": "sound/echo-choir",
+      "status": "success",
+      "reason": null,
+      "detail": "manifested m:sound-echo-choir-caster.1",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.9
+    ],
+    "refusals": {
+      "mutation-cooldown": 3
+    },
+    "files": [
+      "sound-echo-choir-2.webp",
+      "sound-echo-choir-7.webp"
+    ]
+  },
+  "nature/rootbound-anchor": {
+    "carrier": "codex/mycelium",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:nature-rootbound-anchor-caster",
+      "mutationId": "nature/rootbound-anchor",
+      "status": "success",
+      "reason": null,
+      "detail": "renewed 24 ticks",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.5
+    ],
+    "refusals": {},
+    "files": [
+      "nature-rootbound-anchor-2.webp",
+      "nature-rootbound-anchor-7.webp"
+    ]
+  },
+  "nature/symbiosis": {
+    "carrier": "codex/mycelium",
+    "other": "codex/glasstide",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:nature-symbiosis-caster",
+      "mutationId": "nature/symbiosis",
+      "status": "success",
+      "reason": null,
+      "detail": "fused with m:nature-symbiosis-ally into f:817a7c88",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.5
+    ],
+    "refusals": {},
+    "files": [
+      "nature-symbiosis-2.webp",
+      "nature-symbiosis-7.webp"
+    ]
+  },
+  "poison/corrosive-decay": {
+    "carrier": "codex/acidchoir",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 20,
+      "instanceId": "m:poison-corrosive-decay-caster",
+      "mutationId": "poison/corrosive-decay",
+      "status": "success",
+      "reason": null,
+      "detail": "lost 0.180 energy",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {
+      "condition-unmet": 19,
+      "mutation-cooldown": 6
+    },
+    "files": [
+      "poison-corrosive-decay-21.webp",
+      "poison-corrosive-decay-26.webp"
+    ]
+  },
+  "poison/miasma": {
+    "carrier": "codex/acidchoir",
+    "trigger": "reaction",
+    "authority": "mutated",
+    "hit": {
+      "tick": 3,
+      "instanceId": "m:poison-miasma-caster",
+      "mutationId": "poison/miasma",
+      "status": "success",
+      "reason": null,
+      "detail": "transmuted 50% toward wind for 45 ticks",
+      "persistence": "reversible"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {},
+    "files": [
+      "poison-miasma-4.webp",
+      "poison-miasma-9.webp"
+    ]
+  },
+  "light/sightline-lock": {
+    "carrier": "atlas/refractor",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 3,
+      "instanceId": "m:light-sightline-lock-caster",
+      "mutationId": "light/sightline-lock",
+      "status": "success",
+      "reason": null,
+      "detail": "locked dummy:1",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0.78,
+      0,
+      1.041
+    ],
+    "refusals": {
+      "condition-unmet": 2,
+      "mutation-cooldown": 6
+    },
+    "files": [
+      "light-sightline-lock-4.webp",
+      "light-sightline-lock-9.webp"
+    ]
+  },
+  "light/lens-focus": {
+    "carrier": "matrix-atelier/chromafold",
+    "trigger": "reaction",
+    "authority": "mutated",
+    "hit": {
+      "tick": 3,
+      "instanceId": "m:light-lens-focus-caster",
+      "mutationId": "light/lens-focus",
+      "status": "success",
+      "reason": null,
+      "detail": "reshaped to line for 60 ticks",
+      "persistence": "reversible"
+    },
+    "focus": [
+      0,
+      0,
+      4
+    ],
+    "refusals": {},
+    "files": [
+      "light-lens-focus-4.webp",
+      "light-lens-focus-9.webp"
+    ]
+  },
+  "holy/consecration-chorus": {
+    "carrier": "atlas/sanctuary",
+    "other": "atlas/refractor",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:holy-consecration-chorus-ally",
+      "mutationId": "holy/consecration-chorus",
+      "status": "success",
+      "reason": null,
+      "detail": "resonance 2: potency 1.12",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      1.433
+    ],
+    "refusals": {},
+    "files": [
+      "holy-consecration-chorus-2.webp",
+      "holy-consecration-chorus-7.webp"
+    ]
+  },
+  "holy/absolution": {
+    "carrier": "atlas/sanctuary",
+    "other": "codex/eclipseneedle",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 2,
+      "instanceId": "m:holy-absolution-rival",
+      "mutationId": "holy/absolution",
+      "status": "success",
+      "reason": null,
+      "detail": "ownership rival → caster",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      10
+    ],
+    "framing": {
+      "center": [
+        0,
+        0.65,
+        5
+      ],
+      "camera": [
+        12.887930341727925,
+        7.19662909837659,
+        5
+      ],
+      "owner": [
+        0,
+        0,
+        0
+      ]
+    },
+    "termination": {
+      "tick": 5,
+      "reason": "impact",
+      "targetId": null
+    },
+    "refusals": {},
+    "files": [
+      "holy-absolution-3.webp",
+      "holy-absolution-8.webp"
+    ]
+  },
+  "cosmic/orbital-capture": {
+    "carrier": "codex/cometharpoon",
+    "trigger": "impact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 18,
+      "instanceId": "m:cosmic-orbital-capture-caster",
+      "mutationId": "cosmic/orbital-capture",
+      "status": "success",
+      "reason": null,
+      "detail": "speed ×0.80, orbit",
+      "persistence": "permanent"
+    },
+    "focus": [
+      18,
+      0,
+      0
+    ],
+    "framing": {
+      "center": [
+        9,
+        0.65,
+        0
+      ],
+      "camera": [
+        9,
+        9.001524473813758,
+        -16.44111252498455
+      ],
+      "owner": [
+        0,
+        0,
+        0
+      ]
+    },
+    "refusals": {},
+    "files": [
+      "cosmic-orbital-capture-19.webp",
+      "cosmic-orbital-capture-24.webp"
+    ]
+  },
+  "cosmic/stellar-ignition": {
+    "carrier": "codex/nebula",
+    "trigger": "reaction",
+    "authority": "mutated",
+    "hit": {
+      "tick": 21,
+      "instanceId": "m:cosmic-stellar-ignition-caster",
+      "mutationId": "cosmic/stellar-ignition",
+      "status": "success",
+      "reason": null,
+      "detail": "ascended",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {},
+    "files": [
+      "cosmic-stellar-ignition-22.webp",
+      "cosmic-stellar-ignition-27.webp"
+    ]
+  },
+  "gravity/lensing-topology": {
+    "carrier": "codex/darkwell",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 10,
+      "instanceId": "m:gravity-lensing-topology-caster",
+      "mutationId": "gravity/lensing-topology",
+      "status": "success",
+      "reason": null,
+      "detail": "reshaped disc → ring",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {
+      "condition-unmet": 9,
+      "max-applications": 6
+    },
+    "files": [
+      "gravity-lensing-topology-11.webp",
+      "gravity-lensing-topology-16.webp"
+    ]
+  },
+  "gravity/accretion-merge": {
+    "carrier": "codex/masslance",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:gravity-accretion-merge-caster",
+      "mutationId": "gravity/accretion-merge",
+      "status": "success",
+      "reason": null,
+      "detail": "fused with m:gravity-accretion-merge-ally into f:71078344",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.72
+    ],
+    "refusals": {},
+    "files": [
+      "gravity-accretion-merge-2.webp",
+      "gravity-accretion-merge-7.webp"
+    ]
+  },
+  "shadow/umbral-slip": {
+    "carrier": "codex/eclipseneedle",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 6,
+      "instanceId": "m:shadow-umbral-slip-caster",
+      "mutationId": "shadow/umbral-slip",
+      "status": "success",
+      "reason": null,
+      "detail": "material → ethereal for 30 ticks",
+      "persistence": "reversible"
+    },
+    "focus": [
+      0,
+      0,
+      6
+    ],
+    "refusals": {},
+    "files": [
+      "shadow-umbral-slip-7.webp",
+      "shadow-umbral-slip-12.webp"
+    ]
+  },
+  "shadow/umbral-siphon": {
+    "carrier": "codex/eclipseneedle",
+    "other": "atlas/refractor",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 4,
+      "instanceId": "m:shadow-umbral-siphon-caster",
+      "mutationId": "shadow/umbral-siphon",
+      "status": "success",
+      "reason": null,
+      "detail": "absorbed 0.375 energy of light",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      4
+    ],
+    "refusals": {},
+    "files": [
+      "shadow-umbral-siphon-5.webp",
+      "shadow-umbral-siphon-10.webp"
+    ]
+  },
+  "void/hollow-conversion": {
+    "carrier": "codex/eventcage",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:void-hollow-conversion-rival",
+      "mutationId": "void/hollow-conversion",
+      "status": "partial",
+      "reason": null,
+      "detail": "partially transmuted 60% toward void",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      11.2
+    ],
+    "refusals": {},
+    "files": [
+      "void-hollow-conversion-2.webp",
+      "void-hollow-conversion-7.webp"
+    ]
+  },
+  "void/entropic-sink": {
+    "carrier": "codex/eventcage",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:void-entropic-sink-rival",
+      "mutationId": "void/entropic-sink",
+      "status": "success",
+      "reason": null,
+      "detail": "lost 0.333 energy",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      11.2
+    ],
+    "refusals": {},
+    "files": [
+      "void-entropic-sink-2.webp",
+      "void-entropic-sink-7.webp"
+    ]
+  },
+  "blood/sanguine-apotheosis": {
+    "carrier": "codex/baptism",
+    "trigger": "impact",
+    "authority": "mutated",
+    "confirmedDamage": 0.55,
+    "hit": {
+      "tick": 20,
+      "instanceId": "m:blood-sanguine-apotheosis-caster",
+      "mutationId": "blood/sanguine-apotheosis",
+      "status": "success",
+      "reason": null,
+      "detail": "ascended",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      8
+    ],
+    "refusals": {},
+    "files": [
+      "blood-sanguine-apotheosis-21.webp",
+      "blood-sanguine-apotheosis-26.webp"
+    ]
+  },
+  "blood/hemophage": {
+    "carrier": "codex/arterial",
+    "trigger": "impact",
+    "authority": "mutated",
+    "confirmedDamage": 0.55,
+    "hit": {
+      "tick": 8,
+      "instanceId": "m:blood-hemophage-caster",
+      "mutationId": "blood/hemophage",
+      "status": "success",
+      "reason": null,
+      "detail": "absorbed 0.083 energy",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      7.2
+    ],
+    "refusals": {
+      "lineage-hit-window": 2
+    },
+    "files": [
+      "blood-hemophage-9.webp",
+      "blood-hemophage-14.webp"
+    ]
+  },
+  "arcane/rune-amplifier": {
+    "carrier": "codex/bindrune",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:arcane-rune-amplifier-ally",
+      "mutationId": "arcane/rune-amplifier",
+      "status": "success",
+      "reason": null,
+      "detail": "resonance 2: potency 1.20",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      1.8
+    ],
+    "refusals": {},
+    "files": [
+      "arcane-rune-amplifier-2.webp",
+      "arcane-rune-amplifier-7.webp"
+    ]
+  },
+  "arcane/spell-weave": {
+    "carrier": "codex/bindrune",
+    "trigger": "reaction",
+    "authority": "mutated",
+    "hit": {
+      "tick": 3,
+      "instanceId": "m:arcane-spell-weave-caster",
+      "mutationId": "arcane/spell-weave",
+      "status": "partial",
+      "reason": null,
+      "detail": "partially transmuted 35% toward water",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {},
+    "files": [
+      "arcane-spell-weave-4.webp",
+      "arcane-spell-weave-9.webp"
+    ]
+  },
+  "illusion/mirror-decoys": {
+    "carrier": "codex/afterimage",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 5,
+      "instanceId": "m:illusion-mirror-decoys-caster",
+      "mutationId": "illusion/mirror-decoys",
+      "status": "success",
+      "reason": null,
+      "detail": "divided into 3",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      5.4
+    ],
+    "refusals": {
+      "condition-unmet": 4
+    },
+    "files": [
+      "illusion-mirror-decoys-6.webp",
+      "illusion-mirror-decoys-11.webp"
+    ]
+  },
+  "illusion/misdirection": {
+    "carrier": "atlas/echoes",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 2,
+      "instanceId": "m:illusion-misdirection-rival",
+      "mutationId": "illusion/misdirection",
+      "status": "success",
+      "reason": null,
+      "detail": "lock broken and redirected",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      10.4
+    ],
+    "refusals": {},
+    "files": [
+      "illusion-misdirection-3.webp",
+      "illusion-misdirection-8.webp"
+    ]
+  },
+  "time/rewind-loop": {
+    "carrier": "atlas/recall",
+    "trigger": "expiring",
+    "authority": "mutated",
+    "hit": {
+      "tick": 8,
+      "instanceId": "m:time-rewind-loop-caster",
+      "mutationId": "time/rewind-loop",
+      "status": "success",
+      "reason": null,
+      "detail": "renewed 30 ticks",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0
+    ],
+    "refusals": {},
+    "files": [
+      "time-rewind-loop-9.webp",
+      "time-rewind-loop-14.webp"
+    ]
+  },
+  "time/temporal-decay": {
+    "carrier": "codex/chronowell",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:time-temporal-decay-rival",
+      "mutationId": "time/temporal-decay",
+      "status": "success",
+      "reason": null,
+      "detail": "lost 0.142 energy",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      11.2
+    ],
+    "refusals": {},
+    "files": [
+      "time-temporal-decay-2.webp",
+      "time-temporal-decay-7.webp"
+    ]
+  },
+  "motion/terminal-velocity": {
+    "carrier": "codex/vectorlance",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 5,
+      "instanceId": "m:motion-terminal-velocity-caster",
+      "mutationId": "motion/terminal-velocity",
+      "status": "success",
+      "reason": null,
+      "detail": "ascended",
+      "persistence": "permanent"
+    },
+    "focus": [
+      6,
+      0,
+      0
+    ],
+    "framing": {
+      "center": [
+        6.6,
+        0.65,
+        0
+      ],
+      "camera": [
+        6.6,
+        7.009915783676194,
+        -12.520359771046206
+      ],
+      "owner": [
+        0,
+        0,
+        0
+      ]
+    },
+    "refusals": {
+      "condition-unmet": 4,
+      "max-applications": 6
+    },
+    "files": [
+      "motion-terminal-velocity-6.webp",
+      "motion-terminal-velocity-11.webp"
+    ]
+  },
+  "motion/ricochet": {
+    "carrier": "atlas/chakram",
+    "other": "codex/keystone",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:motion-ricochet-caster",
+      "mutationId": "motion/ricochet",
+      "status": "success",
+      "reason": null,
+      "detail": "direction reversed",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.867
+    ],
+    "refusals": {},
+    "files": [
+      "motion-ricochet-2.webp",
+      "motion-ricochet-7.webp"
+    ]
+  },
+  "tech/smart-seeker": {
+    "carrier": "codex/gimbal",
+    "trigger": "tick",
+    "authority": "mutated",
+    "hit": {
+      "tick": 2,
+      "instanceId": "m:tech-smart-seeker-caster",
+      "mutationId": "tech/smart-seeker",
+      "status": "success",
+      "reason": null,
+      "detail": "locked dummy:1",
+      "persistence": "permanent"
+    },
+    "focus": [
+      1.44,
+      0,
+      1.92
+    ],
+    "termination": {
+      "tick": 5,
+      "reason": "impact",
+      "targetId": "dummy:1"
+    },
+    "refusals": {
+      "condition-unmet": 1,
+      "mutation-cooldown": 3
+    },
+    "files": [
+      "tech-smart-seeker-3.webp",
+      "tech-smart-seeker-8.webp"
+    ]
+  },
+  "tech/drone-fabrication": {
+    "carrier": "codex/gimbal",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:tech-drone-fabrication-caster",
+      "mutationId": "tech/drone-fabrication",
+      "status": "success",
+      "reason": null,
+      "detail": "manifested m:tech-drone-fabrication-caster.1",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      1.2
+    ],
+    "refusals": {
+      "mutation-cooldown": 3
+    },
+    "files": [
+      "tech-drone-fabrication-2.webp",
+      "tech-drone-fabrication-7.webp"
+    ]
+  },
+  "force/kinetic-bulwark": {
+    "carrier": "codex/moment",
+    "trigger": "impact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 19,
+      "instanceId": "m:force-kinetic-bulwark-caster",
+      "mutationId": "force/kinetic-bulwark",
+      "status": "success",
+      "reason": null,
+      "detail": "projectile → construct",
+      "persistence": "permanent"
+    },
+    "focus": [
+      18.81,
+      0,
+      0
+    ],
+    "refusals": {},
+    "files": [
+      "force-kinetic-bulwark-20.webp",
+      "force-kinetic-bulwark-25.webp"
+    ]
+  },
+  "force/overpressure": {
+    "carrier": "codex/impulse",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 11,
+      "instanceId": "m:force-overpressure-caster",
+      "mutationId": "force/overpressure",
+      "status": "success",
+      "reason": null,
+      "detail": "ascended",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      7
+    ],
+    "refusals": {},
+    "files": [
+      "force-overpressure-12.webp",
+      "force-overpressure-17.webp"
+    ]
+  }
+}

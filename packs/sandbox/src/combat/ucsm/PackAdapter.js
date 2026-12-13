@@ -61,6 +61,7 @@ export class PackAdapter {
   set enabled(value) {
     const next = !!value;
     if (this._enabled !== undefined && next !== this._enabled) {
+      this.manager?.foundry?.cancelAll("combat mode changed");
       this.manager?.catalyst?.reset();
       const territory=this.manager?.territory;
       if(territory) {
@@ -219,7 +220,7 @@ export class PackAdapter {
       this._meta.set(ability, meta);
       this._tracked.add(ability);
       const zoneR = meta.isLine ? null : (runtime ? runtime.meta(ability.element)?.zoneRadius : zoneRadiusOf(ability.element));
-      this.volumes?.track(ability, { element, castId: meta.castId, isLine: meta.isLine, radius: zoneR });
+      this.volumes?.track(ability, { element, abilityUid: uid, castId: meta.castId, isLine: meta.isLine, radius: zoneR });
       this._wrapUpdate(ability);
       if (meta.isLine && element === 'light') {
         bindGlassReflection(ability, () => this.enabled && this.mechanics.systems.worldshape, meta);
@@ -465,7 +466,7 @@ export class PackAdapter {
   _present(cue) {
     const app = this.app;
     if (cue.kind === 'refused') this.spectacle.refused(cue);
-    if (cue.kind === 'region') this.spectacle.observeRegion(cue);
+    if (cue.kind === 'region') this.spectacle.observeRegion(cue, this.manager.regions.get(cue.regionId)?.sourceUid);
     if (cue.kind === 'reaction') {
       this.spectacle.reaction(cue);
       // The spectacle already supplies a contact ring, flash and shake.
