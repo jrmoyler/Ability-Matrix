@@ -13,6 +13,9 @@ def frames(item):
     uid=item['uid']
     if item['kind']=='mechanic':
         base=mechanics/item['id']
+        final={'weave':'','worldshape':'-sustained','stance':'-release',
+               'counter':'-aftershock','convergence':'-decay'}[item['family']]
+        if not Path(str(base)+final+'.jpg').exists():return
         for phase in ['aim','edge','charge','opening','','sustained','charged','release','return','aftershock','decay']:
             p=Path(str(base)+('-'+phase if phase else '')+'.jpg')
             if p.exists():yield phase or 'active',Image.open(p).convert('RGB')
