@@ -84,3 +84,18 @@ test('stationary wake presets wrap around the field instead of projecting throug
   }
   assert.equal(checked,3);
 });
+
+test('Sluice Return tapers its wake on contact without shrinking subsequent flights',()=>{
+  const compiled=BLUEPRINTS.map(b=>compile(b)).find(c=>c.definition.uid==='foundry/sluice-return');
+  const app={scene:new T.Scene(),camera:new T.PerspectiveCamera()};
+  const s={compiled,tick:0,aim:[0,0,3],origin:[0,0,0],released:true,bodies:[[0,0,3]]};
+  const view=drawCast(app,s);
+  view.update(s,false);
+  const wake=app.scene.children[0].children.find(m=>m.visible && m.material.uniforms?.aperture);
+  const z=wake.scale.z;
+  view.update({...s,tick:5,impact:{tick:2,position:s.aim}},false);
+  assert.ok(wake.scale.z < .3*z && wake.material.uniforms.coverage.value<.2);
+  view.update({...s,tick:20},false);
+  assert.equal(wake.scale.z,z);
+  view.dispose();
+});

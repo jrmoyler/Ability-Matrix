@@ -159,7 +159,11 @@ export function drawCast(app, state) {
       u.age.value = t;
       u.opening.value = 1;
       u.aperture.value = field ? 1 : 0;
-      u.coverage.value = field ? 0.64 : 0.88;
+      // As the receiver crest opens, taper the trailing ribbon instead
+      // of stacking two bright surfaces across the actor at first contact.
+      const arrival = hit && preset.wake && d.delivery === 'projectile'
+        ? (still ? 1 : clamp(age / 3)) : 0;
+      u.coverage.value = field ? 0.64 : 0.88 * (1 - .83 * arrival);
       bodies.forEach((m) => (m.visible = false));
       s.bodies.forEach((pos, i) => {
         const m = (bodies[i] ??= mesh(geometry, material));
@@ -174,6 +178,7 @@ export function drawCast(app, state) {
           m.rotation.z = preset.spin * t;
           m.position.y += 0.8;
           m.translateY(-0.78 * m.scale.y);
+          m.scale.z *= 1 - .76 * arrival;
         } else {
           m.rotation.y += preset.spin * t;
           if (link) m.position.y += 0.78;
