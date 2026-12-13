@@ -42,7 +42,7 @@ export const earthSpells=[
   earth('taluszipper','Talus Zipper','Two rows of interlocking shale teeth close behind a traveling wedge.','line',20,1.32,2.55,(a,t,r,hit)=>{
     const u=ease(ramp(t,.07,.84));
     const count=9, spacing=r/count, seamHalf=Math.min(.49,.38*spacing);
-    const depth=Math.max(.16,Math.min(1,spacing/1.40));
+    const depth=Math.max(.16,Math.min(1,spacing/1.77));
     for(let i=0;i<count;i++){
       const z=(i+.65)*r/count,s=i%2?1:-1,p=ease(ramp(u,(i-.65)/count,(i+.8)/count));
       const middle=1.20*sin((i+.65)*.59-.7),x=middle+s*(2.35-1.32*p),angle=s*(.61-.32*p)*depth;
@@ -57,10 +57,10 @@ export const earthSpells=[
       // the ridges settle flush, leaving one exposed cutting edge at short aim.
       const arrival=ease(ramp(u,(i-2.4)/count,(i-.24)/count));
       const crest=arch(p),lift=.06+.20*arrival+.58*crest-.16*p;
-      const height=.22+.48*arrival+.30*crest-.26*p;
-      a.mark('splitShale',s>0?0:1,x,lift,z,1.16,height,.91*depth,0,angle,s*(.11+.32*crest));
-      a.mark('splitShale',s>0?3:2,x-.05*s,lift+.15*height,z-.05*depth,.92,.10,.67*depth,0,angle,s*.20);
-      a.mark('splitShale',s>0?4:3,x-s*.66,lift+.04,z+.26*depth,.62,.46*height,.53*depth,0,angle+s*.10*depth,s*.22);
+      const height=.16+.39*arrival+.25*crest-.30*p;
+      a.mark('splitShale',s>0?0:1,x,lift,z,.91,height,.78*depth,0,angle,s*(.11+.32*crest));
+      a.mark('splitShale',s>0?3:2,x-.05*s,lift+.15*height,z-.05*depth,.77,.08,.57*depth,0,angle,s*.20);
+      a.mark('splitShale',s>0?4:3,x-s*.55,lift+.04,z+.26*depth,.44,.39*height,.42*depth,0,angle+s*.10*depth,s*.22);
       if(p>.06&&p<.95)a.fields.flame(x-s*.5,z,.04,1.5*depth+.6,.23+.75*arch(p),i*.9,i);
       if(p>.32&&p<.97)hit(i,x,z,1.14);
     }

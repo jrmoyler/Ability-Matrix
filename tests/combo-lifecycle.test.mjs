@@ -317,3 +317,28 @@ test('air cannot ignite a wet, frozen or unheated mixture', () => {
   assert.deepEqual(planSpectacle(['wind','poison']).forms, ['sweep','plume']);
   assert.deepEqual(planSpectacle(['wind','frost']).forms, ['sweep','bloom']);
 });
+
+test('convergence supplies its own shock while keeping the complete reaction recipe', t => {
+  const { fx, app } = fixture(t);
+  const shape = { kind: 'disc', x: 0, z: 0, r: 2 };
+  const region = element => ({ kind: 'region', element, shape, depth: 0 });
+  let shocks = 0;
+  const spawn = app.decals.spawn.bind(app.decals);
+  app.decals.spawn = (kind, ...args) => {
+    if (kind === DecalType.SHOCKWAVE) shocks++;
+    return spawn(kind, ...args);
+  };
+  fx.observeRegion(region('water'));
+  fx.observeRegion(region('fire'), 'mechanics/convergence/promethean-ignition');
+  const scene = fx.scenes[0];
+  assert.ok(scene.framed);
+  checkForms(scene, ['fire', 'water']);
+  fx.update(1 / 30);
+  assert.equal(shocks, 0);
+  fx.clear();
+  fx.observeRegion(region('water'));
+  fx.observeRegion(region('fire'));
+  fx.update(1 / 30);
+  assert.ok(shocks > 0);
+  assert.ok(fx.scenes[0].radius > scene.radius);
+});

@@ -160,6 +160,14 @@ export function drawCast(app, state) {
     burst.material.depthWrite = false;
     burst.material.uniforms.aperture.value = 1;
   }
+  // A pooled cell may have a different reaction by the next tick. Only
+  // undo a value this cast wrote and never undo another renderer’s fit.
+  let fitted = null, fittedId, written, previous;
+  function restoreContact() {
+    if (fitted && fitted.eventId === fittedId && fitted.u.uFade.value === written)
+      fitted.u.uFade.value = previous;
+    fitted = null;
+  }
   app.scene.add(group);
   return {
     update(s, still) {
@@ -180,12 +188,16 @@ export function drawCast(app, state) {
       const hit = age >= 0 && age < 16;
       // Catalyst samples its own fade every combat tick. During contact
       // attenuate only the matching reaction, keeping its surface visible.
-      // Start with baseFade so renders between ticks cannot compound.
-      if (layered && s.reactionSite) {
+      restoreContact();
+      if (layered && hit && s.reactionSite) {
         const slot = app.combat?.manager.catalyst?.presentation?.active.get(s.reactionSite.key);
-        if (slot && slot.eventId === s.reactionSite.eventId) {
-          const overlap = !hit ? 0 : still ? .9 : Math.min(1, (age + 1) / 3, (16 - age) / 5);
-          slot.u.uFade.value = slot.baseFade * (1 - .8 * overlap);
+        if (slot && slot.eventId === s.reactionSite.eventId && slot.mesh.name === d.reaction) {
+          fitted = slot;
+          fittedId = slot.eventId;
+          previous = slot.u.uFade.value;
+          const overlap = still ? .9 : Math.min(1, (age + 1) / 3, (16 - age) / 5);
+          written = previous * (1 - .8 * overlap);
+          slot.u.uFade.value = written;
         }
       }
       spill.visible = hit;
@@ -270,6 +282,7 @@ export function drawCast(app, state) {
       }
     },
     dispose() {
+      restoreContact();
       group.removeFromParent();
       const resources = new Set([geometry, material]);
       group.traverse((o) => {

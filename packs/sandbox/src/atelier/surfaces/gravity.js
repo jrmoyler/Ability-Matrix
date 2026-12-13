@@ -21,8 +21,8 @@ export const gravitySurface=surfaceFamily('gravity',['#372b37','#a27c68','#e9c68
     float y=.17+(.92+slab*.54)*lift*(1.-fall),off=.99*sin(slab*1.64);
     float width=.23+.23*sin(PI*u),slip=pulse(t,beat+.03,beat+.24);
     vec3 p=vec3(off+s*(1.12-width*sin(PI*u)+slip*u*1.38),mix(y,.12,u)+.15*slip*(1.-v*v),
-      L*(slab+1.)/5.+v*(.25+.31*u)+.19*sin(u*4.3+slab));
-    return vec4(p,gate(t,.04+slab*.038,beat+.25,.06)*(.58+.42*slip));
+      L*(slab+1.)/5.+v*(.11+.16*u)+.19*sin(u*4.3+slab));
+    return vec4(p,gate(t,.04+slab*.038,beat+.25,.06)*(.31+.38*slip));
   `],
   'inversionrain':[9,`
     float a=i*2.4,r=.7+1.76*mod(i,4.)/3.,beat=.49+.025*mod(i,5.);

@@ -466,7 +466,7 @@ export class PackAdapter {
   _present(cue) {
     const app = this.app;
     if (cue.kind === 'refused') this.spectacle.refused(cue);
-    if (cue.kind === 'region') this.spectacle.observeRegion(cue);
+    if (cue.kind === 'region') this.spectacle.observeRegion(cue, this.manager.regions.get(cue.regionId)?.sourceUid);
     if (cue.kind === 'reaction') {
       this.spectacle.reaction(cue);
       // The spectacle already supplies a contact ring, flash and shake.

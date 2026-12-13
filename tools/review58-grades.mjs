@@ -56,8 +56,15 @@ for (const [key, label, family, size] of groups) {
   assert.equal(ids.length,size,key);
   const retake = key+'-retakes.md';
   const extra = existsSync(new URL(retake,root));
-  if (extra) parse(retake,family,true);
+  if (extra) {
+    const expected = ids.filter(id => entries.get(id).initial <= 8.5);
+    assert.deepEqual(parse(retake,family,true).sort(),expected.sort(),key+' retake roster');
+  }
   const rows = ids.map(id => entries.get(id));
+  for (const row of rows) {
+    row.family = label;
+    if (row.initial <= 8.5) assert.ok(row.retaken, row.id+' missing post-change review');
+  }
   summary.push('| ['+label+']('+file+')'+(extra?' · [Retakes]('+retake+')':'')+' | '+stats(rows)+' |');
 }
 assert.equal(entries.size,722);
@@ -73,13 +80,20 @@ const report = [
   'These are provisional agent judgments of the linked frames. The samples come from different builds. They cannot certify continuous animation, physical device performance or [Ascendant release approval](../phase-ii/project-ascendant/RELEASE-GATES.md).', '',
   '| Gameplay evidence | Entries | Initially ≤8.5 | Rescored | Latest >8.5 | Latest ≤8.5 |',
   '|---|---:|---:|---:|---:|---:|', ...summary, '| **Total** | '+stats(all)+' |','',
-  '## Open entries by lowest sampled grade', '',
+  '[All 722 scores in CSV](samples.csv) · [Review conditions and reproduction](RETAKES.md)', '',
+  'The lowest latest sample score is **'+Math.min(...all.map(r=>r.latest)).toFixed(1)+'/10**. '+all.filter(r=>!r.retaken).length+' entries retain their original grades. Three mutation samples show partial transmutations.', '',
+  ...(pending.length ? ['## Open entries by lowest sampled grade', '',
   '| Entry | Initial | Latest | Evidence |', '|---|---:|---:|---|',
   ...pending.map(r=>'| '+r.id+' | '+r.initial.toFixed(1)+' | '+r.latest.toFixed(1)+' | ['+(r.retaken?'Retake':'Initial')+']('+r.file+'?plain=1#L'+r.line+') |'),
-  ''
+  ''] : ['All sampled grades exceed the cutoff.',''])
 ].join('\n');
-if (process.argv.includes('--write')) writeFileSync(new URL('SCORES.md',root),report);
-else assert.equal(read('SCORES.md'),report,'Run node tools/review58-grades.mjs --write after grading');
+const csv = ['Group,Entry,Initial,Latest,Sample,Review file,Line',
+  ...all.map(r=>[r.family,r.id,r.initial.toFixed(1),r.latest.toFixed(1),r.retaken?'Retake':'Initial',r.file,r.line].join(','))
+].join('\n')+'\n';
+for (const [file,content] of [['SCORES.md',report],['samples.csv',csv]]) {
+  if (process.argv.includes('--write')) writeFileSync(new URL(file,root),content);
+  else assert.equal(read(file),content,'Run node tools/review58-grades.mjs --write after grading');
+}
 console.log('Entries, initially at or below 8.5, rescored, latest above, latest at or below');
 console.log(stats(all));
 if (process.argv.includes('--require-above') && pending.length) process.exitCode = 1;

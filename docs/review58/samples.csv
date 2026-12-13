@@ -1,0 +1,723 @@
+Group,Entry,Initial,Latest,Sample,Review file,Line
+Castables 1–212,linear/ice,8.2,8.8,Retake,first-retakes.md,7
+Castables 1–212,linear/thunder,7.7,8.6,Retake,first-retakes.md,8
+Castables 1–212,linear/meteor,8.9,8.9,Initial,first-grades.md,9
+Castables 1–212,linear/beam,8.0,8.7,Retake,first-retakes.md,9
+Castables 1–212,linear/snare,8.8,8.8,Initial,first-grades.md,11
+Castables 1–212,linear/glacier,8.2,8.8,Retake,first-retakes.md,10
+Castables 1–212,linear-ext/pyre,8.4,8.8,Retake,first-retakes.md,11
+Castables 1–212,linear-ext/kraken,8.3,8.7,Retake,first-retakes.md,12
+Castables 1–212,linear-ext/electrical,9.0,9.0,Initial,first-grades.md,15
+Castables 1–212,linear-ext/earth,7.8,8.6,Retake,first-retakes.md,13
+Castables 1–212,linear-ext/portal,9.1,9.1,Initial,first-grades.md,17
+Castables 1–212,linear-ext/aether,8.7,8.7,Initial,first-grades.md,18
+Castables 1–212,linear-ext/firePortal,8.9,8.9,Initial,first-grades.md,19
+Castables 1–212,linear-ext/boost,7.6,8.7,Retake,first-retakes.md,14
+Castables 1–212,linear-ext/magic,8.8,8.8,Initial,first-grades.md,21
+Castables 1–212,linear-ext/fire,7.9,8.6,Retake,first-retakes.md,15
+Castables 1–212,linear-extended/ward,9.1,9.1,Initial,first-grades.md,23
+Castables 1–212,linear-extended/acid,8.0,8.7,Retake,first-retakes.md,16
+Castables 1–212,linear-extended/growth,9.0,9.0,Initial,first-grades.md,25
+Castables 1–212,linear-extended/cyber,7.6,8.7,Retake,first-retakes.md,17
+Castables 1–212,linear-extended/venom,8.1,8.6,Retake,first-retakes.md,18
+Castables 1–212,linear-extended/quake,8.3,8.8,Retake,first-retakes.md,19
+Castables 1–212,linear-extended/ink,8.9,8.9,Initial,first-grades.md,29
+Castables 1–212,linear-extended/astral,9.2,9.2,Initial,first-grades.md,30
+Castables 1–212,linear-extended/cascade,8.7,8.7,Initial,first-grades.md,31
+Castables 1–212,linear-extended/rend,8.4,8.7,Retake,first-retakes.md,20
+Castables 1–212,handcast/flux,8.8,8.8,Initial,first-grades.md,33
+Castables 1–212,handcast/voidslash,7.8,8.6,Retake,first-retakes.md,21
+Castables 1–212,handcast/glacial,7.7,8.6,Retake,first-retakes.md,22
+Castables 1–212,handcast/shard,9.0,9.0,Initial,first-grades.md,36
+Castables 1–212,handcast/frost,8.0,8.8,Retake,first-retakes.md,23
+Castables 1–212,handcast/toxic,8.3,8.7,Retake,first-retakes.md,24
+Castables 1–212,handcast/phoenix,9.1,9.1,Initial,first-grades.md,39
+Castables 1–212,handcast/monowheel,7.9,8.8,Retake,first-retakes.md,25
+Castables 1–212,handcast/drone,8.2,8.8,Retake,first-retakes.md,26
+Castables 1–212,casting/shark,8.7,8.7,Initial,first-grades.md,42
+Castables 1–212,casting/chains,8.7,8.7,Initial,first-grades.md,43
+Castables 1–212,casting/dragon,8.0,8.8,Retake,first-retakes.md,27
+Castables 1–212,casting/gyro,9.0,9.0,Initial,first-grades.md,45
+Castables 1–212,casting/amethyst,8.9,8.9,Initial,first-grades.md,46
+Castables 1–212,casting/tome,9.0,9.0,Initial,first-grades.md,47
+Castables 1–212,casting/reliquary,9.1,9.1,Initial,first-grades.md,48
+Castables 1–212,casting/lance,8.4,8.7,Retake,first-retakes.md,28
+Castables 1–212,casting/wolf,8.8,8.8,Initial,first-grades.md,50
+Castables 1–212,vfx-shots/prism,9.2,9.2,Initial,first-grades.md,51
+Castables 1–212,vfx-shots/mercury,9.3,9.3,Initial,first-grades.md,52
+Castables 1–212,vfx-shots/solar,9.2,9.2,Initial,first-grades.md,53
+Castables 1–212,vfx-shots/chrono,9.1,9.1,Initial,first-grades.md,54
+Castables 1–212,vfx-shots/aurora,9.0,9.0,Initial,first-grades.md,55
+Castables 1–212,vfx-shots/djinn,8.3,8.7,Retake,first-retakes.md,29
+Castables 1–212,vfx-shots/cryo,8.9,8.9,Initial,first-grades.md,57
+Castables 1–212,vfx-shots/spore,8.8,8.8,Initial,first-grades.md,58
+Castables 1–212,vfx-shots/orbital,9.2,9.2,Initial,first-grades.md,59
+Castables 1–212,vfx-shots/banshee,8.9,8.9,Initial,first-grades.md,60
+Castables 1–212,vfx-shots-2/ink,9.1,9.1,Initial,first-grades.md,61
+Castables 1–212,vfx-shots-2/horizon,8.7,8.7,Initial,first-grades.md,62
+Castables 1–212,vfx-shots-2/tempest,8.8,8.8,Initial,first-grades.md,63
+Castables 1–212,vfx-shots-2/paper,8.9,8.9,Initial,first-grades.md,64
+Castables 1–212,vfx-shots-2/blades,8.4,9.0,Retake,first-retakes.md,30
+Castables 1–212,vfx-shots-2/eclipse,9.2,9.2,Initial,first-grades.md,66
+Castables 1–212,vfx-shots-2/glitch,9.0,9.0,Initial,first-grades.md,67
+Castables 1–212,vfx-shots-2/sakura,9.0,9.0,Initial,first-grades.md,68
+Castables 1–212,vfx-shots-2/starfall,8.4,8.6,Retake,first-retakes.md,31
+Castables 1–212,vfx-shots-2/maelstrom,9.1,9.1,Initial,first-grades.md,70
+Castables 1–212,collective/tempest,7.9,8.7,Retake,first-retakes.md,32
+Castables 1–212,collective/dune,8.1,8.7,Retake,first-retakes.md,33
+Castables 1–212,collective/prism,9.0,9.0,Initial,first-grades.md,73
+Castables 1–212,collective/chain,8.0,8.8,Retake,first-retakes.md,34
+Castables 1–212,collective/graviton,8.8,8.8,Initial,first-grades.md,75
+Castables 1–212,collective/blink,8.4,8.7,Retake,first-retakes.md,35
+Castables 1–212,collective/sonic,8.3,8.8,Retake,first-retakes.md,36
+Castables 1–212,collective/crimson,8.8,8.8,Initial,first-grades.md,78
+Castables 1–212,collective/swarm,8.1,8.9,Retake,first-retakes.md,37
+Castables 1–212,collective/aegis,9.0,9.0,Initial,first-grades.md,80
+Castables 1–212,collective/spore,8.9,8.9,Initial,first-grades.md,81
+Castables 1–212,collective/chrono,8.8,8.8,Initial,first-grades.md,82
+Castables 1–212,matrix-new/gale,8.3,8.7,Retake,first-retakes.md,38
+Castables 1–212,matrix-new/emberveil,9.1,9.1,Initial,first-grades.md,84
+Castables 1–212,matrix-new/umbra,7.8,8.7,Retake,first-retakes.md,39
+Castables 1–212,matrix-new/geode,8.7,8.7,Initial,first-grades.md,86
+Castables 1–212,matrix-new/aetherblade,8.8,8.8,Initial,first-grades.md,87
+Castables 1–212,matrix-new/mirage,8.1,8.6,Retake,first-retakes.md,40
+Castables 1–212,matrix-new/bloodroot,8.5,8.8,Retake,first-retakes.md,41
+Castables 1–212,matrix-new/ionstorm,8.9,8.9,Initial,first-grades.md,90
+Castables 1–212,matrix-new/obsidianwall,8.1,8.7,Retake,first-retakes.md,42
+Castables 1–212,matrix-new/starfall,8.8,8.8,Initial,first-grades.md,92
+Castables 1–212,matrix-new/voidstep,8.6,8.6,Initial,first-grades.md,93
+Castables 1–212,matrix-new/crystallineheart,8.9,8.9,Initial,first-grades.md,94
+Castables 1–212,atlas/relay,8.0,8.6,Retake,first-retakes.md,43
+Castables 1–212,atlas/recall,8.2,8.9,Retake,first-retakes.md,44
+Castables 1–212,atlas/parallax,8.6,8.6,Initial,first-grades.md,97
+Castables 1–212,atlas/sanctuary,8.4,8.7,Retake,first-retakes.md,45
+Castables 1–212,atlas/polarity,8.9,8.9,Initial,first-grades.md,99
+Castables 1–212,atlas/echoes,8.7,8.7,Initial,first-grades.md,100
+Castables 1–212,atlas/chakram,8.1,8.6,Retake,first-retakes.md,46
+Castables 1–212,atlas/reversal,8.7,8.7,Initial,first-grades.md,102
+Castables 1–212,atlas/stillpoint,8.7,8.7,Initial,first-grades.md,103
+Castables 1–212,atlas/refractor,8.8,8.8,Initial,first-grades.md,104
+Castables 1–212,codex/solarlash,8.4,8.7,Retake,first-retakes.md,47
+Castables 1–212,codex/permafrost,8.1,8.7,Retake,first-retakes.md,48
+Castables 1–212,codex/avalanche,7.8,8.6,Retake,first-retakes.md,49
+Castables 1–212,codex/maelstrom,8.8,8.8,Initial,first-grades.md,108
+Castables 1–212,codex/riptide,8.5,8.7,Retake,first-retakes.md,50
+Castables 1–212,codex/zephyr,8.9,8.9,Initial,first-grades.md,110
+Castables 1–212,codex/downburst,8.7,8.7,Initial,first-grades.md,111
+Castables 1–212,codex/pollen,9.0,9.0,Initial,first-grades.md,112
+Castables 1–212,codex/seedstorm,8.0,8.7,Retake,first-retakes.md,51
+Castables 1–212,codex/plague,8.4,8.7,Retake,first-retakes.md,52
+Castables 1–212,codex/miasma,8.3,8.6,Retake,first-retakes.md,53
+Castables 1–212,codex/nebula,8.5,8.9,Retake,first-retakes.md,54
+Castables 1–212,codex/nightfall,8.1,8.7,Retake,first-retakes.md,55
+Castables 1–212,codex/wraiths,8.5,8.8,Retake,first-retakes.md,56
+Castables 1–212,codex/sanguine,8.8,8.8,Initial,first-grades.md,119
+Castables 1–212,codex/glyphs,8.6,8.6,Initial,first-grades.md,120
+Castables 1–212,codex/hourglass,9.2,9.2,Initial,first-grades.md,121
+Castables 1–212,codex/basalt,9.1,9.1,Initial,first-grades.md,122
+Castables 1–212,codex/seraph,8.2,9.0,Retake,first-retakes.md,57
+Castables 1–212,codex/balllightning,7.9,8.7,Retake,first-retakes.md,58
+Castables 1–212,codex/railgun,8.0,8.6,Retake,first-retakes.md,59
+Castables 1–212,codex/orbital,8.8,8.8,Initial,first-grades.md,126
+Castables 1–212,codex/hoarfrost,8.5,8.8,Retake,first-retakes.md,60
+Castables 1–212,codex/rimehalo,9.0,9.0,Initial,first-grades.md,128
+Castables 1–212,codex/whiteout,7.9,8.6,Retake,first-retakes.md,61
+Castables 1–212,codex/calving,8.8,8.8,Initial,first-grades.md,130
+Castables 1–212,codex/fulgur,8.5,8.6,Retake,first-retakes.md,62
+Castables 1–212,codex/brine,8.3,8.7,Retake,first-retakes.md,63
+Castables 1–212,codex/glasstide,8.0,8.6,Retake,first-retakes.md,64
+Castables 1–212,codex/undertow,8.8,8.8,Initial,first-grades.md,134
+Castables 1–212,codex/pearltempest,8.2,8.7,Retake,first-retakes.md,65
+Castables 1–212,codex/faultchoir,8.4,8.6,Retake,first-retakes.md,66
+Castables 1–212,codex/quartzspire,8.7,8.7,Initial,first-grades.md,137
+Castables 1–212,codex/sirennote,8.8,8.8,Initial,first-grades.md,138
+Castables 1–212,codex/vortexbell,8.3,8.7,Retake,first-retakes.md,67
+Castables 1–212,codex/shearwall,7.9,8.6,Retake,first-retakes.md,68
+Castables 1–212,codex/dustmarch,8.2,8.8,Retake,first-retakes.md,69
+Castables 1–212,codex/harmonic,8.7,8.7,Initial,first-grades.md,142
+Castables 1–212,codex/briar,8.3,8.9,Retake,first-retakes.md,70
+Castables 1–212,codex/mycelium,8.4,8.6,Retake,first-retakes.md,71
+Castables 1–212,codex/thornvolley,8.8,8.8,Initial,first-grades.md,145
+Castables 1–212,codex/bloomcrown,8.9,8.9,Initial,first-grades.md,146
+Castables 1–212,codex/acidchoir,8.0,8.7,Retake,first-retakes.md,72
+Castables 1–212,codex/bilelance,7.9,8.6,Retake,first-retakes.md,73
+Castables 1–212,codex/sporecoffin,8.5,8.7,Retake,first-retakes.md,74
+Castables 1–212,codex/noxioushalo,8.7,8.7,Initial,first-grades.md,150
+Castables 1–212,codex/vitriol,8.4,8.6,Retake,first-retakes.md,75
+Castables 1–212,codex/haloguillotine,8.7,8.7,Initial,first-grades.md,152
+Castables 1–212,codex/reliquarydawn,8.9,8.9,Initial,first-grades.md,153
+Castables 1–212,codex/horizon,8.8,8.8,Initial,first-grades.md,154
+Castables 1–212,codex/pulsar,8.4,8.6,Retake,first-retakes.md,76
+Castables 1–212,codex/darkwell,8.9,8.9,Initial,first-grades.md,156
+Castables 1–212,codex/cometharpoon,8.2,8.7,Retake,first-retakes.md,77
+Castables 1–212,codex/orbitlock,9.2,9.2,Initial,first-grades.md,158
+Castables 1–212,codex/umbral,8.8,8.8,Initial,first-grades.md,159
+Castables 1–212,codex/voidbloom,9.1,9.1,Initial,first-grades.md,160
+Castables 1–212,codex/shadepuppet,8.9,8.9,Initial,first-grades.md,161
+Castables 1–212,codex/eclipseneedle,7.8,8.6,Retake,first-retakes.md,78
+Castables 1–212,codex/hemorrhage,8.9,8.9,Initial,first-grades.md,163
+Castables 1–212,codex/clotarmor,8.4,8.7,Retake,first-retakes.md,79
+Castables 1–212,codex/arterial,7.6,8.7,Retake,first-retakes.md,80
+Castables 1–212,codex/baptism,8.3,8.8,Retake,first-retakes.md,81
+Castables 1–212,codex/heartstake,8.3,9.0,Retake,first-retakes.md,82
+Castables 1–212,codex/veinlattice,8.2,8.6,Retake,first-retakes.md,83
+Castables 1–212,codex/sigilgate,8.5,8.9,Retake,first-retakes.md,84
+Castables 1–212,codex/prismlie,8.9,8.9,Initial,first-grades.md,170
+Castables 1–212,codex/runemeteor,8.8,8.8,Initial,first-grades.md,171
+Castables 1–212,codex/mindlattice,8.2,8.7,Retake,first-retakes.md,85
+Castables 1–212,codex/secondself,8.4,8.8,Retake,first-retakes.md,86
+Castables 1–212,codex/rewindsnare,8.8,8.8,Initial,first-grades.md,174
+Castables 1–212,codex/pendulum,8.4,8.8,Retake,first-retakes.md,87
+Castables 1–212,codex/stasisbell,8.5,8.7,Retake,first-retakes.md,88
+Castables 1–212,codex/scarp,8.9,8.9,Initial,first-grades.md,177
+Castables 1–212,codex/sinter,8.3,8.7,Retake,first-retakes.md,89
+Castables 1–212,codex/loess,7.7,8.6,Retake,first-retakes.md,90
+Castables 1–212,codex/keystone,8.7,8.7,Initial,first-grades.md,180
+Castables 1–212,codex/prismfault,8.8,8.8,Initial,first-grades.md,181
+Castables 1–212,codex/geodecage,9.0,9.0,Initial,first-grades.md,182
+Castables 1–212,codex/shardchoir,8.4,8.7,Retake,first-retakes.md,91
+Castables 1–212,codex/lensewell,8.4,8.7,Retake,first-retakes.md,92
+Castables 1–212,codex/facetvolley,8.2,8.6,Retake,first-retakes.md,93
+Castables 1–212,codex/needleglass,8.1,8.7,Retake,first-retakes.md,94
+Castables 1–212,codex/katabatic,8.4,8.7,Retake,first-retakes.md,95
+Castables 1–212,codex/rotor,8.3,8.6,Retake,first-retakes.md,96
+Castables 1–212,codex/venturi,8.9,8.9,Initial,first-grades.md,189
+Castables 1–212,codex/crosscut,8.0,8.6,Retake,first-retakes.md,97
+Castables 1–212,codex/subtone,8.3,8.7,Retake,first-retakes.md,98
+Castables 1–212,codex/clangor,8.4,8.8,Retake,first-retakes.md,99
+Castables 1–212,codex/overtone,8.2,8.6,Retake,first-retakes.md,100
+Castables 1–212,codex/whisperwell,8.1,8.6,Retake,first-retakes.md,101
+Castables 1–212,codex/cadence,7.8,8.6,Retake,first-retakes.md,102
+Castables 1–212,codex/glissando,8.0,8.7,Retake,first-retakes.md,103
+Castables 1–212,codex/caustic,8.3,8.6,Retake,first-retakes.md,104
+Castables 1–212,codex/aureole,8.9,8.9,Initial,first-grades.md,198
+Castables 1–212,codex/photonwell,8.6,8.6,Initial,first-grades.md,199
+Castables 1–212,codex/filament,8.2,8.6,Retake,first-retakes.md,105
+Castables 1–212,codex/noonblade,8.8,8.8,Initial,first-grades.md,201
+Castables 1–212,codex/latticeflare,8.5,8.7,Retake,first-retakes.md,106
+Castables 1–212,codex/censers,8.9,8.9,Initial,first-grades.md,203
+Castables 1–212,codex/reliclash,8.3,8.6,Retake,first-retakes.md,107
+Castables 1–212,codex/vowcage,8.9,8.9,Initial,first-grades.md,205
+Castables 1–212,codex/hymnwell,8.8,8.8,Initial,first-grades.md,206
+Castables 1–212,codex/redshift,8.4,8.8,Retake,first-retakes.md,108
+Castables 1–212,codex/magnetar,8.5,8.8,Retake,first-retakes.md,109
+Castables 1–212,codex/zodiac,8.3,8.7,Retake,first-retakes.md,110
+Castables 1–212,codex/quarkspire,8.8,8.8,Initial,first-grades.md,210
+Castables 1–212,codex/slingwell,8.7,8.7,Initial,first-grades.md,211
+Castables 1–212,codex/tidebar,8.7,8.7,Initial,first-grades.md,212
+Castables 1–212,codex/perigee,8.4,8.6,Retake,first-retakes.md,111
+Castables 1–212,codex/masslance,8.4,8.6,Retake,first-retakes.md,112
+Castables 1–212,codex/shearorbit,8.6,8.6,Initial,first-grades.md,215
+Castables 1–212,codex/plumbswing,8.5,8.7,Retake,first-retakes.md,113
+Castables 1–212,codex/penumbra,7.9,8.7,Retake,first-retakes.md,114
+Castables 1–212,codex/duskspire,8.7,8.7,Initial,first-grades.md,218
+Castables 213–423,codex/mournhalo,8.4,8.7,Retake,second-retakes.md,7
+Castables 213–423,codex/nullwell,9.1,9.1,Initial,second-grades.md,8
+Castables 213–423,codex/eventcage,8.7,8.7,Initial,second-grades.md,9
+Castables 213–423,codex/absence,7.8,8.6,Retake,second-retakes.md,8
+Castables 213–423,codex/hollowvolley,8.3,8.7,Retake,second-retakes.md,9
+Castables 213–423,codex/riftpendulum,8.1,8.9,Retake,second-retakes.md,10
+Castables 213–423,codex/quietus,8.2,8.9,Retake,second-retakes.md,11
+Castables 213–423,codex/unspire,8.0,8.8,Retake,second-retakes.md,12
+Castables 213–423,codex/bindrune,8.9,8.9,Initial,second-grades.md,15
+Castables 213–423,codex/leywhip,8.1,8.7,Retake,second-retakes.md,13
+Castables 213–423,codex/manawell,8.7,8.7,Initial,second-grades.md,17
+Castables 213–423,codex/sigilvolley,8.0,8.6,Retake,second-retakes.md,14
+Castables 213–423,codex/doppel,8.8,8.8,Initial,second-grades.md,19
+Castables 213–423,codex/falsefloor,8.8,8.8,Initial,second-grades.md,20
+Castables 213–423,codex/mirrorhalo,8.3,8.6,Retake,second-retakes.md,15
+Castables 213–423,codex/feintcage,8.9,8.9,Initial,second-grades.md,22
+Castables 213–423,codex/glamour,8.4,8.9,Retake,second-retakes.md,16
+Castables 213–423,codex/afterimage,8.8,8.8,Initial,second-grades.md,24
+Castables 213–423,codex/latebolt,8.2,8.6,Retake,second-retakes.md,17
+Castables 213–423,codex/chronowell,8.1,8.9,Retake,second-retakes.md,18
+Castables 213–423,codex/tickcage,8.5,8.7,Retake,second-retakes.md,19
+Castables 213–423,codex/vectorlance,8.0,8.6,Retake,second-retakes.md,20
+Castables 213–423,codex/slingvolley,8.0,8.6,Retake,second-retakes.md,21
+Castables 213–423,codex/shearstep,8.3,8.7,Retake,second-retakes.md,22
+Castables 213–423,codex/orbitpendulum,8.8,8.8,Initial,second-grades.md,31
+Castables 213–423,codex/kinethalo,8.5,8.8,Retake,second-retakes.md,23
+Castables 213–423,codex/presscage,8.8,8.8,Initial,second-grades.md,33
+Castables 213–423,codex/surgewell,8.7,8.7,Initial,second-grades.md,34
+Castables 213–423,codex/servopylon,8.3,8.6,Retake,second-retakes.md,24
+Castables 213–423,codex/raster,8.1,8.7,Retake,second-retakes.md,25
+Castables 213–423,codex/gimbal,8.8,8.8,Initial,second-grades.md,37
+Castables 213–423,codex/hardpoint,8.7,8.7,Initial,second-grades.md,38
+Castables 213–423,codex/impulse,8.4,8.7,Retake,second-retakes.md,26
+Castables 213–423,codex/tensor,8.2,8.7,Retake,second-retakes.md,27
+Castables 213–423,codex/vectorhalo,8.0,8.9,Retake,second-retakes.md,28
+Castables 213–423,codex/shearforce,8.8,8.8,Initial,second-grades.md,42
+Castables 213–423,codex/moment,8.2,8.7,Retake,second-retakes.md,29
+Castables 213–423,codex/presslance,8.1,8.6,Retake,second-retakes.md,30
+Castables 213–423,matrix-expansion/ashen-doppelganger,8.8,8.8,Initial,second-grades.md,45
+Castables 213–423,matrix-expansion/absolute-zero-thread,8.0,8.6,Retake,second-retakes.md,31
+Castables 213–423,matrix-expansion/fulminant-relay,8.3,8.7,Retake,second-retakes.md,32
+Castables 213–423,matrix-expansion/thunderhead-parasite,8.4,8.8,Retake,second-retakes.md,33
+Castables 213–423,matrix-expansion/tidal-memory,8.7,8.7,Initial,second-grades.md,49
+Castables 213–423,matrix-expansion/faultwake-bastion,8.4,8.7,Retake,second-retakes.md,34
+Castables 213–423,matrix-expansion/prism-choir,8.9,8.9,Initial,second-grades.md,51
+Castables 213–423,matrix-expansion/pressure-inversion,9.0,9.0,Initial,second-grades.md,52
+Castables 213–423,matrix-expansion/overtone-spiral,8.7,8.7,Initial,second-grades.md,53
+Castables 213–423,matrix-expansion/predatory-canopy,9.1,9.1,Initial,second-grades.md,54
+Castables 213–423,matrix-expansion/celestial-cartography,9.2,9.2,Initial,second-grades.md,55
+Castables 213–423,matrix-expansion/toxin-evolution,8.4,8.7,Retake,second-retakes.md,35
+Castables 213–423,matrix-expansion/nightshade-inheritance,8.3,8.7,Retake,second-retakes.md,36
+Castables 213–423,matrix-expansion/heliostat-verdict,8.0,8.7,Retake,second-retakes.md,37
+Castables 213–423,matrix-expansion/vigil-of-embers,8.4,8.8,Retake,second-retakes.md,38
+Castables 213–423,matrix-expansion/mass-weft,8.1,8.6,Retake,second-retakes.md,39
+Castables 213–423,matrix-expansion/hollow-meridian,8.2,8.6,Retake,second-retakes.md,40
+Castables 213–423,matrix-expansion/pulse-covenant,8.3,8.7,Retake,second-retakes.md,41
+Castables 213–423,matrix-expansion/spellwrights-gambit,9.0,9.0,Initial,second-grades.md,63
+Castables 213–423,matrix-expansion/mirage-procession,8.8,8.8,Initial,second-grades.md,64
+Castables 213–423,matrix-expansion/borrowed-tomorrow,8.8,8.8,Initial,second-grades.md,65
+Castables 213–423,matrix-expansion/momentum-ledger,8.8,8.8,Initial,second-grades.md,66
+Castables 213–423,matrix-expansion/adaptive-fabricator,8.6,8.6,Initial,second-grades.md,67
+Castables 213–423,matrix-expansion/vector-breakwater,8.2,8.6,Retake,second-retakes.md,42
+Castables 213–423,matrix-expansion/combustion-debt,8.8,8.8,Initial,second-grades.md,69
+Castables 213–423,matrix-expansion/winters-borrowed-breath,8.4,8.8,Retake,second-retakes.md,43
+Castables 213–423,matrix-expansion/synaptic-override,8.2,8.6,Retake,second-retakes.md,44
+Castables 213–423,matrix-expansion/hydraulic-marionette,8.9,8.9,Initial,second-grades.md,72
+Castables 213–423,matrix-expansion/strata-exchange,9.0,9.0,Initial,second-grades.md,73
+Castables 213–423,matrix-expansion/refraction-tribunal,9.1,9.1,Initial,second-grades.md,74
+Castables 213–423,matrix-expansion/skyhook-draft,8.3,8.8,Retake,second-retakes.md,45
+Castables 213–423,matrix-expansion/resonance-theft,8.8,8.8,Initial,second-grades.md,76
+Castables 213–423,matrix-expansion/symbiotic-exchange,8.7,8.7,Initial,second-grades.md,77
+Castables 213–423,matrix-expansion/venom-mimicry,8.7,8.7,Initial,second-grades.md,78
+Castables 213–423,matrix-expansion/photon-doppel,9.0,9.0,Initial,second-grades.md,79
+Castables 213–423,matrix-expansion/martyrs-accord,8.4,8.8,Retake,second-retakes.md,46
+Castables 213–423,matrix-expansion/vacuum-genesis,8.3,8.6,Retake,second-retakes.md,47
+Castables 213–423,matrix-expansion/equivalence-engine,8.5,8.6,Retake,second-retakes.md,48
+Castables 213–423,matrix-expansion/umbra-exchange,8.6,8.6,Initial,second-grades.md,83
+Castables 213–423,matrix-expansion/existence-tax,8.4,8.6,Retake,second-retakes.md,49
+Castables 213–423,matrix-expansion/hematite-arsenal,8.2,8.7,Retake,second-retakes.md,50
+Castables 213–423,matrix-expansion/countermand-sigil,8.9,8.9,Initial,second-grades.md,86
+Castables 213–423,matrix-expansion/false-victory,8.3,8.8,Retake,second-retakes.md,51
+Castables 213–423,matrix-expansion/temporal-mortgage,8.8,8.8,Initial,second-grades.md,88
+Castables 213–423,matrix-expansion/impact-dividend,8.3,8.7,Retake,second-retakes.md,52
+Castables 213–423,matrix-expansion/trajectory-hijack,8.2,8.7,Retake,second-retakes.md,53
+Castables 213–423,matrix-expansion/signal-jack,9.1,9.1,Initial,second-grades.md,91
+Castables 213–423,matrix-expansion/cinder-crown,8.4,8.8,Retake,second-retakes.md,54
+Castables 213–423,matrix-expansion/glacier-bell,8.3,8.9,Retake,second-retakes.md,55
+Castables 213–423,matrix-expansion/lithic-momentum,8.2,8.7,Retake,second-retakes.md,56
+Castables 213–423,matrix-expansion/diamond-remembrance,8.9,8.9,Initial,second-grades.md,95
+Castables 213–423,matrix-expansion/antiphase,9.0,9.0,Initial,second-grades.md,96
+Castables 213–423,matrix-expansion/daybreak-exposure,8.8,8.8,Initial,second-grades.md,97
+Castables 213–423,matrix-expansion/absolution,8.8,8.8,Initial,second-grades.md,98
+Castables 213–423,matrix-expansion/lagrange-trap,8.8,8.8,Initial,second-grades.md,99
+Castables 213–423,matrix-expansion/spatial-excision,8.1,8.7,Retake,second-retakes.md,57
+Castables 213–423,matrix-expansion/paradox-audience,8.7,8.7,Initial,second-grades.md,101
+Castables 213–423,matrix-expansion/inertia-verdict,8.4,8.6,Retake,second-retakes.md,58
+Castables 213–423,matrix-atelier/kilnshutters,8.9,8.9,Initial,second-grades.md,103
+Castables 213–423,matrix-atelier/brandskipper,8.8,8.8,Initial,second-grades.md,104
+Castables 213–423,matrix-atelier/matchbook,9.2,9.2,Initial,second-grades.md,105
+Castables 213–423,matrix-atelier/chimneycoil,8.6,8.6,Initial,second-grades.md,106
+Castables 213–423,matrix-atelier/slagladle,8.2,8.9,Retake,second-retakes.md,59
+Castables 213–423,matrix-atelier/rimedial,8.6,8.6,Initial,second-grades.md,108
+Castables 213–423,matrix-atelier/snowshoeprints,8.2,8.6,Retake,second-retakes.md,60
+Castables 213–423,matrix-atelier/iceauger,8.8,8.8,Initial,second-grades.md,110
+Castables 213–423,matrix-atelier/coldpleat,9.0,9.0,Initial,second-grades.md,111
+Castables 213–423,matrix-atelier/brinicles,8.7,8.7,Initial,second-grades.md,112
+Castables 213–423,matrix-atelier/jacobslift,8.9,8.9,Initial,second-grades.md,113
+Castables 213–423,matrix-atelier/fulgurkite,8.4,8.7,Retake,second-retakes.md,61
+Castables 213–423,matrix-atelier/rotarygap,8.8,8.8,Initial,second-grades.md,115
+Castables 213–423,matrix-atelier/stormstitch,8.4,8.6,Retake,second-retakes.md,62
+Castables 213–423,matrix-atelier/thunderstylus,8.3,8.8,Retake,second-retakes.md,63
+Castables 213–423,matrix-atelier/scooptide,9.0,9.0,Initial,second-grades.md,118
+Castables 213–423,matrix-atelier/nautiluswake,8.7,8.7,Initial,second-grades.md,119
+Castables 213–423,matrix-atelier/upwellingsteps,8.4,8.7,Retake,second-retakes.md,64
+Castables 213–423,matrix-atelier/raincomb,8.9,8.9,Initial,second-grades.md,121
+Castables 213–423,matrix-atelier/beadchain,8.5,8.8,Retake,second-retakes.md,65
+Castables 213–423,matrix-atelier/trilithon,8.7,8.7,Initial,second-grades.md,123
+Castables 213–423,matrix-atelier/taluszipper,8.0,8.6,Retake,second-retakes.md,66
+Castables 213–423,matrix-atelier/cairnfall,8.8,8.8,Initial,second-grades.md,125
+Castables 213–423,matrix-atelier/mortarwheel,8.4,8.6,Retake,second-retakes.md,67
+Castables 213–423,matrix-atelier/screeabacus,8.2,8.7,Retake,second-retakes.md,68
+Castables 213–423,matrix-atelier/cleavage-keel,8.8,8.8,Initial,second-grades.md,128
+Castables 213–423,matrix-atelier/amethyst-carillon,8.8,8.8,Initial,second-grades.md,129
+Castables 213–423,matrix-atelier/tourmaline-suture,8.2,8.7,Retake,second-retakes.md,69
+Castables 213–423,matrix-atelier/beryl-escapement,8.8,8.8,Initial,second-grades.md,131
+Castables 213–423,matrix-atelier/opal-stairwell,8.6,8.6,Initial,second-grades.md,132
+Castables 213–423,matrix-atelier/swallowtail-tack,8.8,8.8,Initial,second-grades.md,133
+Castables 213–423,matrix-atelier/sirocco-bellows,8.6,8.6,Initial,second-grades.md,134
+Castables 213–423,matrix-atelier/eyewall-iris,8.4,8.7,Retake,second-retakes.md,70
+Castables 213–423,matrix-atelier/leeward-ladder,8.3,8.8,Retake,second-retakes.md,71
+Castables 213–423,matrix-atelier/dustwing-migration,8.4,8.7,Retake,second-retakes.md,72
+Castables 213–423,matrix-atelier/hammered-interval,8.8,8.8,Initial,second-grades.md,138
+Castables 213–423,matrix-atelier/bent-note,8.7,8.7,Initial,second-grades.md,139
+Castables 213–423,matrix-atelier/pedal-reeds,8.3,8.7,Retake,second-retakes.md,73
+Castables 213–423,matrix-atelier/skin-and-rim,8.6,8.6,Initial,second-grades.md,141
+Castables 213–423,matrix-atelier/rest-scissors,8.2,8.7,Retake,second-retakes.md,74
+Castables 213–423,matrix-atelier/samara-return,8.8,8.8,Initial,second-grades.md,143
+Castables 213–423,matrix-atelier/sundew-palms,8.7,8.7,Initial,second-grades.md,144
+Castables 213–423,matrix-atelier/lantern-husks,8.9,8.9,Initial,second-grades.md,145
+Castables 213–423,matrix-atelier/bramble-shuttle,8.3,8.6,Retake,second-retakes.md,75
+Castables 213–423,matrix-atelier/oakfall-cache,8.4,8.6,Retake,second-retakes.md,76
+Castables 213–423,matrix-atelier/gall-retort,8.3,8.6,Retake,second-retakes.md,77
+Castables 213–423,matrix-atelier/adder-fan,8.8,8.8,Initial,second-grades.md,149
+Castables 213–423,matrix-atelier/vesper-pomander,8.4,8.8,Retake,second-retakes.md,78
+Castables 213–423,matrix-atelier/slug-script,8.1,8.7,Retake,second-retakes.md,79
+Castables 213–423,matrix-atelier/bitter-capsule,8.3,8.7,Retake,second-retakes.md,80
+Castables 213–423,matrix-atelier/lanterncrossing,8.8,8.8,Initial,second-grades.md,153
+Castables 213–423,matrix-atelier/luxweaver,8.3,8.7,Retake,second-retakes.md,81
+Castables 213–423,matrix-atelier/needlecamera,8.7,8.7,Initial,second-grades.md,155
+Castables 213–423,matrix-atelier/heliograph,8.8,8.8,Initial,second-grades.md,156
+Castables 213–423,matrix-atelier/chromafold,8.7,8.7,Initial,second-grades.md,157
+Castables 213–423,matrix-atelier/pilgrimstairs,8.5,8.6,Retake,second-retakes.md,82
+Castables 213–423,matrix-atelier/mercydoors,8.9,8.9,Initial,second-grades.md,159
+Castables 213–423,matrix-atelier/livingrubric,9.0,9.0,Initial,second-grades.md,160
+Castables 213–423,matrix-atelier/vesperscales,8.5,8.6,Retake,second-retakes.md,83
+Castables 213–423,matrix-atelier/brimminggrail,8.2,8.8,Retake,second-retakes.md,84
+Castables 213–423,matrix-atelier/spectralbinary,9.1,9.1,Initial,second-grades.md,163
+Castables 213–423,matrix-atelier/ladleofstars,8.0,8.6,Retake,second-retakes.md,85
+Castables 213–423,matrix-atelier/galaxywheel,9.0,9.0,Initial,second-grades.md,165
+Castables 213–423,matrix-atelier/heliopausesail,8.8,8.8,Initial,second-grades.md,166
+Castables 213–423,matrix-atelier/violettransit,8.8,8.8,Initial,second-grades.md,167
+Castables 213–423,matrix-atelier/rochelimit,8.7,8.7,Initial,second-grades.md,168
+Castables 213–423,matrix-atelier/tidalterrace,8.5,8.6,Retake,second-retakes.md,86
+Castables 213–423,matrix-atelier/inversionrain,8.3,8.7,Retake,second-retakes.md,87
+Castables 213–423,matrix-atelier/masscalipers,8.7,8.7,Initial,second-grades.md,171
+Castables 213–423,matrix-atelier/monolithcascade,8.1,8.6,Retake,second-retakes.md,88
+Castables 213–423,matrix-atelier/gloammoth,8.3,8.7,Retake,second-retakes.md,89
+Castables 213–423,matrix-atelier/longhound,8.4,8.6,Retake,second-retakes.md,90
+Castables 213–423,matrix-atelier/nightgnomon,8.5,8.7,Retake,second-retakes.md,91
+Castables 213–423,matrix-atelier/cellardoor,8.0,8.7,Retake,second-retakes.md,92
+Castables 213–423,matrix-atelier/thornstitch,7.4,8.6,Retake,second-retakes.md,93
+Castables 213–423,matrix-atelier/oubliette-reel,8.5,8.8,Retake,second-retakes.md,94
+Castables 213–423,matrix-atelier/missing-carriage,8.6,8.6,Initial,second-grades.md,179
+Castables 213–423,matrix-atelier/negative-keel,8.7,8.7,Initial,second-grades.md,180
+Castables 213–423,matrix-atelier/hollow-spindle,8.1,8.7,Retake,second-retakes.md,95
+Castables 213–423,matrix-atelier/blank-monument,8.2,8.6,Retake,second-retakes.md,96
+Castables 213–423,matrix-atelier/red-seamstress,8.4,8.8,Retake,second-retakes.md,97
+Castables 213–423,matrix-atelier/marrow-lamprey,8.6,8.6,Initial,second-grades.md,184
+Castables 213–423,matrix-atelier/ventricle-bellows,8.8,8.8,Initial,second-grades.md,185
+Castables 213–423,matrix-atelier/carmine-pennon,8.4,8.9,Retake,second-retakes.md,98
+Castables 213–423,matrix-atelier/ruby-diving-bell,8.9,8.9,Initial,second-grades.md,187
+Castables 213–423,matrix-atelier/royal-imprimatur,8.7,8.7,Initial,second-grades.md,188
+Castables 213–423,matrix-atelier/meridian-divider,8.3,8.8,Retake,second-retakes.md,99
+Castables 213–423,matrix-atelier/casting-bones,8.2,8.6,Retake,second-retakes.md,100
+Castables 213–423,matrix-atelier/quill-of-erasure,8.8,8.8,Initial,second-grades.md,191
+Castables 213–423,matrix-atelier/folio-falcon,8.8,8.8,Initial,second-grades.md,192
+Castables 213–423,matrix-atelier/venetian-wink,8.3,8.7,Retake,second-retakes.md,101
+Castables 213–423,matrix-atelier/painted-ladies,8.5,8.9,Retake,second-retakes.md,102
+Castables 213–423,matrix-atelier/three-card-omen,8.9,8.9,Initial,second-grades.md,195
+Castables 213–423,matrix-atelier/impossible-stair,8.8,8.8,Initial,second-grades.md,196
+Castables 213–423,matrix-atelier/borrowed-faces,8.9,8.9,Initial,second-grades.md,197
+Castables 213–423,matrix-atelier/almanac-fall,8.8,8.8,Initial,second-grades.md,198
+Castables 213–423,matrix-atelier/meridian-trial,8.7,8.7,Initial,second-grades.md,199
+Castables 213–423,matrix-atelier/exposure-strip,8.3,8.6,Retake,second-retakes.md,103
+Castables 213–423,matrix-atelier/escapement-bite,8.8,8.8,Initial,second-grades.md,201
+Castables 213–423,matrix-atelier/leap-second,8.5,8.9,Retake,second-retakes.md,104
+Castables 213–423,matrix-atelier/vaulting-spar,8.7,8.7,Initial,second-grades.md,203
+Castables 213–423,matrix-atelier/banked-slalom,8.4,8.7,Retake,second-retakes.md,105
+Castables 213–423,matrix-atelier/lemniscate-silk,8.8,8.8,Initial,second-grades.md,205
+Castables 213–423,matrix-atelier/relay-handoff,8.5,8.6,Retake,second-retakes.md,106
+Castables 213–423,matrix-atelier/skipjack-trio,8.2,8.6,Retake,second-retakes.md,107
+Castables 213–423,matrix-atelier/pick-and-place,8.8,8.8,Initial,second-grades.md,208
+Castables 213–423,matrix-atelier/pen-plotter,8.4,8.8,Retake,second-retakes.md,108
+Castables 213–423,matrix-atelier/optical-checksum,8.7,8.7,Initial,second-grades.md,210
+Castables 213–423,matrix-atelier/perforator-bed,8.4,8.7,Retake,second-retakes.md,109
+Castables 213–423,matrix-atelier/packet-switch,8.3,8.7,Retake,second-retakes.md,110
+Castables 213–423,matrix-atelier/recoil-brake,8.9,8.9,Initial,second-grades.md,213
+Castables 213–423,matrix-atelier/caustic-hammer,8.7,8.7,Initial,second-grades.md,214
+Castables 213–423,matrix-atelier/cradle-transfer,9.1,9.1,Initial,second-grades.md,215
+Castables 213–423,matrix-atelier/fulcrum-flip,8.9,8.9,Initial,second-grades.md,216
+Castables 213–423,matrix-atelier/torsion-release,8.7,8.7,Initial,second-grades.md,217
+Mechanics,mechanics/weave/infernal-circuit,8.2,8.6,Retake,mechanic-retakes.md,9
+Mechanics,mechanics/weave/cryostasis-mesh,7.9,8.7,Retake,mechanic-retakes.md,10
+Mechanics,mechanics/weave/neural-thunder-grid,8.6,8.6,Initial,mechanic-grades.md,9
+Mechanics,mechanics/weave/hydrostatic-labyrinth,8.0,8.6,Retake,mechanic-retakes.md,11
+Mechanics,mechanics/weave/tectonic-triangulation,8.1,8.7,Retake,mechanic-retakes.md,12
+Mechanics,mechanics/weave/prismatic-cathedral,8.6,8.6,Initial,mechanic-grades.md,12
+Mechanics,mechanics/weave/jetstream-loom,8.5,8.8,Retake,mechanic-retakes.md,13
+Mechanics,mechanics/weave/harmonic-interference,8.4,8.8,Retake,mechanic-retakes.md,14
+Mechanics,mechanics/weave/worldroot-network,8.8,8.8,Initial,mechanic-grades.md,15
+Mechanics,mechanics/weave/plague-circuit,8.4,8.9,Retake,mechanic-retakes.md,15
+Mechanics,mechanics/weave/helios-array,8.8,8.8,Initial,mechanic-grades.md,17
+Mechanics,mechanics/weave/sanctum-concord,8.7,8.7,Initial,mechanic-grades.md,18
+Mechanics,mechanics/weave/constellation-engine,8.1,8.6,Retake,mechanic-retakes.md,16
+Mechanics,mechanics/weave/lagrangian-architecture,7.7,8.6,Retake,mechanic-retakes.md,17
+Mechanics,mechanics/weave/penumbra-web,8.4,8.7,Retake,mechanic-retakes.md,18
+Mechanics,mechanics/weave/nullspace-topology,8.3,8.7,Retake,mechanic-retakes.md,19
+Mechanics,mechanics/weave/hemodynamic-conduit,8.7,8.7,Initial,mechanic-grades.md,23
+Mechanics,mechanics/weave/runic-compiler,8.0,8.6,Retake,mechanic-retakes.md,20
+Mechanics,mechanics/weave/impossible-geometry,7.9,8.7,Retake,mechanic-retakes.md,21
+Mechanics,mechanics/weave/chronometric-lattice,8.4,8.6,Retake,mechanic-retakes.md,22
+Mechanics,mechanics/weave/vector-rail,8.2,8.7,Retake,mechanic-retakes.md,23
+Mechanics,mechanics/weave/distributed-combat-network,8.3,8.8,Retake,mechanic-retakes.md,24
+Mechanics,mechanics/weave/kinetic-truss,8.6,8.6,Initial,mechanic-grades.md,29
+Mechanics,mechanics/stance/crown-of-the-first-ember,8.8,8.8,Initial,mechanic-grades.md,30
+Mechanics,mechanics/stance/the-pale-monarch,8.1,8.7,Retake,mechanic-retakes.md,25
+Mechanics,mechanics/stance/thundergod-conduction,8.3,8.6,Retake,mechanic-retakes.md,26
+Mechanics,mechanics/stance/leviathans-mantle,8.8,8.8,Initial,mechanic-grades.md,33
+Mechanics,mechanics/stance/titan-of-the-deep-strata,8.7,8.7,Initial,mechanic-grades.md,34
+Mechanics,mechanics/stance/diamond-sovereign,8.0,8.9,Retake,mechanic-retakes.md,27
+Mechanics,mechanics/stance/skybreaker-form,8.7,8.7,Initial,mechanic-grades.md,36
+Mechanics,mechanics/stance/maestro-of-ruin,8.6,8.6,Initial,mechanic-grades.md,37
+Mechanics,mechanics/stance/the-elderwild-avatar,8.8,8.8,Initial,mechanic-grades.md,38
+Mechanics,mechanics/stance/venom-regent,8.2,8.6,Retake,mechanic-retakes.md,28
+Mechanics,mechanics/stance/solar-ascendant,8.8,8.8,Initial,mechanic-grades.md,40
+Mechanics,mechanics/stance/seraphic-judgment,8.7,8.7,Initial,mechanic-grades.md,41
+Mechanics,mechanics/stance/astral-imperator,8.5,8.6,Retake,mechanic-retakes.md,29
+Mechanics,mechanics/stance/singularity-sovereign,7.8,8.8,Retake,mechanic-retakes.md,30
+Mechanics,mechanics/stance/king-of-the-last-night,8.6,8.6,Initial,mechanic-grades.md,44
+Mechanics,mechanics/stance/the-unwritten-form,8.3,8.6,Retake,mechanic-retakes.md,31
+Mechanics,mechanics/stance/crimson-archon,8.7,8.7,Initial,mechanic-grades.md,46
+Mechanics,mechanics/stance/archmage-unbound,8.9,8.9,Initial,mechanic-grades.md,47
+Mechanics,mechanics/stance/the-thousand-faced-sovereign,8.4,8.6,Retake,mechanic-retakes.md,32
+Mechanics,mechanics/stance/eternal-second,8.6,8.6,Initial,mechanic-grades.md,49
+Mechanics,mechanics/stance/vector-ascendant,8.1,8.6,Retake,mechanic-retakes.md,33
+Mechanics,mechanics/stance/warframe-overdrive,8.7,8.7,Initial,mechanic-grades.md,51
+Mechanics,mechanics/stance/aegis-exemplar,8.2,8.6,Retake,mechanic-retakes.md,34
+Mechanics,mechanics/counter/backdraft-reprisal,8.6,8.6,Initial,mechanic-grades.md,53
+Mechanics,mechanics/counter/shatterpoint-reversal,8.3,8.7,Retake,mechanic-retakes.md,35
+Mechanics,mechanics/counter/feedback-execution,7.9,8.9,Retake,mechanic-retakes.md,36
+Mechanics,mechanics/counter/undertow-reversal,8.4,8.6,Retake,mechanic-retakes.md,37
+Mechanics,mechanics/counter/faultline-retort,8.3,8.6,Retake,mechanic-retakes.md,38
+Mechanics,mechanics/counter/facet-reprisal,8.5,8.7,Retake,mechanic-retakes.md,39
+Mechanics,mechanics/counter/vacuum-riposte,8.8,8.8,Initial,mechanic-grades.md,59
+Mechanics,mechanics/counter/dissonance-break,8.7,8.7,Initial,mechanic-grades.md,60
+Mechanics,mechanics/counter/briar-retribution,8.6,8.6,Initial,mechanic-grades.md,61
+Mechanics,mechanics/counter/antivenom-paradox,8.2,8.6,Retake,mechanic-retakes.md,40
+Mechanics,mechanics/counter/flashpoint-riposte,8.5,8.7,Retake,mechanic-retakes.md,41
+Mechanics,mechanics/counter/divine-intercession,8.9,8.9,Initial,mechanic-grades.md,64
+Mechanics,mechanics/counter/stellar-return,8.6,8.6,Initial,mechanic-grades.md,65
+Mechanics,mechanics/counter/mass-reversal,8.1,8.6,Retake,mechanic-retakes.md,42
+Mechanics,mechanics/counter/nocturne-riposte,8.4,8.6,Retake,mechanic-retakes.md,43
+Mechanics,mechanics/counter/null-verdict,8.7,8.7,Initial,mechanic-grades.md,68
+Mechanics,mechanics/counter/heartbeat-reversal,8.6,8.6,Initial,mechanic-grades.md,69
+Mechanics,mechanics/counter/sigil-interception,7.8,8.9,Retake,mechanic-retakes.md,44
+Mechanics,mechanics/counter/false-opening,8.7,8.7,Initial,mechanic-grades.md,71
+Mechanics,mechanics/counter/causality-riposte,8.8,8.8,Initial,mechanic-grades.md,72
+Mechanics,mechanics/counter/trajectory-reversal,8.6,8.6,Initial,mechanic-grades.md,73
+Mechanics,mechanics/counter/adaptive-countermeasure,8.4,8.6,Retake,mechanic-retakes.md,45
+Mechanics,mechanics/counter/newtonian-judgment,8.7,8.7,Initial,mechanic-grades.md,75
+Mechanics,mechanics/worldshape/the-scorched-kingdom,8.9,8.9,Initial,mechanic-grades.md,76
+Mechanics,mechanics/worldshape/glaciers-dominion,8.3,8.6,Retake,mechanic-retakes.md,46
+Mechanics,mechanics/worldshape/stormground,8.8,8.8,Initial,mechanic-grades.md,78
+Mechanics,mechanics/worldshape/the-living-floodplain,8.5,8.7,Retake,mechanic-retakes.md,47
+Mechanics,mechanics/worldshape/continental-uprising,8.2,8.7,Retake,mechanic-retakes.md,48
+Mechanics,mechanics/worldshape/the-glass-labyrinth,8.8,8.8,Initial,mechanic-grades.md,81
+Mechanics,mechanics/worldshape/jetstream-province,8.7,8.7,Initial,mechanic-grades.md,82
+Mechanics,mechanics/worldshape/resonant-amphitheater,8.9,8.9,Initial,mechanic-grades.md,83
+Mechanics,mechanics/worldshape/primeval-reclamation,8.6,8.6,Initial,mechanic-grades.md,84
+Mechanics,mechanics/worldshape/blight-territory,8.5,8.7,Retake,mechanic-retakes.md,49
+Mechanics,mechanics/worldshape/solar-meridian,8.6,8.6,Initial,mechanic-grades.md,86
+Mechanics,mechanics/worldshape/consecrated-ground,8.9,8.9,Initial,mechanic-grades.md,87
+Mechanics,mechanics/worldshape/celestial-fracture,8.4,8.6,Retake,mechanic-retakes.md,50
+Mechanics,mechanics/worldshape/the-inverted-expanse,8.8,8.8,Initial,mechanic-grades.md,89
+Mechanics,mechanics/worldshape/the-endless-dusk,7.8,8.7,Retake,mechanic-retakes.md,51
+Mechanics,mechanics/worldshape/the-hollow-frontier,8.3,8.8,Retake,mechanic-retakes.md,52
+Mechanics,mechanics/worldshape/the-crimson-biome,8.4,8.6,Retake,mechanic-retakes.md,53
+Mechanics,mechanics/worldshape/leyline-dominion,8.7,8.7,Initial,mechanic-grades.md,93
+Mechanics,mechanics/worldshape/unreliable-reality,8.6,8.6,Initial,mechanic-grades.md,94
+Mechanics,mechanics/worldshape/epoch-overlap,8.8,8.8,Initial,mechanic-grades.md,95
+Mechanics,mechanics/worldshape/kinetic-landscape,8.6,8.6,Initial,mechanic-grades.md,96
+Mechanics,mechanics/worldshape/nanoforge-territory,8.2,8.7,Retake,mechanic-retakes.md,54
+Mechanics,mechanics/worldshape/bastion-geometry,8.9,8.9,Initial,mechanic-grades.md,98
+Mechanics,mechanics/convergence/promethean-ignition,8.4,8.9,Retake,mechanic-retakes.md,55
+Mechanics,mechanics/convergence/absolute-crystallization,8.2,8.7,Retake,mechanic-retakes.md,56
+Mechanics,mechanics/convergence/storm-catalyst,7.9,8.7,Retake,mechanic-retakes.md,57
+Mechanics,mechanics/convergence/hydrodynamic-synthesis,8.5,8.6,Retake,mechanic-retakes.md,58
+Mechanics,mechanics/convergence/elemental-lithification,8.3,8.7,Retake,mechanic-retakes.md,59
+Mechanics,mechanics/convergence/prismatic-multiplication,8.1,8.6,Retake,mechanic-retakes.md,60
+Mechanics,mechanics/convergence/atmospheric-ascension,8.8,8.8,Initial,mechanic-grades.md,105
+Mechanics,mechanics/convergence/harmonic-amplification,8.4,8.6,Retake,mechanic-retakes.md,61
+Mechanics,mechanics/convergence/symbiotic-bloom,8.6,8.6,Initial,mechanic-grades.md,107
+Mechanics,mechanics/convergence/mutagenic-confluence,8.9,8.9,Initial,mechanic-grades.md,108
+Mechanics,mechanics/convergence/photonic-transmutation,8.1,8.6,Retake,mechanic-retakes.md,62
+Mechanics,mechanics/convergence/sacred-concordance,8.9,8.9,Initial,mechanic-grades.md,110
+Mechanics,mechanics/convergence/stellar-synthesis,8.4,8.7,Retake,mechanic-retakes.md,63
+Mechanics,mechanics/convergence/singularity-infusion,8.7,8.7,Initial,mechanic-grades.md,112
+Mechanics,mechanics/convergence/umbra-convergence,8.8,8.8,Initial,mechanic-grades.md,113
+Mechanics,mechanics/convergence/annihilation-interface,8.3,8.7,Retake,mechanic-retakes.md,64
+Mechanics,mechanics/convergence/vital-covenant,8.8,8.8,Initial,mechanic-grades.md,115
+Mechanics,mechanics/convergence/universal-spellforge,8.5,8.7,Retake,mechanic-retakes.md,65
+Mechanics,mechanics/convergence/phantasmal-synthesis,8.3,8.7,Retake,mechanic-retakes.md,66
+Mechanics,mechanics/convergence/chrono-convergence,9.0,9.0,Initial,mechanic-grades.md,118
+Mechanics,mechanics/convergence/vector-fusion,8.8,8.8,Initial,mechanic-grades.md,119
+Mechanics,mechanics/convergence/cybernetic-integration,8.6,8.6,Initial,mechanic-grades.md,120
+Mechanics,mechanics/convergence/kinetic-convergence,8.2,8.6,Retake,mechanic-retakes.md,67
+Catalyst,catalyst:fire:kiln-rib,8.7,8.7,Retake,reaction-grades.md,11
+Catalyst,catalyst:fire:ash-shutter,8.6,8.6,Retake,reaction-grades.md,12
+Catalyst,catalyst:fire:wick-bridge,8.8,8.8,Retake,reaction-grades.md,13
+Catalyst,catalyst:frost:needle-seam,8.1,8.8,Retake,reaction-grades.md,14
+Catalyst,catalyst:frost:cold-bearing,8.7,8.7,Retake,reaction-grades.md,15
+Catalyst,catalyst:frost:hoar-ladder,7.1,8.6,Retake,reaction-grades.md,16
+Catalyst,catalyst:storm:coil-heart,8.7,8.7,Retake,reaction-grades.md,17
+Catalyst,catalyst:storm:grounding-comb,8.9,8.9,Retake,reaction-grades.md,18
+Catalyst,catalyst:storm:stepping-arc,8.6,8.6,Retake,reaction-grades.md,19
+Catalyst,catalyst:water:tide-lens,7.8,8.6,Retake,reaction-grades.md,20
+Catalyst,catalyst:water:brake-basin,8.6,8.6,Retake,reaction-grades.md,21
+Catalyst,catalyst:water:capillary-stitch,8.1,8.8,Retake,reaction-grades.md,22
+Catalyst,catalyst:earth:vault-keystone,8.9,8.9,Retake,reaction-grades.md,23
+Catalyst,catalyst:earth:scree-brake,8.6,8.6,Retake,reaction-grades.md,24
+Catalyst,catalyst:earth:fault-zipper,7.7,8.7,Retake,reaction-grades.md,25
+Catalyst,catalyst:crystal:facet-register,9.0,9.0,Retake,reaction-grades.md,26
+Catalyst,catalyst:crystal:split-prism,8.7,8.7,Retake,reaction-grades.md,27
+Catalyst,catalyst:crystal:seed-lattice,8.0,8.6,Retake,reaction-grades.md,28
+Catalyst,catalyst:wind:lift-pocket,7.7,8.8,Retake,reaction-grades.md,29
+Catalyst,catalyst:wind:scent-shear,8.8,8.8,Retake,reaction-grades.md,30
+Catalyst,catalyst:wind:draft-stair,8.0,8.7,Retake,reaction-grades.md,31
+Catalyst,catalyst:sound:choir-lock,8.9,8.9,Retake,reaction-grades.md,32
+Catalyst,catalyst:sound:null-beat,8.7,8.7,Retake,reaction-grades.md,33
+Catalyst,catalyst:sound:echo-bridge,8.1,8.6,Retake,reaction-grades.md,34
+Catalyst,catalyst:nature:sap-splint,9.0,9.0,Retake,reaction-grades.md,35
+Catalyst,catalyst:nature:root-sieve,8.6,8.6,Retake,reaction-grades.md,36
+Catalyst,catalyst:nature:burr-line,8.0,8.8,Retake,reaction-grades.md,37
+Catalyst,catalyst:poison:venom-ink,8.6,8.6,Retake,reaction-grades.md,38
+Catalyst,catalyst:poison:nerve-latch,8.8,8.8,Retake,reaction-grades.md,39
+Catalyst,catalyst:poison:bloom-blister,8.7,8.7,Retake,reaction-grades.md,40
+Catalyst,catalyst:light:sightline,8.8,8.8,Retake,reaction-grades.md,41
+Catalyst,catalyst:light:truth-seam,8.7,8.7,Retake,reaction-grades.md,42
+Catalyst,catalyst:light:mirror-relay,8.1,8.6,Retake,reaction-grades.md,43
+Catalyst,catalyst:holy:oath-stitch,8.3,8.6,Retake,reaction-grades.md,44
+Catalyst,catalyst:holy:absolution,9.0,9.0,Retake,reaction-grades.md,45
+Catalyst,catalyst:holy:votive-chain,8.6,8.6,Retake,reaction-grades.md,46
+Catalyst,catalyst:cosmic:binary-anchor,7.6,8.9,Retake,reaction-grades.md,47
+Catalyst,catalyst:cosmic:eclipse-shunt,8.8,8.8,Retake,reaction-grades.md,48
+Catalyst,catalyst:cosmic:meteor-script,8.2,8.6,Retake,reaction-grades.md,49
+Catalyst,catalyst:gravity:mass-collar,9.0,9.0,Retake,reaction-grades.md,50
+Catalyst,catalyst:gravity:vector-well,8.7,8.7,Retake,reaction-grades.md,51
+Catalyst,catalyst:gravity:tidal-pinion,7.9,8.6,Retake,reaction-grades.md,52
+Catalyst,catalyst:shadow:penumbra-fold,8.9,8.9,Retake,reaction-grades.md,53
+Catalyst,catalyst:shadow:blind-contact,8.7,8.7,Retake,reaction-grades.md,54
+Catalyst,catalyst:shadow:ink-trellis,8.6,8.6,Retake,reaction-grades.md,55
+Catalyst,catalyst:void:hollow-rivet,8.2,8.7,Retake,reaction-grades.md,56
+Catalyst,catalyst:void:rune-erasure,7.9,8.6,Retake,reaction-grades.md,57
+Catalyst,catalyst:void:lacuna-train,8.0,8.7,Retake,reaction-grades.md,58
+Catalyst,catalyst:blood:marrow-braid,8.6,8.6,Retake,reaction-grades.md,59
+Catalyst,catalyst:blood:clot-gate,8.1,8.7,Retake,reaction-grades.md,60
+Catalyst,catalyst:blood:pulse-suture,8.7,8.7,Retake,reaction-grades.md,61
+Catalyst,catalyst:arcane:rune-doubler,8.2,8.7,Retake,reaction-grades.md,62
+Catalyst,catalyst:arcane:unbinding,8.6,8.6,Retake,reaction-grades.md,63
+Catalyst,catalyst:arcane:relay-script,8.0,8.9,Retake,reaction-grades.md,64
+Catalyst,catalyst:illusion:afterimage-loom,8.9,8.9,Retake,reaction-grades.md,65
+Catalyst,catalyst:illusion:false-bearing,8.6,8.6,Retake,reaction-grades.md,66
+Catalyst,catalyst:illusion:whisper-copy,8.7,8.7,Retake,reaction-grades.md,67
+Catalyst,catalyst:time:dwell-anchor,8.8,8.8,Retake,reaction-grades.md,68
+Catalyst,catalyst:time:interval-lock,8.6,8.6,Retake,reaction-grades.md,69
+Catalyst,catalyst:time:seconds-hand,8.9,8.9,Retake,reaction-grades.md,70
+Catalyst,catalyst:motion:flywheel,8.6,8.6,Retake,reaction-grades.md,71
+Catalyst,catalyst:motion:glancing-track,7.8,8.6,Retake,reaction-grades.md,72
+Catalyst,catalyst:motion:slipstream,8.7,8.7,Retake,reaction-grades.md,73
+Catalyst,catalyst:tech:bus-coupler,8.6,8.6,Retake,reaction-grades.md,74
+Catalyst,catalyst:tech:phase-scrambler,8.1,8.7,Retake,reaction-grades.md,75
+Catalyst,catalyst:tech:trace-via,8.0,8.7,Retake,reaction-grades.md,76
+Catalyst,catalyst:force:rivet-plane,8.6,8.6,Retake,reaction-grades.md,77
+Catalyst,catalyst:force:impulse-sink,8.7,8.7,Retake,reaction-grades.md,78
+Catalyst,catalyst:force:pressure-key,8.8,8.8,Retake,reaction-grades.md,79
+Mutations,fire/ignition-front,8.8,8.8,Retake,mutation-grades.md,17
+Mutations,fire/fuel-draft,8.2,8.7,Retake,mutation-grades.md,18
+Mutations,frost/rime-dendrite,8.7,8.7,Retake,mutation-grades.md,19
+Mutations,frost/hygroscopic-bloom,8.2,8.7,Retake,mutation-grades.md,20
+Mutations,storm/arc-relay,8.6,8.6,Retake,mutation-grades.md,21
+Mutations,storm/leader-fork,7.0,8.7,Retake,mutation-grades.md,22
+Mutations,water/undertow-recall,8.1,8.7,Retake,mutation-grades.md,23
+Mutations,water/confluence,7.5,8.6,Retake,mutation-grades.md,24
+Mutations,earth/ballast-roll,7.8,8.6,Retake,mutation-grades.md,25
+Mutations,earth/mudslide,7.4,8.6,Retake,mutation-grades.md,26
+Mutations,crystal/facet-split,8.7,8.7,Retake,mutation-grades.md,27
+Mutations,crystal/harmonic-lattice,8.2,8.6,Retake,mutation-grades.md,28
+Mutations,wind/shear-vortex,8.8,8.8,Retake,mutation-grades.md,29
+Mutations,wind/carrier-current,7.9,8.6,Retake,mutation-grades.md,30
+Mutations,sound/standing-wave,8.9,8.9,Retake,mutation-grades.md,31
+Mutations,sound/echo-choir,8.6,8.7,Retake,mutation-grades.md,32
+Mutations,nature/rootbound-anchor,7.2,8.7,Retake,mutation-grades.md,33
+Mutations,nature/symbiosis,8.3,8.7,Retake,mutation-grades.md,34
+Mutations,poison/corrosive-decay,8.8,8.8,Retake,mutation-grades.md,35
+Mutations,poison/miasma,7.9,8.7,Retake,mutation-grades.md,36
+Mutations,light/sightline-lock,8.9,8.9,Retake,mutation-grades.md,37
+Mutations,light/lens-focus,8.6,8.6,Retake,mutation-grades.md,38
+Mutations,holy/consecration-chorus,8.2,8.6,Retake,mutation-grades.md,39
+Mutations,holy/absolution,7.9,8.8,Retake,mutation-grades.md,40
+Mutations,cosmic/orbital-capture,7.3,8.6,Retake,mutation-grades.md,41
+Mutations,cosmic/stellar-ignition,8.6,8.7,Retake,mutation-grades.md,42
+Mutations,gravity/lensing-topology,7.7,8.6,Retake,mutation-grades.md,43
+Mutations,gravity/accretion-merge,8.0,8.6,Retake,mutation-grades.md,44
+Mutations,shadow/umbral-slip,7.1,8.6,Retake,mutation-grades.md,45
+Mutations,shadow/umbral-siphon,7.6,8.6,Retake,mutation-grades.md,46
+Mutations,void/hollow-conversion,8.0,8.6,Retake,mutation-grades.md,47
+Mutations,void/entropic-sink,8.4,8.6,Retake,mutation-grades.md,48
+Mutations,blood/sanguine-apotheosis,8.8,8.8,Retake,mutation-grades.md,49
+Mutations,blood/hemophage,7.5,8.6,Retake,mutation-grades.md,50
+Mutations,arcane/rune-amplifier,8.7,8.7,Retake,mutation-grades.md,51
+Mutations,arcane/spell-weave,8.6,8.8,Retake,mutation-grades.md,52
+Mutations,illusion/mirror-decoys,6.9,8.8,Retake,mutation-grades.md,53
+Mutations,illusion/misdirection,7.8,8.6,Retake,mutation-grades.md,54
+Mutations,time/rewind-loop,7.6,8.7,Retake,mutation-grades.md,55
+Mutations,time/temporal-decay,8.7,8.7,Retake,mutation-grades.md,56
+Mutations,motion/terminal-velocity,8.3,8.7,Retake,mutation-grades.md,57
+Mutations,motion/ricochet,8.0,8.6,Retake,mutation-grades.md,58
+Mutations,tech/smart-seeker,8.7,8.7,Retake,mutation-grades.md,59
+Mutations,tech/drone-fabrication,7.8,8.6,Retake,mutation-grades.md,60
+Mutations,force/kinetic-bulwark,7.7,8.6,Retake,mutation-grades.md,61
+Mutations,force/overpressure,7.9,8.8,Retake,mutation-grades.md,62
+Foundry,foundry/apsis-needle,8.4,8.7,Retake,foundry-grades.md,11
+Foundry,foundry/bell-of-storms,8.3,8.8,Retake,foundry-grades.md,12
+Foundry,foundry/bellwether-seam,7.5,8.7,Retake,foundry-grades.md,13
+Foundry,foundry/bitter-needle,8.0,8.6,Retake,foundry-grades.md,14
+Foundry,foundry/blue-caliper,7.4,8.7,Retake,foundry-grades.md,15
+Foundry,foundry/borrowed-angle,7.8,8.7,Retake,foundry-grades.md,16
+Foundry,foundry/brine-stitch,7.6,8.6,Retake,foundry-grades.md,17
+Foundry,foundry/buried-assembly,6.6,8.7,Retake,foundry-grades.md,18
+Foundry,foundry/canopy-slip,8.4,8.6,Retake,foundry-grades.md,19
+Foundry,foundry/censer-convocation,6.4,8.6,Retake,foundry-grades.md,20
+Foundry,foundry/choir-of-ledges,8.0,8.7,Retake,foundry-grades.md,21
+Foundry,foundry/cinder-tack,7.8,8.8,Retake,foundry-grades.md,22
+Foundry,foundry/collapsed-exchange,7.2,8.6,Retake,foundry-grades.md,23
+Foundry,foundry/confluence-house,8.5,8.8,Retake,foundry-grades.md,24
+Foundry,foundry/copper-tap,7.7,8.7,Retake,foundry-grades.md,25
+Foundry,foundry/counterweight-court,8.0,8.7,Retake,foundry-grades.md,26
+Foundry,foundry/court-of-eaves,8.5,8.6,Retake,foundry-grades.md,27
+Foundry,foundry/crown-nursery,8.3,8.7,Retake,foundry-grades.md,28
+Foundry,foundry/diadem-quarry,8.8,9.0,Retake,foundry-grades.md,29
+Foundry,foundry/donor-knot,7.5,8.7,Retake,foundry-grades.md,30
+Foundry,foundry/dusk-transit,7.8,8.6,Retake,foundry-grades.md,31
+Foundry,foundry/feint-loom,8.2,8.7,Retake,foundry-grades.md,32
+Foundry,foundry/foundry-semaphore,7.5,8.7,Retake,foundry-grades.md,33
+Foundry,foundry/glass-wedge,8.1,8.6,Retake,foundry-grades.md,34
+Foundry,foundry/hail-parliament,9.0,9.1,Retake,foundry-grades.md,35
+Foundry,foundry/hollow-inflection,8.4,8.7,Retake,foundry-grades.md,36
+Foundry,foundry/impact-key,7.1,8.6,Retake,foundry-grades.md,37
+Foundry,foundry/leap-calendar,8.7,8.8,Retake,foundry-grades.md,38
+Foundry,foundry/lee-notch,6.9,8.7,Retake,foundry-grades.md,39
+Foundry,foundry/lens-suture,8.1,8.7,Retake,foundry-grades.md,40
+Foundry,foundry/lenticular-fault,8.2,8.6,Retake,foundry-grades.md,41
+Foundry,foundry/mantle-of-kilns,7.9,8.9,Retake,foundry-grades.md,42
+Foundry,foundry/march-of-pylons,8.4,8.6,Retake,foundry-grades.md,43
+Foundry,foundry/marrow-meter,8.1,8.6,Retake,foundry-grades.md,44
+Foundry,foundry/marsh-binding,7.9,8.6,Retake,foundry-grades.md,45
+Foundry,foundry/masque-of-doors,8.6,8.7,Retake,foundry-grades.md,46
+Foundry,foundry/mass-pin,7.8,8.6,Retake,foundry-grades.md,47
+Foundry,foundry/mercy-seat,7.8,8.7,Retake,foundry-grades.md,48
+Foundry,foundry/missing-meridian,8.7,8.8,Retake,foundry-grades.md,49
+Foundry,foundry/mnemonic-array,8.5,8.7,Retake,foundry-grades.md,50
+Foundry,foundry/noon-orrery,7.9,8.7,Retake,foundry-grades.md,51
+Foundry,foundry/null-pupil,7.4,8.7,Retake,foundry-grades.md,52
+Foundry,foundry/orchard-kiln,8.1,8.6,Retake,foundry-grades.md,53
+Foundry,foundry/pilgrim-loom,7.9,8.6,Retake,foundry-grades.md,54
+Foundry,foundry/pressure-door,7.8,8.6,Retake,foundry-grades.md,55
+Foundry,foundry/prism-compass,8.1,8.7,Retake,foundry-grades.md,56
+Foundry,foundry/proof-mark,8.8,8.9,Retake,foundry-grades.md,57
+Foundry,foundry/quarter-rest,7.2,8.6,Retake,foundry-grades.md,58
+Foundry,foundry/rattle-moraine,7.8,8.6,Retake,foundry-grades.md,59
+Foundry,foundry/red-survey,7.9,8.7,Retake,foundry-grades.md,60
+Foundry,foundry/relay-of-arches,7.5,8.7,Retake,foundry-grades.md,61
+Foundry,foundry/sailing-cathedral,8.4,8.8,Retake,foundry-grades.md,62
+Foundry,foundry/satellite-choir,8.5,8.7,Retake,foundry-grades.md,63
+Foundry,foundry/scarlet-consort,8.4,8.7,Retake,foundry-grades.md,64
+Foundry,foundry/second-lien,7.0,8.6,Retake,foundry-grades.md,65
+Foundry,foundry/service-swarm,7.1,8.7,Retake,foundry-grades.md,66
+Foundry,foundry/shade-staple,7.4,8.7,Retake,foundry-grades.md,67
+Foundry,foundry/sluice-return,7.8,8.6,Retake,foundry-grades.md,68
+Foundry,foundry/spindle-rime,8.6,8.8,Retake,foundry-grades.md,69
+Foundry,foundry/spindle-rush,7.3,8.6,Retake,foundry-grades.md,70
+Foundry,foundry/sunken-clock,7.7,8.8,Retake,foundry-grades.md,71
+Foundry,foundry/switchback-bus,8.4,8.7,Retake,foundry-grades.md,72
+Foundry,foundry/switchyard-rain,8.9,9.0,Retake,foundry-grades.md,73
+Foundry,foundry/triage-moss,8.0,8.6,Retake,foundry-grades.md,74
+Foundry,foundry/twelvefold-blight,7.7,8.8,Retake,foundry-grades.md,75
+Foundry,foundry/unfinished-canon,8.4,8.8,Retake,foundry-grades.md,76
+Foundry,foundry/vane-ladder,7.0,8.6,Retake,foundry-grades.md,77
+Foundry,foundry/vapor-tithe,7.6,8.6,Retake,foundry-grades.md,78
+Foundry,foundry/vector-slip,8.5,8.8,Retake,foundry-grades.md,79

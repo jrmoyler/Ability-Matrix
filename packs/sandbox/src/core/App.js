@@ -6,7 +6,8 @@ import { Vector3, MathUtils } from 'three';
 const floorCasts = new Map([['collective/blink', 0.52], ['atlas/recall', 0.57]]);
 const verticalCasts = new Map([
   ['matrix-atelier/pilgrimstairs', 1.68], ['matrix-atelier/brimminggrail', 1.74],
-  ['matrix-atelier/bitter-capsule', 1.6],
+  ['matrix-atelier/tidalterrace', 1.23], ['matrix-atelier/bitter-capsule', 1.6],
+  ['matrix-expansion/false-victory', 1.05], ['matrix-expansion/thunderhead-parasite', 1.73],
   ['matrix-expansion/glacier-bell', 2.3], ['matrix-expansion/spatial-excision', 1.52],
   ['matrix-atelier/eyewall-iris', 1.4], ['matrix-atelier/leeward-ladder', 1.33],
   ['matrix-expansion/heliostat-verdict', 1.22], ['matrix-expansion/mass-weft', 2.74],

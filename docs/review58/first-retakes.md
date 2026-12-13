@@ -22,9 +22,9 @@ These provisional scores apply to the linked gameplay samples. Scores of 8.5 or 
 | handcast/glacial | 8.6 | [cast-02.webp row 5](retakes/first-recheck/vendor/cast-02.webp) | The ice cluster visibly shatters into flakes above a mottled frost patch with a clear caster silhouette. |
 | handcast/frost | 8.8 | [cast-02.webp row 6](retakes/first-recheck/vendor/cast-02.webp) | The full upper lip stays in frame as the walls clear to reveal a trapped figure and splintered base. |
 | handcast/toxic | 8.7 | [cast-03.webp row 1](retakes/first-recheck/vendor/cast-03.webp) | Thin crossed bands pop against the translucent mint shell and leaves scatter beneath its lower edge. |
-| handcast/monowheel | 8.3 | [cast-03.webp row 2](retakes/first-recheck/vendor/cast-03.webp) | The gold to red sweep reads but the wheel overlaps the caster and disappears into the group. |
+| handcast/monowheel | 8.8 | [cast-01.webp row 1](retakes/first-recheck/final/cast-01.webp) | The icy blue wheel rim separates clearly from the dark figures, even through the red sweep and muzzle flash. |
 | handcast/drone | 8.8 | [cast-04.webp row 2](retakes/first/cast-04.webp) | Separate landing gear and blade silhouette stay readable above the laser sight and red scan sector. |
-| casting/dragon | 8.3 | [cast-03.webp row 3](retakes/first-recheck/vendor/cast-03.webp) | The flame arc reads at the left edge but only a sliver of the upper portal appears at arrival. |
+| casting/dragon | 8.8 | [cast-01.webp row 2](retakes/first-recheck/final/cast-01.webp) | The complete fiery portal opens above the target and the dragon clears the rim before breathing a curved stream to the left. |
 | casting/lance | 8.7 | [cast-04.webp row 4](retakes/first/cast-04.webp) | The hand sigil and bright distant tip now separate, with the target still visible between them. |
 | vfx-shots/djinn | 8.7 | [cast-04.webp row 5](retakes/first/cast-04.webp) | Clear face and gold waist spirals at 60. The impact at 98 leaves the shoulders clearly visible over the dust. |
 | vfx-shots-2/blades | 9.0 | [cast-03.webp row 4](retakes/first-recheck/vendor/cast-03.webp) | Both the raised sword halo and gold dial fit together before the blades rain into the blue burst. |
@@ -32,16 +32,16 @@ These provisional scores apply to the linked gameplay samples. Scores of 8.5 or 
 | collective/tempest | 8.7 | [cast-05.webp row 2](retakes/first/cast-05.webp) | Dark funnel edges catch light at 60 and the lifted bodies separate clearly from the central dust. |
 | collective/dune | 8.7 | [cast-05.webp row 3](retakes/first/cast-05.webp) | Fine horizontal ridges emerge as dust drops behind the player and an exposed figure remains on the sand. |
 | collective/chain | 8.8 | [cast-01.webp row 1](retakes/first-recheck/native/cast-01.webp) | The white fork leaps over a violet scar, separating the two impact points from the blue floor. |
-| collective/blink | 8.4 | [cast-01.webp row 2](retakes/first-recheck/native/cast-01.webp) | The destination seal reads through the clear mint line but the origin gate still clips the bottom edge. |
+| collective/blink | 8.7 | [cast-01.webp row 3](retakes/first-recheck/final/cast-01.webp) | Both standing rifts now read together with the near opening fully visible before the view follows the trailing fragments. |
 | collective/sonic | 8.8 | [cast-01.webp row 3](retakes/first-recheck/native/cast-01.webp) | Successive magenta crests surround the dark speaker-like center and settle into a finely textured ground wave. |
 | collective/swarm | 8.9 | [cast-06.webp row 1](retakes/first/cast-06.webp) | Distinct falling meteor head and luminous footprint sit above separate prone outlines. The crater remains clear at 108. |
-| matrix-new/gale | 8.5 | [cast-01.webp row 4](retakes/first-recheck/native/cast-01.webp) | Tan dust still fills the space between the fans as both blades rise, although the final silhouette reads well. |
+| matrix-new/gale | 8.7 | [cast-01.webp row 4](retakes/first-recheck/final/cast-01.webp) | The twin blue blades frame an open central funnel with only a few isolated tan flecks. |
 | matrix-new/umbra | 8.7 | [cast-06.webp row 3](retakes/first/cast-06.webp) | Individual dark fingers now separate against violet light before the fist closes over its outlined pool. |
 | matrix-new/mirage | 8.6 | [cast-06.webp row 4](retakes/first/cast-06.webp) | Pale copies stand out next to the dark foreground figure and the transparent veil leaves separate feet visible. |
 | matrix-new/bloodroot | 8.8 | [cast-06.webp row 5](retakes/first/cast-06.webp) | Branches trace a wide red network under a dark central silhouette and the caster keeps a clear outline. |
 | matrix-new/obsidianwall | 8.7 | [cast-01.webp row 5](retakes/first-recheck/native/cast-01.webp) | Black points emerge in full relief above the amber ring and the small blue cracks pick out their bases. |
 | atlas/relay | 8.6 | [cast-01.webp row 6](retakes/first-recheck/native/cast-01.webp) | Separate blue pads hold the dark targets in place under the linking current before the white discharge. |
-| atlas/recall | 8.3 | [cast-02.webp row 1](retakes/first-recheck/native/cast-02.webp) | Gold silhouettes unspool cleanly but the nearest echoes and dial pass under the lower border on the return. |
+| atlas/recall | 8.9 | [cast-01.webp row 5](retakes/first-recheck/final/cast-01.webp) | The framing holds the whole arc of gold echoes and their dials through the turn into the pale return trail. |
 | atlas/sanctuary | 8.7 | [cast-02.webp row 2](retakes/first-recheck/native/cast-02.webp) | The upper gold loop and wing strokes lift off the ground seal while both dark figures stay readable. |
 | atlas/chakram | 8.6 | [cast-02.webp row 3](retakes/first-recheck/native/cast-02.webp) | A gold disk peels off the arc and crosses over three distinct smaller marks before the trail fades. |
 | codex/solarlash | 8.7 | [cast-07.webp row 5](retakes/first/cast-07.webp) | Thin curved lash cuts a clear bright fissure at 24 and the three airborne bodies remain legible against the smoke. |
@@ -57,7 +57,7 @@ These provisional scores apply to the linked gameplay samples. Scores of 8.5 or 
 | codex/seraph | 9.0 | [cast-03.webp row 2](retakes/first-recheck/native/cast-03.webp) | The gold dial, halo and full feather tips are all framed around a clean vertical shaft. |
 | codex/balllightning | 8.7 | [cast-03.webp row 3](retakes/first-recheck/native/cast-03.webp) | Two white forks climb out of the bright orb and stay distinct from the quieter blue floor web. |
 | codex/railgun | 8.6 | [cast-09.webp row 5](retakes/first/cast-09.webp) | Dark barrel now has a visible light rim and the thin orange cut persists beneath the blue muzzle circle. |
-| codex/hoarfrost | 8.5 | [cast-03.webp row 4](retakes/first-recheck/native/cast-03.webp) | The ice doorway reads clearly but the outer thorns graze the very top edge at the end. |
+| codex/hoarfrost | 8.8 | [cast-01.webp row 6](retakes/first-recheck/final/cast-01.webp) | The full thorned crest fits above the arch while the floor ripple remains visible beneath the figures. |
 | codex/whiteout | 8.6 | [cast-03.webp row 5](retakes/first-recheck/native/cast-03.webp) | The descending blue rods resolve into a softer cloud with the base cluster visible through the thinning mist. |
 | codex/fulgur | 8.6 | [cast-10.webp row 2](retakes/first/cast-10.webp) | The central figures remain visible through an open gap in the bright vertical cage at 24. |
 | codex/brine | 8.7 | [cast-03.webp row 6](retakes/first-recheck/native/cast-03.webp) | The turquoise canopy stands out against its white foam as fine spray separates above the crest. |
@@ -65,7 +65,7 @@ These provisional scores apply to the linked gameplay samples. Scores of 8.5 or 
 | codex/pearltempest | 8.7 | [cast-04.webp row 2](retakes/first-recheck/native/cast-04.webp) | The pearl loop breaks into a foamy crown and the darker center of the wake reappears underneath. |
 | codex/faultchoir | 8.6 | [cast-10.webp row 6](retakes/first/cast-10.webp) | A narrow glowing face now anchors the dark spike to a crisp fan of earth fractures. |
 | codex/vortexbell | 8.7 | [cast-04.webp row 3](retakes/first-recheck/native/cast-04.webp) | The ribbed bell remains fully visible through the rolling outer wave as it expands past the frame. |
-| codex/shearwall | 8.5 | [cast-04.webp row 4](retakes/first-recheck/native/cast-04.webp) | Two walls open a clean lane but the left tip still runs against the side of the frame. |
+| codex/shearwall | 8.6 | [cast-02.webp row 1](retakes/first-recheck/final/cast-02.webp) | The two outer tips stay just inside the frame as the white streaks split to reveal the central funnel. |
 | codex/dustmarch | 8.8 | [cast-04.webp row 5](retakes/first-recheck/native/cast-04.webp) | A staggered line of fully framed sand columns stands out against the darker ground ring. |
 | codex/briar | 8.9 | [cast-04.webp row 6](retakes/first-recheck/native/cast-04.webp) | Distinct red-tipped stalks fold in from the perimeter to make a green vault above both figures. |
 | codex/mycelium | 8.6 | [cast-11.webp row 5](retakes/first/cast-11.webp) | Orange fruiting bodies clearly extend above the green threads at 48 and retain separate cap shapes. |
@@ -84,16 +84,16 @@ These provisional scores apply to the linked gameplay samples. Scores of 8.5 or 
 | codex/sigilgate | 8.9 | [cast-05.webp row 5](retakes/first-recheck/native/cast-05.webp) | The complete spoke wheel floats between twin uprights and resolves into a matching seal on the floor. |
 | codex/mindlattice | 8.7 | [cast-05.webp row 6](retakes/first-recheck/native/cast-05.webp) | Alternating blue and pink strips remain readable as the upper facets fold in over the dark violet disk. |
 | codex/secondself | 8.8 | [cast-06.webp row 1](retakes/first-recheck/native/cast-06.webp) | The full clock face hangs in frame behind a separate gold double and two concentric rings. |
-| codex/pendulum | 8.5 | [cast-06.webp row 2](retakes/first-recheck/native/cast-06.webp) | The sweep and crescent read distinctly but the first pivot still brushes the top border. |
-| codex/stasisbell | 8.5 | [cast-06.webp row 3](retakes/first-recheck/native/cast-06.webp) | The gold mesh reads clearly around the figures while the upper bell has very little headroom. |
+| codex/pendulum | 8.8 | [cast-02.webp row 2](retakes/first-recheck/final/cast-02.webp) | The gold pivot stays clear of the upper edge throughout the swing and the bright blade leaves a distinct curved trail. |
+| codex/stasisbell | 8.7 | [cast-02.webp row 3](retakes/first-recheck/final/cast-02.webp) | The bell floats fully above the dial with space around its crown as the glowing horizontal bands fill in. |
 | codex/sinter | 8.7 | [cast-14.webp row 5](retakes/first/cast-14.webp) | Separate plates lock into a circular formation over a thinner flash. The front faces stay visible at 24. |
-| codex/loess | 8.3 | [cast-06.webp row 4](retakes/first-recheck/native/cast-06.webp) | The dust hides the first ridges and the remaining mound has little contrast against its base. |
+| codex/loess | 8.6 | [cast-02.webp row 4](retakes/first-recheck/final/cast-02.webp) | Shadows along the base and bright ocher ridges give the mound depth as the two smaller dust patches clear. |
 | codex/shardchoir | 8.7 | [cast-15.webp row 1](retakes/first/cast-15.webp) | Rose facets stay distinct from blue pillars after the outer ring settles, with less glare across the central cluster. |
 | codex/lensewell | 8.7 | [cast-15.webp row 2](retakes/first/cast-15.webp) | A narrow purple column rises from an open middle and the tilted facets catch separate edge highlights. |
 | codex/facetvolley | 8.6 | [cast-06.webp row 5](retakes/first-recheck/native/cast-06.webp) | Separate violet facets sit clearly ahead of the fading granular smoke, with a small flare at their base. |
 | codex/needleglass | 8.7 | [cast-06.webp row 6](retakes/first-recheck/native/cast-06.webp) | Fine pink veins separate the needles from a deep purple trail as the fan opens across the caster. |
 | codex/katabatic | 8.7 | [cast-15.webp row 5](retakes/first/cast-15.webp) | Individual airborne streaks are legible above a thinner frost layer and a readable funnel remains at 48. |
-| codex/rotor | 8.4 | [cast-07.webp row 1](retakes/first-recheck/native/cast-07.webp) | The gold debris and cyan loops crowd the upper space above the pale dust patch. |
+| codex/rotor | 8.6 | [cast-02.webp row 5](retakes/first-recheck/final/cast-02.webp) | The green loops now fit above the gray dust ring with space for the separate gold fragments at the top. |
 | codex/crosscut | 8.6 | [cast-16.webp row 1](retakes/first/cast-16.webp) | Crossing edges are now visible at 8 and the following debris leaves a curved floor channel visible at 24. |
 | codex/subtone | 8.7 | [cast-16.webp row 2](retakes/first/cast-16.webp) | Gold rims make each horn mouth readable through the pulse and distinguish them from the residual glow at 48. |
 | codex/clangor | 8.8 | [cast-16.webp row 3](retakes/first/cast-16.webp) | The suspended chimes have visible golden collars and clear reflected highlights along their lower edges. |

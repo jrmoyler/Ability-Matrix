@@ -174,3 +174,35 @@ test('Noon Orrery drops the old beam endpoint after a confirmed hit and restores
   assert.equal(crest.visible, false);
   view.dispose();
 });
+
+test('Foundry contact attenuates only its own Catalyst event without compounding between ticks', () => {
+  const compiled = BLUEPRINTS.map(b => compile(b)).find(c => c.definition.uid === 'foundry/sunken-clock');
+  const slot = { mesh: {name: compiled.definition.reaction}, eventId: 'a', baseFade: .75, u: {uFade: {value: .75}} };
+  const presentation = {active: new Map([['cell/2,2', slot]])};
+  const app = { scene: new T.Scene(), camera: new T.PerspectiveCamera(), combat: {
+    manager: {entities: new Map(), catalyst: {presentation}},
+  }};
+  const s = { compiled, tick: 13, aim: [2, 0, 2], origin: [0, 0, 0], released: true, bodies: [],
+    impact: {tick: 10, position: [2, 0, 2]}, reactionSite: {key: 'cell/2,2', eventId: 'a'} };
+  const view = drawCast(app, s);
+  view.update(s, false);
+  const reduced = slot.u.uFade.value;
+  assert.ok(reduced > 0 && reduced < slot.baseFade / 2);
+  view.update(s, false);
+  assert.equal(slot.u.uFade.value, reduced);
+  view.update({...s,tick:26}, false);
+  assert.equal(slot.u.uFade.value, slot.baseFade);
+  slot.eventId = 'b';
+  slot.u.uFade.value = .92;
+  view.update(s, false);
+  assert.equal(slot.u.uFade.value, .92);
+  slot.eventId = 'a';
+  slot.mesh.name = 'catalyst:wind:scent-shear';
+  view.update(s, false);
+  assert.equal(slot.u.uFade.value, .92, 'leave Miasma fit intact');
+  slot.mesh.name = compiled.definition.reaction;
+  view.update(s, false);
+  assert.ok(slot.u.uFade.value < .92);
+  view.dispose();
+  assert.equal(slot.u.uFade.value, .92, 'cancelling restores the prior fade');
+});
