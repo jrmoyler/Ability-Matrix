@@ -6,14 +6,12 @@ A single view can show occlusion or similarities between casts. It cannot establ
 
 ## Follow-up on trailing geometry
 
-A later build changed the geometry for four effects. The comparison below shows the three contacts captured before Chromium terminated. Each is still sampled three ticks after damage. The global simulation started one tick later in this run. The left side repeats the retake, and the right shows the later build.
+The latest run confirmed damage or healing for all 69 abilities. These four captures and their [recorded ticks](final/hits.json) supersede the corresponding rows below. The [intermediate comparison](follow-up.webp) shows the earlier geometry change.
 
-![Three field effects before and after the geometry change](follow-up.webp)
-
-- **Counterweight Court** clears the caster, but the stacked strips still obscure the receiver.
-- **Mnemonic Array** moves the blue facets away from the caster. The receiver remains visible in the lattice.
-- **Pilgrim Loom** clears the long strip behind the caster. Its bright center still overlaps the receiver’s lower legs.
-- **Sluice Return** has no capture from the later build. Tile 58 below is the earlier retake.
+- [Counterweight Court](final/1.webp) keeps the central target visible through the gold spiral. The upper strip crosses a distant dummy.
+- [Mnemonic Array](final/2.webp) gathers blue facets around the target’s feet and leaves the torso clear.
+- [Pilgrim Loom](final/3.webp) frames the target in a gold arch. The bright base overlaps the feet.
+- [Sluice Return](final/4.webp) sweeps across the target in a pale crest. The silhouette remains distinct against the water.
 
 ## Contacts 1–12
 

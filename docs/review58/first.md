@@ -4,7 +4,7 @@ This covers the first 212 live castables in `catalogRoster()` order. I compared 
 
 ## PR 58 samples
 
-I inspected [14 new arena sheets](arena/cast.md) covering the first 84 IDs and a separate Crosscut retake. Another focused strip shows Glacial Prison between standard samples. The remaining 127 IDs have archived observations only. The sheets show selected stills. They cannot establish motion quality, performance or a grade above 8.5.
+I inspected [36 new arena sheets](arena/cast.md) covering the first 212 IDs. Focused retakes show Crosscut and Glacial Prison between standard samples. The sheets show selected stills. They cannot establish motion quality, performance or a grade above 8.5.
 
 The most urgent retests are Fire Boost and Void Slash at frame 8, Chrono Fracture at 60, and Event Horizon and Starfall Barrage at 98. Look for loss of target visibility during peak intensity. Dragonfire Circle needs a longer sample beyond frame 108 to check whether the dragon ever fits in the shot.
 
@@ -96,7 +96,134 @@ Reproduce standard samples with `node tools/capture-standard-catalog.mjs <output
 | `matrix-new/mirage` | [cast-14 / 4](arena/cast-14.webp) | The pale duplicate partly merges with the targets, especially where the translucent faces overlap at 48. |
 | `matrix-new/bloodroot` | [cast-14 / 5](arena/cast-14.webp) | The raised red branches remain distinct at 24 but merge with the sprawling lower thorns at 48. |
 | `matrix-new/ionstorm` | [cast-14 / 6](arena/cast-14.webp) | Two figures are silhouetted against the bright column at 24. The separate blue arcs remain visible around its sides. |
-| `codex/crosscut` | [Focused retake](castables/crosscut.jpg) | The mint tips are visible above the leaves at frame 19. The leaf cluster dominates at 46. |
+| `matrix-new/obsidianwall` | [cast-15 / 1](arena/cast-15.webp) | Dark stone faces now read brown against the dust. The taller slabs leave frame and hide the target group at 24. |
+| `matrix-new/starfall` | [cast-15 / 2](arena/cast-15.webp) | The star pattern has distinct outer points. The left pair merge at 24 while the targets remain visible below. |
+| `matrix-new/voidstep` | [cast-15 / 3](arena/cast-15.webp) | The rift leaves a violet trail at 48. The green patch is gone. |
+| `matrix-new/crystallineheart` | [cast-15 / 4](arena/cast-15.webp) | The pink heart and hanging diamond strands remain distinct over an open center. |
+| `atlas/relay` | [cast-15 / 5](arena/cast-15.webp) | Blue contact rings separate at 24. The white flash still merges the central targets at 48. |
+| `atlas/recall` | [cast-15 / 6](arena/cast-15.webp) | Receding gold silhouettes show the path well. The nearest figure clips the lower edge at 24. |
+| `atlas/parallax` | [cast-16 / 1](arena/cast-16.webp) | The faceted blue portals dominate the view at 24. The nearer one partially crops at the bottom by 48. |
+| `atlas/sanctuary` | [cast-16 / 2](arena/cast-16.webp) | The gold floor fills with light at 48, but the dark standing figures still separate from the brighter interior. |
+| `atlas/polarity` | [cast-16 / 3](arena/cast-16.webp) | Blue and red nodes are distinct at 24. Their connecting arcs turn almost white where they cross at 48. |
+| `atlas/echoes` | [cast-16 / 4](arena/cast-16.webp) | The glowing copies are distinguishable in the two central mirrors at 48. The leftmost reflection is washed out. |
+| `atlas/chakram` | [cast-16 / 5](arena/cast-16.webp) | The opening disc overlaps the caster at 8. A bright curved trail makes the departing direction clearer at 24. |
+| `atlas/reversal` | [cast-16 / 6](arena/cast-16.webp) | Thin dark plates assemble into a cyan shield behind the group, retaining a clear target silhouette at 48. |
+| `atlas/stillpoint` | [cast-17 / 1](arena/cast-17.webp) | The gold rim now separates the violet dome from the floor. The internal lattice partially hides the figures. |
+| `atlas/refractor` | [cast-17 / 2](arena/cast-17.webp) | The blue prism outline reads clearly at 24 before the narrow rainbow column overlaps its faces. |
+| `codex/solarlash` | [cast-17 / 3](arena/cast-17.webp) | A bright hooked trail passes through the caster at 8 and shrinks to a distinct molten groove by 48. |
+| `codex/permafrost` | [cast-17 / 4](arena/cast-17.webp) | Dark seams separate several outer ice slabs, while the central crown and ice bed merge at 24. |
+| `codex/avalanche` | [cast-17 / 5](arena/cast-17.webp) | The caster stays visible through the snow at 8 and 24. Target outlines remain faint inside the ice at 24. |
+| `codex/maelstrom` | [cast-17 / 6](arena/cast-17.webp) | Two dark figures remain visible against the bright circular surge at 24. A foam crescent persists at 48. |
+| `codex/riptide` | [cast-18 / 1](arena/cast-18.webp) | The low curling wave stands clear at 24. A second bright ring competes with the breaking wave at 48. |
+| `codex/zephyr` | [cast-18 / 2](arena/cast-18.webp) | A translucent dome encloses the narrow part of the funnel at 24. The upper funnel extends beyond the view. |
+| `codex/downburst` | [cast-18 / 3](arena/cast-18.webp) | The dark blue upper gust separates into lobes at 24. Thin floor streaks are less visible over the blue ground. |
+| `codex/pollen` | [cast-18 / 4](arena/cast-18.webp) | The pink flower opens around the dark figures. Bright leaves overlap the caster’s feet at 24. |
+| `codex/seedstorm` | [cast-18 / 5](arena/cast-18.webp) | The dense yellow-green foliage completely covers the group at 24. Recheck visibility through the trunk during lift. |
+| `codex/plague` | [cast-18 / 6](arena/cast-18.webp) | A thin yellow boundary precedes the pool. Standing figures remain visible in the rising green spray at 48. |
+| `codex/miasma` | [cast-19 / 1](arena/cast-19.webp) | A tall green drop gives way to a clearly edged splash. The surrounding speckled light is larger than the puddle at 48. |
+| `codex/nebula` | [cast-19 / 2](arena/cast-19.webp) | Violet stars stay distinct above the targets. The edge of the ground field blends into the blue mist. |
+| `codex/nightfall` | [cast-19 / 3](arena/cast-19.webp) | The short purple crescent is visible at 8 but the dark trailing cloud merges with the caster at 24. |
+| `codex/wraiths` | [cast-19 / 4](arena/cast-19.webp) | Violet edges pick out three raised spirits at 48. The dark bodies blend with the sky behind them. |
+| `codex/sanguine` | [cast-19 / 5](arena/cast-19.webp) | The crown and pool now share a red palette, with a crisp outer ring at 48. |
+| `codex/glyphs` | [cast-19 / 6](arena/cast-19.webp) | At 24 the two overlapping floor seals are still readable. Airborne figures nearly leave the shot by 48. |
+| `codex/hourglass` | [cast-20 / 1](arena/cast-20.webp) | The hourglass waist remains visible against the gold rings. The bright foreground bubble overlaps the dial at 24. |
+| `codex/basalt` | [cast-20 / 2](arena/cast-20.webp) | The floor fractures are clear at 24. Raised black columns obscure most of the target group by 48. |
+| `codex/seraph` | [cast-20 / 3](arena/cast-20.webp) | Only the lower feathers appear at 24 and 48. Paired light shafts preserve visibility over the floor mark. |
+| `codex/balllightning` | [cast-20 / 4](arena/cast-20.webp) | The small white sphere loses most surface detail against the lightning. The blue floor pattern persists below it. |
+| `codex/railgun` | [cast-20 / 5](arena/cast-20.webp) | The open dark shell at 24 leaves the launcher visible. At 48 a narrow amber line leads toward the receding ring. |
+| `codex/orbital` | [cast-20 / 6](arena/cast-20.webp) | The red guide starts at the left edge and reaches the central cluster by 48. Perimeter posts stay distinct. |
+| `codex/hoarfrost` | [cast-21 / 1](arena/cast-21.webp) | Targets stand out in the dark mirror opening at 24 but blend into a nearly white burst at 48. |
+| `codex/rimehalo` | [cast-21 / 2](arena/cast-21.webp) | Separated blue teeth close around the circular marker. A thin gap remains visible underneath the front row. |
+| `codex/whiteout` | [cast-21 / 3](arena/cast-21.webp) | No vertical seams remain visible. Rising ice contrasts with the fog, though targets fade into it at 24. |
+| `codex/calving` | [cast-21 / 4](arena/cast-21.webp) | The luminous floor grid draws more attention than the low blue barrier. The mist masks the right end of the wall. |
+| `codex/fulgur` | [cast-21 / 5](arena/cast-21.webp) | The front vertical bolt briefly crosses the caster. Horizontal arcs remain distinct between the posts at 48. |
+| `codex/brine` | [cast-21 / 6](arena/cast-21.webp) | The turquoise plume clips at 24. A saturated white pool merges with the lower column at 48. |
+| `codex/glasstide` | [cast-22 / 1](arena/cast-22.webp) | A tight cluster of white rings conceals the impact at 24. Loose transparent fragments are clearer after separation. |
+| `codex/undertow` | [cast-22 / 2](arena/cast-22.webp) | Chain links form a visible cross at 24 but merge into the filled blue surface at 48. |
+| `codex/pearltempest` | [cast-22 / 3](arena/cast-22.webp) | Individual beads surround the caster at 8. Their edges disappear against white spray at 24. |
+| `codex/faultchoir` | [cast-22 / 4](arena/cast-22.webp) | The ochre spire is dark against the upper background. The fan at its base shows direction clearly at 48. |
+| `codex/quartzspire` | [cast-22 / 5](arena/cast-22.webp) | The pale central crystal reaches the upper edge at 48 and briefly obscures the figures between the smaller crystals. |
+| `codex/sirennote` | [cast-22 / 6](arena/cast-22.webp) | Turquoise ribbons remain distinct from the yellow center as they tighten above the branching floor mark. |
+| `codex/vortexbell` | [cast-23 / 1](arena/cast-23.webp) | The broad white wave washes over most of the bell mouth at 24. Suspended lower ribs are clearer at 48. |
+| `codex/shearwall` | [cast-23 / 2](arena/cast-23.webp) | Bright horizontal strips form a hard rectangular front at 8. The two banks separate around an open lane by 48. |
+| `codex/dustmarch` | [cast-23 / 3](arena/cast-23.webp) | The nearest sand column crosses the caster at 24. A clearer central gap opens between the funnels at 48. |
+| `codex/harmonic` | [cast-23 / 4](arena/cast-23.webp) | The gold mouths remain separate, but the bright overlapping sound rings cover the lower target group at 48. |
+| `codex/briar` | [cast-23 / 5](arena/cast-23.webp) | Individual roots and red thorns remain visible. The canopy junction is above the top edge by 48. |
+| `codex/mycelium` | [cast-23 / 6](arena/cast-23.webp) | The warm orange caps remain distinct from the cool stems even as the lower tendrils overlap the caster. |
+| `codex/thornvolley` | [cast-24 / 1](arena/cast-24.webp) | The green points rise into a clearly spaced arc at 24, then settle into a narrow band across the target line. |
+| `codex/bloomcrown` | [cast-24 / 2](arena/cast-24.webp) | Red blossoms and a pink seal remain distinct at 24. The green cloud partly hides the caster during that beat. |
+| `codex/acidchoir` | [cast-24 / 3](arena/cast-24.webp) | The lime layers have distinct scalloped rims. The bright center still conceals targets at 48. |
+| `codex/bilelance` | [cast-24 / 4](arena/cast-24.webp) | The dark splash is easier to see against the green ground light than against the background at 48. |
+| `codex/sporecoffin` | [cast-24 / 5](arena/cast-24.webp) | The ribbed shell stays open at 24. The interior brightens until the targets blend into the lower filaments at 48. |
+| `codex/noxioushalo` | [cast-24 / 6](arena/cast-24.webp) | A clear air gap separates the upper and lower rings. The hanging liquid partly overlaps target heads at 48. |
+| `codex/vitriol` | [cast-25 / 1](arena/cast-25.webp) | The dense yellow rain merges with the pool at 48. The lower silhouettes are difficult to follow. |
+| `codex/haloguillotine` | [cast-25 / 2](arena/cast-25.webp) | The blade separates clearly from the suspended halo at 24. The final flare sits close to the caster’s shoulder. |
+| `codex/reliquarydawn` | [cast-25 / 3](arena/cast-25.webp) | The gold enclosure reads clearly at 24 before its bright interior merges with the lower rays at 48. |
+| `codex/horizon` | [cast-25 / 4](arena/cast-25.webp) | The transparent cylinder preserves the target silhouettes at 24, then collapses into separated violet rings. |
+| `codex/pulsar` | [cast-25 / 5](arena/cast-25.webp) | The horizontal white streak overlaps the actors at 8. Its vertical turn is distinct at 48. |
+| `codex/darkwell` | [cast-25 / 6](arena/cast-25.webp) | A jagged violet ridge rises around the figures at 24, contracting into a separate central crown at 48. |
+| `codex/cometharpoon` | [cast-26 / 1](arena/cast-26.webp) | A violet core remains visible between the white contact spikes. The thin shaft nearly disappears at 48. |
+| `codex/orbitlock` | [cast-26 / 2](arena/cast-26.webp) | The orbit expands into clearly separated satellites by 48. The nearest globe overlaps the caster. |
+| `codex/umbral` | [cast-26 / 3](arena/cast-26.webp) | A thin chain connects the dark crescent to the upper pivot. The lower purple ring is distinct when the blade lands. |
+| `codex/voidbloom` | [cast-26 / 4](arena/cast-26.webp) | Separated violet petals frame the targets at 24. A bright central ring reads clearly at 48. |
+| `codex/shadepuppet` | [cast-26 / 5](arena/cast-26.webp) | The threads separate above the puppets at 48. Their common suspension point touches the top edge. |
+| `codex/eclipseneedle` | [cast-26 / 6](arena/cast-26.webp) | A small dark core is visible within the purple field at 24. Dense smoke hides most of the remaining trail by 48. |
+| `codex/hemorrhage` | [cast-27 / 1](arena/cast-27.webp) | A red tracer completes the ring at 24. The transparent dome keeps the two upright figures visible at 48. |
+| `codex/clotarmor` | [cast-27 / 2](arena/cast-27.webp) | The front row of opaque red plates hides the center at 24 and 48. Little space remains between adjacent plates. |
+| `codex/arterial` | [cast-27 / 3](arena/cast-27.webp) | The whip is clearest at 8. The large green pool of light under the red return dominates the last two frames. |
+| `codex/baptism` | [cast-27 / 4](arena/cast-27.webp) | A bright red column joins the pool to the top of the dome. A narrow green fringe remains below the rim at 48. |
+| `codex/heartstake` | [cast-27 / 5](arena/cast-27.webp) | The heart and trunk stand out above a green ground patch. Thin red roots separate from the darker base at 48. |
+| `codex/veinlattice` | [cast-27 / 6](arena/cast-27.webp) | A broad red diamond grid fills the center. The far side of the dome merges with the dark upper edge. |
+| `codex/sigilgate` | [cast-28 / 1](arena/cast-28.webp) | The upright seal crops at the top at 24. Once flat, the white floor flash partly masks the falling bodies. |
+| `codex/prismlie` | [cast-28 / 2](arena/cast-28.webp) | The three tall crystal tips retain separate colors at 48. The horizontal rainbow spreads beyond the narrower base. |
+| `codex/runemeteor` | [cast-28 / 3](arena/cast-28.webp) | The descending white sphere is clear at 24, with two thin rune circles crossing behind it by 48. |
+| `codex/mindlattice` | [cast-28 / 4](arena/cast-28.webp) | Cyan and magenta bars overlap tightly at 48 and obscure the figures inside. Recheck the gap between front bars. |
+| `codex/secondself` | [cast-28 / 5](arena/cast-28.webp) | The matching gold body is distinct at 8 but merges with the larger clock face behind it at 24. |
+| `codex/rewindsnare` | [cast-28 / 6](arena/cast-28.webp) | The bright gold disk supports distinct dark figures at 24. The clock hands blend into the dial as they brighten. |
+| `codex/pendulum` | [cast-29 / 1](arena/cast-29.webp) | The curved blade is clear at 8 and 24. Its tether and the upper clock extend beyond the top left by 48. |
+| `codex/stasisbell` | [cast-29 / 2](arena/cast-29.webp) | The gold bell is legible early but shares a similar value with the floor and completed cage at 48. |
+| `codex/scarp` | [cast-29 / 3](arena/cast-29.webp) | The stratified wall spans most of the lane, leaving a narrow central notch. The lower rays show the contact at 24. |
+| `codex/sinter` | [cast-29 / 4](arena/cast-29.webp) | The plates approach from both sides at 8. Broad rays draw attention away from the short central spikes at 24. |
+| `codex/loess` | [cast-29 / 5](arena/cast-29.webp) | The dust plume has a hard horizontal lower edge at 8. Its dark settled mound has little contrast at 48. |
+| `codex/keystone` | [cast-29 / 6](arena/cast-29.webp) | Three inscribed blocks close into a visible lock. Their gold marks remain distinct through the falling debris. |
+| `codex/prismfault` | [cast-30 / 1](arena/cast-30.webp) | Blue and pink facet highlights separate the side blades. The front crystal overlaps the caster’s shoulder at 24. |
+| `codex/geodecage` | [cast-30 / 2](arena/cast-30.webp) | The dark geode obscures the interior at 24. Bright violet cut faces reveal the break clearly at 48. |
+| `codex/shardchoir` | [cast-30 / 3](arena/cast-30.webp) | The separate pink and blue tips cluster at 24. At 48 the pale ground patch helps the dark outer edges stand out. |
+| `codex/lensewell` | [cast-30 / 4](arena/cast-30.webp) | The violet tips are clear at 24. The tall beam clips at 48 and leaves most surrounding spikes in shadow. |
+| `codex/facetvolley` | [cast-30 / 5](arena/cast-30.webp) | Bright facets mark a narrow diagonal line. The nearest row merges into the caster’s left side at 24. |
+| `codex/needleglass` | [cast-30 / 6](arena/cast-30.webp) | A pale dust cloud hides thin needle edges at 24. The tall, dark branching cluster separates to the right by 48. |
+| `codex/katabatic` | [cast-31 / 1](arena/cast-31.webp) | Bright streaks define the leading wave at 8 but most of the cropped upper funnel persists after the gust fades. |
+| `codex/rotor` | [cast-31 / 2](arena/cast-31.webp) | The close stack of cyan and gold blades merges into a dense middle band. The lower tips remain visible over the pale pool. |
+| `codex/venturi` | [cast-31 / 3](arena/cast-31.webp) | The green lines converge at a clear waist by 48. The same narrow region partly hides the standing group. |
+| `codex/crosscut` | [cast-31 / 4](arena/cast-31.webp) | The mint X is distinct at 8. The [focused strip](castables/crosscut.jpg) shows the tips at 19. Leaves dominate by 24. |
+| `codex/subtone` | [cast-31 / 5](arena/cast-31.webp) | The pale launch bubble overlaps the lower brass mouths. Their circular openings separate better by 48. |
+| `codex/clangor` | [cast-31 / 6](arena/cast-31.webp) | Narrow gold bands outline the dark posts, but the rear row merges with the deep green floor shadow. |
+| `codex/overtone` | [cast-32 / 1](arena/cast-32.webp) | The separated bells at 8 gather into an overlapping brass cluster at 48. The surrounding ripples are faint. |
+| `codex/whisperwell` | [cast-32 / 2](arena/cast-32.webp) | The round mouths open toward the viewer at 8. The central green plume partly leaves frame at 24. |
+| `codex/cadence` | [cast-32 / 3](arena/cast-32.webp) | The green note trail is clearest at 24. The pipes and their shadow nearly merge when the base lights fade at 48. |
+| `codex/glissando` | [cast-32 / 4](arena/cast-32.webp) | Descending pipe lengths remain legible along the top, though the dark front faces lose detail at 48. |
+| `codex/caustic` | [cast-32 / 5](arena/cast-32.webp) | The white tip contrasts against the background. The gold attachment and the caster blend into the launch flash at 8. |
+| `codex/aureole` | [cast-32 / 6](arena/cast-32.webp) | A bright sun sits above gold spires. The thin connecting rays remain visible across their darker faces at 48. |
+| `codex/photonwell` | [cast-33 / 1](arena/cast-33.webp) | The beam strikes the bowl directly. A bright white flare covers the inner rim by 48. |
+| `codex/filament` | [cast-33 / 2](arena/cast-33.webp) | The yellow threads form a diagonal strip. Their center briefly merges with the caster’s glow before the edges separate. |
+| `codex/noonblade` | [cast-33 / 3](arena/cast-33.webp) | The angular edge remains visible beside a much brighter pillar. The wide foreground arc fades by 48. |
+| `codex/latticeflare` | [cast-33 / 4](arena/cast-33.webp) | The crisscrossed struts remain distinct above the bronze base. White bursts mask details along the upper rail at 24. |
+| `codex/censers` | [cast-33 / 5](arena/cast-33.webp) | Hanging bowls retain separate silhouettes, but large foreground sparks and the white seal compete with their thin chains. |
+| `codex/reliclash` | [cast-33 / 6](arena/cast-33.webp) | The small upright gold object is hard to separate from the bright ring beneath it. The perimeter light is much clearer. |
+| `codex/vowcage` | [cast-34 / 1](arena/cast-34.webp) | The arches leave gaps through the center, but a bright white floor mark and large sparks wash across their inner edges. |
+| `codex/hymnwell` | [cast-34 / 2](arena/cast-34.webp) | The upright pipes form a distinct V at 8. The shared white floor seal nearly erases the shortest pipes at 24. |
+| `codex/redshift` | [cast-34 / 3](arena/cast-34.webp) | A bright bevel traces the dark diagonal point against red hoops. The separate segments remain visible by 48. |
+| `codex/magnetar` | [cast-34 / 4](arena/cast-34.webp) | The outer magenta spikes rise in two banks. Closely spaced pink loops crowd the lower center. |
+| `codex/zodiac` | [cast-34 / 5](arena/cast-34.webp) | The raised blue tiles retain gold emblems. The pointer is harder to see through the dust once the ring drops. |
+| `codex/quarkspire` | [cast-34 / 6](arena/cast-34.webp) | The raised spiral and orbiting stones separate well. The violet haze ends abruptly along a horizontal line at 24 and 48. |
+| `codex/slingwell` | [cast-35 / 1](arena/cast-35.webp) | Dark heavy spheres spread beyond the gold grid. The nearest left sphere clips at 48. |
+| `codex/tidebar` | [cast-35 / 2](arena/cast-35.webp) | The blue and gold blocks close on the central well. Their faces stand out against the much brighter grid. |
+| `codex/perigee` | [cast-35 / 3](arena/cast-35.webp) | The raised copper hoop is distinct at 8 but loses its lower edge against the bright grid when it settles. |
+| `codex/masslance` | [cast-35 / 4](arena/cast-35.webp) | The narrow dark shaft is visible against the sky. Its lower end blends with the bright central well. |
+| `codex/shearorbit` | [cast-35 / 5](arena/cast-35.webp) | Individual stones separate well around the purple center at 24. The white grid is strongest under the nearest rock at 48. |
+| `codex/plumbswing` | [cast-35 / 6](arena/cast-35.webp) | The dark weight hangs clearly above the grid. Its bright arc at 24 blends into the center before fading at the sides. |
+| `codex/penumbra` | [cast-36 / 1](arena/cast-36.webp) | The dark spiral closes around the targets at 24. Its lower edge blends into the floor at 48. |
+| `codex/duskspire` | [cast-36 / 2](arena/cast-36.webp) | Lit caps outline the spires at 24. Violet ground rays mark their bases as the pillars tilt outward. |
 
 ## Archived gameplay
 

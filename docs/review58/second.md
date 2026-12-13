@@ -1,5 +1,42 @@
 # Arena castable review · 213–423
 
+## Review 58 arena samples · 213–240
+
+I inspected the three sampled arena frames for each entry below. Frame numbers refer to 8, 24 and 48 in the [capture index](arena/cast.md). The most severe obstruction occurs at frame 24 of Mirror Halo. Absence hides the targets across all three samples. The repeated pale plume across the motion group makes the first frame less useful for identifying those casts. These observations cover the combined arena image, including overlapping effects. They do not establish which layer caused each obstruction or how long it lasted.
+
+| Number | Arena sheet by castable | Row | Current observation |
+| --- | --- | --- | --- |
+| 213 | [codex/mournhalo](arena/cast-36.webp) | 3 | The candle ring narrows from above the group at 8 to a thin band at 24. The last rim almost disappears in black smoke. |
+| 214 | [codex/nullwell](arena/cast-36.webp) | 4 | The small black disc grows into a bright violet aperture clearly separate from the larger, darker pool. |
+| 215 | [codex/eventcage](arena/cast-36.webp) | 5 | The star-shaped ground opening and central orb are clear. The tops of the suspended posts leave the frame at 24 and 48. |
+| 216 | [codex/absence](arena/cast-36.webp) | 6 | The stacked black sawteeth hide the targets in all three samples. The highest spike runs beyond the frame at 24 and 48. |
+| 217 | [codex/hollowvolley](arena/cast-37.webp) | 1 | The green floor makes the path readable. Overlapping purple wells still look like a single dark seam near the caster at 48. |
+| 218 | [codex/riftpendulum](arena/cast-37.webp) | 2 | The white cutting edge crosses from left to right. The hinge remains above the frame throughout the swing. |
+| 219 | [codex/quietus](arena/cast-37.webp) | 3 | The flat blades extend to both edges at 24, then fold upward around a clear violet eye. |
+| 220 | [codex/unspire](arena/cast-37.webp) | 4 | The pale horizontal ring defines the perimeter, but the dark central spire runs beyond the upper edge at 24 and 48. |
+| 221 | [codex/bindrune](arena/cast-37.webp) | 5 | The outer script is sharp. Crossing bronze bars and a white trail crowd the figures before the bars fall outward. |
+| 222 | [codex/leywhip](arena/cast-37.webp) | 6 | Several tiers of script remain visible, but the dark blue lash crosses the pale trail and is hard to follow at 8. |
+| 223 | [codex/manawell](arena/cast-38.webp) | 1 | The stacked rotating bands are distinct from the larger ground seal. Their combined brightness hides much of the group. |
+| 224 | [codex/sigilvolley](arena/cast-38.webp) | 2 | Two outlined medallions flank the first flash. At 24 and 48 a short stack of rings dominates, much like Ley Whip. |
+| 225 | [codex/doppel](arena/cast-38.webp) | 3 | The pink shards separate from the cyan-edged double as it rises to the right. The first cloud covers the lower figure. |
+| 226 | [codex/falsefloor](arena/cast-38.webp) | 4 | Rectangular tiles give way to a circular grid. A small airborne cluster is visible at 24 but hard to identify. |
+| 227 | [codex/mirrorhalo](arena/cast-38.webp) | 5 | The near panels obscure both caster and targets at 24. Bright fracture lines return at 48 without reopening much of the view. |
+| 228 | [codex/feintcage](arena/cast-38.webp) | 6 | Pink caps mark each pillar as it straightens and leans inward. The open front keeps the caster visible at 24. |
+| 229 | [codex/glamour](arena/cast-39.webp) | 1 | The cyan and magenta fan on the right remains detached from the central slash at 24 and 48. The dark connecting edge is hard to see. |
+| 230 | [codex/afterimage](arena/cast-39.webp) | 2 | Three nested crescents resolve to one distant crescent on the right, leaving the target visible through the gap. |
+| 231 | [codex/latebolt](arena/cast-39.webp) | 3 | Dark rods stand out over a diagonal chain of bright clock faces. The gold sphere obscures the central join at 24. |
+| 232 | [codex/chronowell](arena/cast-39.webp) | 4 | The gold hourglass remains legible against the white floor splash at 24. The splash loses most of its surface detail. |
+| 233 | [codex/tickcage](arena/cast-39.webp) | 5 | Bright and dark teeth open around a clock face. The right side of the dial washes out at 24. |
+| 234 | [codex/vectorlance](arena/cast-39.webp) | 6 | The first pale plume obscures the lance. Its narrow red edge emerges against dark ground at 24 and 48. |
+| 235 | [codex/slingvolley](arena/cast-40.webp) | 1 | The launch cloud masks the near stones at 8. Separate outlines emerge above the orange track at 24 and remain at 48. |
+| 236 | [codex/shearstep](arena/cast-40.webp) | 2 | Two banks of fins separate clearly by 48. A bright red arc and smoke make the central passage harder to read at 24. |
+| 237 | [codex/orbitpendulum](arena/cast-40.webp) | 3 | Overlapping orange rings trace the swing up to a dark spiked weight at 24. The returning arc partly covers the caster. |
+| 238 | [codex/kinethalo](arena/cast-40.webp) | 4 | The vertical arcs extend past the frame at 8. By 24 a tilted metal hoop and its lower red imprint are clearly separated. |
+| 239 | [codex/presscage](arena/cast-40.webp) | 5 | The pillars leave an open lane at 24. Their inward lean frames a bright central figure at 48. |
+| 240 | [codex/surgewell](arena/cast-40.webp) | 6 | Teal and bronze vanes emerge from the first smoke plume and resolve into a readable open spiral by 48. |
+
+## Historical sheets · 213–423
+
 The table follows the one-based order of catalogRoster after excluding mechanics. Each link opens a historical gameplay sheet indexed by [review 57](../review57/catalog-pass/README.md). Count rows from the top. I examined sampled frames at reduced size for silhouette, separation from the floor, and visibility of the target. Small details may be clearer at full resolution. The sheets cannot confirm current rendering, smooth motion, gameplay behavior or a score above 8.5.
 
 Priority checks for fresh footage include overlapping bright surfaces at impact and dark shapes disappearing into the floor during recovery.
