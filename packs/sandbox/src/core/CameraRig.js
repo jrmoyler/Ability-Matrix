@@ -128,7 +128,7 @@ export class CameraRig {
     // Tall forms rise above a ground-level aim. Keep a little space above
     // the crest, preserving the orbit angle and the player's zoom setting.
     const allowance = Number.isFinite(verticalAllowance)
-      ? clamp(verticalAllowance, 0, 1) * clamp(cam.autoFrame / .35, 0, 1) : 0;
+      ? clamp(verticalAllowance, 0, 2.1) * clamp(cam.autoFrame / .35, 0, 1) : 0;
     this.headroom = damp(this.headroom ?? 0, allowance, .002, dt);
     _desiredTarget.y += .58 * this.headroom;
 

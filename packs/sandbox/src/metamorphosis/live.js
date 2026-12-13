@@ -244,7 +244,7 @@ export function installLiveMetamorphosis(app, { registry }) {
   function drawable() {
     const instances = new Map();
     for (const [id, inst] of engine.instances) if (engine.isAuthoritative(inst)) instances.set(id, inst);
-    return { instances, tick: engine.tick };
+    return { instances, tick: engine.tick, ports: { combat: { positionOf: engine.ports.combat.positionOf } } };
   }
 
   function hookDummies() {

@@ -537,7 +537,22 @@ export class ReactionPresentation {
       if (tick >= slot.expires) this.end(key);
       else {
         // Follow a moving receiver independently of the fixed reaction site.
-        const receiver = slot.receiverId && entities?.get(slot.receiverId);
+        let receiver = slot.receiverId && entities?.get(slot.receiverId);
+        // A field can seed a cell and a body at the same point. Protect the
+        // nearest standing actor inside the cell as well as direct impacts.
+        if (!slot.receiverId && entities && key.startsWith('cell/')) {
+          let nearest = .85 ** 2;
+          const point = slot.mesh.position;
+          for (const actor of entities.values()) {
+            if (!actor.alive || actor.pendingKill || actor.kind === 'prop') continue;
+            const [x,y,z] = actor.position;
+            const d2 = (x-point.x)**2 + (z-point.z)**2;
+            if (Math.abs(y-point.y) < 1 && d2 < nearest) {
+              nearest = d2;
+              receiver = actor;
+            }
+          }
+        }
         const centre = slot.u.uReceiver.value;
         if (receiver?.alive && !receiver.pendingKill) {
           const [x,y,z] = receiver.position;

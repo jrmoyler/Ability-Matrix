@@ -216,3 +216,20 @@ test('foreground clearance follows only the live receiver and resets when a regi
   fx.advance(9, entities);
   assert.equal(centre.w, 0);
 });
+
+test('coincident field reactions leave space only for nearby living recipients',t=>{
+  const fx = new ReactionPresentation(new Group(), {capacity:1, reducedMotion:()=>true});
+  t.after(()=>fx.dispose());
+  fx.accept(event(SIGNATURE_REACTIONS[0], 'cell/1'));
+  const entities = new Map([
+    ['prop',{kind:'prop',alive:true,position:[1,0,2]}],
+    ['far',{alive:true,position:[2,0,2]}],
+    ['near',{alive:true,position:[1.2,0,2]}]
+  ]);
+  const center = fx.active.get('cell/1').u.uReceiver.value;
+  fx.advance(4,entities);
+  assert.deepEqual(center.toArray(),[1.2,0,2,1]);
+  entities.delete('near');
+  fx.advance(5,entities);
+  assert.equal(center.w,0);
+});

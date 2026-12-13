@@ -293,3 +293,18 @@ test('a committed pack hit can charge Sanguine Apotheosis without reapplying the
   for(let i=0;i<13;i++) a.frame();
   assert.equal(inst.mutations.applied['blood/sanguine-apotheosis'],1);
 });
+
+test('live lock visuals can resolve moving UCSM target anchors', async t=>{
+  const { MetamorphosisPresentation } = await import('../packs/sandbox/src/metamorphosis/presentation.js');
+  const a=arena();
+  a.live.enable(['tech/smart-seeker']);
+  t.after(()=>a.live.disable());
+  const spy=t.mock.method(MetamorphosisPresentation.prototype,'sync');
+  a.frame();
+  const view=spy.mock.calls.at(-1).this;
+  assert.deepEqual(view.positionOf('dummy:0').toArray(),[0,.9,8]);
+  a.manager.setPosition('dummy:0',3,0,4);
+  a.frame();
+  assert.deepEqual(view.positionOf('dummy:0').toArray(),[3,.9,4]);
+  assert.equal(view.positionOf('removed'),null);
+});
