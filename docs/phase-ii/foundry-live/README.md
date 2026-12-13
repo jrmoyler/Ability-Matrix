@@ -1,6 +1,10 @@
-# Foundry live arena experiment
+# Foundry live arena
 
-Open `/packs/sandbox/?foundryLive=1` on the staged site. The seven buttons target the nearest eligible opponent. Press **Cancel casts** to stop the current windup and all active Foundry casts. The live flag enables Sovereignty and takes precedence over `foundryTraining=1`. Without either flag the arena stays unchanged. Live Foundry is disabled in the Arch-Wizard duel.
+In the sandbox choose **Live casts** (under **Labs** on smaller screens), select one of the 69 shipped blueprints, then press **Cast**. The picker shows delivery, allegiance, range and base energy. **Quick casts** keeps the original seven shortcuts. **Hide** leaves active casts running. **Cancel casts** interrupts windup and stops active Foundry casts. Reopening the panel preserves charges, stamina and selection.
+
+For healing, select a support ability and use **Deploy ally** to place a wounded practice ally three metres ahead of the camera-facing caster. Redeploying replaces that target. The ally starts at 2/5 health, shares arena combat, and disappears on entering a duel. Reproduce ally deployment as an external input during replay. Offensive casts target the nearest eligible opponent.
+
+The dock opens without flags. Use `?foundryLive=1` to open the panel at boot. This takes precedence over isolated `?foundryTraining=1`. Territory services start with the sandbox. Live Foundry casts are disabled in Arch-Wizard duels.
 
 ## Authority and timing
 
@@ -11,7 +15,7 @@ Open `/packs/sandbox/?foundryLive=1` on the staged site. The seven buttons targe
 
 ## Reproduction
 
-Run `node --test tests/foundry-live.test.mjs`. The first test checks the seven slots first and then loads each remaining blueprint in a test slot. Each must produce a positive UCSM damage or healing effect. Support fixtures use a wounded ally. The tests also exercise simultaneous contacts, a real counter, a domain discount, release and cancellation, pending target replacement and replay.
+Run `node --test tests/foundry-live.test.mjs`. The first test exercises every picker entry against the full shipped allowlist. Each must produce a positive UCSM damage or healing effect. Support fixtures use a wounded ally. The tests also exercise simultaneous contacts, a real counter, a domain discount, release and cancellation, pending target replacement and replay.
 
 For replay, capture `app.foundryLive.commands()`. In a fresh equivalent host, pass each entry to the adapter's `replay(command)` before the corresponding manager tick, preserving order. Restore the same seed, starting state, positions, generations and other arena inputs separately. Replay verifies the clock and blueprint hash. The regression compares effects, event traces, Catalyst counts and Genesis state hashes. The trace retains the last 512 observations.
 
@@ -23,4 +27,6 @@ With root and sandbox dependencies installed, make Playwright available to Node 
 
 ## Release gates
 
-Keep the experiment off by default. The remaining 62 blueprints have headless coverage only. Broader rollout requires browser and device checks, performance and balance review, and further coverage of independent pack interactions. The test roster does not admit arbitrary editor drafts. Ascendant artwork review and release approval remain separate. No visual grades or blueprint hashes change here.
+After building the sandbox, use `CHROMIUM_PATH=/path/to/chromium node tools/check-foundry-picker.mjs` to exercise the default dock, all 69 picker inputs, ally deployment, live combat ticks and Three.js object updates. The harness restores health and energy and resets world and reaction state between trials. In the 640 × 440 production Chromium run, all 69 picker entries produced positive direct damage or healing with zero page exceptions over 140 combat ticks per trial. It does not grade frame quality or measure real-device performance. The four images above document the earlier two-cast interaction only.
+
+Only shipped definitions are admitted. Arbitrary editor drafts, physical-device performance, balance review, independent pack interactions and Ascendant artwork approvals remain separate.
