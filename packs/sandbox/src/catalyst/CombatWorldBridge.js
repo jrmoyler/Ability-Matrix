@@ -169,6 +169,7 @@ export class CombatWorldBridge {
     if (!this.enabled) return;
     this.flushArrivals();
     const records=this.engine.step();
+    this.manager.foundry?.observeReactions(records);
     for (const record of records) {
       const {definition,consequence}=record.resolution;
       if (!consequence?.activated) continue;

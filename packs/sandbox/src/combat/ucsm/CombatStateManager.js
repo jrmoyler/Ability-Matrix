@@ -337,6 +337,7 @@ export class CombatStateManager {
 
     this.territory?.advance();
     this.mechanics?.beforeTick();
+    this.foundry?.beforeTick();
 
     // 1. ingest, in (tick, sequence) order
     this.queue.sort((a, b) => a.tick - b.tick || a.sequence - b.sequence);
@@ -514,6 +515,7 @@ export class CombatStateManager {
   }
 
   _validate(event) {
+    if (this.foundry && !this.foundry.accepts(event)) return 'unauthorized or stale Foundry event';
     if (!EVENT_TYPES.includes(event.type)) return `unknown type ${event.type}`;
     if (!isElement(event.element)) return `unknown element ${event.element}`;
     if (!MECHANICS.includes(event.mechanic)) return `unknown mechanic ${event.mechanic}`;

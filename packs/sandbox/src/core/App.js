@@ -1028,6 +1028,7 @@ export class App {
     this.shake.update(raw);
     this.flash.update(raw);
     this.rig.update(raw);
+    this.foundryLive?.update();
     this.foundryTraining?.update(dt);
 
     this.contactShadows.setPosition(this.character.position.x, this.character.position.z);
@@ -1108,6 +1109,7 @@ export class App {
     this.expansionDev?.dispose();
     this.expansionLive?.dispose();
     this.framework?.dispose();
+    this.foundryLive?.dispose();
     this.foundryTraining?.dispose();
     this.territory?.dispose();
     this.combat?.dispose();

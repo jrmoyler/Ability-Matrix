@@ -52,7 +52,7 @@ function snapshot(sim, tick) {
   return {tick,actors,instances};
 }
 
-function shapeInstance(instance, d, supporting) {
+export function shapeInstance(instance, d, supporting) {
   const p = instance.phenotype;
   p.effect.pulseEvery = d.interval;
   if (supporting) {
@@ -72,7 +72,7 @@ function shapeInstance(instance, d, supporting) {
   }
 }
 
-function submitReaction(sim, d, at, attribution, reagent) {
+export function submitReaction(sim, d, at, attribution, reagent) {
   const def = SIGNATURE_REACTIONS.find(s => s.id === d.reaction);
   if (!def || def.inputs[0] !== d.element || def.inputs[1] !== reagent) return;
   const cell = observeWorld(sim.world,at[0],at[2]);

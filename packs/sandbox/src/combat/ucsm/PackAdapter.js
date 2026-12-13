@@ -61,6 +61,7 @@ export class PackAdapter {
   set enabled(value) {
     const next = !!value;
     if (this._enabled !== undefined && next !== this._enabled) {
+      this.manager?.foundry?.cancelAll("combat mode changed");
       this.manager?.catalyst?.reset();
       const territory=this.manager?.territory;
       if(territory) {
