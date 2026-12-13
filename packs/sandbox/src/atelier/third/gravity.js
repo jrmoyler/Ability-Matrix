@@ -17,9 +17,9 @@ const BENT = {
   // The moon drags a well along the line; the debris lanes fall into it.
   rochelimit: { at: (t, d) => [0, d * (.07 + .51 * phase(t, .025, .68) + .2 * phase(t, .49, .89))], radius: 3.1, set: { gsDepth: .9, gsRing: .85, gsRingSize: 1.7, gsRingHeight: 1.55, gsCore: .5, gsDisc: .55, gsFlow: .6 } },
   // Plates rise on a long shelf of lifted space, then drop into the floor.
-  tidalterrace: { at: (t, d) => [0, d * .5], radius: 5.6, set: { gsDepth: 1.1, gsRing: 0, gsGlow: 1.7, gsThroat: .55, gsBowl: .8, gsRings: 12, gsSpokes: 32 } },
+  tidalterrace: { at: (t, d) => [0, d * .5], radius: 3.15, set: { gsDepth: .75, gsRing: 0, gsThroat: .55, gsBowl: .8, gsWell: .14, gsRings: 4, gsSpokes: 10 } },
   // Weight reversed: the sheet bulges up and its lines flow outward.
-  inversionrain: { at: () => [0, 0], radius: 3.7, set: { gsDepth: -.85, gsFlow: -.6, gsTwist: -.7, gsRing: .8, gsRingSize: 1.7, gsRingHeight: 2.6, gsColorB: '#ffd9a8', gsColorC: '#c25bd9' } },
+  inversionrain: { at: () => [0, 0], radius: 3.7, set: { gsDepth: -.85, gsFlow: -.6, gsTwist: -.7, gsRing: .8, gsRingSize: 1.32, gsRingHeight: 2.08, gsColorB: '#ffd9a8', gsColorC: '#c25bd9' } },
   // A caliper bite: a tight pinching well between the jaws.
   masscalipers: { at: () => [0, 0], radius: 3.9, set: { gsDepth: 1.05, gsThroat: .2, gsPit: .1, gsRing: .7, gsRingSize: 1.3, gsRingHeight: .8, gsFlow: .9 } },
   // The topple front carries a well down the line.
@@ -37,8 +37,8 @@ function withBentSpace(spec) {
       // The authored moon, plates and jaws carry the mass. A second black
       // core and full-strength grid covered those silhouettes at contact.
       state.bent = new GravitySignature(null, group, spec.id, { defaults: {
-        ...bent.set, gsMass: 0, gsWell: .24, gsGlow: .8, gsRings: 6,
-        gsSpokes: 14, gsLens: .36, gsRing: bent.set.gsRing * .46
+        ...bent.set, gsMass: 0, gsWell: bent.set.gsWell ?? .24, gsGlow: .8, gsRings: bent.set.gsRings ?? 6,
+        gsSpokes: bent.set.gsSpokes ?? 14, gsLens: .36, gsRing: bent.set.gsRing * .46
       } });
       return state;
     },
@@ -115,7 +115,7 @@ export const gravities=[
     for(let i=0;i<9;i++){
       const a=i*2.4,r=.7+1.76*(i%4)/3,x=r*cos(a),z=r*sin(a);
       const k=.49+.025*(i%5),rise=phase(t,.06+i*.009,.34+i*.008),fall=phase(t,k,k+.21);
-      const y=.28+rise*(1-fall)*(2.05+(i%3)*.58),s=.3+i%3*.105;
+      const y=.28+rise*(1-fall)*(1.66+(i%3)*.46),s=.3+i%3*.105;
       const landX=x+.94*cos(a+.63),landZ=z+.94*sin(a+.63);
       const drift=phase(t,k-.055,k+.17),moveX=(landX-x)*drift,moveZ=(landZ-z)*drift;
       b.pose(moveX,moveZ,0);

@@ -172,6 +172,8 @@ test('tall casts briefly increase headroom without changing player zoom or frami
     Object.assign(settings.camera,{distance:8,zoomDamping:1e-9,autoFrame:.35});
     for (let i=0;i<90;i++) rig.update(DT,1);
     assert.ok(rig.distance>9 && rig.distance<=9.36);
+    for (let i=0;i<90;i++) rig.update(DT,3.4);
+    assert.ok(rig.distance>12.5 && rig.distance<12.7);
     assert.equal(settings.camera.distance,8);
     settings.camera.autoFrame=0;
     for (let i=0;i<120;i++) rig.update(DT,1);

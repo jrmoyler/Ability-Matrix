@@ -453,14 +453,15 @@ const authored = [
         air = phase(p, 0.29, 0.79),
         z = p * reach;
       reveal(g, t, 0.84);
-      coil.position.set(0, 1.17 + 1.72 * Math.sin(Math.PI * air), z);
+      const jumpHeight = 1.12;
+      coil.position.set(0, 1.17 + jumpHeight * Math.sin(Math.PI * air), z);
       coil.rotation.set(0, p * 3.1, p * 13);
-      coil.scale.setScalar(0.78 + 0.32 * Math.sin(Math.PI * air));
+      coil.scale.setScalar(0.78 + 0.19 * Math.sin(Math.PI * air));
       echoes.forEach((echo, i) => {
         const q = Math.max(0, p - (i + 1) * 0.046),
           jump = phase(q, 0.29, 0.79);
         echo.visible = p > 0.27 && p < 0.86;
-        echo.position.set(0, 1.17 + 1.72 * Math.sin(Math.PI * jump), q * reach);
+        echo.position.set(0, 1.17 + jumpHeight * Math.sin(Math.PI * jump), q * reach);
         echo.rotation.set(0, q * 3.1, q * 13 + i * 0.42);
       });
       footprints.forEach((h, i) => {

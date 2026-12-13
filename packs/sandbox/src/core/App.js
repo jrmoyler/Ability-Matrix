@@ -2,7 +2,7 @@ import { AtelierCache, hasLimitedGraphicsMemory } from '../atelier/AtelierCache.
 import { Vector3, MathUtils } from 'three';
 
 const verticalCasts = new Map([
-  ['linear/ice', 1.18], ['linear-ext/portal', 1.25], ['linear-ext/kraken', 2.1],
+  ['linear/ice', 1.18], ['linear-ext/portal', 1.25], ['linear-ext/kraken', 3.4],
   ['linear-ext/earth', 1.65], ['casting/dragon', 2.1],
   ['linear-extended/quake', 2.1], ['linear-extended/astral', 1.53],
   ['matrix-expansion/pressure-inversion', 1],

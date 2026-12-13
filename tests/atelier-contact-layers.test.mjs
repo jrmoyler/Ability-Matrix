@@ -60,9 +60,9 @@ test('Atelier owns its strike path and leaves a single print per contact stamp',
   fx.dispose();
 });
 
-test('Living Rubric and Cairnfall keep their upper ornaments inside the arena framing budget', () => {
+test('Atelier upper ornaments stay in frame and the Tidal Terrace grid stays local', () => {
   const box = new Box3(), matrix = new Matrix4();
-  for (const id of ['livingrubric', 'cairnfall']) {
+  for (const id of ['livingrubric', 'cairnfall', 'inversionrain', 'tidalterrace', 'leap-second']) {
     const { Ability, config } = roster.find(entry => entry.ID === id);
     const previous = settings[id];
     settings[id] = config.settings;
@@ -70,9 +70,19 @@ test('Living Rubric and Cairnfall keep their upper ornaments inside the arena fr
     try {
       cast.spawn(new Vector3(), new Vector3(0, 0, -1), 8);
       let highest = 0;
-      for (let frame = 1; frame <= 70; frame++) {
+      for (let frame = 1; frame < config.settings.lifetime * 30; frame++) {
         cast.update(1 / 30);
         cast.group.updateMatrixWorld(true);
+        if (id === 'leap-second') {
+          highest = Math.max(highest, box.setFromObject(cast.art.art.coil, true).max.y);
+        }
+        if (id === 'tidalterrace' && frame === 35) {
+          const grid = cast.art.bent.sheetMaterial.uniforms;
+          assert.ok(grid.uRadius.value > 2 && grid.uRadius.value <= 3.2);
+          assert.ok(grid.uFade.value > 0 && grid.uFade.value <= 0.15);
+          assert.equal(grid.uRings.value, 4);
+          assert.equal(grid.uSpokes.value, 10);
+        }
         cast.group.traverseVisible(mesh => {
           if (!mesh.isInstancedMesh) return;
           if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
