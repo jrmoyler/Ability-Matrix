@@ -275,7 +275,7 @@ function hookFor(v) {
     u.uStrength.value = rec.strength;
     u.uFade.value = rec.fade ?? 1;
     u.uMotion.value = v.reducedMotion ? 0 : 1;
-    u.uGlow.value = look.glow * (rec.role === 'ground' ? look.groundGlow : 1);
+    u.uGlow.value = look.glow * (rec.clarity ?? 1) * (rec.role === 'ground' ? look.groundGlow : 1);
     u.uOpacity.value = look.opacity * g.opacity * (rec.role === 'ground' ? look.groundOpacity : 1);
     u.uFresnel.value = look.fresnel * g.fresnel;
     u.uNoise.value = look.noiseAmount * g.noiseStrength;

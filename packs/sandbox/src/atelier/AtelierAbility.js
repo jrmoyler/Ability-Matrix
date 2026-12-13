@@ -1,4 +1,5 @@
 import { Color, Group, Vector3 } from 'three';
+import { atelierBalance } from '../core/secondPolish.js';
 import { frame } from '../core/FrameUniforms.js';
 import { createMotionRig } from '../abilities/motion/MotionKit.js';
 import { motionSpec } from '../abilities/motion/MotionBind.js';
@@ -31,17 +32,25 @@ export function abilityFor(spell) {
     constructor(context) {
       super(spell.id, context);
       this.group.matrixAutoUpdate = true;
-      this.art = spell.build(this.group);
+      const balance = atelierBalance[spell.id];
+      // Fit tall props without changing the cast plane or the hit volume.
+      const artRoot = balance?.[3] ? new Group() : this.group;
+      if (artRoot !== this.group) {
+        artRoot.scale.y = balance[3];
+        this.group.add(artRoot);
+      }
+      this.art = spell.build(artRoot);
       this.gesture = paths[spell.id] ? new Gesture(this.group, spell) : null;
       this.relief = this.gesture ? new ImpactRelief(this.group, spell) : null;
       this.contactVolume = this.gesture ? new ContactVolume(this.group, spell) : null;
       this.groundField = new AtelierGroundField(this.group, spell);
       this.contactLight = new ContactLight(context, spell);
+      if (balance) this.contactLight.contactScale *= balance[2];
       const [crust, face, tip] = finishFor(spell);
       this.atelierFx = new ExpansionAtmosphere(context, `atelier-${spell.element}`, {
         colors: [tip, face, crust, crust],
         shape: ELEMENT_PARTICLE_SHAPE[spell.element] ?? 'SOFT',
-        rate: 28,
+        rate: balance ? 28 * balance[2] : 28,
         speed: 1.55,
         size: 0.2,
         life: 0.95,

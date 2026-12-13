@@ -1,5 +1,7 @@
 # Arena review for PR 58
 
+[Individual grades and open entries](SCORES.md) · [Review method and retakes](RETAKES.md)
+
 The 722 quality cards now link to sampled gameplay. Open a family below to find an ID, its sheet and its row. The first castable pass contains 71 sheets. The current index uses the latest take for each ID, so unchanged rows also appear on the comparison sheets.
 
 | Family | Entries | Samples per entry | Observations and captures |

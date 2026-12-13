@@ -1,10 +1,15 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-const dir = 'docs/review58/foundry';
+import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
+// Optional fully qualified IDs restrict the run to selected retakes.
+const selected = [...new Set(process.argv.slice(2))];
+const expected = selected.length || 69;
+const dir = process.env.FOUNDRY_OUT || 'docs/review58/foundry';
 await mkdir(dir, { recursive: true });
 import { createRequire } from 'node:module';
 import { preview } from 'vite';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const server = await preview({ root: 'packs/sandbox', build: { outDir: process.env.SANDBOX_DIST || 'dist' }, preview: { port: 5419 } });
+process.env.CAPTURE_DIST_DIR ??= process.env.SANDBOX_DIST || 'dist';
+const server = await preview({ root: 'packs/sandbox', build: { outDir: process.env.CAPTURE_DIST_DIR || 'dist' }, preview: { port: 5419 } });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -25,7 +30,8 @@ try {
     };
     requestAnimationFrame(freeze);
   });
-  await page.goto(server.resolvedUrls.local[0], { timeout: 120000 });
+  await applyCaptureShadowBudget(page);
+  await page.goto(server.resolvedUrls.local[0] + '?intro=0&warm=0&shotBackend=webgl2', { timeout: 120000 });
   await page.waitForFunction(() => window.app?.elapsed > 0 && window.matrix?.territory, null, { timeout: 120000 });
   console.log('Arena ready');
   const labs = page.locator('.hud-labs__toggle');
@@ -39,12 +45,13 @@ try {
     await writeFile(dir + '/' + out.length + '.webp', Buffer.from(shot.split(',')[1], 'base64'));
     await writeFile(dir + '/hits.json', JSON.stringify(out, null, 2) + '\n');
   });
-  const results = await page.evaluate(async () => {
+  const results = await page.evaluate(async (selected) => {
     const manager = app.combat.manager;
     const panel = document.querySelector('#foundry-live');
     const picker = panel.querySelector('select');
     const button = name => [...panel.querySelectorAll('button')].find(b => b.textContent === name);
-    const ids = [...picker.options].map(o => o.value);
+    const ids = [...picker.options].map(o => o.value).filter(uid => !selected.length || selected.includes(uid));
+    if (selected.length && ids.length !== selected.length) throw Error('Unknown Foundry ID');
     const results = [];
     // Fixed target layout and reset between trials. The real manager, picker,
     // contact events and Three.js presentation update run for every cast.
@@ -89,10 +96,10 @@ try {
       button('Cancel casts').click();
     }
     return results;
-  });
+  }, selected);
   const failed = results.filter(r => !r.hit);
   console.log(JSON.stringify({ count: results.length, failed, errors }));
-  if (new Set(out.map(r => r.uid)).size !== 69 || new Set(results.map(r => r.uid)).size !== 69 || failed.length || errors.length)
+  if (new Set(out.map(r => r.uid)).size !== expected || new Set(results.map(r => r.uid)).size !== expected || failed.length || errors.length)
     throw Error('Incomplete Foundry picker coverage');
 } finally {
   await browser.close();

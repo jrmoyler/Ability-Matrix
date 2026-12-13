@@ -129,3 +129,28 @@ test('closely related contacts have distinct geometry at combat distance', () =>
   }
   for (const [a, b] of pairs) assert.ok(profile(a).distanceTo(profile(b)) > .1, a);
 });
+
+test('all contact reflections follow confirmed world coordinates and retire with the hit', () => {
+  for (const blueprint of BLUEPRINTS) {
+    const app = { scene: new T.Scene(), camera: new T.PerspectiveCamera() };
+    const compiled = compile(blueprint);
+    const s = { compiled, tick: 0, aim: [1, 0, 3], origin: [0, 0, 0], released: true, bodies: [] };
+    const view = drawCast(app, s);
+    view.update(s, false);
+    const spill = app.scene.getObjectByName('Foundry contact reflection');
+    assert.equal(spill.visible, false);
+    const impact = { position: [-2, 0, 4], tick: 5 };
+    const energy = () => spill.material.uniforms.energy.value;
+    view.update({ ...s, tick: 5, impact }, false);
+    assert.ok(spill.visible);
+    assert.deepEqual(spill.position.toArray(), [-2, .025, 4]);
+    assert.ok(spill.scale.x > 0 && spill.scale.x <= 2.1);
+    const peak = energy();
+    assert.ok(peak > 0 && peak < .2);
+    view.update({ ...s, tick: 14, impact }, false);
+    assert.ok(energy() > 0 && energy() < peak);
+    view.update({ ...s, tick: 21, impact }, false);
+    assert.equal(spill.visible, false);
+    view.dispose();
+  }
+});

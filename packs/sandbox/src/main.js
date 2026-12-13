@@ -1,3 +1,5 @@
+import { secondPolish } from './core/secondPolish.js';
+import { settings } from './config/settings.js';
 import { labDock } from './ui/labDock.js';
 import { installArenaBook } from './ui/arenaBook.js';
 import { App } from './core/App.js';
@@ -53,6 +55,7 @@ async function boot() {
     if (hasLiveExpansion()) {
       const { installProductionExpansion } = await import('./abilities/expansion-2026/ProductionRegistration.js');
       installProductionExpansion(app);
+      secondPolish(settings);
     }
     if (new URLSearchParams(location.search).get('expansionDev') === '1') {
       const { installExpansionHarness } = await import('./dev/ExpansionHarness.js');

@@ -79,6 +79,8 @@ export function drawCast(app, state) {
   const field = ['construct', 'summon', 'field', 'aura'].includes(d.delivery);
   // Ground deliveries cannot use the long local -Z tail of a flying
   // projectile. Preserve its strand count and spin in a radial crest.
+  const trailing = ['foundry/sluice-return', 'foundry/spindle-rush', 'foundry/vane-ladder',
+    'foundry/marsh-binding', 'foundry/sunken-clock'].includes(d.uid);
   const authored = PRESENTATION_PRESETS[d.preset];
   const preset = { ...authored, uid: d.uid, delivery: d.delivery, wake: authored.wake && !field };
   if (field && authored.wake) {
@@ -110,6 +112,36 @@ export function drawCast(app, state) {
   const heading = Math.atan2(state.aim[0] - state.origin[0], state.aim[2] - state.origin[2]);
   mark.rotation.y = heading;
 
+  // Local reflected pigment on the arena floor. The radius is limited to
+  // the contact, leaving the gameplay boundary ring independently legible.
+  const spill = mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    uniforms: {
+      ink: { value: new T.Color(d.color).lerp(accent, .18) },
+      energy: { value: 0 },
+    },
+    vertexShader: `
+      varying vec2 floorPoint;
+      void main(){
+        floorPoint=position.xy;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader: `
+      varying vec2 floorPoint;
+      uniform vec3 ink;
+      uniform float energy;
+      void main(){
+        float r=length(floorPoint);
+        float bounce=smoothstep(.02,.29,r)*(1.-smoothstep(.32,1.,r));
+        gl_FragColor=vec4(ink,bounce*bounce*energy);
+        #include <colorspace_fragment>
+      }`,
+  }));
+  spill.name = 'Foundry contact reflection';
+  spill.rotation.x = -Math.PI / 2;
+  spill.visible = false;
   const material = mantleMaterial(d, accent);
   material.depthWrite = false;
   const geometry = buildMantle(preset, d.quality === 'high');
@@ -144,6 +176,12 @@ export function drawCast(app, state) {
       const age = s.impact ? s.tick - s.impact.tick : -1;
       const p = still ? 0.34 : clamp(age / 16);
       const hit = age >= 0 && age < 16;
+      spill.visible = hit;
+      if (hit) {
+        spill.position.fromArray(s.impact.position).y = .025;
+        spill.scale.setScalar(Math.min(2.1, scale * (1.12 + .6 * p)));
+        spill.material.uniforms.energy.value = (field ? .1 : .19) * (1 - p) ** 2;
+      }
       const charge = still ? 0.5 : clamp(elapsed / Math.max(1, d.telegraph + d.delay + d.charge));
       ring.visible = !s.released || field;
       ring.material.opacity = s.released ? 0.28 : 0.45 + 0.38 * charge;
@@ -163,7 +201,11 @@ export function drawCast(app, state) {
       // of stacking two bright surfaces across the actor at first contact.
       const arrival = hit && preset.wake && d.delivery === 'projectile'
         ? (still ? 1 : clamp(age / 3)) : 0;
-      u.coverage.value = field ? 0.64 : 0.88 * (1 - .83 * arrival);
+      // Avoid a second opaque surface at impact on persistent fields.
+      // A fast projectile also leaves space for bespoke hit strokes.
+      const overlap = hit ? (1 - p * p) : 0;
+      u.coverage.value = field ? .64 - .28 * overlap :
+        .88 * (1 - (trailing ? .94 : .83) * arrival) * (contact ? 1 - .65 * overlap : 1);
       bodies.forEach((m) => (m.visible = false));
       s.bodies.forEach((pos, i) => {
         const m = (bodies[i] ??= mesh(geometry, material));
@@ -191,6 +233,9 @@ export function drawCast(app, state) {
         if (hit) {
           burst.position.fromArray(s.impact.position);
           burst.scale.setScalar(scale * (0.65 + 0.45 * Math.sin(p * 2)));
+          // Keep narrow contact effects above ankle level at combat zoom.
+          // Do not expand their footprint or change the telegraph.
+          if (d.radius <= 1) burst.scale.y *= 1 + .48 * (1 - p);
           burst.rotation.y = heading + p * preset.spin;
           const b = burst.material.uniforms;
           b.age.value = p;

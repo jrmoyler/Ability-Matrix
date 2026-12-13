@@ -108,7 +108,7 @@ export function createContact(scene, uid) {
               point(Math.sin(73 * u + j + p * 7), Math.cos(45 * u + j), Math.cos(91 * u + j + p * 6)),
               0.14 * Math.sin(u * Math.PI),
             );
-        path(16, bolt, rain ? 0.032 : 0.029, j % 2);
+        path(16, bolt, rain ? 0.032 : 0.045, j % 2);
         for (let k = -1; k <= 1; k++) {
           const end = radial(a + k * 0.55, r + 0.48 * open, 0.045);
           path(
@@ -129,7 +129,7 @@ export function createContact(scene, uid) {
           r = 0.48 + 0.15 * (j % 3);
         const base = radial(a, r, 0.025);
         const front = Math.cos(a + view - batch.rotation.y - Math.PI / 2);
-        const tip = radial(a, r + 0.36, open * (0.18 + 1.53 * Math.max(0, -front)));
+        const tip = radial(a, r + 0.36, open * (0.18 + 1.87 * Math.max(0, -front)));
         if (front > 0.42) continue;
         stroke(base, tip, 0.17, j % 2);
         stroke(base, tip.clone().multiplyScalar(1.08), 0.052, 1 - (j % 2));
@@ -147,11 +147,11 @@ export function createContact(scene, uid) {
       }
     } else if (key === 'sunken-clock') {
       batch.rotation.y = view + Math.PI;
-      const r = 1.53 * Math.max(0.79, open);
-      path(64, (u) => radial(u * tau, r, 0.065), 0.026, 0);
+      const r = 1.71 * Math.max(0.79, open);
+      path(64, (u) => radial(u * tau, r, 0.065), 0.039, 0);
       for (let j = 0; j < 36; j++) {
         const a = (j * tau) / 36;
-        stroke(radial(a, r, 0.07), radial(a, r * (j % 3 ? 0.93 : 0.8), 0.07), j % 3 ? 0.014 : 0.028, 1);
+        stroke(radial(a, r, 0.07), radial(a, r * (j % 3 ? 0.93 : 0.8), 0.07), j % 3 ? 0.024 : 0.044, 1);
       }
       for (const n of [1, 4])
         stroke(
@@ -183,10 +183,10 @@ export function createContact(scene, uid) {
           48,
           (u) => {
             const a = (j * tau) / 3 + u * tau * 1.6 - p * 5;
-            const r = (0.17 + 0.29 * Math.sin(Math.PI * u)) * open;
+            const r = (0.21 + 0.36 * Math.sin(Math.PI * u)) * open;
             return point(r * Math.cos(a), 0.74 + r * Math.sin(a), (u - 1) * span * 0.85);
           },
-          0.031,
+          0.046,
           j % 2,
         );
       for (const side of [-1, 1])

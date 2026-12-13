@@ -1,4 +1,5 @@
 import {Color, DoubleSide, Group, Mesh, PlaneGeometry, ShaderMaterial, Vector4} from 'three';
+import {LAYER, setLayerRecursive} from '../core/Layers.js';
 import {LOOK} from '../combat/ucsm/comboPlan.js';
 import {SIGNATURE_REACTIONS} from './signatures.js';
 import {createReactionForms} from './reactionForms.js';
@@ -7,6 +8,7 @@ import {createReactionAccentGeometry, createReactionAccent, setReactionAccent, r
 
 // Local mechanics for forms that need more than the base material response.
 const movements = new Map([
+  ['convex water lens', 13], ['rotating tidal lobes', 14],
   ['missing glyph segments', 1], ['cleaved triangular prisms', 2],
   ['opposed wave crests', 3], ['barbed toxin latch', 4],
   ['swelling membrane cells', 5], ['peeling tarnish scales', 6],
@@ -104,7 +106,7 @@ const vertexShader = /* glsl */ `
       p.y+=.27*live*exp(-65.*pow(abs(aCenter.x*.36+.5-uAge),2.))*position.y;
     } else if(uMovement==9.) {
       p.x+=.33*sign(aCenter.z)*live*(1.-2.*bind);
-    } else if(uMovement==10.) {
+    } else if(uMovement==10. || uMovement==14.) {
       float turn=live*(uAge*3.6+bind);
       p.xz=mat2(cos(turn),sin(turn),-sin(turn),cos(turn))*p.xz;
     } else if(uMovement==11.) {
@@ -125,7 +127,7 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   ${receiverVisibility}
   uniform vec3 uBody, uHot, uDark, uReagent, uProduct, uProductHot, uProductDark;
-  uniform float uAge, uFade, uRole, uStill, uEnergy, uSurface, uClass;
+  uniform float uAge, uFade, uRole, uStill, uEnergy, uSurface, uClass, uMovement;
   varying vec3 vNormal, vView, vLocal;
   varying float vFront;
   float hash31(vec3 p) {
@@ -217,6 +219,17 @@ const fragmentShader = /* glsl */ `
     if(uClass>6.5){
       body=mix(occlusion*.12,body,.42);
       radiance+=highlight*rim*(.42+.35*(1.-settle));
+    }
+    // Leave a refracted blue meniscus around the golden lens product.
+    if (uMovement == 13.) {
+      float meniscus = smoothstep(.42,.69,length(vLocal.xz) + .22*rim);
+      body = mix(body, uBody*(.37 + .51*diffuse), .82*meniscus);
+      radiance = mix(radiance, uHot*(.16 + detail*.39 + .31*rim), meniscus*.78);
+    }
+    // Indigo cavities need a cold lower lip against the near-black floor.
+    if (uClass > 6.5 && uSurface > .85) {
+      float lip = 1.-smoothstep(.25,.86,vLocal.y);
+      radiance += vec3(.16,.19,.51)*lip*(.17 + .54*rim + .25*band);
     }
     float edge=1.-smoothstep(.01,.09,abs(vFront-fusion));
     radiance+=highlight*edge*(1.-fusion)*.59;
@@ -407,6 +420,8 @@ export class ReactionPresentation {
     sharedForms ??= createReactionForms();
     owners++;
     this.slots = Array.from({length: capacity}, () => createSlot(this.group, this.ground, this.accentGeometry));
+    // The WORLD depth override would draw undeformed silhouettes before growth.
+    setLayerRecursive(this.group, LAYER.VFX);
     this.active = new Map();
     this.disposed = false;
     this.evictions = 0;

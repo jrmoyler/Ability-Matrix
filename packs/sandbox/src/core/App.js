@@ -1,3 +1,5 @@
+import { secondPolish } from './secondPolish.js';
+import { firstPolish } from './firstPolish.js';
 import { AtelierCache, hasLimitedGraphicsMemory } from '../atelier/AtelierCache.js';
 import { Vector3, MathUtils } from 'three';
 
@@ -104,6 +106,8 @@ export class App {
     Object.assign(settings.slingvolley, {
       dustOpacity: .35, stoneFresnel: .71, stoneSpinDust: 17, blurOpacity: .17, landPuffs: 7
     });
+    firstPolish(settings);
+    secondPolish(settings);
     this.canvas = canvas;
     this.time = new Time();
     this._resetVisibilityClock = () => this.time.reset();
@@ -419,6 +423,7 @@ export class App {
     if (this._runtimeLoads.has(pack)) return this._runtimeLoads.get(pack);
     const loadingNotice = quiet ? null : this.hud.showToast(`Loading ${VENDOR_PACKS[pack]?.title ?? pack}…`, 4000);
     const job = loadVendorRuntime(pack, this._vendorHost).then((runtime) => {
+      firstPolish(runtime.settings, pack);
       this.runtimes.set(pack, runtime);
       this.combat?._wrapRuntime(runtime);
       runtime.aim.on('cast', (origin, direction, distance) => this._castVendor(runtime, origin, direction, distance));

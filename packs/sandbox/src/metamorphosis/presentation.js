@@ -722,7 +722,10 @@ export class MetamorphosisPresentation {
     rec.dir.set(dx, 0, dz);
     if (rec.dir.lengthSq() < 1e-6) rec.dir.set(0, 0, 1);
     rec.dir.normalize();
-    const target = this._v.set(inst.position[0], height, inst.position[2]);
+    // Rest grounded projectiles on the terrain as their hull flattens.
+    const grounded = inst.control.phase === 'grounded';
+    const rooted = inst.presentation?.morph?.mutationId === 'nature/rootbound-anchor';
+    const target = this._v.set(inst.position[0], grounded ? .21 : rooted ? .17 : height, inst.position[2]);
     let len = 0;
     const topo = ph.spatial.topology;
     if ((topo === 'line' || topo === 'network') && ph.spatial.length > 0) {
@@ -738,6 +741,11 @@ export class MetamorphosisPresentation {
     rec.flat = ['disc', 'ring', 'front'].includes(topo) || ['field', 'aura'].includes(ph.delivery);
     if (!rec.pos) rec.pos = target.clone();
     rec.pos.lerp(target, ease);
+    // A conductive split can retire its parent before the first draw.
+    // Recover the shared launch point from each child's actual spawn.
+    if (!rec.birthAt && rec.childMorph?.motif === 'split' && inst.origin) {
+      rec.birthAt = new Vector3(inst.origin[0], height, inst.origin[2]);
+    }
     const goal = SHAPE_OF[topo] ?? SHAPE_OF.point;
     for (let i = 0; i < 4; i++) rec.shape[i] += (goal[i] - rec.shape[i]) * (still || born ? 1 : 1 - Math.exp(-dt * 5));
     u.uShape.value.set(rec.shape);
@@ -780,7 +788,21 @@ export class MetamorphosisPresentation {
     const morph = inst.presentation?.morph ?? null;
     rec.morphInfo = morph?.motif ? morph : rec.childMorph;
     // Keep overlapping transparent fronts, paired shells and the caster legible.
-    u.uOpacity.value = rec.flat ? .76 : rec.morphInfo ? .68 : .86;
+    // At contact, retain the authored footprint but open the core over the
+    // owner or receiver. Read ECS positions only, never change targeting.
+    rec.clearance = 1;
+    if (rec.morphInfo && (!rec.flat || rec.morphInfo.motif === 'fuse')) {
+      const owner = this.positionOf(inst.control.ownerId);
+      const receiver = this.positionOf(rec.morphInfo.detail?.targetId ?? ph.targeting?.targetId);
+      const distance = Math.min(owner?.distanceTo(rec.pos) ?? Infinity, receiver?.distanceTo(rec.pos) ?? Infinity);
+      rec.clearance = .34 + .66 * smooth((distance - .65) / (1.15 + core));
+      // Contact mutations can affect an untracked projectile. Preserve
+      // empty space inside it as it crosses the actor on the way out.
+      if (['void/hollow-conversion', 'void/entropic-sink', 'blood/hemophage'].includes(rec.morphInfo.mutationId)) {
+        rec.clearance *= .65;
+      }
+    }
+    u.uOpacity.value = rec.flat ? .76 : rec.morphInfo ? .68 * rec.clearance : .86;
     const decaying = rec.morphInfo?.motif === 'decay' ? 0.65 : 0;
     u.uGrey.value += (decaying - u.uGrey.value) * cease;
     u.uWide.value = rec.flat ? Math.min(1, Math.max(0, (rec.body - 1.2) / 2.5)) : 0;
@@ -830,7 +852,7 @@ export class MetamorphosisPresentation {
       const ctx = { rec, inst: rec.inst, fade, anim, still, P, self: this };
       this._ground(ctx);
       this._trail(ctx);
-      DRESS[rec.el]?.(ctx);
+      DRESS[rec.el]?.(rec.clearance < 1 ? { ...ctx, fade: fade * rec.clearance } : ctx);
       const m = rec.morphInfo;
       if (m?.motif && PAYOFF[m.motif] && !rec.retiring) PAYOFF[m.motif](ctx, m, Math.max(0, this.clock - m.tick));
       this._links(ctx);
@@ -862,8 +884,8 @@ export class MetamorphosisPresentation {
       P.ring(at, UP, R, rec.topo === 'ring' ? .35 : 1, rec.colA, 0.32 * fade);
     } else {
       P.ring(at, UP, rec.body * 1.7, 1, rec.colA, 0.28 * fade);
-      P.glow(rec.pos, rec.body * 2.6, rec.colA, 0.38 * fade);
-      P.glow(rec.pos, rec.body * 1.3, rec.colB, 0.4 * fade);
+      P.glow(rec.pos, rec.body * 2.6, rec.colA, 0.38 * fade * rec.clearance);
+      P.glow(rec.pos, rec.body * 1.3, rec.colB, 0.4 * fade * rec.clearance);
     }
   }
 
@@ -1153,7 +1175,7 @@ const DRESS = {
     }
   },
   tech({ rec, P, fade, anim }) {
-    const s = rec.body * 1.1;
+    const s = rec.body * (rec.childMorph?.motif === 'echo' ? .76 : 1.1);
     const c = rec.flat ? V().copy(rec.pos).setY(s) : rec.pos;
     const a = anim * 0.8;
     const corners = [];
@@ -1203,13 +1225,13 @@ const PAYOFF = {
         const k = i / 14;
         const a = s * 2.094 + k * 4.5 + anim * 2.5;
         const siphon = m.mutationId === 'shadow/umbral-siphon';
-        const rad = Math.min(1, rec.body) * (0.6 + 2.4 * (1 - k)) + (siphon ? 1.45 * (1 - k) : 0);
-        pts.push(V().set(Math.cos(a) * rad, (1 - k) * rec.body * 0.8, Math.sin(a) * rad).add(rec.pos));
+        const rad = Math.min(1, rec.body) * (0.6 + 2.4 * (1 - k)) + (siphon ? 1.08 * (1 - k) : 0);
+        pts.push(V().set(Math.cos(a) * rad, (1 - k) * Math.min(1.54, rec.body * .8), Math.sin(a) * rad).add(rec.pos));
       }
       if (m.mutationId === 'shadow/umbral-siphon') {
         // Three luminous packets feeding a dark centre, distinct from slip's wake.
         const tip = pts[Math.floor((anim * 22 + 3 * s) % 13)];
-        P.line(pts, src, .62 * fade, .04, .13, .94 * fade);
+        P.line(pts, src, .54 * fade, .034, .089, .83 * fade);
         P.ring(tip, UP, .19, .42, WHITE, fade);
       } else P.line(pts, src, .24 * fade, .02, .07, .85 * fade);
     }
@@ -1254,11 +1276,11 @@ const PAYOFF = {
         const to = V().copy(at).add(V().set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(R * (1.3 + hash(i) * 0.9) * grow));
         P.bolt(at, to, self.pal('earth').b, .94 * fade, .118, i + 11, { steps: 6, amp: 0.12, branches: 1, core: false });
       }
-      const canopy = smooth((age - 3) / 9);
+      const canopy = .23 + .77 * smooth((age - 1) / 8);
       for (let i = 0; i < 9; i++) {
         const a = i / 9 * 6.283 + rec.seed * 2;
-        const d = V().set(Math.cos(a) * 0.55, 1, Math.sin(a) * 0.55).normalize().multiplyScalar(R * 1.4 * canopy);
-        P.blade(V().copy(rec.pos).setY(0.1), d, V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(R * 0.35 * canopy), rec.colA, rec.colB, 0.9 * fade, i, true);
+        const d = V().set(Math.cos(a), .54, Math.sin(a)).normalize().multiplyScalar(R * 1.35 * canopy);
+        P.blade(V().copy(at).addScaledVector(d, .36), d, V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(R * .29 * canopy), rec.colA, rec.colB, 0.9 * fade, i, true);
       }
       return;
     }
@@ -1315,23 +1337,55 @@ const PAYOFF = {
       P.seg(rec.birthAt, rec.pos, rec.colB, 0.4 * life * fade, 0.02);
     } else if (el === 'illusion') {
       // mirrored copies: a mirror line back to the original and a dashed outline
-      P.seg(rec.birthAt, rec.pos, rec.colB, 0.5 * life * fade, 0.015);
+      P.seg(rec.birthAt, rec.pos, rec.colB, .54 * life * fade, .043, .012);
+      // Keep a crisp mirrored edge around each soft decoy even edge-on.
+      const right = across(rec.dir);
+      for (const sign of [-1, 1]) {
+        const hip = V().copy(rec.pos).addScaledVector(right, sign * rec.body * 1.42);
+        const ridge = V().copy(rec.pos).addScaledVector(UP, rec.body * 1.53);
+        const toe = V().copy(rec.pos).addScaledVector(UP, -rec.body * 1.53);
+        P.line([ridge, hip, toe], self.pal('illusion').b, .96 * fade, .091, .042, .72 * fade);
+      }
       P.ring(rec.pos, rec.dir, rec.body * 1.48, 0.17, rec.colB, 0.9 * fade, 10, anim * 0.3, 0.55);
     } else {
       // lightning leaders: the parent's tip to each child, crackling
       const seed = still ? 5 : Math.floor(anim * 14);
-      P.bolt(rec.birthAt, rec.pos, rec.colB, (0.5 + 0.5 * life) * fade, 0.09 * life + 0.035, seed + rec.seed * 50, { steps: 10, amp: 0.13, branches: 2 });
+      // A cool shadow behind the fork separates it from wet highlights.
+      const bed = V().lerpVectors(rec.birthAt, rec.pos, .64).setY(.08);
+      P.smoke(bed, Math.min(1.45, .68 + rec.pos.distanceTo(rec.birthAt) * .34), new Color(.005, .009, .042), .73 * fade);
+      P.ring(V().copy(rec.pos).setY(.07), UP, .47, .18, rec.colB, .88 * fade, 3, rec.seed, .62);
+      P.bolt(rec.birthAt, rec.pos, rec.colB, (0.5 + 0.5 * life) * fade, 0.11 * life + 0.042, seed + rec.seed * 50, { steps: 10, amp: 0.13, branches: 2 });
       P.glow(rec.birthAt, 0.9 * life, rec.colB, 0.6 * life * fade);
     }
   },
   reverse({ rec, P, fade, anim, self }, m) {
     const mode = m.detail?.mode;
+    if (m.mutationId === 'water/undertow-recall' && rec.mutateAt) {
+      // The crest and its counter-current join the return to the turn.
+      const side = across(rec.dir);
+      const length = rec.pos.distanceTo(rec.mutateAt);
+      const span = Math.min(1, length * .6);
+      for (const sign of [-1, 1]) {
+        const stream = [];
+        for (let j = 0; j <= 12; j++) {
+          const t = j / 12;
+          stream.push(V().lerpVectors(rec.mutateAt, rec.pos, t)
+            .addScaledVector(side, sign * Math.sin(t * Math.PI) * .45 * span)
+            .addScaledVector(UP, span * Math.sin(t * Math.PI * 2 + sign) * .15));
+        }
+        P.line(stream, rec.colB, .25 * fade, .023, .076, .87 * fade);
+      }
+    }
     if (mode === 'ownership') {
       // allegiance turned: the new team's colour rings the cast
       const team = new Color(TEAM[rec.team] ?? 0xffffff);
       const owner = self.positionOf(rec.inst.control.ownerId);
       if (owner) {
         P.seg(owner, rec.pos, team, .9 * fade, .08, .035);
+        const phase = (anim * 1.7) % 1;
+        const handoff = V().lerpVectors(rec.pos, owner, phase);
+        P.ring(handoff, UP, .24, .34, team, .95 * fade);
+        P.glow(handoff, .56, team, .8 * fade);
         P.ring(owner.setY(.06), UP, .83, .18, team, .96 * fade);
       }
       P.ring(V().copy(rec.pos).setY(0.04), UP, rec.body * 2.2, 0.15, team, 0.9 * fade, 6, anim * 0.2, 0.7);
@@ -1369,9 +1423,15 @@ const PAYOFF = {
     if (m.detail?.to === 'ethereal') {
       const slip = 1 + .8 * smooth((self.clock - m.tick) / 8);
       for (const sign of [-1, 1]) {
-        const ghost = V().copy(rec.pos).addScaledVector(across(rec.dir), sign * slip * .56);
+        const ghost = V().copy(rec.pos).addScaledVector(across(rec.dir), sign * slip * .86);
+        const crest = V().copy(ghost).addScaledVector(UP, .53);
+        const base = V().copy(ghost).addScaledVector(UP, -.53);
+        P.line([crest, V().copy(ghost).addScaledVector(across(rec.dir), sign * .32), base],
+          self.pal('shadow').b, .87 * fade, .065, .028, .45 * fade);
         P.ring(ghost, rec.dir, .43, .17, rec.colB, .72 * fade);
       }
+      // Offset crescent lips define the otherwise nearly invisible phase core.
+      P.ring(rec.pos, V().set(.24, .58, .82).normalize(), rec.body * .91, .22, self.pal('shadow').b, .88 * fade, 2, anim * .18, .72);
       // afterimages along the path; the body is only a rim
       for (let i = 1; i < 6; i++) {
         const h = rec.history[i * 2];
@@ -1395,7 +1455,7 @@ const PAYOFF = {
       const life = fade * (1 - i / rec.history.length);
       for (const sign of [-1, 1]) {
         const at = V().copy(rec.history[i]).setY(.07).addScaledVector(side, sign * rec.body * .63);
-        P.shard(at, .14 * life, .13 * life, .21 * life, rec.yaw, i, sign, dust, .05);
+        P.shard(at, .18 * life, .19 * life, .24 * life, rec.yaw, i, sign, dust, .05);
         P.seg(at, V().copy(rec.history[i - 1]).setY(.04).addScaledVector(side, sign * rec.body * .52), dust, .65 * life, .09, .025);
       }
     }
@@ -1408,7 +1468,18 @@ const PAYOFF = {
       // The drawn core eases back from maximum range. Its temporary
       // distance from the owner cannot define the gameplay orbit.
       const R = Math.min(2.6, Math.hypot(inst.position[0] - anchor.x, inst.position[2] - anchor.z));
-      P.ring(V().set(anchor.x, rec.pos.y, anchor.z), UP, R, 0.03, rec.colB, 0.7 * fade, 40, -anim * 0.3, 0.6);
+      const orbit = V().set(anchor.x, rec.pos.y, anchor.z);
+      P.ring(orbit, UP, R, .045, rec.colB, .78 * fade, 32, -anim * .3, .6);
+      // Mark the actual simulated bearing. The drawn body can still be
+      // returning from a distant target when the orbit has already begun.
+      const bearing = Math.atan2(inst.position[2] - anchor.z, inst.position[0] - anchor.x);
+      const arc = [];
+      for (let i = -6; i <= 6; i++) {
+        const a = bearing + i * .059;
+        arc.push(V().copy(orbit).addScaledVector(V().set(Math.cos(a), 0, Math.sin(a)), R));
+      }
+      P.line(arc, rec.colB, .28 * fade, .03, .1, .92 * fade);
+      P.glow(arc[6], .52, rec.colB, .8 * fade);
       P.glow(V().set(anchor.x, rec.pos.y, anchor.z), 0.6, rec.colB, 0.5 * fade);
       return;
     }
@@ -1418,10 +1489,13 @@ const PAYOFF = {
         const wake = [];
         for (let i = 0; i <= 10; i++) {
           const t = i / 10;
-          wake.push(V().copy(rec.pos).setY(.12 + .23 * Math.sin(t * Math.PI))
-            .addScaledVector(rec.dir, .46 - t * 2.35).addScaledVector(across(rec.dir), sign * (.2 + 1.16 * Math.sqrt(t))));
+          const ripple = Math.sin(11 * t + 2 * sign - 4 * anim) * Math.sin(t * Math.PI);
+          const point = V().copy(rec.pos).setY(.1 + .19 * Math.sin(t * Math.PI) + .12 * ripple)
+            .addScaledVector(rec.dir, .46 - t * 2.35).addScaledVector(across(rec.dir), sign * (.2 + 1.16 * Math.sqrt(t) + ripple * .23));
+          wake.push(point);
+          if (i === 3 || i === 7) P.shard(point, .08 * fade, (.12 + .07 * ripple) * fade, .12 * fade, rec.yaw, .58, sign * .76, self.pal('earth').a, .08);
         }
-        P.line(wake, self.pal('water').b, fade, .16, .046, .42 * fade);
+        P.line(wake, self.pal('water').b, .84 * fade, .15, .027, .28 * fade);
       }
       // slumped, leaving a mud trail
       const mud = self.pal('earth').a;
@@ -1518,7 +1592,15 @@ const PAYOFF = {
       for (let i = 0; i <= n; i++) {
         const s = i / n - 0.5;
         const base = V().copy(rec.pos).setY(0.03).addScaledVector(side, s * L);
-        P.blade(base, V().set(0, 1.5, 0), V().copy(side).multiplyScalar(L / n * 0.55), rec.colA, rec.colB, 0.75 * fade, i, true);
+        const rise = 1.25 + .41 * Math.cos(s * Math.PI) + .14 * Math.cos(s * Math.PI * 4 - anim * 3);
+        if (i % 3 === 0) P.ring(base, UP, .28, .25, rec.colB, .74 * fade, 3, 0, .63);
+        P.blade(base, V().set(0, rise, 0), V().copy(side).multiplyScalar(L / n * 0.55), rec.colA, rec.colB, 0.75 * fade, i, true);
+      }
+      for (const sign of [-1, 1]) {
+        const centre = V().copy(rec.pos).setY(.41);
+        const hinge = V().copy(centre).addScaledVector(side, sign * L * .26).setY(1.27);
+        const foot = V().copy(centre).addScaledVector(side, sign * L * .5).setY(.05);
+        P.line([centre, hinge, foot], rec.colB, .96 * fade, .097, .06, .55 * fade);
       }
       for (const y of [0.05, 0.8, 1.5]) P.seg(V().copy(rec.pos).setY(y).addScaledVector(side, -L / 2), V().copy(rec.pos).setY(y).addScaledVector(side, L / 2), rec.colB, 0.8 * fade, 0.04);
       return;
@@ -1637,8 +1719,10 @@ const PAYOFF = {
         const f = (anim * 0.5 + hash(i)) % 1;
         const from = V().copy(at).add(V().set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(R * (1.05 - f * 0.6)));
         const to = V().copy(at).add(V().set(Math.cos(a + 0.25), 0, Math.sin(a + 0.25)).multiplyScalar(R * (0.75 - f * 0.6)));
-        P.seg(from, to, rec.colB, .94 * (1 - f * .5) * fade, .087, .024);
+        const bend = V().lerpVectors(from, to, .5).addScaledVector(V().set(-Math.sin(a), 0, Math.cos(a)), R * .069);
+        P.line([from, bend, to], rec.colB, .9 * fade, .087, .024, .48 * (1 - f * .5) * fade);
       }
+      P.ring(at, UP, R * .26, .056, rec.colB, .58 * fade, 5, -anim * .24, .7);
       P.smoke(V().copy(at).setY(0.2), R * 0.8, new Color(0.01, 0, 0.02), 0.8 * fade);
       return;
     }
@@ -1668,8 +1752,26 @@ const PAYOFF = {
         const d = V().copy(rec.dir).multiplyScalar(-1.6).addScaledVector(out, 0.9);
         P.blade(nose, d, V().copy(out).cross(rec.dir).normalize().multiplyScalar(0.12), rec.colB, WHITE, 0.55 * fade, i, true);
       }
-      P.ring(V().copy(rec.pos).addScaledVector(rec.dir, -0.6), rec.dir, rec.body * 2.2, 0.08, WHITE, 0.55 * fade);
+      for (let k = 0; k < 3; k++) {
+        const rim = V().copy(rec.pos).addScaledVector(rec.dir, -.42 - .51 * k);
+        P.ring(rim, rec.dir, rec.body * (1.79 + .46 * k), .105, rec.colB, (.8 - .2 * k) * fade);
+      }
       return;
+    }
+    if (def?.element === 'force') {
+      // The far rim can leave the screen. Show the expanding compression
+      // in the body's interior as well, within the real effect radius.
+      const progress = smooth(age / 12);
+      const radius = Math.min(rec.body * .63, 4) * (.21 + .79 * progress);
+      const centre = V().copy(rec.pos).setY(.16);
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        const d = V().set(Math.cos(a), 0, Math.sin(a));
+        const tip = V().copy(centre).addScaledVector(d, radius);
+        const tail = V().copy(centre).addScaledVector(d, radius * .66);
+        P.seg(tail, tip, rec.colB, .69 * (1 - progress) * fade, .015, .081);
+      }
+      P.ring(centre, UP, radius, .21, rec.colB, .95 * (1 - progress) * fade, 12, 0, .76);
     }
     // ascended: a corona and rays; the release ring runs out once
     const f = clamp01(age / 14);
@@ -1698,10 +1800,11 @@ const PAYOFF = {
   misdirect({ rec, P, fade, anim, still }, m, age) {
     // the old target line flickers out and swings away
     const old = rec.dirAt ?? rec.dir;
+    const decoyColor = new Color(.84, .54, .88);
     const k = clamp01(1 - age / 30);
     const flick = still ? 0.7 : 0.4 + 0.6 * (Math.sin(anim * 31) > 0 ? 1 : 0.2);
     const swing = V().copy(old).applyAxisAngle(UP, (1 - k) * 1.1);
-    for (let i = 0; i < 10; i += 2) P.seg(V().copy(rec.pos).addScaledVector(swing, i * 0.4), V().copy(rec.pos).addScaledVector(swing, (i + 1) * 0.4), WHITE, (.48 + .52 * flick) * (.5 + .5 * k) * fade, .095);
+    for (let i = 0; i < 10; i += 2) P.seg(V().copy(rec.pos).addScaledVector(swing, i * 0.4), V().copy(rec.pos).addScaledVector(swing, (i + 1) * 0.4), decoyColor, (.44 + .46 * flick) * (.5 + .5 * k) * fade, .081, .054);
     for (let q = 0; q < 4; q++) {
       const a = q * Math.PI / 2 + age * 0.08;
       const c = V().copy(rec.pos).addScaledVector(swing, 4).add(V().set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.5 + (1 - k)));
@@ -1713,7 +1816,7 @@ const PAYOFF = {
     const at = V().copy(rec.pos).setY(rec.flat ? 0.08 : rec.pos.y);
     P.ring(at, UP, rec.body * 2, 0.1, rec.colB, 0.9 * fade, 12, 0, 0.2);
     const a = -anim * 3;
-    P.seg(at, V().copy(at).add(V().set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(rec.body * 1.8)), rec.colB, fade, 0.05, 0.02);
+    P.seg(at, V().copy(at).add(V().set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(rec.body * 1.8)), rec.colB, fade, .086, .035);
     const origin = inst?.origin ? V().set(inst.origin[0], rec.pos.y, inst.origin[2]) : null;
     if (origin) {
       for (let k = 0; k < 5; k++) {
@@ -1760,7 +1863,29 @@ const STAGE = {
     P.glow(at, Math.min(.92, span * (2 - k)), col.b, 0.31 * (1 - p));
     // A short-lived victim can disappear before its persistent payoff.
     // Leave the conversion aperture or torn edges at the contact point.
-    if (def?.id === 'void/hollow-conversion') {
+    if (def?.id === 'holy/absolution' && rec?.inst.control.ownerId) {
+      const owner = self.positionOf(rec.inst.control.ownerId);
+      if (owner) {
+        const receipt = V().copy(owner).setY(.07);
+        P.ring(receipt, UP, .84 + k * .46, .19, col.b, .96 * (1 - p), 8, 0, .76);
+        P.ring(V().copy(owner).setY(2.2), UP, .48, .25, col.b, .84 * (1 - p));
+      }
+    } else if (def?.id === 'shadow/umbral-siphon' || def?.id === 'blood/hemophage') {
+      // Preserve the drain at its origin after the recipient retires.
+      const blood = def.element === 'blood';
+      const centre = V().copy(s.at).setY(.11);
+      for (const sign of [-1, 1]) {
+        const arc = [];
+        for (let i = 0; i <= 10; i++) {
+          const t = i / 10;
+          const angle = t * (blood ? 1.1 : 3.6) + sign * Math.PI / 2 + k * 1.25;
+          const radius = (1.65 - .82 * k) * (1 - .83 * t);
+          arc.push(V().copy(centre).add(V().set(Math.cos(angle) * radius, (blood ? .86 : .38) * t, Math.sin(angle) * radius)));
+        }
+        P.line(arc, col.b, .38 * (1 - p), .033, .096, .92 * (1 - p));
+        if (blood) P.shard(arc[Math.floor(k * 10)], .09 * (1 - p), .18 * (1 - p), .09 * (1 - p), 0, .25, sign * .34, col.a, .35);
+      }
+    } else if (def?.id === 'void/hollow-conversion') {
       const aperture = 1.32 - .65 * smooth(k);
       const centre = V().copy(s.at).setY(Math.max(.55, s.at.y));
       for (const sign of [-1, 1]) {
@@ -1804,10 +1929,10 @@ const STAGE = {
           for (let i = 0; i <= 10; i++) {
             const q = i / 10;
             const a = sI * 2.1 + q * 4;
-            const rad = (1 - q) * 0.7;
+            const rad = (1 - q) * .58;
             pts.push(V().lerpVectors(src.at, at, q).add(V().set(Math.cos(a) * rad, 0.4 * Math.sin(q * Math.PI) + 0.2, Math.sin(a) * rad)));
           }
-          P.line(pts, self.pal(src.products[0] ?? src.element).b, 0.85 * (1 - p), 0.06, 0.03);
+          P.line(pts, self.pal(src.products[0] ?? src.element).b, (def.id === 'poison/miasma' ? .49 : .85) * (1 - p), .055, .026);
         }
       }
     }

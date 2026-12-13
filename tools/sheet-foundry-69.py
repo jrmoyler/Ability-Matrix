@@ -1,9 +1,9 @@
 """Compose labeled contact sheets after capture-foundry-69.mjs. Requires Pillow."""
-import json
+import json, os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-directory = Path('docs/review58/foundry')
+directory = Path(os.environ.get('FOUNDRY_OUT', 'docs/review58/foundry'))
 hits = json.loads((directory / 'hits.json').read_text())
 font = ImageFont.truetype("DejaVuSans.ttf", 16)
 for start in range(0, len(hits), 12):

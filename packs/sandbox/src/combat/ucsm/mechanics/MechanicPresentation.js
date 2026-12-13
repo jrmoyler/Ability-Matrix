@@ -1,3 +1,4 @@
+import { refineMechanic } from './MechanicClarity.js';
 import { finishSurface } from '../../../materials/SurfaceFinish.js';
 import { addInvocation, poseInvocation } from './MechanicInvocation.js';
 import { buildAdaptiveModule } from './CounterFinaleArt.js';
@@ -445,6 +446,7 @@ export class MechanicPresentation {
       addStanceHero(this, g, data.uid);
       addRoyalTools(this, g, this.s.preset({ ...data, family: 'stance' }).element);
     }
+    refineMechanic(this, g, data, kind);
     return g;
   }
   add(id, kind, data, life = null) {
@@ -628,6 +630,7 @@ export class MechanicPresentation {
       if (this.reducedMotion && ['anchor', 'link', 'weave-burst', 'anchor-break', 'anchor-expire'].includes(i.kind)) scale = 1;
       if (i.kind === 'terrain-pulse' && (this.reducedMotion || i.data.domainBeat)) scale = 1;
       i.g.scale.setScalar(i.kind === 'link' || i.kind === 'weave-burst' || i.kind === 'tectonic-field' ? 1 : scale);
+      if (i.kind === 'anchor' && i.g.userData.spireHeight) i.g.scale.y *= i.g.userData.spireHeight;
       if (['stance', 'counter'].includes(i.kind)) {
         const e = s.m.entities.get(i.data.ownerId);
         // Leave a closing guard where it intercepted the strike. Following a

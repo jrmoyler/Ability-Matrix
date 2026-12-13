@@ -165,3 +165,73 @@ test('large glow sprites stay bounded without changing the field footprint', t =
   assert.ok(paint.glows.arrays.aSize[0] > 0 && paint.glows.arrays.aSize[0] < 2);
   assert.ok(paint.glows.arrays.aCol[3] <= .5);
 });
+
+test('Rewind opens the overlapping shell near the owner and restores it at distance', t => {
+  const view = new MetamorphosisPresentation(new Scene(), { reducedMotion: () => true });
+  t.after(() => view.dispose());
+  const id = 'time/rewind-loop';
+  const { carrier, successes } = runProbe(id, { registry });
+  const sim = createSimulation({ genomes: registry, seed: 7 });
+  sim.engine.arm('caster', [id]);
+  const uid = sim.cast(carrier.uid, { castId: 'probe', direction: PROBES[id].carrier.direction ?? [0, 1] });
+  sim.run(successes[0].tick);
+  const before = sim.hashes();
+  view.sync(sim.engine, 1 / 30);
+  const rec = view.records.get(uid);
+  const opacity = rec.mesh.material.uniforms.uOpacity;
+  assert.ok(opacity.value > 0 && opacity.value < .4);
+  assert.equal(rec.r, rec.inst.phenotype.spatial.radius);
+  assert.deepEqual(sim.hashes(), before);
+  sim.run(6);
+  view.sync(sim.engine, 1 / 30);
+  assert.equal(opacity.value, .68);
+});
+
+test('Orbital Capture marks the simulated bearing while the visible cluster is returning', t => {
+  const view = new MetamorphosisPresentation(new Scene());
+  t.after(() => view.dispose());
+  const id = 'cosmic/orbital-capture';
+  const { carrier, successes } = runProbe(id, { registry });
+  const sim = createSimulation({ genomes: registry, seed: 7 });
+  sim.engine.arm('caster', [id]);
+  const uid = sim.cast(carrier.uid, { castId: 'probe', direction: PROBES[id].carrier.direction ?? [0, 1] });
+  sim.run(successes[0].tick);
+  view.sync(sim.engine, 1 / 30);
+  const arcs = [];
+  const draw = view.paint.line.bind(view.paint);
+  view.paint.line = (points, ...args) => {
+    if (points.length === 13) arcs.push(points);
+    draw(points, ...args);
+  };
+  sim.run(1);
+  view.sync(sim.engine, 1 / 30);
+  const rec = view.records.get(uid);
+  const [x, , z] = rec.inst.position;
+  assert.ok(Math.abs(rec.pos.x - x) > 5);
+  assert.ok(arcs.some(arc => Math.hypot(arc[6].x - x, arc[6].z - z) < .001));
+});
+
+test('Leader Fork retains its branch origin when the parent expires before the first render', t => {
+  const view = new MetamorphosisPresentation(new Scene());
+  t.after(() => view.dispose());
+  const id = 'storm/leader-fork';
+  const { carrier } = runProbe(id, { registry });
+  const sim = createSimulation({ genomes: registry, seed: 7 });
+  for (const w of PROBES[id].world) sim.seedWorld(w.element, w.position, { radius: w.radius, intensity: 1.5 });
+  sim.engine.arm('caster', [id]);
+  const parent = sim.cast(carrier.uid, { castId: 'probe', direction: [0, 1] });
+  sim.tick();
+  view.accept(sim.lastOutbox.presentation);
+  view.sync(sim.engine, 1 / 30);
+  assert.equal(view.records.has(parent), false);
+  assert.equal(view.records.size, 3);
+  for (const rec of view.records.values()) {
+    assert.equal(rec.childMorph.motif, 'split');
+    assert.equal(rec.birthAt.x, rec.inst.origin[0]);
+    assert.equal(rec.birthAt.z, rec.inst.origin[2]);
+  }
+  sim.tick();
+  view.sync(sim.engine, 1 / 30);
+  assert.equal(view.paint.counts().smokes, 3);
+  for (const rec of view.records.values()) assert.ok(rec.birthAt.distanceTo(rec.pos) > 0);
+});

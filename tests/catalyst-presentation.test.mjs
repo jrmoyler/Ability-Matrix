@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {Color, Group} from 'three';
+import {LAYER} from '../packs/sandbox/src/core/Layers.js';
 import {LOOK} from '../packs/sandbox/src/combat/ucsm/comboPlan.js';
 import {SIGNATURE_REACTIONS} from '../packs/sandbox/src/catalyst/signatures.js';
 import {ReactionPresentation} from '../packs/sandbox/src/catalyst/presentation.js';
@@ -232,4 +233,27 @@ test('coincident field reactions leave space only for nearby living recipients',
   entities.delete('near');
   fx.advance(5,entities);
   assert.equal(center.w,0);
+});
+
+test('distinctive reaction profiles survive pooled retargeting and reduced motion', (t) => {
+  const fx = new ReactionPresentation(new Group(), {capacity: 1, reducedMotion: () => true});
+  t.after(() => fx.dispose());
+  function inspect(product) {
+    const def = SIGNATURE_REACTIONS.find(d => d.product === product);
+    assert.ok(fx.accept(event(def)), product);
+    const {mesh, u} = fx.active.get('region');
+    mesh.traverse(node => assert.equal(node.layers.mask, 1 << LAYER.VFX, 'exclude raw geometry from the world depth pass'));
+    mesh.geometry.computeBoundingBox();
+    assert.equal(u.uStill.value, 1);
+    return {height: mesh.geometry.boundingBox.max.y, movement: u.uMovement.value};
+  }
+  // Two tall arcane seals must remain distinguishable from the flat via array.
+  const relay = inspect('relay-script'), trace = inspect('trace-via');
+  assert.ok(relay.height > trace.height * 2);
+  assert.ok(inspect('hoar-ladder').height > 1);
+  assert.ok(inspect('seed-lattice').height > inspect('capillary-stitch').height);
+  const lens = inspect('tide-lens'), pinion = inspect('tidal-pinion');
+  assert.ok(lens.movement && pinion.movement);
+  assert.notEqual(lens.movement, pinion.movement);
+  assert.equal(inspect('wick-bridge').movement, 0);
 });

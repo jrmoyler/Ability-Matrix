@@ -162,6 +162,133 @@ export function buildMantle(preset, high = true) {
       // Keep the launch wake intact and shape only its grounded counterpart.
       if (!wake) {
         switch (preset.uid) {
+          case 'foundry/blue-caliper':
+            // Pair longer jaws with a recessed fan of ice teeth.
+            r = .42 + .58 * t;
+            y = l * t * (k % 3 ? .44 : 1.03);
+            w = width * (1 - t) * 1.12;
+            break;
+          case 'foundry/brine-stitch':
+            // Alternating combers, with foam breaking outward.
+            r = .54 + .44 * t;
+            y = l * arch * (k % 2 ? .8 : 1.34);
+            a = phi + 1.65 * t;
+            w = width * arch * .74;
+            break;
+          case 'foundry/cinder-tack':
+            r = .55 + .26 * arch - .26 * t;
+            y *= k % 2 ? .61 : 1.12;
+            w *= .82;
+            break;
+          case 'foundry/collapsed-exchange':
+          case 'foundry/counterweight-court':
+            // Leave air between staggered segments on the collapsing orbit.
+            y *= .68 + .22 * (k % 3);
+            w *= .7;
+            r += .14 * arch;
+            break;
+          case 'foundry/crown-nursery':
+          case 'foundry/triage-moss':
+            w *= .71;
+            r += .21 * arch;
+            y *= .8 + .17 * (k % 3);
+            break;
+          case 'foundry/feint-loom':
+            y *= k % 2 ? .76 : 1.27;
+            w *= .8;
+            break;
+          case 'foundry/foundry-semaphore':
+            r = .82 + .062 * Math.floor(3 * t);
+            y *= k % 2 ? 1.02 : .66;
+            w *= .82 + .24 * cos(8 * PI * t);
+            break;
+          case 'foundry/mantle-of-kilns':
+          case 'foundry/twelvefold-blight':
+            y *= .68 + .22 * (k % 3);
+            r += .23 * arch;
+            w *= .61;
+            break;
+          case 'foundry/marrow-meter':
+            r += .16;
+            y *= k % 2 ? 1.32 : .68;
+            break;
+          case 'foundry/marsh-binding':
+            a = phi + 2.38 * t;
+            y *= 1.31;
+            break;
+          case 'foundry/mercy-seat':
+          case 'foundry/pilgrim-loom':
+            w *= .67;
+            y *= k % 2 ? .86 : 1.16;
+            a = phi - .53 * t;
+            break;
+          case 'foundry/orchard-kiln':
+            y *= k % 2 ? .87 : 1.31;
+            r += .23 * arch;
+            break;
+          case 'foundry/pressure-door':
+            a = phi + .14 * t;
+            y = l * t * (k % 2 ? .68 : 1.34);
+            r = .72 + .32 * arch;
+            w = width * (.71 - .51 * t);
+            break;
+          case 'foundry/prism-compass':
+          case 'foundry/lens-suture':
+            r = .45 + .42 * t;
+            y *= k % 3 ? .8 : 1.14;
+            w *= 1.58;
+            break;
+          case 'foundry/rattle-moraine':
+            r += .22 * t;
+            w *= .69;
+            y *= k % 2 ? .83 : 1.15;
+            break;
+          case 'foundry/vapor-tithe':
+            w *= .81;
+            y *= .78 + .36 * (k % 3);
+            break;
+          case 'foundry/buried-assembly':
+            // Open seams between slabs and expose the stepped top faces.
+            w *= .76 - .13 * t;
+            y *= .84 + .16 * (k % 2);
+            r += .19 * t + .048 * Math.floor(4 * t);
+            break;
+          case 'foundry/censer-convocation':
+            r *= .75;
+            w *= .58;
+            a = phi + .56 * t;
+            y *= .76 + .2 * (k % 2);
+            break;
+          case 'foundry/second-lien':
+            // Offset quarter indices around a descending clock face.
+            a = phi + .38 * t;
+            r = .62 + .26 * t;
+            w = width * (.24 + .51 * arch);
+            y = .12 + l * t * (k % 3 ? .42 : 1.23);
+            break;
+          case 'foundry/impact-key':
+            r = .5 + .57 * t;
+            y = l * t * (k % 2 ? .86 : .32);
+            w *= 1.3;
+            break;
+          case 'foundry/service-swarm':
+            // Separated panels leave the ally locator readable.
+            w *= .67;
+            a = phi + .46 * t;
+            r = .68 + .17 * arch;
+            y *= k % 2 ? .61 : .92;
+            break;
+          case 'foundry/donor-knot':
+            y = .14 + .72 * l * arch;
+            a = phi + (k % 2 ? -1 : 1) * 1.18 * t;
+            w *= .72;
+            break;
+          case 'foundry/null-pupil':
+            a = phi + PI * t;
+            y = .12 + 1.27 * l * arch;
+            r = .62 + .3 * sin(PI * t);
+            w *= 1.32;
+            break;
           case 'foundry/dusk-transit':
             // Tilted crescents eclipsing one another above the horizon.
             a = phi + PI * t;
@@ -170,8 +297,8 @@ export function buildMantle(preset, high = true) {
             w = width * arch * (1.4 - t);
             break;
           case 'foundry/borrowed-angle':
-            a = phi + .14 * sin(PI * 2 * t);
-            y = l * (.1 + .86 * arch);
+            a = phi + .56 * (1 - Math.abs(2 * t - 1));
+            y = l * (.1 + .86 * (1 - Math.abs(2 * t - 1)));
             r = .44 + .74 * t;
             w = width * .52 * arch;
             break;
@@ -179,7 +306,7 @@ export function buildMantle(preset, high = true) {
             // Staggered survey stakes instead of Buried Assembly's wall.
             r = .58 + .43 * t;
             y = l * t * (k % 2 ? 1.35 : .56);
-            w = width * (.44 - .31 * t);
+            w = width * (.58 - .38 * t);
             break;
           case 'foundry/switchback-bus':
             a = phi + .72 * (1 - Math.abs(2 * t - 1));
@@ -188,9 +315,9 @@ export function buildMantle(preset, high = true) {
             break;
           case 'foundry/relay-of-arches':
             a = phi + 1.48 * t;
-            r = .89;
+            r = .78;
             y = l * arch;
-            w = width * (.36 + .4 * arch);
+            w = width * (.24 + .33 * arch);
             break;
           case 'foundry/leap-calendar':
             // Twelve raised hour indices, with quarter-hour accents.
@@ -200,21 +327,32 @@ export function buildMantle(preset, high = true) {
             w = width * (.55 + .24 * t);
             break;
           case 'foundry/quarter-rest':
-            y = l * (.35 + .23 * cos(13 * t));
+            y = l * (.47 + .34 * cos(13 * t));
+            w *= 1.52;
             break;
           case 'foundry/bellwether-seam':
-            y = l * (.19 + .85 * arch);
+            y = l * (.59 + .37 * sin(PI * 3 * t));
+            w = width * (.36 + .53 * arch);
             break;
           case 'foundry/vane-ladder':
             y *= .65 + .22 * k;
-            w *= .68;
+            w *= .9;
             break;
           case 'foundry/bitter-needle':
-          case 'foundry/shade-staple':
-          case 'foundry/lee-notch':
+
           case 'foundry/glass-wedge':
             y *= 1.38;
             r *= 1.12;
+            break;
+          case 'foundry/shade-staple':
+            r = .56 + .23 * arch;
+            a = phi - 1.03 * t;
+            y *= 1.1;
+            break;
+          case 'foundry/lee-notch':
+            w = width * arch * 1.72;
+            r = .62 + .41 * arch;
+            y = l * t;
             break;
           case 'foundry/noon-orrery':
             y *= k % 3 ? .54 : 1;
@@ -222,7 +360,7 @@ export function buildMantle(preset, high = true) {
             break;
           case 'foundry/mass-pin':
             a = phi + .36 * t;
-            y = l * (1 - t) * (k % 2 ? .8 : .38);
+            y = l * (1 - t) * (k % 2 ? 1.16 : .45);
             break;
         }
       }

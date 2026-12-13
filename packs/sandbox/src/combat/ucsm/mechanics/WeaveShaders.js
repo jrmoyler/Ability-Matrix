@@ -331,7 +331,7 @@ function ribbonHook(renderer, scene, camera, geometry, material) {
   u.uWarn.value = warning(rec) * c.warnFlicker;
   u.uExit.value = weaveExit(rec.root);
   u.uOpacity.value = c.ribbonOpacity * g.opacity;
-  u.uGlow.value = c.ribbonGlow * glowOf(g);
+  u.uGlow.value = c.ribbonGlow * glowOf(g) * (rec.clarity ?? 1);
   u.uFlow.value = c.ribbonFlow * g.noiseSpeed;
   u.uFilaments.value = c.ribbonFilaments;
   u.uNoise.value = c.ribbonNoise * g.noiseStrength * g.turbulence;
@@ -548,7 +548,7 @@ function linkMotesHook(renderer, scene, camera, geometry, material) {
   u.uReveal.value = reveal(rec);
   u.uExit.value = weaveExit(rec.root);
   u.uOpacity.value = (spark ? c.sparkOpacity : c.linkMoteOpacity) * g.opacity * (1 - warning(rec) * c.warnFlicker * 0.6);
-  u.uGlow.value = c.ribbonGlow * glowOf(g);
+  u.uGlow.value = c.ribbonGlow * glowOf(g) * (rec.clarity ?? 1);
   paint(u, rec.style);
   pointBudget(geometry);
   material.uniformsNeedUpdate = true;
@@ -567,7 +567,7 @@ function anchorMotesHook(renderer, scene, camera, geometry, material) {
   u.uReveal.value = reveal(rec);
   u.uExit.value = weaveExit(rec.root);
   u.uOpacity.value = c.moteOpacity * g.opacity * (1 - warning(rec) * c.warnFlicker * 0.6);
-  u.uGlow.value = c.ribbonGlow * glowOf(g);
+  u.uGlow.value = c.ribbonGlow * glowOf(g) * (rec.clarity ?? 1);
   paint(u, rec.style);
   pointBudget(geometry);
   material.uniformsNeedUpdate = true;

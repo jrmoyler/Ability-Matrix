@@ -254,7 +254,7 @@ function linesHook(renderer, scene, camera, geometry, material) {
   u.uCharge.value = rec.charge;
   u.uChargeGlow.value = c.chargeGlow;
   u.uOpacity.value = c.lineOpacity * g.opacity;
-  u.uGlow.value = c.lineGlow * glowOf(g);
+  u.uGlow.value = c.lineGlow * glowOf(g) * (rec.clarity ?? 1);
   u.uFlow.value = c.lineFlow * g.noiseSpeed;
   u.uNoise.value = c.lineNoise * g.noiseStrength * g.turbulence;
   paint(u, rec.terrain);
@@ -470,7 +470,7 @@ function groundHook(renderer, scene, camera, geometry, material) {
   u.uCharge.value = rec.charge;
   u.uChargeGlow.value = c.chargeGlow;
   u.uOpacity.value = c.groundOpacity * g.opacity;
-  u.uGlow.value = c.groundGlow * glowOf(g);
+  u.uGlow.value = c.groundGlow * glowOf(g) * (rec.clarity ?? 1);
   u.uScale.value = c.groundScale * g.noiseFrequency;
   u.uFlowSpeed.value = c.groundFlow * g.noiseSpeed;
   u.uEdgeFeather.value = c.groundEdge;
@@ -589,7 +589,7 @@ function veilHook(renderer, scene, camera, geometry, material) {
   u.uWarn.value = rec.warn;
   u.uCharge.value = rec.charge * c.chargeGlow * 0.5;
   u.uOpacity.value = c.veilOpacity * g.opacity;
-  u.uGlow.value = c.veilGlow * glowOf(g);
+  u.uGlow.value = c.veilGlow * glowOf(g) * (rec.clarity ?? 1);
   u.uBands.value = Math.round(c.veilBands);
   paint(u, rec.terrain);
   material.uniformsNeedUpdate = true;
