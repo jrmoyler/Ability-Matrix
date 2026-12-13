@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {Group} from 'three';
+import {Color, Group} from 'three';
+import {LOOK} from '../packs/sandbox/src/combat/ucsm/comboPlan.js';
 import {SIGNATURE_REACTIONS} from '../packs/sandbox/src/catalyst/signatures.js';
 import {ReactionPresentation} from '../packs/sandbox/src/catalyst/presentation.js';
 
@@ -172,4 +173,18 @@ test('propagated accents follow their live parent and clear on pooled reuse', (t
   fx.end('west');
   fx.accept({...event(secondary, 'east'), parentId:'origin', x:3, tick:6});
   assert.equal(child.u.uLink.value, 0);
+});
+
+test('pooled reactions expose the resolved product palette on both mesh and floor', (t) => {
+  const fx = new ReactionPresentation(new Group(), {capacity: 1});
+  t.after(() => fx.dispose());
+  for (const def of SIGNATURE_REACTIONS) {
+    assert.ok(fx.accept(event(def)));
+    const {u, foot} = fx.active.get('region');
+    const product = LOOK[def.products[0].element];
+    assert.ok(u.uProduct.value.equals(new Color(product.mid)), def.id);
+    assert.ok(u.uProductHot.value.equals(new Color(product.hot)), def.id);
+    assert.ok(u.uProductDark.value.equals(new Color(product.dark)), def.id);
+    assert.equal(foot.material.uniforms.uProduct, u.uProduct);
+  }
 });

@@ -1259,8 +1259,9 @@ const WELL_FRAGMENT = /* glsl */ `
   void main() {
     vec2 p = vUv * 2.0 - 1.0;
     float r = length(p);
+    float footprint = clamp(fwidth(r), 0.015, 0.17);
     if (r > 1.0) discard;
-    float a = atan(p.y, p.x);
+    float a = r > 0.0001 ? atan(p.y, p.x) : 0.0;
     // Spiral arms drawn down into the hole: they wind tighter toward the heart.
     float wind = uArms * a + uTwist * log(max(r, 0.03)) * 3.0 + uPhase;
     float n = snoise(vec3(p * 3.0, uSeed + uPhase * 0.15));
@@ -1276,6 +1277,10 @@ const WELL_FRAGMENT = /* glsl */ `
     col += uColorRim * uGlow * crest * (0.24 + 0.32 * band);
     // Keep spiral light outside the throat and break up the rim per seed.
     col *= 1.0 - 0.44 * band * (1.0 - smoothstep(0.18, 0.6, n));
+    // A scalloped inner lip separates adjacent wells after the shock
+    // has settled. Keep the lit arc at least one sample wide in perspective.
+    float lip = 1.0 - smoothstep(0.0, 0.03 + footprint, abs(r - 0.76 - 0.04 * n));
+    col += uColorRim * uGlow * lip * (0.12 + 0.46 * arm);
     col = mix(uColorDeep * 0.28, col, smoothstep(0.23, 0.49, r));
     float alpha = uOpacity * (1.0 - smoothstep(0.9, 1.0, r)) * clamp(0.85 + hole + arm * 0.3, 0.0, 1.0);
     gl_FragColor = vec4(col, alpha);

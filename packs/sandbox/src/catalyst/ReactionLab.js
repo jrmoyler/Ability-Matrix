@@ -4,6 +4,7 @@ import { evaluateReaction, PARAMETERS, TARGET_KINDS } from './graph.js';
 import { ReactionEngine } from './engine.js';
 import { createLabStage } from './labStage.js';
 import './reactionLab.css';
+import { queueScenario } from './arenaScenario.js';
 import { labDock } from '../ui/labDock.js';
 
 const elementOptions = ELEMENT_IDS.map(e => '<option value="'+e+'">'+ELEMENT_LABEL[e]+'</option>').join('');
@@ -24,7 +25,8 @@ export function installReactionLab(app = {}) {
 <p class="lab-status" role="status"></p><output class="lab-metrics"></output>
 <nav aria-label="Inspection panels"><button data-view="event" aria-pressed="true">Timeline</button><button data-view="graph">Graph</button><button data-view="matrix">Pair matrix</button><button data-view="arena">Live arena</button></nav>
 <div class="lab-inspect" tabindex="0"></div></section>
-<section class="lab-settings" aria-label="Experiment controls"><label>Regression scenario<select data-scenario><option value="">Custom experiment</option></select></label>
+<section class="lab-settings" aria-label="Experiment controls"><label>Signature reaction<select data-scenario><option value="">Custom experiment</option></select></label>
+<button data-practice>Run on nearest arena target</button><small>Practice seeds the selected ingredients and conditions in live combat.</small>
 <div class="lab-row"><label>Input mode<select data-mode><option value="sequential">Sequential</option><option value="simultaneous">Simultaneous</option></select></label><label>Seed<input data-seed type="number" min="0" max="4294967295" step="1" value="1"></label></div>
 <fieldset><legend>Element inputs</legend><div class="lab-inputs"></div></fieldset>
 <div class="lab-row"><label>Target<select data-target></select></label><label>Propagation<select data-network><option value="isolated">Isolated cell</option><option value="linked">Three linked cells</option></select></label></div>
@@ -254,6 +256,15 @@ export function installReactionLab(app = {}) {
     status.textContent=(engine.stateHash()===expected?'Replay matched · ':'Replay diverged · ')+engine.stateHash();
     refresh();
   }
+  const practice = find('[data-practice]');
+  practice.hidden = !app.catalyst;
+  practice.onclick = () => {
+    const id = find('[data-scenario]').value;
+    const result = queueScenario(app, id);
+    if (!result.accepted) { status.textContent = result.reason; return; }
+    close();
+    app.hud?.showToast('Queued · ' + signatureById.get(id).name);
+  };
   launcher.onclick=open;
   shell.addEventListener('close',()=>{if(!shell.open)stop();});
   shell.addEventListener('keydown',event=>event.stopPropagation());

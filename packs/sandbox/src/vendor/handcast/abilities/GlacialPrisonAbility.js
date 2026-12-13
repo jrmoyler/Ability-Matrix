@@ -945,7 +945,7 @@ export class GlacialPrisonAbility extends Ability {
       u.uSizeScale.value = c.mistSize * g.particleSize;
       u.uLifeScale.value = c.mistLifetime * 0.5 * g.particleLifetime;
       u.uSpeedScale.value = c.mistSpeed * g.particleSpeed;
-      u.uOpacity.value = c.mistOpacity * g.opacity * 0.26;
+      u.uOpacity.value = c.mistOpacity * g.opacity * 0.11;
       u.uTurbulence.value = c.mistTurbulence * 0.5 * g.turbulence;
       u.uSwirl.value = c.mistSwirl;
       u.uSwirlExpand.value = c.mistSwirlExpand;

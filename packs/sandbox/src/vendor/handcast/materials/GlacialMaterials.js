@@ -292,7 +292,10 @@ const FLOOR_FRAGMENT = /* glsl */ `
     /* ---- alpha ---- */
     float alpha = clamp(sheet * uOpacity + frost * uFrost, 0.0, 1.0);
     alpha = max(alpha, front * 0.9) * uFade;
-    glow *= uFade * 0.36;
+    // Dark subsurface ice between cracks leaves a contrasting backing for
+    // the prisoners. Retain the freeze front and the radial fracture web.
+    lit *= mix(vec3(0.29, 0.48, 0.64), vec3(1.0), max(front, crack));
+    glow *= uFade * 0.28;
     if (alpha < 0.003 && dot(glow, glow) < 1e-6) discard;
     gl_FragColor = vec4(lit * alpha + glow, alpha);
   }
@@ -454,7 +457,12 @@ const WALL_FRAGMENT = /* glsl */ `
     // Compress overlapping fracture highlights across the receiver's torso.
     float windowMask = smoothstep(0.08, 0.32, vH) * (1.0 - smoothstep(0.68, 0.94, vH))
                      * smoothstep(0.32, 0.88, NdotV);
-    alpha *= 1.0 - 0.42 * windowMask;
+    // The near foot sits directly in front of the targets at combat
+    // distance. Use metres here, so raising the wall cannot move the window.
+    float sightline = (1.0 - smoothstep(1.4, 2.6, vY)) * smoothstep(0.22, 0.78, facing);
+    windowMask = max(windowMask, sightline);
+    alpha *= 1.0 - 0.64 * windowMask;
+    glow *= 1.0 - 0.76 * sightline;
     glow *= (1.0 - 0.81 * pane) * 0.66;
     glow /= 1.0 + (0.22 + windowMask) * max(max(glow.r, glow.g), glow.b);
     alpha = max(alpha, max(rime, grow) * (0.8 - 0.46 * windowMask)) * uFade;
@@ -935,6 +943,9 @@ export function createIceBodyMaterial(environment, ice) {
            {
              vec3 iceBody = mix(uColorDeep, uColorIce, 0.45 + 0.55 * icePatch);
              iceBody = mix(iceBody, uColorFrost, icePatch * 0.55);
+             // Dark sapphire interior contrasts with the pale frost on the
+             // wall. The existing bright grazing rim outlines each statue.
+             iceBody = mix(uColorDeep * 0.38, iceBody, 0.14 + 0.24 * icePatch);
              diffuseColor.rgb = mix(uBodyColor, iceBody, iceFrozen);
              // The inside of a piece: frosted, pale, denser than the skin.
              if (!gl_FrontFacing && uShatter > 0.5) diffuseColor.rgb = mix(uColorIce, uColorFrost, 0.65);
@@ -963,7 +974,7 @@ export function createIceBodyMaterial(environment, ice) {
              float iceRim = pow(1.0 - iceNdotV, 2.5);
              totalEmissiveRadiance += uColorGlow * (iceRim * uIceRim + 0.05) * iceFrozen * uIceGlow;
              // The frost line, crystallising.
-             float line = exp(-pow((vIceWorld.y + iceLineNoise - uFrostLine) / 0.05, 2.0));
+             float line = exp(-pow(abs(vIceWorld.y + iceLineNoise - uFrostLine) / 0.05, 2.0));
              line *= step(0.001, uFreeze) * (1.0 - step(0.999, uFreeze));
              totalEmissiveRadiance += uColorFrost * line * 5.0;
              // The cracks, lit from within, flickering as they run.

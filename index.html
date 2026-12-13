@@ -229,7 +229,9 @@ td .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; mar
   .chips, .viewbar { flex-wrap: nowrap; }
   #elementChips, .extra-filters .chips, .viewbar .chips { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   #elementChips::-webkit-scrollbar, .extra-filters .chips::-webkit-scrollbar, .viewbar .chips::-webkit-scrollbar { display: none; }
-  .viewbar .select-only { display: none; }
+  .viewbar .select-only { min-height: 32px; white-space: nowrap; }
+  .select-caption { display: none; }
+  .viewbar .chips { min-width: 0; }
   .chip { flex: none; min-height: 32px; }
   .list { flex: none; overflow: visible; min-height: 0; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
@@ -390,7 +392,18 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
   <section class="book" id="book" aria-label="Spellbook">
     <div class="filters">
       <div class="filter-row">
-        <input class="search" id="q" type="search" placeholder="Search &mdash; fire, frost, summon, chain, cast3&hellip;" aria-label="Search abilities">
+        <select class="search" style="flex:0 1 112px" id="scope" aria-label="Spellbook collection">
+          <option value="">All entries</option>
+          <option value="live">Playable</option>
+          <option value="castable">Castables</option>
+          <option value="mechanic">Mechanics</option>
+          <optgroup label="Mechanic family">
+            <option value="weave">Weaves</option><option value="stance">Stances</option>
+            <option value="counter">Counters</option><option value="worldshape">Worldshaping</option>
+            <option value="convergence">Convergence</option>
+          </optgroup>
+        </select>
+        <input class="search" id="q" type="search" placeholder="Search name or ID" aria-label="Search abilities">
         <button type="button" class="chip filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="extraFilters">Filters<b id="filterCount" hidden></b></button>
       </div>
       <div class="chips" id="elementChips" aria-label="Elements"></div>
@@ -402,7 +415,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
     </div>
     <div class="viewbar">
       <span class="count" id="count"></span>
-      <label class="select-only"><input type="checkbox" id="selectOnly"> Select without casting</label>
+      <label class="select-only"><input type="checkbox" id="selectOnly"> Select only<span class="select-caption"> (no cast)</span></label>
       <div class="chips">
         <button class="chip" id="groupElement" aria-pressed="true">By element</button>
         <button class="chip quiet" id="groupPack" aria-pressed="false">By pack</button>
@@ -558,7 +571,7 @@ function boot(query = '') {
   // The Arch-Wizard duel and the Targets field take their URL straight
   // through: index.html?duel=1&cpu=linear/meteor&difficulty=adept works here too.
   const own = new URLSearchParams(location.search);
-  const pass = ['sovereignty', 'foundry', 'metamorphosis', 'mutations', 'duel', 'watch', 'cpu', 'difficulty', 'mechanics', 'loadout', 'element', 'targets', 'formation', 'mix']
+  const pass = ['sovereignty', 'foundry', 'foundryLive', 'foundryTraining', 'metamorphosis', 'mutations', 'duel', 'watch', 'cpu', 'difficulty', 'mechanics', 'loadout', 'element', 'targets', 'formation', 'mix']
     .filter((k) => own.has(k)).map((k) => `&${k}=${encodeURIComponent(own.get(k))}`).join('');
   const q = (query || '') + pass;
   wasmBinSuffix().then((suffix) => {
@@ -570,6 +583,16 @@ function boot(query = '') {
 }
 window.addEventListener('message', (e) => {
   const d = e.data; if (!d || typeof d.matrix !== 'string') return;
+  if (d.matrix === 'carrierEquipped') {
+    if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
+    const carrier = catalog?.abilities.find(a => a.uid === d.uid && castable(a));
+    if (!carrier) return;
+    if (gauntlet) $('gauntletBtn').click();
+    if (autoOn) $('autoBtn').click();
+    // The arena has already equipped this carrier. Only mirror the selection.
+    select(carrier, { browse: true, scroll: true });
+    return;
+  }
   if (d.matrix === 'foundry' && e.source === frame.contentWindow && e.origin === location.origin) {
     document.body.classList.toggle('foundry-open', d.open === true);
     for (const pane of document.querySelectorAll('.book,.stage-dock,.app > header')) pane.inert = d.open === true;
@@ -635,6 +658,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
   if ($('autoBtn').disabled && autoOn) { autoOn = false; $('autoBtn').classList.remove('on'); send({ matrix: 'stop' }); }
   $('castBtn').textContent = a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : 'Cast';
   renderMoves(a.pack);
+  if (!live && !livePack) boot();
   if (a.status === 'archived') { toast('Archived in the source repo \u2014 not wired into its live app'); return; }
   if (a.status === 'pack-only') { toast(a.hint); return; }
 
@@ -678,6 +702,7 @@ function renderMoves(pack) {
 $('castBtn').onclick = () => castCurrent();
 $('armBtn').onclick = () => { send({ matrix: current.kind === 'mechanic' ? 'selectMechanic' : 'arm', uid: current.uid }); toast('Armed \u2014 aim inside the frame and click'); };
 $('autoBtn').onclick = () => {
+  if (!autoOn) $('selectOnly').checked = false;
   autoOn = !autoOn; $('autoBtn').classList.toggle('on', autoOn);
   if (autoOn && current?.kind === 'ability') send({ matrix: 'auto', uid: current.uid, seconds: 5 });
   else send({ matrix: 'stop' });
@@ -736,6 +761,7 @@ $('gauntletBtn').onclick = () => {
   if (gauntlet) { clearTimeout(gauntlet.t); gauntlet = null; $('gauntletBtn').classList.remove('on'); $('gauntletBtn').textContent = 'Run gauntlet'; return; }
   const queue = visible().filter((a) => castable(a) && a.kind === 'ability');
   if (!queue.length) return toast('No castable abilities in this filter');
+  $('selectOnly').checked = false;
   gauntlet = { queue, i: 0, seen: new Set() };
   $('gauntletBtn').classList.add('on');
   const step = () => {
@@ -755,12 +781,15 @@ $('gauntletBtn').onclick = () => {
 /* ---------- spellbook ---------- */
 function visible() {
   const q = filters.q.trim().toLowerCase();
+  const scope = $('scope').value;
   return catalog.abilities.filter((a) =>
+    (!scope || (scope === 'live' && a.status === 'live' && (a.kind !== 'move' || a.move || a.action)) || (scope === 'castable' && castable(a)) ||
+      (scope === 'mechanic' && a.kind === 'mechanic') || a.family === scope) &&
     filters.kind.has(a.kind) &&
     (!filters.cast.size || filters.cast.has(a.cast)) &&
     (!filters.pack.size || filters.pack.has(a.pack)) &&
     (!filters.element.size || filters.element.has(a.element)) &&
-    (!q || [a.label, a.hint, a.id, a.pack, a.cast, a.castAnim, a.key, a.element, elements[a.element]?.label].join(' ').toLowerCase().includes(q))
+    (!q || [a.uid, a.label, a.hint, a.id, a.pack, a.family, a.kind, a.cast, a.castAnim, a.key, a.element, elements[a.element]?.label].join(' ').toLowerCase().includes(q))
   );
 }
 function chips(el, entries, set, accents) {
@@ -785,7 +814,17 @@ function render() {
   $('filterCount').hidden = !narrowed;
   $('filterCount').textContent = narrowed ? String(narrowed) : '';
   const list = $('list');
-  if (!items.length) { list.innerHTML = `<p class="note">${emptyCopy()}</p>`; return; }
+  if (!items.length) {
+    list.innerHTML = `<p class="note">${emptyCopy()}</p><button class="btn">Clear filters</button>`;
+    list.querySelector('button').onclick = () => {
+      $('q').value = filters.q = $('scope').value = '';
+      for (const set of [filters.element, filters.pack, filters.cast]) set.clear();
+      Object.keys(KINDS).forEach(kind => filters.kind.add(kind));
+      document.querySelectorAll('.filters [data-v]').forEach(node => node.setAttribute('aria-pressed', !!node.closest('#kindChips')));
+      render();
+    };
+    return;
+  }
   if (filters.view === 'table') {
     list.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Ability</th><th>Element</th>${advanced ? '<th>Pack</th>' : ''}<th>Aim</th><th>Range m</th><th>Circle m</th><th>CD s</th><th>Tried</th></tr></thead><tbody>${
       items.map((a) => `<tr data-uid="${a.uid}" style="--a:${a.accent || 'var(--accent)'}"><td><span class="sw" style="background:${a.accent || '#555'}"></span>${a.label}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
@@ -812,8 +851,7 @@ function render() {
   }
   list.querySelectorAll('[data-uid]').forEach((n) => n.addEventListener('click', () => {
     const a = catalog.abilities.find((x) => x.uid === n.dataset.uid);
-    const browse = $('selectOnly').checked;
-    select(a, { browse, cast: !browse && (castable(a) || a.kind === 'move' || a.kind === 'mechanic') });
+    select(a, { cast: !$('selectOnly').checked && (castable(a) || a.kind === 'move' || a.kind === 'mechanic') });
   }));
   if (current) document.querySelectorAll(`[data-uid="${CSS.escape(current.uid)}"]`).forEach((n) => n.classList.add('sel'));
 }
@@ -825,6 +863,13 @@ function updateTally() {
   const arch = catalog.abilities.filter((a) => a.kind === 'archived').length;
   $('tally').textContent = `${cast.length} castable \u00b7 ${mechanics} mechanics \u00b7 ${ELEMENTS.length} elements \u00b7 ${moves} moves \u00b7 ${arch} archived \u00b7 you've tried ${done}/${cast.length}`;
 }
+$('scope').onchange = () => render();
+$('selectOnly').onchange = () => {
+  if (!$('selectOnly').checked) return;
+  if (gauntlet) $('gauntletBtn').click();
+  if (autoOn) $('autoBtn').click();
+  else if (livePack) send({ matrix: 'stop' });
+};
 $('q').addEventListener('input', (e) => { filters.q = e.target.value; render(); });
 $('viewCards').onclick = () => { filters.view = 'cards'; store.set('view', 'cards'); $('viewCards').setAttribute('aria-pressed', true); $('viewTable').setAttribute('aria-pressed', false); render(); };
 $('viewTable').onclick = () => { filters.view = 'table'; store.set('view', 'table'); $('viewCards').setAttribute('aria-pressed', false); $('viewTable').setAttribute('aria-pressed', true); render(); };
@@ -854,7 +899,7 @@ $('filtersToggle').onclick = () => {
 };
 function typingTarget(el) {
   if (!el) return false;
-  if (el.id === 'q' || el.id === 'presetText' || el.isContentEditable) return true;
+  if (el.id === 'scope' || el.id === 'q' || el.id === 'presetText' || el.isContentEditable) return true;
   return !!(el.closest && el.closest('[contenteditable="true"]'));
 }
 /** Previous (-1) or next (+1) ability in the current filter, wrapping. */
@@ -865,7 +910,7 @@ function step(dir) {
   let i = current ? items.findIndex((a) => a.uid === current.uid) : -1;
   if (dir > 0) i = i < 0 ? 0 : (i + 1) % items.length;
   else i = i < 0 ? items.length - 1 : (i - 1 + items.length) % items.length;
-  select(items[i], { cast: true, scroll: true });
+  select(items[i], { cast: !$('selectOnly').checked, scroll: true });
   return true;
 }
 $('prevBtn').onclick = () => step(-1);

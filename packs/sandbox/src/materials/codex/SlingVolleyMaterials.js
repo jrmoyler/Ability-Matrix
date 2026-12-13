@@ -1327,6 +1327,7 @@ const CRATER_FRAGMENT = /* glsl */ `
     vec2 p = vWorld.xz;
     float dark = 0.0;     // how far the floor is pressed toward the deep tone
     float rim = 0.0;      // heaped, sun-catching dust
+    float slope = 0.0;
     float hot = 0.0;      // glowing seams
     float cover = 0.0;
     for (int i = 0; i < MAX_STONES; i++) {
@@ -1338,7 +1339,7 @@ const CRATER_FRAGMENT = /* glsl */ `
       float grow = 1.0 - exp(-R.z * 14.0);
       vec2 d = p - R.xy;
       float dist = length(d);
-      float cr = s * uCrater * grow;
+      float cr = max(0.001, s * uCrater * grow);
       // The crater: a filled bowl, deepest in the middle, a heaped lip.
       float bowl = 1.0 - smoothstep(cr * 0.15, cr, dist);
       float lip = exp(-pow(abs(dist - cr * 1.05) / max(0.02, cr * 0.22), 2.0));
@@ -1358,7 +1359,13 @@ const CRATER_FRAGMENT = /* glsl */ `
       dark = max(dark, max(bowl, gouge * 0.85));
       dark = max(dark, scuff * 0.55);
       dark = max(dark, crack * 0.9);
-      rim = max(rim, max(lip, gougeLip));
+      // Shade the strongest bank around its own landing point. The old
+      // world-origin normal lit every crater on the same side uniformly.
+      float bank = max(lip, gougeLip);
+      if (bank > rim) {
+        slope = dot(d / max(dist, 0.001), uLightDir.xz);
+        rim = bank;
+      }
       hot = max(hot, (1.0 - smoothstep(0.0, 0.02, crackN)) * crack * T.z);
       cover = max(cover, max(max(bowl, lip), max(max(gouge, gougeLip), max(scuff * 0.8, crack))));
     }
@@ -1373,7 +1380,6 @@ const CRATER_FRAGMENT = /* glsl */ `
     // The heaped lip: lighter dust, not a glowing ring.
     col = mix(col, mix(uColorDeep, uColorTint, 0.24 + 0.24 * grain) * sun, rim * (1.0 - dark) * 0.83);
     // Broken sun-facing bank and a cool lee side survive the dust.
-    float slope = dot(p / max(length(p), 0.001), uLightDir.xz);
     col *= 1.0 + rim * slope * 0.48;
     col += uColorTint * rim * smoothstep(0.1, 0.65, slope) * grain * 0.26;
     float flick = 0.8 + 0.2 * sin(uTime * 7.0 + p.x * 3.0 + p.y * 2.0);

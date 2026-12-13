@@ -123,7 +123,7 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
-  uniform vec3 uBody, uHot, uDark, uReagent;
+  uniform vec3 uBody, uHot, uDark, uReagent, uProduct, uProductHot, uProductDark;
   uniform float uAge, uFade, uRole, uStill, uEnergy, uSurface, uClass;
   varying vec3 vNormal, vView, vLocal;
   varying float vFront;
@@ -144,7 +144,7 @@ const fragmentShader = /* glsl */ `
     vec3 v=normalize(vView);
     vec3 key=normalize(vec3(-.42,.83,.61));
     float diffuse=.22+.78*max(0.,dot(n,key));
-    float rim=pow(1.-abs(dot(n,v)),3.);
+    float rim=pow(max(0.,1.-abs(dot(n,v))),3.);
     float lobe=pow(max(0.,dot(n,normalize(key+v))),mix(11.,74.,uSurface));
     float grain=noise3(vLocal*5.)*.65+noise3(vLocal*19.)*.35;
     float seam=1.-smoothstep(.022,.077,abs(grain-.53));
@@ -154,19 +154,25 @@ const fragmentShader = /* glsl */ `
     // The second substrate remains recognizable at the trailing edge.
     float hinge=smoothstep(.44,.59,vFront+.18*(grain-.5));
     float fusion=smoothstep(.09,.5,t);
+    // The product grows behind the contact seam. In particular Ash Shutter
+    // must pass through fire and light into shadow, a third palette.
+    float solid = smoothstep(.10+.19*vFront,.36+.19*vFront,t);
     vec3 pigment=mix(uBody,uReagent,mix(.88,.34,fusion)*hinge);
+    pigment=mix(pigment,uProduct,solid*.90);
+    vec3 highlight=mix(uHot,uProductHot,solid);
+    vec3 occlusion=mix(uDark,uProductDark,solid);
     // Preserve low values behind the advancing seam, especially on near-white ice.
     pigment*=.56+.44*smoothstep(.04,.72,diffuse);
-    vec3 body=mix(uDark*.61,pigment,clamp(diffuse*(.48+.75*grain),0.,1.));
-    vec3 radiance=uHot*(lobe*.81+rim*.28+seam*(.046+band*.23)+band*.29)*( .66+.34*uEnergy);
+    vec3 body=mix(occlusion*.61,pigment,clamp(diffuse*(.48+.75*grain),0.,1.));
+    vec3 radiance=highlight*(lobe*.81+rim*.28+seam*(.046+band*.23)+band*.29)*( .66+.34*uEnergy);
     float detail=0.;
     float grain2=noise3(vLocal*12.+vNormal*.5);
     if(uClass < .5) { // fissures catch heat under a darkening crust
       float cracks=1.-smoothstep(.025,.105,abs(grain-.53));
-      body*=.48+.72*grain; radiance+=uHot*cracks*(.3+band*.85);
+      body*=.48+.72*grain; radiance+=highlight*cracks*(.3+band*.85);
     } else if(uClass < 1.5) { // fractured mineral laminae
       detail=pow(.5+.5*sin(vLocal.y*35.+grain*13.),7.);
-      body *= .7+.38*grain2; radiance+=uHot*detail*(.17+rim*.6);
+      body *= .7+.38*grain2; radiance+=highlight*detail*(.17+rim*.6);
       if (uSurface>.8) {
         vec3 ray=refract(-v,n,.69);
         vec3 film=.5+.5*cos(dot(ray,vec3(11.,18.,4.))+grain*4.+vec3(.1,.75,1.3));
@@ -175,22 +181,22 @@ const fragmentShader = /* glsl */ `
       }
     } else if(uClass < 2.5) { // routed traces with isolated packets
       float route=1.-smoothstep(.07,.15,abs(fract(vFront*4.)-.5));
-      radiance += uHot*(route*.21+band*(.5+route))*(.72+.28*grain);
+      radiance += highlight*(route*.21+band*(.5+route))*(.72+.28*grain);
     } else if(uClass < 3.5) { // interleaved caustics
       detail = 1.-smoothstep(.03,.15,abs(noise3(vLocal*3.+t*.6)-grain2));
-      body=mix(body,uHot,.14*rim);radiance+=uHot*detail*(.18+.29*band);
+      body=mix(body,highlight,.14*rim);radiance+=highlight*detail*(.18+.29*band);
     } else if(uClass < 4.5) { // vascular lumen underneath the cuticle
       float vein=1.-smoothstep(.015,.09,abs(noise3(vLocal*7.+grain)-.48));
-      body*=.6+.45*grain2;radiance+=uHot*vein*(.15+band*.38);
+      body*=.6+.45*grain2;radiance+=highlight*vein*(.15+band*.38);
     } else if(uClass < 5.5) { // dichroic film
       vec3 film=.55+.45*cos(vec3(0.,2.1,4.2)+rim*8.+grain*3.);
-      radiance+=film*uHot*(.21+rim*.64)*(.55+band*.35);
+      radiance+=film*highlight*(.21+rim*.64)*(.55+band*.35);
     } else if(uClass < 6.5) { // machined metal
       float score=pow(.5+.5*cos(vLocal.x*53.+grain*.9),12.);
-      body*=.66+.35*grain2;radiance+=uHot*(score*.08+lobe*.45);
+      body*=.66+.35*grain2;radiance+=highlight*(score*.08+lobe*.45);
     } else { // accretion bands on occult matter
       detail=pow(.5+.5*cos(length(vLocal.xz)*22.-vLocal.y*4.+grain*4.),6.);
-      body*=.6+.47*grain;radiance+=uHot*(.12+band*.3)*detail;
+      body*=.6+.47*grain;radiance+=highlight*(.12+band*.3)*detail;
     }
     // A dark leading cut and coloured afterglow separate the reactants
     // even where their broad highlights would otherwise meet at white.
@@ -200,17 +206,17 @@ const fragmentShader = /* glsl */ `
     float ember = 1.-smoothstep(.004,.018+footprint,abs(offsetFront+.015));
     float relief = (1.-smoothstep(.04,.16,footprint))*(1.-smoothstep(.56,.88,t));
     body *= 1.-.47*incision*relief;
-    radiance = radiance*(1.-.55*incision*relief) + mix(uHot,uReagent,.38)*ember*relief*.48;
+    radiance = radiance*(1.-.55*incision*relief) + mix(highlight,uReagent,.38)*ember*relief*.48;
     // Termination is a change of state (crust, soot, collapsed void), not the same pigment fading out.
     float settle=smoothstep(.58,.94,t);
-    body=mix(body,uDark*(.28+.45*grain),settle*.78);
+    body=mix(body,occlusion*(.28+.45*grain),settle*.78);
     radiance*=1.-settle*.55;
     if(uClass>6.5){
-      body=mix(uDark*.12,body,.42);
-      radiance+=uHot*rim*(.42+.35*(1.-settle));
+      body=mix(occlusion*.12,body,.42);
+      radiance+=highlight*rim*(.42+.35*(1.-settle));
     }
     float edge=1.-smoothstep(.01,.09,abs(vFront-fusion));
-    radiance+=uHot*edge*(1.-fusion)*.59;
+    radiance+=highlight*edge*(1.-fusion)*.59;
     gl_FragColor=vec4(body+radiance,uFade);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -282,6 +288,9 @@ function createSlot(group, ground, accentGeometry) {
     uLink: {value: 0},
     uBody: {value: new Color()},
     uReagent: {value: new Color()},
+    uProduct: {value: new Color()},
+    uProductHot: {value: new Color()},
+    uProductDark: {value: new Color()},
     uHot: {value: new Color()},
     uDark: {value: new Color()},
     uAge: {value: 0},
@@ -311,6 +320,7 @@ function createSlot(group, ground, accentGeometry) {
       uClass: u.uClass,
       uHot: u.uHot,
       uReagent: u.uReagent,
+      uProduct: u.uProduct,
       uRole: u.uRole,
     },
     transparent: true,
@@ -318,7 +328,7 @@ function createSlot(group, ground, accentGeometry) {
     vertexShader:
       'varying vec2 vUV; void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `varying vec2 vUV;uniform float uOpacity;uniform vec3 uTint;
-    uniform float uClass,uAge,uStill,uRole;uniform vec3 uHot,uReagent;
+    uniform float uClass,uAge,uStill,uRole;uniform vec3 uHot,uReagent,uProduct;
     void main(){
       vec2 p=(vUV-.5)*2.;float d=dot(p,p);
       float age=mix(uAge,.47,uStill);
@@ -341,7 +351,9 @@ function createSlot(group, ground, accentGeometry) {
       if(uRole>1.5) locus=1.-locus;
       float trace=(1.-smoothstep(.03,.13,abs(axis-locus)))*(1.-smoothstep(.3,.58,age));
       vec3 residue=mix(uTint,uReagent,.42*(1.-smoothstep(.1,.6,age)));
-      vec3 relief=mix(residue,uHot,mask*(.24+.43*front)+trace*.22);
+      // Only the channels left in the contact print retain the new pigment.
+      vec3 inlay=mix(uHot,uProduct,smoothstep(.25,.66,age));
+      vec3 relief=mix(residue,inlay,mask*(.24+.43*front)+trace*.22);
       gl_FragColor=vec4(relief,alpha);
     #include <colorspace_fragment>
     }`,
@@ -481,7 +493,12 @@ export class ReactionPresentation {
     foot.rotation.z = mesh.rotation.y;
     foot.scale.setScalar(mesh.scale.x);
     u.uBody.value.copy(continuing ? slot.previous : slot.target);
-    const partner=byId.get(id)?.inputs.find(e=>e!==element && Object.hasOwn(LOOK,e));
+    const definition = byId.get(id);
+    const partner = definition?.inputs.find(e => e !== element && Object.hasOwn(LOOK, e));
+    const product = LOOK[definition?.products[0]?.element] ?? LOOK[element];
+    u.uProduct.value.set(product.mid);
+    u.uProductHot.value.set(product.hot);
+    u.uProductDark.value.set(product.dark);
     u.uReagent.value.set(LOOK[partner ?? element].mid);
     u.uHot.value.set(LOOK[element].hot);
     u.uDark.value.set(LOOK[element].dark);

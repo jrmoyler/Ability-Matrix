@@ -1,11 +1,13 @@
+import { ELEMENT_GROUPS } from '../packs/sandbox/src/config/elements.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { contactMark } from '../packs/sandbox/src/foundry/contactMarks.js';
 
 test('receiver imprints use bounded, deterministic and distinct ground triangles', () => {
   const profiles = new Set();
-  for (const element of ['arcane', 'motion', 'storm', 'crystal', 'time']) {
-    const geo = contactMark(element), copy = contactMark(element);
+  for (const { id: element } of ELEMENT_GROUPS) {
+    const geo = contactMark(element),
+      copy = contactMark(element);
     const p = geo.attributes.position;
     assert.deepEqual(p.array, copy.attributes.position.array);
     assert.ok(p.count > 0 && p.count <= 384 && p.count % 3 === 0);
@@ -17,6 +19,6 @@ test('receiver imprints use bounded, deterministic and distinct ground triangles
     geo.dispose();
     copy.dispose();
   }
-  assert.equal(profiles.size, 5);
-  assert.equal(contactMark('water'), null);
+  assert.equal(profiles.size, 23);
+  assert.equal(contactMark('unknown'), null);
 });

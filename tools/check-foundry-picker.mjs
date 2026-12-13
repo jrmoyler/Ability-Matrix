@@ -1,0 +1,77 @@
+import { createRequire } from 'node:module';
+import { preview } from 'vite';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const server = await preview({ root: 'packs/sandbox', build: { outDir: process.env.SANDBOX_DIST || 'dist' }, preview: { port: 5374 } });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+  args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+});
+try {
+  const page = await browser.newPage({ viewport: { width: 640, height: 440 } });
+  page.on('pageerror', (e) => console.log(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error') console.log(m.text().slice(0, 200));
+  });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  // Freeze the automatic rendering loop once the first combat frame exists.
+  await page.addInitScript(() => {
+    const freeze = () => {
+      if (window.matrix?.territory && window.app?.elapsed > 0) app.stop();
+      else requestAnimationFrame(freeze);
+    };
+    requestAnimationFrame(freeze);
+  });
+  await page.goto(server.resolvedUrls.local[0], { timeout: 120000 });
+  await page.waitForFunction(() => window.app?.elapsed > 0 && window.matrix?.territory, null, { timeout: 120000 });
+  console.log('Arena ready');
+  const labs = page.locator('.hud-labs__toggle');
+  if (await labs.isVisible()) await labs.click();
+  await page.getByRole('button', { name: 'Live casts', exact: true }).click();
+  await page.waitForSelector('#foundry-live');
+  const results = await page.evaluate(() => {
+    const manager = app.combat.manager;
+    const panel = document.querySelector('#foundry-live');
+    const picker = panel.querySelector('select');
+    const button = name => [...panel.querySelectorAll('button')].find(b => b.textContent === name);
+    const ids = [...picker.options].map(o => o.value);
+    const results = [];
+    // Fixed target layout and reset between trials. The real manager, picker,
+    // contact events and Three.js presentation update run for every cast.
+    const caster = manager.entities.get('caster');
+    const dummy = app.dummies.slots.find(s => !s.external && s.dummy.alive).dummy;
+    const target = manager.entities.get(app.combat._dummyId(dummy));
+    for (const uid of ids) {
+      for (const e of [caster, target]) {
+        manager.setAlive(e.id, false);
+        manager.setAlive(e.id, true);
+      }
+      manager.catalyst.reset();
+      app.worldState.reset();
+      manager.setPosition(target.id, caster.position[0], 0, caster.position[2] - 3);
+      manager.mechanics.actor('caster').energy = 100;
+      picker.value = uid;
+      picker.dispatchEvent(new Event('change'));
+      const healing = !button('Deploy ally').hidden;
+      if (healing) button('Deploy ally').click();
+      button('Cast').click();
+      for (let i = 0; i < 140; i++) {
+        manager.advance();
+        app.foundryLive.update();
+        manager.drain();
+      }
+      const events = app.foundryLive.trace().filter(e => e.uid === uid);
+      const hit = events.find(e => e.type === (healing ? 'heal' : 'damage') && e.amount > 0);
+      results.push({ uid, hit: hit?.amount, issue: hit ? undefined : [panel.querySelector('[role=status]').textContent, events] });
+      button('Cancel casts').click();
+    }
+    return results;
+  });
+  const failed = results.filter(r => !r.hit);
+  console.log(JSON.stringify({ count: results.length, failed, errors }));
+  if (new Set(results.map(r => r.uid)).size !== 69 || failed.length || errors.length)
+    throw Error('Incomplete Foundry picker coverage');
+} finally {
+  await browser.close();
+  server.httpServer.close();
+}

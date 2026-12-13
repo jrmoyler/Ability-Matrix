@@ -85,3 +85,39 @@ test('Smart Seeker draws four right angles around the receiver', () => {
     view.dispose();
   }
 });
+
+test('fully faded instances cannot resurrect previous-frame geometry from a pooled slot', (t) => {
+  const view = new MetamorphosisPresentation(new Scene());
+  t.after(() => view.dispose());
+  const p = view.paint;
+  const point = view.root.position;
+  const colour = view.pal('tech').a;
+  const draw = alpha => {
+    p.begin();
+    p.glow(point, 1, colour, alpha);
+    p.smoke(point, 1, colour, alpha);
+    p.seg(point, point, colour, alpha);
+    p.blade(point, point, point, colour, colour, alpha);
+    p.ring(point, point, 1, .1, colour, alpha);
+    p.ring(point, point, 0, .1, colour, 1);
+    p.flush();
+    return p.counts();
+  };
+  assert.deepEqual(draw(1), {glows:1, smokes:1, segs:1, blades:1, shards:0, rings:1});
+  assert.deepEqual(draw(.001), {glows:0, smokes:0, segs:0, blades:0, shards:0, rings:0});
+});
+
+test('short-lived carriers start with a full topology and readable scale at 120 Hz', (t) => {
+  const view = new MetamorphosisPresentation(new Scene(), {reducedMotion: () => false});
+  t.after(() => view.dispose());
+  const id = 'tech/smart-seeker';
+  const { carrier, successes } = runProbe(id, { registry });
+  const sim = createSimulation({ genomes: registry, seed: 7 });
+  sim.engine.arm('caster', [id]);
+  const uid = sim.cast(carrier.uid, { castId: 'probe', direction: PROBES[id].carrier.direction ?? [0, 1] });
+  sim.run(successes[0].tick);
+  view.sync(sim.engine, 1/120);
+  const rec = view.records.get(uid);
+  assert.equal(rec.shape.reduce((a,b) => a+b), 1);
+  assert.ok(rec.mesh.scale.x > .5 * rec.body);
+});

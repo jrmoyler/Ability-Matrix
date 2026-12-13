@@ -165,6 +165,7 @@ export class PostProcessing {
     u.uFlashColor.value.copy(flash.color);
 
     this.distortionPass.uniforms.uScale.value = post.enabled ? post.distortion : 0;
+    this.distortionPass.uniforms.uRollOff.value = post.enabled;
     // Keep the HDR boundary even when distortion is off. The shader skips
     // its warp sample at zero scale and still feeds finite color to OutputPass.
   }

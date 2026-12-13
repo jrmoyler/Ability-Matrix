@@ -19,7 +19,7 @@ import { createGenomeRegistry } from './genome.js';
 import { createSimulation } from './simulation.js';
 import { compatibilityMatrix, CODE_STATUS } from './compatibility.js';
 import { SCENARIOS } from './scenarios.js';
-import { PROBES, pickCastable } from './probes.js';
+import { PROBES, pickCastable, probeCarrier } from './probes.js';
 import { createMutationStage } from './labStage.js';
 import { PALETTE } from './presentation.js';
 import './lab.css';
@@ -67,6 +67,7 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
   </fieldset>
   <fieldset><legend>Modifiers</legend>
     <div class="ml-row"><label>Family<select data-family><option value="">All 15 families</option></select></label><label>Application<select data-order><option value="simultaneous">Simultaneous</option><option value="sequential">Sequential</option></select></label></div>
+    <button data-equip>Equip carrier and modifiers in arena</button>
     <div class="ml-mods" role="group" aria-label="Signature modifiers"></div>
   </fieldset>
   <fieldset><legend>Second cast (collision)</legend>
@@ -96,7 +97,7 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
   find('[data-r1]').value = 'fire'; find('[data-r2]').value = 'nature';
   for (const f of FAMILIES) find('[data-family]').add(new Option(`${f} (${graph.definitions.filter(d => d.family === f).length})`, f));
   for (const s of SCENARIOS) find('[data-scenario]').add(new Option(`Scenario · ${s.title}`, 'scenario:' + s.id));
-  for (const id of Object.keys(PROBES)) find('[data-scenario]').add(new Option(`Probe · ${graph.lookup(id).name} (${id})`, 'probe:' + id));
+  for (const id of Object.keys(PROBES)) find('[data-scenario]').add(new Option(`Mutation · ${graph.lookup(id).name} (${id})`, 'probe:' + id));
   for (const g of castables) find('[data-other]').add(new Option(`${g.uid} · ${g.element} ${g.delivery}`, g.uid));
 
   // ---------------------------------------------------------------- state
@@ -128,6 +129,7 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
       const label = el('label', '', 'ml-mod ml-' + st.status);
       const input = Object.assign(document.createElement('input'), { type: 'checkbox', value: d.id, checked: checked.has(d.id) });
       input.disabled = st.status === 'unsupported';
+      if (input.disabled) input.checked = false;
       label.title = `${d.consequence}\n${STATUS_LABEL[st.status]}${st.reasons.length ? ': ' + st.reasons.join('; ') : ''}\nCounterplay (${d.counterplay.mechanism}): ${d.counterplay.text}`;
       const sw = el('i'); sw.style.background = hex(PALETTE[d.element][0]);
       label.append(input, sw, el('span', d.name), el('small', `${d.kind} · ${d.family} · ${STATUS_LABEL[st.status]}`));
@@ -307,12 +309,16 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
     } else if (kind === 'probe') {
       const p = PROBES[id];
       const def = graph.lookup(id);
-      find('[data-element]').value = p.carrier.element; fillCastables();
+      find('[data-family]').value = '';
+      find('[data-element]').value = p.carrier.element;
+      fillCastables();
+      const uid = probeCarrier(registry, p.carrier);
+      find('[data-castable]').value = uid;
+      fillModifiers();
       for (const i of find('.ml-mods').querySelectorAll('input')) i.checked = i.value === id;
       for (const w of p.world ?? []) record('seed', { element: w.element, position: w.position, radius: w.radius ?? 2.5, intensity: w.intensity ?? 1.5, adjustment: w.adjustment ?? null });
       record('arm', { owner: 'caster', ids: [id] });
       // same carrier choice as the headless probe runner, so the Lab reproduces the tested case
-      const uid = (p.carrier.uid && registry.get(p.carrier.uid) ? p.carrier.uid : null) ?? pickCastable(registry, p.carrier.element, p.carrier.deliveries)?.uid;
       record('cast', { uid, castId: 'probe', owner: 'caster', position: p.carrier.position ?? [0, 0, 0], direction: p.carrier.direction ?? [0, 1] });
       selected = 'm:probe';
       if (p.other) {
@@ -558,6 +564,29 @@ export function installMetamorphosisLab(app = {}, { registry = createGenomeRegis
   function stop() { cancelAnimationFrame(frame); playing = false; last = 0; stage?.dispose(); stage = null; }
   function close() { if (shell.open) { shell.close(); stop(); } }
 
+  const equip = find('[data-equip]');
+  equip.hidden = !live || !app.select;
+  equip.onclick = async () => {
+    const uid = find('[data-castable]').value;
+    const ids = armed();
+    if (!ids.length) { status.textContent = 'Choose a compatible modifier first'; return; }
+    if (!app.combat.enabled || app.duel?.mode === 'duel') {
+      status.textContent = 'Enable combat in the practice arena first';
+      return;
+    }
+    equip.disabled = true;
+    try {
+      window.matrix?.stopAuto?.();
+      await app.select(uid);
+      if (app.slot?.uid !== uid) throw new Error('Carrier unavailable');
+      live.rearm(ids);
+      if (window.parent !== window)
+        window.parent.postMessage({matrix: 'carrierEquipped', uid}, location.origin);
+      close();
+      app.hud?.showToast(uid + ' · ' + ids.length + ' modifiers armed');
+    } catch (error) { status.textContent = error.message; }
+    finally { equip.disabled = false; }
+  };
   launcher.onclick = open;
   shell.addEventListener('close', () => { if (!shell.open) stop(); });
   shell.addEventListener('keydown', ev => ev.stopPropagation());

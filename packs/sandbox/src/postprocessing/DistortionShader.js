@@ -11,7 +11,8 @@ export const DistortionShader = {
   uniforms: {
     tDiffuse: { value: null },
     tDistortion: { value: null },
-    uScale: { value: 0.03 }
+    uScale: { value: 0.03 },
+    uRollOff: { value: false }
   },
 
   vertexShader: /* glsl */ `
@@ -26,6 +27,7 @@ export const DistortionShader = {
     uniform sampler2D tDiffuse;
     uniform sampler2D tDistortion;
     uniform float uScale;
+    uniform bool uRollOff;
     varying vec2 vUv;
 
     // This resample is also the last HDR write before bloom. A non-finite
@@ -46,7 +48,17 @@ export const DistortionShader = {
         }
       }
       vec4 source = texture2D(tDiffuse, uv);
-      gl_FragColor = vec4(bloomChannel(source.r), bloomChannel(source.g), bloomChannel(source.b), 1.0);
+      vec3 hdr = vec3(bloomChannel(source.r), bloomChannel(source.g), bloomChannel(source.b));
+      // Overlapping additive casts feed the bloom pyramid before ACES sees
+      // them. Preserve ordinary light and roll only hot cores toward 5 HDR.
+      // A single gain retains elemental hue, unlike a per-channel clamp.
+      if (uRollOff) {
+        float peak = max(hdr.r, max(hdr.g, hdr.b));
+        float excess = max(0.0, peak - 2.0);
+        float compressed = 2.0 + 3.0 * excess / (3.0 + excess);
+        hdr *= compressed / max(2.0, peak);
+      }
+      gl_FragColor = vec4(hdr, 1.0);
     }
   `
 };

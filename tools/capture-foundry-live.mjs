@@ -33,7 +33,7 @@ try {
     const m = app.combat.manager;
     app.time.wallDelta = 1 / 30;
     m._acc = 0;
-    const buttons = document.querySelectorAll('[aria-label="Foundry live"] button');
+    const buttons = document.querySelectorAll('[aria-label="Foundry live"] details button');
     const images = [],
       samples = [];
     for (let i = 0; i < 55; i++) {

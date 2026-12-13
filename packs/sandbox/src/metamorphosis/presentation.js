@@ -122,6 +122,7 @@ const bodyVertex = /* glsl */ `
 
 const bodyFragment = /* glsl */ `
   uniform vec3 uColorA, uColorB, uColorC;
+  uniform float uRing;
   uniform float uTime, uMix, uEnergy, uStability, uMorph, uEthereal, uDissolve, uStill, uSeed, uOpacity, uGrey, uWide;
   varying vec3 vNormalW, vViewW, vLocal, vSurface;
   varying float vFacet;
@@ -132,6 +133,10 @@ const bodyFragment = /* glsl */ `
     vec3 flatN = normalize(cross(dFdx(vSurface), dFdy(vSurface)));
     nrm = normalize(mix(nrm, flatN * sign(dot(flatN, v)), vFacet * .85));
     float fres = pow(max(0., 1. - abs(dot(nrm, v))), 2.2);
+    // Preserve a shaded flank beneath the rim so overlapping bodies read
+    // as separate volumes. Keep the light fixed in world space.
+    vec3 key = normalize(vec3(-.48,.81,.39));
+    float relief = smoothstep(-.45,.87,dot(nrm,key));
     float flow = (1. - uStill) * uTime * 1.6;
     float n1 = vnoise(vLocal * 4.2 + vec3(0., 0., -flow) + uSeed);
     float n2 = vnoise(vLocal * 9.5 + vec3(flow * .6, 0., 0.) + uSeed * 1.7);
@@ -150,7 +155,7 @@ const bodyFragment = /* glsl */ `
     float pixel = max(.012,fwidth(fault));
     float fissure = abs(fract(fault)-.5);
     float crack = (1.-smoothstep(.01,.01+pixel,fissure))*(1.-smoothstep(.06,.36,pixel));
-    col *= .82 + .24*n1;
+    col *= (.82 + .24*n1) * mix(.54, 1.04, relief);
     col += core*(crack*(1.-uStability)*.93 + joinLight*.48);
     float sweep = (1.-smoothstep(0.,.1,abs(fract(vLocal.z*.5+.5-uMorph)-.5)))*uMorph;
     col = mix(col, core * 1.3, sweep * .8);
@@ -164,6 +169,10 @@ const bodyFragment = /* glsl */ `
     float wideLift = ridges * (1. - .62 * uWide);
     alpha=mix(alpha, .26+.16*wideLift+.07*n2,uWide*(1.-uEthereal));
     col=mix(col, body*(.2+.5*n1+.4*wideLift)+core*.06*smoothstep(.92,1.,field),uWide);
+    // An annular mutation must leave its centre open even at maximum size.
+    float innerEdge = smoothstep(.54, .67, field);
+    alpha *= mix(1., innerEdge, uRing);
+    col += uRing * core * .32 * (1.-smoothstep(.01,.065,abs(field-.66)));
     float peak = max(col.r, max(col.g, col.b));
     col = mix(col, col * (0.82 / max(peak, 0.82)), uWide * step(0.82, peak));
     float d = n1 * .6 + n2 * .4;
@@ -423,22 +432,26 @@ class Painter {
     this.pools = [this.glows, this.smokes, this.segs, this.blades, this.shards, this.rings];
     this._a = new Vector3(); this._b = new Vector3(); this._c = new Vector3(); this._d = new Vector3();
   }
+  // Cull before reserving a slot. An unfilled slot draws last frame’s geometry.
   begin() { for (const p of this.pools) p.n = 0; }
   flush() { for (const p of this.pools) p.flush(); }
   counts() { return Object.fromEntries(['glows', 'smokes', 'segs', 'blades', 'shards', 'rings'].map(k => [k, this[k].n])); }
 
   glow(p, size, color, alpha = 1) {
-    const i = this.glows.next(); if (i < 0 || alpha <= 0.003) return;
+    if (alpha <= 0.003) return;
+    const i = this.glows.next(); if (i < 0) return;
     const A = this.glows.arrays;
     A.aPos.set([p.x, p.y, p.z], i * 3); A.aSize[i] = size; A.aCol.set([color.r, color.g, color.b, alpha], i * 4);
   }
   smoke(p, size, color, alpha = 1) {
-    const i = this.smokes.next(); if (i < 0 || alpha <= 0.003) return;
+    if (alpha <= 0.003) return;
+    const i = this.smokes.next(); if (i < 0) return;
     const A = this.smokes.arrays;
     A.aPos.set([p.x, p.y, p.z], i * 3); A.aSize[i] = size; A.aCol.set([color.r, color.g, color.b, alpha], i * 4);
   }
   seg(a, b, color, alpha = 1, w0 = 0.05, w1 = w0) {
-    const i = this.segs.next(); if (i < 0 || alpha <= 0.003) return;
+    if (alpha <= 0.003) return;
+    const i = this.segs.next(); if (i < 0) return;
     const A = this.segs.arrays;
     A.aA.set([a.x, a.y, a.z], i * 3); A.aB.set([b.x, b.y, b.z], i * 3); A.aCol.set([color.r, color.g, color.b, alpha], i * 4); A.aW.set([w0, w1], i * 2);
   }
@@ -478,7 +491,8 @@ class Painter {
   }
   /** A tapered tongue/spike from base along dir (length = |dir|), half width = |side|. rigid: no flicker. */
   blade(base, dir, side, colA, colB, alpha = 1, seed = 0.5, rigid = false) {
-    const i = this.blades.next(); if (i < 0 || alpha <= 0.003) return;
+    if (alpha <= 0.003) return;
+    const i = this.blades.next(); if (i < 0) return;
     const A = this.blades.arrays;
     A.aPos.set([base.x, base.y, base.z], i * 3); A.aDir.set([dir.x, dir.y, dir.z], i * 3); A.aSide.set([side.x, side.y, side.z], i * 3);
     A.aColA.set([colA.r, colA.g, colA.b, alpha], i * 4); A.aColB.set([colB.r, colB.g, colB.b, rigid ? 2 + seed : seed % 1], i * 4);
@@ -490,7 +504,8 @@ class Painter {
   }
   /** Ring in the plane with normal n. thick ≥ 1 fills a disc. dashes: count, phase, duty. */
   ring(p, n, radius, thick, color, alpha = 1, dashes = 0, phase = 0, duty = 0.5) {
-    const i = this.rings.next(); if (i < 0 || alpha <= 0.003 || radius <= 0) return;
+    if (alpha <= 0.003 || radius <= 0) return;
+    const i = this.rings.next(); if (i < 0) return;
     const A = this.rings.arrays;
     A.aPos.set([p.x, p.y, p.z], i * 3); A.aN.set([n.x, n.y, n.z], i * 3); A.aR.set([radius, thick], i * 2);
     A.aCol.set([color.r, color.g, color.b, alpha], i * 4); A.aDash.set([dashes, phase, duty], i * 3);
@@ -684,13 +699,16 @@ export class MetamorphosisPresentation {
       target.set(inst.origin[0] + dx * len / 2, height, inst.origin[2] + dz * len / 2);
     }
     rec.len = topo === 'front' ? Math.max(2, ph.spatial.length || 2) : len;
+    // Initializing both the topology and scale from zero made the projected
+    // size quadratic in frame time, hiding short casts at high refresh rates.
+    const born = rec.topo == null;
     rec.topo = topo;
     rec.delivery = ph.delivery;
     rec.flat = ['disc', 'ring', 'front'].includes(topo) || ['field', 'aura'].includes(ph.delivery);
     if (!rec.pos) rec.pos = target.clone();
     rec.pos.lerp(target, ease);
     const goal = SHAPE_OF[topo] ?? SHAPE_OF.point;
-    for (let i = 0; i < 4; i++) rec.shape[i] += (goal[i] - rec.shape[i]) * (still ? 1 : 1 - Math.exp(-dt * 5));
+    for (let i = 0; i < 4; i++) rec.shape[i] += (goal[i] - rec.shape[i]) * (still || born ? 1 : 1 - Math.exp(-dt * 5));
     u.uShape.value.set(rec.shape);
     u.uRing.value += ((topo === 'ring' ? 1 : 0) - u.uRing.value) * ease;
     const energy = Math.min(1.6, ph.energetic.energy / MICRO);
@@ -706,8 +724,9 @@ export class MetamorphosisPresentation {
     const sx = topo === 'front' ? rec.len / 2 : core;
     const sz = len ? len / 2 : core;
     const snap = this._snap?.delete(rec.id) ?? false;
-    rec.scale.lerp(this._v.set(sx, rec.flat ? 1 : core, sz), still || snap ? 1 : 1 - Math.exp(-dt * 6));
+    rec.scale.lerp(this._v.set(sx, rec.flat ? 1 : core, sz), still || snap ? 1 : 1 - (born ? .42 : 1) * Math.exp(-dt * 6));
     const yaw = Math.atan2(dx, dz);
+    if (born) rec.yaw = yaw;
     rec.yaw += (((yaw - rec.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * ease;
     rec.mesh.position.copy(rec.pos);
     rec.mesh.rotation.set(0, rec.yaw, 0);
@@ -806,7 +825,7 @@ export class MetamorphosisPresentation {
     } else if (rec.flat) {
       const R = rec.body;
       P.ring(at, UP, R * 1.05, 0.06, rec.colA, 0.68 * fade);
-      P.ring(at, UP, R, 1, rec.colA, 0.32 * fade);
+      P.ring(at, UP, R, rec.topo === 'ring' ? .35 : 1, rec.colA, 0.32 * fade);
     } else {
       P.ring(at, UP, rec.body * 1.7, 1, rec.colA, 0.28 * fade);
       P.glow(rec.pos, rec.body * 2.6, rec.colA, 0.38 * fade);
@@ -1451,24 +1470,46 @@ const PAYOFF = {
       P.seg(from, to, rec.colB, .62 * fade, .075, .005);
     }
   },
-  lock({ rec, P, fade, anim, self, inst }, m, age) {
+  lock({ rec, P, fade, still, self, inst }, m, age) {
     const target = self.positionOf(m.detail?.targetId ?? inst?.phenotype?.targeting?.targetId);
     if (!target) return;
     // sightline then reticle brackets closing on the target
-    const n = 14;
-    for (let i = 0; i < n; i += 2) P.seg(V().lerpVectors(rec.pos, target, i / n), V().lerpVectors(rec.pos, target, (i + 1) / n), rec.colB, .9 * fade, .047);
+    // Smart Seeker hands off a packet train. Sightline Lock keeps one
+    // continuous optical path with two apertures framing the focal plane.
+    const seeker = m.mutationId === 'tech/smart-seeker';
+    const distance = rec.pos.distanceTo(target);
+    if (distance > .12) {
+      const bearing = V().subVectors(target, rec.pos).normalize();
+      if (seeker) {
+        const count = Math.min(12, Math.max(3, Math.ceil(distance / .52)));
+        const phase = still ? .65 : (age / 18) % 1;
+        for (let i = 0; i < count; i++) {
+          const f = i / count;
+          const weight = Math.max(0, 1 - Math.abs(phase - f) * 4);
+          P.seg(V().lerpVectors(rec.pos, target, f), V().lerpVectors(rec.pos, target, f + .67 / count),
+            rec.colB, (.58 + .42 * weight) * fade, .052 + .046 * weight, .035);
+        }
+      } else {
+        P.seg(rec.pos, target, rec.colB, .76 * fade, .075, .024);
+        for (const f of [.33, .68]) P.ring(V().lerpVectors(rec.pos, target, f), bearing, .34 * (1 - f), .25, rec.colB, .86 * fade);
+      }
+    }
     // Keep the target visible between the four brackets.
     P.ring(V().copy(target).setY(.06), UP, .82, .12, rec.colA, .85 * fade, 4, 0, .68);
-    const close = 1.62 - 0.72 * smooth(age / 10);
+    const acquired = still ? 1 : smooth(age / 10);
+    const close = 1.62 - 0.72 * acquired;
     for (let k = 0; k < 4; k++) {
-      const a = k * Math.PI / 2 + Math.PI / 4 + (1 - smooth(age / 10)) * 0.8;
+      const a = k * Math.PI / 2 + Math.PI / 4 + (1 - acquired) * 0.8;
       const c = V().copy(target).add(V().set(Math.cos(a) * close, 0, Math.sin(a) * close));
       const t1 = V().set(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.42);
       // Fold both arms inward to make a right angle in the target plane.
       const elbow = V().copy(c).lerp(target, 0.42 / close);
       P.seg(V().copy(elbow).add(t1), c, rec.colB, fade, 0.095);
       P.seg(V().copy(elbow).sub(t1), c, rec.colB, fade, 0.095);
-      P.seg(c, V().copy(c).setY(c.y + 0.56), rec.colB, fade, 0.075);
+      if (seeker) {
+        P.seg(c, V().copy(c).setY(c.y + .48), rec.colA, fade, .11, .035);
+        P.glow(c, .42, rec.colA, .86 * fade);
+      }
     }
   },
   reshape({ rec, P, fade, anim, self }, m) {
@@ -1603,6 +1644,26 @@ const STAGE = {
     const span = rec?.body ?? .4;
     P.ring(V().copy(at).setY(Math.max(.05, at.y)), UP, span + k * Math.min(1.4, span * 3), .08, col.b, .72 * (1 - p));
     P.glow(at, Math.min(1.4, (rec?.body ?? 0.4) * (2.6 - k)), col.b, 0.6 * (1 - p));
+    // A short-lived victim can disappear before its persistent payoff.
+    // Leave the conversion aperture or torn edges at the contact point.
+    if (def?.id === 'void/hollow-conversion') {
+      const aperture = 1.32 - .65 * smooth(k);
+      const centre = V().copy(s.at).setY(Math.max(.55, s.at.y));
+      for (const sign of [-1, 1]) {
+        const normal = V().set(.62 * sign, .65, .42).normalize();
+        P.ring(centre, normal, aperture, .14, col.b, .94 * (1 - p), 3, sign * k, .78);
+      }
+      P.smoke(centre, aperture * .88, col.a, .7 * (1 - p));
+    } else if (def?.id === 'void/entropic-sink') {
+      for (let i = 0; i < 9; i++) {
+        const angle = i * 2.39996;
+        const radius = (.84 + .94 * hash(i)) * (1 - .77 * k);
+        const tip = V().copy(s.at).setY(.08).addScaledVector(V().set(Math.cos(angle), 0, Math.sin(angle)), radius);
+        const edge = V().copy(tip).add(V().set(.5 * Math.cos(angle + .85), .42 + .6 * hash(i + 2), .5 * Math.sin(angle + .85)));
+        P.seg(edge, tip, col.b, .87 * (1 - p), .013, .10);
+        P.glow(tip, .5, col.b, .67 * (1 - p));
+      }
+    }
     // the cause: another cast (contact) is linked to the subject
     const hist = rec?.inst?.mutations?.history;
     const carrierId = hist?.length ? hist[hist.length - 1].carrierId : null;

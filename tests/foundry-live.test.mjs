@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DOMAINS } from '../packs/sandbox/src/sovereignty/catalog.js';
-import { attachFoundry, fixtures } from '../packs/sandbox/src/foundry/live.js';
+import { attachFoundry, fixtures, liveCatalog, liveSlots } from '../packs/sandbox/src/foundry/live.js';
 import { createSimulation } from '../packs/sandbox/src/metamorphosis/simulation.js';
 import { TerritoryHost } from '../packs/sandbox/src/sovereignty/host.js';
 import { MechanicSystems } from '../packs/sandbox/src/combat/ucsm/mechanics/MechanicSystems.js';
@@ -34,11 +34,13 @@ function arena(slots = fixtures) {
   return { m, territory, systems, live, world, enemy, ally, step, catalyst };
 }
 
-test('seven live slots first, then every other shipped blueprint in an explicit test slot', () => {
+test('all 69 picker entries cast through the unrestricted shipped catalog', () => {
   const catalog = BLUEPRINTS.map((b) => compile(b).definition);
   assert.equal(new Set(catalog.map((d) => d.uid)).size, 69);
-  for (const uid of [...fixtures, ...catalog.map((d) => d.uid).filter((id) => !fixtures.includes(id))]) {
-    const { live, step, m, ally } = arena([uid]);
+  assert.deepEqual(new Set(liveSlots), new Set(catalog.map(d => d.uid)));
+  assert.equal(liveCatalog.length, 69);
+  for (const { uid } of liveCatalog) {
+    const { live, step, m, ally } = arena(liveSlots);
     const d = catalog.find((d) => d.uid === uid);
     assert.ok(live.cast(uid).ok, uid);
     step(250);
@@ -201,4 +203,35 @@ test('cancel after release removes the projectile and preserves the debit', () =
   step(12);
   assert.equal(enemy.health, 5);
   assert.deepEqual(live.view(), []);
+});
+
+test('the default roster preserves a pending cast, cooldown and replay across picker changes', () => {
+  const { m, live: restricted, step } = arena();
+  restricted.dispose();
+  const live = attachFoundry(m);
+  const support = 'foundry/brine-stitch';
+  const quick = fixtures[0];
+  assert.equal(live.cast('foundry/unshipped').reason, 'ineligible');
+  assert.ok(live.cast(quick).ok);
+  step(12);
+  assert.ok(live.cast(quick).ok);
+  step(12);
+  assert.ok(live.cast(support).ok);
+  assert.ok(live.view().some(c => c.compiled.definition.uid === support));
+  live.cancel();
+  assert.equal(live.cast(quick).reason, 'cooldown');
+  assert.deepEqual(live.commands().filter(c => !c.cancel).map(c => c.uid), [quick, quick, support]);
+  live.dispose();
+});
+
+test('orbit casts begin on the targeted side of the caster', () => {
+  for (const uid of ['foundry/borrowed-angle', 'foundry/apsis-needle']) {
+    for (const [x, z] of [[0, 3], [0, -3], [3, 0], [-3, 0]]) {
+      const { live, m, enemy, step } = arena(liveSlots);
+      m.setPosition(enemy.id, x, 0, z);
+      assert.ok(live.cast(uid, enemy.id).ok);
+      step(30);
+      assert.ok(enemy.health < 5, uid + ' at ' + [x, z]);
+    }
+  }
 });

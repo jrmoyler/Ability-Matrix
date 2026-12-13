@@ -24,16 +24,22 @@ const catalog = new Map(
     return [c.definition.uid, c];
   }),
 );
+// Public picker metadata is detached from the compiled combat definitions.
+export const liveCatalog = Object.freeze([...catalog.values()].map(
+  ({ definition: { uid, name, element, target, energy, range, delivery } }) =>
+    Object.freeze({ uid, name, element, target, energy, range, delivery }),
+).sort((a, b) => a.name.localeCompare(b.name, 'en')));
+export const liveSlots = Object.freeze(liveCatalog.map(({ uid }) => uid));
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 const disabled = new Set(['frozen', 'stunned', 'interrupted', 'silenced']);
 const alive = (a) => a?.alive && !a.pendingKill && a.health > 0 && a.kind !== 'prop';
 const ownerId = 'caster';
 
-export function attachFoundry(manager, { slots = fixtures, available = () => true } = {}) {
+export function attachFoundry(manager, { slots = liveSlots, available = () => true } = {}) {
   const { catalyst, mechanics } = manager;
   if (manager.foundry || !mechanics || !catalyst || !manager.territory || manager.budget.tickRate !== 30)
     throw Error('Expected one 30 Hz combat arena with mechanics, Catalyst and territory');
-  if (slots.length > 7 || new Set(slots).size !== slots.length || slots.some((uid) => !catalog.has(uid)))
+  if (slots.length > catalog.size || new Set(slots).size !== slots.length || slots.some((uid) => !catalog.has(uid)))
     throw Error('Invalid Foundry slots');
   const allowed = new Set(slots);
   const world = catalyst.world;
@@ -217,6 +223,12 @@ export function attachFoundry(manager, { slots = fixtures, available = () => tru
     if (!body) return false;
     if (n) c.roots.push(castId);
     shapeInstance(body, d, !!d.healing);
+    // Orbit movement reads the radial direction from the current position.
+    // Starting exactly on its anchor would ignore aim and always begin east.
+    if (d.orbit) {
+      body.position[0] += Math.sin(angle) * 0.01;
+      body.position[2] += Math.cos(angle) * 0.01;
+    }
     if (d.delivery === 'pulse') body.phenotype.effect.pulseEvery = 1;
     return true;
   }

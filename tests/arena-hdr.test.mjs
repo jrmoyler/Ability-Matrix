@@ -8,7 +8,7 @@ import { GradeShader } from '../packs/sandbox/src/postprocessing/GradeShader.js'
 
 test('disabling scene effects retains the HDR boundary and skips the refraction draw', () => {
   const flags = { ...settings.post };
-  const distortionPass = { enabled: true, uniforms: { uScale: { value: 1 } } };
+  const distortionPass = { enabled: true, uniforms: UniformsUtils.clone(DistortionShader.uniforms) };
   const gradePass = { uniforms: UniformsUtils.clone(GradeShader.uniforms) };
   gradePass.uniforms.uFlashColor.value = new Color();
   const calls = [];
@@ -23,6 +23,7 @@ test('disabling scene effects retains the HDR boundary and skips the refraction 
     PostProcessing.prototype.sync.call(post, 0, { color: new Color(), strength: 0 });
     assert.equal(distortionPass.enabled, true);
     assert.equal(distortionPass.uniforms.uScale.value, 0);
+    assert.equal(distortionPass.uniforms.uRollOff.value, false);
     assert.equal(post.bloomPass.enabled, false);
     PostProcessing.prototype.render.call(post);
     assert.deepEqual(calls, ['depth', 'composer']);
@@ -31,6 +32,7 @@ test('disabling scene effects retains the HDR boundary and skips the refraction 
     settings.post.bloomStrength = 0.3;
     PostProcessing.prototype.sync.call(post, 0, { color: new Color(), strength: 0 });
     assert.equal(distortionPass.enabled, true);
+    assert.equal(distortionPass.uniforms.uRollOff.value, true);
     assert.equal(post.bloomPass.enabled, true);
   } finally {
     Object.assign(settings.post, flags);
@@ -94,7 +96,8 @@ test('the actual pre-bloom shader isolates invalid channels and preserves finite
       gl.viewport(0, 0, 3, 1);
       gl.uniform1i(gl.getUniformLocation(program, 'tDiffuse'), 0);
       gl.uniform1i(gl.getUniformLocation(program, 'tDistortion'), 1);
-      return [0, 0.1].map(scale => {
+      return [[0, 0], [0.1, 0], [0.1, 1]].map(([scale, rollOff]) => {
+        gl.uniform1i(gl.getUniformLocation(program, 'uRollOff'), rollOff);
         gl.uniform1f(gl.getUniformLocation(program, 'uScale'), scale);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         const pixels = new Float32Array(12);
@@ -102,6 +105,11 @@ test('the actual pre-bloom shader isolates invalid channels and preserves finite
         return Array.from(pixels);
       });
     }, DistortionShader.fragmentShader);
+    const graded = results.pop();
+    assert.deepEqual(graded.slice(0, 8), [0, 2, 0, 1, 0.125, 1.5, 4, 1]);
+    assert.ok(graded[8] > 4 && graded[8] < 5);
+    assert.equal(graded[9], 0);
+    assert.equal(graded[10], graded[8] / 2);
     for (const result of results) assert.deepEqual(result, [0, 2, 0, 1, 0.25, 3, 8, 1, 1024, 0, 512, 1]);
   } finally {
     await browser.close();

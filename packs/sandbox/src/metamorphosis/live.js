@@ -294,6 +294,11 @@ export function installLiveMetamorphosis(app, { registry }) {
       return !!(engine && genome && TRAVELLING.has(genome.delivery) &&
         (transferred.has(meta.castId) || engine.modifiersFor(genome, 'caster').length));
     },
+    rearm(modifierIds) {
+      if (!engine) return live.enable(modifierIds);
+      armedIds = engine.arm('caster', modifierIds);
+      return [...armedIds];
+    },
     enable(modifierIds = armedIds) {
       if (engine) live.disable();
       armedIds = [...modifierIds];
