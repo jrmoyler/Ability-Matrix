@@ -23,7 +23,7 @@ const MOBILE = new Set(['projectile', 'beam', 'tether', 'pulse']);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const round1 = n => Math.round(n * 10) / 10;
 // Names the generator leaves behind ("fire burst 4643s0") and the blank graph.
-const PLACEHOLDER = /^(untitled|[a-z]+ [a-z]+ [a-z0-9]{3,})$/i;
+export const PLACEHOLDER = /^(untitled|[a-z]+ [a-z]+ [a-z0-9]{3,})$/i;
 
 /** Criteria, in priority order. Weights sum to 10. */
 export const CRITERIA = Object.freeze([
@@ -187,7 +187,7 @@ function setParam(graph, type, value) {
   return true;
 }
 
-const ADJECTIVE = {
+export const ADJECTIVE = {
   fire: ['Cinder', 'Kiln', 'Pyre'], frost: ['Rime', 'Glacial', 'Hoar'], storm: ['Thunder', 'Arc', 'Squall'],
   water: ['Tidal', 'Brine', 'Undertow'], earth: ['Basalt', 'Tectonic', 'Loam'], crystal: ['Prism', 'Facet', 'Geode'],
   wind: ['Gale', 'Zephyr', 'Updraft'], sound: ['Resonant', 'Echo', 'Chorus'], nature: ['Bramble', 'Verdant', 'Rootbound'],

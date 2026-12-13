@@ -27,10 +27,10 @@ export function installArenaBook(app, api) {
   };
 }
 
-function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, creationEntries, selectPractice }, app, api) {
+function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, creationEntries, selectPractice, castPractice, entryKind }, app, api) {
   const fixed = [...arenaEntries, ...practiceEntries.filter(e => e.kind !== 'foundry' || app.openFoundry)];
   // Saved creations change while the arena runs; read them on every render.
-  const all = () => [...fixed, ...(app.openFoundry ? creationEntries() : [])]
+  const all = () => [...fixed, ...creationEntries().filter(e => e.creation !== 'spell' || app.openFoundry)]
     .sort((a, b) => a.label.localeCompare(b.label, 'en'));
   let entries = all();
   const book = document.createElement('dialog');
@@ -45,8 +45,8 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, cre
         <option value="summon">Summons</option><option value="buff">Buffs</option>
         <option value="move">Moves</option><option value="mechanic">Mechanics</option>
         ${app.openFoundry ? '<option value="foundry">Foundry</option>' : ''}
-        ${app.openFoundry ? '<option value="creation">My creations</option>' : ''}
-        <option value="reaction">Reactions</option><option value="mutation">Mutations</option>
+        <option value="creation">My creations</option>
+        <option value="reaction">Reactions</option><option value="mutation">Mutations</option><option value="domain">Domains</option>
         <optgroup label="Mechanic family">
           <option value="weave">Weaves</option><option value="stance">Stances</option>
           <option value="counter">Counters</option><option value="worldshape">Worldshaping</option>
@@ -79,7 +79,7 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, cre
       meta.textContent = [entry.element, entry.family || entry.kind, entry.pack].filter(Boolean).join(' · ');
       name.append(meta);
       row.append(name);
-      const add = (label, aim) => {
+      const add = (label, aim, study = false) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = label;
@@ -89,7 +89,9 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, cre
           try {
             if (!arenaEntries.includes(entry)) {
               api.stopAuto();
-              await selectPractice(app, entry);
+              if (study) return void await selectPractice(app, entry);
+              const result = await castPractice(app, entry);
+              app.hud.showToast(result.ok ? (label === 'Deploy' ? 'Deployed · ' : 'Cast · ') + entry.label : result.reason || 'Unable to cast ' + entry.label);
               return;
             }
             const result = await playEntry(api, entry, aim);
@@ -101,7 +103,9 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, cre
         row.append(button);
       };
       if (entry.kind === 'ability' || entry.kind === 'mechanic') add('Arm', true);
-      add(({ foundry: 'Select', creation: 'Select', reaction: 'Open', mutation: 'Open', move: 'Play', summon: 'Toggle', buff: 'Toggle' })[entry.kind] || 'Cast', false);
+      const lab = !arenaEntries.includes(entry);
+      add(lab ? (entryKind(entry) === 'domain' ? 'Deploy' : 'Cast') : ({ move: 'Play', summon: 'Toggle', buff: 'Toggle' })[entry.kind] || 'Cast', false);
+      if (lab) add('Open', false, true);
       list.append(row);
     }
   };

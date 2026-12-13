@@ -90,3 +90,12 @@ dialog.sv-lab {
   body:has(.sv-launch):not(.matrix-embedded) .duel-panel[open] { flex-basis:100%; }
   body:has(.sv-launch):not(.matrix-embedded) .lil-gui.autoPlace { max-width:42vw; }
 }
+
+/* Create a new domain */
+.sv-lab .sv-create { display: grid; gap: 6px; margin: 0 0 10px; }
+.sv-lab .sv-create-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.sv-lab .sv-save { border-color: #00d9b5; color: #00d9b5; }
+.sv-lab .sv-quality { font-weight: 600; }
+.sv-lab .sv-quality[data-pass="true"] { color: #00d9b5; }
+.sv-lab .sv-quality[data-pass="false"] { color: #ff8a6b; }
+.sv-lab .sv-notes { margin: 0; padding-left: 1.1rem; font-size: .85em; opacity: .85; }

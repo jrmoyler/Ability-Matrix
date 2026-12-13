@@ -1,15 +1,16 @@
 /**
  * One spellbook. When the arena runs inside the Matrix page, its lab entries
- * (Foundry casts, signature reactions, mutation probes) are listed in the
- * page's spellbook instead of a second book in the arena. The page asks the
- * arena to open or cast one with {matrix:'openLab', uid, cast}.
+ * (Foundry casts, signature reactions, mutation probes, signature domains) are
+ * listed in the page's spellbook instead of a second book in the arena. The
+ * page asks the arena to cast or open one with {matrix:'openLab', uid, cast}.
  *
- * Saved Foundry creations are read by the page straight from localStorage
- * (same origin); this bridge only re-announces the list when one is saved.
+ * Saved creations from every lab are read by the page straight from
+ * localStorage (same origin); this bridge only re-announces the list when one
+ * is saved.
  */
-import { practiceEntries, creationEntries, selectPractice } from './practiceCatalog.js';
+import { practiceEntries, creationEntries, selectPractice, castPractice } from './practiceCatalog.js';
 
-const fields = ({ uid, id, kind, label, element, hint, score }) => ({ uid, id, kind, label, element, hint, score });
+const fields = ({ uid, id, kind, creation, label, element, hint, score }) => ({ uid, id, kind, creation, label, element, hint, score });
 
 export function installLabBridge(app) {
   const parent = window.parent;
@@ -22,9 +23,8 @@ export function installLabBridge(app) {
   async function open(uid, cast) {
     const entry = [...practiceEntries, ...creationEntries()].find(e => e.uid === uid);
     if (!entry) return post({ matrix: 'labResult', uid, ok: false, reason: 'Not in the spellbook any more' });
-    if (cast && (entry.kind === 'foundry' || entry.kind === 'creation')) {
-      await app.openFoundry();
-      const result = app.foundryLive?.cast(entry.id) ?? { ok: false, reason: 'Live casts are unavailable' };
+    if (cast) {
+      const result = await castPractice(app, entry);
       post({ matrix: 'labResult', uid, ok: result.ok, reason: result.reason });
       if (result.ok) post({ matrix: 'cast', uid, fired: true });
       return;

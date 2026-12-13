@@ -1,5 +1,5 @@
 import { ReactionEngine } from './engine.js';
-import { REACTION_GRAPH } from './graph.js';
+import { REACTION_GRAPH, productDefinition } from './graph.js';
 import { ELEMENT_OF_STATUS } from '../combat/ucsm/ontology.js';
 import { sampleWorld } from './contracts.js';
 
@@ -7,6 +7,7 @@ const unit = n => Math.max(0, Math.min(1,n));
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const channels = {temperature:'temperature',moisture:'moisture',conductivity:'charge',contamination:'contamination',saturation:'saturation',stability:'integrity'};
 const productDefinitions = new Map(REACTION_GRAPH.definitions.flatMap(d=>d.products.map(p=>[p.id,d])));
+const definitionOf = id => productDefinitions.get(id) ?? productDefinition(id);
 const contactEvents = new Set(['hit','status','spawn','terrain-impact']);
 
 /** Single writer between committed manager ticks, Genesis and the reaction graph. */
@@ -128,7 +129,7 @@ export class CombatWorldBridge {
       for (const p of this.engine.products(regionId)) {
         if (p.regionId!==regionId) continue;
         resident.set(p.element,{element:p.element,productId:p.id,productKey:p.productKey,intensity:p.intensity,quantity:p.quantity});
-        const env=productDefinitions.get(p.id)?.environment;
+        const env=definitionOf(p.id)?.environment;
         if (env&&!channels[env.parameter]) parameters[env.parameter]=unit((parameters[env.parameter]??0)+env.delta*p.intensity);
       }
 

@@ -406,6 +406,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
           <optgroup label="Labs">
             <option value="creation">My creations</option><option value="foundry">Foundry casts</option>
             <option value="reaction">Reactions</option><option value="mutation">Mutations</option>
+            <option value="domain">Domains</option>
           </optgroup>
         </select>
         <input class="search" id="q" type="search" placeholder="Search name or ID" aria-label="Search abilities">
@@ -456,7 +457,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
         <li><b>Spellbook</b><span>Every ability is a card in the spellbook (below the stage on a phone). Tapping one selects it and casts straight away.</span></li>
         <li><b>Step through</b><span><span class="kbd">&lsaquo; Prev</span> and <span class="kbd">Next &rsaquo;</span> walk the current filter. On a keyboard use <span class="kbd">[</span> and <span class="kbd">]</span>.</span></li>
         <li><b>Search &amp; filter</b><span>Search by name or idea, filter by element, type or aim, and switch between cards and the full table. Grouping stays by element.</span></li>
-        <li><b>Labs</b><span>The Labs row in the arena is for making something new. Save a Foundry spell with <b style="color:var(--fg)">Add to spellbook</b> and it appears here under <b style="color:var(--fg)">My creations</b>. Only creations scoring 8.5/10 or more are kept; the Foundry polishes them to that bar first.</span></li>
+        <li><b>Labs</b><span>The Labs row in the arena is for making something new: a Foundry spell, a reaction, a mutation or a domain. Press <b style="color:var(--fg)">Add to spellbook</b> in any lab and it appears here under <b style="color:var(--fg)">My creations</b>, ready to cast. Only creations scoring 8.5/10 or more are kept; every lab polishes its drafts to that bar first.</span></li>
         <li><b>Progress</b><span>A green dot marks every ability you have tried. The header keeps the tally.</span></li>
       </ul>
     </section>
@@ -518,21 +519,27 @@ const KINDS = { ability: 'Abilities', summon: 'Summons', buff: 'Buffs', mechanic
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 /* ---------- lab entries ---------- */
 // One spellbook. The arena's lab entries (Foundry casts, signature reactions,
-// mutation probes) arrive by message; saved Foundry creations are read from
-// the same-origin store the Foundry writes. Both join catalog.abilities.
+// mutation probes, signature domains) arrive by message; creations saved from
+// any lab are read from the same-origin store the labs write. Both join
+// catalog.abilities, and every one of them casts straight into the arena.
 const CREATIONS_KEY = 'ability-matrix/creations@1';
-const LAB_VERB = { creation: 'Cast', foundry: 'Cast', reaction: 'Open lab', mutation: 'Open lab' };
+const LAB_VERB = { creation: 'Cast', foundry: 'Cast', reaction: 'Cast', mutation: 'Cast', domain: 'Deploy' };
+const CREATION_KINDS = {
+  spell: { pattern: /^foundry\/my-[a-z0-9-]+$/, label: 'Foundry spell' }, reaction: { pattern: /^catalyst:my-[a-z0-9-]+$/, label: 'Reaction' },
+  mutation: { pattern: /^[a-z]+\/my-[a-z0-9-]+$/, label: 'Mutation' }, domain: { pattern: /^domain\/my-[a-z0-9-]+$/, label: 'Domain' }
+};
 let labStudies = [];
 function readCreations() {
   try {
     const raw = JSON.parse(localStorage.getItem(CREATIONS_KEY) || '[]');
-    return Array.isArray(raw) ? raw.filter((r) => r && typeof r.uid === 'string' && r.uid.startsWith('foundry/my-') && r.score >= 8.5) : [];
+    return Array.isArray(raw) ? raw.filter((r) => r && typeof r.uid === 'string' && r.score >= 8.5
+      && CREATION_KINDS[r.kind || 'spell']?.pattern.test(r.uid)) : [];
   } catch { return []; }
 }
 function labEntry(e) {
   const creation = e.kind === 'creation';
   return {
-    uid: e.uid, id: e.id, label: String(e.label || e.id).slice(0, 80), kind: 'lab', family: e.kind,
+    uid: e.uid, id: e.id, label: String(e.label || e.id).slice(0, 80), kind: 'lab', family: e.kind, made: creation ? (e.creation || 'spell') : null,
     pack: creation ? 'creations' : 'labs', status: 'live', element: elements[e.element] ? e.element : null,
     accent: creation && /^#[0-9a-f]{6}$/i.test(e.accent || '') ? e.accent : (elements[e.element]?.accent || ''),
     hint: String(e.hint || '').slice(0, 240), score: Number.isFinite(e.score) ? e.score : null
@@ -541,8 +548,8 @@ function labEntry(e) {
 function mergeLab() {
   if (!catalog) return;
   const creations = readCreations().map((r) => labEntry({
-    uid: 'creation:' + r.uid, id: r.uid, kind: 'creation', label: r.name, element: r.element, accent: r.color, score: r.score,
-    hint: [r.description, r.delivery, r.target, Number(r.score).toFixed(1) + '/10'].filter(Boolean).join(' ')
+    uid: 'creation:' + r.uid, id: r.uid, kind: 'creation', creation: r.kind || 'spell', label: r.name, element: r.element, accent: r.color, score: r.score,
+    hint: [CREATION_KINDS[r.kind || 'spell'].label, r.description, r.delivery, r.target, Number(r.score).toFixed(1) + '/10'].filter(Boolean).join(' · ')
   }));
   const rows = [...creations, ...labStudies.filter((e) => e.kind !== 'creation').map(labEntry)];
   catalog.abilities = catalog.abilities.filter((a) => a.kind !== 'lab').concat(rows);
@@ -714,7 +721,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
     $('preset').classList.remove('open'); $('presetBtn').classList.remove('on');
   }
   if ($('autoBtn').disabled && autoOn) { autoOn = false; $('autoBtn').classList.remove('on'); send({ matrix: 'stop' }); }
-  $('castBtn').textContent = a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : a.kind === 'lab' ? LAB_VERB[a.family] : 'Cast';
+  $('castBtn').textContent = a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : a.kind === 'lab' ? (a.made === 'domain' ? 'Deploy' : LAB_VERB[a.family]) : 'Cast';
   renderMoves(a.pack);
   if (!live && !livePack) boot();
   if (a.status === 'archived') { toast('Archived in the source repo \u2014 not wired into its live app'); return; }
@@ -736,7 +743,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
 function castCurrent() {
   const a = current; if (!a) return;
   if (a.kind === 'mechanic') send({ matrix: 'castMechanic', uid: a.uid });
-  else if (a.kind === 'lab') send({ matrix: 'openLab', uid: a.uid, cast: a.family === 'creation' || a.family === 'foundry' });
+  else if (a.kind === 'lab') send({ matrix: 'openLab', uid: a.uid, cast: true });
   else if (a.kind === 'buff') { send({ matrix: 'runAction', packId: a.pack, action: a.action || a.id }); }
   else if (a.kind === 'move') {
     if (a.move) send({ matrix: 'move', name: a.move });
@@ -844,7 +851,7 @@ function visible() {
   const scope = $('scope').value;
   return catalog.abilities.filter((a) =>
     (!scope || (scope === 'live' && a.status === 'live' && (a.kind !== 'move' || a.move || a.action)) || (scope === 'castable' && castable(a)) ||
-      (scope === 'mechanic' && a.kind === 'mechanic') || a.family === scope) &&
+      (scope === 'mechanic' && a.kind === 'mechanic') || a.family === scope || (a.made && a.made === scope)) &&
     filters.kind.has(a.kind) &&
     (!filters.cast.size || filters.cast.has(a.cast)) &&
     (!filters.pack.size || filters.pack.has(a.pack)) &&
@@ -902,10 +909,10 @@ function render() {
       } else {
         const pk = packs[g];
         title = pk.title;
-        link = pk.repo.includes('/') && !pk.repo.includes('new') ? `<a href="https://github.com/${pk.repo}" target="_blank" rel="noopener">${pk.repo.split('/')[1]}</a>` : (g === 'moves' ? `<a>one shared caster</a>` : g === 'creations' ? `<a>${pk.count} saved from the Foundry</a>` : g === 'labs' ? `<a>${pk.count} from the Labs</a>` : `<a>${pk.count} new \u00b7 Collective AI</a>`);
+        link = pk.repo.includes('/') && !pk.repo.includes('new') ? `<a href="https://github.com/${pk.repo}" target="_blank" rel="noopener">${pk.repo.split('/')[1]}</a>` : (g === 'moves' ? `<a>one shared caster</a>` : g === 'creations' ? `<a>${pk.count} saved from the Labs</a>` : g === 'labs' ? `<a>${pk.count} lab signatures</a>` : `<a>${pk.count} new \u00b7 Collective AI</a>`);
       }
       return `<div class="pack-head"><span>${title}</span>${link}</div><div class="cards">${
-        members.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${a.accent || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.kind === 'ability' ? a.cast : a.kind === 'lab' ? esc(a.family) : a.kind}${advanced && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
+        members.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${a.accent || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.kind === 'ability' ? a.cast : a.kind === 'lab' ? esc(a.made ? CREATION_KINDS[a.made]?.label.toLowerCase() ?? a.family : a.family) : a.kind}${advanced && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
       }</div>`;
     }).join('');
   }
