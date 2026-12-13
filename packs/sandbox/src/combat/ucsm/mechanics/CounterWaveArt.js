@@ -303,7 +303,12 @@ function addInterior(v, root, slug, metal, inlay, impact) {
   origin.scale.setScalar(impact ? 1.42 : 1);
   // Separate the pulse and the falling weight from the receiver's chest.
   // Only the return changes. Guard timings and shared meshes stay intact.
-  if (impact && slug === 'heartbeat-reversal') {
+  if (impact && slug === 'nocturne-riposte') {
+    // The defender reappears a metre behind the feathers. Leave the
+    // body-height opening clear of the opaque beak and ink tendrils.
+    origin.position.y = 2.64;
+    origin.scale.setScalar(0.87);
+  } else if (impact && slug === 'heartbeat-reversal') {
     origin.position.y = 2.36;
     origin.scale.setScalar(0.78);
   } else if (impact && slug === 'mass-reversal') {

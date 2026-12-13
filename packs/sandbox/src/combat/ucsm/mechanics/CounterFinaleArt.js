@@ -91,7 +91,7 @@ export const finalCounterArt = {
       const side = i % 2 ? 1 : -1,
         k = i >> 1;
       return [
-        side * (0.24 + k * 0.18),
+        side * ((impact ? 0.86 : 0.24) + k * 0.18),
         0.69 + k * 0.24,
         side * (impact ? -0.8 + k * 0.12 : -0.52 + k * 0.11),
         0.92 - k * 0.08
@@ -437,11 +437,11 @@ export function buildFinalCore(v, origin, slug, metal, edge, impact) {
     case 'false-opening':
       // Illusion: the opening is a pair of mirrors, the swapped fighters seen in glass.
       for (const side of [-1, 1]) {
-        const m = mirrorPane(v, origin, side * (impact ? 0.72 : 0.36), 0.05, -0.28, 0.46, 0.92, side * (impact ? 0.5 : 0.22), -side * 0.12);
+        const m = mirrorPane(v, origin, side * (impact ? 1.16 : 0.36), 0.05, -0.28, 0.46, 0.92, side * (impact ? 0.5 : 0.22), -side * 0.12);
         m.castShadow = false;
       }
       for (const side of [-1, 1]) {
-        const offset = impact ? 1.12 : 0.29;
+        const offset = impact ? 1.46 : 0.29;
         const cheek = part('shard', metal, side * offset, -0.08, -0.08, impact ? 0.19 : 0.35, 0.66, 0.2);
         cheek.rotation.z = -side * 0.38;
         const eye = part('shard', edge, side * (offset - 0.01), 0.12, -0.21, 0.17, 0.054, 0.12);

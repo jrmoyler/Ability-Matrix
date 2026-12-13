@@ -630,7 +630,9 @@ export class MechanicPresentation {
       i.g.scale.setScalar(i.kind === 'link' || i.kind === 'weave-burst' || i.kind === 'tectonic-field' ? 1 : scale);
       if (['stance', 'counter'].includes(i.kind)) {
         const e = s.m.entities.get(i.data.ownerId);
-        if (e) i.g.position.fromArray(e.position);
+        // Leave a closing guard where it intercepted the strike. Following a
+        // teleport would draw a second guard over the return at the new feet.
+        if (e && !(i.kind === 'counter' && i.exitStart != null)) i.g.position.fromArray(e.position);
         i.g.rotation.y = Math.atan2(i.data.direction[0], i.data.direction[2]);
       }
       if (i.g.userData.weaveBolts) i.g.userData.weaveBolts.update(age, this.reducedMotion);

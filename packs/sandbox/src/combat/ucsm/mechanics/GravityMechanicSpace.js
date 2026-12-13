@@ -38,7 +38,11 @@ const BENT = {
   },
   'mechanics/worldshape/the-inverted-expanse': {
     // Weight reversed: the sheet is a dome, its lines flowing outward.
-    worldshape: { r: (item) => (item.data.shape?.r ?? item.data.radius ?? 4) * 1.05, set: { gsDepth: -0.55, gsFlow: -0.55, gsTwist: -0.8, gsRing: 0.7, gsRingSize: 2.1, gsRingHeight: 2.7, gsColorB: '#ffd9a8', gsColorC: '#c25bd9', gsGlow: 2.2 } }
+    worldshape: { r: (item) => (item.data.shape?.r ?? item.data.radius ?? 4) * 1.05, set: {
+      gsDepth: -0.29, gsFlow: -0.55, gsTwist: -0.8, gsRing: 0.86, gsRingSize: 1.85, gsRingHeight: 2.7,
+      gsRings: 5, gsSpokes: 12, gsLine: .006, gsLens: .5, gsMassSize: 1.4,
+      gsColorA: '#dfc6fa', gsColorB: '#ae87e7', gsColorC: '#c25bd9', gsGlow: .61
+    } }
   }
 };
 

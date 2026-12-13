@@ -310,7 +310,11 @@ export class ElementVolumetrics {
     const mine = event.castId && this.own.has(event.castId);
     switch (event.type) {
       case 'cast-start':
-        if (!mine) this.burst(event.element, 'cast', x, z, EVENT_RADIUS.cast);
+        if (mine) break;
+        // The launch puff outlives a perfect guard and stays at the old feet
+        // even when Nocturne steps or False Opening exchanges the fighters.
+        if (counter) this.counterContact(event.element, 'cast', x, z, EVENT_RADIUS.cast);
+        else this.burst(event.element, 'cast', x, z, EVENT_RADIUS.cast);
         break;
       case 'terrain-impact': {
         if (mine) break;

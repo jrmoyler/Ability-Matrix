@@ -143,3 +143,43 @@ test('arena relay limits additive overlap without dimming reused cores or changi
   assert.equal(ability.forks.material.uniforms.uGain.value, 0.55);
   ability.dispose();
 });
+
+test('Arc Relay exposes chests through the near cage and joins both ends of raised links', () => {
+  const { field } = makeField();
+  const { ctx } = makeCtx(field);
+  const entry = balanceNativeMaterials({ ID, Ability: ArcRelayAbility });
+  const ability = new entry.Ability(ctx);
+  try {
+    ability.spawn(new Vector3(), new Vector3(0, 0, 1), 12);
+    run(ability, 1.2);
+    const node = ability.nodes[0];
+    node.cagePhase = -Math.PI / 2;
+    const height = () => {
+      const matrix = new Matrix4();
+      ability.prongs.getMatrixAt(0, matrix);
+      return new Vector3().setFromMatrixColumn(matrix, 1).length();
+    };
+    ability.update(1 / 60);
+    assert.ok(height() > 0 && height() < 0.65, 'near rod is below the waist');
+    ctx.camera.position.z = 24;
+    ability.update(1 / 60);
+    assert.ok(height() > 1.8, 'rod rises to full height when viewed from the other side');
+    assert.ok(ability._nodeCount >= 3);
+    for (let i = 0; i < ability._nodeCount; i++) {
+      const target = ability.nodes[i], link = ability.tethers[i];
+      assert.equal(target.point.y, settings.dummies.height * settings.relay.nodeHeight);
+      assert.ok(target.core.position.y > settings.dummies.height);
+      assert.ok(target.warp.position.equals(target.core.position));
+      assert.ok(link.material.uniforms.uTo.value.equals(target.core.position));
+      assert.ok(link.state.to.equals(target.core.position));
+      if (link.fromNode >= 0) {
+        const source = ability.nodes[link.fromNode].core.position;
+        assert.ok(link.material.uniforms.uFrom.value.equals(source));
+        assert.ok(link.state.from.equals(source));
+      }
+    }
+  } finally {
+    ability.destroy();
+    ability.dispose();
+  }
+});

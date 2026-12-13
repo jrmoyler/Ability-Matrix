@@ -231,6 +231,12 @@ export function addInvocation(view, item, preset) {
     data.from ?? view.s.m.entities.get(data.ownerId)?.position ?? data.position
   );
   const destination = new Vector3().fromArray(data.position);
+  // After a step or swap the traveller starts on the relocated defender.
+  // Fly the enamel symbol above the exchange, keeping both roots in place.
+  if (kind === 'reversal' && (data.counterOutcome?.stepped || data.counterOutcome?.swapped)) {
+    source.y += 1.35;
+    destination.y += 1.35;
+  }
   const duration = charge ? preset.anticipation : Math.min(item.life ?? 0.68, 0.76);
   const state = { mesh, age: 0, duration };
   const reach = data.visualRadius ?? preset.radius ?? preset.finisherRadius ?? 2;

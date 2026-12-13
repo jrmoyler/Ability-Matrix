@@ -384,8 +384,13 @@ export class QuarkSpireAbility extends Ability {
       c,
       g
     );
-    // Preserve the spiral instead of flattening adjacent clouds into a band.
-    if (this.cosmic.dust.mesh.visible) this.cosmic.dust.material.uniforms.uSize.value *= 0.72;
+    // The tilted spiral passes through the floor. Lift just its vapour and
+    // contract the largest sprites as the spire dissolves.
+    if (this.cosmic.dust.mesh.visible) {
+      const dust = this.cosmic.dust.material.uniforms;
+      dust.uCenter.value.y += 0.46;
+      dust.uSize.value *= 0.55 - 0.16 * saturate(dissolve);
+    }
     const show = fade > 0.02 && (grow > 0.02 || open > 0.02);
     this.body.visible = show;
     this.voice.visible = show;

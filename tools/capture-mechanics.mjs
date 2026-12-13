@@ -113,9 +113,14 @@ try {
     };
     window.captureAim = (uid, x, z) => {
       matrix.selectMechanic(uid);
-      const point = app.character.position.clone().set(x, 0, z).project(app.camera);
-      app.combat.mechanics.pointer.set(point.x, point.y);
-      captureSteps(2);
+      // A settling camera can change the ray cast from one frame to the next.
+      const point = app.character.position.clone();
+      for (let i = 0; i < 2; i++) {
+        app.camera.updateMatrixWorld();
+        point.set(x, 0, z).project(app.camera);
+        app.combat.mechanics.pointer.set(point.x, point.y);
+        captureSteps(1);
+      }
     };
     window.captureKinds = () => [...app.combat.mechanics.presentation.items.values()].map((i) => i.kind);
     captureSteps(5);
@@ -143,8 +148,14 @@ try {
       const h = app.combat.mechanics;
       const preview = (kind === 'terrain-aim' && h.worldshapePreview?.visible && !h.terrainPlacementReason)
         || (kind === 'weave-aim' && h.weavePreview.visible && !h.weavePlacement.reason && h.weavePlacement.links.length === 1)
-        || (kind === 'ingredient-aim' && h.convergencePreview.visible && h.convergenceIngredientCount === 1);
-      if (!preview && !captureKinds().includes(kind)) throw Error('Missing ' + kind + ': ' + JSON.stringify(app.combat.mechanics.systems.results));
+        || (kind === 'ingredient-aim' && h.convergencePreview.visible && h.convergenceIngredientCount > 0);
+      if (!preview && !captureKinds().includes(kind)) {
+        throw Error('Missing ' + kind + ': ' + JSON.stringify({
+          results: h.systems.results, selected: h.selectedUid, target: h.preview.position,
+          terrain: h.terrainPlacementReason, ingredients: h.convergenceIngredientCount,
+          regions: [...h.systems.m.regions.keys()]
+        }));
+      }
       if (!save) return null;
       if (crowded) {
         const nearScreen = app.dummies.ownSlots.filter(({ dummy }) => {
@@ -262,10 +273,22 @@ try {
           const preset = app.combat.mechanics.systems.preset({ uid, family: 'convergence' });
           const ingredient = preset.ingredientExample ?? (element === 'storm' ? 'water' : undefined);
           if (!ingredient) throw Error('Missing compatible ingredient example for ' + uid);
-          manager.submit({ eventId: 'sample:' + uid, type: 'terrain-impact', ownerId: 'caster', teamId: 'player',
+          // UCSM assigns a fresh event ID even if the same move is recaptured.
+          // Wait for the imprint to commit before testing its actual aim preview.
+          const eventId = manager.submit({ type: 'terrain-impact', ownerId: 'caster', teamId: 'player',
             abilityUid: 'practice/ingredient', element: ingredient, position: [1, 0, -3], shape: { kind: 'disc', x: 1, z: -3, r: 1 } });
           captureSteps(2);
+          const active = () => [...manager.regions.values()].some(region => region.sourceEventId === eventId);
+          for (let i = 0; i < 8 && !active(); i++) captureSteps(1);
+          if (!active()) throw Error('No committed ' + ingredient + ' imprint for ' + uid + ' at tick ' + manager.tick);
           captureAim(uid, 1, -3);
+          // Genesis may also produce a compatible surface (e.g. prismatic focus).
+          // Verify the actual seeded region and the complete preview count.
+          const host = app.combat.mechanics;
+          const tick = manager.tick + host.systems.t(preset.anticipation);
+          const matches = host.systems.convergence.ingredients(preset, host.preview.position.toArray(), tick);
+          if (!matches.some(r => r.sourceEventId === eventId) || matches.length !== host.convergenceIngredientCount)
+            throw Error('Ingredient preview did not include the seeded region for ' + uid);
         }, { uid, element });
         await frame(id, 'ingredient-aim', 'aim');
       }

@@ -52,7 +52,7 @@
     "unfurlTime": 0.32,
     "ringTime": 0.9,
     "exitTime": 0.6,
-    "hornScale": 1.08,
+    "hornScale": 0.84,
     "hornLift": 0.15,
     "shellSize": 0.55,
     "arcHeight": 1.6,

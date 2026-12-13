@@ -821,7 +821,13 @@ export class Ability extends BaseAbility {
         size *= 1 - 0.35 * fadeT;
         flash = Math.max(0, 0.6 - exitT * 3);
       }
-      _s.set(width * size, length * size, thick * size);
+      // Step the caster-facing sector down to a low sill. The depth
+      // cutout alone misses bodies that are not in the world depth pass.
+      // Fold during approach and unfold continuously into the return.
+      const facing = -(cp * this.direction.x + sp * this.direction.z);
+      const aperture = smooth((facing - .38) / .36) * (1 - smooth(exitT / .22));
+      _seat.y *= 1 - .94 * aperture;
+      _s.set(width * size, length * size * (1 - .87 * aperture), thick * size);
       _m.compose(_seat, _q, _s);
       this.plates.setMatrixAt(i, _m);
       state[i * 3] = seed;

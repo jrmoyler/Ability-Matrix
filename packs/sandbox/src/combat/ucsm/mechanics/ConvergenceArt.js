@@ -37,7 +37,7 @@ import {
 } from './ConvergenceCounterStanceVfx.js';
 import { armBeat, buildFeedbackFolder } from './ConvergenceCounterStanceFeedback.js';
 import { CONVERGENCE_HERO_COLORS } from './ConvergenceHeroGeometry.js';
-import { addReactionForm, addReactionCharge, addFaultOutcrop } from './ConvergenceReactionForms.js';
+import { addReactionForm, addReactionCharge, addFaultOutcrop, faultHeight } from './ConvergenceReactionForms.js';
 import { LAYER } from '../../../core/Layers.js';
 
 /**
@@ -415,10 +415,11 @@ function sculptLithification(v, g) {
   const m = (...a) => v.mesh(...a);
   for (let i = -1; i <= 1; i++) {
     const z = i * 2.5;
+    const height = faultHeight(i);
     for (const lip of addFaultOutcrop(v, g, i)) animate(lip, 'eruption', i + 1);
     for (let j = 0; j < 5; j++) {
       const a = (j * TAU) / 5 + i;
-      const col = animate(m(form(v, 'column'), body(v, j % 2 ? 'shale' : 'basalt'), g, Math.sin(a) * 0.72, 0.45, z + Math.cos(a) * 0.72, 0.55, 0.9 + (j % 3) * 0.2, 0.55), 'eruption', i + 1 + j * 0.3);
+      const col = animate(m(form(v, 'column'), body(v, j % 2 ? 'shale' : 'basalt'), g, Math.sin(a) * 0.72, 0.45 * height, z + Math.cos(a) * 0.72, 0.55, (0.9 + (j % 3) * 0.2) * height, 0.55), 'eruption', i + 1 + j * 0.3);
       col.rotation.set(Math.cos(a) * 0.2, a, -Math.sin(a) * 0.2);
     }
     for (let j = 0; j < 4; j++) {
