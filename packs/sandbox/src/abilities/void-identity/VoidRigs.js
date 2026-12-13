@@ -822,7 +822,9 @@ class ExcisionRig extends VoidRig {
     this.rift.visible = live;
     this.rift.position.set(_focus.x, 0.0, _focus.z);
     this.rift.rotation.set(0, yaw, 0);
-    this.rift.scale.set(R * 1.7 * cut, R * (0.95 + 0.25 * peel) * cut, 1);
+    // Keep the seam at full width while the tear peels open below the skyline.
+    const height = Math.min(R, 3.8) * cut;
+    this.rift.scale.set(R * 1.7 * cut, height * (0.78 + 0.16 * peel), 1);
     // two torn flaps peeled away to either side
     for (let k = 0; k < 2; k++) {
       const m = k === 0 ? this.flapL : this.flapR;
@@ -831,7 +833,7 @@ class ExcisionRig extends VoidRig {
       _a.copy(ab.side).multiplyScalar(sgn * R * (0.95 + 0.35 * peel));
       m.position.set(_focus.x + _a.x, 0.0, _focus.z + _a.z);
       m.rotation.set(0, yaw + sgn * (0.25 + 0.9 * peel), sgn * 0.12 * peel);
-      m.scale.set(R * 0.7 * cut, R * (0.8 + 0.3 * rnd(k, 2)) * cut, 1);
+      m.scale.set(R * 0.7 * cut, height * (0.68 + 0.19 * rnd(k, 2)), 1);
       const b = k === 0 ? this.biteL : this.biteR;
       b.visible = live;
       b.position.set(_focus.x + _a.x * 0.9, 0.022, _focus.z + _a.z * 0.9);

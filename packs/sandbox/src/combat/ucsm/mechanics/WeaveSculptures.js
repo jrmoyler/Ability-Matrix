@@ -183,7 +183,7 @@ export function sculptMaterial(v, uid) {
   return style ? pool(v, style) : null;
 }
 
-export function buildNetworkSculpture(v, g, uid) {
+export function buildNetworkSculpture(v, g, uid, ownerId) {
   const style = WAVE_STYLE[uid];
   if (!style) return false;
   const key = pool(v, style),
@@ -228,6 +228,16 @@ export function buildNetworkSculpture(v, g, uid) {
     v.mesh('sphere', 'bronze', frame, -0.12, 1.52, 0, 0.21);
     for (let i = 0; i < 3; i++) hoop(0.35 + i * 0.09, 0.4 + i * 0.13, Math.PI / 2);
   } else if (style === 'nature') {
+    // The first and last trees often line up in the shoulder camera.
+    // Occupy a vacant canopy level without resizing surviving anchors.
+    const used = new Set();
+    for (const item of v.items.values()) {
+      if (item.kind === 'anchor' && item.data.uid === uid && item.data.ownerId === ownerId)
+        used.add(item.g.userData.crownHeight);
+    }
+    const height = [.76, .94, 1.16].find(h => !used.has(h)) ?? 1;
+    g.userData.crownHeight = height;
+    frame.scale.y = height;
     buildWorldroot(v, frame);
   } else if (style === 'poison') {
     // Valved alembic with five thorny sepals and a suspended ampoule.

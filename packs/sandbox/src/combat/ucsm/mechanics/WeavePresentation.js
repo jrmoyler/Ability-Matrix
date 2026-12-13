@@ -178,7 +178,7 @@ export function buildWeaveAnchorSurface(v, g, uid) {
  * bodies the presentation sculpts itself (fire and frost).
  */
 export function buildWeaveAnchor(v, g, data) {
-  if (buildNetworkSculpture(v,g,data.uid)) return true;
+  if (buildNetworkSculpture(v, g, data.uid, data.ownerId)) return true;
   const theme = THEMES[data.uid];
   if (!theme) return false;
   const [color, frame, pillars, form] = theme;

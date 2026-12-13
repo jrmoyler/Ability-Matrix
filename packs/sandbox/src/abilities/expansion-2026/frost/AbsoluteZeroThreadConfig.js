@@ -89,7 +89,7 @@ export const CONFIG = Object.freeze({
     chillSpeed: 0.6,
 
     /* --- 6 · the statues ----------------------------------------------- */
-    statueOpacity: 0.78,
+    statueOpacity: 0.52,
     statueGlow: 0.54, // emissive strength of the ice
     statueFrost: 1.2, // hoarfrost on the ice
     statueRim: 1.4, // grazing-angle glow
@@ -125,10 +125,10 @@ export const CONFIG = Object.freeze({
     colorChipB: '#bdeeff',
     colorChipC: '#6cc8f2',
     colorChipD: '#2b6f99',
-    vapourCount: 14, // cold vapour puffs per freeze / shatter
+    vapourCount: 8, // cold vapour puffs per freeze / shatter
     vapourSize: 0.6,
     vapourLife: 1.6,
-    vapourOpacity: 0.35,
+    vapourOpacity: 0.14,
     colorVapourA: '#e8f9ff',
     colorVapourB: '#b6dff2',
     colorVapourC: '#8ab8d1',

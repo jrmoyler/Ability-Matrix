@@ -132,3 +132,27 @@ test('overlap attenuates a local cluster without dimming a distant cast or compo
   assert.equal(intensity(near), first);
   fx.dispose();
 });
+
+test('launch volumes clear the caster’s knees and full-height impact shells remain available', () => {
+  const fx = new ElementVolumetrics({});
+  for (const reduced of [false, true]) {
+    fx.reduced = reduced;
+    for (const element of ['force', 'sound', 'time', 'motion', 'illusion']) {
+      fx.burst(element, 'cast', 0, 0, EVENT_RADIUS.cast);
+      assert.ok(fx.live.length > 0);
+      for (let tick = 0; tick < 90 && fx.live.length; tick++) {
+        fx.update(1 / 60);
+        for (const { mesh } of fx.live) {
+          assert.ok(mesh.position.y + mesh.scale.y < 0.5, element + ' launch height');
+        }
+      }
+      assert.equal(fx.live.length, 0, element + ' launch expires');
+    }
+  }
+  for (const element of ['force', 'sound', 'time']) {
+    const impact = volumeLayers(element, 'impact')[0];
+    assert.equal(impact.kind, VOLUME_KIND.SHELL);
+    assert.ok(impact.size[1] * EVENT_RADIUS.impact > 1);
+  }
+  fx.dispose();
+});

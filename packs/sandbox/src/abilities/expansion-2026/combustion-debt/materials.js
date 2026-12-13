@@ -275,7 +275,8 @@ const HOB_FRAGMENT = /* glsl */ `
     float ring = uRelease >= 0.0 ? exp(-pow((edge - uRelease) / 0.06, 2.0)) * (1.0 - uRelease * 0.7) : 0.0;
 
     float t = clamp(pool * 0.9 + crackHeat * 0.75 + ring, 0.0, 1.2);
-    vec3 glow = heatRamp(t) * (pool * uGlow + crackHeat * uCrackGlow + ring * uGlow * 1.6) * uShaderIntensity;
+    vec3 glow = heatRamp(t * 0.76) * (pool * uGlow + crackHeat * uCrackGlow + ring * uGlow * 1.6) * uShaderIntensity;
+    glow *= mix(0.28, 0.9, smoothstep(0.15, 0.72, edge));
     vec2 dm = dissolveMask(snoise01(vec3(p * 1.4, 4.2)), uDissolve, 0.08);
     float charA = disc * uOpacity * (0.75 + 0.25 * ash) * (1.0 - smoothstep(0.82, 1.0, edge) * 0.6);
     float glowA = clamp(max(max(pool, crackHeat), ring), 0.0, 1.0);
@@ -410,7 +411,10 @@ const PLUME_FRAGMENT = /* glsl */ `
     float mask = smoothstep(0.0, 0.18, eaten);
     float a = mask * uPower * uOpacity * (0.35 + 0.65 * (1.0 - rim)) * smoothstep(0.0, 0.05, y) * (0.55 + 0.45 * flame);
     if (a < 0.003) discard;
-    vec3 col = heatRamp(heat * uPower) * uGlow * uShaderIntensity;
+    // Leave an aperture down the column. Preserve the outer flame tongues.
+    float facing = abs(dot(normalize(vNormalW), normalize(vViewDir)));
+    a *= (1.0 - 0.78 * smoothstep(0.25, 0.88, facing)) * (gl_FrontFacing ? 1.0 : 0.32);
+    vec3 col = heatRamp(min(0.88, heat * uPower)) * uGlow * uShaderIntensity;
     gl_FragColor = vec4(col * uGlobalGlow, clamp(a, 0.0, 1.0));
   }
 `;
@@ -519,7 +523,7 @@ const SHEATH_FRAGMENT = /* glsl */ `
     // face warm and let the back face contribute only a trace.
     vec3 flame = heatRamp(heat * 0.82) * uGlow * uGlobalGlow * uShaderIntensity;
     flame /= 1.0 + 0.48 * max(max(flame.r, flame.g), flame.b);
-    gl_FragColor = vec4(flame, clamp(a, 0.0, 1.0) * (gl_FrontFacing ? 0.80 : 0.24));
+    gl_FragColor = vec4(flame, clamp(a, 0.0, 1.0) * (gl_FrontFacing ? 0.56 : 0.14));
   }
 `;
 

@@ -142,7 +142,7 @@ const _rimeLook = { color: '#bfe8ff', rimColor: '#f4fbff', rimEmissive: 0.6, edg
  *   2. **the cyclone** (`createRibbonMaterial`) — two helical breath ribbons;
  *      streaks scroll at the *integrated* spin so the deceleration reads.
  *   3. **the carapace** (hero, `createIceMaterial` on authored faceted
- *      lamellae) — opaque lit ice on `LAYER.WORLD`, casting shadows; plate
+ *      lamellae) — opaque lit ice on `LAYER.SHAPED`, casting shadows; plate
  *      size, seat and row spacing are all derived from `zoneRadius` and
  *      `domeHeight` every frame, so the armour re-forms around a dragged radius.
  *   4. **the return** — plates thrown on ballistic arcs with tumble; a second
@@ -305,7 +305,7 @@ export class Ability extends BaseAbility {
     this._lensState = { swirl: 0, shock: 0, wave: 0, clock: 0 };
 
     routeExpansionTransparency(this.group);
-    this.plates.layers.set(LAYER.WORLD);
+    this.plates.layers.set(LAYER.SHAPED);
     this.lens.layers.set(LAYER.DISTORTION);
     this._disposed = false;
   }

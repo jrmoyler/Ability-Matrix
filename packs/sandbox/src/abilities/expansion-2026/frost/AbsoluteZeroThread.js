@@ -107,7 +107,7 @@ const _node = new Object3D();
  *
  * At 8 m a filament is a line, so the thread now *grows a body*: behind the
  * needle a herringbone of opaque, sun-lit ice crystals (`spine*`, on
- * `LAYER.WORLD`, casting shadows) tears out of the rime either side of the
+ * `LAYER.SHAPED`, casting shadows) tears out of the rime either side of the
  * line, raked downrange and leaning out, ankle-high at the hand and
  * `spineHeight` at the end, each grown over `spineGrowDist` metres of the
  * needle's run. Where the needle lands a **terminal cluster** — a central
@@ -231,7 +231,7 @@ export class AbsoluteZeroThreadAbility extends Ability {
     this.spineGeometry.setAttribute('aPulse', this.spinePulse);
     this.spineMaterial = createSpineMaterial();
     this.spine = new InstancedMesh(this.spineGeometry, this.spineMaterial, MAX_CRYSTALS);
-    this.spine.layers.set(LAYER.WORLD);
+    this.spine.layers.set(LAYER.SHAPED);
     this.spine.castShadow = true;
     this.spine.receiveShadow = true;
     this.spine.frustumCulled = false;
