@@ -4,34 +4,99 @@ This covers the first 212 live castables in `catalogRoster()` order. I compared 
 
 ## PR 58 samples
 
-I inspected new sandbox samples for 24 entries. The remaining 188 entries below have archive observations only. Reproduce standard samples with `node tools/capture-standard-catalog.mjs <output-directory> <uid>` and the [capture instructions](../../tools/capture-standard-catalog.mjs). The two linked focused strips use frames 19 and 46. Particle placement and target positions can vary. Selected stills cannot establish motion quality, performance or a grade above 8.5. No visual approvals are implied.
+I inspected [14 new arena sheets](arena/cast.md) covering the first 84 IDs and a separate Crosscut retake. Another focused strip shows Glacial Prison between standard samples. The remaining 127 IDs have archived observations only. The sheets show selected stills. They cannot establish motion quality, performance or a grade above 8.5.
 
-| ID | Current observation |
-|---|---|
-| `linear/ice` | The tallest ice tips still crop at frame 48. A pale floor plume also overlaps the feet. |
-| `linear/thunder` | The blue speckled floor remains prominent after the lightning disappears at frame 48. |
-| `linear/meteor` | The orange launch plume briefly covers the caster but the branching impact scar remains clear. |
-| `linear/beam` | At frame 24 the large ground circles compete with the central white spiral. |
-| `linear/snare` | The violet strands are distinct and fallen bodies remain visible near the rim at frame 48. |
-| `linear/glacier` | The initial white dome is very bright. Individual spikes separate more clearly at full rise. |
-| `linear-ext/pyre` | White tips merge over the middle of the ring but red lower facets stay visible. |
-| `linear-ext/electrical` | The orange sphere remains clear above the socket even with the blue floor pattern. |
-| `linear-ext/portal` | At frame 108 the arch crown extends above view. The green spiral is distinct. |
-| `linear-ext/aether` | The upright blue spiral resolves clearly at frame 108, well after the floor rings. |
-| `linear-ext/firePortal` | The orange ring contrasts against a dark center. The initial flame hides part of the caster. |
-| `linear-ext/boost` | White foot ring stays legible inside the blue arcs even after the wider opening ring fades. |
-| `linear-ext/magic` | A bright electric outline around the feet competes with the subtler violet ribbon at frame 48. |
-| `linear-ext/fire` | The first very bright orange dome masks part of the caster. The heated floor is distinct later. |
-| `linear-extended/ward` | The translucent red wall preserves a clear view of rock spires around the central spark. |
-| `linear-extended/acid` | The circular edge is sharply defined while the fine green vapor blends into the pool. |
-| `linear-extended/growth` | The climbing vines surround the hovering seed without concealing the frame 60 orb. |
-| `linear-extended/cyber` | The head and its bright mesh are visible at frame 8. The cyan ground pattern dominates by frame 24. |
-| `linear-extended/venom` | The lower purple cluster stands out against green light but mist softens the tallest tips. |
-| `linear-extended/quake` | Tall columns leave frame at peak, while individual stones at the base remain readable through the dust. |
-| `linear-extended/ink` | The white foam border persists after the central spray has cleared. The dark interior retains a cyan ripple. |
-| `linear-extended/astral` | The first suspended dark orb crops at the top before receding. The airborne figure stands clear at frame 24. |
-| `handcast/frost` | The [new ice panes](castables/frost-after.jpg) reveal the front-left figure but the bright rim still softens its outline. |
-| `codex/crosscut` | [Separated mint tips](castables/crosscut.jpg) are visible at frame 19. The leaf cluster dominates at frame 46. |
+The most urgent retests are Fire Boost and Void Slash at frame 8, Chrono Fracture at 60, and Event Horizon and Starfall Barrage at 98. Look for loss of target visibility during peak intensity. Dragonfire Circle needs a longer sample beyond frame 108 to check whether the dragon ever fits in the shot.
+
+Reproduce standard samples with `node tools/capture-standard-catalog.mjs <output-directory> <uid>` and the [capture instructions](../../tools/capture-standard-catalog.mjs). The two focused strips use frames 19 and 46. Particle placement and target positions can vary.
+
+| ID | Sheet and row | PR 58 observation |
+|---|---|---|
+| `linear/ice` | [cast-01 / 1](arena/cast-01.webp) | The tallest ice tips now fit tightly within frame 48. The white mist still obscures the feet at 8. |
+| `linear/thunder` | [cast-01 / 2](arena/cast-01.webp) | The blue speckled floor remains prominent after the lightning disappears at frame 48. |
+| `linear/meteor` | [cast-01 / 3](arena/cast-01.webp) | The orange launch plume briefly covers the caster but the branching impact scar remains clear. |
+| `linear/beam` | [cast-01 / 4](arena/cast-01.webp) | At frame 24 the large ground circles compete with the central white spiral. |
+| `linear/snare` | [cast-01 / 5](arena/cast-01.webp) | The violet strands are distinct and fallen bodies remain visible near the rim at frame 48. |
+| `linear/glacier` | [cast-01 / 6](arena/cast-01.webp) | The initial white dome is very bright. Individual spikes separate more clearly at full rise. |
+| `linear-ext/pyre` | [cast-02 / 1](arena/cast-02.webp) | White tips merge over the middle of the ring but red lower facets stay visible. |
+| `linear-ext/kraken` | [cast-02 / 2](arena/cast-02.webp) | The tentacles emerge from separate pools, but their curved tips leave the frame at 24 and 48. |
+| `linear-ext/electrical` | [cast-02 / 3](arena/cast-02.webp) | The orange sphere remains clear above the socket even with the blue floor pattern. |
+| `linear-ext/earth` | [cast-02 / 4](arena/cast-02.webp) | The pointed stone tip is visible at 8. The spire extends above view at 24 and 48, with weak surface contrast against brown dust. |
+| `linear-ext/portal` | [cast-02 / 5](arena/cast-02.webp) | The leafy arch now fits tightly within frame 108. The central green spiral remains distinct from the dark stones. |
+| `linear-ext/aether` | [cast-02 / 6](arena/cast-02.webp) | The upright blue spiral resolves clearly at frame 108, well after the floor rings. |
+| `linear-ext/firePortal` | [cast-03 / 1](arena/cast-03.webp) | The orange ring contrasts against a dark center. The initial flame hides part of the caster. |
+| `linear-ext/boost` | [cast-03 / 2](arena/cast-03.webp) | White foot ring stays legible inside the blue arcs even after the wider opening ring fades. |
+| `linear-ext/magic` | [cast-03 / 3](arena/cast-03.webp) | A bright electric outline around the feet competes with the subtler violet ribbon at frame 48. |
+| `linear-ext/fire` | [cast-03 / 4](arena/cast-03.webp) | The first very bright orange dome masks part of the caster. The heated floor is distinct later. |
+| `linear-extended/ward` | [cast-03 / 5](arena/cast-03.webp) | The translucent red wall preserves a clear view of rock spires around the central spark. |
+| `linear-extended/acid` | [cast-03 / 6](arena/cast-03.webp) | The circular edge is sharply defined while the fine green vapor blends into the pool. |
+| `linear-extended/growth` | [cast-04 / 1](arena/cast-04.webp) | Thin vine tendrils surround the seed. The top of the orb extends above the panel at 60. |
+| `linear-extended/cyber` | [cast-04 / 2](arena/cast-04.webp) | The head and its bright mesh are visible at frame 8. The cyan ground pattern dominates by frame 24. |
+| `linear-extended/venom` | [cast-04 / 3](arena/cast-04.webp) | The lower purple cluster stands out against green light but mist softens the tallest tips. |
+| `linear-extended/quake` | [cast-04 / 4](arena/cast-04.webp) | Tall columns leave frame at peak, while individual stones at the base remain readable through the dust. |
+| `linear-extended/ink` | [cast-04 / 5](arena/cast-04.webp) | The white foam border persists after the central spray has cleared. The dark interior retains a cyan ripple. |
+| `linear-extended/astral` | [cast-04 / 6](arena/cast-04.webp) | The first suspended dark orb crops at the top before receding. The airborne figure stands clear at frame 24. |
+| `linear-extended/cascade` | [cast-05 / 1](arena/cast-05.webp) | The teal star retains a sharp core, but the upper rays leave frame from 24 onward. |
+| `linear-extended/rend` | [cast-05 / 2](arena/cast-05.webp) | The central beam now retains visible coil edges at 108. The figure behind the beam is obscured. |
+| `handcast/flux` | [cast-05 / 3](arena/cast-05.webp) | Red filaments burst outward at 24, leaving a readable hollow red shell at 60. |
+| `handcast/voidslash` | [cast-05 / 4](arena/cast-05.webp) | The white slash masks the struck figures at 8 before shrinking to a small point by 24. |
+| `handcast/glacial` | [cast-05 / 5](arena/cast-05.webp) | The central spray blends into the bright ice cloud, which persists after the last airborne shards. |
+| `handcast/shard` | [cast-05 / 6](arena/cast-05.webp) | Darker violet facets stay distinct beneath the star at 60 and 108. |
+| `handcast/frost` | [cast-06 / 1](arena/cast-06.webp) | The nearer subject is visible behind the ice at 24 and 60, though the white base still partly hides the legs. The [focused retake](castables/frost-after.jpg) shows the same issue. |
+| `handcast/toxic` | [cast-06 / 2](arena/cast-06.webp) | Pale green silhouettes blend into the brightest crossing lines at the bubble base. |
+| `handcast/phoenix` | [cast-06 / 3](arena/cast-06.webp) | The two gold wing forms separate at 60. Upper feathers clip as they rise at 108. |
+| `handcast/monowheel` | [cast-06 / 4](arena/cast-06.webp) | The red sweep changes direction clearly. The small wheel is difficult to distinguish near the caster at 108. |
+| `handcast/drone` | [cast-06 / 5](arena/cast-06.webp) | The hovering drone reads most clearly at 24. Its red targeting sector is easier to track than its body later. |
+| `casting/shark` | [cast-06 / 6](arena/cast-06.webp) | The shark breaks the left surface at 24 and the right pool splashes at 60. Both pools darken markedly by 108. |
+| `casting/chains` | [cast-07 / 1](arena/cast-07.webp) | The upper ring partly clips at 24 but the fan of extended chains is visible at 60. |
+| `casting/dragon` | [cast-07 / 2](arena/cast-07.webp) | The red telegraph is clear. The dragon barely enters frame at 60 and remains mostly outside the shot during the flame sweep at 108. |
+| `casting/gyro` | [cast-07 / 3](arena/cast-07.webp) | A narrow purple column gives way to a distinct spinning frame, then a saturated white core at 108. |
+| `casting/amethyst` | [cast-07 / 4](arena/cast-07.webp) | Individual floating purple stones are distinct at 60. Their shatter leaves a small pink mark. |
+| `casting/tome` | [cast-07 / 5](arena/cast-07.webp) | A faint book appears at 24. The much brighter blue dial at 108 competes with the book itself. |
+| `casting/reliquary` | [cast-07 / 6](arena/cast-07.webp) | The leaf arch preserves a clear opening around the suspended silhouette at 108. |
+| `casting/lance` | [cast-08 / 1](arena/cast-08.webp) | Caster and target circles are both bright at 24, which shortens the apparent path of the lance. |
+| `casting/wolf` | [cast-08 / 2](arena/cast-08.webp) | The wolf clears the right portal at 24. The portal rims remain much brighter than the body. |
+| `vfx-shots/prism` | [cast-08 / 3](arena/cast-08.webp) | The stained-glass facade remains visible around a very bright rose window before breaking apart at 142. |
+| `vfx-shots/mercury` | [cast-08 / 4](arena/cast-08.webp) | Three silver necks arc above the floor at 60, though the center head clips. The remaining pool has a clean reflective edge. |
+| `vfx-shots/solar` | [cast-08 / 5](arena/cast-08.webp) | The orange disc and petal veins remain legible at 60 before long spokes spread across the floor. |
+| `vfx-shots/chrono` | [cast-08 / 6](arena/cast-08.webp) | Gold discs frame the raised cyan figure. Scattered dark floor plates are less legible at 142. |
+| `vfx-shots/aurora` | [cast-09 / 1](arena/cast-09.webp) | The upper teal crest leaves frame at 60 and 98. A dense fan of rays covers the center at 142. |
+| `vfx-shots/djinn` | [cast-09 / 2](arena/cast-09.webp) | Raised arms crop at 60, but the figure and thrown boulders separate clearly against the ground at 98. |
+| `vfx-shots/cryo` | [cast-09 / 3](arena/cast-09.webp) | The transparent shell reveals the targets at 60. At 98 the bright center merges with several pieces of ice. |
+| `vfx-shots/spore` | [cast-09 / 4](arena/cast-09.webp) | The red cap and yellow roots are distinct at 60. Large foreground curls compete with the center at 98. |
+| `vfx-shots/orbital` | [cast-09 / 5](arena/cast-09.webp) | A narrow red guide precedes a white strike. The gray smoke column has a clear stem and base at 142. |
+| `vfx-shots/banshee` | [cast-09 / 6](arena/cast-09.webp) | The turquoise spirits overlap at 60. A distinct white figure rises above the beam at 98. |
+| `vfx-shots-2/ink` | [cast-10 / 1](arena/cast-10.webp) | Dark arms are difficult to separate at 60, but gold inner edges make their loops legible at 98. |
+| `vfx-shots-2/horizon` | [cast-10 / 2](arena/cast-10.webp) | The purple radial flash fills nearly the entire view at 98. The actor is visible but the targets disappear in the burst. |
+| `vfx-shots-2/tempest` | [cast-10 / 3](arena/cast-10.webp) | The bright blue strike changes to broad orange cracks at 98. The smoke funnel above remains comparatively dim. |
+| `vfx-shots-2/paper` | [cast-10 / 4](arena/cast-10.webp) | The white folded body reads clearly at 60. The deep blue paper cloud partially covers the caster at 142. |
+| `vfx-shots-2/blades` | [cast-10 / 5](arena/cast-10.webp) | Most blades sit above frame during anticipation. Their central fall is clear inside the cyan impact dome. |
+| `vfx-shots-2/eclipse` | [cast-10 / 6](arena/cast-10.webp) | The dark disc remains visible over the red crossing trails before the vertical beam connects at 98. |
+| `vfx-shots-2/glitch` | [cast-11 / 1](arena/cast-11.webp) | The cyan grid covers the visible floor at 98 and draws attention away from the fractured cube. |
+| `vfx-shots-2/sakura` | [cast-11 / 2](arena/cast-11.webp) | The pale pink canopy holds its shape through the orbiting ribbons, but loose petals dominate at 142. |
+| `vfx-shots-2/starfall` | [cast-11 / 3](arena/cast-11.webp) | Three impact marks are visible at 60. Overlapping fireballs and rock fragments hide the center at 98. |
+| `vfx-shots-2/maelstrom` | [cast-11 / 4](arena/cast-11.webp) | The curved jet stays distinct above the white foam. Wide surface ripples reach the visible boundary by 98. |
+| `collective/tempest` | [cast-11 / 5](arena/cast-11.webp) | The dark funnel is clear against the targets at 24, but the upper bands blend into the background at 108. |
+| `collective/dune` | [cast-11 / 6](arena/cast-11.webp) | Airborne sand covers the caster at 24. The ridges of the settled sand are more distinct at 108. |
+| `collective/prism` | [cast-12 / 1](arena/cast-12.webp) | White light briefly washes out the prism at 24 before separating into visible green, cyan and orange beams. |
+| `collective/chain` | [cast-12 / 2](arena/cast-12.webp) | Dense white discharge partly hides the caster at 8. The later dark purple impact is easier to separate from the blue floor. |
+| `collective/graviton` | [cast-12 / 3](arena/cast-12.webp) | The black center has a clear violet rim at 60. The suspended spiral remains separate from the ground well. |
+| `collective/blink` | [cast-12 / 4](arena/cast-12.webp) | The near white-edged rift fills most of the foreground at 24 and clips at the lower edge. |
+| `collective/sonic` | [cast-12 / 5](arena/cast-12.webp) | The purple wave is now easy to locate against the navy background, especially at the bright upper rim. |
+| `collective/crimson` | [cast-12 / 6](arena/cast-12.webp) | A red disc hangs above a clearly drawn symbol at 24. Green light under the red residue changes the color read at 108. |
+| `collective/swarm` | [cast-13 / 1](arena/cast-13.webp) | Individual meteor trajectories are difficult to judge. Two bright impact domes merge at 60. |
+| `collective/aegis` | [cast-13 / 2](arena/cast-13.webp) | The hex pattern stays clear through the dome, with a small bright highlight toward the top at 108. |
+| `collective/spore` | [cast-13 / 3](arena/cast-13.webp) | Pale mushroom caps are distinct from the green plume. Fine roots merge at the center. |
+| `collective/chrono` | [cast-13 / 4](arena/cast-13.webp) | The dense white clock shell obscures the figures at 60. The thin remaining arcs are visible at 108. |
+| `matrix-new/gale` | [cast-13 / 5](arena/cast-13.webp) | The two outer funnels frame a dimmer central spiral as the initial cloud dissipates. |
+| `matrix-new/emberveil` | [cast-13 / 6](arena/cast-13.webp) | The diamond openings remain readable low on the dome, though the upper left intersections merge at 48. |
+| `matrix-new/umbra` | [cast-14 / 1](arena/cast-14.webp) | Purple fingers overlap the dark standing figures at 24. A bright ground edge helps locate the grasp. |
+| `matrix-new/geode` | [cast-14 / 2](arena/cast-14.webp) | The opaque stone completely encloses its targets at 24. Seams emerge by 48, before the break is visible. |
+| `matrix-new/aetherblade` | [cast-14 / 3](arena/cast-14.webp) | The blade is legible at launch. The upper end crops as the bright runes overlap the targets at 24. |
+| `matrix-new/mirage` | [cast-14 / 4](arena/cast-14.webp) | The pale duplicate partly merges with the targets, especially where the translucent faces overlap at 48. |
+| `matrix-new/bloodroot` | [cast-14 / 5](arena/cast-14.webp) | The raised red branches remain distinct at 24 but merge with the sprawling lower thorns at 48. |
+| `matrix-new/ionstorm` | [cast-14 / 6](arena/cast-14.webp) | Two figures are silhouetted against the bright column at 24. The separate blue arcs remain visible around its sides. |
+| `codex/crosscut` | [Focused retake](castables/crosscut.jpg) | The mint tips are visible above the leaves at frame 19. The leaf cluster dominates at 46. |
 
 ## Archived gameplay
 
