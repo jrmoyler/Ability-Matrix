@@ -1,4 +1,5 @@
 import { SIGNATURE_REACTIONS } from './signatures.js';
+import { REACTION_GRAPH, isCreationId } from './graph.js';
 
 const scenarios = new Map(SIGNATURE_REACTIONS.map(d => [d.id, d]));
 const refuse = reason => ({ accepted: false, reason });
@@ -6,7 +7,8 @@ const refuse = reason => ({ accepted: false, reason });
 // Sandbox exercise. Seed both ingredients and authored conditions, then let the
 // existing reaction queue, territory rules and UCSM resolve the actual result.
 export function queueScenario(app, id) {
-  const d = scenarios.get(id);
+  // Saved creations are registered into the live graph before they are cast.
+  const d = scenarios.get(id) ?? (isCreationId(id) ? REACTION_GRAPH.lookup(id) : null);
   if (!d) return refuse('Choose a signature reaction first');
   const bridge = app.catalyst;
   if (!app.combat?.enabled || !bridge?.enabled || app.paused || app.duel?.mode === 'duel')

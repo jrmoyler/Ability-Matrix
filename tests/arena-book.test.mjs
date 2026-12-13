@@ -33,12 +33,13 @@ test('every playable entry dispatches its real UID or action, with separate manu
 
 import { practiceEntries, selectPractice } from '../packs/sandbox/src/ui/practiceCatalog.js';
 
-test('all 722 records and five moves are searchable and practice selections preserve registry IDs', () => {
+test('all 722 records, five moves and 23 signature domains are searchable and practice selections preserve registry IDs', () => {
   const all = [...arenaEntries, ...practiceEntries];
-  assert.equal(new Set(all.map(e => e.uid)).size, 727);
+  assert.equal(new Set(all.map(e => e.uid)).size, 750);
   const lab = kind => ({ open() {}, loadScenario: id => [kind, id] });
-  const app = { openFoundry: id => ['foundry', id], mutationLab: lab('mutation'), reactionLab: lab('reaction') };
-  for (const [kind, count] of Object.entries({foundry:69, reaction:69, mutation:46})) {
+  const app = { openFoundry: id => ['foundry', id], mutationLab: lab('mutation'), reactionLab: lab('reaction'),
+    domainLab: { open() {}, load: id => ['domain', id] } };
+  for (const [kind, count] of Object.entries({foundry:69, reaction:69, mutation:46, domain:23})) {
     const entries = findEntries('', kind, all);
     assert.equal(entries.length, count);
     for (const entry of entries) {

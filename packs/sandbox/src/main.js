@@ -153,6 +153,7 @@ async function boot() {
       const { installTraining } = await import("./foundry/training.js");
       app.foundryTraining = installTraining(app);
     }
+    const embedded = window.parent !== window;
     const foundry = document.createElement('button');
     foundry.className = 'catalyst-launch';
     foundry.type = 'button';
@@ -203,10 +204,16 @@ async function boot() {
         }
       };
       launcher.onclick = () => app.foundryLive ? app.foundryLive.toggle() : app.openFoundry();
-      labDock().append(launcher);
+      // Labs are for making things. Inside the Matrix page, casting existing
+      // Foundry spells starts from the one spellbook, so only a standalone
+      // arena keeps this picker in the Labs row.
+      if (!embedded) labDock().append(launcher);
       if (metaParams.get('foundryLive') === '1') await launcher.onclick();
     }
-    installArenaBook(app, window.matrix);
+    // One spellbook: inside the Matrix page the page's own book lists every
+    // lab entry and saved creation, so the arena does not add a second one.
+    if (embedded) (await import('./ui/labBridge.js')).installLabBridge(app);
+    else installArenaBook(app, window.matrix);
     window.matrix.metamorphosis = {
       enable: ids => app.metamorphosis.enable(ids),
       disable: () => app.metamorphosis.disable(),

@@ -181,6 +181,7 @@ body:not(.filters-open) .extra-filters { display: none; }
 .dot.done { background: var(--ok); }
 .kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 .tag-new { color: var(--warn); }
+.tag-score { color: var(--accent); font: 600 10px var(--mono); }
 
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -402,6 +403,11 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
             <option value="counter">Counters</option><option value="worldshape">Worldshaping</option>
             <option value="convergence">Convergence</option>
           </optgroup>
+          <optgroup label="Labs">
+            <option value="creation">My creations</option><option value="foundry">Foundry casts</option>
+            <option value="reaction">Reactions</option><option value="mutation">Mutations</option>
+            <option value="domain">Domains</option>
+          </optgroup>
         </select>
         <input class="search" id="q" type="search" placeholder="Search name or ID" aria-label="Search abilities">
         <button type="button" class="chip filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="extraFilters">Filters<b id="filterCount" hidden></b></button>
@@ -451,6 +457,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
         <li><b>Spellbook</b><span>Every ability is a card in the spellbook (below the stage on a phone). Tapping one selects it and casts straight away.</span></li>
         <li><b>Step through</b><span><span class="kbd">&lsaquo; Prev</span> and <span class="kbd">Next &rsaquo;</span> walk the current filter. On a keyboard use <span class="kbd">[</span> and <span class="kbd">]</span>.</span></li>
         <li><b>Search &amp; filter</b><span>Search by name or idea, filter by element, type or aim, and switch between cards and the full table. Grouping stays by element.</span></li>
+        <li><b>Labs</b><span>The Labs row in the arena is for making something new: a Foundry spell, a reaction, a mutation or a domain. Press <b style="color:var(--fg)">Add to spellbook</b> in any lab and it appears here under <b style="color:var(--fg)">My creations</b>, ready to cast. Only creations scoring 8.5/10 or more are kept; every lab polishes its drafts to that bar first.</span></li>
         <li><b>Progress</b><span>A green dot marks every ability you have tried. The header keeps the tally.</span></li>
       </ul>
     </section>
@@ -504,11 +511,59 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
 
 <script>
 const $ = (id) => document.getElementById(id);
-const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics', 'moves'];
+const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics', 'labs', 'creations', 'moves'];
 const NEW_PACKS = ['collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics'];
 // Everything the Collective added on top of the source packs carries a "new" tag.
 const isNew = (a) => NEW_PACKS.includes(a.pack);
-const KINDS = { ability: 'Abilities', summon: 'Summons', buff: 'Buffs', mechanic: 'Combat mechanics', move: 'Moves', archived: 'Archived' };
+const KINDS = { ability: 'Abilities', summon: 'Summons', buff: 'Buffs', mechanic: 'Combat mechanics', lab: 'Lab entries', move: 'Moves', archived: 'Archived' };
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+/* ---------- lab entries ---------- */
+// One spellbook. The arena's lab entries (Foundry casts, signature reactions,
+// mutation probes, signature domains) arrive by message; creations saved from
+// any lab are read from the same-origin store the labs write. Both join
+// catalog.abilities, and every one of them casts straight into the arena.
+const CREATIONS_KEY = 'ability-matrix/creations@1';
+const LAB_VERB = { creation: 'Cast', foundry: 'Cast', reaction: 'Cast', mutation: 'Cast', domain: 'Deploy' };
+const CREATION_KINDS = {
+  spell: { pattern: /^foundry\/my-[a-z0-9-]+$/, label: 'Foundry spell' }, reaction: { pattern: /^catalyst:my-[a-z0-9-]+$/, label: 'Reaction' },
+  mutation: { pattern: /^[a-z]+\/my-[a-z0-9-]+$/, label: 'Mutation' }, domain: { pattern: /^domain\/my-[a-z0-9-]+$/, label: 'Domain' }
+};
+let labStudies = [];
+function readCreations() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CREATIONS_KEY) || '[]');
+    return Array.isArray(raw) ? raw.filter((r) => r && typeof r.uid === 'string' && r.score >= 8.5
+      && CREATION_KINDS[r.kind || 'spell']?.pattern.test(r.uid)) : [];
+  } catch { return []; }
+}
+function labEntry(e) {
+  const creation = e.kind === 'creation';
+  return {
+    uid: e.uid, id: e.id, label: String(e.label || e.id).slice(0, 80), kind: 'lab', family: e.kind, made: creation ? (e.creation || 'spell') : null,
+    pack: creation ? 'creations' : 'labs', status: 'live', element: elements[e.element] ? e.element : null,
+    accent: creation && /^#[0-9a-f]{6}$/i.test(e.accent || '') ? e.accent : (elements[e.element]?.accent || ''),
+    hint: String(e.hint || '').slice(0, 240), score: Number.isFinite(e.score) ? e.score : null
+  };
+}
+function mergeLab() {
+  if (!catalog) return;
+  const creations = readCreations().map((r) => labEntry({
+    uid: 'creation:' + r.uid, id: r.uid, kind: 'creation', creation: r.kind || 'spell', label: r.name, element: r.element, accent: r.color, score: r.score,
+    hint: [CREATION_KINDS[r.kind || 'spell'].label, r.description, r.delivery, r.target, Number(r.score).toFixed(1) + '/10'].filter(Boolean).join(' · ')
+  }));
+  const rows = [...creations, ...labStudies.filter((e) => e.kind !== 'creation').map(labEntry)];
+  catalog.abilities = catalog.abilities.filter((a) => a.kind !== 'lab').concat(rows);
+  packs.labs = { pack: 'labs', title: 'Lab studies', repo: 'collective-ai (new)', count: rows.length - creations.length };
+  packs.creations = { pack: 'creations', title: 'My creations', repo: 'local', count: creations.length };
+  sortCatalog();
+  packChips();
+  render();
+  updateTally();
+}
+function packChips() {
+  chips($('packChips'), PACK_ORDER.filter((p) => packs[p] && p !== 'moves' && (packs[p].count ?? 1) > 0).map((p) => [p, NEW_PACKS.includes(p) ? `${p} (new)` : p]), filters.pack);
+}
+window.addEventListener('storage', (e) => { if (e.key === CREATIONS_KEY || e.key === null) mergeLab(); });
 const store = {
   get(k, d) { try { const v = localStorage.getItem('matrix.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('matrix.' + k, JSON.stringify(v)); } catch {} }
@@ -599,6 +654,15 @@ window.addEventListener('message', (e) => {
     if (d.open && $('guide').open) $('guide').close();
     return;
   }
+  if (d.matrix === 'labCatalog' && e.source === frame.contentWindow && e.origin === location.origin) {
+    labStudies = Array.isArray(d.entries) ? d.entries.filter((x) => x && typeof x.uid === 'string' && LAB_VERB[x.kind]) : [];
+    mergeLab();
+    return;
+  }
+  if (d.matrix === 'labResult' && e.source === frame.contentWindow && e.origin === location.origin) {
+    if (!d.ok && d.reason) toast(String(d.reason));
+    return;
+  }
   if (d.matrix === 'ready') {
     ready = true; $('loading').hidden = true;
     const queue = pending; pending = []; queue.forEach(send);
@@ -633,6 +697,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
   if (advanced && pk) f.push(`<span>pack <b>${pk.title}</b></span>`);
   if (advanced && a.key) f.push(`<span>key <b>${a.key}</b></span>`);
   if (a.cast) f.push(`<span>aim <b>${a.cast}</b></span>`);
+  if (a.kind === 'lab') f.push(`<span>${a.family === 'creation' ? 'quality' : 'lab'} <b>${a.family === 'creation' ? a.score.toFixed(1) + '/10' : esc(a.family)}</b></span>`);
   if (advanced && a.castAnim) f.push(`<span>gesture <b>${a.castAnim}</b></span>`);
   if (a.range != null) f.push(`<span>range <b>${a.minRange ?? 0}\u2013${a.range} m</b></span>`);
   if (a.zoneRadius) f.push(`<span>circle <b>${a.zoneRadius} m</b></span>`);
@@ -650,13 +715,13 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
   const live = a.status === 'live';
   $('castBtn').disabled = !live;
   $('autoBtn').disabled = !live || a.kind !== 'ability';
-  $('presetBtn').disabled = !live || a.kind === 'mechanic';
+  $('presetBtn').disabled = !live || a.kind === 'mechanic' || a.kind === 'lab';
   $('armBtn').disabled = !(live && (a.kind === 'ability' || a.kind === 'mechanic'));
   if (a.kind === 'mechanic' && $('preset').classList.contains('open')) {
     $('preset').classList.remove('open'); $('presetBtn').classList.remove('on');
   }
   if ($('autoBtn').disabled && autoOn) { autoOn = false; $('autoBtn').classList.remove('on'); send({ matrix: 'stop' }); }
-  $('castBtn').textContent = a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : 'Cast';
+  $('castBtn').textContent = a.kind === 'summon' ? 'Deploy / recall' : a.kind === 'buff' ? 'Toggle buff' : a.kind === 'move' ? 'Play move' : a.kind === 'lab' ? (a.made === 'domain' ? 'Deploy' : LAB_VERB[a.family]) : 'Cast';
   renderMoves(a.pack);
   if (!live && !livePack) boot();
   if (a.status === 'archived') { toast('Archived in the source repo \u2014 not wired into its live app'); return; }
@@ -665,7 +730,8 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
   const first = !livePack;
   boot(first && (a.kind === 'ability' || a.kind === 'summon') ? `&ability=${encodeURIComponent(a.uid)}${cast ? '&cast=1' : ''}` : '');
   if (!browse && (!first || (a.kind !== 'ability' && a.kind !== 'summon'))) {
-    if (a.kind === 'mechanic') send(cast ? { matrix: 'castMechanic', uid: a.uid } : { matrix: 'selectMechanic', uid: a.uid });
+    if (a.kind === 'lab') { if (cast) castCurrent(); }
+    else if (a.kind === 'mechanic') send(cast ? { matrix: 'castMechanic', uid: a.uid } : { matrix: 'selectMechanic', uid: a.uid });
     else if (a.kind === 'ability' || a.kind === 'summon') send(cast ? { matrix: 'cast', uid: a.uid } : { matrix: 'select', uid: a.uid });
     else if (cast) castCurrent();
   }
@@ -677,6 +743,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
 function castCurrent() {
   const a = current; if (!a) return;
   if (a.kind === 'mechanic') send({ matrix: 'castMechanic', uid: a.uid });
+  else if (a.kind === 'lab') send({ matrix: 'openLab', uid: a.uid, cast: true });
   else if (a.kind === 'buff') { send({ matrix: 'runAction', packId: a.pack, action: a.action || a.id }); }
   else if (a.kind === 'move') {
     if (a.move) send({ matrix: 'move', name: a.move });
@@ -784,7 +851,7 @@ function visible() {
   const scope = $('scope').value;
   return catalog.abilities.filter((a) =>
     (!scope || (scope === 'live' && a.status === 'live' && (a.kind !== 'move' || a.move || a.action)) || (scope === 'castable' && castable(a)) ||
-      (scope === 'mechanic' && a.kind === 'mechanic') || a.family === scope) &&
+      (scope === 'mechanic' && a.kind === 'mechanic') || a.family === scope || (a.made && a.made === scope)) &&
     filters.kind.has(a.kind) &&
     (!filters.cast.size || filters.cast.has(a.cast)) &&
     (!filters.pack.size || filters.pack.has(a.pack)) &&
@@ -827,7 +894,7 @@ function render() {
   }
   if (filters.view === 'table') {
     list.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Ability</th><th>Element</th>${advanced ? '<th>Pack</th>' : ''}<th>Aim</th><th>Range m</th><th>Circle m</th><th>CD s</th><th>Tried</th></tr></thead><tbody>${
-      items.map((a) => `<tr data-uid="${a.uid}" style="--a:${a.accent || 'var(--accent)'}"><td><span class="sw" style="background:${a.accent || '#555'}"></span>${a.label}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
+      items.map((a) => `<tr data-uid="${a.uid}" style="--a:${a.accent || 'var(--accent)'}"><td><span class="sw" style="background:${a.accent || '#555'}"></span>${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
     }</tbody></table></div>`;
   } else {
     // Grouped by element (what it is) or by pack (where it came from).
@@ -842,16 +909,16 @@ function render() {
       } else {
         const pk = packs[g];
         title = pk.title;
-        link = pk.repo.includes('/') && !pk.repo.includes('new') ? `<a href="https://github.com/${pk.repo}" target="_blank" rel="noopener">${pk.repo.split('/')[1]}</a>` : (g === 'moves' ? `<a>one shared caster</a>` : `<a>${pk.count} new \u00b7 Collective AI</a>`);
+        link = pk.repo.includes('/') && !pk.repo.includes('new') ? `<a href="https://github.com/${pk.repo}" target="_blank" rel="noopener">${pk.repo.split('/')[1]}</a>` : (g === 'moves' ? `<a>one shared caster</a>` : g === 'creations' ? `<a>${pk.count} saved from the Labs</a>` : g === 'labs' ? `<a>${pk.count} lab signatures</a>` : `<a>${pk.count} new \u00b7 Collective AI</a>`);
       }
       return `<div class="pack-head"><span>${title}</span>${link}</div><div class="cards">${
-        members.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${a.accent || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${a.label}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.kind === 'ability' ? a.cast : a.kind}${advanced && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
+        members.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${a.accent || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.kind === 'ability' ? a.cast : a.kind === 'lab' ? esc(a.made ? CREATION_KINDS[a.made]?.label.toLowerCase() ?? a.family : a.family) : a.kind}${advanced && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
       }</div>`;
     }).join('');
   }
   list.querySelectorAll('[data-uid]').forEach((n) => n.addEventListener('click', () => {
     const a = catalog.abilities.find((x) => x.uid === n.dataset.uid);
-    select(a, { cast: !$('selectOnly').checked && (castable(a) || a.kind === 'move' || a.kind === 'mechanic') });
+    select(a, { cast: !$('selectOnly').checked && (castable(a) || a.kind === 'move' || a.kind === 'mechanic' || a.kind === 'lab') });
   }));
   if (current) document.querySelectorAll(`[data-uid="${CSS.escape(current.uid)}"]`).forEach((n) => n.classList.add('sel'));
 }
@@ -861,7 +928,8 @@ function updateTally() {
   const moves = catalog.abilities.filter((a) => a.kind === 'move').length;
   const mechanics = catalog.abilities.filter((a) => a.kind === 'mechanic').length;
   const arch = catalog.abilities.filter((a) => a.kind === 'archived').length;
-  $('tally').textContent = `${cast.length} castable \u00b7 ${mechanics} mechanics \u00b7 ${ELEMENTS.length} elements \u00b7 ${moves} moves \u00b7 ${arch} archived \u00b7 you've tried ${done}/${cast.length}`;
+  const mine = catalog.abilities.filter((a) => a.family === 'creation').length;
+  $('tally').textContent = `${cast.length} castable \u00b7 ${mechanics} mechanics${mine ? ` \u00b7 ${mine} yours` : ''} \u00b7 ${ELEMENTS.length} elements \u00b7 ${moves} moves \u00b7 ${arch} archived \u00b7 you've tried ${done}/${cast.length}`;
 }
 $('scope').onchange = () => render();
 $('selectOnly').onchange = () => {
@@ -1107,10 +1175,11 @@ Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets
   chips($('elementChips'), ELEMENTS.map((e) => [e.id, e.label]), filters.element, Object.fromEntries(ELEMENTS.map((e) => [e.id, e.accent])));
   const casts = [...new Set(c.abilities.filter((a) => a.status === 'live' && (a.kind === 'ability' || a.kind === 'mechanic')).map((a) => a.cast).filter(Boolean))];
   chips($('castChips'), casts.map((x) => [x, `${x} aim`]), filters.cast);
-  chips($('packChips'), PACK_ORDER.filter((p) => packs[p] && p !== 'moves').map((p) => [p, NEW_PACKS.includes(p) ? `${p} (new)` : p]), filters.pack);
+  packChips();
   $('groupElement').setAttribute('aria-pressed', filters.group === 'element'); $('groupPack').setAttribute('aria-pressed', filters.group === 'pack');
   if (filters.view === 'table') $('viewTable').click(); else render();
   updateTally();
+  mergeLab();
   const encounters = {
     'floodplain-catalyst': {
       title: 'The Living Floodplain × Storm Catalyst',
