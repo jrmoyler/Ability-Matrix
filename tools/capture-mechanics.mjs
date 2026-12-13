@@ -84,6 +84,14 @@ try {
       try {
         app.post.render = app.contactShadows.render = app.renderLayers = () => {};
         for (let i = 0; i < frames; i++) app.frame();
+        // A queued command may still fail admission on the simulation tick.
+        if (window.captureCommand) {
+          const result = app.combat.mechanics.systems.results.find(r => r.id === window.captureCommand);
+          if (result) {
+            window.captureCommand = null;
+            if (!result.ok) throw Error(result.uid + ' failed at tick ' + result.tick + ': ' + result.reason);
+          }
+        }
       } finally {
         app.post.render = post;
         app.contactShadows.render = shadow;
@@ -94,8 +102,11 @@ try {
       matrix.selectMechanic(uid);
       const point = app.character.position.clone().set(x, 0, z).project(app.camera);
       const box = app.canvas.getBoundingClientRect();
-      if (!app.combat.mechanics.castAt(box.left + (point.x + 1) * box.width / 2, box.top + (1 - point.y) * box.height / 2))
-        throw Error('Sandbox rejected aim');
+      const issued = app.combat.mechanics.castAt(
+        box.left + (point.x + 1) * box.width / 2, box.top + (1 - point.y) * box.height / 2
+      );
+      if (!issued?.ok) throw Error(uid + ' rejected: ' + (issued?.reason ?? 'invalid aim'));
+      window.captureCommand = issued.id;
     };
     window.captureAim = (uid, x, z) => {
       matrix.selectMechanic(uid);
@@ -196,7 +207,11 @@ try {
       await frame(id, 'link', 'edge');
       await page.evaluate((uid) => {
         captureCast(uid, 0, -5.2); captureSteps(31);
-        if (app.combat.mechanics.systems.weave.links.length !== 3) throw Error('Incomplete weave');
+        const {weave, m, results} = app.combat.mechanics.systems;
+        if (weave.links.length !== 3) throw Error('Incomplete weave ' + uid + ': ' + JSON.stringify({
+          tick: m.tick, links: weave.links.length, results,
+          anchors: [...weave.anchors.values()].map(({position, health}) => ({position, health}))
+        }));
       }, uid);
       await frame(id, 'link');
       if (crowded) {

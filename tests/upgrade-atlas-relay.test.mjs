@@ -1,3 +1,4 @@
+import { balanceNativeMaterials } from '../packs/sandbox/src/abilities/nativeMaterialBalance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Matrix4, Vector3 } from 'three';
@@ -116,5 +117,29 @@ test('arc relay: cages tear up round every relay, open, are blown out and sink; 
   ability.spawn(new Vector3(0, 0, 0), new Vector3(1, 0, 0), 10);
   run(ability, 0.05);
   assert.equal(ability.prongs.count, 0, 'spawn resets the cages');
+  ability.dispose();
+});
+
+test('arena relay limits additive overlap without dimming reused cores or changing claims', () => {
+  const { bodies, field } = makeField();
+  const { ctx } = makeCtx(field);
+  const entry = balanceNativeMaterials({ ID, Ability: ArcRelayAbility });
+  const ability = new entry.Ability(ctx);
+  ability.spawn(new Vector3(), new Vector3(0, 0, 1), 12);
+  run(ability, 1.2);
+  const count = ability._nodeCount;
+  assert.ok(count >= 3);
+  const { uIntensity } = ability.nodes[0].coreMaterial.uniforms;
+  assert.ok(uIntensity.value > 0 && uIntensity.value < settings.relay.coreIntensity * settings.global.glow / 2);
+  const initial = uIntensity.value;
+  ability.update(1 / 30);
+  assert.equal(uIntensity.value, initial);
+  assert.ok(ability.tethers[0].material.uniforms.uGlowWidth.value < settings.relay.glowWidth);
+  run(ability, 2.5);
+  assert.equal(bodies.filter(b => !b.alive).length, ability._nodeCount);
+  ability.destroy();
+  ability.spawn(new Vector3(), new Vector3(1, 0, 0), 10);
+  ability.update(1 / 30);
+  assert.equal(ability.forks.material.uniforms.uGain.value, 0.55);
   ability.dispose();
 });

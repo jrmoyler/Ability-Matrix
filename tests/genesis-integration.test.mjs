@@ -12,6 +12,7 @@ import {
   INTERACTION_COUNT,
   BIOME_IDS
 } from '../packs/sandbox/src/world/genesis/index.js';
+import { Ground } from '../packs/sandbox/src/world/Ground.js';
 import { WorldStateOverlay, OVERLAY_MODES } from '../packs/sandbox/src/world/genesis/WorldStateOverlay.js';
 import { installWorldStateBridge } from '../packs/sandbox/src/bridge/WorldStateBridge.js';
 import { CombatStateManager } from '../packs/sandbox/src/combat/ucsm/CombatStateManager.js';
@@ -172,4 +173,47 @@ test('installWorldStateBridge exposes full JS API, replay verification, and Biom
 
   bridge.dispose();
   overlay.dispose();
+});
+
+test('residue colors follow contamination type and clear between poison, void and blood casts', () => {
+  const engine = createWorldStateEngine({ biomeId: 'arena' });
+  const overlay = new WorldStateOverlay(engine, { textureSize: 32, worldExtent: 16 });
+  const center = (16 * 32 + 16) * 4;
+  const data = overlay.residueTexture.image.data;
+  for (const [element, dominant] of [['poison', 1], ['void', 2], ['blood', 0]]) {
+    engine.enqueue({ element, position: [0, 0, 0], radius: 3, intensity: 1.0 });
+    engine.step(0.1);
+    assert.ok(overlay.sync());
+    const rgb = data.slice(center, center + 3);
+    assert.ok(rgb[dominant] > 0 && rgb[dominant] === Math.max(...rgb), element);
+    assert.ok(overlay._stateBytes[center + 3] > 0);
+    if (element !== 'poison') assert.ok(rgb[dominant] > 3 * rgb[1], element);
+    assert.equal(overlay.sync(), false);
+    engine.reset();
+    assert.ok(overlay.sync());
+    assert.equal(data.some(Boolean), false, 'no residual tint after reset');
+  }
+  overlay.dispose();
+});
+
+test('ground binds the dose-weighted residue mirror across mixed cells and releases it on detach', () => {
+  const engine = createWorldStateEngine({ biomeId: 'arena' });
+  const overlay = new WorldStateOverlay(engine, { textureSize: 1, worldExtent: 1 });
+  const ground = new Ground({ registerShadowCasterWithPatch() {} });
+  const neutral = ground.uniforms.uWorldResidue.value;
+  // The world origin samples equal parts of these two cells and two clean ones.
+  Object.assign(engine.grid.getIndex(-1, 0), { contamination: 1, contaminationKind: 'blood' });
+  Object.assign(engine.grid.getIndex(0, 0), { contamination: 0.5, contaminationKind: 'void' });
+  ground.attachWorldState(overlay);
+  ground.update(0);
+  const tex = ground.uniforms.uWorldResidue.value;
+  assert.equal(tex, overlay.residueTexture);
+  assert.equal(overlay.stateTexture.image.data[3], Math.round(0.375 * 255));
+  assert.deepEqual([...tex.image.data], [21, 2, 10, 13]);
+  overlay.sync(engine.cellSize * 4, 0);
+  assert.equal(tex.image.data.some(Boolean), false);
+  ground.attachWorldState(null);
+  assert.equal(ground.uniforms.uWorldResidue.value, neutral);
+  overlay.dispose();
+  ground.dispose();
 });

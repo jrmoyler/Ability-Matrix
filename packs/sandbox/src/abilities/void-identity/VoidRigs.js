@@ -1,3 +1,5 @@
+import { frame } from '../../core/FrameUniforms.js';
+import { receiverShader } from '../../materials/codex/receiverDepth.js';
 import { Group, Matrix4, Quaternion, TorusGeometry, Vector3 } from 'three';
 import { settings } from '../../config/settings.js';
 import {
@@ -532,7 +534,21 @@ class SpireRig extends VoidRig {
 class BloomRig extends VoidRig {
   constructor(ab) {
     super(ab, 71);
-    this.mat = this.matter({ seed: 7, noiseScale: 1.5, rimGain: 1.5 });
+    this.mat = this.matter({ seed: 7, noiseScale: 1.5, rimGain: 0.85, solid: 0.8 });
+    // Both rings share this material. A local midrib and branching veins
+    // follow each blade as it opens, drawing light inward to the bud.
+    this.mat.vertexShader = 'varying vec2 vBlade;\n' + this.mat.vertexShader.replace(
+      'vW = w.xyz;', 'vW = w.xyz; vBlade = position.xz;'
+    );
+    this.mat.fragmentShader = 'varying vec2 vBlade;\n' + this.mat.fragmentShader.replace(
+      'gl_FragColor = vec4(col, uOpacity);',
+      `float vein = abs(vBlade.y - .06 * sin(3.14159 * vBlade.x));
+       float pulse = .5 + .5 * cos(vBlade.x * 11. + uTime * 3. + n);
+       float rib = 1. - smoothstep(.002, .016, vein);
+       float side = pow(abs(cos(22. * (vBlade.x - .9 * vein))), 12.);
+       col += uRim * (.05 + .2 * pulse) * (rib + .45 * side + .15 * n);
+       gl_FragColor = vec4(col, uOpacity);`
+    );
     this.inGeo = createBladeGeometry(1, 0.17, 0.02, 0.8, 0.05).rotateX(Math.PI / 2);
     this.outGeo = createBladeGeometry(1, 0.34, 0.02, 0.9, 0.0).rotateX(Math.PI / 2);
     this.inner = [];
@@ -549,7 +565,17 @@ class BloomRig extends VoidRig {
     }
     this.floorMat = this.matter({ seed: 11, offset: true, noiseScale: 1.2 });
     this.floor = addMesh(this.root, createBiteGeometry(1, 73, 0.34), this.floorMat, 12);
-    this.bud = new Singularity(this.root, 12, { disc: 2.7 });
+    this.bud = new Singularity(this.root, 12, { disc: 2.1 });
+    for (const material of [this.mat, this.bud.sphereMat]) {
+      // Depth-writing matter must discard occluding fragments. Alpha alone
+      // would leave an invisible wall in front of the receiver.
+      const { uSceneDepth, uResolution, uCameraNear, uCameraFar } = frame;
+      Object.assign(material.uniforms, { uSceneDepth, uResolution, uCameraNear, uCameraFar });
+      material.fragmentShader = receiverShader + material.fragmentShader.replace(
+        'gl_FragColor = vec4(col, uOpacity);',
+        'if (bodyBehind(vW - cameraPosition) > .45) discard; gl_FragColor = vec4(col, uOpacity);'
+      );
+    }
     this.motes = new Motes(this.root, 32, 33);
   }
 
@@ -561,14 +587,18 @@ class BloomRig extends VoidRig {
     const open = smooth(s.e / (s.L * 0.5));
     const grow = s.grow;
     this.mat.uniforms.uErode.value = Math.max(s.erase, (1 - grow) * 0.7);
-    const Hp = Math.max(3.0, R * 1.3);
+    const Hp = Math.max(1.7, R * 0.79);
+    const bearing = s.cam?.position
+      ? Math.atan2(s.cam.position.z - _focus.z, s.cam.position.x - _focus.x)
+      : this._yaw ?? 0;
     for (let i = 0; i < this.inner.length; i++) {
       const m = this.inner[i];
       m.visible = live;
       const a = (i / this.inner.length) * Math.PI * 2 + 0.3;
       m.position.set(_focus.x + Math.cos(a) * R * 0.2, 0.0, _focus.z + Math.sin(a) * R * 0.2);
       m.rotation.set(0, -a, Math.PI / 2 - lerp(0.12, 0.62, open) - 0.06 * rnd(i, 2));
-      m.scale.set(Hp * (0.35 + 0.65 * grow), Hp, Hp);
+      const near = smooth(Math.cos(a - bearing));
+      m.scale.set(Hp * (0.35 + 0.65 * grow) * (1 - 0.58 * near), Hp, Hp * 0.78);
     }
     for (let i = 0; i < this.outer.length; i++) {
       const m = this.outer[i];
@@ -576,11 +606,13 @@ class BloomRig extends VoidRig {
       const a = (i / this.outer.length) * Math.PI * 2;
       m.position.set(_focus.x + Math.cos(a) * R * 0.3, 0.05, _focus.z + Math.sin(a) * R * 0.3);
       m.rotation.set(0, -a, lerp(1.0, 0.1, open) + 0.04 * rnd(i, 3));
-      m.scale.set(R * 1.05 * (0.4 + 0.6 * grow), R * 1.05, R * 1.05);
+      const near = smooth(Math.cos(a - bearing));
+      m.scale.set(R * 0.78 * (0.4 + 0.6 * grow) * (1 - 0.32 * near), R, R * 0.7);
     }
     this.floor.visible = live;
+    this.floorMat.uniforms.uOpacity.value = 0.68;
     this.floor.position.set(_focus.x, 0.02, _focus.z);
-    this.floor.scale.set(R * 1.1 * (0.4 + 0.6 * grow), 1, R * 1.1 * (0.4 + 0.6 * grow));
+    this.floor.scale.set(R * 0.82 * (0.4 + 0.6 * grow), 1, R * 0.82 * (0.4 + 0.6 * grow));
     this.floorMat.uniforms.uErode.value = Math.max(s.erase, (1 - grow) * 0.4);
     _a.set(_focus.x, 0.8 + 0.45 * open, _focus.z);
     this.bud.update(_a, live ? (0.32 + 0.5 * open) * grow : 0, grow, s.erase, s.cam, s.age);

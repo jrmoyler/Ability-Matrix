@@ -1,3 +1,4 @@
+import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CombatStateManager } from '../packs/sandbox/src/combat/ucsm/CombatStateManager.js';
@@ -198,4 +199,46 @@ test('simultaneous pair arbitration retains the third, unclaimed material',async
   const [event]=e.step();
   assert.equal(event.resolution.products[0].id,'kiln-rib');
   assert.equal(e.products().find(p=>p.productKey===loom.productKey).quantity,loom.quantity);
+});
+
+test('all weave triangles survive their own live Genesis surface feedback', () => {
+  let tested = 0;
+  for (const {uid, family} of [MECHANIC_PRESETS.weave, ...Object.values(MECHANIC_VARIANTS)]) {
+    if (family !== 'weave') continue;
+    const {manager, genesis} = arena();
+    genesis.emitFeedback = true;
+    const systems = new MechanicSystems(manager);
+    systems.weave.yieldsOwn = () => true;
+    manager.setPosition('caster', 0, 0, 0);
+    // Offset to a tick where the second anchor emits a pulse both before
+    // and after closure. This reproduces the Prismatic Cathedral failure.
+    const advance = n => { for (let i = 0; i < n; i++) { manager.advance(); manager.drain(); } };
+    advance(84);
+    for (const [x, z, ticks] of [[-1.5, -2.8, 35], [1.4, -3, 34], [0, -5.2, 31]]) {
+      assert.ok(systems.command({uid, family, position: [x, 0, z]}).ok, uid);
+      advance(ticks);
+    }
+    if (uid.endsWith('/prismatic-cathedral')) assert.ok(genesis.stats.feedbackEmitted > 0);
+    assert.equal(systems.weave.links.length, 3, uid);
+    for (const a of manager.anchors.values()) assert.equal(a.health, systems.preset(a).anchorHealth, uid);
+    tested++;
+  }
+  assert.equal(tested, 23);
+});
+
+test('friendly Genesis feedback spares anchors while enemy and ambient events still damage them', () => {
+  const {manager} = arena();
+  const systems = new MechanicSystems(manager);
+  manager.upsertEntity({id:'ally', teamId:'player', position:[-4,0,0]});
+  assert.ok(systems.command({family:'weave', position:[0,0,0]}).ok);
+  for (let i = 0; i < 20; i++) manager.advance();
+  const [anchor] = manager.anchors.values();
+  const initial = anchor.health;
+  for (const [ownerId, damage] of [['ally',0], ['subject',.5], ['environment',1]]) {
+    manager.submit({type:'terrain-impact', actorId:'environment', ownerId, teamId:'neutral',
+      abilityUid:'environment/surface-reaction', element:'crystal', position:[0,0,0],
+      tags:['world-state','biome-surface'], shape:{kind:'disc', x:0, z:0, r:1}, intensity:.5});
+    manager.advance();
+    assert.equal(anchor.health, initial - damage, ownerId);
+  }
 });
