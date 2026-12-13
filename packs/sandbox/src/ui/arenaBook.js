@@ -16,6 +16,7 @@ export function installArenaBook(app, api) {
         const [catalog, practice] = await Promise.all([import('./arenaCatalog.js'), import('./practiceCatalog.js')]);
         book = createBook({ ...catalog, ...practice }, app, api);
       }
+      book.refresh();
       book.showModal();
       book.querySelector('input').focus();
     } catch (error) {
@@ -26,9 +27,12 @@ export function installArenaBook(app, api) {
   };
 }
 
-function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, selectPractice }, app, api) {
-  const entries = [...arenaEntries, ...practiceEntries.filter(e => e.kind !== 'foundry' || app.openFoundry)]
+function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, creationEntries, selectPractice }, app, api) {
+  const fixed = [...arenaEntries, ...practiceEntries.filter(e => e.kind !== 'foundry' || app.openFoundry)];
+  // Saved creations change while the arena runs; read them on every render.
+  const all = () => [...fixed, ...(app.openFoundry ? creationEntries() : [])]
     .sort((a, b) => a.label.localeCompare(b.label, 'en'));
+  let entries = all();
   const book = document.createElement('dialog');
   book.className = 'arena-book';
   book.setAttribute('aria-label', 'Spellbook');
@@ -41,6 +45,7 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, sel
         <option value="summon">Summons</option><option value="buff">Buffs</option>
         <option value="move">Moves</option><option value="mechanic">Mechanics</option>
         ${app.openFoundry ? '<option value="foundry">Foundry</option>' : ''}
+        ${app.openFoundry ? '<option value="creation">My creations</option>' : ''}
         <option value="reaction">Reactions</option><option value="mutation">Mutations</option>
         <optgroup label="Mechanic family">
           <option value="weave">Weaves</option><option value="stance">Stances</option>
@@ -57,6 +62,7 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, sel
   const collection = book.querySelector('select');
   const list = book.querySelector('ul');
   const render = () => {
+    entries = all();
     const results = findEntries(search.value, collection.value, entries);
     book.querySelector('output').textContent = results.length + ' shown';
     list.replaceChildren();
@@ -81,7 +87,7 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, sel
         button.onclick = async () => {
           book.close();
           try {
-            if (practiceEntries.includes(entry)) {
+            if (!arenaEntries.includes(entry)) {
               api.stopAuto();
               await selectPractice(app, entry);
               return;
@@ -95,11 +101,12 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, sel
         row.append(button);
       };
       if (entry.kind === 'ability' || entry.kind === 'mechanic') add('Arm', true);
-      add(({ foundry: 'Select', reaction: 'Open', mutation: 'Open', move: 'Play', summon: 'Toggle', buff: 'Toggle' })[entry.kind] || 'Cast', false);
+      add(({ foundry: 'Select', creation: 'Select', reaction: 'Open', mutation: 'Open', move: 'Play', summon: 'Toggle', buff: 'Toggle' })[entry.kind] || 'Cast', false);
       list.append(row);
     }
   };
   search.oninput = collection.onchange = render;
+  book.refresh = render;
   render();
   return book;
 }

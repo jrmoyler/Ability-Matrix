@@ -30,6 +30,16 @@ export const liveCatalog = Object.freeze([...catalog.values()].map(
     Object.freeze({ uid, name, element, target, energy, range, delivery }),
 ).sort((a, b) => a.name.localeCompare(b.name, 'en')));
 export const liveSlots = Object.freeze(liveCatalog.map(({ uid }) => uid));
+// Spellbook creations (see creations.js) join the lane at runtime under their
+// own foundry/my-* namespace. Only verified compiler output is accepted.
+const CREATION = /^foundry\/my-[a-z0-9-]+$/;
+export function registerCreation(compiled) {
+  const uid = compiled?.definition?.uid;
+  if (!CREATION.test(uid ?? '') || !compiled.genome || !compiled.hash) throw Error('Not a spellbook creation');
+  catalog.set(uid, compiled);
+  return { uid, name: compiled.definition.name, element: compiled.definition.element, target: compiled.definition.target,
+    energy: compiled.definition.energy, range: compiled.definition.range, delivery: compiled.definition.delivery };
+}
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 const disabled = new Set(['frozen', 'stunned', 'interrupted', 'silenced']);
 const alive = (a) => a?.alive && !a.pendingKill && a.health > 0 && a.kind !== 'prop';
@@ -41,7 +51,8 @@ export function attachFoundry(manager, { slots = liveSlots, available = () => tr
     throw Error('Expected one 30 Hz combat arena with mechanics, Catalyst and territory');
   if (slots.length > catalog.size || new Set(slots).size !== slots.length || slots.some((uid) => !catalog.has(uid)))
     throw Error('Invalid Foundry slots');
-  const allowed = new Set(slots);
+  const shipped = new Set(slots);
+  const allowed = { has: (uid) => shipped.has(uid) || (CREATION.test(uid) && catalog.has(uid)) };
   const world = catalyst.world;
   const active = new Map(),
     charges = new Map(),

@@ -1,5 +1,6 @@
 import { drawCast } from './liveRender.js';
-import { fixtures, attachFoundry, liveCatalog } from './live.js';
+import { fixtures, attachFoundry, liveCatalog, registerCreation } from './live.js';
+import { load as loadCreation } from './creations.js';
 import { createSupportTarget } from './supportTarget.js';
 import './liveBar.css';
 
@@ -68,12 +69,27 @@ export function installLiveBar(app, launcher) {
   const deploy = button(actions, 'Deploy ally', () => {
     message = support.deploy() ? 'Ally deployed' : 'Unavailable';
   });
+  // Spellbook creations are compiled and joined on first use.
+  function known(uid) {
+    if (byId.has(uid)) return true;
+    const found = loadCreation(uid);
+    if (!found) return false;
+    const d = registerCreation(found.compiled);
+    byId.set(uid, d);
+    picker.add(new Option('★ ' + d.name + ' · ' + d.element, uid));
+    return true;
+  }
   function select(uid) {
+    if (!known(uid)) {
+      message = 'That creation is no longer in the spellbook';
+      return false;
+    }
     picker.value = uid;
     const d = byId.get(uid);
     info.textContent = [d.delivery, d.target, d.range + ' m', d.energy + ' energy'].join(' · ');
     trigger.title = 'Cast ' + d.name;
     deploy.hidden = d.target !== 'ally';
+    return true;
   }
   picker.onchange = () => select(picker.value);
   select(fixtures[0]);
@@ -87,9 +103,17 @@ export function installLiveBar(app, launcher) {
   return {
     toggle,
     show(uid) {
-      select(uid);
+      if (!select(uid)) return false;
       if (bar.hidden) toggle();
       else picker.focus();
+      return true;
+    },
+    /** Select and cast in one step (the main spellbook's card click). */
+    cast(uid) {
+      if (!select(uid)) return { ok: false, reason: message };
+      if (bar.hidden) toggle();
+      cast();
+      return { ok: message === byId.get(uid).name, reason: message };
     },
     trace: live.trace,
     commands: live.commands,
