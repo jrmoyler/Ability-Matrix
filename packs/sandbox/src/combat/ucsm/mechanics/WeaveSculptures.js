@@ -300,8 +300,8 @@ export function buildNetworkSculpture(v, g, uid, ownerId) {
     const arm = spinner(frame, 0.35, 0.34);
     plate(arm, 0, 0.26, 0, 1, 1.03, 1);
     plate(arm, 0, 0.28, 0.1, 0.65, 0.96, 0.55, 'bronze');
-    hoop(0.84, 1.28, 0.5, 'bronze').rotation.z = 0.52;
-    hoop(0.59, 1.29, 1.17, rail).rotation.y = 0.57;
+    hoop(0.69, 1.47, 0.32, 'bronze').rotation.z = 0.38;
+    hoop(0.51, 1.50, 1.17, rail).rotation.y = 0.57;
     const stars = [
       [0.66, 1.82, 0.1],
       [-0.65, 1.49, -0.28],

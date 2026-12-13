@@ -179,3 +179,28 @@ test('counter returns keep overlapping vapour below the knees and respect displa
   }
   fx.dispose();
 });
+
+test('authored crystal and convergence silhouettes stay clear on every mechanic beat', () => {
+  const fx = new ElementVolumetrics({});
+  const layers = [];
+  fx.spawn = (layer, x, z, radius) => layers.push({ layer, radius });
+  for (const [abilityUid, element] of [
+    ['mechanics/stance/diamond-sovereign', 'crystal'],
+    ['mechanics/counter/facet-reprisal', 'crystal'],
+    ['mechanics/convergence/storm-catalyst', 'storm'],
+    ['mechanics/convergence/promethean-ignition', 'fire'],
+    ['mechanics/convergence/hydrodynamic-synthesis', 'water'],
+    ['mechanics/convergence/elemental-lithification', 'earth'],
+    ['mechanics/convergence/prismatic-multiplication', 'crystal']
+  ]) {
+    for (const type of ['cast-start', 'terrain-impact', 'hit', 'discharge']) {
+      layers.length = 0;
+      fx.observe({ abilityUid, mechanic: abilityUid.split('/')[1], type, element, position: [0, 0, 0] });
+      assert.ok(layers.length > 0);
+      for (const { layer, radius } of layers) {
+        assert.ok(layer.size[1] * radius <= 0.201 && layer.gain <= 0.34, abilityUid + ' ' + type);
+      }
+    }
+  }
+  fx.dispose();
+});

@@ -38,6 +38,16 @@ import { EVENT_RADIUS, VOLUME_KIND, volumeLayers } from '../config/volumeProfile
 const MAX_VOLUMES = 40;
 const MAX_TRAILS = 14;
 const MAX_HITS_PER_CAST = 3;
+// These rigs supply their own vertical plume. Extra event volumes stay at the feet.
+const LOW_CONTACT = new Set([
+  'mechanics/stance/diamond-sovereign',
+  'mechanics/counter/facet-reprisal',
+  'mechanics/convergence/promethean-ignition',
+  'mechanics/convergence/storm-catalyst',
+  'mechanics/convergence/hydrodynamic-synthesis',
+  'mechanics/convergence/elemental-lithification',
+  'mechanics/convergence/prismatic-multiplication'
+]);
 const TRAIL_SPACING = 1.1;
 
 const VERTEX = /* glsl */ `
@@ -307,13 +317,14 @@ export class ElementVolumetrics {
     if (!this.enabled || !event?.element || !Array.isArray(event.position)) return;
     const [x, , z] = event.position;
     const counter = event.mechanic === 'counter';
+    const low = LOW_CONTACT.has(event.abilityUid);
     const mine = event.castId && this.own.has(event.castId);
     switch (event.type) {
       case 'cast-start':
         if (mine) break;
         // The launch puff outlives a perfect guard and stays at the old feet
         // even when Nocturne steps or False Opening exchanges the fighters.
-        if (counter) this.counterContact(event.element, 'cast', x, z, EVENT_RADIUS.cast);
+        if (counter || low) this.counterContact(event.element, 'cast', x, z, EVENT_RADIUS.cast);
         else this.burst(event.element, 'cast', x, z, EVENT_RADIUS.cast);
         break;
       case 'terrain-impact': {
@@ -321,6 +332,7 @@ export class ElementVolumetrics {
         const radius = Math.min(2.6, Math.max(1, (event.shape?.r ?? EVENT_RADIUS.impact) * 0.7));
         // Backdraft's footprint lies past the attacker, away from the guard.
         if (counter) this.counterContact(event.element, 'impact', event.shape?.x ?? x, event.shape?.z ?? z, radius);
+        else if (low) this.counterContact(event.element, 'impact', x, z, radius);
         else this.burst(event.element, 'impact', x, z, radius);
         break;
       }
@@ -331,7 +343,7 @@ export class ElementVolumetrics {
           if (n >= MAX_HITS_PER_CAST) break;
           this.hitsPerCast.set(event.castId, n + 1);
         }
-        if (counter) this.counterContact(event.element, 'hit', x, z, EVENT_RADIUS.hit);
+        if (counter || low) this.counterContact(event.element, 'hit', x, z, EVENT_RADIUS.hit);
         else this.burst(event.element, 'hit', x, z, EVENT_RADIUS.hit);
         break;
       }
@@ -340,7 +352,8 @@ export class ElementVolumetrics {
         break;
       default:
         // Mechanic beats (uplift, spillway, discharge, spawn …): a smaller landing.
-        this.burst(event.element, 'impact', x, z, EVENT_RADIUS.impact * 0.75);
+        if (low) this.counterContact(event.element, 'impact', x, z, EVENT_RADIUS.impact * 0.75);
+        else this.burst(event.element, 'impact', x, z, EVENT_RADIUS.impact * 0.75);
     }
   }
 

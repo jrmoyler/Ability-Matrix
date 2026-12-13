@@ -5,8 +5,15 @@ import { Vector3, MathUtils } from 'three';
 
 const verticalCasts = new Map([
   ['linear/ice', 1.18], ['linear-ext/portal', 1.25], ['linear-ext/kraken', 3.4],
-  ['linear-ext/earth', 1.65], ['casting/dragon', 2.1],
-  ['linear-extended/quake', 2.1], ['linear-extended/astral', 1.53],
+  ['linear-ext/earth', 1.65], ['casting/dragon', 2.95],
+  ['linear-extended/quake', 3.0], ['linear-extended/astral', 1.53],
+  ['handcast/frost', 2.6], ['handcast/toxic', 1.5], ['vfx-shots-2/blades', 2.7],
+  ['codex/whisperwell', 2.15], ['codex/magnetar', 2.55],
+  ['codex/veinlattice', 1.35], ['codex/sigilgate', 2.6], ['codex/secondself', 1.85],
+  ['codex/pendulum', 2.15], ['codex/mindlattice', 1.3],
+  ['codex/seraph', 2.0], ['codex/brine', 2.5], ['codex/vortexbell', 2.15],
+  ['codex/briar', 1.55], ['codex/dustmarch', 2.1], ['codex/whiteout', 1.5],
+  ['matrix-new/obsidianwall', 1.8], ['collective/blink', 1.5],
   ['matrix-expansion/pressure-inversion', 1],
 ]);
 

@@ -125,7 +125,7 @@ export class MechanicPresentation {
       mat.customProgramCacheKey = () => `worldshape-detail-${name}-v1`;
     }
     material('terrainFoam', 0x9bcbc4, 0x072421, 0.06);
-    for (const [name, color] of [['continentalGround', 0x625044], ['glacialGround', 0x7db3d8]]) {
+    for (const [name, color] of [['continentalGround', 0x41322a], ['glacialGround', 0x396e9c]]) {
       material(name, color, 0, 0.08);
       const ground = this.mat[name];
       ground.transparent = true;
@@ -138,7 +138,7 @@ export class MechanicPresentation {
           .replace('#include <color_fragment>', `#include <color_fragment>
             float cut = sin(dot(vGroundXZ,vec2(4.0,2.0)) + sin(vGroundXZ.y * 2.4));
             float perimeter = length(vGroundXZ) / ${P.worldshape.radius.toFixed(2)} + 0.07 * cut;
-            diffuseColor.a *= (0.45 + 0.12 * cut) * (1.0 - smoothstep(0.68, 1.0, perimeter));`);
+            diffuseColor.a *= (0.69 + 0.16 * cut) * (1.0 - smoothstep(0.68, 1.0, perimeter));`);
       };
     }
     this.geo = {};
@@ -439,6 +439,11 @@ export class MechanicPresentation {
         this.mesh('shard', 'gold', g, Math.sin(a), 0.1, Math.cos(a), 0.1, 0.04, 0.1);
       }
     }
+    // A dark glacial collar outlines the socket on pale frost deposits.
+    if (kind === 'anchor' && frostWeave) {
+      const collar = this.ring(g, 'weaveInsulator', .74, .064);
+      collar.scale.z *= 1.8;
+    }
     if (kind === 'anchor') buildWeaveAnchorSurface(this, g, data.uid);
     if (kind === 'convergence') addConvergenceHero(this, g, data.uid);
     if (kind === 'worldshape') addWorldshapeHero(this, g, data.uid, (MECHANIC_VARIANTS[data.uid] ?? P.worldshape).radius, data.direction);
@@ -490,6 +495,9 @@ export class MechanicPresentation {
     if (!blow) blow = pool.reduce((a, b) => (a.last < b.last ? a : b));
     blow.cast.position.set(data.position[0], 0, data.position[2]);
     blow.cast.blowRadius = Math.max(1.4, (kind === 'weave-burst' ? data.radius : null) ?? data.radius ?? p.radius ?? 3.4) * (kind === 'worldshape' ? 0.8 : 1);
+    // Keep airborne debris below the guard on a shield release. Restore
+    // full height on pooled reuse by an unrelated force mechanic.
+    blow.fx.group.scale.y = kind === 'finisher' ? .32 : kind === 'convergence' ? .55 : 1;
     blow.fx.reset();
     if (!blow.fx.group.parent) this.scene.add(blow.fx.group);
     blow.cast.phase = AbilityPhase.IMPACT;

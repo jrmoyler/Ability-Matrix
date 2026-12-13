@@ -3,6 +3,8 @@
 Run from the repository root with
 python tools/sheet-cast-retakes.py /tmp/casts58 first
 Use --partial while rendering to write complete batches as they arrive.
+Use --recheck for a directory containing only the corrected retakes.
+Use --suffix for a separate recheck batch such as native or vendor.
 """
 import argparse
 import json
@@ -41,10 +43,20 @@ def main():
     parser.add_argument('source', type=Path)
     parser.add_argument('group', choices=['first', 'second'])
     parser.add_argument('--partial', action='store_true')
+    parser.add_argument('--recheck', action='store_true')
+    parser.add_argument('--suffix', default='', choices=['', 'vendor', 'native', 'final'])
     args = parser.parse_args()
     root = Path('docs/review58')
     out = root / 'retakes' / args.group
     entries = list(selected(root / f'{args.group}-grades.md'))
+    if args.recheck:
+        # Derive order from the original report, not the directory listing.
+        # Rebuild after capture finishes to avoid renumbering partial sheets.
+        entries = [uid for uid in entries
+                   if (args.source / (uid.replace('/', '__') + '.json')).exists()]
+        out = out.with_name(args.group + '-recheck')
+        if args.suffix:
+            out = out / args.suffix
     if not entries or len(entries) != len(set(entries)):
         raise ValueError('Expected unique IDs with numeric scores')
     out.mkdir(parents=True, exist_ok=True)

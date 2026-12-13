@@ -287,6 +287,10 @@ function builder() {
     }
   }
   return {
+    // A continuous sweep keeps the tip and rail on one animated hinge.
+    pointedRail(points) {
+      sweep(points, t => t < .84 ? .084 : .144 * (1.005-t)/.16, 5);
+    },
     trail: (p, r, end, sides) => sweep(p, (t) => r + (end - r) * t, sides),
     spike(a, b, r, sides) {
       const p = path(4, (t) => a.map((v, i) => v + t * (b[i] - v)));
@@ -805,10 +809,7 @@ const productForms = {
   },
   'banked deflection rails': (g) => {
     for (const side of [-1,1]) for (let j=0;j<2;j++) {
-      const rail = path(22,t=>[side*.75 + .69*t*t, .16 + j*.48 + t*t*.84, t*1.85-.96]);
-      g.trail(rail, .092, .064, 5);
-      const [x,y,z] = rail[22];
-      g.spike(rail[20], [x+.29,y+.13,z+.18], .127, 4);
+      g.pointedRail(path(26, t => [side*.77 + .94*t*t, .16 + j*.48 + t*t*.94, t*2.03-.96]));
     }
   },
   'peeling wake ribbons': recipes.motion,

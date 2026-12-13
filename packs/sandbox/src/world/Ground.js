@@ -253,9 +253,11 @@ export class Ground {
                  // Scorched soot & charred seams.
                  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.045, 0.04, 0.038), scorchMask * 0.78);
 
-                 // Glacial frost / ice sheet glaze.
-                 float frostPattern = mix(0.65, 1.0, grain);
-                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.58, 0.80, 0.96), iceMask * frostPattern * 0.62);
+                 // Preserve the darker stone between narrow veins of rime.
+                 // Reuse the stationary grain so the glaze never crawls.
+                 float rime = 1.0 - smoothstep(0.015, 0.085, abs(grain - 0.51));
+                 float frostPattern = mix(0.32, 0.7, grain) + 0.28 * rime;
+                 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.60, 0.81), iceMask * frostPattern * 0.46);
 
                  // Divide after texture filtering so mixing follows each substance's
                  // local share, even beside pristine stone or another residue.
@@ -268,8 +270,10 @@ export class Ground {
                  gWorldEmissive += vec3(1.15, 0.34, 0.06) * ember * 0.72;
 
                  // Electric conductivity surge filaments.
-                 float arcNoise = smoothstep(0.62, 0.92, snoise01(vec3(wp.xz * 1.4, uTime * 3.8)));
-                 gWorldEmissive += vec3(0.24, 0.72, 1.15) * elec * (0.28 + 0.85 * arcNoise) * 0.65;
+                 // Trace connected paths rather than isolated bright spots.
+                 float field = snoise01(vec3(wp.xz * 0.95, uTime * 1.8));
+                 float arcNoise = 1.0 - smoothstep(0.012, 0.072, abs(field - 0.5));
+                 gWorldEmissive += vec3(0.24, 0.72, 1.15) * elec * (0.09 + 0.47 * arcNoise);
 
                  // Calibrated debug heatmap overlay modes (1..6).
                  if (uWorldDebugMode > 0.5) {

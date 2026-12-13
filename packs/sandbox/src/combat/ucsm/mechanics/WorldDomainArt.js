@@ -364,9 +364,9 @@ export function domainLines(style, ribbon) {
     }
   } else if (style === 'the-crimson-biome') {
     for (let k = 0; k < 6; k++) {
-      polar(23, (t) => [0.1 + t * 0.68, (tau * k) / 6 + 0.22 * Math.sin(t * 6)]);
+      polar(23, (t) => [0.1 + t * 0.68, (tau * k) / 6 + 0.22 * Math.sin(t * 6)], .026);
       for (const sign of [-1, 1])
-        polar(8, (t) => [0.4 + 0.19 * t, (tau * k) / 6 + 0.075 + sign * 0.36 * t], 0.012);
+        polar(8, (t) => [0.4 + 0.19 * t, (tau * k) / 6 + 0.075 + sign * 0.36 * t], 0.018);
     }
   } else if (style === 'leyline-dominion') {
     // Arcane ground: collar rings, a counter-set heptagram, scribed rune ticks and a leyline cross.

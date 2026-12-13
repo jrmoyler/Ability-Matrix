@@ -368,6 +368,8 @@ export function buildStanceRig(view, g, element) {
     // Glacier pauldrons: three lapped steel pieces step down each shoulder.
     // Crystal splinters accent the outer seams, leaving the torso open.
     ring(g, 'stanceGlacialSteel', 0.47, 2.14);
+    // Keep the frost ward legible over a charged white contact pool.
+    ring(g, 'weaveInsulator', 1.05, .10);
     for (const side of [-1, 1]) {
       for (let j = 0; j < 3; j++) {
         const x = side * (0.48 + j * 0.12), y = 1.72 - j * 0.29;

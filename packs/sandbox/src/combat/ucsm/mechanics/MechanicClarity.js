@@ -6,8 +6,8 @@ import { WORLDSHAPE_FX } from './WorldshapeShaders.js';
 const layers = {
   'the-pale-monarch': { ground: .58, motes: .62 },
   'thundergod-conduction': { motes: .44, surface: .82 },
-  'diamond-sovereign': { surface: .69, motes: .57, ground: .76 },
-  'venom-regent': { ground: .67, surface: .82 },
+  'diamond-sovereign': { surface: .58, motes: .42, ground: .60 },
+  'venom-regent': { ground: .52, surface: .66, motes: .52 },
   'astral-imperator': { ground: .58 },
   'singularity-sovereign': { ground: .60 },
   'the-unwritten-form': { surface: 1.24, motes: .74 },
@@ -29,13 +29,13 @@ const layers = {
   'absolute-crystallization': { ground: .57, motes: .64, shock: .71 },
   'storm-catalyst': { ground: .39, shock: .52, motes: .65 },
   'hydrodynamic-synthesis': { shock: .52 },
-  'elemental-lithification': { motes: .56, shock: .65 },
-  'prismatic-multiplication': { surface: .74, ground: .55, motes: .61 },
+  'elemental-lithification': { motes: .52, shock: .35 },
+  'prismatic-multiplication': { surface: .67, ground: .39, motes: .56, shock: .36 },
   'harmonic-amplification': { ground: .55, motes: .71 },
   'photonic-transmutation': { ground: .43 },
   'stellar-synthesis': { ground: .57, shock: .69 },
   'annihilation-interface': { ground: .61, shock: .54 },
-  'universal-spellforge': { motes: .47, surface: .83 },
+  'universal-spellforge': { motes: .38, surface: .47, shock: .47, ground: .79 },
   'phantasmal-synthesis': { ground: .54 },
   'kinetic-convergence': { ground: .58, shock: .56, motes: .58 },
   'glaciers-dominion': { ground: .54, lines: 1.18 },
@@ -45,7 +45,7 @@ const layers = {
   'celestial-fracture': { lines: 1.37, veil: .74 },
   'the-endless-dusk': { veil: 1.6, lines: 1.8, ground: 1.22 },
   'the-hollow-frontier': { veil: 1.5, lines: 1.56 },
-  'the-crimson-biome': { ground: .62, lines: 1.26 },
+  'the-crimson-biome': { ground: .44, lines: 1.73 },
   'nanoforge-territory': { lines: 1.5, ground: .82 }
 };
 
@@ -67,7 +67,8 @@ export function refineMechanic(view, group, data, kind) {
         if (item.kind === 'anchor' && item.data.uid === data.uid && item.data.ownerId === data.ownerId)
           used.add(item.g.userData.spireHeight);
       }
-      group.userData.spireHeight = [.88, 1, 1.28].find(h => !used.has(h)) ?? 1;
+      const levels = slug === 'constellation-engine' ? [.82, 1, 1.41] : [.88, 1, 1.28];
+      group.userData.spireHeight = levels.find(h => !used.has(h)) ?? 1;
     }
     group.traverse(node => {
       const rec = WEAVE_FX.get(node);
@@ -81,6 +82,13 @@ export function refineMechanic(view, group, data, kind) {
   if (!profile || kind === 'terrain-aim' || kind === 'anticipation') return;
   group.traverse(node => {
     const rec = node.userData.vfx ?? WORLDSHAPE_FX.get(node);
-    if (rec) rec.clarity = profile[rec.role ?? rec.kind] ?? 1;
+    if (!rec) return;
+    rec.clarity = profile[rec.role ?? rec.kind] ?? 1;
+    // On a multi-hit field, overlapping fronts otherwise resolve to white.
+    // Preserve the full ground boundary while reducing the transient band.
+    if (rec.role === 'shock' && profile.shock && kind === 'convergence' && slug !== 'absolute-crystallization')
+      rec.fade = (rec.fade ?? 1) * Math.sqrt(profile.shock);
+    if (rec.role === 'surface' && node.name === 'convergenceHero:prismatic-multiplication')
+      rec.fade = .50;
   });
 }

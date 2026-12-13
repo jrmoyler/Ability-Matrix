@@ -723,7 +723,7 @@ export class MetamorphosisPresentation {
     if (rec.dir.lengthSq() < 1e-6) rec.dir.set(0, 0, 1);
     rec.dir.normalize();
     // Rest grounded projectiles on the terrain as their hull flattens.
-    const grounded = inst.control.phase === 'grounded';
+    const grounded = inst.control.phase === 'grounded' || inst.presentation?.morph?.mutationId === 'earth/mudslide';
     const rooted = inst.presentation?.morph?.mutationId === 'nature/rootbound-anchor';
     const target = this._v.set(inst.position[0], grounded ? .21 : rooted ? .17 : height, inst.position[2]);
     let len = 0;
@@ -799,8 +799,13 @@ export class MetamorphosisPresentation {
       // Contact mutations can affect an untracked projectile. Preserve
       // empty space inside it as it crosses the actor on the way out.
       if (['void/hollow-conversion', 'void/entropic-sink', 'blood/hemophage'].includes(rec.morphInfo.mutationId)) {
-        rec.clearance *= .65;
+        rec.clearance *= rec.morphInfo.mutationId === 'blood/hemophage' ? .32 : .65;
       }
+    }
+    // A rewind can pass directly through its owner. Preserve the dial
+    // and hand while letting the silhouette show through the centre.
+    if (rec.morphInfo?.motif === 'renew' && rec.el === 'time') {
+      rec.clearance *= rec.clearance;
     }
     u.uOpacity.value = rec.flat ? .76 : rec.morphInfo ? .68 * rec.clearance : .86;
     const decaying = rec.morphInfo?.motif === 'decay' ? 0.65 : 0;
@@ -1054,7 +1059,8 @@ const DRESS = {
         const c = V().copy(rec.pos).addScaledVector(rec.dir, -k * Math.min(1, rec.body) * 4);
         pts.push(c.addScaledVector(across(rec.dir), Math.cos(a) * Math.min(1, rec.body) * (0.9 + k * 0.4)).add(V().set(0, Math.sin(a) * Math.min(.86, rec.body) * (0.9 + k * 0.4), 0)));
       }
-      P.line(pts, rec.colB, .87 * fade, .086, .028, .34 * fade);
+      const taper = rec.morphInfo?.mutationId === 'wind/carrier-current' ? .46 : 1;
+      P.line(pts, rec.colB, .87 * taper * fade, .086 * taper, .028, .34 * taper * fade);
     }
   },
   sound({ rec, P, fade, anim }) {
@@ -1354,8 +1360,10 @@ const PAYOFF = {
       const bed = V().lerpVectors(rec.birthAt, rec.pos, .64).setY(.08);
       P.smoke(bed, Math.min(1.45, .68 + rec.pos.distanceTo(rec.birthAt) * .34), new Color(.005, .009, .042), .73 * fade);
       P.ring(V().copy(rec.pos).setY(.07), UP, .47, .18, rec.colB, .88 * fade, 3, rec.seed, .62);
-      P.bolt(rec.birthAt, rec.pos, rec.colB, (0.5 + 0.5 * life) * fade, 0.11 * life + 0.042, seed + rec.seed * 50, { steps: 10, amp: 0.13, branches: 2 });
-      P.glow(rec.birthAt, 0.9 * life, rec.colB, 0.6 * life * fade);
+      // Separate three leaders at their shared root. A broad halo on each
+      // branch collapses the fork into one overexposed stroke.
+      P.bolt(rec.birthAt, rec.pos, rec.colB, (.37 + .4 * life) * fade, .044 * life + .022, seed + rec.seed * 50, { steps: 9, amp: .086, branches: 1 });
+      P.glow(rec.birthAt, .55 * life, rec.colB, .27 * life * fade);
     }
   },
   reverse({ rec, P, fade, anim, self }, m) {
@@ -1559,6 +1567,19 @@ const PAYOFF = {
     }
   },
   transmute({ rec, P, fade, anim, self }, m, age) {
+    if (m.mutationId === 'poison/miasma') {
+      // A low windward crescent reveals the poison front underneath the
+      // airborne Catalyst ribbons without adding a second full field.
+      const radius = Math.min(2.4, .67 * rec.body);
+      const edge = [];
+      for (let j = 0; j <= 16; j++) {
+        const a = -.95 + j * 1.9 / 16;
+        edge.push(V().copy(rec.pos).setY(.11 + .04 * Math.cos(6 * a - anim))
+          .addScaledVector(rec.dir, -radius * Math.cos(a)).addScaledVector(across(rec.dir), radius * Math.sin(a)));
+      }
+      P.line(edge, self.pal('poison').b, .26 * fade, .036, .093, .89 * fade);
+      for (const j of [4, 9, 13]) P.ring(edge[j], UP, .18, .24, self.pal('poison').b, .73 * fade);
+    }
     if (m.mutationId === 'wind/carrier-current') {
       for (const sign of [-1, 1]) {
         const base = V().copy(rec.pos).addScaledVector(across(rec.dir), sign * .54);
@@ -1588,13 +1609,13 @@ const PAYOFF = {
     if (def?.element === 'force' || rec.topo === 'front') {
       // a pressure wall: palisade of planes across the travel line
       const side = across(rec.dir), L = rec.len || 4;
-      const n = Math.round(L * 2.5);
+      const n = Math.max(3, Math.round(L * 1.65));
       for (let i = 0; i <= n; i++) {
         const s = i / n - 0.5;
         const base = V().copy(rec.pos).setY(0.03).addScaledVector(side, s * L);
         const rise = 1.25 + .41 * Math.cos(s * Math.PI) + .14 * Math.cos(s * Math.PI * 4 - anim * 3);
         if (i % 3 === 0) P.ring(base, UP, .28, .25, rec.colB, .74 * fade, 3, 0, .63);
-        P.blade(base, V().set(0, rise, 0), V().copy(side).multiplyScalar(L / n * 0.55), rec.colA, rec.colB, 0.75 * fade, i, true);
+        P.blade(base, V().set(0, rise, 0), V().copy(side).multiplyScalar(L / n * .41), rec.colA, rec.colB, .61 * fade, i, true);
       }
       for (const sign of [-1, 1]) {
         const centre = V().copy(rec.pos).setY(.41);
@@ -1602,7 +1623,7 @@ const PAYOFF = {
         const foot = V().copy(centre).addScaledVector(side, sign * L * .5).setY(.05);
         P.line([centre, hinge, foot], rec.colB, .96 * fade, .097, .06, .55 * fade);
       }
-      for (const y of [0.05, 0.8, 1.5]) P.seg(V().copy(rec.pos).setY(y).addScaledVector(side, -L / 2), V().copy(rec.pos).setY(y).addScaledVector(side, L / 2), rec.colB, 0.8 * fade, 0.04);
+      for (const y of [0.05, 1.22]) P.seg(V().copy(rec.pos).setY(y).addScaledVector(side, -L / 2), V().copy(rec.pos).setY(y).addScaledVector(side, L / 2), rec.colB, 0.8 * fade, 0.04);
       return;
     }
     // wavefronts stop travelling and stack into a standing wave with nodes
@@ -1863,7 +1884,20 @@ const STAGE = {
     P.glow(at, Math.min(.92, span * (2 - k)), col.b, 0.31 * (1 - p));
     // A short-lived victim can disappear before its persistent payoff.
     // Leave the conversion aperture or torn edges at the contact point.
-    if (def?.id === 'holy/absolution' && rec?.inst.control.ownerId) {
+    if (def?.id === 'shadow/umbral-slip') {
+      // Keep the two torn silhouettes at contact when a hit retires
+      // the body on the very next tick.
+      const lateral = across(rec?.dir ?? V().set(0, 0, 1));
+      for (const sign of [-1, 1]) {
+        const edge = [];
+        for (let j = 0; j <= 10; j++) {
+          const q = j * Math.PI / 10;
+          edge.push(V().copy(s.at).addScaledVector(UP, .82 * Math.cos(q))
+            .addScaledVector(lateral, sign * (.18 + .66 * k + .52 * Math.sin(q))));
+        }
+        P.line(edge, col.b, .96 * (1 - p), .11, .043, .58 * (1 - p));
+      }
+    } else if (def?.id === 'holy/absolution' && rec?.inst.control.ownerId) {
       const owner = self.positionOf(rec.inst.control.ownerId);
       if (owner) {
         const receipt = V().copy(owner).setY(.07);
@@ -1988,6 +2022,8 @@ const STAGE = {
     // the two casts are narrated spiralling into one another, then a seam ring runs out
     const n = s.paths.length;
     const join = still ? 0.52 : 0.18 + 0.82 * smooth(p * 1.7);
+    const tendril = child?.el === 'nature' || child?.el2 === 'nature';
+    const gravity = child?.el === 'gravity' || child?.el2 === 'gravity';
     s.paths.forEach((path, i) => {
       const a0 = i / n * Math.PI * 2;
       const spiral = [];
@@ -2001,6 +2037,20 @@ const STAGE = {
         P.glow(head, path.r * 2.6, path.body, 0.75 * (1 - join * 0.6));
         P.glow(head, path.r * 1.2, path.color, 0.8 - join * 0.4);
         P.ring(head, UP, path.r * 1.3, 0.25, path.color, 0.8 * (1 - join));
+      }
+      if (tendril || gravity) {
+        // Route the paired stems around the feet, so the incoming
+        // directions remain visible behind the actor standing on the join.
+        const start = spiral[0];
+        const stem = [];
+        for (let j = 0; j <= 10; j++) {
+          const t = j / 10;
+          const pt = V().lerpVectors(start, at, t).setY(.12 + .19 * Math.sin(t * Math.PI));
+          pt.z += Math.sin(t * Math.PI) * (i % 2 ? -.77 : .77);
+          stem.push(pt);
+        }
+        P.line(stem, path.color, .76 * (1 - p), .065, .11, .92 * (1 - p));
+        if (tendril) P.blade(stem[4], V().set(i % 2 ? .27 : -.27, .42, .14), V().set(.18, .05, .11), path.body, path.color, .89 * (1 - p), i, true);
       }
       P.line(spiral,path.body,.47,.08,Math.min(.52,path.r*.89),.86*(1-p*.6));
       P.line(spiral,path.color,.2,.018,.055,.68*(1-p));

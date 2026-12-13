@@ -36,3 +36,36 @@ test('each flagged mechanic reaches a tuned render layer in the arena', t => {
   }
   assert.deepEqual(missed, []);
 });
+
+test('a raised Vector Rail crest cannot move a shared socket or the next cast', t => {
+  const m = new CombatStateManager();
+  m.upsertEntity({ id: 'caster', teamId: 'player', position: [0, 0, -10] });
+  const view = new MechanicPresentation(new Scene(), new MechanicSystems(m));
+  t.after(() => view.dispose());
+  const anchor = (slug, x) => view.add(slug, 'anchor', {
+    uid: 'mechanics/weave/' + slug, family: 'weave', id: slug, ownerId: 'caster',
+    position: [x, 0, -2], direction: [0, 0, 1]
+  }).invocation.mesh;
+  const vector = anchor('vector-rail', -2);
+  const lattice = anchor('chronometric-lattice', 2);
+  assert.equal(vector.material, lattice.material);
+  for (const [mesh, elevation, x] of [[vector, 1, -2], [lattice, 0, 2], [vector, 1, -2]]) {
+    mesh.onBeforeRender();
+    const { highArrow, destination } = mesh.material.uniforms;
+    assert.equal(highArrow.value, elevation);
+    assert.deepEqual(destination.value.toArray(), [x, 0, -2]);
+  }
+});
+
+test('shield impact height resets when its pooled debris is reused for another force mechanic', t => {
+  const m = new CombatStateManager();
+  const view = new MechanicPresentation(new Scene(), new MechanicSystems(m));
+  t.after(() => view.dispose());
+  view._forceBlow('finisher', { uid: 'mechanics/stance/aegis-exemplar', family: 'stance', position: [0, 0, 0] });
+  const impact = view.forceBlows[0];
+  assert.ok(impact.fx.group.scale.y < 1);
+  impact.live = false;
+  view._forceBlow('reversal', { uid: 'mechanics/counter/newtonian-judgment', family: 'counter', position: [1, 0, 1] });
+  assert.equal(view.forceBlows.length, 1);
+  assert.equal(impact.fx.group.scale.y, 1);
+});

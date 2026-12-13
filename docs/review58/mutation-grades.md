@@ -1,8 +1,10 @@
 # Mutation gameplay review
 
-Of 46 mutations, **22 scored above 8.5** in their latest sampled gameplay and **24 need more work**. Each provisional score describes two frames on a ten-point scale. The review weighs silhouette, recognizable change between frames, actor visibility, contact and separation from the environment. A recognizable, well-grounded effect can still fall short if the trigger or receiver is obscured. These samples cannot establish continuous motion quality or release approval.
+Of 46 mutations, **36 scored above 8.5** in their latest sampled gameplay and **10 need more work**. Each provisional score describes two frames on a ten-point scale. The review weighs silhouette, recognizable change between frames, actor visibility, contact and separation from the environment. A recognizable, well-grounded effect can still fall short if the trigger or receiver is obscured. These samples cannot establish continuous motion quality or release approval.
 
 The [capture notes](mutations/README.md) explain the seeded live simulation, fixed cameras, direct combat events and timing. Initial scores describe the archived gameplay before these changes. The [first retake](retakes/mutations/records.json) covers all 46 mutations after the contact and signature pass. The trigger log records three partial transmutations. Their scores describe the partial effects only.
+
+The [second retake](retakes/mutations/recheck.json) revisits the 24 entries at or below 8.5 after further changes, including the missing launch point for same-tick splits. For the other 22, the latest column uses the first retake and does not account for later changes to shared presentation code.
 
 ## Sample scores
 
@@ -11,51 +13,51 @@ The initial pair links to archived gameplay ticks. The latest pair links to a nu
 | ID | Initial | Latest | First retake | Latest evidence | Trigger result | Latest finding |
 |---|---:|---:|---:|---|---|---|
 | fire/ignition-front | 8.8 | 8.8 | 8.8 | [1 · row 1](retakes/mutations/arena-1.webp) | success | The advancing row still reads from the near corner of the arena, with the far figures clear at the crest. |
-| fire/fuel-draft | 8.2 | 8.3 | 8.3 | [1 · row 2](retakes/mutations/arena-1.webp) | success | The engraved red perimeter gives the effect weight. The upper gold strands remain too tall for the pool. |
+| fire/fuel-draft | 8.2 | 8.7 | 8.3 | [1 · row 1](retakes/mutations/recheck-1.webp) | success | Intake lines stay low over the patterned bed. The central braid separates from the figures at the far edge. |
 | frost/rime-dendrite | 8.7 | 8.7 | 8.7 | [1 · row 3](retakes/mutations/arena-1.webp) | success | The crystalline crown opens into a clean lattice with thin ice between its six ribs. |
 | frost/hygroscopic-bloom | 8.2 | 8.7 | 8.7 | [1 · row 4](retakes/mutations/arena-1.webp) | success | A second six-point contour now anchors the growing radial spokes even where the front is cropped. |
 | storm/arc-relay | 8.6 | 8.6 | 8.6 | [1 · row 5](retakes/mutations/arena-1.webp) | success | A narrow arc and two distinct footprints trace the hop toward the rear receiver. |
-| storm/leader-fork | 7.0 | 7.0 | 7.0 | [1 · row 6](retakes/mutations/arena-1.webp) | success | The fork has little contrast on wet ground. The secondary stems still appear disconnected from their source. |
-| water/undertow-recall | 8.1 | 8.1 | 8.1 | [2 · row 1](retakes/mutations/arena-2.webp) | success | The old turning point remains visible only as a small hook behind the two cyan foot rings. |
-| water/confluence | 7.5 | 7.6 | 7.6 | [2 · row 2](retakes/mutations/arena-2.webp) | success | The two incoming lobes remain legible but high white spikes still envelop the caster’s legs. |
-| earth/ballast-roll | 7.8 | 7.9 | 7.9 | [2 · row 3](retakes/mutations/arena-2.webp) | success | More grit survives in the wake, though the stone still appears to float over the dust. |
-| earth/mudslide | 7.4 | 8.1 | 8.1 | [2 · row 4](retakes/mutations/arena-2.webp) | success | Ripples replace the straight rails. The bright dust column still sits below the floating clump. |
+| storm/leader-fork | 7.0 | 8.2 | 7.0 | [1 · row 2](retakes/mutations/recheck-1.webp) | success | All three branches now have a common launch point and a dark ground contact, though their bright stems merge near the source. |
+| water/undertow-recall | 8.1 | 8.7 | 8.1 | [1 · row 3](retakes/mutations/recheck-1.webp) | success | A double teal wake now runs from the old turn to the returning body. The small rings mark the start of the reversal. |
+| water/confluence | 7.5 | 8.6 | 7.6 | [1 · row 4](retakes/mutations/recheck-1.webp) | success | Water and ice sweep in from opposite sides while shorter spikes let the actor’s boots show over the pale center. |
+| earth/ballast-roll | 7.8 | 8.6 | 7.9 | [1 · row 5](retakes/mutations/recheck-1.webp) | success | The rolling hull meets the floor, dragging visibly broken pieces of earth along the dusty strip. |
+| earth/mudslide | 7.4 | 8.1 | 8.1 | [1 · row 6](retakes/mutations/recheck-1.webp) | success | The two fluid wakes bend around the cone, but the center mass still rides above the runoff. |
 | crystal/facet-split | 8.7 | 8.7 | 8.7 | [2 · row 5](retakes/mutations/arena-2.webp) | success | The sideways spray splits into four readable facets, each with a violet landing mark. |
 | crystal/harmonic-lattice | 8.2 | 8.6 | 8.6 | [2 · row 6](retakes/mutations/arena-2.webp) | success | The upper arch and both end facets stay distinct through launch, including the side closest to the caster. |
 | wind/shear-vortex | 8.8 | 8.8 | 8.8 | [3 · row 1](retakes/mutations/arena-3.webp) | success | The tight coils over a cool footprint untwist into a thin tail, retaining their direction. |
-| wind/carrier-current | 7.9 | 8.2 | 8.2 | [3 · row 2](retakes/mutations/arena-3.webp) | partial | The mint core is easier to see through but the first trailing curl still intersects the actor. |
+| wind/carrier-current | 7.9 | 8.2 | 8.2 | [2 · row 1](retakes/mutations/recheck-2.webp) | partial | The first curl still loops over the caster. The second frame shows the lingering warm air after the tick-six impact. |
 | sound/standing-wave | 8.9 | 8.9 | 8.9 | [3 · row 3](retakes/mutations/arena-3.webp) | success | The translucent paired waves show phase motion and an unobstructed pressure footprint. |
 | sound/echo-choir | 8.6 | 8.7 | 8.7 | [3 · row 4](retakes/mutations/arena-3.webp) | success | The travelling sound packet separates distinctly from its initial ring, including above the figure. |
-| nature/rootbound-anchor | 7.2 | 7.7 | 7.7 | [3 · row 5](retakes/mutations/arena-3.webp) | success | The roots break outward low across the ground. The large green core still covers the upper body. |
-| nature/symbiosis | 8.3 | 8.4 | 8.4 | [3 · row 6](retakes/mutations/arena-3.webp) | success | Distinct sea-green and yellow nodes feed a center spiral but one feeder still passes behind the actor. |
+| nature/rootbound-anchor | 7.2 | 8.7 | 7.7 | [2 · row 2](retakes/mutations/recheck-2.webp) | success | The growth now spreads from below the knees, preserving the character outline as new roots open. |
+| nature/symbiosis | 8.3 | 8.4 | 8.4 | [2 · row 3](retakes/mutations/recheck-2.webp) | success | The two colored leaves stay distinct. The link to the green node is too faint behind the right shoulder. |
 | poison/corrosive-decay | 8.8 | 8.8 | 8.8 | [4 · row 1](retakes/mutations/arena-4.webp) | success | The new organic contour reinforces the pool and the violet pitting stays legible within it. |
-| poison/miasma | 7.9 | 8.0 | 8.0 | [4 · row 2](retakes/mutations/arena-4.webp) | success | The etched pool is more coherent. The last white streamers form a bright tangle. |
+| poison/miasma | 7.9 | 8.0 | 8.0 | [2 · row 4](retakes/mutations/recheck-2.webp) | success | The white mass still overlaps the distant receiver as the poison field takes on wind. |
 | light/sightline-lock | 8.9 | 8.9 | 8.9 | [4 · row 3](retakes/mutations/arena-4.webp) | success | The left target’s crown and brackets are visible at both distances along the continuous beam. |
 | light/lens-focus | 8.6 | 8.6 | 8.6 | [4 · row 4](retakes/mutations/arena-4.webp) | success | The diagonal beam contracts at a sharp circular lens before fanning out at the surface. |
 | holy/consecration-chorus | 8.2 | 8.6 | 8.6 | [4 · row 5](retakes/mutations/arena-4.webp) | success | The caster silhouette remains visible where the halo first passes it. Vertical light separates the two discs. |
-| holy/absolution | 7.9 | 8.2 | 8.2 | [4 · row 6](retakes/mutations/arena-4.webp) | success | The moving blue packet clarifies direction. No ownership cue remains on the caster in the second frame. |
+| holy/absolution | 7.9 | 8.8 | 8.2 | [2 · row 5](retakes/mutations/recheck-2.webp) | success | The halo and broken receipt ring persist around the new owner after the link vanishes on impact. |
 | cosmic/orbital-capture | 7.3 | 8.6 | 8.6 | [5 · row 1](retakes/mutations/arena-5.webp) | success | A travelling bright sector identifies the current simulated orbit point before the cluster finishes returning. |
 | cosmic/stellar-ignition | 8.6 | 8.7 | 8.7 | [5 · row 2](retakes/mutations/arena-5.webp) | success | The inner inclined trajectories and new floor engraving separate from the actors behind them. |
 | gravity/lensing-topology | 7.7 | 8.6 | 8.6 | [5 · row 3](retakes/mutations/arena-5.webp) | success | The kinked radial strokes now point into a broken central ring, making the lens easy to locate. |
-| gravity/accretion-merge | 8.0 | 8.4 | 8.4 | [5 · row 4](retakes/mutations/arena-5.webp) | success | More of the caster shows through the flame. The initial gold strand still grazes the body. |
-| shadow/umbral-slip | 7.1 | 7.7 | 7.7 | [5 · row 5](retakes/mutations/arena-5.webp) | success | A rim appears within the shell but the phase change is hard to distinguish from a standard dark orb. |
-| shadow/umbral-siphon | 7.6 | 8.2 | 8.2 | [5 · row 6](retakes/mutations/arena-5.webp) | success | The intake leaves a purple curl at the origin after the bright spokes vanish. The first spiral still dominates. |
-| void/hollow-conversion | 8.0 | 8.1 | 8.1 | [6 · row 1](retakes/mutations/arena-6.webp) | partial | The crossed loops make an identifiable aperture but the right-hand shell still masks the receiver. |
-| void/entropic-sink | 8.4 | 8.2 | 8.2 | [6 · row 2](retakes/mutations/arena-6.webp) | success | The pull from the warm body to the violet mouth reads clearly, but the body is too dense over the target. |
+| gravity/accretion-merge | 8.0 | 8.4 | 8.4 | [2 · row 6](retakes/mutations/recheck-2.webp) | success | The bright flame still dominates the first merge. Both feeder lines become clear after the body moves away. |
+| shadow/umbral-slip | 7.1 | 7.7 | 7.7 | [3 · row 1](retakes/mutations/recheck-3.webp) | success | The carrier terminates on the first sampled tick. The fading shell gives almost no evidence of a phase shift. |
+| shadow/umbral-siphon | 7.6 | 8.6 | 8.2 | [3 · row 2](retakes/mutations/recheck-3.webp) | success | A smaller luminous entrance spiral leaves part of the violet intake visible, then fades to a distinct curl under the shell. |
+| void/hollow-conversion | 8.0 | 8.6 | 8.1 | [3 · row 3](retakes/mutations/recheck-3.webp) | partial | The receiver shows through the shell and the diagonal violet aperture stays behind at the conversion point. |
+| void/entropic-sink | 8.4 | 8.6 | 8.2 | [3 · row 4](retakes/mutations/recheck-3.webp) | success | The flame, the receiver and the violet bridge are all distinguishable at contact. The receiver stays anchored to the red mark. |
 | blood/sanguine-apotheosis | 8.8 | 8.8 | 8.8 | [6 · row 3](retakes/mutations/arena-6.webp) | success | The crimson branching pattern and lighter contact circle both retain the silhouette of the center target. |
-| blood/hemophage | 7.5 | 8.0 | 8.0 | [6 · row 4](retakes/mutations/arena-6.webp) | success | The ruby drop trail distinguishes the origin. The first pink mass is still opaque over the receiver. |
+| blood/hemophage | 7.5 | 8.2 | 8.0 | [3 · row 5](retakes/mutations/recheck-3.webp) | success | The drop trail remains visible across both views but the first frame still masks most of the figure behind the donor. |
 | arcane/rune-amplifier | 8.7 | 8.7 | 8.7 | [6 · row 5](retakes/mutations/arena-6.webp) | success | The three front glyphs stay legible in violet against red while the carrier advances. |
 | arcane/spell-weave | 8.6 | 8.8 | 8.8 | [6 · row 6](retakes/mutations/arena-6.webp) | partial | The broken floor marks and flowering weave develop separately from the outer shell and actors. |
-| illusion/mirror-decoys | 6.9 | 7.8 | 7.8 | [7 · row 1](retakes/mutations/arena-7.webp) | success | Three distinct hard centers emerge, though their pale edges still melt into the pink copies. |
+| illusion/mirror-decoys | 6.9 | 8.8 | 7.8 | [3 · row 6](retakes/mutations/recheck-3.webp) | success | Three angular mirrors fan out of one overlapping stack. Their fine stems trace the branch point. |
 | illusion/misdirection | 7.8 | 8.6 | 8.6 | [7 · row 2](retakes/mutations/arena-7.webp) | success | The receding lavender dashes lead away from the hotter flame and diminish without competing with it. |
-| time/rewind-loop | 7.6 | 8.1 | 8.1 | [7 · row 3](retakes/mutations/arena-7.webp) | success | The clock hand and body outline are now visible through the center, but the dial still lies across the torso. |
+| time/rewind-loop | 7.6 | 8.2 | 8.1 | [4 · row 1](retakes/mutations/recheck-4.webp) | success | The hand can be followed over the clock, but the initial carrier remains hard to see through the gold volume. |
 | time/temporal-decay | 8.7 | 8.7 | 8.7 | [7 · row 4](retakes/mutations/arena-7.webp) | success | Teeth disappear in a readable wedge as the launcher crosses the receiver. |
-| motion/terminal-velocity | 8.3 | 8.3 | 8.3 | [7 · row 5](retakes/mutations/arena-7.webp) | success | The nose has a distinct cone but its lone pressure arc is very fine in the wider frame. |
-| motion/ricochet | 8.0 | 8.3 | 8.3 | [7 · row 6](retakes/mutations/arena-7.webp) | success | The caster is visible through the first orb. The outgoing return markers become clear only after separation. |
+| motion/terminal-velocity | 8.3 | 8.7 | 8.3 | [4 · row 2](retakes/mutations/recheck-4.webp) | success | The shock cone and three receding pressure arcs clearly distinguish the point from the long gold wake. |
+| motion/ricochet | 8.0 | 8.6 | 8.3 | [4 · row 3](retakes/mutations/recheck-4.webp) | success | The body is translucent enough to see the near actor and the angled brackets carry through into the rebound. |
 | tech/smart-seeker | 8.7 | 8.7 | 8.7 | [8 · row 1](retakes/mutations/arena-8.webp) | success | The short cyan packets and raised corner marks separate from the wireframe source before impact. |
-| tech/drone-fabrication | 7.8 | 8.0 | 8.0 | [8 · row 2](retakes/mutations/arena-8.webp) | success | More of the builder remains visible inside the wireframe, although the nearer box still merges with it. |
-| force/kinetic-bulwark | 7.7 | 8.1 | 8.1 | [8 · row 3](retakes/mutations/arena-8.webp) | success | The fin heights are less uniform. The shield still has little sense of bracing or pressure. |
-| force/overpressure | 7.9 | 8.1 | 8.1 | [8 · row 4](retakes/mutations/arena-8.webp) | success | The warm contours clarify the giant field but do little to convey the blast in its center. |
+| tech/drone-fabrication | 7.8 | 8.6 | 8.0 | [4 · row 4](retakes/mutations/recheck-4.webp) | success | A smaller assembled cube separates from the fading original and the caster remains clear on its right. |
+| force/kinetic-bulwark | 7.7 | 8.3 | 8.1 | [4 · row 5](retakes/mutations/recheck-4.webp) | success | Added braces give the wall some structure, but individual fins disappear into a bright strip. |
+| force/overpressure | 7.9 | 8.8 | 8.1 | [4 · row 6](retakes/mutations/recheck-4.webp) | success | The segmented front expands inside the broad outer field. The inner circle clearly marks the receiver without hiding it. |
 
 ## Earlier evidence
 

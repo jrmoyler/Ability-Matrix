@@ -109,10 +109,10 @@ function facet(v, root, r) {
     const angle = i * turn / 7 + .19;
     const reach = r * (.40 + .09 * (i % 3));
     const spur = v.mesh(stone.geo, stone.mat, root, reach * Math.sin(angle),
-      .8 + .16 * (i % 3), reach * Math.cos(angle), .37, .76 + .12 * (i % 2), .32);
+      .8 + .16 * (i % 3), reach * Math.cos(angle), .53, 1.10 + .19 * (i % 2), .49);
     spur.name = 'facet-impact-splinter';
     spur.rotation.set(1.12 + .14 * (i % 3), angle, 0, 'YXZ');
-    animatePiece(spur, { rise: .12 + .13 * (i % 2), pitch: .29, spread: 2.4 });
+    animatePiece(spur, { rise: .12 + .13 * (i % 2), pitch: .44, spread: 1.84 });
     const sliver = v.mesh('shard', 'terrainIce', spur, .19, -.21, .14, .11, .6, .11);
     sliver.rotation.z = -.18;
   }

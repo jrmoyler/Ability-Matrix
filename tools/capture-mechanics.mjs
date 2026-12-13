@@ -18,6 +18,7 @@ import { resolve, join } from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const args = process.argv.slice(2);
+const compact = args.includes('--compact');
 const pickerOnly = args.includes('--picker-only');
 const audioOnly = args.includes('--audio-only');
 if (pickerOnly && audioOnly) throw Error('Choose one isolated check');
@@ -53,7 +54,7 @@ try {
     executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
-  const page = await browser.newPage({ viewport: { width: 832, height: 520 } });
+  const page = await browser.newPage({ viewport: compact ? { width: 384, height: 240 } : { width: 832, height: 520 } });
   if (dist) await applyCaptureShadowBudget(page);
   // This fixture executes in the sandbox and uses its registered opponents and live combat manager.
   await page.addInitScript({ content: 'window.stageWeaveCrowd = ' + stageWeaveCrowd.toString() });
@@ -199,18 +200,18 @@ try {
   }, pickerOnly ? [] : moves);
   if (!pickerOnly) console.log(moves.length, 'distinct audio cues in range');
   for (const { uid, family, id, element } of (pickerOnly || audioOnly ? [] : moves)) {
-    await page.evaluate(() => {
+    await page.evaluate((cleanup) => {
       matrix.clear();
       // Teleports persist after clearEffects. Restore the initial position and
       // keep False Opening's destination clear for the next terrain placement.
       app.character.position.copy(window.captureOrigin);
       app.combat.manager.setAlive('practice-attacker', false);
       app.paused = false;
-      captureSteps(180); // Retire UCSM reaction footprints, strike feedback and pooled lights.
+      captureSteps(cleanup); // Retire UCSM reaction footprints, strike feedback and pooled lights.
       matrix.clear();
       captureSteps(3);
       if (captureKinds().length) throw Error('Previous mechanic survived cleanup');
-    });
+    }, compact ? 60 : 180);
     if (crowded) await page.evaluate((family) => setCrowd(family), family);
     if (family === 'weave') {
       await page.evaluate((uid) => {

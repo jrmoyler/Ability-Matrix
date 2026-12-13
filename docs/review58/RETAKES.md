@@ -19,8 +19,8 @@ The scripts run the built sandbox in Chromium with software WebGL, a reduced vie
 Run from the project root with the root and sandbox dependencies installed, a production sandbox build, Playwright and Chromium. Supply the browser executable using CHROMIUM_PATH and CHROMIUM_EXECUTABLE. Use fresh output directories to avoid mixing builds.
 
 ```sh
-node tools/capture-standard-catalog.mjs /tmp/casts --dist
-node tools/capture-mechanics.mjs /tmp/mechanics --dist
+node tools/capture-standard-catalog.mjs /tmp/casts --dist --compact
+node tools/capture-mechanics.mjs /tmp/mechanics --dist --compact
 node tools/capture-arena-reactions.mjs /tmp/reactions
 MUTATION_OUT=/tmp/mutations node tools/capture-arena-mutations.mjs
 FOUNDRY_OUT=/tmp/foundry node tools/capture-foundry-69.mjs
@@ -29,7 +29,7 @@ python tools/sheet-cast-retakes.py /tmp/casts first
 python tools/sheet-cast-retakes.py /tmp/casts second
 ```
 
-The full-size defaults and cleanup intervals can differ from small review runs. Use the ID and phase labels when comparing. Preserve the initial observations when adding a new grade.
+The compact option uses 352 × 220 for casts and 384 × 240 for mechanics. It allows 45 and 60 simulation ticks for cleanup, respectively. Layered shots use the browser compositor. Use the ID and phase labels when comparing. Preserve the initial observations when adding a new grade.
 
 ```sh
 node tools/check-review58.mjs
