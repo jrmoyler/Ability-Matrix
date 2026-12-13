@@ -67,3 +67,39 @@ test('Missing Carriage enters ahead of the caster before reaching full size, eve
   });
   for(const resource of resources)resource.dispose();
 });
+
+test('shadow figures retain local silver detail through contact without lifting the floor or mist', async () => {
+  const { Color } = await import('three');
+  const luminance = new Color();
+  const valueAt = (mesh, index) => {
+    mesh.getColorAt(index, luminance);
+    return luminance.r * .2126 + luminance.g * .7152 + luminance.b * .0722;
+  };
+  for (const [id, darkShape] of [['gloammoth', 'wingprint'], ['longhound', 'veil'], ['thornstitch', 'abyss']]) {
+    const spell = spells.find(s => s.id === id);
+    const group = new Group();
+    const state = spell.build(group);
+    const brush = state.art;
+    try {
+      for (let repeat = 0; repeat < 2; repeat++) {
+        spell.update(state, 0, 8, () => {});
+        spell.update(state, .93, 8, () => {});
+        const bars = brush.batches.get('bar');
+        const accents = Array.from({length:bars.count}, (_, i) => valueAt(bars, i));
+        assert.ok(accents.filter(v => v > .4).length >= 3, id);
+        const dark = brush.batches.get(darkShape);
+        assert.ok(dark.count > 0 && valueAt(dark, 0) < .01, id);
+        assert.ok(brush.material.uniforms.alpha.value > .9, id);
+        spell.update(state, 1, 8, () => {});
+        assert.equal(brush.material.uniforms.alpha.value, 0, id);
+      }
+    } finally {
+      const materials = new Set();
+      group.traverse(mesh => {
+        if (mesh.material) materials.add(mesh.material);
+        if (mesh.geometry && !mesh.userData.sharedAtelierGeometry) mesh.geometry.dispose();
+      });
+      for (const material of materials) material.dispose();
+    }
+  }
+});
