@@ -94,6 +94,9 @@ export function abilityFor(spell) {
       }
     }
 
+    // The stroke and its ground field already draw the wake and landing.
+    get hasAuthoredContactEffects() { return true; }
+
     get handlesOwnHits() { return true; }
 
     onSpawn() {
@@ -132,12 +135,13 @@ export function abilityFor(spell) {
       const wz = this.group.position.z + (dz * z - dx * x) * this.scale;
       const r = radius * this.scale;
       if (this.contactLight.stamp(this.age, wx, wz, r)) {
-        this.lightBoost = 2.8;
+        this.lightBoost = 1.25;
         this.contactVolume?.strike(this.age, x, z, radius);
         this.strikePoint.set(wx, 0.25, wz);
-        this.atelierFx.cue(this.strikePoint, Math.max(1.2, r * 1.15));
-        this.atelierFx.burst(this.strikePoint, 26, {
-          radius: Math.max(0.4, r * 0.45), speed: 2.6, size: 0.24, life: 0.85, spread: 1.05
+        // ContactLight already stamped this site. A second generic shockwave
+        // and sphere here would accumulate over every moving contact.
+        this.atelierFx.burst(this.strikePoint, 12, {
+          radius: Math.max(0.25, r * 0.35), speed: 2.6, size: 0.16, life: 0.53, spread: 1.05
         });
         this.ctx.shake?.add?.(0.12 * settings.global.explosionIntensity);
       }

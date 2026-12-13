@@ -190,7 +190,7 @@ export const wind=[
       const gust=field(root,'airflow','#ffd98a');
       const flock=series(8,(i)=>{
         const bird=group(root);
-        stream(bird,u=>[.35*sin(1.7*pi*u+i),.16*sin(pi*u)-.24*u,-.15-1.7*u],.25,'#e3ce8f',1.6);
+        stream(bird,u=>[.35*sin(1.7*pi*u+i),.16*sin(pi*u)-.24*u,-.15-1.4*u],.14,'#e3ce8f',1.6);
         const wings=[-1,1].map(side=>{
           const hinge=group(bird,side*.07,.10,.04);
           // Fold the paper on a raised spar. The two cambers meet at the
@@ -210,8 +210,8 @@ export const wind=[
         });
         // No beak, tail or breast: the wings are blades of dust-laden air, trailing a long
         // curl of dust behind each, so the ring reads as a swirling gust carrying grit.
-        stream(bird,u=>[.55*sin(2.4*pi*u+i)+.2,.34*sin(pi*u*1.4)-.1*u,-.2-3.1*u],.62,'#f6d58a',2.1);
-        stream(bird,u=>[-.5*sin(2.1*pi*u+i*.7)-.2,.16+.5*sin(pi*u),-.2-2.5*u],.42,'#fff1c4',2.6);
+        stream(bird,u=>[.55*sin(2.4*pi*u+i)+.2,.34*sin(pi*u*1.4)-.1*u,-.2-2.1*u],.26,'#f6d58a',2.1);
+        stream(bird,u=>[-.5*sin(2.1*pi*u+i*.7)-.2,.16+.5*sin(pi*u),-.2-1.65*u],.18,'#fff1c4',2.6);
         return {bird,wings};
       });
       return {flock,gust};
@@ -222,10 +222,12 @@ export const wind=[
       const u=phase(t,i*.016,.87),a=i*TAU/8+u*3.3,r=.15+3.1*sin(pi*u),x=r*cos(a),z=r*sin(a);
       const radialSpeed=3.1*pi*cos(pi*u),tangentSpeed=3.3*r;
       const dx=radialSpeed*cos(a)-tangentSpeed*sin(a), dz=radialSpeed*sin(a)+tangentSpeed*cos(a);
-      at(bird,x,.52+1.35*sin(u*pi)+.18*sin(u*TAU*3+i),z);
+      // Stagger the flight planes and fold in at the roost. Keep x/z on
+      // the strike path while opening gaps between adjacent wing tips.
+      at(bird,x,.52+(1.08+.58*(i%2))*sin(u*pi)+.18*sin(u*TAU*3+i),z);
       bird.rotation.set(-.22*cos(pi*u),Math.atan2(dx,dz),-.20*sin(pi*u),'YXZ');
       wings.forEach((w,j)=>w.rotation.z=(j*2-1)*(.20+.69*sin(u*TAU*4+i)));
-      show(bird,1.55*window(t,i*.016,.98));
+      show(bird,(.47+.52*sin(pi*u))*window(t,i*.016,.98));
       if(u>.12&&u<.96)strike(u<.5?'outwind':'homewind',x,z,.74);
       });
     }

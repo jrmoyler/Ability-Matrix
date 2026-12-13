@@ -166,12 +166,12 @@ export const stormSpells=[
     a.mark('ring',2,eyeX,y+.27,eyeZ-.05,.8,1.02,.42,.26,yaw);
     a.link(1,lateral(idx),.84,idx*r/6,eyeX,y+.21,eyeZ,.105);
     a.link(2,x,y,z,x+Math.sin(yaw)*1.48,y-.09,z+Math.cos(yaw)*1.48,.15);
-    spark(a,lateral(idx),.55,idx*r/6,x,y,z,t,.1,{forks:3,intensity:2});
-    spark(a,lateral(idx+1),.55,(idx+1)*r/6,x,y,z,t+.05,.08,{forks:2,intensity:1.6});
+    spark(a,lateral(idx),.55,idx*r/6,x,y,z,t,.074,{forks:2,intensity:1.45});
+    spark(a,lateral(idx+1),.55,(idx+1)*r/6,x,y,z,t+.05,.058,{forks:1,intensity:1.1});
     // The seam that is already sewn stays live: a low crackling arc between
     // each pair of pins the shuttle has passed.
-    for(let j=0;j<idx;j++)spark(a,lateral(j),.3,j*r/6,lateral(j+1),.3,(j+1)*r/6,t+j*.011,.05,{forks:2,forkLen:.22,jag:.12,intensity:1.5,taper:.9});
-    flash(a,x,y,z,.85,1.7);flash(a,lateral(idx),.9,idx*r/6,.6,1.5);flash(a,lateral(idx+1),.9,(idx+1)*r/6,.6,1.3);
+    for(let j=0;j<idx;j++)spark(a,lateral(j),.3,j*r/6,lateral(j+1),.3,(j+1)*r/6,t+j*.011,.032,{forks:1,forkLen:.16,jag:.09,intensity:.72,taper:.9});
+    flash(a,x,y,z,.43,1.1);flash(a,lateral(idx),.9,idx*r/6,.32,.8);flash(a,lateral(idx+1),.9,(idx+1)*r/6,.32,.7);
     if(t>.08&&t<.89)hit(idx,x,z,1.12);
   }),
   storm('thunderstylus','Thunder Stylus','A charged needle plays a grooved disc. The pickup tracks inward and discharges through the spindle.','zone',18,3.3,2.45,(a,t,r,hit)=>{

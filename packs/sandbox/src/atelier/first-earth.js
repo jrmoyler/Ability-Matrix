@@ -95,9 +95,9 @@ export const earthSpells=[
       dust(a,cx,zz,jolt,4.4,3.2,i*1.7);dust(a,cx+.7,zz-.5,tumble,3.4,2.2,i+.4);
       if(jolt>.02&&jolt<.95)a.fields.flame(cx,zz,.04,1.9+.1*i,1.25*arch(jolt),i*1.7,i+.4);
       if(p>.9 && jolt<.94)hit(i,cx,zz,i===5?1.48:.92);
-      x+=sin(angle)*.72;y+=cos(angle)*.53*built;
+      x+=sin(angle)*.72;y+=cos(angle)*.36*built;
     }
-  },1.75)),
+  },1.3)),
   earth('mortarwheel','Quern and Runner','A millstone traps the centre. Its runner grinds a growing spiral into the surrounding ground.','zone',18,3.6,2.55,chunky((a,t,r,hit)=>{
     const p=ease(ramp(t,.18,.83)),h=p*tau*1.72,d=1.58+1.18*p,x=cos(h)*d,z=sin(h)*d;
     a.mark('rod',0,0,.18,0,2.12,.33,2.12);a.mark('quern',3,0,.52,0,1.96,.51,1.96);

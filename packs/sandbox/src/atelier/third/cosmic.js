@@ -3,7 +3,11 @@ import { spell, phase, pulse, TAU, sin, cos } from './brush.js';
 
 const galaxy=['#ac83ff','#fff1d8','#5ccfff','#ff83c8'];
 function cosmic(id,label,hint,cast,range,radius,duration,paint) {
-  return spell({id,label,hint,element:'cosmic',cast,range,radius,duration},galaxy,paint);
+  // The rolling arms and the tacking prow revisit their own path. Leave
+  // small, separated star prints so the previous sweep stays in the rear.
+  const trail = id === 'galaxywheel' || id === 'heliopausesail'
+    ? { contactScale: .48, reliefScale: .52 } : {};
+  return spell({id,label,hint,element:'cosmic',cast,range,radius,duration,...trail},galaxy,paint);
 }
 const dipX=[-2.9,-1.6,-.6,.1,2.5,2.1,-.6], dipZ=[1.8,.9,.65,-1.3,-1.45,.55,.65];
 export const cosmics=[

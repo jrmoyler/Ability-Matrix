@@ -297,7 +297,8 @@ export class ElementVolumetrics {
     if (!element || !ability) return;
     if (castId) this.own.add(castId);
     const o = ability.origin ?? this.app.character?.position;
-    if (o) this.burst(element, 'cast', o.x, o.z, EVENT_RADIUS.cast);
+    const launchRadius = ability.hasAuthoredContactEffects ? EVENT_RADIUS.cast * 0.46 : EVENT_RADIUS.cast;
+    if (o) this.burst(element, 'cast', o.x, o.z, launchRadius);
     this.tracked.set(ability, { element, isLine, radius, last: o ? new Vector3(o.x, 0, o.z) : new Vector3(), landed: false, castId });
   }
 
@@ -448,7 +449,7 @@ export class ElementVolumetrics {
     for (const [ability, s] of this.tracked) {
       const alive = ability.isActive !== false;
       const point = alive ? this._pointOf(ability) : null;
-      if (point && this.enabled && this.trails && s.isLine && !s.landed) {
+      if (point && this.enabled && this.trails && s.isLine && !s.landed && !ability.hasAuthoredContactEffects) {
         _v.set(point.x, 0, point.z);
         const gap = _v.distanceTo(s.last);
         if (gap > TRAIL_SPACING) {
@@ -464,7 +465,7 @@ export class ElementVolumetrics {
         // A disputed landing is drawn by the transfer or by the committed
         // terrain event, never speculatively by both renderers.
         if (this.app.metamorphosis?.arbitratesLanding?.(ability)) this.own.delete(s.castId);
-        else if (this.enabled) this.burst(s.element, 'impact', at.x, at.z, s.isLine ? EVENT_RADIUS.impact : Math.min(2.6, Math.max(1.2, (s.radius ?? EVENT_RADIUS.impact) * 0.7)));
+        else if (this.enabled && !ability.hasAuthoredContactEffects) this.burst(s.element, 'impact', at.x, at.z, s.isLine ? EVENT_RADIUS.impact : Math.min(2.6, Math.max(1.2, (s.radius ?? EVENT_RADIUS.impact) * 0.7)));
       }
       if (!alive) {
         this.tracked.delete(ability);
