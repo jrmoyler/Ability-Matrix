@@ -50,7 +50,7 @@ export const earthSpells=[
       if(p>.06){
         const toothX=middle+s*.38,mz=z+seamHalf;
         a.link(0,middle,.13,z-seamHalf,toothX,.13,mz,.27*p);
-        a.link(5,middle,.19,z-seamHalf,toothX,.19,mz,.072*p);
+        a.link(5,middle,.37,z-seamHalf,toothX,.37,mz,.11*p);
         a.link(0,toothX,.13,mz,next,.13,z+spacing-seamHalf,.24*p);
       }
       // Bury unloaded teeth until the front reaches them. After seating,
@@ -58,10 +58,10 @@ export const earthSpells=[
       const arrival=ease(ramp(u,(i-2.4)/count,(i-.24)/count));
       const crest=arch(p),lift=.06+.20*arrival+.58*crest-.16*p;
       const height=.22+.48*arrival+.30*crest-.26*p;
-      a.mark('splitShale',s>0?0:1,x,lift,z,1.33,height,1.00*depth,0,angle,s*(.11+.32*crest));
+      a.mark('splitShale',s>0?0:1,x,lift,z,1.16,height,.91*depth,0,angle,s*(.11+.32*crest));
       a.mark('splitShale',s>0?3:2,x-.05*s,lift+.15*height,z-.05*depth,.92,.10,.67*depth,0,angle,s*.20);
       a.mark('splitShale',s>0?4:3,x-s*.66,lift+.04,z+.26*depth,.62,.46*height,.53*depth,0,angle+s*.10*depth,s*.22);
-      if(p>.06&&p<.95)a.fields.flame(x-s*.5,z,.04,1.9*depth+.8,.35+1.1*arch(p),i*.9,i);
+      if(p>.06&&p<.95)a.fields.flame(x-s*.5,z,.04,1.5*depth+.6,.23+.75*arch(p),i*.9,i);
       if(p>.32&&p<.97)hit(i,x,z,1.14);
     }
     const carrier=1.20*sin(u*count*.59-.7);

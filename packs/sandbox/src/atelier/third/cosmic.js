@@ -43,16 +43,16 @@ export const cosmics=[
   }),
   cosmic('ladleofstars','Ladle of Stars','A seven-point constellation draws itself on the ground and pours starlight from its bowl.','zone',21,3.6,2.45,(b,t,d,hit)=>{
     const p=phase(t,.03,.55)*6,tilt=phase(t,.48,.72),lift=phase(t,.15,.49);
-    b.put('starchart',0,.045,0,3.62,1,2.48,0,0,-.11);
+    b.put('starchart',0,.045,0,2.92,1,1.97,0,0,-.11);
     for(let i=0;i<6;i++){
-      const x=dipX[i],z=dipZ[i],y=.41+.52*lift+.23*tilt*(x+2.9);
-      const xx=dipX[i+1],zz=dipZ[i+1],yy=.41+.52*lift+.23*tilt*(xx+2.9);
+      const x=dipX[i],z=dipZ[i],y=.68+.36*lift+.23*tilt*(x+2.9);
+      const xx=dipX[i+1],zz=dipZ[i+1],yy=.68+.36*lift+.23*tilt*(xx+2.9);
       b.put('orb',x,y,z,.13,.13,.13,i%2?2:3);
       b.star(x,y,z,i<=p?.30:.14,1);
-      b.stick(x,y,z,xx,yy,zz,.030,i%2?0:2);
+      b.stick(x,y,z,xx,yy,zz,.047,i%2?0:2);
       if(i<p){
         const f=Math.min(1,p-i),X=x+(xx-x)*f,Z=z+(zz-z)*f,Y=y+(yy-y)*f;
-        b.stick(x,y,z,X,Y,Z,.063,2);
+        b.stick(x,y,z,X,Y,Z,.081,2);
         if(f<1)hit('trace',X,Z,.8);
       }
     }

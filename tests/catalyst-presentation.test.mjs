@@ -257,3 +257,43 @@ test('distinctive reaction profiles survive pooled retargeting and reduced motio
   assert.notEqual(lens.movement, pinion.movement);
   assert.equal(inspect('wick-bridge').movement, 0);
 });
+
+test('only live overlapping Miasma lowers Scent Shear and repeated draws preserve the original fade', t => {
+  const fx = new ReactionPresentation(new Group(), { capacity: 2, reducedMotion: () => false });
+  t.after(() => fx.dispose());
+  const wind = SIGNATURE_REACTIONS.find(def => def.id === 'catalyst:wind:scent-shear');
+  fx.accept(event(wind));
+  fx.accept(event(SIGNATURE_REACTIONS[0], 'other'));
+  const slot = fx.active.get('region');
+  const other = fx.active.get('other');
+  const height = slot.mesh.scale.y;
+  const opacity = slot.u.uFade.value;
+  const field = {
+    position: [1, 0, 2], state: 'active',
+    presentation: { morph: { mutationId: 'poison/miasma' } },
+    phenotype: { spatial: { radius: 3 } }
+  };
+  const active = new Map([['miasma', field]]);
+  fx.fitMiasma(active);
+  const lower = slot.u.uFade.value;
+  assert.ok(lower > 0 && lower < opacity);
+  assert.ok(slot.mesh.scale.y < height);
+  assert.equal(slot.mesh.scale.x, height);
+  assert.equal(slot.foot.scale.x, height);
+  assert.equal(other.mesh.scale.y, other.mesh.scale.x);
+  fx.fitMiasma(active);
+  assert.equal(slot.u.uFade.value, lower);
+  field.position[0] = 12;
+  fx.fitMiasma(active);
+  assert.equal(slot.mesh.scale.y, height);
+  assert.equal(slot.u.uFade.value, opacity);
+  field.position[0] = 1;
+  field.state = 'terminated';
+  fx.fitMiasma(active);
+  assert.equal(slot.mesh.scale.y, height);
+  field.state = 'active';
+  fx.fitMiasma(active);
+  fx.fitMiasma(null);
+  assert.equal(slot.mesh.scale.y, height);
+  assert.equal(slot.u.uFade.value, opacity);
+});

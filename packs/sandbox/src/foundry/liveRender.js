@@ -76,6 +76,8 @@ export function drawCast(app, state) {
   const accent = new T.Color(accents.get(d.secondary || d.element));
   const contact = createContact(group, d.uid);
   const link = ['beam', 'tether'].includes(d.delivery) ? conduit(group, d, accent) : null;
+  const layered = ['foundry/counterweight-court', 'foundry/sluice-return',
+    'foundry/spindle-rush', 'foundry/sunken-clock'].includes(d.uid);
   const field = ['construct', 'summon', 'field', 'aura'].includes(d.delivery);
   // Ground deliveries cannot use the long local -Z tail of a flying
   // projectile. Preserve its strand count and spin in a radial crest.
@@ -176,6 +178,16 @@ export function drawCast(app, state) {
       const age = s.impact ? s.tick - s.impact.tick : -1;
       const p = still ? 0.34 : clamp(age / 16);
       const hit = age >= 0 && age < 16;
+      // Catalyst samples its own fade every combat tick. During contact
+      // attenuate only the matching reaction, keeping its surface visible.
+      // Start with baseFade so renders between ticks cannot compound.
+      if (layered && s.reactionSite) {
+        const slot = app.combat?.manager.catalyst?.presentation?.active.get(s.reactionSite.key);
+        if (slot && slot.eventId === s.reactionSite.eventId) {
+          const overlap = !hit ? 0 : still ? .9 : Math.min(1, (age + 1) / 3, (16 - age) / 5);
+          slot.u.uFade.value = slot.baseFade * (1 - .8 * overlap);
+        }
+      }
       spill.visible = hit;
       if (hit) {
         spill.position.fromArray(s.impact.position).y = .025;
@@ -209,9 +221,12 @@ export function drawCast(app, state) {
       bodies.forEach((m) => (m.visible = false));
       s.bodies.forEach((pos, i) => {
         const m = (bodies[i] ??= mesh(geometry, material));
-        m.visible = true;
+        // After a confirmed beam hit the conduit and solar crest already
+        // show both endpoints. Retire the old aim marker at beam height.
+        m.visible = !(s.impact && d.uid === 'foundry/noon-orrery');
         m.position.fromArray(pos);
         m.scale.setScalar(field ? scale : (link ? 0.25 : 0.42) * d.scale);
+        if (d.uid === 'foundry/censer-convocation') m.scale.multiplyScalar(.79);
         m.rotation.y = heading;
         if (preset.wake) {
           // Local -Z trails the caster-to-target axis. Keep the raised center
@@ -236,6 +251,7 @@ export function drawCast(app, state) {
           // Keep narrow contact effects above ankle level at combat zoom.
           // Do not expand their footprint or change the telegraph.
           if (d.radius <= 1) burst.scale.y *= 1 + .48 * (1 - p);
+          if (d.uid === 'foundry/censer-convocation') burst.scale.multiplyScalar(.78);
           burst.rotation.y = heading + p * preset.spin;
           const b = burst.material.uniforms;
           b.age.value = p;

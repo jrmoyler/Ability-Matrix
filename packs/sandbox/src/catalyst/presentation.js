@@ -548,6 +548,7 @@ export class ReactionPresentation {
     const opacity = still ? 0.94 : Math.max(0.05, Math.min(1, (age + 0.04) * 5, (1 - age) * 4.2));
     slot.u.uAge.value = age;
     slot.u.uStill.value = still ? 1 : 0;
+    slot.baseFade = opacity;
     slot.u.uFade.value = opacity;
     slot.foot.material.uniforms.uOpacity.value = opacity * 0.58;
     if (slot.retarget) {
@@ -587,6 +588,24 @@ export class ReactionPresentation {
         } else centre.w = 0;
         this._sample(slot, tick, still);
       }
+    }
+  }
+
+  // Miasma borrows the same wind reaction that can otherwise fill its
+  // entire centre. Keep the standalone canopy and the field radius intact.
+  fitMiasma(instances) {
+    for (const slot of this.active.values()) {
+      const {mesh, u} = slot;
+      if (mesh.name !== 'catalyst:wind:scent-shear') continue;
+      let overlap = 0;
+      if (instances) for (const inst of instances.values()) {
+        if (inst.state === 'terminated' || inst.presentation?.morph?.mutationId !== 'poison/miasma') continue;
+        const d = Math.hypot(inst.position[0] - mesh.position.x, inst.position[2] - mesh.position.z);
+        const radius = Math.max(.1, inst.phenotype.spatial.radius);
+        overlap = Math.max(overlap, clamp01((radius - d) / radius * 2));
+      }
+      mesh.scale.y = mesh.scale.x * (1 - .51 * overlap);
+      u.uFade.value = slot.baseFade * (1 - .47 * overlap);
     }
   }
 

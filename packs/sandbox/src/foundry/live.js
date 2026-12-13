@@ -385,6 +385,11 @@ export function attachFoundry(manager, { slots = liveSlots, available = () => tr
       for (const r of records) {
         engine.observeReaction(r);
         const c = active.get(r.castId);
+        // Keep the source cell and event together. A later reaction can
+        // reuse this cell before the current cast finishes.
+        if (c && r.resolution.consequence?.activated && !r.parentId &&
+            r.resolution.definition?.id === c.d.reaction)
+          c.reactionSite = { key: r.regionId, eventId: r.eventId };
         if (c && r.resolution.definition)
           record('reaction', c, {
             reaction: r.resolution.definition.id,
@@ -420,6 +425,7 @@ export function attachFoundry(manager, { slots = liveSlots, available = () => tr
         origin: [...c.origin],
         released: c.released,
         impact: structuredClone(c.impact),
+        reactionSite: c.reactionSite && { ...c.reactionSite },
         tick: manager.tick,
         bodies: [...engine.instances.values()]
           .filter((i) => i.state !== 'terminated' && c.roots.includes(i.castId))

@@ -40,6 +40,17 @@ const MAX_TRAILS = 14;
 const MAX_HITS_PER_CAST = 3;
 // These rigs supply their own vertical plume. Extra event volumes stay at the feet.
 const LOW_CONTACT = new Set([
+  'matrix-atelier/red-seamstress', 'matrix-atelier/thornstitch', 'matrix-atelier/tidalterrace',
+  'codex/leywhip', 'codex/sigilvolley', 'codex/vectorlance', 'codex/slingvolley',
+  'codex/latebolt', 'codex/mirrorhalo', 'codex/impulse', 'codex/chronowell',
+  'matrix-expansion/absolute-zero-thread', 'matrix-expansion/fulminant-relay',
+  'matrix-expansion/thunderhead-parasite', 'matrix-expansion/faultwake-bastion',
+  'matrix-expansion/winters-borrowed-breath', 'matrix-expansion/synaptic-override',
+  'matrix-atelier/rest-scissors', 'matrix-atelier/slug-script',
+  'matrix-atelier/bramble-shuttle', 'matrix-atelier/luxweaver',
+  'matrix-atelier/snowshoeprints', 'matrix-atelier/taluszipper',
+  'matrix-atelier/thunderstylus', 'matrix-atelier/tourmaline-suture',
+  'matrix-expansion/glacier-bell', 'matrix-expansion/skyhook-draft', 'matrix-expansion/cinder-crown',
   'mechanics/stance/diamond-sovereign',
   'mechanics/counter/facet-reprisal',
   'mechanics/convergence/promethean-ignition',
@@ -303,13 +314,15 @@ export class ElementVolumetrics {
    * A cast has just appeared. Breathe its element at the caster and, if it
    * travels, follow it until it lands.
    */
-  track(ability, { element, castId, isLine, radius }) {
+  track(ability, { element, castId, isLine, radius, abilityUid }) {
     if (!element || !ability) return;
     if (castId) this.own.add(castId);
     const o = ability.origin ?? this.app.character?.position;
     const launchRadius = ability.hasAuthoredContactEffects ? EVENT_RADIUS.cast * 0.46 : EVENT_RADIUS.cast;
-    if (o) this.burst(element, 'cast', o.x, o.z, launchRadius);
-    this.tracked.set(ability, { element, isLine, radius, last: o ? new Vector3(o.x, 0, o.z) : new Vector3(), landed: false, castId });
+    const low = LOW_CONTACT.has(abilityUid);
+    if (o && low && this.enabled) this.counterContact(element, 'cast', o.x, o.z, launchRadius);
+    else if (o) this.burst(element, 'cast', o.x, o.z, launchRadius);
+    this.tracked.set(ability, { element, isLine, radius, low, last: o ? new Vector3(o.x, 0, o.z) : new Vector3(), landed: false, castId });
   }
 
   /** Any combat event, from any source: mechanics and expansion casts arrive only this way. */
@@ -502,7 +515,11 @@ export class ElementVolumetrics {
         // A disputed landing is drawn by the transfer or by the committed
         // terrain event, never speculatively by both renderers.
         if (this.app.metamorphosis?.arbitratesLanding?.(ability)) this.own.delete(s.castId);
-        else if (this.enabled && !ability.hasAuthoredContactEffects) this.burst(s.element, 'impact', at.x, at.z, s.isLine ? EVENT_RADIUS.impact : Math.min(2.6, Math.max(1.2, (s.radius ?? EVENT_RADIUS.impact) * 0.7)));
+        else if (this.enabled && !ability.hasAuthoredContactEffects) {
+          const radius = s.isLine ? EVENT_RADIUS.impact : Math.min(2.6, Math.max(1.2, (s.radius ?? EVENT_RADIUS.impact) * 0.7));
+          if (s.low) this.counterContact(s.element, 'impact', at.x, at.z, radius);
+          else this.burst(s.element, 'impact', at.x, at.z, radius);
+        }
       }
       if (!alive) {
         this.tracked.delete(ability);

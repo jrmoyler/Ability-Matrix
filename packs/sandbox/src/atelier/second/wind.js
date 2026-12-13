@@ -148,7 +148,7 @@ export const wind=[
     ({vanes,eye},t,L,strike)=>vanes.forEach((p,i)=>{
       const u=smooth(phase(t,.15,.8)),a=i*TAU/7+u*1.95,r=3.35*(1-u)+.16;
       if(i===0)drawField(eye,0,0,r+.82,r+.82,t,.72*window(t,.03,1));
-      const x=r*cos(a),z=r*sin(a);at(p,x,.15+.09*sin(t*pi*3),z);p.rotation.y=-a+.75;show(p,window(t,0,1));
+      const x=r*cos(a),z=r*sin(a);at(p,x,.15+.09*sin(t*pi*3),z);p.rotation.y=-a+.75;show(p,window(t,0,1)*(.84-.25*u));
       if(t>.15&&t<.85)strike('eyewall',x,z,.95);
     })
   ),
@@ -159,14 +159,14 @@ export const wind=[
         const tread=group(root);
         for(const side of [-1,1])stream(tread,u=>[
           side*(1.16+.24*sin(TAU*u)),.12-(.64+i*.22)*u,.08+.36*sin(pi*u)-.16*u
-        ],.62,'#b6f9dd',2.2);
+        ],.42,'#b6f9dd',1.64);
         // each rung spirals like a vortex ring section: a looping streamline over the tread
         for(const side of [-1,1])stream(tread,u=>[
           side*(.2+1.35*sin(pi*u)),.1+.78*sin(TAU*u*.5+.5)*(1-.3*u),.6*cos(TAU*u*.8)-.2
-        ],.5,'#d8fff0',2.8);
+        ],.35,'#d8fff0',2.05);
         for(const side of [-1,1])stream(tread,u=>[
           side*(-1.14+2.26*u),.18-.66*sin(pi*u),.18+.68*sin(TAU*u*.7)
-        ],.74,'#82d5c3',2.1);
+        ],.48,'#82d5c3',1.38);
         sheet(tread,m[1],u=>{const x=3.2*u-1.6,w=sin(pi*u);return [[x,.46*w,-.58*w],[x,.04*w,.64*w]];});
         wire(tread,m[2],[[-1.6,0,0],[-.68,.28,-.24],[.68,.28,-.24],[1.6,0,0]],.05);
         for(const side of [-1,1]){

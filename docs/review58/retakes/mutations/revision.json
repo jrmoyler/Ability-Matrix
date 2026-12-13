@@ -1,0 +1,277 @@
+{
+  "storm/leader-fork": {
+    "carrier": "atlas/relay",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:storm-leader-fork-caster",
+      "mutationId": "storm/leader-fork",
+      "status": "success",
+      "reason": null,
+      "detail": "divided into 3",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      1
+    ],
+    "termination": {
+      "tick": 1,
+      "reason": "bifurcated",
+      "targetId": null
+    },
+    "refusals": {},
+    "ticks": [
+      2,
+      7
+    ]
+  },
+  "earth/mudslide": {
+    "carrier": "codex/faultchoir",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:earth-mudslide-caster",
+      "mutationId": "earth/mudslide",
+      "status": "success",
+      "reason": null,
+      "detail": "speed ×0.55, roll",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.667
+    ],
+    "refusals": {
+      "mutation-cooldown": 1
+    },
+    "ticks": [
+      2,
+      7
+    ]
+  },
+  "wind/carrier-current": {
+    "carrier": "codex/crosscut",
+    "trigger": "environment",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:wind-carrier-current-caster",
+      "mutationId": "wind/carrier-current",
+      "status": "partial",
+      "reason": null,
+      "detail": "partially transmuted 40% toward fire",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      1.215
+    ],
+    "termination": {
+      "tick": 6,
+      "reason": "impact",
+      "targetId": null
+    },
+    "refusals": {
+      "mutation-cooldown": 3
+    },
+    "ticks": [
+      2,
+      7
+    ]
+  },
+  "nature/symbiosis": {
+    "carrier": "codex/mycelium",
+    "other": "codex/glasstide",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:nature-symbiosis-caster",
+      "mutationId": "nature/symbiosis",
+      "status": "success",
+      "reason": null,
+      "detail": "fused with m:nature-symbiosis-ally into f:817a7c88",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.5
+    ],
+    "termination": {
+      "tick": 1,
+      "reason": "fused",
+      "targetId": null
+    },
+    "refusals": {},
+    "ticks": [
+      2,
+      7
+    ]
+  },
+  "poison/miasma": {
+    "carrier": "codex/acidchoir",
+    "trigger": "reaction",
+    "authority": "mutated",
+    "hit": {
+      "tick": 3,
+      "instanceId": "m:poison-miasma-caster",
+      "mutationId": "poison/miasma",
+      "status": "success",
+      "reason": null,
+      "detail": "transmuted 50% toward wind for 45 ticks",
+      "persistence": "reversible"
+    },
+    "focus": [
+      0,
+      0,
+      5
+    ],
+    "refusals": {},
+    "ticks": [
+      4,
+      9
+    ]
+  },
+  "gravity/accretion-merge": {
+    "carrier": "codex/masslance",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 1,
+      "instanceId": "m:gravity-accretion-merge-caster",
+      "mutationId": "gravity/accretion-merge",
+      "status": "success",
+      "reason": null,
+      "detail": "fused with m:gravity-accretion-merge-ally into f:71078344",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0.72
+    ],
+    "termination": {
+      "tick": 1,
+      "reason": "fused",
+      "targetId": null
+    },
+    "refusals": {},
+    "ticks": [
+      2,
+      7
+    ]
+  },
+  "shadow/umbral-slip": {
+    "carrier": "codex/eclipseneedle",
+    "other": "codex/solarlash",
+    "trigger": "contact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 6,
+      "instanceId": "m:shadow-umbral-slip-caster",
+      "mutationId": "shadow/umbral-slip",
+      "status": "success",
+      "reason": null,
+      "detail": "material → ethereal for 30 ticks",
+      "persistence": "reversible"
+    },
+    "focus": [
+      0,
+      0,
+      6
+    ],
+    "termination": {
+      "tick": 7,
+      "reason": "impact",
+      "targetId": null
+    },
+    "refusals": {},
+    "ticks": [
+      7,
+      12
+    ]
+  },
+  "blood/hemophage": {
+    "carrier": "codex/arterial",
+    "trigger": "impact",
+    "authority": "mutated",
+    "confirmedDamage": 0.55,
+    "hit": {
+      "tick": 8,
+      "instanceId": "m:blood-hemophage-caster",
+      "mutationId": "blood/hemophage",
+      "status": "success",
+      "reason": null,
+      "detail": "absorbed 0.083 energy",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      7.2
+    ],
+    "refusals": {
+      "lineage-hit-window": 2
+    },
+    "ticks": [
+      9,
+      14
+    ]
+  },
+  "time/rewind-loop": {
+    "carrier": "atlas/recall",
+    "trigger": "expiring",
+    "authority": "mutated",
+    "hit": {
+      "tick": 8,
+      "instanceId": "m:time-rewind-loop-caster",
+      "mutationId": "time/rewind-loop",
+      "status": "success",
+      "reason": null,
+      "detail": "renewed 30 ticks",
+      "persistence": "permanent"
+    },
+    "focus": [
+      0,
+      0,
+      0
+    ],
+    "refusals": {},
+    "ticks": [
+      9,
+      14
+    ]
+  },
+  "force/kinetic-bulwark": {
+    "carrier": "codex/moment",
+    "trigger": "impact",
+    "authority": "mutated",
+    "hit": {
+      "tick": 19,
+      "instanceId": "m:force-kinetic-bulwark-caster",
+      "mutationId": "force/kinetic-bulwark",
+      "status": "success",
+      "reason": null,
+      "detail": "projectile → construct",
+      "persistence": "permanent"
+    },
+    "focus": [
+      18.81,
+      0,
+      0
+    ],
+    "refusals": {},
+    "ticks": [
+      20,
+      25
+    ]
+  }
+}

@@ -247,6 +247,12 @@ export function installLiveMetamorphosis(app, { registry }) {
     return { instances, tick: engine.tick, ports: { combat: { positionOf: engine.ports.combat.positionOf } } };
   }
 
+  function drawMutations(dt) {
+    const state = drawable();
+    presentation.sync(state, dt);
+    app.catalyst?.presentation?.fitMiasma?.(state.instances);
+  }
+
   function hookDummies() {
     for (const name of [...DUMMY_REACTIONS, 'release']) {
       const original = Dummy.prototype[name];
@@ -350,6 +356,7 @@ export function installLiveMetamorphosis(app, { registry }) {
       originalSubmit = submitWrapper = null;
       untapCatalyst();
       for (const undo of restore.splice(0).reverse()) undo();
+      app.catalyst?.presentation?.fitMiasma?.(null);
       presentation?.dispose(); presentation = null;
       engine = null;
       transferred.clear(); shadows.clear(); deferred.clear(); pendingHits.clear(); records.length = 0;
@@ -359,7 +366,7 @@ export function installLiveMetamorphosis(app, { registry }) {
       tapCatalyst();
       for (const r of records.splice(0)) engine.observeReaction(r);
       if (!engine.advance(Math.min(dt, 0.25))) {
-        presentation.sync(drawable(), dt);
+        drawMutations(dt);
         return; // no fixed tick yet, including the frame a fast cast lands
       }
       const out = engine.drain();
@@ -378,7 +385,7 @@ export function installLiveMetamorphosis(app, { registry }) {
       const late = p => p.kind === 'mutate' && !p.detail.children?.length && !presentation.records.has(p.id);
       const after = out.presentation.filter(late);
       presentation.accept(out.presentation.filter(p => !late(p)));
-      presentation.sync(drawable(), dt);
+      drawMutations(dt);
       presentation.accept(after);
       for (const [id, hit] of pendingHits) if (manager.tick > (hit.tick ?? manager.tick) + PENDING_TTL) pendingHits.delete(id);
     },
@@ -386,6 +393,7 @@ export function installLiveMetamorphosis(app, { registry }) {
       if (!engine) return;
       contacts.clear(); landings.clear(); releaseCast();
       engine.reset(); engine.arm('caster', armedIds); presentation?.reset();
+      app.catalyst?.presentation?.fitMiasma?.(null);
       transferred.clear(); shadows.clear(); deferred.clear(); pendingHits.clear(); records.length = 0;
     },
     state() {

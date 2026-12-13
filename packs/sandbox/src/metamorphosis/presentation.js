@@ -1226,22 +1226,28 @@ const PAYOFF = {
   absorb({ rec, P, fade, anim, self }, m) {
     const src = m.detail?.from && PALETTE[m.detail.from] ? self.pal(m.detail.from).b : (rec.el2 ? self.pal(rec.el2).b : rec.colB);
     for (let s = 0; s < 3; s++) {
+      const draining = m.mutationId === 'blood/hemophage';
       const pts = [];
       for (let i = 0; i <= 14; i++) {
         const k = i / 14;
-        const a = s * 2.094 + k * 4.5 + anim * 2.5;
+        const a = s * 2.094 + k * (draining ? 2.5 : 4.5) + anim * 2.5;
         const siphon = m.mutationId === 'shadow/umbral-siphon';
         const rad = Math.min(1, rec.body) * (0.6 + 2.4 * (1 - k)) + (siphon ? 1.08 * (1 - k) : 0);
-        pts.push(V().set(Math.cos(a) * rad, (1 - k) * Math.min(1.54, rec.body * .8), Math.sin(a) * rad).add(rec.pos));
+        const y = draining ? -.86 + .34 * k : (1 - k) * Math.min(1.54, rec.body * .8);
+        pts.push(V().set(Math.cos(a) * rad, y, Math.sin(a) * rad).add(rec.pos));
       }
       if (m.mutationId === 'shadow/umbral-siphon') {
         // Three luminous packets feeding a dark centre, distinct from slip's wake.
         const tip = pts[Math.floor((anim * 22 + 3 * s) % 13)];
         P.line(pts, src, .54 * fade, .034, .089, .83 * fade);
         P.ring(tip, UP, .19, .42, WHITE, fade);
+      } else if (draining) {
+        const drop = pts[Math.floor((anim * 12 + s * 4) % 14)];
+        P.shard(drop, .086 * fade, .145 * fade, .086 * fade, rec.yaw, .52, s, rec.colA, .27);
+        P.line(pts, rec.colB, .36 * fade, .024, .059, .72 * fade);
       } else P.line(pts, src, .24 * fade, .02, .07, .85 * fade);
     }
-    P.glow(rec.pos, rec.body * 2.6, src, 0.35 * fade);
+    P.glow(rec.pos, rec.body * 2.6, src, .35 * rec.clearance * fade);
   },
   'crystal-growth'({ rec, P, fade, self }, m, age) {
     // six dendrite branches extrude from the impact point over 12 ticks, with side branches
@@ -1415,7 +1421,16 @@ const PAYOFF = {
     const cols = ensureBraidContrast(m.parentColors?.length > 1 ? m.parentColors : (rec.el2 ? [rec.colB, self.pal(rec.el2).b] : [rec.colB, rec.colA]));
     const at = V().copy(rec.pos).setY(rec.flat ? 0.08 : rec.pos.y);
     const R = Math.min(1.75, Math.max(1.05, rec.body));
+    const gravity = rec.el === 'gravity' || rec.el2 === 'gravity';
     for (let s = 0; s < cols.length; s++) {
+      if (gravity) {
+        const orbit = V().copy(rec.pos).setY(.12 + .23 * s);
+        P.ring(orbit, UP, R * (1.16 + s * .42), .16, cols[s], .86 * fade, 2, anim * .63 + s / 2, .79);
+        const angle = anim * 1.87 + s * Math.PI;
+        const fragment = V().copy(orbit).addScaledVector(V().set(Math.cos(angle), 0, Math.sin(angle)), R * (1.16 + s * .42));
+        P.shard(fragment, .19 * fade, .135 * fade, .22 * fade, angle, .47, s * .8, cols[s], .26);
+        continue;
+      }
       const pts = [];
       for (let i = 0; i <= 18; i++) {
         const k = i / 18;
@@ -1423,7 +1438,7 @@ const PAYOFF = {
         pts.push(rec.flat ? V().set(Math.cos(a) * R * k * 1.05, 0.05, Math.sin(a) * R * k * 1.05).add(at)
           : V().set(Math.cos(a) * R * 1.1, (k - 0.5) * R * 2.2, Math.sin(a) * R * 1.1).add(at));
       }
-      P.line(pts, cols[s], 0.95 * fade, rec.flat ? 0.14 : 0.11, rec.flat ? 0.08 : 0.11);
+      P.line(pts, cols[s], .95 * fade, rec.flat ? .14 : .11, rec.flat ? .08 : .11);
     }
     P.ring(at, UP, R * 0.35, 1, cols[0], 0.4 * fade);
   },
@@ -2023,7 +2038,6 @@ const STAGE = {
     const n = s.paths.length;
     const join = still ? 0.52 : 0.18 + 0.82 * smooth(p * 1.7);
     const tendril = child?.el === 'nature' || child?.el2 === 'nature';
-    const gravity = child?.el === 'gravity' || child?.el2 === 'gravity';
     s.paths.forEach((path, i) => {
       const a0 = i / n * Math.PI * 2;
       const spiral = [];
@@ -2038,7 +2052,7 @@ const STAGE = {
         P.glow(head, path.r * 1.2, path.color, 0.8 - join * 0.4);
         P.ring(head, UP, path.r * 1.3, 0.25, path.color, 0.8 * (1 - join));
       }
-      if (tendril || gravity) {
+      if (tendril) {
         // Route the paired stems around the feet, so the incoming
         // directions remain visible behind the actor standing on the join.
         const start = spiral[0];
@@ -2050,7 +2064,7 @@ const STAGE = {
           stem.push(pt);
         }
         P.line(stem, path.color, .76 * (1 - p), .065, .11, .92 * (1 - p));
-        if (tendril) P.blade(stem[4], V().set(i % 2 ? .27 : -.27, .42, .14), V().set(.18, .05, .11), path.body, path.color, .89 * (1 - p), i, true);
+        P.blade(stem[4], V().set(i % 2 ? .27 : -.27, .42, .14), V().set(.18, .05, .11), path.body, path.color, .89 * (1 - p), i, true);
       }
       P.line(spiral,path.body,.47,.08,Math.min(.52,path.r*.89),.86*(1-p*.6));
       P.line(spiral,path.color,.2,.018,.055,.68*(1-p));

@@ -87,10 +87,10 @@ export const shadows=[
   }),
   shadow('nightgnomon','Night Gnomon','A black sundial casts a rotating shadow. Only the sweeping hand strikes the dial face.','zone',20,3.4,2.45,(b,t,d,hit)=>{
     const q=phase(t,.16,.8),a=q*TAU-.84;
-    b.put('shadeDial',0,.079,0,2.94,1,2.94,0);
+    b.put('shadeDial',0,.079,0,2.18,1,2.18,2);
     b.put('hoop',0,.104,0,2.87,2.87,.48,1,Math.PI/2);
 
-    b.put('gem',0,1.12,0,.36,1.5,.64,2,-.31);
+    b.put('gem',0,1.12,0,.47,1.66,.71,2,-.31);
     b.put('panel',0,.95,0,.94,.88,.78,0,0,.95,.23);
     b.put('orb',-1.30*cos(a),1.37,-1.30*sin(a),.105,.105,.105,0);
     for(let i=0;i<12;i++){
@@ -103,7 +103,7 @@ export const shadows=[
     }
     for(let i=1;i<=5;i++){
       const r=.57*i,x=r*cos(a),z=r*sin(a);
-      b.put('slab',(r-.285)*cos(a),.112,(r-.285)*sin(a),.32-i*.020,.027,.65,0,0,Math.PI/2-a);
+      b.put('slab',(r-.285)*cos(a),.184,(r-.285)*sin(a),.32-i*.020,.027,.65,0,0,Math.PI/2-a);
       b.put('gem',x,.146,z,.11,.019,.20,3,0,Math.PI/2-a);
       if(t>.16&&t<.82&&Math.abs(sin(a*6))<.56)hit('hand',x,z,.59);
     }
@@ -159,7 +159,7 @@ export const shadows=[
       const s=i%2?1:-1,x0=i===0?0:-s*.59,x1=s*.59,z0=d*i/5,z1=d*(i+1)/5;
       const x=x0+(x1-x0)*f,z=z0+(z1-z0)*f;
       b.stick(x0,.11,z0,x,.12,z,.092,2);
-      b.stick(x0,.205,z0,x,.215,z,.038,4);
+      b.stick(x0,.205,z0,x,.215,z,.063,1);
       const mid=(x0+x)*.5,midZ=(z0+z)*.5;
       b.put('abyss',mid,.058,midZ,.17,1,Math.max(.15,(z-z0)*.48),5,0,s*.18);
       b.stick(mid-.19,.11,midZ-.11,mid,.27,midZ,.034,3);
@@ -168,9 +168,9 @@ export const shadows=[
       const tall=raise*(1-recoil),width=1.04*(1-clasp)+.08+.64*recoil;
       for(const side of [-1,1]){
         const base=x+side*.98,joint=x+side*(1.26-.28*clasp),tip=x+side*width;
-        b.stick(base,.12,z,joint,.17+.72*tall,z-.16,.104,2);
-        b.stick(joint,.17+.72*tall,z-.16,tip,.16+1.10*tall,z,.084,0);
-        b.put('gem',tip,.15+1.09*tall,z,.13,.25,.14,3,0,0,-side*.65);
+        b.stick(base,.12,z,joint,.17+.92*tall,z-.16,.104,2);
+        b.stick(joint,.17+.92*tall,z-.16,tip,.16+1.50*tall,z,.094,3);
+        b.put('gem',tip,.15+1.49*tall,z,.16,.30,.17,1,0,0,-side*.65);
         if(clasp>.76&&recoil<.35)hit(i,tip,z,.73);
       }
       if(f<1){

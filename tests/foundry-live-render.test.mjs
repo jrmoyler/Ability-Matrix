@@ -154,3 +154,23 @@ test('all contact reflections follow confirmed world coordinates and retire with
     view.dispose();
   }
 });
+
+test('Noon Orrery drops the old beam endpoint after a confirmed hit and restores it on seek', () => {
+  const compiled = BLUEPRINTS.map(b => compile(b)).find(c => c.definition.uid === 'foundry/noon-orrery');
+  const app = { scene: new T.Scene(), camera: new T.PerspectiveCamera() };
+  const s = { compiled, tick: 10, aim: [0, 0, 3], origin: [0, 0, 0], released: true, bodies: [[0, 0, 3]] };
+  const view = drawCast(app, s);
+  view.update(s, false);
+  const meshes = app.scene.children[0].children;
+  const body = meshes.find(m => m.visible && m.material.uniforms?.aperture);
+  assert.ok(body);
+  view.update({ ...s, tick: 14, impact: { tick: 11, position: [1, 0, 2] } }, false);
+  assert.equal(body.visible, false);
+  const crest = meshes.find(m => m.visible && m.material.uniforms?.aperture);
+  assert.ok(crest && crest !== body);
+  assert.deepEqual(crest.position.toArray(), [1, 0, 2]);
+  view.update(s, false);
+  assert.equal(body.visible, true);
+  assert.equal(crest.visible, false);
+  view.dispose();
+});

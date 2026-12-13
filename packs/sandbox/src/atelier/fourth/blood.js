@@ -47,7 +47,7 @@ const authored=[
       const eye=piece(needle,hoop(.19,.055),polish,-.86,.31);eye.scale.x=.74;
       const thread=motif(g,9,(p,i)=>{const sign=i%2?1:-1,shaft=joint(p),needlework=joint(p,sign*1.18,0,1);
         const route=[[-sign*1.18,.04,0],[-sign*.73,.48,.18],[sign*.38,.85,.61],[sign*1.18,.04,1]];
-        piece(shaft,wire(route,.053),red);
+        piece(shaft,wire(route,.061),luminous('#ff9e95'));
         const loop=piece(needlework,hoop(.15,.045),iron,0,.17);loop.scale.z=.9;
         piece(needlework,wire([[0,-.03],[0,-.24],[sign*.08,-.37]],.065),red);
         return {p,shaft,needlework};});
@@ -62,7 +62,7 @@ const authored=[
     },
     update({needle,thread,wounds},t,reach,hit){
       const f=ease(.05,.76,t),phase=f*9*Math.PI,x=-1.18*Math.cos(phase);
-      needle.position.set(x,.27+Math.abs(Math.sin(phase))*.67,f*reach);needle.rotation.z=Math.sin(phase)*.9;needle.rotation.y=.43*Math.sin(phase*.57);needle.scale.setScalar(breathe(t));
+      needle.position.set(x,.42+Math.abs(Math.sin(phase))*.85,f*reach);needle.rotation.z=Math.sin(phase)*.9;needle.rotation.y=.43*Math.sin(phase*.57);needle.scale.setScalar(breathe(t));
       thread.forEach(({p,shaft,needlework},i)=>{
         p.position.set(0,.21,i*reach/9);p.scale.z=reach/9;
         const start=i/9,draw=ease(start,start+.11,f),tension=ease(start+.09,start+.28,f);
@@ -76,7 +76,7 @@ const authored=[
         const sign=k%2?1:-1,age=(t-at)*2.05,open=ease(at,at+.07,t)*(1-ease(.84,.98,t));
         p.visible=t>at&&open>.01;if(!p.visible)return;
         p.position.set(sign*1.18,.03,k*reach/9);
-        pool.scale.set(open,1,open);sheen.scale.set(open*1.1,1,open*1.1);
+        pool.scale.set(open*.71,1,open*.71);sheen.scale.set(open*.78,1,open*.78);
         jets.forEach((b,m)=>{const v=1.3+.4*m,ang=(m-1)*.7,h=Math.max(0,age);
           const y=.1+v*h*2.1-4.9*h*h,live=y>.04&&age<.75;b.visible=live;
           if(live)b.position.set(Math.sin(ang)*h*.9,y,Math.cos(ang)*h*.35);});

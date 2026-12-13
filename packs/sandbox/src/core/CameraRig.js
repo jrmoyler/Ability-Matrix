@@ -112,7 +112,7 @@ export class CameraRig {
     this.focusWeight = Math.max(this.focusWeight, clamp(weight, 0, 1));
   }
 
-  update(dt, verticalAllowance = 0) {
+  update(dt, verticalAllowance = 0, floorAllowance = 0) {
     const cam = settings.camera;
 
     const steady = this.motionPreference?.matches;
@@ -143,7 +143,12 @@ export class CameraRig {
     const allowance = !steady && Number.isFinite(verticalAllowance)
       ? clamp(verticalAllowance, 0, 3.4) * clamp(cam.autoFrame / .35, 0, 1) : 0;
     this.headroom = damp(this.headroom ?? 0, allowance, .002, dt);
-    _desiredTarget.y += .58 * this.headroom;
+    // A dash leaves an origin and destination at floor level. Widen the
+    // view without lifting the pivot away from the near end of the trail.
+    const floor = !steady && Number.isFinite(floorAllowance)
+      ? clamp(floorAllowance, 0, .6) * clamp(cam.autoFrame / .35, 0, 1) : 0;
+    this.floorView = damp(this.floorView ?? 0, floor, .0001, dt);
+    _desiredTarget.y += .58 * this.headroom - .95 * this.floorView;
 
     _dir.subVectors(this.camera.position, this.controls.target);
     this.controls.target.set(
@@ -166,7 +171,7 @@ export class CameraRig {
     this._recover();
 
     // Enforce the orbit distance (zoom and the editor slider both land here).
-    this.distance = damp(this.distance, cam.distance * (1 + .17 * this.headroom), cam.zoomDamping, dt);
+    this.distance = damp(this.distance, cam.distance * (1 + Math.max(.17 * this.headroom, this.floorView)), cam.zoomDamping, dt);
     _dir.copy(this.camera.position).sub(this.controls.target);
     const len = _dir.length() || 1;
     _dir.multiplyScalar(1 / len);

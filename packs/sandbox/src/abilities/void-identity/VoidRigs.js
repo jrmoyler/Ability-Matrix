@@ -292,7 +292,7 @@ class LanceRig extends VoidRig {
     this.slit.visible = live;
     this.slit.position.set(ab.origin.x, 0.02, ab.origin.z);
     this.slit.rotation.y = Math.atan2(dir.x, dir.z);
-    this.slit.scale.set(width * (0.7 + 0.5 * s.grow), 1, crossed);
+    this.slit.scale.set(width * (0.56 + 0.19 * s.grow), 1, crossed);
     this.slitMat.uniforms.uErode.value = Math.max(s.erase, 0.12 * (1 - s.grow));
     // The cut opens on alternating shoulders of the path, then closes
     // behind the lance. Leave the center clear for the actual hit.
@@ -320,7 +320,7 @@ class LanceRig extends VoidRig {
     // the end of the line: a bite where the lance lands
     this.bite.visible = live && s.grow > 0.01;
     this.bite.position.set(_focus.x, 0.025, _focus.z);
-    this.bite.scale.set(width * 1.5 * s.grow, 1, width * 1.5 * s.grow);
+    this.bite.scale.set(width * .92 * s.grow, 1, width * .92 * s.grow);
     this.biteMat.uniforms.uErode.value = Math.max(s.erase, (1 - s.grow) * 0.5);
     this.motes.update(_focus, width * 1.2, 3, live ? s.grow * (1 - s.erase) : 0, s.age, 'up', 0.9);
   }
@@ -364,6 +364,7 @@ class IrisRig extends VoidRig {
     super(ab, 41);
     this.N = 9;
     this.mat = this.matter({ seed: 4, noiseScale: 1.6, rimGain: 1.5 });
+    keepActorsVisible(this.mat);
     this.geo = createBladeGeometry(1, 0.2, 0.022, 0.9, 0.04).rotateX(Math.PI / 2);
     this.blades = [];
     for (let i = 0; i < this.N; i++) {
@@ -387,19 +388,20 @@ class IrisRig extends VoidRig {
     const close = smooth((s.e - 0.25) / (s.L * 0.55));
     const open = s.grow;
     this.mat.uniforms.uErode.value = Math.max(s.erase, (1 - open) * 0.7);
-    const L = R * 1.18;
+    // Leave a channel between blades and keep their sweep inside the telegraph.
+    const L = R * .79;
     for (let i = 0; i < this.N; i++) {
       const b = this.blades[i];
       b.visible = live;
       const a = (i / this.N) * Math.PI * 2;
-      const rp = lerp(R * 0.66, R * 0.12, close);
+      const rp = lerp(R * .37, R * .12, close);
       b.position.set(_focus.x + Math.cos(a) * rp, 0.12 + 0.55 * close + 0.08 * open, _focus.z + Math.sin(a) * rp);
       b.rotation.set(0, -a - lerp(0.55, 1.5, close), lerp(0.04, 0.5 + 0.1 * rnd(i, 2), close));
       b.scale.set(L * (0.6 + 0.4 * open), L, L);
     }
     this.floor.visible = live;
     this.floor.position.set(_focus.x, 0.02, _focus.z);
-    this.floor.scale.set(R * 1.08 * (0.4 + 0.6 * open), 1, R * 1.08 * (0.4 + 0.6 * open));
+    this.floor.scale.set(R * .74 * (0.4 + 0.6 * open), 1, R * .74 * (0.4 + 0.6 * open));
     this.floorMat.uniforms.uErode.value = Math.max(s.erase, (1 - open) * 0.4);
     this.glow.visible = live;
     this.glow.position.set(_focus.x, 0.03, _focus.z);
@@ -422,6 +424,7 @@ class PendulumRig extends VoidRig {
     this.arm = addMesh(this.root, createSpikeGeometry(1, 0.05, 4, 6), this.mat, 21);
     this.tearMat = this.matter({ seed: 3, noiseScale: 1.7 });
     this.tear = addMesh(this.root, createTearGeometry(1, 1, 4), this.tearMat, 19);
+    keepActorsVisible(this.mat, this.tearMat);
     this.pivot = new Singularity(this.root, 6, { noDisc: true });
     this.floorMat = this.matter({ seed: 1, offset: true, noiseScale: 1.3 });
     this.floor = addMesh(this.root, createBiteGeometry(1, 23, 0.26), this.floorMat, 12);
@@ -436,9 +439,12 @@ class PendulumRig extends VoidRig {
     const dir = ab.direction;
     const width = Math.max(1.0, (c?.hitRadius ?? 0.9) * 1.5);
     const live = s.e >= 0;
-    const Hp = 5.6;
-    const Larm = 3.0;
-    const Rc = 2.2 + 0.2 * width;
+    // Fit the pivot and pendulum as a unit. Its neutral pose must clear
+    // the floor even when the camera sits low or zooms all the way in.
+    const room = verticalRoom(s.cam, _focus, 1.4, 5.5);
+    const Hp = Math.min(c?.pendPivotHeight ?? 3.7, room * .78);
+    const Rc = Math.min(Hp * .44, (c?.bladeSpan ?? 4) * .5);
+    const Larm = Math.min(c?.pendArm ?? 2.45, Hp - Rc - .13);
     this.seedAndTelegraph(s, ab, width * 1.4, _focus);
     // the swinging bob, from behind the target through to the front and settling
     const th = -1.2 * Math.cos(2.5 * Math.max(0, s.e)) * Math.exp(-0.32 * Math.max(0, s.e));
@@ -449,7 +455,7 @@ class PendulumRig extends VoidRig {
     this.tear.visible = live;
     this.tear.position.set(_a.x, Hp - 1.1 * open, _a.z);
     faceCamera(this.tear, s.cam);
-    this.tear.scale.set(1.6 * open, 3.0 * open, 1);
+    this.tear.scale.set(.95 * open, Math.min(1.8, room * .36) * open, 1);
     this.tear.position.y = Hp - 1.1 * open;
     this.tearMat.uniforms.uErode.value = Math.max(s.erase, (1 - open) * 0.5);
     this.pivot.update(_a, live ? 0.46 * open : 0, open, s.erase, s.cam, s.age);
@@ -548,7 +554,7 @@ class SpireRig extends VoidRig {
     this.ringMat.uniforms.uAlpha.value = rise * (1 - s.erase);
     this.floor.visible = live;
     this.floor.position.set(_focus.x, 0.02, _focus.z);
-    this.floor.scale.set(R * 1.12 * (0.4 + 0.6 * rise), 1, R * 1.12 * (0.4 + 0.6 * rise));
+    this.floor.scale.set(R * .76 * (0.4 + 0.6 * rise), 1, R * .76 * (0.4 + 0.6 * rise));
     this.floorMat.uniforms.uErode.value = Math.max(s.erase, (1 - rise) * 0.4);
     this.glow.visible = live;
     this.glow.position.set(_focus.x, 0.03, _focus.z);
@@ -699,7 +705,7 @@ class MeridianRig extends VoidRig {
       const bite = this.bites[i];
       bite.visible = live && open > 0.01;
       bite.position.set(_a.x, 0.022, _a.z);
-      bite.scale.set(R * 1.15 * open, 1, R * 1.15 * open);
+      bite.scale.set(R * .8 * open, 1, R * .8 * open);
       for (let k = 0; k < 2; k++) {
         const m = this.lips[i * 2 + k];
         m.visible = bite.visible;

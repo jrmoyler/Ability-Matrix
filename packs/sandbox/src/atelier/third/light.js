@@ -65,8 +65,8 @@ export const lights = [
       // crosses its neighbours in additive white, so the weave brightens at
       // every crossing instead of reading as orange cord.
       const x1=s*w*(1-2*f),zm=(begin+z)/2;
-      b.put('veil',(s*w+x1)/2,i<row?.31:.6,zm,Math.max(.05,Math.abs(s*w-x1)/2),.1,.11+.05*sin(t*9+i),i===row?3:1);
-      if(i<row)b.put('veil',0,.32,begin+d/steps*.5,w,.07,.07,3);
+      b.put('veil',(s*w+x1)/2,i<row?.31:.6,zm,Math.max(.05,Math.abs(s*w-x1)/2),.08,.068+.024*sin(t*9+i),i===row?3:1);
+      if(i<row)b.put('veil',0,.32,begin+d/steps*.5,w,.04,.04,3);
       if(i<row)b.star(s*w*(1-2*f),.31,z,.2+.06*sin(t*8+i*2),1);
     }
     for(const s of [-1,1]){

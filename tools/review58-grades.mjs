@@ -24,6 +24,8 @@ function number(cell) {
 function parse(file, family, retakes = false) {
   const seen = new Set();
   for (const [i, line] of read(file).split('\n').entries()) {
+    // A later table may reproduce previous takes for comparison.
+    if (seen.size && !line.startsWith('|')) break;
     if (!line.startsWith('|')) continue;
     const [id, score, ...fields] = line.slice(1).split('|').map(x => x.trim().replaceAll('`',''));
     if (number(score) === null) continue;

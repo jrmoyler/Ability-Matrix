@@ -216,8 +216,8 @@ export const stormSpells=[
         spark(a,0,.66+height,0,cos(k)*reach,.39,sin(k)*reach,t+j,.2,{forks:4,forkLen:.4,intensity:2.4});
         flash(a,cos(k)*reach,.4,sin(k)*reach,.55,1.4);
       }
-      flash(a,0,.66+height,0,1.3,2.2);
-      spark(a,0,.7+height,0,.15,.7+height+3.4,-.1,t+.9,.24,{forks:5,forkLen:.3,jag:.12,intensity:2.4,flash:.7});
+      flash(a,0,.66+height,0,.81,1.32);
+      spark(a,0,.7+height,0,.15,.7+height+3.4,-.1,t+.9,.15,{forks:4,forkLen:.22,jag:.12,intensity:1.64,flash:.34});
       fringe(a,beat,0,.35,0,12,1.93,1.32);if(beat>.12&&beat<.68)hit(1,0,0,1.7);
     }
   }),

@@ -23,7 +23,7 @@ const BENT = {
   // A caliper bite: a tight pinching well between the jaws.
   masscalipers: { at: () => [0, 0], radius: 3.9, set: { gsDepth: 1.05, gsThroat: .2, gsPit: .1, gsRing: .7, gsRingSize: 1.3, gsRingHeight: .8, gsFlow: .9 } },
   // The topple front carries a well down the line.
-  monolithcascade: { at: (t, d) => [0, d * Math.min(.96, .08 + .88 * phase(t, .1, .8))], radius: 3.3, set: { gsDepth: .95, gsRing: 0, gsGlow: 1.8, gsFlow: .8, gsThroat: .26 } }
+  monolithcascade: { at: (t, d) => [0, d * Math.min(.96, .08 + .88 * phase(t, .1, .8))], radius: 2.48, set: { gsDepth: .95, gsRing: 0, gsGlow: 1.12, gsFlow: .8, gsThroat: .26 } }
 };
 
 function withBentSpace(spec) {
@@ -91,9 +91,9 @@ export const gravities=[
       const z=d*(i+1)/5,lift=phase(t,.03+i*.038,.23+i*.045),k=.48+(4-i)*.073,fall=phase(t,k,k+.09);
       const y=.17+(.92+i*.54)*lift*(1-fall);
       const off=.99*sin(i*1.64);
-      b.put('basalt',off,y,z,1.69,.47,d*.108,0,0,i*.74);
-      b.put('basalt',off+.16,y-.20,z+.13,1.34,.35,d*.092,3,0,i*.74+.2);
-      for(const x of [-1,1])b.stick(off+x,.06,z,off+x,y,z,.032,2);
+      b.put('basalt',off,y,z,1.69,.33,d*.108,0,0,i*.74);
+      b.put('basalt',off+.16,y-.20,z+.13,1.34,.23,d*.092,3,0,i*.74+.2);
+      for(const x of [-1,1])b.stick(off+x*1.24,.06,z,off+x,y,z,.043,2);
       b.ring(off,.055,z,.74+.55*fall,3);
       b.put('veil',off,.18,z,.72,.10+(.13*fall),.51,2);
       for(let k=0;k<3;k++){
@@ -105,7 +105,7 @@ export const gravities=[
       if(chips>0&&chips<1){
         for(let n=0;n<7;n++){
           const sign=n%2?1:-1,fr=chips*(.72+(n%3)*.13);
-          b.put('basalt',off+sign*(.56+fr*1.15),.16+1.12*sin(Math.PI*fr),z-.25-fr*(.85+.16*n),.12,.12,.17,0,fr*5,n);
+          b.put('basalt',off+sign*(.56+fr*1.15),.16+0.74*sin(Math.PI*fr),z-.25-fr*(.85+.16*n),.12,.12,.17,0,fr*5,n);
         }
       }
       if(t>k+.071&&t<k+.19)hit(i,off,z,1.65);
@@ -201,11 +201,11 @@ export const gravities=[
       const ux=vx/step,uz=spacing/step,h=Math.min(3.02,step*.85);
       const k=.12+i*.095,f=phase(t,k,k+.19),a=1.46*f;
       const X=x+h*sin(a)*ux,Y=.17+h*cos(a),Z=z+h*sin(a)*uz;
-      b.segment('monolith',x,.17,z,X,Y,Z,.39,.16,i%2?3:0);
+      b.segment('monolith',x,.17,z,X,Y,Z,.46,.2,i%2?3:0);
       b.segment('bronze',x,.17,z,x+(X-x)*.18,.17+(Y-.17)*.18,z+(Z-z)*.18,.55,.23);
       for(let j=1;j<=3;j++){
         const u=j*.22,xx=x+(X-x)*u,yy=.17+(Y-.17)*u,zz=z+(Z-z)*u;
-        b.put('gem',xx,yy,zz-.21,.17,.11,.073,1,a);
+        b.put('gem',xx,yy,zz-.26,.21,.14,.096,1,a);
       }
       if(f>.65){
         const scatter=phase(t,k+.12,k+.29);

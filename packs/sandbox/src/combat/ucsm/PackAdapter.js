@@ -220,7 +220,7 @@ export class PackAdapter {
       this._meta.set(ability, meta);
       this._tracked.add(ability);
       const zoneR = meta.isLine ? null : (runtime ? runtime.meta(ability.element)?.zoneRadius : zoneRadiusOf(ability.element));
-      this.volumes?.track(ability, { element, castId: meta.castId, isLine: meta.isLine, radius: zoneR });
+      this.volumes?.track(ability, { element, abilityUid: uid, castId: meta.castId, isLine: meta.isLine, radius: zoneR });
       this._wrapUpdate(ability);
       if (meta.isLine && element === 'light') {
         bindGlassReflection(ability, () => this.enabled && this.mechanics.systems.worldshape, meta);

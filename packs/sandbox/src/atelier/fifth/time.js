@@ -288,7 +288,7 @@ const authored = [
           p = phase(t, 0.4 + (4 - i) * 0.085, 0.47 + (4 - i) * 0.085);
         const develop = phase(t, i * 0.055, i * 0.055 + 0.18),
           roll = ease(phase(t, 0.49 + (4 - i) * 0.085, 0.71 + (4 - i) * 0.045));
-        g.position.set(0, 0, z);
+        g.position.set((i - 2) * .28 * (1 - roll), .22 + i * .09, z);
         g.rotation.set(
           -0.67 * (1 - develop) - 1.18 * roll,
           (i - 2) * 0.14 * (1 - roll),
@@ -303,7 +303,7 @@ const authored = [
         ghost.rotation.y = (i-2)*.12;
 
         g.scale.setScalar(
-          Math.max(0.001, ease(phase(t, i * 0.055, i * 0.055 + 0.11)) * (1 - ease(phase(t, 0.86, 1))))
+          Math.max(0.001, .73 * ease(phase(t, i * 0.055, i * 0.055 + 0.11)) * (1 - ease(phase(t, 0.86, 1))))
         );
         blades.forEach((b, j) => {
           b.position.x = (j ? 1 : -1) * (1.25 - 0.76 * p);

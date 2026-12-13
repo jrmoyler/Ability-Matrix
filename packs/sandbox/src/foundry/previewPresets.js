@@ -164,9 +164,9 @@ export function buildMantle(preset, high = true) {
         switch (preset.uid) {
           case 'foundry/blue-caliper':
             // Pair longer jaws with a recessed fan of ice teeth.
-            r = .42 + .58 * t;
-            y = l * t * (k % 3 ? .44 : 1.03);
-            w = width * (1 - t) * 1.12;
+            r = .52 + .68 * t;
+            y = l * t * (k % 3 ? .53 : 1.52);
+            w = width * (1 - t * t) * 1.26;
             break;
           case 'foundry/brine-stitch':
             // Alternating combers, with foam breaking outward.
@@ -176,13 +176,20 @@ export function buildMantle(preset, high = true) {
             w = width * arch * .74;
             break;
           case 'foundry/cinder-tack':
-            r = .55 + .26 * arch - .26 * t;
-            y *= k % 2 ? .61 : 1.12;
-            w *= .82;
+            r = .54 + .44 * arch - .11 * t;
+            y *= k % 2 ? .54 : 1.38;
+            w *= .72;
             break;
           case 'foundry/collapsed-exchange':
           case 'foundry/counterweight-court':
             // Leave air between staggered segments on the collapsing orbit.
+            if (preset.uid === 'foundry/counterweight-court') {
+              a = phi + .94 * t;
+              r = .52 + .61 * t;
+              y = l * arch * (k % 2 ? .79 : 1.22);
+              w = width * (.52 + .24 * arch);
+              break;
+            }
             y *= .68 + .22 * (k % 3);
             w *= .7;
             r += .14 * arch;
@@ -194,7 +201,8 @@ export function buildMantle(preset, high = true) {
             y *= .8 + .17 * (k % 3);
             break;
           case 'foundry/feint-loom':
-            y *= k % 2 ? .76 : 1.27;
+            y *= k % 2 ? .85 : 1.59;
+            a = phi + .62 * (k % 2 ? t : -t);
             w *= .8;
             break;
           case 'foundry/foundry-semaphore':
@@ -213,8 +221,9 @@ export function buildMantle(preset, high = true) {
             y *= k % 2 ? 1.32 : .68;
             break;
           case 'foundry/marsh-binding':
-            a = phi + 2.38 * t;
-            y *= 1.31;
+            a = phi + .86 * t;
+            y = l * (1.21 * arch + .53 * t);
+            r += .34 * arch;
             break;
           case 'foundry/mercy-seat':
           case 'foundry/pilgrim-loom':
@@ -243,9 +252,17 @@ export function buildMantle(preset, high = true) {
             w *= .69;
             y *= k % 2 ? .83 : 1.15;
             break;
+          case 'foundry/sluice-return':
+            // Break the crest into raised curling spray clear of the wake.
+            r = .47 + .66 * arch;
+            y = l * (1.1 * arch + .68 * t);
+            a = phi + 1.5 * t;
+            w *= .69;
+            break;
           case 'foundry/vapor-tithe':
-            w *= .81;
+            w *= .77;
             y *= .78 + .36 * (k % 3);
+            r += .5 * arch;
             break;
           case 'foundry/buried-assembly':
             // Open seams between slabs and expose the stepped top faces.
@@ -254,9 +271,9 @@ export function buildMantle(preset, high = true) {
             r += .19 * t + .048 * Math.floor(4 * t);
             break;
           case 'foundry/censer-convocation':
-            r *= .75;
-            w *= .58;
-            a = phi + .56 * t;
+            r *= .72;
+            w *= .34;
+            a = phi + .88 * t;
             y *= .76 + .2 * (k % 2);
             break;
           case 'foundry/second-lien':
@@ -339,7 +356,6 @@ export function buildMantle(preset, high = true) {
             w *= .9;
             break;
           case 'foundry/bitter-needle':
-
           case 'foundry/glass-wedge':
             y *= 1.38;
             r *= 1.12;
@@ -350,9 +366,9 @@ export function buildMantle(preset, high = true) {
             y *= 1.1;
             break;
           case 'foundry/lee-notch':
-            w = width * arch * 1.72;
-            r = .62 + .41 * arch;
-            y = l * t;
+            w = width * arch * 1.45;
+            r = .79 + .62 * arch;
+            y = l * (1.27 * t + .24 * arch);
             break;
           case 'foundry/noon-orrery':
             y *= k % 3 ? .54 : 1;

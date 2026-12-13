@@ -147,7 +147,7 @@ export function createContact(scene, uid) {
       }
     } else if (key === 'sunken-clock') {
       batch.rotation.y = view + Math.PI;
-      const r = 1.71 * Math.max(0.79, open);
+      const r = 1.83 * Math.max(0.79, open);
       path(64, (u) => radial(u * tau, r, 0.065), 0.039, 0);
       for (let j = 0; j < 36; j++) {
         const a = (j * tau) / 36;
@@ -156,8 +156,8 @@ export function createContact(scene, uid) {
       for (const n of [1, 4])
         stroke(
           point(0, 0.09),
-          radial(-0.28 - p * n * 0.36 - 0.39 * n, r * (n === 1 ? 0.65 : 0.93), 0.09),
-          0.045,
+          radial(-0.28 - p * n * 0.36 - 0.39 * n, r * (n === 1 ? 0.74 : 0.96), 0.15),
+          0.062,
           1,
         );
       for (let j = 0; j < 2; j++)
@@ -183,10 +183,10 @@ export function createContact(scene, uid) {
           48,
           (u) => {
             const a = (j * tau) / 3 + u * tau * 1.6 - p * 5;
-            const r = (0.21 + 0.36 * Math.sin(Math.PI * u)) * open;
-            return point(r * Math.cos(a), 0.74 + r * Math.sin(a), (u - 1) * span * 0.85);
+            const r = (0.31 + 0.48 * Math.sin(Math.PI * u)) * open;
+            return point(r * Math.cos(a), 1.08 + r * Math.sin(a), (u - 1) * span * 0.85);
           },
-          0.046,
+          0.056,
           j % 2,
         );
       for (const side of [-1, 1])

@@ -216,7 +216,7 @@ export const holies=[
     b.put('orb',0,.18,0,.81,.19,.81,0);b.put('bar',0,.65,0,.14,.96,.14,0);
     b.put('chalice',0,1.10,0,1.06,1.02,1.06,0);
     b.ring(0,2.10,0,1.04,2);
-    pillar(b,0,0,4.6,.8,phase(t,.04,.3),1.1);
+    pillar(b,0,0,3.48,.65,phase(t,.04,.3),.88);
     crown(b,t,0,3.35,0,1.12,phase(t,.06,.34)*(1-.6*phase(t,.88,.98)));
     motes(b,t,0,0,1.2,3.4,8,phase(t,.06,.4));
     for(const side of [-1,1]){
