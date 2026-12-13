@@ -99,3 +99,33 @@ test('Sluice Return tapers its wake on contact without shrinking subsequent flig
   assert.equal(wake.scale.z,z);
   view.dispose();
 });
+
+test('closely related contacts have distinct geometry at combat distance', () => {
+  const pairs = [
+    ['dusk-transit', 'apsis-needle'],
+    ['red-survey', 'buried-assembly'],
+    ['service-swarm', 'switchback-bus'],
+    ['mass-pin', 'collapsed-exchange'],
+    ['noon-orrery', 'lens-suture'],
+  ];
+  const casts = new Map(BLUEPRINTS.map(b => {
+    const c = compile(b);
+    return [c.definition.uid, c];
+  }));
+  function profile(name) {
+    const compiled = casts.get('foundry/' + name);
+    const app = { scene: new T.Scene(), camera: new T.PerspectiveCamera() };
+    const s = { compiled, tick: 0, aim: [0, 0, 3], origin: [0, 0, 0], released: true, bodies: [] };
+    const view = drawCast(app, s);
+    view.update({ ...s, tick: 5, impact: { tick: 2, position: s.aim } }, false);
+    const crest = app.scene.children[0].children.find(m => m.visible && m.material.uniforms?.aperture);
+    const geometry = crest.geometry;
+    geometry.computeBoundingBox();
+    const box = geometry.boundingBox;
+    const dimensions = box.getSize(new T.Vector3());
+    assert.ok(dimensions.toArray().every(Number.isFinite));
+    view.dispose();
+    return dimensions;
+  }
+  for (const [a, b] of pairs) assert.ok(profile(a).distanceTo(profile(b)) > .1, a);
+});

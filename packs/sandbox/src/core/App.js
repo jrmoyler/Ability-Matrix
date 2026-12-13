@@ -93,6 +93,17 @@ async function waitFor(test, timeout) {
  */
 export class App {
   constructor(canvas) {
+    // Arena defaults only. Keep the original portable presets intact and
+    // let editor changes and imported presets take precedence after startup.
+    Object.assign(settings.crosscut, {
+      bladeThickness: .19, bladeFade: .58, bladeWisp: .48, debrisCount: 168
+    });
+    Object.assign(settings.hollowvolley, {
+      dustRate: 72, dustOpacity: .39, seedGlow: .94, seedRim: .29
+    });
+    Object.assign(settings.slingvolley, {
+      dustOpacity: .35, stoneFresnel: .71, stoneSpinDust: 17, blurOpacity: .17, landPuffs: 7
+    });
     this.canvas = canvas;
     this.time = new Time();
     this._resetVisibilityClock = () => this.time.reset();
@@ -1049,6 +1060,7 @@ export class App {
     this.post.render();
     // The WebGPU packs (VFX Shots) draw their stacked canvas over this frame.
     this.renderLayers();
+    this.rig.clearImpulse();
 
     /* ---- readouts ---- */
     for (const element of ELEMENTS) {

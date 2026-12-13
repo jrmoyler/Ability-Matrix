@@ -209,7 +209,9 @@ const fragmentShader = /* glsl */ `
     body *= 1.-.47*incision*relief;
     radiance = radiance*(1.-.55*incision*relief) + mix(highlight,uReagent,.38)*ember*relief*.48;
     // Termination is a change of state (crust, soot, collapsed void), not the same pigment fading out.
-    float settle=smoothstep(.58,.94,t);
+    // Cooling moves from the exposed upper surface to the base.
+    float height = smoothstep(.04,1.3,vLocal.y);
+    float settle=smoothstep(.58,.94,t + .13*(height-.5) + .08*(grain-.5));
     body=mix(body,occlusion*(.28+.45*grain),settle*.78);
     radiance*=1.-settle*.55;
     if(uClass>6.5){
@@ -356,6 +358,16 @@ function createSlot(group, ground, accentGeometry) {
       // Only the channels left in the contact print retain the new pigment.
       vec3 inlay=mix(uHot,uProduct,smoothstep(.25,.66,age));
       vec3 relief=mix(residue,inlay,mask*(.24+.43*front)+trace*.22);
+      // Occlude under the product, then show the transfer along the
+      // substrate channels as the material above them changes state.
+      float contact=1.-smoothstep(.12,.57,r);
+      float edge=axis-(.12+.72*smoothstep(.08,.74,age));
+      float pixel=max(.01,fwidth(axis));
+      float pulse=(1.-smoothstep(.018,.068+pixel,abs(edge)))*mask;
+      float binding=smoothstep(.04,.29,age)*(1.-smoothstep(.67,.95,age));
+      relief *= 1.-.63*contact*binding;
+      relief += mix(uReagent,uProduct,smoothstep(.19,.54,age))*pulse*binding*.64;
+      alpha += (1.-alpha)*uOpacity*binding*(.42*contact+.35*pulse);
       gl_FragColor=vec4(relief,alpha);
     #include <colorspace_fragment>
     }`,

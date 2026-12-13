@@ -80,7 +80,7 @@ export function drawCast(app, state) {
   // Ground deliveries cannot use the long local -Z tail of a flying
   // projectile. Preserve its strand count and spin in a radial crest.
   const authored = PRESENTATION_PRESETS[d.preset];
-  const preset = { ...authored, delivery: d.delivery, wake: authored.wake && !field };
+  const preset = { ...authored, uid: d.uid, delivery: d.delivery, wake: authored.wake && !field };
   if (field && authored.wake) {
     preset.curl *= .55;
     preset.width *= .72;
@@ -100,7 +100,7 @@ export function drawCast(app, state) {
   const mark = mesh(
     contactMark(d.element),
     new T.MeshBasicMaterial({
-      color: accent,
+      color: new T.Color(d.color).lerp(accent, .28).lerp(new T.Color(0xffffff), .13),
       transparent: true,
       depthWrite: false,
       side: T.DoubleSide,
@@ -119,7 +119,7 @@ export function drawCast(app, state) {
   const burst = contact
     ? null
     : mesh(
-        preset.wake ? buildMantle({ ...PRESENTATION_PRESETS[d.element + '-crest'], delivery: d.delivery }, false) : geometry,
+        preset.wake ? buildMantle({ ...PRESENTATION_PRESETS[d.element + '-crest'], uid: d.uid, delivery: d.delivery }, false) : geometry,
         mantleMaterial(d, accent),
       );
   if (burst) {
@@ -151,7 +151,7 @@ export function drawCast(app, state) {
       if (mark.visible) {
         mark.position.fromArray(hit ? s.impact.position : s.aim).y = 0.046;
         mark.scale.setScalar(
-          hit ? scale * (0.7 + 0.5 * p) : Math.min(1.5, 0.72 * d.radius) * (0.72 + 0.28 * charge),
+          hit ? scale * (0.83 + 0.56 * (1 - (1 - p) ** 3)) : Math.min(1.5, 0.72 * d.radius) * (0.72 + 0.28 * charge),
         );
         mark.material.opacity = hit ? 0.92 * (1 - p * p) : 0.32 + 0.32 * charge;
       }

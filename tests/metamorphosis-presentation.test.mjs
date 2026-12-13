@@ -3,12 +3,17 @@ import assert from 'node:assert/strict';
 import { Scene } from 'three';
 import { CASTABLES } from '../packs/sandbox/src/metamorphosis/data/castables.js';
 import { createGenomeRegistry } from '../packs/sandbox/src/metamorphosis/genome.js';
-import { MetamorphosisPresentation } from '../packs/sandbox/src/metamorphosis/presentation.js';
+import { MetamorphosisPresentation, FIELD_SURFACE, PALETTE } from '../packs/sandbox/src/metamorphosis/presentation.js';
 import { PROBES, runProbe } from '../packs/sandbox/src/metamorphosis/probes.js';
 
 import { createSimulation } from '../packs/sandbox/src/metamorphosis/simulation.js';
 
 const registry = createGenomeRegistry(CASTABLES);
+
+test('Field surfaces cover all elemental palettes', () => {
+  assert.deepEqual(Object.keys(FIELD_SURFACE).sort(), Object.keys(PALETTE).sort());
+  assert.deepEqual([...new Set(Object.values(FIELD_SURFACE))].sort(), [0, 1, 2, 3, 4, 5]);
+});
 
 test('Lab camera bounds include the actual lock target and both focused beam ends', () => {
   const view = new MetamorphosisPresentation(new Scene());
@@ -48,6 +53,9 @@ test('Mutation presentation preserves probe hashes and finite bounds in both mot
         view.reducedMotion = () => still;
         view.accept(sim.lastOutbox.presentation, { reactions: sim.records });
         view.sync(sim.engine, 1 / 30);
+        for (const rec of view.records.values()) {
+          assert.equal(rec.mesh.material.uniforms.uSurface.value, FIELD_SURFACE[rec.el], id);
+        }
         for (const point of view.focus()) assert.ok(point.every(Number.isFinite), id);
         assert.deepEqual(sim.hashes(), hashes, id);
       }

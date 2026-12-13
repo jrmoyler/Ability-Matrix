@@ -1,14 +1,8 @@
 // Regression: Chrono Recall and Rune Meteor used to leave the sandbox camera
 // pitched top-down for the rest of the session.
 //
-// Cause: `core/CameraRig.js` keeps the camera's direction to its orbit target
-// and lets OrbitControls re-measure the angles every frame, so moving the
-// target rotates the orbit. Rune Meteor framed its star 26 m up (target rose,
-// pitch clamped at maxPolar, then fell back steeper than it began); Chrono
-// Recall runs the caster ~12 m out and snaps it home (same ratchet,
-// horizontally). Each cast now keeps the pitch it found (a cast-local
-// `PitchKeeper` read through `ctx.shake.rig`), through the cast, a short
-// settle, and a clear.
+// Eye and pivot now travel together. Verify the global rig protects both
+// abilities even when their local pitch hold is explicitly disabled.
 //
 // This drives the real CameraRig + CameraShake in the App's frame order.
 import test from 'node:test';
@@ -145,7 +139,7 @@ for (const [name, Module] of [['atlas/recall', Recall], ['codex/runemeteor', Met
     }
   });
 
-  test(`${name}: the test is sensitive — with the hold off the old drift comes back`, () => {
+  test(`${name}: global rig preserves pitch even with the local hold off`, () => {
     // The old behaviour: no hold, and (Rune Meteor) the camera framing the star
     // all the way up.
     const c = settings[Module.ID];
@@ -158,7 +152,7 @@ for (const [name, Module] of [['atlas/recall', Recall], ['codex/runemeteor', Met
       w.cast();
       for (let i = 0; i < 900 && w.active.length; i++) w.frame();
       for (let i = 0; i < 120; i++) w.frame();
-      assert.ok(before - w.polar() > 0.3, `unheld, the camera pitches down (${before.toFixed(3)} → ${w.polar().toFixed(3)})`);
+      assert.ok(Math.abs(before - w.polar()) < 1e-5, `unheld orbit changed (${before.toFixed(3)} → ${w.polar().toFixed(3)})`);
     } finally {
       Object.assign(c, saved);
     }

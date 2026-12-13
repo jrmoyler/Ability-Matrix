@@ -158,6 +158,74 @@ export function buildMantle(preset, high = true) {
           y *= 1.18;
         }
       }
+      // Live contacts with similar deliveries need distinct silhouettes.
+      // Keep the launch wake intact and shape only its grounded counterpart.
+      if (!wake) {
+        switch (preset.uid) {
+          case 'foundry/dusk-transit':
+            // Tilted crescents eclipsing one another above the horizon.
+            a = phi + PI * t;
+            r = .94 - .22 * arch;
+            y = l * (.14 + .96 * arch);
+            w = width * arch * (1.4 - t);
+            break;
+          case 'foundry/borrowed-angle':
+            a = phi + .14 * sin(PI * 2 * t);
+            y = l * (.1 + .86 * arch);
+            r = .44 + .74 * t;
+            w = width * .52 * arch;
+            break;
+          case 'foundry/red-survey':
+            // Staggered survey stakes instead of Buried Assembly's wall.
+            r = .58 + .43 * t;
+            y = l * t * (k % 2 ? 1.35 : .56);
+            w = width * (.44 - .31 * t);
+            break;
+          case 'foundry/switchback-bus':
+            a = phi + .72 * (1 - Math.abs(2 * t - 1));
+            r = .54 + .46 * t;
+            w *= .56;
+            break;
+          case 'foundry/relay-of-arches':
+            a = phi + 1.48 * t;
+            r = .89;
+            y = l * arch;
+            w = width * (.36 + .4 * arch);
+            break;
+          case 'foundry/leap-calendar':
+            // Twelve raised hour indices, with quarter-hour accents.
+            a = phi;
+            r = .71 + .35 * t;
+            y = l * t * (k % 3 ? .28 : .69);
+            w = width * (.55 + .24 * t);
+            break;
+          case 'foundry/quarter-rest':
+            y = l * (.35 + .23 * cos(13 * t));
+            break;
+          case 'foundry/bellwether-seam':
+            y = l * (.19 + .85 * arch);
+            break;
+          case 'foundry/vane-ladder':
+            y *= .65 + .22 * k;
+            w *= .68;
+            break;
+          case 'foundry/bitter-needle':
+          case 'foundry/shade-staple':
+          case 'foundry/lee-notch':
+          case 'foundry/glass-wedge':
+            y *= 1.38;
+            r *= 1.12;
+            break;
+          case 'foundry/noon-orrery':
+            y *= k % 3 ? .54 : 1;
+            r += .16;
+            break;
+          case 'foundry/mass-pin':
+            a = phi + .36 * t;
+            y = l * (1 - t) * (k % 2 ? .8 : .38);
+            break;
+        }
+      }
       for (let h = 0; h < sides; h++) {
         const b = (2 * PI * h) / sides;
         const lateral = cos(b) * w,
@@ -253,6 +321,11 @@ export function mantleMaterial(d, accent) {
         }
         float edge=clamp(rim*.62+mask*.2,0.,1.);
         vec3 color=mix(body,shine,edge*clamp(strength,.15,.8)*.55);
+        // Travel along the authored strand, preserving the primary hue
+        // at its tip even when the secondary is a contrasting element.
+        float pulse=pow(.5+.5*cos(6.28318*(st.x-age*1.35)),8.);
+        color=mix(color,tint,.28*smoothstep(.55,1.,st.x));
+        color+=shine*(.09*rim+.14*pulse)*smoothstep(.12,.65,st.x);
         float hole=mix(1.,smoothstep(.22,.7,radial),aperture);
         color*=mix(.38,1.,hole);
         float peak=max(color.r,max(color.g,color.b));

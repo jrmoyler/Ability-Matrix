@@ -46,6 +46,15 @@ export const PALETTE = Object.freeze({
   blood: [0xa01a42, 0xffab95], arcane: [0x6457ac, 0xd9bcff], illusion: [0x287094, 0xffabf3], time: [0xa56628, 0xffe69d],
   motion: [0xbb4e37, 0xffd889], tech: [0x188b9d, 0xcaffff], force: [0x855e42, 0xffdbb9]
 });
+// Surface relief follows the live dominant parent, including conversions.
+export const FIELD_SURFACE = Object.freeze({
+  fire: 0, blood: 0, nature: 0, poison: 0,
+  frost: 1, crystal: 1, earth: 1, force: 1,
+  storm: 2, tech: 2, time: 2, arcane: 2,
+  sound: 3, water: 3, wind: 3, motion: 3,
+  cosmic: 4, gravity: 4, shadow: 4, void: 4,
+  light: 5, holy: 5, illusion: 5
+});
 /** Push a second parent off a near-palette neighbour so a fusion braid stays two colours. */
 export function ensureBraidContrast(colors) {
   if (!colors || colors.length < 2) return colors;
@@ -122,7 +131,7 @@ const bodyVertex = /* glsl */ `
 
 const bodyFragment = /* glsl */ `
   uniform vec3 uColorA, uColorB, uColorC;
-  uniform float uRing;
+  uniform float uRing, uSurface;
   uniform float uTime, uMix, uEnergy, uStability, uMorph, uEthereal, uDissolve, uStill, uSeed, uOpacity, uGrey, uWide;
   varying vec3 vNormalW, vViewW, vLocal, vSurface;
   varying float vFacet;
@@ -169,6 +178,26 @@ const bodyFragment = /* glsl */ `
     float wideLift = ridges * (1. - .62 * uWide);
     alpha=mix(alpha, .26+.16*wideLift+.07*n2,uWide*(1.-uEthereal));
     col=mix(col, body*(.2+.5*n1+.4*wideLift)+core*.06*smoothstep(.92,1.,field),uWide);
+    // Carve the edge of broad fields without filling the playable centre.
+    // A paired dark lip preserves the contour over bright ground.
+    if (uWide > 0.) {
+      vec2 p = vLocal.xz;
+      float az = atan(p.y, p.x + .00001);
+      float path;
+      if (uSurface < .5) path = n1 + n2*.36; // vascular channels
+      else if (uSurface < 1.5) path = field + .16*abs(sin(3.*az)); // crystal planes
+      else if (uSurface < 2.5) path = field + .11*step(.3,cos(16.*az)); // commutator
+      else if (uSurface < 3.5) path = field + .13*sin(4.*az-flow); // interference
+      else if (uSurface < 4.5) path = .7 + .2*cos(2.*az + 11.*field + flow); // inward spiral
+      else path = field + .15*cos(8.*az); // petalled aperture
+      float width = max(.015, fwidth(path));
+      float cut = abs(path-.79);
+      float bevel = 1.-smoothstep(.03,.1+width,cut);
+      float line = 1.-smoothstep(.005,.022+width,cut);
+      float weight = uWide * smoothstep(.46,.72,field) * (1.-smoothstep(.055,.24,width));
+      col = col*(1.-.55*weight*bevel) + core*(.38*weight*line);
+      alpha += .13*weight*bevel*(1.-uEthereal);
+    }
     // An annular mutation must leave its centre open even at maximum size.
     float innerEdge = smoothstep(.54, .67, field);
     alpha *= mix(1., innerEdge, uRing);
@@ -569,7 +598,7 @@ export class MetamorphosisPresentation {
       uShape: { value: new Float32Array(4) }, uTime: { value: 0 }, uStability: { value: 1 }, uMorph: { value: 0 }, uEthereal: { value: 0 },
       uGrounded: { value: 0 }, uStill: { value: 0 }, uRing: { value: 0 }, uSeed: { value: (inst.rng ?? 1) % 997 / 97 },
       uColorA: { value: new Color() }, uColorB: { value: new Color() }, uColorC: { value: new Color() }, uMix: { value: 0 },
-      uEnergy: { value: 1 }, uDissolve: { value: 0 }, uOpacity: { value: 1 }, uGrey: { value: 0 }, uWide: { value: 0 }
+      uEnergy: { value: 1 }, uDissolve: { value: 0 }, uOpacity: { value: 1 }, uGrey: { value: 0 }, uWide: { value: 0 }, uSurface: { value: 0 }
     };
     const material = new ShaderMaterial({ uniforms, vertexShader: bodyVertex, fragmentShader: bodyFragment, transparent: true, depthWrite: false, side: DoubleSide, blending: NormalBlending });
     const mesh = new Mesh(this.geometry, material);
@@ -734,6 +763,7 @@ export class MetamorphosisPresentation {
     rec.mesh.rotation.set(0, rec.yaw, 0);
     rec.mesh.scale.copy(rec.scale);
     const { first, second, mix } = compositionColors(ph.elemental.composition);
+    u.uSurface.value = FIELD_SURFACE[first] ?? 0;
     rec.el = first; rec.el2 = second; rec.mix = mix;
     rec.team = inst.control.teamId;
     const pa = this.pal(first);
