@@ -1,6 +1,6 @@
 # Arena selection
 
-Use the main Matrix page or open the standalone sandbox. At smaller widths, **Labs** opens the arena tools.
+Use the main Matrix page or open the standalone sandbox. Inside the arena, open **Spellbook** (on small screens, **Labs** → **Spellbook**). Search all 722 shipped entries and five movement actions by name or ID. Select a Foundry entry to prepare its live cast, or open a reaction or mutation to load its exact scenario. The outer Matrix sidebar remains available for loadout browsing.
 
 | Selection | Where to find it | What happens |
 |---|---|---|
@@ -18,7 +18,7 @@ Use practice mode for exercises. Authored Foundry drafts remain in the editor un
 - [Live castable captures](../../review58/castables/README.md) cover selected readability changes.
 - [Current visual audit](../project-ascendant/ARENA-REVIEW.md) tracks the independent review required for release.
 
-Run the repository build first. With Playwright available and CHROMIUM_PATH pointing to Chromium, run `node tools/check-foundry-picker.mjs` and `node tools/check-arena-labs.mjs`. These checks exercise UI and simulation paths with controlled ticks. They do not measure real-time performance or grant a visual grade.
+Run the repository build first. With Playwright available and CHROMIUM_PATH pointing to Chromium, run `node tools/check-unified-book.mjs`, `node tools/check-foundry-picker.mjs` and `node tools/check-arena-labs.mjs`. These checks exercise UI and simulation paths with controlled ticks. They do not measure real-time performance or grant a visual grade.
 
 ## Cinder Tack in live combat
 

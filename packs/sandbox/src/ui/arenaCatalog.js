@@ -10,9 +10,9 @@ export const arenaEntries = [base, atelier, expansion, mechanics]
   .filter(entry => entry.kind !== 'move' || entry.move || entry.action) // Walk, run, drive and idle are input tips.
   .sort((a, b) => a.label.localeCompare(b.label, 'en'));
 
-export function findEntries(query, collection) {
+export function findEntries(query, collection, entries = arenaEntries) {
   const words = query.toLowerCase().trim().split(/\s+/);
-  return arenaEntries.filter(a => {
+  return entries.filter(a => {
     if (collection && collection !== a.kind && collection !== a.family) return false;
     const text = [a.uid, a.label, a.element, a.kind, a.family, a.cast, a.hint].join(' ').toLowerCase();
     return words.every(word => text.includes(word));

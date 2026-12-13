@@ -59,7 +59,7 @@ async function boot() {
       installExpansionHarness(app);
     }
     installMatrixBridge(app, 'sandbox');
-    if (window.parent === window) installArenaBook(app, window.matrix);
+
     window.matrix.combat = app.combat.api();
     // The Arch-Wizard duel and the Targets panel (combat/duel).
     const [{ Duel }, { DuelPanel }, { installDuelBridge }] = await Promise.all([
@@ -184,22 +184,26 @@ async function boot() {
       launcher.type = 'button';
       launcher.textContent = 'Live casts';
       launcher.setAttribute('aria-expanded', 'false');
-      launcher.onclick = async () => {
-        if (app.foundryLive) return app.foundryLive.toggle();
+      let loading;
+      app.openFoundry = async uid => {
         launcher.disabled = true;
         try {
-          const { installLiveBar } = await import('./foundry/liveBar.js');
-          app.foundryLive = installLiveBar(app, launcher);
+          loading ??= import('./foundry/liveBar.js').then(({ installLiveBar }) => installLiveBar(app, launcher));
+          app.foundryLive = await loading;
+          if (uid) app.foundryLive.show(uid);
         } catch (error) {
+          loading = null;
           app.hud.showToast('Unable to load live casts');
           console.error(error);
         } finally {
           launcher.disabled = false;
         }
       };
+      launcher.onclick = () => app.foundryLive ? app.foundryLive.toggle() : app.openFoundry();
       labDock().append(launcher);
       if (metaParams.get('foundryLive') === '1') await launcher.onclick();
     }
+    installArenaBook(app, window.matrix);
     window.matrix.metamorphosis = {
       enable: ids => app.metamorphosis.enable(ids),
       disable: () => app.metamorphosis.disable(),

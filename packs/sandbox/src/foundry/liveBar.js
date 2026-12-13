@@ -86,6 +86,11 @@ export function installLiveBar(app, launcher) {
   document.body.append(bar);
   return {
     toggle,
+    show(uid) {
+      select(uid);
+      if (bar.hidden) toggle();
+      else picker.focus();
+    },
     trace: live.trace,
     commands: live.commands,
     update() {
