@@ -1,5 +1,129 @@
 # Mechanics review for PR 58
 
+## PR 58 arena samples, entries 1–115
+
+The Weave rows compare aim, edge and active stills. The Stance rows compare active, charged and release stills from the [arena captures](arena/mechanic.md). Counter panels show opening, active, return and aftershock phases. Worldshape panels show aim, active and sustained phases. Convergence panels show aim, charge, active and decay phases. These samples do not establish a motion grade.
+
+| ID | Sheet and row | Observation |
+|---|---|---|
+| `mechanics/weave/infernal-circuit` | [mechanic-01 / 1](arena/mechanic-01.webp) | Orange light spreads under the circuit as the third flame rises. The front and rear flames overlap at activation. |
+| `mechanics/weave/cryostasis-mesh` | [mechanic-01 / 2](arena/mechanic-01.webp) | The frost pool marks the new edge clearly. White mist reduces the contrast of the front ring. |
+| `mechanics/weave/neural-thunder-grid` | [mechanic-01 / 3](arena/mechanic-01.webp) | The retake separates the violet arcs at the edge phase. Both links stay visible beneath the bright active tips. |
+| `mechanics/weave/hydrostatic-labyrinth` | [mechanic-01 / 4](arena/mechanic-01.webp) | All anchors fit in frame. The rear water plume merges with the nearer spray on activation. |
+| `mechanics/weave/tectonic-triangulation` | [mechanic-01 / 5](arena/mechanic-01.webp) | The gold links stand out against the floor. Dust behind the near post makes the third stone hard to count. |
+| `mechanics/weave/prismatic-cathedral` | [mechanic-01 / 6](arena/mechanic-01.webp) | Three purple points remain distinct through the outer haze. The inner triangle is clearest at the edge phase. |
+| `mechanics/weave/jetstream-loom` | [mechanic-02 / 1](arena/mechanic-02.webp) | The mint rotors and connecting strands stay visible without the archived white flare. The caster remains clear. |
+| `mechanics/weave/harmonic-interference` | [mechanic-02 / 2](arena/mechanic-02.webp) | The third tuning fork rises visibly above the first. White particles partly cover the middle of the link. |
+| `mechanics/weave/worldroot-network` | [mechanic-02 / 3](arena/mechanic-02.webp) | The retake shows a tall rear crown above the near leaves. Three clusters are distinguishable when active. |
+| `mechanics/weave/plague-circuit` | [mechanic-02 / 4](arena/mechanic-02.webp) | Green pools trace the footprint. The rear crest peeks above the front pod when active. |
+| `mechanics/weave/helios-array` | [mechanic-02 / 5](arena/mechanic-02.webp) | The three gold cups retain separate white cores. The rear sunburst distinguishes the active state. |
+| `mechanics/weave/sanctum-concord` | [mechanic-02 / 6](arena/mechanic-02.webp) | Round halos stand out in aim and edge. Wings above the left halo mark activation. |
+| `mechanics/weave/constellation-engine` | [mechanic-03 / 1](arena/mechanic-03.webp) | Pink threads remain legible against the floor. The left orbital frames overlap around the rear spire. |
+| `mechanics/weave/lagrangian-architecture` | [mechanic-03 / 2](arena/mechanic-03.webp) | The second gold grid makes the edge clear. Intersecting grids compete with the links when active. |
+| `mechanics/weave/penumbra-web` | [mechanic-03 / 3](arena/mechanic-03.webp) | Gold crescent rims define the dark anchors. The purple links lose contrast near the front base. |
+| `mechanics/weave/nullspace-topology` | [mechanic-03 / 4](arena/mechanic-03.webp) | The pale link stands out between the gold uprights. The rear upright overlaps the front one at activation. |
+| `mechanics/weave/hemodynamic-conduit` | [mechanic-03 / 5](arena/mechanic-03.webp) | Red lines trace the second connection clearly. A red spray marks the third node above the front crystal. |
+| `mechanics/weave/runic-compiler` | [mechanic-03 / 6](arena/mechanic-03.webp) | Pale bands wrap the purple columns. Smoke outlines the third column where it overlaps the first. |
+| `mechanics/weave/impossible-geometry` | [mechanic-04 / 1](arena/mechanic-04.webp) | Cyan strands join the gold frames clearly. The rear frame is almost hidden behind the left one when active. |
+| `mechanics/weave/chronometric-lattice` | [mechanic-04 / 2](arena/mechanic-04.webp) | The third cap rises above the front post. Gold sparks partly conceal where the links meet. |
+| `mechanics/weave/vector-rail` | [mechanic-04 / 3](arena/mechanic-04.webp) | Sloping green fins stand apart at the edge phase. The rear tip is barely visible behind the front fin at activation. |
+| `mechanics/weave/distributed-combat-network` | [mechanic-04 / 4](arena/mechanic-04.webp) | The angled blue caps stay distinct above the white strands. The caster remains clear beside the right post. |
+| `mechanics/weave/kinetic-truss` | [mechanic-04 / 5](arena/mechanic-04.webp) | Copper uprights contrast with the floor. A small halo at the rear marks the completed truss. |
+| `mechanics/stance/crown-of-the-first-ember` | [mechanic-04 / 6](arena/mechanic-04.webp) | Gold diamonds flank the charged crown. The caster still blends into the orange release field. |
+| `mechanics/stance/the-pale-monarch` | [mechanic-05 / 1](arena/mechanic-05.webp) | Ice fragments bracket the charged figure above a broad frost patch. The outward shards leave a clear center on release. |
+| `mechanics/stance/thundergod-conduction` | [mechanic-05 / 2](arena/mechanic-05.webp) | White side markers separate charge from the opening sparks. The torso remains visible between them. |
+| `mechanics/stance/leviathans-mantle` | [mechanic-05 / 3](arena/mechanic-05.webp) | Outer diamonds and a wider pool mark charge. The crossing blue bands still cover part of the torso. |
+| `mechanics/stance/titan-of-the-deep-strata` | [mechanic-05 / 4](arena/mechanic-05.webp) | The stepped floor and paired stone markers make charge clear. Ridged pillars frame the caster on release. |
+| `mechanics/stance/diamond-sovereign` | [mechanic-05 / 5](arena/mechanic-05.webp) | The torso is now visible through the central crystals, though pale haze still softens the silhouette at charge. |
+| `mechanics/stance/skybreaker-form` | [mechanic-05 / 6](arena/mechanic-05.webp) | The bright base expands at charge and small side markers appear below the wings. The center stays open on release. |
+| `mechanics/stance/maestro-of-ruin` | [mechanic-06 / 1](arena/mechanic-06.webp) | The wider white outline below the pipes makes charge easier to spot. The upper markers blend into the pipes. |
+| `mechanics/stance/the-elderwild-avatar` | [mechanic-06 / 2](arena/mechanic-06.webp) | Pale markers line the branches at charge. The separated roots leave the figure visible on release. |
+| `mechanics/stance/venom-regent` | [mechanic-06 / 3](arena/mechanic-06.webp) | The lime pool spreads at charge. The new side markers overlap the bright shoulder effects. |
+| `mechanics/stance/solar-ascendant` | [mechanic-06 / 4](arena/mechanic-06.webp) | A segmented outline widens around the feet at charge. The side markers remain hard to separate from the gold wings. |
+| `mechanics/stance/seraphic-judgment` | [mechanic-06 / 5](arena/mechanic-06.webp) | The bright markings under the wings extend down to a wider ring at charge. The feather outlines stay distinct. |
+| `mechanics/stance/astral-imperator` | [mechanic-06 / 6](arena/mechanic-06.webp) | Paired loops bracket the charged stance. The pale orb sits above the figure in the opening and release frames. |
+| `mechanics/stance/singularity-sovereign` | [mechanic-07 / 1](arena/mechanic-07.webp) | The smaller violet grid and raised orb leave the torso visible in both early phases. The bright gold grid appears at release. |
+| `mechanics/stance/king-of-the-last-night` | [mechanic-07 / 2](arena/mechanic-07.webp) | Purple markers beside the legs and a wider floor outline indicate charge. The black blades frame the released figure. |
+| `mechanics/stance/the-unwritten-form` | [mechanic-07 / 3](arena/mechanic-07.webp) | White marks flank the dark shards at charge. The nearest shard still crosses the lower edge on release. |
+| `mechanics/stance/crimson-archon` | [mechanic-07 / 4](arena/mechanic-07.webp) | Red haze spreads under a bright segmented border at charge. The red wings overlap the arms on release. |
+| `mechanics/stance/archmage-unbound` | [mechanic-07 / 5](arena/mechanic-07.webp) | Pale diamonds flank the floating pages at charge. The larger glyphs remain legible around the caster on release. |
+| `mechanics/stance/the-thousand-faced-sovereign` | [mechanic-07 / 6](arena/mechanic-07.webp) | Side markers and a bright outer rim distinguish charge. Mist still softens the legs against the pale disk. |
+| `mechanics/stance/eternal-second` | [mechanic-08 / 1](arena/mechanic-08.webp) | Two stacks of gold loops distinguish the charged state. The clock arcs cross the body on release. |
+| `mechanics/stance/vector-ascendant` | [mechanic-08 / 2](arena/mechanic-08.webp) | Bright angled markers flank the lower body at charge. The turquoise fins remain distinct above them. |
+| `mechanics/stance/warframe-overdrive` | [mechanic-08 / 3](arena/mechanic-08.webp) | The blue floor patch and bright rim make charge clear. Four vented plates leave the center open on release. |
+| `mechanics/stance/aegis-exemplar` | [mechanic-08 / 4](arena/mechanic-08.webp) | Tall white diamonds extend above the guard at charge. The orange release pattern still crosses the chest. |
+| `mechanics/counter/backdraft-reprisal` | [mechanic-08 / 5](arena/mechanic-08.webp) | The defender stands out against the orange sparks on return. The flame fan clears the torso and legs in the aftershock. |
+| `mechanics/counter/shatterpoint-reversal` | [mechanic-08 / 6](arena/mechanic-08.webp) | The ice fan broadens above the cracked floor. The head and shoulders emerge clearly, with mist still covering the feet. |
+| `mechanics/counter/feedback-execution` | [mechanic-09 / 1](arena/mechanic-09.webp) | The active flash fills the guard. The defender emerges between violet arcs at the near edge of the aftershock. |
+| `mechanics/counter/undertow-reversal` | [mechanic-09 / 2](arena/mechanic-09.webp) | Twin crests rise above the guard. The final wave forms a bright pool behind the defender. |
+| `mechanics/counter/faultline-retort` | [mechanic-09 / 3](arena/mechanic-09.webp) | Stone fragments separate from the gold floor on return. Brown dust softens the legs in the final panel. |
+| `mechanics/counter/facet-reprisal` | [mechanic-09 / 4](arena/mechanic-09.webp) | Purple facets spread above a blue disk. The defender remains visible through the faint outer shell in recovery. |
+| `mechanics/counter/vacuum-riposte` | [mechanic-09 / 5](arena/mechanic-09.webp) | The turquoise spiral lifts away from the guard. A warm floor patch remains beneath the defender. |
+| `mechanics/counter/dissonance-break` | [mechanic-09 / 6](arena/mechanic-09.webp) | The paired bars open into a broad fan. The final impact sits above the defender’s head, leaving the body clear. |
+| `mechanics/counter/briar-retribution` | [mechanic-10 / 1](arena/mechanic-10.webp) | The leafy arch rises behind the defender. The green pool recedes far enough to reveal both legs in recovery. |
+| `mechanics/counter/antivenom-paradox` | [mechanic-10 / 2](arena/mechanic-10.webp) | Lime pods separate above the figure. The legs blend into the green cloud in the aftershock. |
+| `mechanics/counter/flashpoint-riposte` | [mechanic-10 / 3](arena/mechanic-10.webp) | The star expands as the dial fades. Its lower point overlaps the defender’s shoulders. |
+| `mechanics/counter/divine-intercession` | [mechanic-10 / 4](arena/mechanic-10.webp) | Gold wings spread above the fading dial. The nearer wing merges with the pale figure on return. |
+| `mechanics/counter/stellar-return` | [mechanic-10 / 5](arena/mechanic-10.webp) | Pink star outlines brighten against the dark petals. The upper body remains visible above the final violet mist. |
+| `mechanics/counter/mass-reversal` | [mechanic-10 / 6](arena/mechanic-10.webp) | Two gold grids briefly overlap on return. The defender stands clear at the lower edge of the remaining disk. |
+| `mechanics/counter/nocturne-riposte` | [mechanic-11 / 1](arena/mechanic-11.webp) | The violet wings open around the defender in the aftershock. The lower body still blends into the purple sparks on return. |
+| `mechanics/counter/null-verdict` | [mechanic-11 / 2](arena/mechanic-11.webp) | The pink floor disk shrinks as the dark blades spread. The gold figure remains visible beside their lower tip. |
+| `mechanics/counter/heartbeat-reversal` | [mechanic-11 / 3](arena/mechanic-11.webp) | The defender remains visible in front of the red wings. The pulse contracts behind the feet in recovery. |
+| `mechanics/counter/sigil-interception` | [mechanic-11 / 4](arena/mechanic-11.webp) | The large rune circle gives way to a blue patch. Gold spokes separate from the defender in recovery. |
+| `mechanics/counter/false-opening` | [mechanic-11 / 5](arena/mechanic-11.webp) | The mirrors separate to reveal the defender beneath the eye. White sparks still cross the legs in the final panel. |
+| `mechanics/counter/causality-riposte` | [mechanic-11 / 6](arena/mechanic-11.webp) | The gold clock face rises above the guard. The defender stands out against the dark floor after the green pattern clears. |
+| `mechanics/counter/trajectory-reversal` | [mechanic-12 / 1](arena/mechanic-12.webp) | The green arrow rises diagonally on return. Its tip and the defender remain separate in the final panel. |
+| `mechanics/counter/adaptive-countermeasure` | [mechanic-12 / 2](arena/mechanic-12.webp) | Jointed gold arms separate against the blue floor. The central assembly still overlaps the defender’s head. |
+| `mechanics/counter/newtonian-judgment` | [mechanic-12 / 3](arena/mechanic-12.webp) | The gold fan opens over an orange ring. A clear gap remains between the defender’s feet and the raised ring. |
+| `mechanics/worldshape/the-scorched-kingdom` | [mechanic-12 / 4](arena/mechanic-12.webp) | Orange spirals give way to cracks between black pillars. The sustained lava glow reduces contrast around the legs. |
+| `mechanics/worldshape/glaciers-dominion` | [mechanic-12 / 5](arena/mechanic-12.webp) | Three ice clusters match the aim circles. White frost spreads under the caster without obscuring the upper body. |
+| `mechanics/worldshape/stormground` | [mechanic-12 / 6](arena/mechanic-12.webp) | The uneven outline becomes branching lightning. The horizontal arc crosses the torso during activation. |
+| `mechanics/worldshape/the-living-floodplain` | [mechanic-13 / 1](arena/mechanic-13.webp) | The white wave lines become darker channels under the water. A brighter blue center marks the sustained phase. |
+| `mechanics/worldshape/continental-uprising` | [mechanic-13 / 2](arena/mechanic-13.webp) | Contour lines rise into a low ridge. Active and sustained phases differ little apart from the spread of dust. |
+| `mechanics/worldshape/the-glass-labyrinth` | [mechanic-13 / 3](arena/mechanic-13.webp) | Crystal spires frame the purple floor. No stray green and gold object crosses either field sample. |
+| `mechanics/worldshape/jetstream-province` | [mechanic-13 / 4](arena/mechanic-13.webp) | The paired funnels flank the caster. Dense turquoise streaks cross the foreground and obscure the feet. |
+| `mechanics/worldshape/resonant-amphitheater` | [mechanic-13 / 5](arena/mechanic-13.webp) | Gold pipes frame the dark stage. A broad warm disk fills the center in the sustained phase. |
+| `mechanics/worldshape/primeval-reclamation` | [mechanic-13 / 6](arena/mechanic-13.webp) | Root veins connect three green crowns. The central figure stays visible as the light spreads. |
+| `mechanics/worldshape/blight-territory` | [mechanic-14 / 1](arena/mechanic-14.webp) | Large lime pods occupy the marked sides. The green haze lowers contrast around the caster during activation. |
+| `mechanics/worldshape/solar-meridian` | [mechanic-14 / 2](arena/mechanic-14.webp) | The left solar wheel faces the camera while the right appears edge-on. A sun outline emerges behind the caster. |
+| `mechanics/worldshape/consecrated-ground` | [mechanic-14 / 3](arena/mechanic-14.webp) | Two haloed shrines flank the winding contours. A gold pool brightens the sustained center. |
+| `mechanics/worldshape/celestial-fracture` | [mechanic-14 / 4](arena/mechanic-14.webp) | The paired floating stones remain distinct against the violet sky. Floor cracks brighten beneath the caster. |
+| `mechanics/worldshape/the-inverted-expanse` | [mechanic-14 / 5](arena/mechanic-14.webp) | The violet grid leaves the caster’s legs visible in both field samples. The dark orb stays distinct between the two pillars. |
+| `mechanics/worldshape/the-endless-dusk` | [mechanic-14 / 6](arena/mechanic-14.webp) | The purple core marks the near black structure. The rear spire nearly disappears into the dark backdrop. |
+| `mechanics/worldshape/the-hollow-frontier` | [mechanic-15 / 1](arena/mechanic-15.webp) | Stacked purple blocks flank dotted lines. Violet rays spread from the caster in the sustained phase. |
+| `mechanics/worldshape/the-crimson-biome` | [mechanic-15 / 2](arena/mechanic-15.webp) | Red stalks frame the caster. The sustained red burst reduces contrast around the lower body. |
+| `mechanics/worldshape/leyline-dominion` | [mechanic-15 / 3](arena/mechanic-15.webp) | Three pillars surround a dense line pattern. A violet star appears behind the upper body in the sustained sample. |
+| `mechanics/worldshape/unreliable-reality` | [mechanic-15 / 4](arena/mechanic-15.webp) | Triangular gates frame nested white chevrons. The center brightens to cyan while the caster remains clear. |
+| `mechanics/worldshape/epoch-overlap` | [mechanic-15 / 5](arena/mechanic-15.webp) | A rectangular slab appears between the towers. A large gold hourglass replaces it in the sustained sample. |
+| `mechanics/worldshape/kinetic-landscape` | [mechanic-15 / 6](arena/mechanic-15.webp) | An angled platform and striped panels follow the aim markings. Orange traces wrap around the caster at sustain. |
+| `mechanics/worldshape/nanoforge-territory` | [mechanic-16 / 1](arena/mechanic-16.webp) | The circuit pattern remains visible between two small green structures. The dark ramp blends into the floor. |
+| `mechanics/worldshape/bastion-geometry` | [mechanic-16 / 2](arena/mechanic-16.webp) | A raised bridge joins two shield towers. The blue deck darkens in the sustained view, leaving gold edges visible. |
+| `mechanics/convergence/promethean-ignition` | [mechanic-16 / 3](arena/mechanic-16.webp) | The large white rim recedes to expose the red cracks. The orange core overlaps the caster’s arm at peak. |
+| `mechanics/convergence/absolute-crystallization` | [mechanic-16 / 4](arena/mechanic-16.webp) | The five outer aim circles become separate blue crystal clusters. The central spray clears in decay. |
+| `mechanics/convergence/storm-catalyst` | [mechanic-16 / 5](arena/mechanic-16.webp) | The purple arch remains distinct above the bright discharge. White arcs blend into the fog around the feet. |
+| `mechanics/convergence/hydrodynamic-synthesis` | [mechanic-16 / 6](arena/mechanic-16.webp) | The crest rolls along the marked strip. The caster remains visible as the white border fades. |
+| `mechanics/convergence/elemental-lithification` | [mechanic-17 / 1](arena/mechanic-17.webp) | The shorter foreground rocks expose the caster’s torso during activation and decay. The boots still blend into the rubble. |
+| `mechanics/convergence/prismatic-multiplication` | [mechanic-17 / 2](arena/mechanic-17.webp) | Pink crystals fan out above the cyan disk. Bright shards merge at the base as the taller points fall away. |
+| `mechanics/convergence/atmospheric-ascension` | [mechanic-17 / 3](arena/mechanic-17.webp) | The rising green ribbons separate against the dark background. The foam below them fades enough to expose the floor. |
+| `mechanics/convergence/harmonic-amplification` | [mechanic-17 / 4](arena/mechanic-17.webp) | Gold pipes crowd the center and partly mask the caster at activation. Their angled tips stand out as the sparks thin. |
+| `mechanics/convergence/symbiotic-bloom` | [mechanic-17 / 5](arena/mechanic-17.webp) | Three flower heads separate above the mint pool. The central bloom overlaps the caster’s arm at peak. |
+| `mechanics/convergence/mutagenic-confluence` | [mechanic-17 / 6](arena/mechanic-17.webp) | Purple pods contrast sharply with the green pool. Thin stalks cross the caster’s legs in decay. |
+| `mechanics/convergence/photonic-transmutation` | [mechanic-18 / 1](arena/mechanic-18.webp) | The bright disk keeps its dark concentric lines. The sun fades, leaving separate gold frames around blue centers. |
+| `mechanics/convergence/sacred-concordance` | [mechanic-18 / 2](arena/mechanic-18.webp) | Gold arches rise over the green center. The near arch partially covers the caster beside the segmented rim. |
+| `mechanics/convergence/stellar-synthesis` | [mechanic-18 / 3](arena/mechanic-18.webp) | The small orbital rings overlap in the active panel. Their outlines separate as the rear arcs fade. |
+| `mechanics/convergence/singularity-infusion` | [mechanic-18 / 4](arena/mechanic-18.webp) | Nested gold rings cross the torso at peak. The caster clears them as the spiral contracts. |
+| `mechanics/convergence/umbra-convergence` | [mechanic-18 / 5](arena/mechanic-18.webp) | Curved violet ribs rise above branching purple cracks. The silhouette stays clear beside them through decay. |
+| `mechanics/convergence/annihilation-interface` | [mechanic-18 / 6](arena/mechanic-18.webp) | Broad violet blades cross the caster at activation. Their dark edges stand out more clearly as the haze thins. |
+| `mechanics/convergence/vital-covenant` | [mechanic-19 / 1](arena/mechanic-19.webp) | The red central form hangs above a bright pulse. The right limb overlaps the caster as the rim fades. |
+| `mechanics/convergence/universal-spellforge` | [mechanic-19 / 2](arena/mechanic-19.webp) | The central gold structure rises above the rune circle. Individual glyphs remain visible after the sparks thin. |
+| `mechanics/convergence/phantasmal-synthesis` | [mechanic-19 / 3](arena/mechanic-19.webp) | Gold masks separate against the pale field as the purple fragments disperse. The caster stays clear to the right. |
+| `mechanics/convergence/chrono-convergence` | [mechanic-19 / 4](arena/mechanic-19.webp) | The upright clock fits within the frame. Its hands and segmented base remain distinct after the central flare recedes. |
+| `mechanics/convergence/vector-fusion` | [mechanic-19 / 5](arena/mechanic-19.webp) | Orange chevrons mark the charge direction. The cyan arches remain visible after the arrows disappear. |
+| `mechanics/convergence/cybernetic-integration` | [mechanic-19 / 6](arena/mechanic-19.webp) | Green sparks and cyan struts crowd the center. The defender’s legs blend into the bright ring at activation. |
+| `mechanics/convergence/kinetic-convergence` | [mechanic-20 / 1](arena/mechanic-20.webp) | The gold pulse partly hides the caster behind the central structure. Dark radial cracks become clear as it fades. |
+
+## Archived gameplay
+
 I compared the Cast and manual Arm payoff frames for all 115 IDs against each other at gameplay distance. The links open **archived gameplay sheets** under `docs/live-combat/evidence`. Each sheet also includes both trigger frames. I used the center of each payoff panel for screening. These observations describe the older footage. They do not grade the PR 58 build or establish motion quality.
 
 ## Priorities for new captures
