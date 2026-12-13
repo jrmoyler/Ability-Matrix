@@ -1,6 +1,6 @@
 # Arena visual review
 
-**Blocked** against source `a4f844b36a6fad1ab675eeacc280a09a4df674d2`.
+**Blocked** against source `31d855b068143ea2fb3cb73a0d26e377ad0bd968`.
 
 The registries contain 722 entries. 0 are missing from the manifest.
 
