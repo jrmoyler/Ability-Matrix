@@ -271,7 +271,7 @@ export class HollowVolleyAbility extends Ability {
     // _partPoint spaces landings evenly along a diagonal. Keep the jagged
     // outer lip inside half a step even when the player aims close.
     const spacing = Math.hypot(this.length, 2 * c.sweep) / n;
-    const wellSize = n === 1 ? c.wellRadius : Math.min(c.wellRadius, spacing * 0.46);
+    const wellSize = n === 1 ? c.wellRadius : Math.min(c.wellRadius, spacing * 0.41);
     let lipHeat = 0;
     for (let i = 0; i < MAX_SEEDS; i++) {
       const r = this._seedRecs[i];
@@ -285,7 +285,7 @@ export class HollowVolleyAbility extends Ability {
       this._partPoint(i, n, _land);
       if (p >= 1 && r.landAge < 0) {
         r.landAge = this.age;
-        this._seedLanded(_land);
+        this._seedLanded(_land, wellSize);
       }
       if (r.landAge < 0) {
         // In flight: a ballistic arc from the hand to its part, tumbling.
@@ -343,7 +343,7 @@ export class HollowVolleyAbility extends Ability {
         r.lip.rotation.y = r.dice;
         const rise = Easing.outBack(saturate(open * 1.1));
         // The lip mesh is ~0.18 tall at its crest: scale it to `wellLip` × the well radius.
-        r.lip.scale.set(radius * 0.84, (c.wellLip * radius * rise * 0.52) / 0.18, radius * 0.84);
+        r.lip.scale.set(radius * 0.90, (c.wellLip * radius * rise * 0.39) / 0.18, radius * 0.90);
         lipHeat = Math.max(lipHeat, heat * (1 - close));
       }
     }
@@ -352,7 +352,7 @@ export class HollowVolleyAbility extends Ability {
   }
 
   /** A seed lands: a thud, a light punch, chips and dust rolled out low. */
-  _seedLanded(at) {
+  _seedLanded(at, wellSize) {
     const c = settings[ID];
     const g = settings.global;
     const power = g.explosionIntensity;
@@ -372,10 +372,11 @@ export class HollowVolleyAbility extends Ability {
       this.dust.emit(1, _emit);
     }
     this.ctx.decals.spawn(DecalType.SCORCH, at, {
-      radius: c.wellRadius * 1.35,
+      // An uncapped scorch used to merge six distinct wells into one scar.
+      radius: wellSize * 1.10,
       life: c.groundLife * g.lifetime,
       width: 0.8,
-      intensity: c.groundStain,
+      intensity: c.groundStain * .48,
       colorA: getColor(c.colorGroundStain),
       colorB: getColor(c.colorWellDeep),
       height: 0.02

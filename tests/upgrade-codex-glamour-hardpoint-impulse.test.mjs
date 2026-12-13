@@ -100,6 +100,13 @@ test('glamour: the blade flies, the false copy cuts first, the blade bites and p
       if (x.phase === 'travel' && x.ghosts[0].visible && x.ghosts[0].position.z > x.blade.position.z + 1) leadAhead++;
       if (x.phase !== 'travel' && x.blade.visible && x.blade.position.y < settings.glamour.bladeHeight * 0.5) bitten = true;
       if (x.cut.visible) cut++;
+      if (x.cut.visible && x.blade.visible && x.phase !== 'travel') {
+        const heel = x.blade.localToWorld(new Vector3(0, -0.5, 0));
+        if (heel.y <= 0) {
+          // Allow for the tapered tip and the last 6% of the reveal mask.
+          assert.ok(Math.abs(x.cut.worldToLocal(heel).x) < 0.44, 'embedded heel stays inside the visible slash');
+        }
+      }
     });
     assert.ok(secs > 1.5 && secs < 4.5, `screen time ${secs}`);
     assert.ok(flying > 3, 'the blade is seen in flight');

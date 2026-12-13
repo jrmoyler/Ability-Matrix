@@ -135,8 +135,8 @@ const WALL_FRAGMENT = /* glsl */ `
     col += uColorA * (crest * uCrestGlow * 0.19 + foam * uCrestGlow * 0.38) + uColorB * fres;
     float a = uOpacity * mix(0.24, 0.78, vY) * smoothstep(0.0, 0.1, vY) + crest * 0.12;
     // Five overlapping voices can turn the middle of the choir solid.
-    a *= (1.0 - smoothstep(0.85, 1.0, vK)) * (0.58 + 0.28 * crest);
-    a *= 1.0 - 0.98 * bodyBehind(-vViewDir);
+    a *= (1.0 - smoothstep(0.85, 1.0, vK)) * (0.38 + 0.3 * crest);
+    a *= 1.0 - 0.995 * bodyBehind(-vViewDir);
     if (a < 0.004) discard;
     col *= mix(vec3(.39,.56,.32), vec3(1.08), clamp(foam + crest * .44 + fres * .31, 0.0, 1.0));
     gl_FragColor = vec4(col * uGlobalGlow, clamp(a, 0.0, 1.0));

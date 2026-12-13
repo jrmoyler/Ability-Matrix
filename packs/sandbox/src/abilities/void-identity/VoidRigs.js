@@ -105,6 +105,31 @@ function faceCamera(mesh, cam) {
   mesh.rotation.set(0, Math.atan2(cam.position.x - mesh.position.x, cam.position.z - mesh.position.z), 0);
 }
 
+function keepActorsVisible(...materials) {
+  for (const material of materials) {
+    // Depth-writing matter must discard occluding fragments. Alpha alone
+    // would leave an invisible wall in front of the receiver.
+    const { uSceneDepth, uResolution, uCameraNear, uCameraFar } = frame;
+    Object.assign(material.uniforms, { uSceneDepth, uResolution, uCameraNear, uCameraFar });
+    material.fragmentShader = receiverShader + material.fragmentShader.replace(
+      'gl_FragColor = vec4(col, uOpacity);',
+      'if (bodyBehind(vW - cameraPosition) > .45) discard; gl_FragColor = vec4(col, uOpacity);'
+    );
+  }
+}
+
+// Intersect the upper frame margin with the vertical through the cast.
+// Include the full horizontal footprint, so the rear cage posts also fit.
+// Gameplay range and the world-space hit footprint never depend on the camera.
+function verticalRoom(cam, at, radius, authored) {
+  if (!cam?.projectionMatrix || !cam.matrixWorldInverse) return authored;
+  const m = _m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).elements;
+  const x = m[1] - .86 * m[3], y = m[5] - .86 * m[7], z = m[9] - .86 * m[11];
+  if (y < .001) return authored;
+  const room = (.86 * m[15] - m[13] - x * at.x - z * at.z - radius * Math.hypot(x, z)) / y;
+  return Math.min(authored, Math.max(1.4, room));
+}
+
 class VoidRig {
   constructor(ab, seed = 1) {
     this.seed = seed;
@@ -175,6 +200,7 @@ class CageRig extends VoidRig {
     this.glowMat = createVoidRingMaterial({ thin: 1, swirl: 0.3, gain: 1.6, seed: 2 });
     this.glow = addMesh(this.root, createAnnulusGeometry(0.93, 1.08, 72).rotateX(-Math.PI / 2), this.glowMat, 13);
     this.core = new Singularity(this.root, 5, { disc: 2.8 });
+    keepActorsVisible(this.fangMat, this.core.sphereMat);
     this.motes = new Motes(this.root, 30, 4);
   }
 
@@ -182,26 +208,28 @@ class CageRig extends VoidRig {
     const R = zoneRadius(ab, 2.6);
     ab.pointAt(1, _focus);
     this.seedAndTelegraph(s, ab, R, _focus);
-    const H = Math.max(2.5, R * 1.0);
+    const H = verticalRoom(s.cam, _focus, R * 1.05, Math.min(3.5, 1.85 + .36 * R)) * .89;
     const drop = easeOut(s.e / 0.3);
     const close = smooth((s.e - 0.3) / (s.L * 0.5));
     const live = s.e >= 0;
     const erode = Math.max(s.erase, (1 - drop) * 0.6);
     this.fangMat.uniforms.uErode.value = erode;
     const rr = R * (0.94 - 0.34 * close);
-    const tipY = lerp(H * 1.3, 0.08, drop);
+    // Extend downward from a bounded crown instead of starting a full
+    // second cage height above the arena.
+    const tipY = lerp(H * .84, .08, drop);
     for (let i = 0; i < this.N; i++) {
       const f = this.fangs[i];
       f.visible = live;
       const a = (i / this.N) * Math.PI * 2 + 0.2;
-      const hh = H * (0.92 + 0.16 * rnd(i, 1));
+      const hh = (H - tipY) * (0.96 + 0.08 * rnd(i, 1));
       f.scale.set(hh * (0.9 + 0.2 * rnd(i, 4)), hh, hh * (0.9 + 0.2 * rnd(i, 4)));
       f.rotation.set(Math.PI - 0.07 * close * 3, -a, 0);
       f.position.set(_focus.x + Math.cos(a) * rr, tipY + hh, _focus.z + Math.sin(a) * rr);
     }
     this.top.visible = live;
     this.top.scale.setScalar(rr);
-    this.top.position.set(_focus.x, tipY + H * 0.96, _focus.z);
+    this.top.position.set(_focus.x, H, _focus.z);
     this.floor.visible = live;
     this.floor.position.set(_focus.x, 0.02, _focus.z);
     this.floor.scale.set(R * 1.12 * (0.35 + 0.65 * s.grow), 1, R * 1.12 * (0.35 + 0.65 * s.grow));
@@ -233,6 +261,7 @@ class LanceRig extends VoidRig {
     this.tears = [];
     for (let i = 0; i < 5; i++) this.tears.push(addMesh(this.root, this.tearGeo, this.tearMat, 19));
     this.tip = new Singularity(this.root, 3, { noDisc: true });
+    keepActorsVisible(this.mat, this.tearMat, this.tip.sphereMat);
     this.motes = new Motes(this.root, 30, 9);
   }
 
@@ -240,20 +269,20 @@ class LanceRig extends VoidRig {
     const c = settings[ab.element];
     ab.pointAt(1, _focus);
     const dir = ab.direction;
-    const len = 5.2;
+    const room = verticalRoom(s.cam, _focus, 1.6, 3.55);
+    const len = lerp(4.3, room - .22, s.grow);
     const width = Math.max(0.9, (c?.hitRadius ?? 0.7) * 1.7);
     const headU = s.travel ? ab.u : 1;
     _head.copy(s.travel ? ab.position : _focus);
     const live = s.phase !== 'idle';
     // the lance: horizontal in flight, then driven into the floor at the end of the line
-    const pitch = s.grow * 1.0 + (s.travel ? 0.04 * Math.sin(s.age * 9) : 0);
+    const pitch = s.grow * 1.18 + (s.travel ? 0.04 * Math.sin(s.age * 9) : 0);
     _b.copy(dir).multiplyScalar(Math.cos(pitch)).addScaledVector(_up, -Math.sin(pitch)).normalize();
     const tipY = lerp(1.25, 0.12, s.grow);
     _a.copy(_head).addScaledVector(dir, 1.0 * (1 - s.grow));
     _a.y = tipY;
     this.lance.visible = live;
     this.lance.scale.set(len * (1 + 0.45 * s.grow), len, len * (1 + 0.45 * s.grow));
-    _m4.identity();
     _q.setFromUnitVectors(_up, _b);
     this.lance.quaternion.copy(_q);
     this.lance.position.copy(_a).addScaledVector(_b, -len);
@@ -265,7 +294,9 @@ class LanceRig extends VoidRig {
     this.slit.rotation.y = Math.atan2(dir.x, dir.z);
     this.slit.scale.set(width * (0.7 + 0.5 * s.grow), 1, crossed);
     this.slitMat.uniforms.uErode.value = Math.max(s.erase, 0.12 * (1 - s.grow));
-    // rips in the air where the head has passed
+    // The cut opens on alternating shoulders of the path, then closes
+    // behind the lance. Leave the center clear for the actual hit.
+    const shoulder = Math.min(1.05, width * .49);
     for (let k = 0; k < this.tears.length; k++) {
       const t = this.tears[k];
       const st = (k + 1) / (this.tears.length + 1);
@@ -273,11 +304,13 @@ class LanceRig extends VoidRig {
       t.visible = ap > 0.01 && live;
       if (!t.visible) continue;
       ab.pointAt(st, _a);
-      _a.addScaledVector(ab.side, (rnd(k, 3) - 0.5) * 1.1);
+      const sign = k % 2 ? 1 : -1;
+      const settle = 1 - .86 * smooth((s.e - .10 * k) / .50);
+      _a.addScaledVector(ab.side, sign * shoulder * (.71 + .24 * rnd(k, 3)));
       t.position.set(_a.x, 0.02, _a.z);
       faceCamera(t, s.cam);
-      t.rotation.z = (rnd(k, 9) - 0.5) * 0.5;
-      t.scale.set(width * 0.95 * ap, 2.5 * ap * (0.8 + 0.4 * rnd(k, 5)), 1);
+      t.rotation.z = -sign * (.16 + .22 * rnd(k, 9));
+      t.scale.set(shoulder * .38 * ap * settle, (1.04 + .54 * rnd(k, 5)) * ap * settle, 1);
     }
     this.tearMat.uniforms.uErode.value = s.erase;
     // pinpoint of nothing riding the tip
@@ -477,6 +510,7 @@ class SpireRig extends VoidRig {
     this.glow = addMesh(this.root, createAnnulusGeometry(0.9, 1.1, 72).rotateX(-Math.PI / 2), this.glowMat, 13);
     this.tearMat = this.matter({ seed: 4, noiseScale: 1.8 });
     this.tear = addMesh(this.root, createTearGeometry(1, 1, 9), this.tearMat, 19);
+    keepActorsVisible(this.mat, this.tearMat);
     this.motes = new Motes(this.root, 36, 28);
   }
 
@@ -485,13 +519,14 @@ class SpireRig extends VoidRig {
     ab.pointAt(1, _focus);
     this.seedAndTelegraph(s, ab, R, _focus);
     const live = s.e >= 0;
-    const H = Math.max(4.4, R * 1.8);
+    const H = verticalRoom(s.cam, _focus, R, Math.min(5.6, 2.55 + R * .61));
     const rise = easeOut(s.e / 0.45);
     this.mat.uniforms.uErode.value = Math.max(s.erase, (1 - rise) * 0.55);
     this.spire.visible = live;
     this.spire.position.set(_focus.x, -0.1, _focus.z);
     this.spire.rotation.y = s.age * 0.3;
-    this.spire.scale.set(R * 0.9 * (0.4 + 0.6 * rise), H * rise, R * 0.9 * (0.4 + 0.6 * rise));
+    const shaft = Math.min(R * .9, H * .64) * (.4 + .6 * rise);
+    this.spire.scale.set(shaft, H * rise, shaft);
     for (let i = 0; i < this.stubs.length; i++) {
       const m = this.stubs[i];
       m.visible = live;
@@ -506,7 +541,7 @@ class SpireRig extends VoidRig {
       const m = this.rings[i];
       const p = (s.age * 0.4 + i / 3) % 1;
       m.visible = live && rise > 0.5;
-      m.position.set(_focus.x, 0.4 + p * H * 0.95, _focus.z);
+      m.position.set(_focus.x, H * (.09 + p * .82), _focus.z);
       m.scale.setScalar(R * (1.15 - 0.55 * p) * (0.85 + 0.15 * Math.sin(p * Math.PI)));
       m.rotation.y = s.age * (0.8 + i * 0.3);
     }
@@ -520,9 +555,9 @@ class SpireRig extends VoidRig {
     this.glow.scale.setScalar(R * 1.05 * (0.5 + 0.5 * rise));
     this.glowMat.uniforms.uAlpha.value = rise * (1 - s.erase);
     this.tear.visible = live;
-    this.tear.position.set(_focus.x, H * rise - 0.5, _focus.z);
+    this.tear.position.set(_focus.x, H * rise * .72, _focus.z);
     faceCamera(this.tear, s.cam);
-    this.tear.scale.set(1.5 * rise, 2.2 * rise, 1);
+    this.tear.scale.set(.74 * rise, H * .28 * rise, 1);
     this.tearMat.uniforms.uErode.value = Math.max(s.erase, (1 - rise) * 0.5);
     this.motes.update(_focus, R * 0.9, H, live ? rise * (1 - s.erase) : 0, s.age, 'up', 1.3);
   }
@@ -566,16 +601,7 @@ class BloomRig extends VoidRig {
     this.floorMat = this.matter({ seed: 11, offset: true, noiseScale: 1.2 });
     this.floor = addMesh(this.root, createBiteGeometry(1, 73, 0.34), this.floorMat, 12);
     this.bud = new Singularity(this.root, 12, { disc: 2.1 });
-    for (const material of [this.mat, this.bud.sphereMat]) {
-      // Depth-writing matter must discard occluding fragments. Alpha alone
-      // would leave an invisible wall in front of the receiver.
-      const { uSceneDepth, uResolution, uCameraNear, uCameraFar } = frame;
-      Object.assign(material.uniforms, { uSceneDepth, uResolution, uCameraNear, uCameraFar });
-      material.fragmentShader = receiverShader + material.fragmentShader.replace(
-        'gl_FragColor = vec4(col, uOpacity);',
-        'if (bodyBehind(vW - cameraPosition) > .45) discard; gl_FragColor = vec4(col, uOpacity);'
-      );
-    }
+    keepActorsVisible(this.mat, this.bud.sphereMat);
     this.motes = new Motes(this.root, 32, 33);
   }
 

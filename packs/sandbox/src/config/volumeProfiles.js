@@ -292,7 +292,8 @@ export const VOLUME_PROFILES = Object.freeze({
   },
   motion: {
     core: '#fff0e0', edge: '#ff7a3a', absorb: 0.22, density: 0.9, noise: 1.6, flow: [1.6, 0.2, 0],
-    cast: [{ kind: BILLOW, size: [1.6, 0.7, 0.8], life: 0.6, grow: 2.0 }],
+    // A low copper pressure wave keeps the caster and the motion rig readable.
+    cast: [{ kind: SHELL, size: [1.15, 0.22, 1.15], lift: 0.2, life: 0.36, grow: 1.65, density: 0.42, core: '#ec8e53', edge: '#ce4929' }],
     trail: [{ kind: BILLOW, size: [1.8, 0.6, 0.7], life: 0.5, grow: 2.4, density: 0.7 }],
     hit: [{ kind: SHELL, life: 0.5, grow: 2.6 }],
     impact: [

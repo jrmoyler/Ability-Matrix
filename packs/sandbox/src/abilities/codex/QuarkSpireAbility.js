@@ -111,6 +111,7 @@ export class QuarkSpireAbility extends Ability {
     this.group.add(this.signature.mesh);
     // Cosmic identity (cast-local): stars, dust and a plasma star round the body.
     this.cosmic = new CosmicSignature({ galaxy: true, helix: true, dust: true, star: true, seed: 31, starColors: { hot: '#fff8e0', body: '#ffd060', rim: '#a24bff', deep: '#1c0a48' } });
+    this.cosmic.dust.softenGround(1.45);
     this.cosmic.addTo(this.group);
     this.body = this._mesh(this.bodyGeometry, this.bodyMaterial, LAYER.VFX, 12);
     this.voice = this._mesh(this.voiceGeometry, this.voiceMaterial, LAYER.VFX, 13);
@@ -383,6 +384,8 @@ export class QuarkSpireAbility extends Ability {
       c,
       g
     );
+    // Preserve the spiral instead of flattening adjacent clouds into a band.
+    if (this.cosmic.dust.mesh.visible) this.cosmic.dust.material.uniforms.uSize.value *= 0.72;
     const show = fade > 0.02 && (grow > 0.02 || open > 0.02);
     this.body.visible = show;
     this.voice.visible = show;

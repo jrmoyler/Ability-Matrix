@@ -1141,7 +1141,9 @@ export function createHollowVolleyLipMaterial() {
   {
     float crack = 1.0 - smoothstep(0.0, 0.12, abs(snoise(vec3(atan(vLipLocal.z, vLipLocal.x) * 3.0, vLipLocal.y * 9.0, 1.7))));
     float crest = smoothstep(0.04, 0.16, vLipLocal.y);
-    totalEmissiveRadiance += uColorSeam * (crack + 0.16 * crest) * crest * (0.32 + 0.68 * uHeat) * uCrackGlow;
+    // A continuous raised rim remains legible when the floor is foreshortened.
+    vec3 rim = mix(uColorSeam, vec3(1.0), .23);
+    totalEmissiveRadiance += rim * (.62 + .48 * crack) * crest * (.72 + .28 * uHeat) * uCrackGlow;
   }`
         );
     },
@@ -1279,8 +1281,8 @@ const WELL_FRAGMENT = /* glsl */ `
     col *= 1.0 - 0.44 * band * (1.0 - smoothstep(0.18, 0.6, n));
     // A scalloped inner lip separates adjacent wells after the shock
     // has settled. Keep the lit arc at least one sample wide in perspective.
-    float lip = 1.0 - smoothstep(0.0, 0.03 + footprint, abs(r - 0.76 - 0.04 * n));
-    col += uColorRim * uGlow * lip * (0.12 + 0.46 * arm);
+    float lip = 1.0 - smoothstep(.045, .11 + footprint, abs(r - .68 - .04 * n));
+    col += uColorRim * uGlow * lip * (.72 + .42 * arm);
     col = mix(uColorDeep * 0.28, col, smoothstep(0.23, 0.49, r));
     float alpha = uOpacity * (1.0 - smoothstep(0.9, 1.0, r)) * clamp(0.85 + hole + arm * 0.3, 0.0, 1.0);
     gl_FragColor = vec4(col, alpha);
