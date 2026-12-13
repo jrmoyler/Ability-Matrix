@@ -89,6 +89,8 @@ test('the actual pre-bloom shader isolates invalid channels and preserves finite
       };
       texture(0, new Float32Array([NaN, 2, Infinity, 1, 0.25, 3, 8, 1, 65504, -2, 512, 1]));
       texture(1, new Float32Array([NaN, 0, 1, 1, Infinity, 0, 1, 1, 0.5, 0.5, 0, 0]));
+      texture(3, new Float32Array([0.98,0,0,0, 0.995,0,0,0, 0.995,0,0,0]));
+      gl.uniform1i(gl.getUniformLocation(program,'tWorldDepth'),3);
       const output = texture(2, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, gl.createFramebuffer());
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, output, 0);
@@ -96,7 +98,8 @@ test('the actual pre-bloom shader isolates invalid channels and preserves finite
       gl.viewport(0, 0, 3, 1);
       gl.uniform1i(gl.getUniformLocation(program, 'tDiffuse'), 0);
       gl.uniform1i(gl.getUniformLocation(program, 'tDistortion'), 1);
-      return [[0, 0], [0.1, 0], [0.1, 1]].map(([scale, rollOff]) => {
+      return [[0, 0], [0.1, 0], [0.1, 1], [0.1, 1, .1]].map(([scale, rollOff, near = 0]) => {
+        gl.uniform1f(gl.getUniformLocation(program,'uNear'),near);
         gl.uniform1i(gl.getUniformLocation(program, 'uRollOff'), rollOff);
         gl.uniform1f(gl.getUniformLocation(program, 'uScale'), scale);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -105,7 +108,11 @@ test('the actual pre-bloom shader isolates invalid channels and preserves finite
         return Array.from(pixels);
       });
     }, DistortionShader.fragmentShader);
+    const relief = results.pop();
     const graded = results.pop();
+    assert.ok(relief[1] > 0 && relief[1] < graded[1]);
+    assert.ok(relief[6] > 0 && relief[6] < graded[6]);
+    assert.equal(relief[6] / relief[4],32);
     assert.deepEqual(graded.slice(0, 8), [0, 2, 0, 1, 0.125, 1.5, 4, 1]);
     assert.ok(graded[8] > 4 && graded[8] < 5);
     assert.equal(graded[9], 0);

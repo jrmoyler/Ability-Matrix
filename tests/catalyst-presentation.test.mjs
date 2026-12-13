@@ -188,3 +188,31 @@ test('pooled reactions expose the resolved product palette on both mesh and floo
     assert.equal(foot.material.uniforms.uProduct, u.uProduct);
   }
 });
+
+test('foreground clearance follows only the live receiver and resets when a region reuses the slot', (t) => {
+  const fx = new ReactionPresentation(new Group(), {capacity: 1, reducedMotion: () => true});
+  t.after(() => fx.dispose());
+  const def = SIGNATURE_REACTIONS.find(d => d.product === 'tide-lens');
+  const body = {alive: true, position: [1, 0, 2]};
+  const entities = new Map([['target', body]]);
+  fx.accept(event(def, 'body/target'));
+  fx.advance(4, entities);
+  const slot = fx.active.get('body/target');
+  const centre = slot.u.uReceiver.value;
+  assert.equal(slot.accent.material.uniforms.uReceiver.value, centre);
+  assert.deepEqual(centre.toArray(), [1, 0, 2, 1]);
+  body.position = [2, 1, 4];
+  fx.advance(5, entities);
+  assert.deepEqual(centre.toArray(), [2, 1, 4, 1]);
+  assert.deepEqual(slot.mesh.position.toArray(), [1, 0, 2]);
+  body.pendingKill = true;
+  fx.advance(6, entities);
+  assert.equal(centre.w, 0);
+  body.pendingKill = false;
+  fx.advance(7, entities);
+  assert.equal(centre.w, 1);
+  fx.accept({...event(def, 'cell/target'), tick: 8});
+  assert.equal(centre.w, 0);
+  fx.advance(9, entities);
+  assert.equal(centre.w, 0);
+});

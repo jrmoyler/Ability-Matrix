@@ -49,3 +49,38 @@ test('all shipped Foundry casts render telegraph, flight, confirmed contact and 
     assert.equal(app.scene.children.length, 0);
   }
 });
+
+test('visible receiver mask follows a confirmed contact and clears on retirement', () => {
+  const target = {alive:true,position:[2,0,-3]};
+  const app = {scene:new T.Scene(),camera:new T.PerspectiveCamera(),combat:{manager:{entities:new Map([['receiver',target]])}}};
+  const s = { compiled:compile(BLUEPRINTS[0]), tick:0, aim:[2,0,-3],origin:[0,0,0], released:true,bodies:[[2,0,-3]] };
+  const view = drawCast(app,s);
+  const impact = {targetId:'receiver',position:s.aim,tick:1};
+  view.update({...s,tick:2,impact},false);
+  const uniforms = app.scene.children[0].children.map(m=>m.material?.uniforms).filter(u=>u?.protect);
+  assert.ok(uniforms.length);
+  for (const u of uniforms) assert.deepEqual(u.receiver.value.toArray(),[2,.95,-3]);
+  target.alive=false;
+  view.update({...s,tick:3,impact},false);
+  for (const u of uniforms) assert.equal(u.protect.value,0);
+  view.dispose();
+});
+
+test('stationary wake presets wrap around the field instead of projecting through the caster',()=>{
+  let checked=0;
+  for(const blueprint of BLUEPRINTS){
+    const compiled=compile(blueprint), d=compiled.definition;
+    if(!['field','construct','aura','summon'].includes(d.delivery) || !d.preset.endsWith('-wake')) continue;
+    const app={scene:new T.Scene(),camera:new T.PerspectiveCamera()};
+    const s={compiled,tick:0,aim:[0,0,3],origin:[0,0,0],released:true,bodies:[[0,0,3]]};
+    const view=drawCast(app,s);
+    view.update(s,false);
+    const mesh=app.scene.children[0].children.find(m=>m.visible && m.material.uniforms?.aperture);
+    mesh.geometry.computeBoundingBox();
+    const {min,max}=mesh.geometry.boundingBox;
+    assert.ok(min.z<0 && max.z>0 && min.z>-1.6,d.uid);
+    view.dispose();
+    checked++;
+  }
+  assert.equal(checked,3);
+});

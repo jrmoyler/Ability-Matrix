@@ -110,7 +110,7 @@ export class CameraRig {
     this.focusWeight = Math.max(this.focusWeight, clamp(weight, 0, 1));
   }
 
-  update(dt) {
+  update(dt, verticalAllowance = 0) {
     const cam = settings.camera;
 
     if (this.camera.fov !== cam.fov) {
@@ -125,6 +125,12 @@ export class CameraRig {
     _desiredTarget.copy(this.anchor);
     _desiredTarget.y += cam.targetHeight;
     _desiredTarget.lerp(this.focus, blend);
+    // Tall forms rise above a ground-level aim. Keep a little space above
+    // the crest, preserving the orbit angle and the player's zoom setting.
+    const allowance = Number.isFinite(verticalAllowance)
+      ? clamp(verticalAllowance, 0, 1) * clamp(cam.autoFrame / .35, 0, 1) : 0;
+    this.headroom = damp(this.headroom ?? 0, allowance, .002, dt);
+    _desiredTarget.y += .58 * this.headroom;
 
     this.controls.target.set(
       damp(this.controls.target.x, _desiredTarget.x, cam.damping, dt),
@@ -138,7 +144,7 @@ export class CameraRig {
     this._recover();
 
     // Enforce the orbit distance (zoom and the editor slider both land here).
-    this.distance = damp(this.distance, cam.distance, cam.zoomDamping, dt);
+    this.distance = damp(this.distance, cam.distance * (1 + .17 * this.headroom), cam.zoomDamping, dt);
     _dir.copy(this.camera.position).sub(this.controls.target);
     const len = _dir.length() || 1;
     _dir.multiplyScalar(1 / len);

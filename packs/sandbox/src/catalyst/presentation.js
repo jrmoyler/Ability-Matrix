@@ -1,9 +1,9 @@
-import {Color, DoubleSide, Group, Mesh, PlaneGeometry, ShaderMaterial} from 'three';
+import {Color, DoubleSide, Group, Mesh, PlaneGeometry, ShaderMaterial, Vector4} from 'three';
 import {LOOK} from '../combat/ucsm/comboPlan.js';
 import {SIGNATURE_REACTIONS} from './signatures.js';
 import {createReactionForms} from './reactionForms.js';
 
-import {createReactionAccentGeometry, createReactionAccent, setReactionAccent} from './reactionMotion.js';
+import {createReactionAccentGeometry, createReactionAccent, setReactionAccent, receiverVisibility} from './reactionMotion.js';
 
 // Local mechanics for forms that need more than the base material response.
 const movements = new Map([
@@ -123,6 +123,7 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
+  ${receiverVisibility}
   uniform vec3 uBody, uHot, uDark, uReagent, uProduct, uProductHot, uProductDark;
   uniform float uAge, uFade, uRole, uStill, uEnergy, uSurface, uClass;
   varying vec3 vNormal, vView, vLocal;
@@ -217,7 +218,7 @@ const fragmentShader = /* glsl */ `
     }
     float edge=1.-smoothstep(.01,.09,abs(vFront-fusion));
     radiance+=highlight*edge*(1.-fusion)*.59;
-    gl_FragColor=vec4(body+radiance,uFade);
+    gl_FragColor=vec4(body+radiance,uFade*foregroundVisibility(-vView));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -284,6 +285,7 @@ let owners = 0;
 
 function createSlot(group, ground, accentGeometry) {
   const u = {
+    uReceiver: {value: new Vector4(0,0,0,0)},
     uMovement: {value: 0},
     uLink: {value: 0},
     uBody: {value: new Color()},
@@ -475,6 +477,8 @@ export class ReactionPresentation {
     slot.target.set(LOOK[element].mid);
     slot.retarget = continuing;
     slot.key = key;
+    slot.receiverId = key.startsWith('body/') ? key.slice(5) : null;
+    u.uReceiver.value.set(0,0,0,0);
     slot.eventId = eventId;
     slot.starts = tick;
     slot.expires = tick + durationTicks;
@@ -526,12 +530,21 @@ export class ReactionPresentation {
     }
   }
 
-  advance(tick) {
+  advance(tick, entities) {
     if (this.disposed || !Number.isFinite(tick)) return;
     const still = this.reducedMotion();
     for (const [key, slot] of this.active) {
       if (tick >= slot.expires) this.end(key);
-      else this._sample(slot, tick, still);
+      else {
+        // Follow a moving receiver independently of the fixed reaction site.
+        const receiver = slot.receiverId && entities?.get(slot.receiverId);
+        const centre = slot.u.uReceiver.value;
+        if (receiver?.alive && !receiver.pendingKill) {
+          const [x,y,z] = receiver.position;
+          centre.set(x,y,z,1);
+        } else centre.w = 0;
+        this._sample(slot, tick, still);
+      }
     }
   }
 

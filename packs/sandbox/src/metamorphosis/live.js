@@ -180,6 +180,17 @@ export function installLiveMetamorphosis(app, { registry }) {
       }
       for (const id of victims) engine.interruptOwner(id);
     }
+    if (event.type === 'hit' && !event.reaction && !event.tags?.includes('metamorphosis') &&
+        !pendingHits.has(event.eventId) && registry.has(event.abilityUid)) {
+      for (const targetId of event.targetIds ?? []) {
+        const fx = m?.effects?.find(e => e.kind === 'damage' && e.effectId === `damage:${event.eventId}:${targetId}`);
+        if (!fx?.amount) continue;
+        const hit = {castId:event.castId, ownerId:event.ownerId, abilityUid:event.abilityUid, targetId, amount:fx.amount};
+        const field = deferred.get(event.castId);
+        if (field) (field.hits ??= []).push(hit);
+        else engine.observePackHit(hit);
+      }
+    }
     // Kill credit: our hit was just committed; its damage effect says whether it felled the body.
     if (event.type === 'hit' && pendingHits.has(event.eventId)) {
       const hit = pendingHits.get(event.eventId);
@@ -220,6 +231,7 @@ export function installLiveMetamorphosis(app, { registry }) {
       deferred.delete(castId);
       const p = d.ability.pointAt ? d.ability.pointAt(1, d.ability.position.clone()) : d.ability.position;
       spawnShadow({ uid: d.uid, castId, ownerId: d.ownerId, teamId: d.teamId, position: [p.x, 0, p.z], direction: [d.ability.direction.x, d.ability.direction.z], ability: d.ability });
+      for (const hit of d.hits ?? []) engine.observePackHit(hit);
     }
     for (const holder of new Set(heldBy.values())) if (!vendoredOf(holder)) releaseCast(holder);
     // forget casts that are entirely over

@@ -68,6 +68,8 @@ export class PostProcessing {
 
     this.distortionPass = new ShaderPass(DistortionShader);
     this.distortionPass.uniforms.tDistortion.value = this.distortionTarget.texture;
+    this.distortionPass.uniforms.tWorldDepth.value = this.depthTarget.texture;
+    this.distortionPass.uniforms.uNear.value = camera.near;
     this.composer.addPass(this.distortionPass);
 
     this.bloomPass = new UnrealBloomPass(

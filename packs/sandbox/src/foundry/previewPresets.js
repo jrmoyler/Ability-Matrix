@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, ShaderMaterial, Color, DoubleSide } from 'three';
+import { Vector3, BufferGeometry, Float32BufferAttribute, ShaderMaterial, Color, DoubleSide } from 'three';
 
 // Silhouette is independent of pigment. Each pair shares a profile but has
 // different topology, path, and angular momentum. No source comes from a graph.
@@ -130,6 +130,34 @@ export function buildMantle(preset, high = true) {
           depth = 0.24;
           break;
       }
+      // Delivery changes the impact contour, never the simulation footprint.
+      if (!wake && preset.delivery) {
+        if (preset.element === 'sound') {
+          // Nested resonators, rippling wavefronts or rising tuning forks.
+          const pulse = preset.delivery === 'pulse';
+          const tether = preset.delivery === 'tether';
+          a = phi + (tether ? .18 : .94) * (t - .5);
+          r = tether ? .64 + .14 * arch : (.37 + .64 * t);
+          y = l * (tether ? t : pulse ? .18 + .11 * cos(13*t) : .34 + .45 * arch);
+          w = width * (tether ? .38 : .48 + .32 * cos(13*t)) * arch;
+        } else if (preset.element === 'gravity') {
+          // Infalling tiles narrow into a well.
+          r = 1.05 - .75*t*t;
+          y = l * (1.-t) * (.32 + .52*arch);
+          a = phi + t*t*2.35;
+          w *= .68;
+        } else if (preset.delivery === 'pulse') {
+          r *= 1.18;
+          y *= .58;
+        } else if (preset.delivery === 'tether') {
+          r *= .76;
+          y *= 1.1;
+          w *= .72;
+        } else if (preset.delivery === 'beam') {
+          w *= .68;
+          y *= 1.18;
+        }
+      }
       for (let h = 0; h < sides; h++) {
         const b = (2 * PI * h) / sides;
         const lateral = cos(b) * w,
@@ -166,6 +194,8 @@ export function mantleMaterial(d, accent) {
       opening: { value: 0 },
       aperture: { value: 0 },
       coverage: { value: 1 },
+      receiver: { value: new Vector3() },
+      protect: { value: 0 },
     },
     side: DoubleSide,
     transparent: true,
@@ -185,7 +215,8 @@ export function mantleMaterial(d, accent) {
         gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
       }`,
     fragmentShader: /*glsl*/ `
-      uniform vec3 tint,secondary;
+      uniform vec3 tint,secondary,receiver;
+      uniform float protect;
       uniform mat4 modelMatrix;
       uniform float age,strength,style,finish,aperture,coverage;
       varying vec2 st;
@@ -230,6 +261,16 @@ export function mantleMaterial(d, accent) {
         vec3 offset=world-modelMatrix[3].xyz;
         float facing=dot(v.xz,offset.xz)/max(length(offset.xz),.001);
         float cutaway=1.-aperture*.85*smoothstep(.06,.68,facing);
+        // Distance from the sight line through the torso, in world metres.
+        // Only cut through the near wall. The far wall keeps its silhouette.
+        if(protect > 0.){
+          vec3 delta=world-receiver;
+          float front=dot(delta,v);
+          vec3 lateral=delta-front*v;
+          float radius=length(vec3(lateral.x,lateral.y*.52,lateral.z));
+          float windowMask=(1.-smoothstep(.34,.72,radius))*smoothstep(-.15,.12,front);
+          cutaway*=1.-windowMask;
+        }
         gl_FragColor=vec4(color,mix(.16,1.,hole)*cutaway*coverage);
         #include <colorspace_fragment>
       }`,

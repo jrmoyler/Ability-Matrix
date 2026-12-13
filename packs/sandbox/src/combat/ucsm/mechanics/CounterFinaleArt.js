@@ -62,8 +62,8 @@ export const finalCounterArt = {
     5,
     (i, n, impact) => [
       0,
-      0.5 + i * 0.25,
-      impact ? 0.28 - i * 0.14 : -0.34 + i * 0.16,
+      impact ? 0.23 + i * 0.105 : 0.5 + i * 0.25,
+      impact ? 0.09 - i * 0.045 : -0.34 + i * 0.16,
       1.18 - Math.abs(i - 2) * 0.18
     ],
     (x, y) => 0.55 * y + 0.22 * x * x,
@@ -149,9 +149,9 @@ export const finalCounterArt = {
     (i, n, impact) => {
       const side = i % 2 ? 1 : -1,
         k = i >> 1;
-      const open = impact ? 1.55 : 1;
+      const offset = impact ? 0.62 + 0.21 * k : 0.24 + 0.24 * k;
       return [
-        side * (0.24 + 0.24 * k) * open,
+        side * offset,
         1.1 - 0.07 * k,
         Math.PI + side * (0.1 + 0.07 * k) * (impact ? 2.4 : 1),
         0.9 - 0.12 * k
@@ -364,7 +364,7 @@ export function buildFinalCore(v, origin, slug, metal, edge, impact) {
         core.userData.counterImpactMotion = {
           position: core.position.clone(),
           rotation: core.rotation.clone(),
-          rise: -0.75
+          rise: -0.42
         };
         for (const side of [-1, 1]) {
           const fracture = part('shard', edge, side * 0.46, -0.64, 0, 0.14, 0.45, 0.12);

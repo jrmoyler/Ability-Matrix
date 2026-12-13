@@ -1031,7 +1031,8 @@ function beamHook(renderer, scene, camera, geometry, material) {
   ANIM.value = g.animationSpeed;
   u.uAge.value = clamp01(age(rec) / rec.life);
   u.uOpacity.value = c.shockOpacity * g.opacity;
-  u.uGlow.value = c.shockGlow * glowOf(g) * g.explosionIntensity;
+  // Three overlapping draft vanes share one burst's light budget.
+  u.uGlow.value = c.shockGlow * glowOf(g) * g.explosionIntensity * (rec.style === 'wind' ? 1 / 3 : 1);
   u.uFresnel.value = g.fresnel;
   paint(u, rec.style);
   material.uniformsNeedUpdate = true;

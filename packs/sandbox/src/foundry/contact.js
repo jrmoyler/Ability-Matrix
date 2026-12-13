@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 const palette = {
-  'copper-tap': [0xff9950, 0xc7ecff],
+  'copper-tap': [0xff7628, 0x54bcff],
   'switchyard-rain': [0x9167ff, 0x94efff],
   'lenticular-fault': [0xce72ff, 0x8deaff],
   'proof-mark': [0xba74ff, 0xffdaa1],
@@ -43,7 +43,7 @@ export function createContact(scene, uid) {
       uniform float age,gain;
       void main(){
         float sweep=pow(.5+.5*cos(6.283*(st.y-age)),6.);
-        vec3 c=pigment*(.48+.65*st.y)+vec3(.78,.94,1.)*(.54*edge*edge+.36*sweep);
+        vec3 c=pigment*(.48+.65*st.y)+mix(pigment,vec3(.78,.94,1.),.38)*(.46*edge*edge+.29*sweep);
         gl_FragColor=vec4(c,gain*(.74+.23*edge));
         #include <colorspace_fragment>
       }`,

@@ -121,3 +121,39 @@ test('short-lived carriers start with a full topology and readable scale at 120 
   assert.equal(rec.shape.reduce((a,b) => a+b), 1);
   assert.ok(rec.mesh.scale.x > .5 * rec.body);
 });
+
+test('both lock mutations mark the receiver above the head, including reduced motion', t => {
+  const view = new MetamorphosisPresentation(new Scene());
+  t.after(() => view.dispose());
+  for (const id of ['tech/smart-seeker', 'light/sightline-lock']) {
+    const { carrier, successes } = runProbe(id, { registry });
+    const sim = createSimulation({ genomes: registry, seed: 7 });
+    sim.engine.arm('caster', [id]);
+    const uid = sim.cast(carrier.uid, { castId: 'probe', direction: PROBES[id].carrier.direction ?? [0, 1] });
+    sim.run(successes[0].tick);
+    for (const still of [false, true]) {
+      view.reset();
+      view.reducedMotion = () => still;
+      view.sync(sim.engine, 1 / 30);
+      const target = view.positionOf(view.records.get(uid).morphInfo.detail.targetId);
+      const rings = view.paint.rings;
+      const positions = rings.arrays.aPos;
+      const marked = Array.from({ length: rings.n }, (_, i) => 3 * i).some(i =>
+        positions[i + 1] > 2 && Math.hypot(positions[i] - target.x, positions[i + 2] - target.z) < .001);
+      assert.ok(marked, id);
+    }
+  }
+});
+
+test('large glow sprites stay bounded without changing the field footprint', t => {
+  const view = new MetamorphosisPresentation(new Scene());
+  t.after(() => view.dispose());
+  const paint = view.paint;
+  paint.begin();
+  paint.glow(view.root.position, 18, view.pal('force').b);
+  paint.ring(view.root.position, view.root.up, 9, .06, view.pal('force').a);
+  paint.flush();
+  assert.equal(paint.rings.arrays.aR[0], 9);
+  assert.ok(paint.glows.arrays.aSize[0] > 0 && paint.glows.arrays.aSize[0] < 2);
+  assert.ok(paint.glows.arrays.aCol[3] <= .5);
+});

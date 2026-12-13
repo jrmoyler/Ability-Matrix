@@ -322,7 +322,7 @@ export function attachFoundry(manager, { slots = liveSlots, available = () => tr
     );
     if (!fx) return;
     engine.confirmHit({ instanceId: h.instanceId, targetId: h.targetId, killed: fx.health === 0 });
-    p.c.impact = { tick: manager.tick, position: h.position };
+    p.c.impact = { tick: manager.tick, position: h.position, targetId: h.targetId };
     record(fx.kind, p.c, {
       targetId: h.targetId,
       amount: fx.amount - (fx.absorbed ?? 0),
@@ -415,6 +415,7 @@ export function attachFoundry(manager, { slots = liveSlots, available = () => tr
       [...active.values()].map((c) => ({
         id: c.id,
         compiled: c.compiled,
+        targetId: c.target.id,
         aim: [...c.aim],
         origin: [...c.origin],
         released: c.released,

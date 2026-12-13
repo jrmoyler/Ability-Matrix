@@ -276,3 +276,20 @@ test('metamorphosis live: interrupted travelling fields never spawn on a later l
   assert.equal(a.live.state().instances,0);
   a.live.disable();
 });
+
+test('a committed pack hit can charge Sanguine Apotheosis without reapplying the original damage',()=>{
+  const a = arena(), uid='codex/baptism', castId='blood-field';
+  a.live.enable(['blood/sanguine-apotheosis']);
+  const engine=a.live.engine;
+  const id=engine.spawn({uid,castId,ownerId:'caster',teamId:'player',position:[0,0,8],direction:[0,1]});
+  const hit = {type:'hit',element:'blood',castId,ownerId:'caster',teamId:'player',abilityUid:uid,
+    targetIds:['dummy:0'],position:[0,0,8],damage:0.45};
+  a.manager.submit(hit);
+  a.frame();
+  const inst=engine.instances.get(id);
+  assert.equal(inst.accounting.hits,1);
+  assert.ok(inst.accounting.damageDealt>=400000);
+  assert.equal(a.manager.entities.get('dummy:0').health,0.55);
+  for(let i=0;i<13;i++) a.frame();
+  assert.equal(inst.mutations.applied['blood/sanguine-apotheosis'],1);
+});

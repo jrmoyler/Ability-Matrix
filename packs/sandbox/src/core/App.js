@@ -1,6 +1,11 @@
 import { AtelierCache, hasLimitedGraphicsMemory } from '../atelier/AtelierCache.js';
 import { Vector3, MathUtils } from 'three';
 
+const verticalCasts = new Map([
+  ['linear/ice', .8], ['linear-ext/portal', 1], ['linear-ext/kraken', 1],
+  ['linear-extended/quake', .8], ['linear-extended/astral', 1],
+]);
+
 import { Renderer } from './Renderer.js';
 import { Time } from './Time.js';
 import { CameraRig } from './CameraRig.js';
@@ -1027,7 +1032,8 @@ export class App {
     this.rig.setAnchor(this.character.position.x, 0, this.character.position.z);
     this.shake.update(raw);
     this.flash.update(raw);
-    this.rig.update(raw);
+    const allowance = focus && verticalCasts.get(this.slot?.uid);
+    this.rig.update(raw, allowance && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? allowance : 0);
     this.foundryLive?.update();
     this.foundryTraining?.update(dt);
 

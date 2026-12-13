@@ -72,11 +72,19 @@ function conduit(group, d, accent) {
 export function drawCast(app, state) {
   const d = state.compiled.definition;
   const group = new T.Group();
-  const preset = PRESENTATION_PRESETS[d.preset];
+
   const accent = new T.Color(accents.get(d.secondary || d.element));
   const contact = createContact(group, d.uid);
   const link = ['beam', 'tether'].includes(d.delivery) ? conduit(group, d, accent) : null;
   const field = ['construct', 'summon', 'field', 'aura'].includes(d.delivery);
+  // Ground deliveries cannot use the long local -Z tail of a flying
+  // projectile. Preserve its strand count and spin in a radial crest.
+  const authored = PRESENTATION_PRESETS[d.preset];
+  const preset = { ...authored, delivery: d.delivery, wake: authored.wake && !field };
+  if (field && authored.wake) {
+    preset.curl *= .55;
+    preset.width *= .72;
+  }
   const scale = Math.min(1.55, 0.68 + 0.23 * d.radius) * d.scale;
   function mesh(geometry, material) {
     const obj = new T.Mesh(geometry, material);
@@ -111,7 +119,7 @@ export function drawCast(app, state) {
   const burst = contact
     ? null
     : mesh(
-        preset.wake ? buildMantle(PRESENTATION_PRESETS[d.element + '-crest'], false) : geometry,
+        preset.wake ? buildMantle({ ...PRESENTATION_PRESETS[d.element + '-crest'], delivery: d.delivery }, false) : geometry,
         mantleMaterial(d, accent),
       );
   if (burst) {
@@ -121,6 +129,16 @@ export function drawCast(app, state) {
   app.scene.add(group);
   return {
     update(s, still) {
+      const receiver = app.combat?.manager.entities.get(s.impact?.targetId ?? s.targetId);
+      // Refresh on every update, including motion after a hit and disappearing targets.
+      for (const mat of [material, burst?.material]) {
+        if (!mat) continue;
+        mat.uniforms.protect.value = receiver?.alive && (field || s.impact) ? 1 : 0;
+        if (receiver?.alive) {
+          const center = mat.uniforms.receiver.value.fromArray(receiver.position);
+          center.y += .95;
+        }
+      }
       const elapsed = s.tick - state.tick;
       const t = still ? 0.4 : elapsed / 30;
       const age = s.impact ? s.tick - s.impact.tick : -1;

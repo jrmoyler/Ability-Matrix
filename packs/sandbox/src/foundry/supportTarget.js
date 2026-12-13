@@ -32,7 +32,9 @@ export function createSupportTarget(app) {
       const direction = app.camera.getWorldDirection(new T.Vector3());
       direction.y = 0;
       if (!direction.lengthSq()) direction.z = -1;
-      marker.position.fromArray(caster.position).addScaledVector(direction.normalize(), 3);
+      // Keep the aid target clear of the caster at the same three-metre range.
+      direction.normalize().applyAxisAngle(new T.Vector3(0, 1, 0), -Math.PI / 6);
+      marker.position.fromArray(caster.position).addScaledVector(direction, 3);
       marker.position.y = 0;
       ally = manager.upsertEntity({ id, teamId: caster.teamId, position: marker.position.toArray(), health: 5 });
       ally.health = 2;

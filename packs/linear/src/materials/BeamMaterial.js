@@ -398,7 +398,7 @@ const BEAM_FRAGMENT = /* glsl */ `
         float pulse = 0.5 + 0.5 * sin((vT * uCoilPulseFreq - uTime * uCoilPulseSpeed) * TAU);
         color = mix(uColorCoilEdge, uColorCoil, profile);
         color += uColorCore * pulse * profile * uCoilPulse;
-        alpha = profile * mix(1.0 - clamp(uCoilPulse, 0.0, 0.9) * 0.5, 1.0, pulse);
+        alpha = profile * (.42 + .58 * smoothstep(.02, .5, vT)) * mix(1.0 - clamp(uCoilPulse, 0.0, 0.9) * 0.5, 1.0, pulse);
 
       #else                                               /* the shock discs */
         float band = 1.0 - abs(vBand * 2.0 - 1.0);

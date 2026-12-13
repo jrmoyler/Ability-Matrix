@@ -3,6 +3,27 @@
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, ShaderMaterial } from 'three';
 import { ELEMENT_IDS } from '../combat/ucsm/ontology.js';
 
+// Project the upright receiver onto the plane normal to the fragment ray.
+// Only material between the camera and that body loses opacity. The rear
+// silhouette, contact print and unrelated environmental reactions stay intact.
+export const receiverVisibility = /* glsl */ `
+  uniform vec4 uReceiver;
+  float foregroundVisibility(vec3 pointView) {
+    if (uReceiver.w < .5) return 1.;
+    vec3 ray = isOrthographic ? vec3(0.,0.,-1.) : normalize(pointView);
+    vec3 up = viewMatrix[1].xyz;
+    vec3 base = (viewMatrix * vec4(uReceiver.xyz,1.)).xyz + .34 * up;
+    vec3 lateral = up - ray * dot(up, ray);
+    float height = clamp(dot(pointView - base, lateral) / max(.0001,dot(lateral,lateral)), 0., 1.32);
+    vec3 gap = base + height * up - pointView;
+    float depth = dot(gap,ray);
+    float radius = length(gap - depth * ray);
+    float shield = (1. - smoothstep(.265,.57,radius)) * smoothstep(0.,.15,depth);
+    // Closed forms can stack many transparent faces over the same pixel.
+    return mix(1., .012, shield);
+  }
+`;
+
 const trajectories = {
   // Released sparks cool into low, drifting ash.
   fire: `float plume = (1.-t)*(1.-t);
@@ -135,6 +156,7 @@ const body = ELEMENT_IDS.map((element,index) => {
 const vertexShader = /* glsl */ `
   uniform float uAge,uStill,uRole,uEnergy,uDialect,uLink;
   varying float vContour,vAcross,vFade,vGlow,vStrand;
+  varying vec3 vPointView;
   vec3 pathAt(float t,float i,float r,out float width,out float glow){
     vec2 d=vec2(cos(i*2.39996),sin(i*2.39996)), s=vec2(-d.y,d.x);
     vec2 q=vec2(0.);float h=.08;
@@ -179,15 +201,18 @@ const vertexShader = /* glsl */ `
     vFade=smoothstep(0.,.09,life)*(1.-smoothstep(.8,1.,life))*(.38+.62*tip);
     if(uLink>0. && i>=3.) vFade*=.45;
     vStrand=r;
+    vPointView=mv.xyz;
     gl_Position=projectionMatrix*mv;
   }`;
 const fragmentShader = /* glsl */ `
   uniform vec3 uBody,uHot,uDark;
   uniform float uFade;
+  ${receiverVisibility}
   varying float vContour,vAcross,vFade,vGlow,vStrand;
+  varying vec3 vPointView;
   void main(){
     float feather=1.-smoothstep(.58,1.,abs(vAcross));
-    float alpha=feather*vFade*uFade;
+    float alpha=feather*vFade*uFade*foregroundVisibility(vPointView);
     if(alpha<.012) discard;
     float crest=pow(max(0.,1.-abs(vAcross)),2.);
     vec3 base=mix(uDark,uBody,.32+.48*vStrand);
@@ -199,7 +224,7 @@ const fragmentShader = /* glsl */ `
 
 export function createReactionAccent(geometry,u) {
   const material=new ShaderMaterial({vertexShader,fragmentShader,side:DoubleSide,
-    uniforms:{uLink:u.uLink,uAge:u.uAge,uStill:u.uStill,uRole:u.uRole,uEnergy:u.uEnergy,
+    uniforms:{uReceiver:u.uReceiver,uLink:u.uLink,uAge:u.uAge,uStill:u.uStill,uRole:u.uRole,uEnergy:u.uEnergy,
       uFade:u.uFade,uBody:u.uBody,uDark:u.uDark,uHot:u.uHot,uDialect:{value:0}},
     transparent:true,depthWrite:false,forceSinglePass:true});
   const mesh=new Mesh(geometry,material);
