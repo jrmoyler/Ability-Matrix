@@ -156,3 +156,26 @@ test('launch volumes clear the caster’s knees and full-height impact shells re
   }
   fx.dispose();
 });
+
+test('counter returns keep overlapping vapour below the knees and respect displaced footprints', () => {
+  const fx = new ElementVolumetrics({});
+  const layers = [];
+  fx.spawn = (layer, x, z, radius) => layers.push({ layer, x, z, radius });
+  for (const element of Object.keys(VOLUME_PROFILES)) {
+    const event = { mechanic: 'counter', element, position: [1, 0, -3] };
+    layers.length = 0;
+    fx.observe({ ...event, type: 'hit' });
+    assert.ok(layers.length > 0);
+    assert.deepEqual([layers[0].x, layers[0].z], [1, -3]);
+    fx.observe({ ...event, type: 'terrain-impact', shape: { kind: 'disc', x: 0, z: -5, r: 4 } });
+    assert.deepEqual([layers.at(-1).x, layers.at(-1).z], [0, -5]);
+    for (const { layer, radius } of layers) {
+      const top = radius * layer.size[1] * (layer.lift + layer.grow) + Math.max(0, layer.rise) * layer.life;
+      assert.ok(top < 0.5 && layer.gain <= 0.34, element);
+    }
+    layers.length = 0;
+    fx.observe({ ...event, mechanic: 'stance', type: 'hit' });
+    assert.deepEqual(layers.map(l => l.layer), volumeLayers(element, 'hit'));
+  }
+  fx.dispose();
+});

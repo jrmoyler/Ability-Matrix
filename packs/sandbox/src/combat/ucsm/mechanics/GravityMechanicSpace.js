@@ -24,7 +24,11 @@ const BENT = {
     reversal: { r: 2.6, set: { gsDepth: 1.15, gsPit: 0.14, gsThroat: 0.22, gsRing: 0.8, gsRingSize: 1.2, gsRingHeight: 1.0, gsFlow: 1.3, gsGlow: 2.4 } }
   },
   'mechanics/stance/singularity-sovereign': {
-    stance: { r: 3.3, set: { gsDepth: 0.7, gsRing: 0.6, gsRingSize: 1.6, gsRingHeight: 1.6, gsDisc: 0.5, gsCore: 0.35, gsFlow: 0.5 } },
+    // Suspend the dark core above the head, with a dim, sparse field at the feet.
+    stance: { r: 2.1, set: {
+      gsDepth: 0.45, gsRings: 4, gsSpokes: 10, gsGlow: 0.48, gsColorB: '#ad93ef',
+      gsMassSize: 0.67, gsLens: 0.36, gsRing: 0.84, gsRingSize: 0.73, gsRingHeight: 2.85, gsDisc: 0.45, gsCore: 0.72, gsFlow: 0.5
+    } },
     finisher: { r: 4.4, set: { gsDepth: 1.1, gsPit: 0.1, gsRing: 0.7, gsRingSize: 1.8, gsRingHeight: 1.6, gsFlow: 1.2 } },
     reversal: { r: 3.4, set: { gsDepth: 0.9, gsRing: 0.6, gsRingSize: 1.5, gsRingHeight: 1.5 } }
   },

@@ -306,14 +306,20 @@ export class ElementVolumetrics {
   observe(event) {
     if (!this.enabled || !event?.element || !Array.isArray(event.position)) return;
     const [x, , z] = event.position;
+    const counter = event.mechanic === 'counter';
     const mine = event.castId && this.own.has(event.castId);
     switch (event.type) {
       case 'cast-start':
         if (!mine) this.burst(event.element, 'cast', x, z, EVENT_RADIUS.cast);
         break;
-      case 'terrain-impact':
-        if (!mine) this.burst(event.element, 'impact', x, z, Math.min(2.6, Math.max(1, (event.shape?.r ?? EVENT_RADIUS.impact) * 0.7)));
+      case 'terrain-impact': {
+        if (mine) break;
+        const radius = Math.min(2.6, Math.max(1, (event.shape?.r ?? EVENT_RADIUS.impact) * 0.7));
+        // Backdraft's footprint lies past the attacker, away from the guard.
+        if (counter) this.counterContact(event.element, 'impact', event.shape?.x ?? x, event.shape?.z ?? z, radius);
+        else this.burst(event.element, 'impact', x, z, radius);
         break;
+      }
       case 'hit': {
         // Without a cast identity, only the global volume pool bounds these hits.
         if (event.castId != null) {
@@ -321,7 +327,8 @@ export class ElementVolumetrics {
           if (n >= MAX_HITS_PER_CAST) break;
           this.hitsPerCast.set(event.castId, n + 1);
         }
-        this.burst(event.element, 'hit', x, z, EVENT_RADIUS.hit);
+        if (counter) this.counterContact(event.element, 'hit', x, z, EVENT_RADIUS.hit);
+        else this.burst(event.element, 'hit', x, z, EVENT_RADIUS.hit);
         break;
       }
       case 'status':
@@ -351,6 +358,19 @@ export class ElementVolumetrics {
     this.spawn({ ...layersB[0], gain: gain * .55, kind: VOLUME_KIND.SHELL, grow: 2.6, life: 0.9, core: layersA[0].core, density: layersB[0].density * k }, x, z, r);
     const slab = layersB.find((l) => l.kind === VOLUME_KIND.SLAB) ?? layersA.find((l) => l.kind === VOLUME_KIND.SLAB);
     if (slab) this.spawn({ ...slab, gain: gain * .85, core: layersA[0].core, density: slab.density * k }, x, z, r);
+  }
+
+  // Primary, splash and footprint can overlap under the return sculpture.
+  // Keep their vapour below the knees, even on a point-blank interception.
+  counterContact(element, event, x, z, radius) {
+    for (const layer of volumeLayers(element, event)) {
+      const [sx, sy, sz] = layer.size;
+      this.spawn({
+        ...layer, size: [sx, Math.min(sy, 0.2 / radius), sz],
+        lift: 0.5, rise: Math.min(0.1, layer.rise), grow: Math.min(1.5, layer.grow),
+        life: Math.min(0.55, layer.life), gain: event === 'hit' ? 0.34 : 0.18
+      }, x, z, radius);
+    }
   }
 
   /** Every layer of one event, at one place. */

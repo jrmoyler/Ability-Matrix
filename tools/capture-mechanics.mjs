@@ -11,6 +11,8 @@ import { applyCaptureShadowBudget } from './capture-shadow-budget.mjs';
 import { createServer, preview } from '../packs/sandbox/node_modules/vite/dist/node/index.js';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { counterPracticeHit } from '../packs/sandbox/src/combat/ucsm/mechanics/CounterWave.js';
+import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from '../packs/sandbox/src/combat/ucsm/mechanics/presets.js';
 import { stageWeaveCrowd } from './weave-crowd-fixture.mjs';
 import { resolve, join } from 'node:path';
 
@@ -58,7 +60,7 @@ try {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
-  await page.goto(server.resolvedUrls.local[0] + '?hud=0', { waitUntil: 'domcontentloaded' });
+  await page.goto(server.resolvedUrls.local[0] + '?hud=0&warm=0&shotBackend=webgl2', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.matrix?.selectMechanic && window.app?.duel, null, { timeout: 120000 });
   await page.evaluate(async (crowded) => {
     app.stop();
@@ -74,6 +76,7 @@ try {
         count: 6, formation: 'line', mix: { standard: 2, armored: 2, caster: 2, runner: 0, giant: 0 }
       });
     }
+    window.captureOrigin = app.character.position.clone();
     app.dummies.reset();
     app.environment.sun.shadow.mapSize.set(512, 512);
     app.environment.sun.shadow.map?.dispose();
@@ -187,6 +190,9 @@ try {
   for (const { uid, family, id, element } of (pickerOnly || audioOnly ? [] : moves)) {
     await page.evaluate(() => {
       matrix.clear();
+      // Teleports persist after clearEffects. Restore the initial position and
+      // keep False Opening's destination clear for the next terrain placement.
+      app.character.position.copy(window.captureOrigin);
       app.combat.manager.setAlive('practice-attacker', false);
       app.paused = false;
       captureSteps(180); // Retire UCSM reaction footprints, strike feedback and pooled lights.
@@ -296,7 +302,10 @@ try {
         await frame(id, family, 'sustained');
       }
       if (family === 'counter' || family === 'stance') {
-        await page.evaluate(({ uid, family, crowded }) => {
+        const practice = family === 'counter'
+          ? counterPracticeHit(MECHANIC_VARIANTS[uid] ?? MECHANIC_PRESETS.counter)
+          : null;
+        await page.evaluate(({ family, crowded, practice }) => {
           const s = app.combat.mechanics.systems, m = s.m;
           // In the crowd the counter returns to a rendered, registered arena opponent.
           // Solo captures seed a practice owner at a matched point.
@@ -309,23 +318,23 @@ try {
           }
           const held = s.stance.active.get('caster'), preset = held && s.preset(held);
           if (family === 'stance') m.entities.get('caster').shields = 50;
-          const slug = uid.split('/').at(-1);
-          const threat = slug === 'vacuum-riposte' ? 'melee' : slug === 'stellar-return' ? 'projectile' : 'pulse';
-          // Match the held stance so the practice hits measure its bank.
-          // A cross-element reaction can kill the caster through the shield.
-          const element = preset?.element ?? (slug === 'antivenom-paradox' ? 'poison' : 'fire');
+          // Use the practice controls' authored threat, including rush-only guards.
+          // Match the held stance so cross-element reactions cannot deplete its shield.
+          const hit = practice ?? {
+            element: preset.element, tags: ['pulse'],
+            damage: Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02)
+          };
           const count = family === 'stance' ? 3 : 1;
           for (let i = 0; i < count; i++) {
             m.submit({ type: 'hit', ownerId: attacker, teamId: 'targets', targetIds: ['caster'],
-              damage: preset ? Math.min(10, preset.bankCap / preset.reduction / 3 + 0.02) : 0.4,
-              abilityUid: 'practice/strike', element, tags: [threat], sourcePosition: m.entities.get(attacker).position });
+              abilityUid: 'practice/strike', ...hit, sourcePosition: m.entities.get(attacker).position });
             captureSteps(3);
           }
           if (held) {
             captureSteps(40);
             if (held.bank < preset.bankCap - 0.001) throw Error('Incomplete stance bank ' + held.bank);
           }
-        }, { uid, family, crowded });
+        }, { family, crowded, practice });
         if (family === 'stance') {
           await frame(id, 'stance', 'charged');
           await page.evaluate((uid) => { matrix.selectMechanic(uid); captureSteps(6); }, uid);
