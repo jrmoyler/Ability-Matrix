@@ -284,7 +284,7 @@ export class ElementVolumetrics {
     this.enabled = new URLSearchParams(globalThis.location?.search ?? '').get('volumes') !== '0';
     this.intensity = 1;
     this.trails = true;
-    this.steps = lowQuality ? 12 : 20;
+    this.steps = app.renderer?.budget?.lean ? 6 : lowQuality ? 12 : 20;
     this.reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.group = new Group();

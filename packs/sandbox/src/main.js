@@ -103,7 +103,10 @@ async function boot() {
       }
     });
     const genesisRecorder = new ReplayRecorder(genesisEngine);
-    const genesisOverlay = new WorldStateOverlay(genesisEngine, { device: navigator });
+    const genesisOverlay = new WorldStateOverlay(genesisEngine, {
+      device: navigator,
+      textureSize: app.renderer.budget.lean && app.renderer.budget.software ? 48 : null
+    });
     app.ground.attachWorldState(genesisOverlay);
     const genesisPanel = new WorldStateDebugPanel({
       app,

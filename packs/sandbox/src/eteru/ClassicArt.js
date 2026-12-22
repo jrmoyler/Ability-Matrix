@@ -21,8 +21,31 @@ const accents = new Map([
   ['aura', [808, 848]],
   ['flame', [934]],
   ['wall', [806]],
-  ['splash', [71, 206, 902]],
-  ['fireflies', [64]]
+  ['splash', [71, 902]],
+  ['ripple', [206]],
+  ['shards', [3, 16, 36, 214]],
+  ['leaves', [228, 237]],
+  ['bolt', [99]],
+  ['sparks', [56, 264, 296]],
+  ['bubbles', [20]],
+  ['fireflies', [64, 569, 594]],
+  ['crack', [960]],
+  ['sparks', [315]],
+  ['flame', [975]],
+  ['trail', [993]],
+  ['runes', [672,696,725,732,758,799]],
+  ['wave', [780]],
+  ['sparks', [785,788,798]],
+  ['trail', [735,738,746]],
+  ['stars', [707,748]],
+  ['stars', [630,693]],
+  ['wave', [674,690]],
+  ['shards', [319, 342, 428, 455, 492, 558, 579, 585, 598]],
+  ['crack', [326, 466, 497, 551, 588]],
+  ['bolt', [516, 533, 539, 542]],
+  ['ripple', [383, 385, 387, 408, 414, 479, 500, 546]],
+  ['trail', [323, 394, 396, 397]],
+  ['sparks', [436, 449, 495, 522, 549]]
 ].flatMap(([kind, ids]) => ids.map(id => [id, kind])));
 
 const scale = new Map([
@@ -83,6 +106,10 @@ export function classicArt(source, createVFX) {
   else if (kind === 'trail' && id !== 970) state.scale *= scale.get(id) ?? 1.18;
   else state.scale *= scale.get(id) ?? 1;
 
+  if (id === 977) state.subject = 'cloud';
+  if (id === 206) state.colors = ['#844527', '#ffb04f', '#fff0ad'];
+  if (id === 228) state.colors = ['#764122', '#dba563', '#fff1cf'];
+  if (id === 237) state.colors = ['#164531', '#7ba444', '#ccf598'];
   if (id === 439) state.colors = ['#3c2116', '#ff7113', '#ffe42c'];
   if (id === 845) state.dismissShield = true;
   if (id === 802 || id === 818 || id === 841) state.discShield = true;

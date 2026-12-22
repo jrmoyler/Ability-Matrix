@@ -47,6 +47,12 @@ export function resolveEteruLanding(adapter, row, meta, point, radius) {
     const [effect] = eteruEffects(row, row.duration);
     switch (action) {
       case 'dash': app.locomotion.requestDash(); break;
+      case 'terrain': {
+        const [x, , z] = caster.position;
+        manager.submit({ ...event, type: 'terrain-impact', position: [x,0,z],
+          shape: {kind: 'disc', x, z, r: 2.2}, durationTicks: manager.ticksFor(effect.duration) });
+        break;
+      }
       case 'ward':
       case 'sanctuary':
         // Refresh a ward without stacking it or consuming a stronger shield.

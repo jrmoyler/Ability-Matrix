@@ -1,6 +1,6 @@
 # Eteru combat balance
 
-Every [catalog row](../presets/eteru/catalog.json) carries its own power and cooldown. The 3,748 aimed casts also carry travel speed. For the 213 ground effects with upstream contact markers, the visual timeline reaches the first authored contact on landing. Self effects continue to track the caster.
+Every [catalog row](../presets/eteru/catalog.json) carries its own power and cooldown. The 3,747 aimed casts also carry travel speed. For the 213 ground effects with upstream contact markers, the visual timeline reaches the first authored contact on landing. Self effects continue to track the caster.
 
 ## What changes in a duel
 
@@ -8,7 +8,7 @@ Every [catalog row](../presets/eteru/catalog.json) carries its own power and coo
 - All 18 ultimates share one timer, including the heal World Reborn. Self actions share recovery by function. Dash and haste share a timer, as do sanctuary and wards.
 - A single attack can spend its damage once against the wizard. A parry or protected frame also consumes the contact. A volley keeps its visual sequence.
 - Shield refreshes preserve a stronger existing ward. Healing stops at maximum health. Focus cannot refund itself or another focus ability. The strongest active speed bonus and the strongest active reach bonus apply until their respective casts end.
-- The CPU uses its existing difficulty damage multiplied by the attack's power divided by 35, rounded to whole HP. The same amount enters the shield and damage calculation. CPU loadouts continue to use direct attacks.
+- In [competitive bot duels](eteru-duels.md), the Eteru attack baseline is 10 HP for Apprentice, 20 HP for Adept and 24 HP for Archmage. The CPU multiplies this by the attack’s power divided by 35 and rounds to whole HP. The same amount enters the shield and damage calculation. CPU loadouts continue to use direct attacks.
 
 In the spellbook, search for `#1083` to try Winter’s Point ×3 at 36.3 HP per hit and a 3.30 second cooldown. Compare `#4926` Angel Strike at 72.5 HP and 10.06 seconds. `#962` World Reborn restores up to 24.2 duel HP every 9.90 seconds. These are defaults before passive modifiers, reactions and editor overrides.
 
@@ -18,7 +18,7 @@ The [offline solver](../scripts/eteru-balance.mjs) reads each upstream recipe’
 
 Each of the 2,868 direct attacks faces 75 trajectories at 60 Hz. Three distances cross five lateral offsets with five movement speeds, including stationary targets. The simulation uses the native ability front, swept capsule or landing disc, body radius and 0.16 second post-landing window. A slower or harder hit can deliver more damage within its Matrix role budget. Every direct hit stays below even the apprentice's 90 HP. The solver prices a longer reach, wider landing circle and more available elemental reactions into recovery.
 
-The table shows the range of **weighted damage per second** on a separate 30 Hz grid with different distances, speeds, offsets and response timing. Each target contributes at most one hit. The model gives equal weight to a clean hit and the grid’s average hit rate, then multiplies by area, reach and reaction factors. Each column uses the same validation paths and weights. The earlier defaults come from commit `4533f9c`.
+The table shows the range of **weighted damage per second** on a separate 30 Hz grid with different distances, speeds, offsets and response timing. Each target contributes at most one hit. The model gives equal weight to a clean hit and the grid’s average hit rate, then multiplies by area, reach and reaction factors. Each column uses the same validation paths and weights. The earlier defaults come from commit `4533f9c`. Both columns apply the current element assignments to keep the reaction weights comparable. Reassigning 293 elements since `ec13f1a` changed 233 cooldowns and eight power values through the same solver. Moving #536 Fingertip Sparks from ground targeting to the casting hand recalculated one more cooldown. Its reactive field now starts at the caster.
 
 | Attack group | Casts | Earlier | Tuned | Direct duel HP |
 | --- | ---: | ---: | ---: | ---: |
@@ -51,4 +51,4 @@ node --test tests/eteru-balance.test.mjs tests/eteru-runtime.test.mjs
 node tools/check-eteru-combat.mjs
 ```
 
-The tests replay all rows through the duel damage or utility landing code, check CPU damage against a shield and check the default values against each vendored recipe. The model measures isolated casts against simulated paths. Cover, team formations, player skill, passives, combinations and repeated casts in a real match can change outcomes. Competitive win rates require playtesting.
+The tests replay all rows through the duel damage or utility landing code, check CPU damage against a shield and check the default values against each vendored recipe. The model measures isolated casts against simulated paths. Cover, team formations, player skill, passives, combinations and repeated casts in a real match can change outcomes. See the [mirrored bot matches](eteru-duels.md) for competitive simulations. Human win rates remain unmeasured.

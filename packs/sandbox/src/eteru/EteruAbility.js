@@ -26,7 +26,7 @@ export class EteruAbility extends Ability {
     this.self = this.row.cast === 'self';
     this.line = this.row.cast === 'line';
     this.reduced = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    this.fx = this.makeVisual({ reducedMotion: this.reduced, mobile: !!globalThis.matchMedia?.('(pointer: coarse)').matches });
+    this.fx = this.makeVisual({ budget: this.ctx.budget, reducedMotion: this.reduced, mobile: !!globalThis.matchMedia?.('(pointer: coarse)').matches });
     this.group.add(this.fx.group);
     if (!this.group.parent) this.ctx.scene.add(this.group);
     this.spans = this.line && this.fx.alignSpan?.(this.length / this.config.scale);
@@ -43,6 +43,13 @@ export class EteruAbility extends Ability {
     else if (!this.line) this.pointAt(1, this.group.position);
     else if (this.spans) this.group.position.copy(this.origin);
     else this.group.position.copy(this.position);
+    // Pin the rear of continuous beams at the hand. Their front follows
+    // the real travel clock, including casts shortened by a collision.
+    if (this.fx.beamWidth) {
+      const reach = this.origin.distanceTo(this.group.position);
+      this.fx.fitBeam(reach / this.group.scale.x);
+      this.group.position.copy(this.origin);
+    }
     this.group.updateMatrix();
     this.fx.update(Math.min(1, fraction) * this.fx.duration);
   }
@@ -57,7 +64,8 @@ export class EteruAbility extends Ability {
   onDestroy() {
     if (this.fx) {
       this.group.remove(this.fx.group);
-      this.fx.dispose();
+      if (this.ctx.retireVisual) this.ctx.retireVisual(this.fx);
+      else this.fx.dispose();
       this.fx = null;
     }
     // Dormant pools must not add thousands of nodes to scene traversal.

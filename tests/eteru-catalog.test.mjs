@@ -71,7 +71,8 @@ test('offense and negative statuses require targets, while buffs and cues stay o
     attack: ['line','zone'], debuff: ['zone'], environment: ['zone'], ambient: ['zone'],
   };
   for (const a of rows) {
-    assert(modes[a.role]?.includes(a.cast), a.uid);
+    if (a.uid === 'eteru/536') assert.equal(a.cast, 'self', 'Fingertip Sparks follows the casting hand');
+    else assert(modes[a.role]?.includes(a.cast), a.uid);
     assert(a.cooldown > 0 && a.duration > 0, a.uid);
     assert.equal(a.castAnim, { line:'cast3', zone:'cast2', self:'cast1' }[a.cast]);
     assert((a.cast === 'self' && a.range === 0 && a.minRange === 0) ||
@@ -115,5 +116,85 @@ test('VFX labels and gameplay intent remain independently inspectable for ambigu
   ]) {
     const a = lookup(id);
     assert.deepEqual([a.school, a.element], [school, element], a.label);
+  }
+});
+
+test('the 40 elemental clashes use the material released at contact', () => {
+  const clashes = rows.filter(row => row.sourceKind === 'conflux');
+  assert.equal(clashes.length, 40);
+  for (const row of clashes) {
+    const source = byId.get(Number(row.id));
+    const phase = source.phases[3][1];
+    // Each discharge and each fountain has the same payload, even when
+    // the cast opens with ice, blades, plants, or an orbit.
+    if (phase === 'Discharge') assert.equal(row.element, 'storm', row.label);
+    if (phase === 'Fountain') assert.equal(row.element, 'water', row.label);
+    if (phase === 'Crystallisation') {
+      assert.equal(row.element, [4682, 4686, 4696].includes(+row.id) ? 'frost' : 'crystal', row.label);
+    }
+  }
+  assert.deepEqual(clashes.filter(r => r.school === 'Fire').map(r => r.element),
+    ['water', 'storm', 'fire', 'wind', 'light']);
+  assert.equal(lookup(4720).element, 'gravity', 'two suns collapse into a singularity');
+});
+
+test('the depicted action distinguishes similar colors, names and source families', () => {
+  const checks = {
+    gravity: [200, 661, 2819, 4140, 4877], // Reverse Gravity appears in two schools
+    sound: [365, 516, 2973],              // sonic cone, pressure ring, organ
+    tech: [366, 3630, 4650],
+    force: [321, 834, 4173, 4850],        // Azure describes the blade color
+    crystal: [219, 2893, 4847, 4856],
+    frost: [478, 4896],                   // Crystal Bloom and Glass Orchard are both ice
+    time: [3364, 3515, 3567, 3869],
+    storm: [3829, 4468, 4844, 4916],      // red forks and gold arrows still conduct
+    fire: [3820, 4846, 4863],
+    nature: [4374, 4380, 4515],
+    motion: [3012, 3020, 4358],
+    wind: [2956, 4073],
+    illusion: [4081, 4086],
+    holy: [3974, 4269, 4869],
+  };
+  for (const [element, ids] of Object.entries(checks)) {
+    for (const id of ids) assert.equal(lookup(id).element, element, lookup(id).label);
+  }
+  for (let id = 1791; id <= 1800; id++) {
+    assert.equal(lookup(id).element, 'water', 'steam in ' + lookup(id).label);
+  }
+});
+
+test('the published roster and role counts match all live entries', () => {
+  const guide = readFileSync(new URL('../docs/eteru.md', import.meta.url), 'utf8');
+  for (const { id, label } of ELEMENT_GROUPS) {
+    const count = rows.filter(row => row.element === id).length;
+    assert.ok(guide.includes(`| ${label} | ${count} |`), label);
+  }
+  for (const [role, group] of Object.entries(Object.groupBy(rows, row => row.role))) {
+    const label = role[0].toUpperCase() + role.slice(1);
+    assert.ok(guide.includes(`| ${label} | ${group.length.toLocaleString('en-US')} |`), role);
+  }
+});
+
+test('arena review links every ID to three samples per attempt and keeps retakes auditable', () => {
+  const base = new URL('../docs/eteru-review/', import.meta.url);
+  const lines = readFileSync(new URL('arena.csv', base), 'utf8').trimEnd().split('\n').slice(1);
+  assert.equal(lines.length, rows.length);
+  const sheets = new Set();
+  lines.forEach((line, index) => {
+    const row = rows[index];
+    const quote = s => /[",]/.test(s) ? '"' + s.replaceAll('"','""') + '"' : s;
+    const prefix = [row.id,quote(row.label),row.element,''].join(',');
+    assert.ok(line.startsWith(prefix),row.uid);
+    const [initial,latest,attempts] = line.slice(prefix.length).split(',',3).map(Number);
+    assert.ok(initial >= 0 && initial <= 10 && latest >= 0 && latest <= 10, row.uid);
+    assert.ok(initial >= 8.5 || attempts >= 2,row.uid);
+    const files = line.match(/arena\/[\w-]+\.webp/g) ?? [];
+    assert.equal(files.length,attempts,row.uid);
+    assert.equal(line.match(/(?:travel|impact|fade)@[0-9.]+/g)?.length,3*attempts,row.uid);
+    for (const file of files) sheets.add(file);
+  });
+  for (const file of sheets) {
+    const header = readFileSync(new URL(file,base)).subarray(8,12).toString();
+    assert.equal(header,'WEBP',file);
   }
 });

@@ -374,6 +374,9 @@ export function installMatrixBridge(app, packId = 'sandbox') {
 
   if (params.get('hud') === '0') {
     document.documentElement.classList.add('matrix-embedded');
+    // The outer controls replace both panels below. Do not walk the
+    // particle pools of every hosted renderer to populate invisible stats.
+    if (app.hud) app.hud.embedded = true;
     const style = document.createElement('style');
     style.textContent = '.matrix-embedded .hud__abilities, .matrix-embedded .hud__panel { display: none !important; }';
     document.head.appendChild(style);

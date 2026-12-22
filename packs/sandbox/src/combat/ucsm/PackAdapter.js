@@ -173,7 +173,8 @@ export class PackAdapter {
   /** Expansion queries must not find disabled or removed sandbox bodies. */
   _expansionTargetable(id) {
     const dummy = this._byId.get(id);
-    return !dummy || (settings.dummies.enabled && this.app.dummies.slots.some((slot) => slot.dummy === dummy));
+    // An external duel opponent remains active with the practice formation hidden.
+    return !dummy || this.app.dummies.slots.some(slot => slot.dummy === dummy && (slot.external || settings.dummies.enabled));
   }
 
   /** Hosted runtimes load lazily; wrap each the first time it is seen. */

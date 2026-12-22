@@ -128,3 +128,23 @@ test('software evidence reproduces its summaries and reports the actual shadow a
     }
   }
 });
+
+test('arena performance profile reports first use and replay without skipping slow draws', () => {
+  const path = new URL('../docs/eteru-performance/arena-performance-mode.json', import.meta.url);
+  const {setup, runs, target} = JSON.parse(readFileSync(path));
+  assert.equal(setup.classification,'software');
+  assert.equal(setup.quality,'performance');
+  assert.equal(setup.shadows,false);
+  assert.ok(setup.combat && setup.canvas[0]*setup.canvas[1] <= 68000);
+  assert.equal(runs.length,2);
+  assert.equal(target,30);
+  for (const run of runs) {
+    assert.deepEqual(run.map(r=>r.scene),scenes.map(s=>s.name));
+    for (const [i,row] of run.entries()) {
+      assert.deepEqual(row.summary,summarize(row.samples,target));
+      assert.equal(row.cleared.active,0);
+      assert.equal(row.summary.peakActive,scenes[i].ids.length);
+      assert.ok(row.samples.every(s=>s.calls > 0 && s.triangles > 0));
+    }
+  }
+});

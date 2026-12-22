@@ -1,4 +1,6 @@
-# Eteru visual review
+# Eteru isolated visual review
+
+See the [later arena review](arena.md) for individual grades and in-game retakes.
 
 This is a provisional review of three poses per effect at a fixed distance. Reviewers examined silhouettes, lighting and material separation, composition, changes between poses and the clarity of the gesture. The scores are judgments by the agents working on the effects. A score below 8.5 triggered a revision and another look at all three poses.
 

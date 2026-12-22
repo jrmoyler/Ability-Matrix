@@ -8,7 +8,7 @@ const [site, output] = process.argv.slice(2);
 if (!site || !output) throw Error('Expected a staged site URL and output JSON path');
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE,
-  args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+  args: ['--disable-gpu-compositing', '--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
 });
 try {
   const page = await browser.newPage({
@@ -17,7 +17,8 @@ try {
   page.on('pageerror', err => console.error(err.message));
   await page.goto(new URL('performance/', site).href);
   await page.selectOption('#environment', 'emulated');
-  await page.selectOption('#duration', 'single');
+  const replay = process.argv.includes('--replay');
+  await page.selectOption('#duration', replay ? 'replay' : 'single');
   await page.uncheck('#warm');
   await page.fill('#model', 'Playwright touch emulation · headless Chromium');
   await page.click('form button');
@@ -30,15 +31,18 @@ try {
   const { setup, runs } = report;
   assert.equal(setup.classification, 'software');
   assert.ok(setup.combat && setup.coarsePointer && setup.catalogCount === 4930);
-  assert.deepEqual(setup.shadowMap, [2048, 2048]);
-  assert.equal(runs.length, 1);
-  assert.deepEqual(runs[0].map(r => r.receipts.map(s => s.uid)), scenes.map(s => s.ids.map(id => 'eteru/' + id)));
-  for (const { samples, summary, cleared } of runs[0]) {
-    assert.ok(samples.length >= 5 && samples.every(s => s.calls && s.triangles));
-    assert.ok(summary.elapsedMs >= 2999);
-    assert.equal(cleared.active, 0);
+  assert.equal(setup.quality, 'performance');
+  assert.equal(setup.shadows, false);
+  assert.equal(runs.length, replay ? 2 : 1);
+  for (const run of runs) {
+    assert.deepEqual(run.map(r => r.receipts.map(s => s.uid)), scenes.map(s => s.ids.map(id => 'eteru/' + id)));
+    for (const { samples, summary, cleared } of run) {
+      assert.ok(samples.length >= 5 && samples.every(s => s.calls && s.triangles));
+      assert.ok(summary.elapsedMs >= 2999);
+      assert.equal(cleared.active, 0);
+    }
+    console.log(setup, run.map(({ scene, summary }) => ({ scene, ...summary })));
   }
-  console.log(setup, runs[0].map(({ scene, summary }) => ({ scene, ...summary })));
 } finally {
   await browser.close();
 }

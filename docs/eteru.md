@@ -2,28 +2,52 @@
 
 Search the spellbook for **#4767** to cast Heart of the Tide, **#1083** to fire Winter’s Point, or **#4926** for Angel Strike. Use **Ultimate moves** for the 18 finishers. A filter can combine the Matrix element with the source category or combat role. An exact number distinguishes variants that share a name. The in-arena book and the outer Matrix picker read the same data.
 
-See [individual combat tuning](eteru-balance.md), [the three-pose review and retakes](eteru-review/README.md) and [the in-arena performance test](eteru-performance.md).
+See [individual combat tuning](eteru-balance.md), [competitive bot results](eteru-duels.md), [the in-arena review and retakes](eteru-review/arena.md) and [the in-arena performance test](eteru-performance.md).
+
+## Spellbook
+
+Start with an element, search by spell name or ID, and narrow the results by role or source category. Stars save favorites across the two books on the same device. The main book pages through 36 cards at a time. Use **Select only** to explore without firing. The standalone drawer keeps **Arm** and **Cast** separate and uses a short list on narrow screens. Artwork loads from local thumbnail sheets.
+
+[Compact casting dock](eteru-review/dock.png) · [Standalone phone drawer](eteru-review/book.png)
 
 ## Roster
 
 The [source revision](https://github.com/SunneV/Eteru-ThreeJS-VFX/tree/3b8ed653adbe334631e3e8b8bbf98122016b8641) contains 4,930 procedural effects. The first 4,804 retain their original release identities. Each row in [the catalog](../presets/eteru/catalog.json) records its source key, renderer kind, text, school, category, scale, duration and stable Matrix UID from `eteru/1` through `eteru/4930`. Use that UID for saves, replays and imports. The arena accepts `?ability=eteru/4926&cast=1` and the outer book accepts `#eteru_4926`.
 
-Eteru supplies the visuals. The Matrix supplies targeting, combat behavior, range, cooldowns, animation selection and role budgets. The [generator](../scripts/eteru-catalog.mjs) maps 14 schools into the existing 23 elements. For example, Ice maps to Frost, Air to Wind and Lightning to Storm. Raw ore, physical strikes and machinery from Metal split between Earth, Force and Tech. ID-specific rules handle effects such as time manipulation, holy magic, sound and glass. The original school is always available for search. A gameplay reassignment keeps the upstream role in `sourceRole`.
+Eteru supplies the visuals. The Matrix supplies targeting, combat behavior, range, cooldowns, animation selection and role budgets. The [generator](../scripts/eteru-catalog.mjs) maps 14 schools into the existing 23 elements. For example, Ice maps to Frost, Air to Wind and Lightning to the internal key `storm`. The book displays Lightning. Raw ore, physical strikes and machinery from Metal split between Earth, Force and Tech. ID-specific rules handle effects such as time manipulation, holy magic, sound and glass. The original school is always available for search. A gameplay reassignment keeps the upstream role in `sourceRole`.
 
 | Element | Casts | Element | Casts | Element | Casts |
 | --- | ---: | --- | ---: | --- | ---: |
-| Fire | 639 | Frost | 402 | Lightning | 360 |
-| Water | 418 | Earth | 337 | Crystal | 33 |
-| Wind | 261 | Sound | 18 | Nature | 341 |
-| Poison | 142 | Light | 311 | Holy | 67 |
-| Cosmic | 247 | Gravity | 24 | Shadow | 345 |
-| Void | 25 | Blood | 199 | Arcane | 360 |
-| Illusion | 33 | Time | 47 | Motion | 26 |
-| Tech | 76 | Force | 219 | **Total** | **4,930** |
+| Fire | 625 | Frost | 378 | Lightning | 366 |
+| Water | 427 | Earth | 333 | Crystal | 54 |
+| Wind | 239 | Sound | 29 | Nature | 335 |
+| Poison | 142 | Light | 275 | Holy | 80 |
+| Cosmic | 261 | Gravity | 52 | Shadow | 322 |
+| Void | 30 | Blood | 184 | Arcane | 329 |
+| Illusion | 45 | Time | 55 | Motion | 41 |
+| Tech | 87 | Force | 241 | **Total** | **4,930** |
+
+### How mixed spells are filed
+
+Each spell has one Matrix element for browsing, combat and reactions. The element follows what the ability delivers. The source school and category remain searchable. A distinct elemental variant keeps its material, so the quartz and frost versions of Rock Splitter appear in Crystal and Frost respectively.
+
+The review changed 293 assignments relative to `ec13f1a`, including 29 of the 40 Elemental Clashes. Each clash family starts with one school but its five outcomes can differ. For example, the Fire family starts with crossing blades. #4701 releases water, #4702 produces lightning, #4703 raises a fire vortex, #4704 cuts with wind and #4705 ends in a burst of light.
+
+| Ability | Source school | Matrix element | Deciding detail |
+| --- | --- | --- | --- |
+| #200 Reverse Gravity | Water | Gravity | Water rises against gravity, matching the pull in #661. |
+| #2973 Icicle Organ | Ice | Sound | A sound wave travels between the icicles. |
+| #4650 Artillery Crown | Nature | Tech | Five cannons fire a coordinated shot. |
+| #4846 Vesper Fire | Blood | Fire | Burning coals shed violet flames. |
+| #4877 Orbit of Glass | Arcane | Gravity | A black hole bends light around an accretion disk. |
+| #4896 Glass Orchard | Ice | Frost | The spires shatter into frost. |
+| #4916 Oxblood Storm | Blood | Lightning | Red electrical forks discharge from a cloud. |
+
+See the [per-ID element and tuning table](eteru-review/balance.csv) for all 4,930 placements.
 
 ## Combat rules
 
-There are 1,325 line casts, 2,423 ground circles and 1,182 self activations. The 18 ultimates remain in their home elements. The shared [gameplay rules](../presets/eteru/gameplay.js) drive the spellbook descriptions and live actions.
+There are 1,325 line casts, 2,422 ground circles and 1,183 self activations. The 18 ultimates remain in their home elements. The shared [gameplay rules](../presets/eteru/gameplay.js) drive the spellbook descriptions and live actions.
 
 | Role | Count | Arena behavior |
 | --- | ---: | --- |

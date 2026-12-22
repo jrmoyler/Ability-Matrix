@@ -48,6 +48,7 @@ function describe(arena) {
     bundle: arena.document.querySelector('script[type="module"][src]')?.getAttribute('src'),
     viewport: [arena.innerWidth, arena.innerHeight], canvas: [gl.drawingBufferWidth, gl.drawingBufferHeight],
     browserDPR: arena.devicePixelRatio, rendererDPR: renderer.getPixelRatio(),
+    quality: app.renderer.budget.lean ? 'performance' : 'cinematic',
     shadows: renderer.shadowMap.enabled, shadowMap: app.environment.sun.shadow.mapSize.toArray(),
     reducedMotion: arena.matchMedia('(prefers-reduced-motion: reduce)').matches,
     coarsePointer: arena.matchMedia('(pointer: coarse)').matches,

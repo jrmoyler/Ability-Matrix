@@ -143,10 +143,20 @@ export function collectionArt(state, createVFX) {
     return fx;
   }
   if (kind === 'plumes') {
+    if (id === 1334) state.density *= 2;
     const wispy = id >= 1333 && id <= 1340 || id >= 1381 && id <= 1388 || id >= 1477 && id <= 1484;
     state.girth = wispy ? 1.62 : id >= 1493 ? 1.45 : 1.07;
     state.stretch = id >= 1445 && id <= 1452 ? .74 : id >= 1493 ? 1.3 : .91;
     lift(state, wispy ? 2.35 : 1.72);
+    if (id >= 1429 && id <= 1436) {
+      state.girth = 1.93;
+      state.stretch = 1.6;
+      state.density *= 1.46;
+      state.colors = ['#517ead','#cee6ff','#ffffff'];
+    }
+    if (id >= 1493 && id <= 1500 || [1365,1366,1373,1374,1375,1376,1378,1437,1438,1453,1454,1456,1459].includes(id)) {
+      return shrapnel(state, createVFX(state), false);
+    }
     if (wispy) {
       const fx = createVFX(state);
       fx.group.traverse(({ material }) => {

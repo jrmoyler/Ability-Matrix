@@ -1,3 +1,4 @@
+import { arenaFloor, simplifyRig, trimRings } from './RenderBudget.js';
 import { activeBonus, duelRecovery } from '../../../../presets/eteru/gameplay.js';
 import { secondPolish } from './secondPolish.js';
 import { firstPolish } from './firstPolish.js';
@@ -168,7 +169,12 @@ export class App {
 
     /* ---- world ---- */
     this.ground = new Ground(this.environment);
+    if (this.renderer.budget.lean) {
+      this.leanFloor = arenaFloor(this.ground.uniforms);
+      this.ground.mesh.material = this.leanFloor;
+    }
     this.dust = new DustMotes();
+    if (this.renderer.budget.lean) this.dust.points.geometry.setDrawRange(0, 480);
     this.contactShadows = new ContactShadows(this.renderer, { size: 2.6, height: 2.4, blur: 2.0 });
 
     this.scene.add(this.ground.mesh, this.dust.points, this.contactShadows.group);
@@ -213,6 +219,7 @@ export class App {
       shake: this.shake,
       flash: this.flash,
       dummies: this.dummies,
+      budget: this.renderer.budget,
       models: this.models
     });
 
@@ -223,6 +230,8 @@ export class App {
     this.character = new SandboxCharacter(this.environment);
     this.scene.add(this.character.root);
     this.abilities.ctx.character = this.character;
+    this.abilities.ctx.retireVisual = fx => this.retireVisual(fx);
+    this.retired = [];
 
     /* ---- the five source engines, hosted on demand ---- */
     /** pack → runtime, once loaded. */
@@ -719,6 +728,21 @@ export class App {
     this.character.castLunge();
   }
 
+  // Three releases a program as soon as its last material goes away.
+  // Keep a short, bounded grace period for the next cast to bind the
+  // shared programs. Nothing in this queue remains in the live scene.
+  retireVisual(fx) {
+    if (this.retired.length >= (this.renderer.budget.software ? 8 : 3)) this.retired.shift().dispose();
+    this.retired.push(fx);
+    clearTimeout(this.releaseTimer);
+    this.releaseTimer = setTimeout(() => this.releaseVisuals(), this.renderer.budget.software ? 45000 : 2500);
+  }
+
+  releaseVisuals() {
+    clearTimeout(this.releaseTimer);
+    for (const fx of this.retired.splice(0)) fx.dispose();
+  }
+
   clearEffects() {
     this.territory?.reset(this.territory.seed);
     this.combat?.mechanics.clear();
@@ -787,6 +811,14 @@ export class App {
     });
 
     // How the caster's body looks at rest; see _keepBodyVisible.
+    if (this.renderer.budget.lean) {
+      const cpu = this.renderer.budget.software;
+      await Promise.all([
+        simplifyRig(this.dummies.source, cpu ? 600 : 2600),
+        simplifyRig(this.character.root, cpu ? 2100 : 6000)
+      ]);
+      this.contactShadows.group.visible = false;
+    }
     this._bodyRest = this.character.root?.scale.clone() ?? null;
 
     await this._precompile(0.85, 0.99);
@@ -1094,18 +1126,33 @@ export class App {
     this.foundryTraining?.update(dt);
 
     this.contactShadows.setPosition(this.character.position.x, this.character.position.z);
-    this.contactShadows.render(this.scene);
+    if (!this.leanFloor) this.contactShadows.render(this.scene);
+    else this.ground.mesh.material = this.ground.uniforms.uWorldDebugMode.value ? this.ground.material : this.leanFloor;
+    const particlesLive = trimRings(this.scene);
 
     /* ---- render ---- */
     // Exactly one cascade shadow update per frame (see Renderer).
     gl.shadowMap.needsUpdate = true;
     this.post.sync(this.elapsed, this.flash);
-    this.post.render();
+    if (this.leanFloor && this.abilities.active.every(a => a.row?.pack === 'eteru') &&
+        ![...this.runtimes.values()].some(rt => rt.active.length)) {
+      // Soft particles and elemental volumes sample the world's depth.
+      if (particlesLive || (this.combat?.volumes?.active && !this.renderer.budget.software)) {
+        this.post._renderDepth();
+      } else if (this.combat?.volumes?.active) {
+        // A software context can depth-test against the main framebuffer.
+        // Do not read stale depth from a previous cinematic or hosted frame.
+        for (const v of this.combat.volumes.live) v.mesh.material.uniforms.uHasDepth.value = 0;
+      }
+      gl.setRenderTarget(null);
+      gl.render(this.scene, this.camera);
+    } else this.post.render();
     // The WebGPU packs (VFX Shots) draw their stacked canvas over this frame.
     this.renderLayers();
     this.rig.clearImpulse();
 
     /* ---- readouts ---- */
+    if (this.hud.embedded) return;
     for (const element of ELEMENTS) {
       this.hud.setCooldown(element, this.cooldowns.get(this.uidOf(element)) ?? 0, settings[element].cooldown);
     }
@@ -1180,6 +1227,7 @@ export class App {
     this.input.dispose();
     this.aim.dispose();
     this.abilities.dispose();
+    this.releaseVisuals();
     for (const runtime of this.runtimes.values()) runtime.dispose();
     this.particles.dispose();
     this.decals.dispose();
@@ -1187,6 +1235,7 @@ export class App {
     this.lights.dispose();
     this.dummies.dispose();
     this.character.dispose();
+    this.leanFloor?.dispose();
     this.ground.dispose();
     this.dust.dispose();
     this.contactShadows.dispose();

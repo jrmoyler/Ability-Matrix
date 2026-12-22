@@ -174,8 +174,7 @@ body:not(.filters-open) .extra-filters { display: none; }
 .card .g :is(svg, .cast-icon, .atelier-icon) { width: 26px; height: 26px; }
 .card .n { font-weight: 600; font-size: 13px; line-height: 1.15; overflow-wrap: anywhere; }
 .card .m { font: 10px var(--mono); color: var(--muted); display: flex; gap: 6px; align-items: center; }
-.eteru-id { color: var(--a); text-align: center; font: 600 11px/1.3 var(--mono); }
-.eteru-id small { display: block; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+.book-art { width: 100%; height: 100%; display: block; border-radius: inherit; }
 .ultimate { color: var(--warn); }
 .card .m { flex-wrap: wrap; }
 .card[data-uid^="eteru/"] .m { display: grid; grid-template-columns: auto 1fr; gap: 4px; font-size: 11px; }
@@ -331,6 +330,90 @@ dialog.guide::backdrop { background: rgba(5, 6, 10, 0.72); backdrop-filter: blur
   .main-controls { justify-content: space-between; }
 }
 body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; border-radius:0; }
+/* The 23 elements share one rail. All secondary selectors fold away. */
+.book { background: #0d1524; --panel: #0d1524; --line: #2b394f; --muted: #afbed3; --panel-2: #121f34; border-color: #434250; }
+.book-title, .element-strip { display: flex; align-items: center; gap: 6px; }
+.book-title { justify-content: space-between; color: #f3d799; }
+.book-title strong { font: 500 24px Georgia, serif; }
+#drawSpell { padding: 4px 8px; border: 1px solid #665639; border-radius: 8px; background: #241f19; font-size: 13px; }
+#drawSpell::before { content: '✦'; margin-right: 6px; }
+#drawSpell:disabled { opacity: .5; }
+#list .discovery { outline: 2px solid #f3d799; outline-offset: -3px; }
+
+.book .chip { outline-offset: -2px; border-radius: 7px; min-height: 34px; padding: 4px 8px; white-space: nowrap; }
+.book .chip[aria-pressed=true]:not(.tone) { background: #263a53; border-color: #586b84; color: #f4f7ff; }
+.book .chip.tone { color: color-mix(in srgb,var(--chip) 58%,white); border-color: var(--line); }
+.book .chip.tone::before { content: ''; display: inline-block; margin-right: 6px; width: 7px; height: 7px; background: var(--chip); border-radius: 50%; vertical-align: 1px; }
+.book .chip.tone[aria-pressed=true] { color: #090e19; background: color-mix(in srgb,var(--chip) 70%,white); }
+.book .chip.tone[aria-pressed=true]::before { background: currentColor; }
+.book .search { background: #080e19; padding: 8px; font-size: 13px; min-height: 40px; text-overflow: ellipsis; }
+#scope { flex: 0 1 38%; }
+.filter-row:has(#q:focus) #scope { flex-basis: 24%; }
+#starred { align-self: stretch; color: #f1cd85; font-size: 17px; min-width: 38px; }
+#starred[aria-pressed=true] { color: #131824; background: #f1cd85; }
+#elementChips { flex-wrap: nowrap; overflow-x: auto; min-width: 0; scrollbar-width: thin; scrollbar-color: #475b74 transparent; }
+body.filters-open .book .filters { max-height: 65%; }
+#elementChips .chip { flex: none; }
+.book .chip:hover { border-color: var(--accent); }
+.book .cards { grid-template-columns: 1fr; gap: 4px; }
+.book-entry { display: flex; position: relative; content-visibility: auto; contain-intrinsic-size: auto 66px; }
+.book-entry .card { align-content: center; flex: 1; min-width: 0; grid-template-columns: 48px 1fr; padding: 8px 42px 8px 9px; gap: 2px 12px; }
+.book-entry .card:hover { border-color: var(--a); }
+.book-entry .card .g { width: 48px; height: 48px; background: #080e19; box-shadow: inset 0 0 0 1px var(--a); border-radius: 50%; padding: 1px; }
+.book-entry .card .n { font-size: 14px; line-height: 1.2; align-self: end; }
+.book-entry .card .m { align-self: start; font-size: 12px; }
+.book [data-star] { color: #afbed3; border: 0; background: transparent; width: 44px; min-height: 44px; font-size: 21px; outline-offset: -3px; }
+.book-entry [data-star] { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); }
+.book [data-star]:is(:hover,[aria-pressed=true]) { color: #ffcf76; }
+.book .viewbar { flex-wrap: nowrap; gap: 6px; }
+.book .select-only { white-space: nowrap; }
+.book .count { font-size: 11px; }
+.select-caption { display: none; }
+@media (max-width:900px) {
+  .book-title { display:none; }
+  .book .cards { grid-template-columns: repeat(auto-fit, minmax(min(280px,100%),1fr)); }
+  body.filters-open .book .filters { max-height: none; }
+  .book .pack-head { position: static; }
+  body.filters-open .book-title { display: flex; order: 1; }
+  body.filters-open .book-title strong { display: none; }
+  body.filters-open .book-title #drawSpell { min-height: 44px; }
+  .book .list { order: 2; }
+  .book .viewbar { flex-wrap: wrap; }
+  .book .filters, .book .viewbar { flex-shrink: 0; }
+}
+@media (pointer:coarse) {
+  .book .chip, .book .search, .book .select-only { min-height: 44px; }
+  #q { font-size: 16px; }
+  #starred { min-width: 44px; }
+}
+@media (max-width:600px) {
+  .book { padding: 6px; gap: 5px; }
+  .book .filter-row { gap: 4px; }
+  .book .search { padding-inline: 5px; }
+  #scope { flex: 0 1 35%; }
+  .book .viewbar { margin: 0 4px; }
+  body:not(.filters-open) .book .viewbar { display:none; }
+  .book .pack-head { padding-block: 0; }
+}
+@media (min-width:601px) and (max-width:900px) and (min-height:521px) {
+  .book .filters { display: grid; grid-template-columns: minmax(312px,1fr) 1fr; }
+  .element-strip { min-width:0; }
+  .book .extra-filters { grid-column: 1 / -1; min-width: 0; }
+  .book .pack-head { padding-block: 0; }
+  .book { gap: 4px; padding: 6px; }
+}
+@media (max-height: 720px) and (max-width:600px) {
+  body:not(.filters-open) .element-strip { display: none; }
+}
+@media (max-height: 620px) and (max-width:600px) and (min-height:521px) {
+  body:not(.book-closed) .app { grid-template-rows: auto minmax(0,1fr) 176px; }
+}
+@media (max-height:520px) and (min-width:601px) {
+  body:not(.filters-open) .book .viewbar { display:none; }
+}
+@media (pointer: coarse) {
+  #drawSpell { min-height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -407,10 +490,11 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
     </div>
   </section>
 
-  <section class="book" id="book" aria-label="Spellbook">
+  <section class="book" id="book" aria-label="Spellbook" inert>
+    <div class="book-title"><strong>Spellbook</strong><button type="button" id="drawSpell" title="Highlight a random castable from these results, starting with ones you haven’t tried">Discover</button></div>
     <div class="filters">
       <div class="filter-row">
-        <select class="search" style="flex:0 1 112px" id="scope" aria-label="Spellbook collection">
+        <select class="search" id="scope" aria-label="Spellbook collection">
           <option value="">All entries</option>
           <option value="live">Playable</option>
           <option value="castable">Castables</option>
@@ -426,23 +510,34 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
             <option value="domain">Domains</option>
           </optgroup>
         </select>
-        <input class="search" id="q" type="search" placeholder="Name or #ID" aria-label="Search abilities">
+        <input class="search" id="q" type="search" placeholder="Search" aria-label="Search abilities">
+        <button type="button" class="chip" id="starred" aria-label="Favorites only" title="Favorites only" aria-pressed="false">★</button>
         <button type="button" class="chip filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="extraFilters">Filters<b id="filterCount" hidden></b></button>
       </div>
-      <div class="chips" id="elementChips" aria-label="Elements"></div>
+      <div class="element-strip">
+        <button type="button" id="allElements" class="chip" aria-pressed="true" title="Clear element selection">All</button>
+        <div class="chips" id="elementChips" aria-label="Elements"></div>
+      </div>
       <div class="extra-filters" id="extraFilters">
+        <div class="filter-row">
+          <select class="search" id="bookRole" aria-label="Eteru role"><option value="">All roles</option></select>
+          <select class="search" id="bookCategory" aria-label="Eteru category"></select>
+        </div>
+        <div class="chips">
+          <button class="chip" id="groupElement" aria-pressed="true">By element</button>
+          <button class="chip quiet" id="groupPack" aria-pressed="false">By pack</button>
+          <button class="chip quiet" id="advancedBtn" aria-pressed="false" title="Show source packs and extra facts">Advanced</button>
+          <button class="chip" id="resetBook">Reset filters</button>
+        </div>
         <div class="chips" id="kindChips" aria-label="Ability types"></div>
         <div class="chips" id="castChips" aria-label="Cast aim"></div>
         <div class="chips" id="packChips" aria-label="Packs"></div>
       </div>
     </div>
     <div class="viewbar">
-      <span class="count" id="count"></span>
+      <span class="count" id="count" role="status"></span>
       <label class="select-only"><input type="checkbox" id="selectOnly"> Select only<span class="select-caption"> (no cast)</span></label>
       <div class="chips">
-        <button class="chip" id="groupElement" aria-pressed="true">By element</button>
-        <button class="chip quiet" id="groupPack" aria-pressed="false">By pack</button>
-        <button class="chip quiet" id="advancedBtn" aria-pressed="false" title="Show source packs and extra facts">Advanced</button>
         <button class="chip" id="viewCards" aria-pressed="true">Cards</button>
         <button class="chip" id="viewTable" aria-pressed="false">Matrix</button>
       </div>
@@ -473,7 +568,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
       <ul>
         <li><b>Spellbook</b><span>Every ability is a card in the spellbook (below the stage on a phone). Tapping one selects it and casts straight away.</span></li>
         <li><b>Step through</b><span><span class="kbd">&lsaquo; Prev</span> and <span class="kbd">Next &rsaquo;</span> walk the current filter. On a keyboard use <span class="kbd">[</span> and <span class="kbd">]</span>.</span></li>
-        <li><b>Search &amp; filter</b><span>Choose All Eteru, Ultimate moves or a category from All entries. Combine an element with keywords, or enter a source number like #4767. Use the range beside each group to jump to another page.</span></li>
+        <li><b>Search &amp; filter</b><span>Choose Matrix originals, All Eteru or Ultimate moves. Scroll the element row or open Filters for roles and categories. Search by name or #4767. Star a spell to keep it on this device. Tap ★ beside search for favorites. Discover highlights a random spell without casting it.</span></li>
         <li><b>Labs</b><span>The Labs row in the arena is for making something new: a Foundry spell, a reaction, a mutation or a domain. Press <b style="color:var(--fg)">Add to spellbook</b> in any lab and it appears here under <b style="color:var(--fg)">My creations</b>, ready to cast. Only creations scoring 8.5/10 or more are kept; every lab polishes its drafts to that bar first.</span></li>
         <li><b>Progress</b><span>A green dot marks every ability you have tried. The header keeps the tally.</span></li>
       </ul>
@@ -528,7 +623,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
 
 <script>
 const $ = (id) => document.getElementById(id);
-let spellbook;
+let spellbook, favorites, facets, onlyStars = false;
 const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics', 'labs', 'creations', 'eteru', 'moves'];
 const NEW_PACKS = ['collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics'];
 // Everything the Collective added on top of the source packs carries a "new" tag.
@@ -602,7 +697,7 @@ function toast(text) { const t = $('toast'); t.textContent = text; t.classList.a
 // Matrix element color on the dark surface and under the Cast button label.
 const accentOf = a => a.pack === 'eteru' ? elements[a.element]?.accent : a.accent;
 const svg = (a) => a.pack === 'eteru'
-  ? `<span class="eteru-id"><small>Eteru</small>${esc(a.id)}</span>`
+  ? `<span class="book-art" aria-hidden="true" style="${spellbook.artStyle(a.id, true)}"></span>`
   : a.glyph ? a.glyph.replace(/class="glyph-svg"/, '') : '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="26"/></svg>';
 const castable = (a) => a.status === 'live' && (a.kind === 'ability' || a.kind === 'summon' || a.kind === 'buff');
 
@@ -716,7 +811,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
   $('nowSigil').innerHTML = svg(a);
   $('nowName').textContent = a.label;
   $('nowHint').textContent = a.pack === 'eteru'
-    ? [a.ultimate && 'Ultimate', a.category, a.role, spellbook.describeEteru(a), a.hint].filter(Boolean).join(' · ')
+    ? ['Eteru #' + a.id, a.ultimate && 'Ultimate', a.category, a.role, spellbook.describeEteru(a), a.hint].filter(Boolean).join(' · ')
     : a.hint || '';
   const pk = packs[a.pack];
   const f = [];
@@ -893,6 +988,7 @@ function visible() {
   return catalog.abilities.filter((a) =>
     (!scope || (scope === 'live' && a.status === 'live' && (a.kind !== 'move' || a.move || a.action)) || (scope === 'castable' && castable(a)) ||
       (scope === 'mechanic' && a.kind === 'mechanic') || spellbook.inEteruScope(a, scope) || a.family === scope || (a.made && a.made === scope)) &&
+    (!onlyStars || favorites.has(a.uid)) && facets.matches(a) &&
     filters.kind.has(a.kind) &&
     (!filters.cast.size || filters.cast.has(a.cast)) &&
     (!filters.pack.size || filters.pack.has(a.pack)) &&
@@ -909,10 +1005,12 @@ function chips(el, entries, set, accents) {
     const v = c.dataset.v;
     if (set.has(v)) set.delete(v); else set.add(v);
     c.setAttribute('aria-pressed', set.has(v));
+    if (set === filters.element) facets.refresh(filters.element);
     render();
   }));
 }
 function emptyCopy() {
+  if (onlyStars) return 'No favorites match. Star a spell to save it here.';
   return filters.kind.size === 0 ? 'Turn an ability type back on' : 'Nothing matches \u2014 clear a filter.';
 }
 // Keep the catalog and traversal complete while bounding the number of DOM
@@ -930,30 +1028,41 @@ function bookPage(group, rows, reveal, size) {
   return { rows: rows.slice(index * size, (index + 1) * size),
     picker: `<select class="page-range" data-page="${esc(group)}" aria-label="${esc(label)} results">${options}</select>` };
 }
+function clearFilters() {
+  $('q').value = filters.q = $('scope').value = $('bookRole').value = $('bookCategory').value = '';
+  onlyStars = false;
+  $('starred').setAttribute('aria-pressed', 'false');
+  for (const set of [filters.element, filters.pack, filters.cast]) set.clear();
+  Object.keys(KINDS).forEach(kind => filters.kind.add(kind));
+  document.querySelectorAll('.filters [data-v]').forEach(node => node.setAttribute('aria-pressed', !!node.closest('#kindChips')));
+  facets.refresh(filters.element);
+  render();
+}
+function bookmarkButton(a) {
+  const on = favorites.has(a.uid);
+  return `<button type="button" data-star="${esc(a.uid)}" aria-label="Favorite ${esc(a.label)}" aria-pressed="${on}">${on ? '★' : '☆'}</button>`;
+}
 function render({ reveal = null, keepPages = false } = {}) {
   if (!catalog) return;
   if (!keepPages && !reveal) pages.clear();
   const items = visible();
   $('count').textContent = `${items.length} found`;
-  const narrowed = (Object.keys(KINDS).length - filters.kind.size) + filters.cast.size + filters.pack.size;
+  $('drawSpell').disabled = !items.some(castable);
+  $('allElements').textContent = filters.element.size ? 'Clear ' + filters.element.size : 'All';
+  $('allElements').setAttribute('aria-pressed', !filters.element.size);
+  const narrowed = facets.count + (Object.keys(KINDS).length - filters.kind.size) + filters.cast.size + filters.pack.size;
   $('filterCount').hidden = !narrowed;
   $('filterCount').textContent = narrowed ? String(narrowed) : '';
   const list = $('list');
   if (!items.length) {
     list.innerHTML = `<p class="note">${emptyCopy()}</p><button class="btn">Clear filters</button>`;
-    list.querySelector('button').onclick = () => {
-      $('q').value = filters.q = $('scope').value = '';
-      for (const set of [filters.element, filters.pack, filters.cast]) set.clear();
-      Object.keys(KINDS).forEach(kind => filters.kind.add(kind));
-      document.querySelectorAll('.filters [data-v]').forEach(node => node.setAttribute('aria-pressed', !!node.closest('#kindChips')));
-      render();
-    };
+    list.querySelector('button').onclick = clearFilters;
     return;
   }
   if (filters.view === 'table') {
     const page = bookPage('table', items, reveal, 72);
     list.innerHTML = `${page.picker ? `<div class="pack-head"><span>Matrix</span>${page.picker}</div>` : ''}<div class="table-wrap"><table><thead><tr><th>Ability</th><th>Element</th>${advanced ? '<th>Pack</th>' : ''}<th>Aim</th><th>Range m</th><th>Circle m</th><th>CD s</th><th>Tried</th></tr></thead><tbody>${
-      page.rows.map((a) => `<tr tabindex="0" data-uid="${a.uid}" style="--a:${accentOf(a) || 'var(--accent)'}"><td><span class="sw" style="background:${accentOf(a) || '#555'}"></span>${esc(a.label)}${a.pack === 'eteru' ? ` · #${esc(a.id)}${a.ultimate ? ' · Ultimate' : ''}` : ''}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
+      page.rows.map((a) => `<tr tabindex="0" data-uid="${a.uid}" style="--a:${accentOf(a) || 'var(--accent)'}"><td>${bookmarkButton(a)}<span class="sw" style="background:${accentOf(a) || '#555'}"></span>${esc(a.label)}${a.pack === 'eteru' ? ` · #${esc(a.id)}${a.ultimate ? ' · Ultimate' : ''}` : ''}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
     }</tbody></table></div>`;
   } else {
     // Grouped by element (what it is) or by pack (where it came from).
@@ -978,7 +1087,7 @@ function render({ reveal = null, keepPages = false } = {}) {
         link = pk.repo.includes('/') && !pk.repo.includes('new') ? `<a href="https://github.com/${pk.repo}" target="_blank" rel="noopener">${pk.repo.split('/')[1]}</a>` : (g === 'moves' ? `<a>one shared caster</a>` : g === 'creations' ? `<a>${pk.count} saved from the Labs</a>` : g === 'labs' ? `<a>${pk.count} lab signatures</a>` : `<a>${pk.count} new \u00b7 Collective AI</a>`);
       }
       return `<div class="pack-head"><span>${title}</span>${page.picker && filters.group === 'element' ? '' : link}${page.picker}</div><div class="cards">${
-        page.rows.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${accentOf(a) || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.pack === 'eteru' ? `<span>${a.ultimate ? '<span class="ultimate">Ultimate</span>' : esc(a.role)} · ${esc(a.cast)}</span>` : a.kind === 'ability' ? a.cast : a.kind === 'lab' ? esc(a.made ? CREATION_KINDS[a.made]?.label.toLowerCase() ?? a.family : a.family) : a.kind}${advanced && a.pack !== 'eteru' && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
+        page.rows.map((a) => `<div class="book-entry"><button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${accentOf(a) || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.pack === 'eteru' ? `<span>#${esc(a.id)} · ${a.ultimate ? '<span class="ultimate">Ultimate</span>' : esc(a.role)} · ${esc(a.cast)}</span>` : a.kind === 'ability' ? a.cast : a.kind === 'lab' ? esc(a.made ? CREATION_KINDS[a.made]?.label.toLowerCase() ?? a.family : a.family) : a.kind}${advanced && a.pack !== 'eteru' && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>${bookmarkButton(a)}</div>`).join('')
       }</div>`;
     }).join('');
   }
@@ -1003,6 +1112,19 @@ $('list').addEventListener('keydown', e => {
   }
 });
 $('list').addEventListener('click', e => {
+  const star = e.target.closest('[data-star]');
+  if (star) {
+    const uid = star.dataset.star;
+    const active = favorites.toggle(uid);
+    star.setAttribute('aria-pressed', String(active));
+    star.textContent = active ? '★' : '☆';
+    if (onlyStars) {
+      const index = [...$('list').querySelectorAll('[data-star]')].indexOf(star);
+      render({ keepPages:true });
+      ($('list').querySelectorAll('[data-star]')[index] || $('starred')).focus();
+    }
+    return;
+  }
   const node = e.target.closest('[data-uid]');
   if (!node) return;
   const a = catalog.abilities.find(x => x.uid === node.dataset.uid);
@@ -1017,7 +1139,46 @@ function updateTally() {
   const mine = catalog.abilities.filter((a) => a.family === 'creation').length;
   $('tally').textContent = `${cast.length} castable \u00b7 ${mechanics} mechanics${mine ? ` \u00b7 ${mine} yours` : ''} \u00b7 ${ELEMENTS.length} elements \u00b7 ${moves} moves \u00b7 ${arch} archived \u00b7 you've tried ${done}/${cast.length}`;
 }
-$('scope').onchange = () => render();
+$('scope').onchange = $('bookRole').onchange = () => {
+  facets.refresh(filters.element);
+  render();
+};
+$('bookCategory').onchange = () => render();
+$('resetBook').onclick = clearFilters;
+// Discover only reveals a candidate. Keep the player's armed spell intact
+// until they deliberately choose or cast this one.
+$('drawSpell').onclick = () => {
+  const pool = visible().filter(castable);
+  if (!pool.length) return;
+  const unseen = pool.filter(a => !tried.has(a.uid));
+  const choices = unseen.length ? unseen : pool;
+  const entry = choices[Math.floor(Math.random() * choices.length)];
+  render({ reveal: entry.uid });
+  const node = $('list').querySelector('[data-uid="' + CSS.escape(entry.uid) + '"]');
+  if (!node) return;
+  node.classList.add('discovery');
+  node.scrollIntoView({ block: 'center' });
+  node.focus({ preventScroll:true });
+  node.addEventListener('blur', () => node.classList.remove('discovery'), {once:true});
+};
+$('allElements').onclick = () => {
+  filters.element.clear();
+  $('elementChips').querySelectorAll('[data-v]').forEach(node => node.setAttribute('aria-pressed', 'false'));
+  $('elementChips').scrollLeft = 0;
+  facets.refresh(filters.element);
+  render();
+};
+$('starred').onclick = () => {
+  onlyStars = !onlyStars;
+  $('starred').setAttribute('aria-pressed', String(onlyStars));
+  render();
+};
+window.addEventListener('storage', e => {
+  if (spellbook && (e.key === spellbook.bookmarkKey || e.key === null)) {
+    favorites.read();
+    render({ keepPages:true });
+  }
+});
 $('selectOnly').onchange = () => {
   if (!$('selectOnly').checked) return;
   if (gauntlet) $('gauntletBtn').click();
@@ -1249,10 +1410,11 @@ Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets
   import('./presets/eteru/spellbook.js')
 ]).then(([c, mechanics, expansion, atelier, eteru, filtersModule]) => {
   spellbook = filtersModule;
+  favorites = spellbook.bookmarks();
+  facets = spellbook.addEteruFilters($('scope'), eteru?.abilities || [], $('bookRole'), $('bookCategory'));
   if (eteru?.abilities?.length) {
     c.abilities.push(...eteru.abilities);
     c.packs.push({ pack: 'eteru', title: 'Eteru', repo: 'SunneV/Eteru-ThreeJS-VFX', count: eteru.abilities.length });
-    spellbook.addEteruFilters($('scope'), eteru.abilities);
   } else toast('Eteru catalog unavailable. Reload to retry.');
   c.abilities.push(...atelier.abilities);
   c.packs.push({ pack: 'matrix-atelier', title: 'Elemental Atelier', repo: 'collective-ai (new)', count: atelier.abilities.length });
@@ -1262,6 +1424,7 @@ Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets
   c.abilities.push(...mechanics.abilities);
   c.packs.push({ pack: 'mechanics', title: 'Combat mechanics', repo: 'collective-ai (new)', count: mechanics.abilities.length });
   catalog = c;
+  $('book').inert = false;
   for (const p of c.packs) packs[p.pack] = p;
   ELEMENTS = c.elements || [];
   for (const e of ELEMENTS) elements[e.id] = e;
