@@ -77,6 +77,8 @@ export function installMatrixBridge(app, packId = 'sandbox') {
   /** The live settings block for a uid (loading its engine if needed). */
   async function block(uid) {
     const ref = app.parse(uid);
+    const row = app.eteru?.rows.get(uid);
+    if (row) app.eteru.ensureSettings(row);
     if (ref.native) return { settings, defaults: DEFAULT_SETTINGS, apply: applySettings, id: ref.id };
     const runtime = await app.loadRuntime(ref.pack);
     return {
@@ -182,7 +184,8 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     const config = (runtime ? runtime.settings : settings)[slot.id] ?? {};
     if (!app.activeAim.isArmed && !(await app.arm(uid))) return false;
     const aim = app.activeAim;
-    if (fireNow(aim, config, options.fraction ?? 0.7, options.distance)) {
+    const fraction = options.fraction ?? (app.eteru?.rows.get(uid)?.scale === 'epic' ? 0.52 : 0.7);
+    if (fireNow(aim, config, fraction, options.distance)) {
       castCount += 1;
       post({ matrix: 'cast', uid, fired: true, count: castCount });
       return true;
@@ -190,7 +193,7 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     if (!aim.isArmed && !(await app.arm(uid))) return false;
     await frame();
     if (!current()) return false;
-    const point = aimPoint(config, aim, options.fraction ?? 0.7, options.distance);
+    const point = aimPoint(config, aim, fraction, options.distance);
     aim.point(new Vector2(point.x, point.y));
     await frame();
     await frame();
@@ -249,6 +252,8 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     const b = await block(uid);
     const data = patch?.settings ?? patch;
     if (!b.settings[b.id] || !data) return false;
+    const row = app.eteru?.rows.get(uid);
+    if (row && !app.eteru.validPatch(row, data)) return false;
     // Reject the whole import before applying other fields. Zero legitimately
     // disables a light or gives a Three point light unlimited range.
     for (const key of ['lightIntensity', 'lightRadius']) {

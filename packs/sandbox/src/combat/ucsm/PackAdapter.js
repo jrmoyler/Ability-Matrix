@@ -1,3 +1,4 @@
+import { resolveEteruLanding } from '../../eteru/landing.js';
 import { bindGlassReflection } from './mechanics/GlassReflection.js';
 import { Color, Vector3 } from 'three';
 import { Dummy } from '../Dummy.js';
@@ -127,6 +128,9 @@ export class PackAdapter {
     app.abilities.cast = (origin, direction, distance, element = app.abilities.selected) => {
       const before = new Set(app.abilities.active);
       const result = nativeCast(origin, direction, distance, element);
+      // At the concurrent limit, a fifth cast of one type may immediately
+      // reuse the oldest instance. Its identity is old, its cast is new.
+      if (result) before.delete(result);
       adapter._tagNew(app.abilities.active, before, (ability) => app.uidOf(ability.element));
       return result;
     };
@@ -390,6 +394,8 @@ export class PackAdapter {
     const shapeOf = meta.runtime ? meta.runtime.castShapeOf : castShapeOf;
     const id = ability.element;
     ability.pointAt(1, _p);
+    const row = this.app.eteru?.rows.get(meta.uid);
+    if (row && resolveEteruLanding(this, row, meta, _p, zoneRadiusOf(id))) return;
     let shape;
     if (shapeOf(id) === CastShape.ZONE) {
       const r = meta.runtime ? meta.runtime.meta(id).zoneRadius ?? 3 : zoneRadiusOf(id);

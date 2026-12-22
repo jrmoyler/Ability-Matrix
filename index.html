@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Ability Matrix</title>
-<meta name="description" content="423 castable Three.js abilities in one sandbox. Cast them, tune them, copy their presets. Installs as an app and works offline.">
+<meta name="description" content="5,353 castable Three.js abilities in one sandbox. Cast them, tune them, copy their presets. Installs as an app and works offline.">
 <meta name="theme-color" content="#0b0d14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -174,8 +174,23 @@ body:not(.filters-open) .extra-filters { display: none; }
 .card .g :is(svg, .cast-icon, .atelier-icon) { width: 26px; height: 26px; }
 .card .n { font-weight: 600; font-size: 13px; line-height: 1.15; overflow-wrap: anywhere; }
 .card .m { font: 10px var(--mono); color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.eteru-id { color: var(--a); text-align: center; font: 600 11px/1.3 var(--mono); }
+.eteru-id small { display: block; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+.ultimate { color: var(--warn); }
+.card .m { flex-wrap: wrap; }
+.card[data-uid^="eteru/"] .m { display: grid; grid-template-columns: auto 1fr; gap: 4px; font-size: 11px; }
+.card[data-uid^="eteru/"] .m .dot { align-self: start; margin-top: 4px; }
+.count { white-space: nowrap; }
+.pack-head .page-range { margin-left: auto; background: var(--ink); color: var(--fg); font: 12px var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 6px; cursor: pointer; max-width: 62%; }
+.pack-head { align-items: center; flex-wrap: wrap; }
+.book .filters { overflow-y: auto; flex-shrink: 1; max-height: 48%; }
+.filters .filter-row { flex-shrink: 0; }
+@media (max-width: 900px) {
+  .book .filters { max-height: none; overflow-y: visible; }
+  .pack-head .page-range { min-height: 44px; }
+}
 .card.sel { border-color: var(--a); box-shadow: 0 0 0 1px var(--a) inset; }
-.card, tbody tr { scroll-margin: 36px 0; }
+.card, tbody tr { scroll-margin: 60px 0; }
 .card.archived { opacity: 0.55; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); flex: none; }
 .dot.done { background: var(--ok); }
@@ -234,6 +249,8 @@ td .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; mar
   .select-caption { display: none; }
   .viewbar .chips { min-width: 0; }
   .chip { flex: none; min-height: 32px; }
+  .filter-row .filters-toggle { align-items: center; }
+  .pack-head { padding-top: 4px; padding-bottom: 4px; }
   .list { flex: none; overflow: visible; min-height: 0; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .card { min-height: 48px; }
@@ -409,7 +426,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
             <option value="domain">Domains</option>
           </optgroup>
         </select>
-        <input class="search" id="q" type="search" placeholder="Search name or ID" aria-label="Search abilities">
+        <input class="search" id="q" type="search" placeholder="Name or #ID" aria-label="Search abilities">
         <button type="button" class="chip filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="extraFilters">Filters<b id="filterCount" hidden></b></button>
       </div>
       <div class="chips" id="elementChips" aria-label="Elements"></div>
@@ -456,7 +473,7 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
       <ul>
         <li><b>Spellbook</b><span>Every ability is a card in the spellbook (below the stage on a phone). Tapping one selects it and casts straight away.</span></li>
         <li><b>Step through</b><span><span class="kbd">&lsaquo; Prev</span> and <span class="kbd">Next &rsaquo;</span> walk the current filter. On a keyboard use <span class="kbd">[</span> and <span class="kbd">]</span>.</span></li>
-        <li><b>Search &amp; filter</b><span>Search by name or idea, filter by element, type or aim, and switch between cards and the full table. Grouping stays by element.</span></li>
+        <li><b>Search &amp; filter</b><span>Choose All Eteru, Ultimate moves or a category from All entries. Combine an element with keywords, or enter a source number like #4767. Use the range beside each group to jump to another page.</span></li>
         <li><b>Labs</b><span>The Labs row in the arena is for making something new: a Foundry spell, a reaction, a mutation or a domain. Press <b style="color:var(--fg)">Add to spellbook</b> in any lab and it appears here under <b style="color:var(--fg)">My creations</b>, ready to cast. Only creations scoring 8.5/10 or more are kept; every lab polishes its drafts to that bar first.</span></li>
         <li><b>Progress</b><span>A green dot marks every ability you have tried. The header keeps the tally.</span></li>
       </ul>
@@ -511,7 +528,8 @@ body.foundry-open #screen { position:fixed; inset:0; z-index:5000; border:0; bor
 
 <script>
 const $ = (id) => document.getElementById(id);
-const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics', 'labs', 'creations', 'moves'];
+let spellbook;
+const PACK_ORDER = ['linear', 'linear-ext', 'linear-extended', 'handcast', 'casting', 'vfx-shots', 'vfx-shots-2', 'collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics', 'labs', 'creations', 'eteru', 'moves'];
 const NEW_PACKS = ['collective', 'matrix-new', 'atlas', 'codex', 'matrix-expansion', 'matrix-atelier', 'mechanics'];
 // Everything the Collective added on top of the source packs carries a "new" tag.
 const isNew = (a) => NEW_PACKS.includes(a.pack);
@@ -557,7 +575,7 @@ function mergeLab() {
   packs.creations = { pack: 'creations', title: 'My creations', repo: 'local', count: creations.length };
   sortCatalog();
   packChips();
-  render();
+  render({ keepPages: true, reveal: current?.uid });
   updateTally();
 }
 function packChips() {
@@ -580,7 +598,12 @@ let ELEMENTS = [], elements = {};
 const groupOf = (a) => filters.group === 'element' ? (a.element || (a.pack === 'moves' ? 'moves' : 'other')) : a.pack;
 
 function toast(text) { const t = $('toast'); t.textContent = text; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
-const svg = (a) => a.glyph ? a.glyph.replace(/class="glyph-svg"/, '') : '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="26"/></svg>';
+// Dark authored colors (ash, shadows) are intended for effects. Use the
+// Matrix element color on the dark surface and under the Cast button label.
+const accentOf = a => a.pack === 'eteru' ? elements[a.element]?.accent : a.accent;
+const svg = (a) => a.pack === 'eteru'
+  ? `<span class="eteru-id"><small>Eteru</small>${esc(a.id)}</span>`
+  : a.glyph ? a.glyph.replace(/class="glyph-svg"/, '') : '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="26"/></svg>';
 const castable = (a) => a.status === 'live' && (a.kind === 'ability' || a.kind === 'summon' || a.kind === 'buff');
 
 /* ---------- stage messaging ---------- */
@@ -638,8 +661,8 @@ function boot(query = '') {
 }
 window.addEventListener('message', (e) => {
   const d = e.data; if (!d || typeof d.matrix !== 'string') return;
+  if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
   if (d.matrix === 'carrierEquipped') {
-    if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
     const carrier = catalog?.abilities.find(a => a.uid === d.uid && castable(a));
     if (!carrier) return;
     if (gauntlet) $('gauntletBtn').click();
@@ -648,18 +671,18 @@ window.addEventListener('message', (e) => {
     select(carrier, { browse: true, scroll: true });
     return;
   }
-  if (d.matrix === 'foundry' && e.source === frame.contentWindow && e.origin === location.origin) {
+  if (d.matrix === 'foundry') {
     document.body.classList.toggle('foundry-open', d.open === true);
     for (const pane of document.querySelectorAll('.book,.stage-dock,.app > header')) pane.inert = d.open === true;
     if (d.open && $('guide').open) $('guide').close();
     return;
   }
-  if (d.matrix === 'labCatalog' && e.source === frame.contentWindow && e.origin === location.origin) {
+  if (d.matrix === 'labCatalog') {
     labStudies = Array.isArray(d.entries) ? d.entries.filter((x) => x && typeof x.uid === 'string' && LAB_VERB[x.kind]) : [];
     mergeLab();
     return;
   }
-  if (d.matrix === 'labResult' && e.source === frame.contentWindow && e.origin === location.origin) {
+  if (d.matrix === 'labResult') {
     if (!d.ok && d.reason) toast(String(d.reason));
     return;
   }
@@ -668,11 +691,13 @@ window.addEventListener('message', (e) => {
     const queue = pending; pending = []; queue.forEach(send);
   } else if (d.matrix === 'cast' && d.mechanic && !d.fired && d.reason) {
     toast(`Mechanic did not take: ${d.reason}`);
+  } else if (d.matrix === 'cast' && !d.fired && d.uid?.startsWith('eteru/')) {
+    toast(d.reason || 'Cast interrupted. Try again.');
   } else if (d.matrix === 'cast' && d.fired) {
     const cast = catalog?.abilities.find((entry) => entry.uid === d.uid);
     if (cast) markTried(cast);
   } else if (d.matrix === 'preset' && d.uid === current?.uid) {
-    $('presetText').value = JSON.stringify(d.preset, null, 2);
+    $('presetText').value = JSON.stringify(d.preset ?? catalogPreset(current), null, 2);
   } else if (d.matrix === 'applied' && d.uid === current?.uid) {
     toast(d.ok ? 'Preset applied \u2014 cast to see it' : 'That JSON has no settings for this ability');
     if (d.ok) send({ matrix: 'getPreset', uid: current.uid });
@@ -687,13 +712,16 @@ function markTried(a) { tried.add(a.uid); store.set('tried', [...tried]); docume
 function select(a, { cast = false, scroll = false, browse = false } = {}) {
   current = a;
   $('presetHelp').textContent = 'The live settings for this ability, including anything you changed in the VFX editor.';
-  document.documentElement.style.setProperty('--a', a.accent || 'var(--accent)');
+  document.documentElement.style.setProperty('--a', accentOf(a) || 'var(--accent)');
   $('nowSigil').innerHTML = svg(a);
   $('nowName').textContent = a.label;
-  $('nowHint').textContent = a.hint || '';
+  $('nowHint').textContent = a.pack === 'eteru'
+    ? [a.ultimate && 'Ultimate', a.category, a.role, spellbook.describeEteru(a), a.hint].filter(Boolean).join(' · ')
+    : a.hint || '';
   const pk = packs[a.pack];
   const f = [];
   if (a.element && elements[a.element]) f.push(`<span>element <b>${elements[a.element].label}</b></span>`);
+  if (a.pack === 'eteru') f.push(`<span><b>${esc(a.ultimate ? 'Ultimate' : a.role)}</b> · ${esc(a.category)}</span>`);
   if (advanced && pk) f.push(`<span>pack <b>${pk.title}</b></span>`);
   if (advanced && a.key) f.push(`<span>key <b>${a.key}</b></span>`);
   if (a.cast) f.push(`<span>aim <b>${a.cast}</b></span>`);
@@ -705,6 +733,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
   if (advanced && a.controls) f.push(`<span>live controls <b>${a.controls}</b></span>`);
   if (advanced && a.status === 'archived') f.push(`<span>source <b>${a.file}</b></span>`);
   $('facts').innerHTML = f.join('');
+  if (scroll && !document.querySelector(`#list [data-uid="${CSS.escape(a.uid)}"]`)) render({ reveal: a.uid });
   document.querySelectorAll('.sel').forEach((n) => n.classList.remove('sel'));
   document.querySelectorAll(`[data-uid="${CSS.escape(a.uid)}"]`).forEach((n) => n.classList.add('sel'));
   if (scroll) {
@@ -736,7 +765,7 @@ function select(a, { cast = false, scroll = false, browse = false } = {}) {
     else if (cast) castCurrent();
   }
   if (autoOn && a.kind === 'ability') send({ matrix: 'auto', uid: a.uid, seconds: 5 });
-  if ($('preset').classList.contains('open') && a.kind !== 'move' && a.kind !== 'mechanic') send({ matrix: 'getPreset', uid: a.uid });
+  if ($('preset').classList.contains('open') && a.kind !== 'move' && a.kind !== 'mechanic') requestPreset(a);
   try { history.replaceState(null, '', '#' + a.uid.replace(/[^A-Za-z0-9._~-]/g, '_')); } catch {}
 }
 
@@ -778,11 +807,23 @@ $('clearBtn').onclick = () => { autoOn = false; $('autoBtn').classList.remove('o
 $('dummyBtn').onclick = () => send({ matrix: 'action', action: 'resetDummies' });
 $('pauseBtn').onclick = () => { paused = !paused; $('pauseBtn').classList.toggle('on', paused); send({ matrix: 'action', action: 'togglePause' }); };
 $('editorBtn').onclick = () => send({ matrix: 'action', action: 'toggleEditor' });
+// Fill the panel from the current selection immediately, never leave the last
+// ability's settings in an editable field while the arena loads a pack.
+function catalogPreset(a) {
+  if (a?.pack !== 'eteru') return null;
+  return { format: 'collective-ability-preset@1', uid: a.uid, pack: a.pack, id: a.id,
+    settings: spellbook.eteruSettings(a) };
+}
+function requestPreset(a) {
+  const fallback = catalogPreset(a);
+  $('presetText').value = fallback ? JSON.stringify(fallback, null, 2) : '';
+  send({ matrix: 'getPreset', uid: a.uid });
+}
 $('presetBtn').onclick = () => {
   const open = $('preset').classList.toggle('open');
   $('presetBtn').classList.toggle('on', open);
   if (open) openDock();
-  if (open) { $('presetText').readOnly = false; send({ matrix: 'getPreset', uid: current.uid }); }
+  if (open) { $('presetText').readOnly = false; requestPreset(current); }
 };
 /** The More panel floats over the bottom of the stage; it never resizes it. */
 function setDock(open) {
@@ -847,16 +888,16 @@ $('gauntletBtn').onclick = () => {
 
 /* ---------- spellbook ---------- */
 function visible() {
-  const q = filters.q.trim().toLowerCase();
+  const matches = spellbook.searchQuery(filters.q);
   const scope = $('scope').value;
   return catalog.abilities.filter((a) =>
     (!scope || (scope === 'live' && a.status === 'live' && (a.kind !== 'move' || a.move || a.action)) || (scope === 'castable' && castable(a)) ||
-      (scope === 'mechanic' && a.kind === 'mechanic') || a.family === scope || (a.made && a.made === scope)) &&
+      (scope === 'mechanic' && a.kind === 'mechanic') || spellbook.inEteruScope(a, scope) || a.family === scope || (a.made && a.made === scope)) &&
     filters.kind.has(a.kind) &&
     (!filters.cast.size || filters.cast.has(a.cast)) &&
     (!filters.pack.size || filters.pack.has(a.pack)) &&
     (!filters.element.size || filters.element.has(a.element)) &&
-    (!q || [a.uid, a.label, a.hint, a.id, a.pack, a.family, a.kind, a.cast, a.castAnim, a.key, a.element, elements[a.element]?.label].join(' ').toLowerCase().includes(q))
+    matches(a)
   );
 }
 function chips(el, entries, set, accents) {
@@ -874,9 +915,26 @@ function chips(el, entries, set, accents) {
 function emptyCopy() {
   return filters.kind.size === 0 ? 'Turn an ability type back on' : 'Nothing matches \u2014 clear a filter.';
 }
-function render() {
+// Keep the catalog and traversal complete while bounding the number of DOM
+// nodes. Each group keeps its own page when stepping or switching pages.
+const pages = new Map();
+function bookPage(group, rows, reveal, size) {
+  if (rows.length <= size) return { rows, picker: '' };
+  const selected = reveal ? rows.findIndex(row => row.uid === reveal) : -1;
+  const count = Math.ceil(rows.length / size);
+  const index = selected >= 0 ? Math.floor(selected / size) : Math.min(pages.get(group) || 0, count - 1);
+  pages.set(group, index);
+  const label = elements[group]?.label || packs[group]?.title || 'Matrix';
+  const options = Array.from({ length: count }, (_, i) =>
+    `<option value="${i}"${index === i ? ' selected' : ''}>${i * size + 1}–${Math.min(rows.length, (i+1) * size)} of ${rows.length}</option>`).join('');
+  return { rows: rows.slice(index * size, (index + 1) * size),
+    picker: `<select class="page-range" data-page="${esc(group)}" aria-label="${esc(label)} results">${options}</select>` };
+}
+function render({ reveal = null, keepPages = false } = {}) {
+  if (!catalog) return;
+  if (!keepPages && !reveal) pages.clear();
   const items = visible();
-  $('count').textContent = `${items.length} shown`;
+  $('count').textContent = `${items.length} found`;
   const narrowed = (Object.keys(KINDS).length - filters.kind.size) + filters.cast.size + filters.pack.size;
   $('filterCount').hidden = !narrowed;
   $('filterCount').textContent = narrowed ? String(narrowed) : '';
@@ -893,14 +951,22 @@ function render() {
     return;
   }
   if (filters.view === 'table') {
-    list.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Ability</th><th>Element</th>${advanced ? '<th>Pack</th>' : ''}<th>Aim</th><th>Range m</th><th>Circle m</th><th>CD s</th><th>Tried</th></tr></thead><tbody>${
-      items.map((a) => `<tr data-uid="${a.uid}" style="--a:${a.accent || 'var(--accent)'}"><td><span class="sw" style="background:${a.accent || '#555'}"></span>${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
+    const page = bookPage('table', items, reveal, 72);
+    list.innerHTML = `${page.picker ? `<div class="pack-head"><span>Matrix</span>${page.picker}</div>` : ''}<div class="table-wrap"><table><thead><tr><th>Ability</th><th>Element</th>${advanced ? '<th>Pack</th>' : ''}<th>Aim</th><th>Range m</th><th>Circle m</th><th>CD s</th><th>Tried</th></tr></thead><tbody>${
+      page.rows.map((a) => `<tr tabindex="0" data-uid="${a.uid}" style="--a:${accentOf(a) || 'var(--accent)'}"><td><span class="sw" style="background:${accentOf(a) || '#555'}"></span>${esc(a.label)}${a.pack === 'eteru' ? ` · #${esc(a.id)}${a.ultimate ? ' · Ultimate' : ''}` : ''}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</td><td>${elements[a.element]?.label ?? ''}</td>${advanced ? `<td>${a.pack}</td>` : ''}<td>${a.cast || ''}</td><td>${a.range != null ? (a.minRange ?? 0) + '\u2013' + a.range : ''}</td><td>${a.zoneRadius || ''}</td><td>${a.cooldown ?? ''}</td><td><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span></td></tr>`).join('')
     }</tbody></table></div>`;
   } else {
     // Grouped by element (what it is) or by pack (where it came from).
     const order = filters.group === 'element' ? [...ELEMENTS.map((e) => e.id), 'other', 'moves'] : PACK_ORDER;
-    list.innerHTML = order.filter((g) => items.some((a) => groupOf(a) === g)).map((g) => {
-      const members = items.filter((a) => groupOf(a) === g);
+    const groups = new Map();
+    for (const item of items) {
+      const group = groupOf(item);
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(item);
+    }
+    list.innerHTML = order.filter(g => groups.has(g)).map((g) => {
+      const members = groups.get(g);
+      const page = bookPage(g, members, reveal, groups.size > 4 ? 36 : 72);
       let title, link;
       if (filters.group === 'element') {
         const el = elements[g];
@@ -911,17 +977,37 @@ function render() {
         title = pk.title;
         link = pk.repo.includes('/') && !pk.repo.includes('new') ? `<a href="https://github.com/${pk.repo}" target="_blank" rel="noopener">${pk.repo.split('/')[1]}</a>` : (g === 'moves' ? `<a>one shared caster</a>` : g === 'creations' ? `<a>${pk.count} saved from the Labs</a>` : g === 'labs' ? `<a>${pk.count} lab signatures</a>` : `<a>${pk.count} new \u00b7 Collective AI</a>`);
       }
-      return `<div class="pack-head"><span>${title}</span>${link}</div><div class="cards">${
-        members.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${a.accent || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.kind === 'ability' ? a.cast : a.kind === 'lab' ? esc(a.made ? CREATION_KINDS[a.made]?.label.toLowerCase() ?? a.family : a.family) : a.kind}${advanced && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
+      return `<div class="pack-head"><span>${title}</span>${page.picker && filters.group === 'element' ? '' : link}${page.picker}</div><div class="cards">${
+        page.rows.map((a) => `<button class="card ${a.status === 'archived' ? 'archived' : ''}" data-uid="${a.uid}" style="--a:${accentOf(a) || 'var(--muted)'}"><span class="g">${svg(a)}</span><span class="n">${esc(a.label)}${isNew(a) ? ' <span class="tag-new">new</span>' : ''}${a.score != null ? ` <span class="tag-score">${a.score.toFixed(1)}</span>` : ''}</span><span class="m"><span class="dot ${tried.has(a.uid) ? 'done' : ''}"></span>${a.key ? `<span class="kbd">${a.key}</span>` : ''}${a.pack === 'eteru' ? `<span>${a.ultimate ? '<span class="ultimate">Ultimate</span>' : esc(a.role)} · ${esc(a.cast)}</span>` : a.kind === 'ability' ? a.cast : a.kind === 'lab' ? esc(a.made ? CREATION_KINDS[a.made]?.label.toLowerCase() ?? a.family : a.family) : a.kind}${advanced && a.pack !== 'eteru' && filters.group === 'element' ? ` \u00b7 ${a.pack}` : ''}</span></button>`).join('')
       }</div>`;
     }).join('');
   }
-  list.querySelectorAll('[data-uid]').forEach((n) => n.addEventListener('click', () => {
-    const a = catalog.abilities.find((x) => x.uid === n.dataset.uid);
-    select(a, { cast: !$('selectOnly').checked && (castable(a) || a.kind === 'move' || a.kind === 'mechanic' || a.kind === 'lab') });
-  }));
-  if (current) document.querySelectorAll(`[data-uid="${CSS.escape(current.uid)}"]`).forEach((n) => n.classList.add('sel'));
+  if (current) list.querySelector(`[data-uid="${CSS.escape(current.uid)}"]`)?.classList.add('sel');
+  if (!keepPages && !reveal) list.scrollTop = 0;
 }
+$('list').addEventListener('change', e => {
+  const group = e.target.dataset.page;
+  if (!group) return;
+  pages.set(group, Number(e.target.value));
+  render({ keepPages: true });
+  const picker = $('list').querySelector(`[data-page="${CSS.escape(group)}"]`);
+  picker.focus({ preventScroll: true });
+  // A sticky heading's visual position may already be at the top when
+  // switching pages. Anchor to the actual first result below it.
+  picker.parentElement.nextElementSibling?.querySelector('[data-uid]')?.scrollIntoView({ block: 'start' });
+});
+$('list').addEventListener('keydown', e => {
+  if (e.target.matches('tr[data-uid]') && ['Enter', ' '].includes(e.key)) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+$('list').addEventListener('click', e => {
+  const node = e.target.closest('[data-uid]');
+  if (!node) return;
+  const a = catalog.abilities.find(x => x.uid === node.dataset.uid);
+  if (a) select(a, { cast: !$('selectOnly').checked && (castable(a) || a.kind === 'move' || a.kind === 'mechanic' || a.kind === 'lab') });
+});
 function updateTally() {
   const cast = catalog.abilities.filter(castable);
   const done = cast.filter((a) => tried.has(a.uid)).length;
@@ -967,7 +1053,7 @@ $('filtersToggle').onclick = () => {
 };
 function typingTarget(el) {
   if (!el) return false;
-  if (el.id === 'scope' || el.id === 'q' || el.id === 'presetText' || el.isContentEditable) return true;
+  if (el.tagName === 'SELECT' || el.id === 'q' || el.id === 'presetText' || el.isContentEditable) return true;
   return !!(el.closest && el.closest('[contenteditable="true"]'));
 }
 /** Previous (-1) or next (+1) ability in the current filter, wrapping. */
@@ -1158,7 +1244,16 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 updateInstallUI();
 
-Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets/mechanics/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] })), fetch('presets/expansion/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] })), fetch('presets/atelier/catalog.json').then((r) => r.json())]).then(([c, mechanics, expansion, atelier]) => {
+Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets/mechanics/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] })), fetch('presets/expansion/catalog.json').then((r) => r.ok ? r.json() : { abilities: [] }).catch(() => ({ abilities: [] })), fetch('presets/atelier/catalog.json').then((r) => r.json()),
+  fetch('presets/eteru/catalog.json').then(r => r.json()).catch(() => null),
+  import('./presets/eteru/spellbook.js')
+]).then(([c, mechanics, expansion, atelier, eteru, filtersModule]) => {
+  spellbook = filtersModule;
+  if (eteru?.abilities?.length) {
+    c.abilities.push(...eteru.abilities);
+    c.packs.push({ pack: 'eteru', title: 'Eteru', repo: 'SunneV/Eteru-ThreeJS-VFX', count: eteru.abilities.length });
+    spellbook.addEteruFilters($('scope'), eteru.abilities);
+  } else toast('Eteru catalog unavailable. Reload to retry.');
   c.abilities.push(...atelier.abilities);
   c.packs.push({ pack: 'matrix-atelier', title: 'Elemental Atelier', repo: 'collective-ai (new)', count: atelier.abilities.length });
   const approved = expansion.abilities.filter((a) => a.status === 'live');
@@ -1177,8 +1272,7 @@ Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets
   chips($('castChips'), casts.map((x) => [x, `${x} aim`]), filters.cast);
   packChips();
   $('groupElement').setAttribute('aria-pressed', filters.group === 'element'); $('groupPack').setAttribute('aria-pressed', filters.group === 'pack');
-  if (filters.view === 'table') $('viewTable').click(); else render();
-  updateTally();
+  if (filters.view === 'table') $('viewTable').click();
   mergeLab();
   const encounters = {
     'floodplain-catalyst': {
@@ -1217,6 +1311,10 @@ Promise.all([fetch('presets/catalog.json').then((r) => r.json()), fetch('presets
   const hash = location.hash.slice(1);
   const start = c.abilities.find((a) => a.uid.replace(/[^A-Za-z0-9._~-]/g, '_') === hash) || c.abilities.find((a) => a.uid === 'collective/tempest');
   select(start, { cast: true });
+  if (start.pack === 'eteru') {
+    render({ reveal: start.uid });
+    $('list').querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
+  }
 }).catch(() => { $('tally').textContent = 'Could not load presets/catalog.json — serve this folder over http.'; });
 </script>
 </body>

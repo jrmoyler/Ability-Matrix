@@ -2,6 +2,7 @@ import { secondPolish } from './core/secondPolish.js';
 import { settings } from './config/settings.js';
 import { labDock } from './ui/labDock.js';
 import { installArenaBook } from './ui/arenaBook.js';
+import { installEteru } from './eteru/registry.js';
 import { App } from './core/App.js';
 import { CombatWorldBridge } from './catalyst/CombatWorldBridge.js';
 import { ReactionPresentation } from './catalyst/presentation.js';
@@ -61,6 +62,7 @@ async function boot() {
       const { installExpansionHarness } = await import('./dev/ExpansionHarness.js');
       installExpansionHarness(app);
     }
+    installEteru(app);
     installMatrixBridge(app, 'sandbox');
 
     window.matrix.combat = app.combat.api();

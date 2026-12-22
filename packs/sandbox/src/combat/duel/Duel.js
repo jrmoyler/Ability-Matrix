@@ -1,3 +1,4 @@
+import { attackBudget } from '../../eteru/landing.js';
 import { bindGlassReflection } from '../ucsm/mechanics/GlassReflection.js';
 import { circuitAim } from '../ucsm/mechanics/WeaveFinal.js';
 import { Color, MathUtils, Quaternion, Vector3 } from 'three';
@@ -66,6 +67,9 @@ export function castableRoster() {
   const infoOf = (uid) => {
     const id = uid.slice(uid.indexOf('/') + 1);
     const meta = ELEMENT_META[id];
+    // Only direct attacks have a CPU damage model. A scenery imprint,
+    // status or self buff must never be turned into a lethal hit.
+    if (meta?.pack === 'eteru' && meta.role !== 'attack') return { kind: 'utility' };
     return meta ? { cast: meta.cast } : {};
   };
   return filterCastables(uids, infoOf);
@@ -77,6 +81,12 @@ export function mechanicRoster() {
     const preset = MECHANIC_VARIANTS[uid] ?? Object.values(MECHANIC_PRESETS).find((p) => p.uid === uid);
     return { uid, preset, ...classifyMechanic(preset) };
   }).filter((m) => m.preset);
+}
+
+function combatRole(uid) {
+  const row = uid?.startsWith('eteru/') && ELEMENT_META[uid.slice(6)];
+  if (!row) return ROLE_BY_UID[uid];
+  return attackBudget(row);
 }
 
 export const labelOf = (uid) => {
@@ -223,7 +233,7 @@ export class Duel {
 
   /** Duel cooldown: the preset, raised to the role floor. Never under 1.5 s. */
   _cooldown(uid, presetCooldown) {
-    const role = ROLE_BY_UID[uid]?.role ?? 'strike';
+    const role = combatRole(uid)?.role ?? 'strike';
     return cooldownFor(role, Number.isFinite(presetCooldown) ? presetCooldown : undefined);
   }
 
@@ -232,6 +242,8 @@ export class Duel {
     const app = this.app;
     const ref = app.parse(uid);
     if (ref.native) {
+      const row = app.eteru?.rows.get(uid);
+      if (row) await app.eteru.prepareCast(this.cpu, row);
       if (!this.cpu.pools.has(ref.id)) {
         const expansion = app.expansionLive?.byId.get(ref.id);
         if (!expansion) throw new Error('not a castable here');
@@ -248,7 +260,7 @@ export class Duel {
         range: block.range ?? 16,
         minRange: block.minRange ?? 1,
         cooldown: this._cooldown(uid, block.cooldown),
-        role: ROLE_BY_UID[uid]?.role ?? 'strike',
+        role: combatRole(uid)?.role ?? 'strike',
         shape: castShapeOf(ref.id) === 'zone' ? 'zone' : 'line',
         radius: castShapeOf(ref.id) === 'zone' ? zoneRadiusOf(ref.id) || 3 : settings.dummies.hit.radius,
         castAnim: block.castAnim ?? 'cast1'
@@ -270,7 +282,7 @@ export class Duel {
       range: meta.range ?? 16,
       minRange: meta.minRange ?? 1,
       cooldown: this._cooldown(uid, meta.cooldown),
-      role: ROLE_BY_UID[uid]?.role ?? 'strike',
+      role: combatRole(uid)?.role ?? 'strike',
       shape: meta.cast === 'zone' ? 'zone' : 'line',
       radius: meta.cast === 'zone' ? meta.zoneRadius || 3 : settings.dummies.hit.radius,
       castAnim: meta.castAnim ?? 'cast1'
@@ -316,6 +328,7 @@ export class Duel {
     if (mode === 'watch') settings.dummies.enabled = true;
 
     for (const entry of this.entries) {
+      if (entry.uid.startsWith('eteru/')) continue;
       if (entry.native) this.app._prepare?.('duel:' + entry.uid, () => this.cpu.prewarm(entry.nativeId));
       else if (entry.runtime) this.app._prepare?.(entry.uid, () => entry.runtime.prewarm(entry.vendorId));
     }
@@ -471,6 +484,7 @@ export class Duel {
     const body = { x: player.x, z: player.z, r: settings.dummies.bodyRadius };
     const check = (ability, record) => {
       if (!record || record.hit || !ability.isActive) return;
+      if (ability.eteruAction && ability.handlesOwnHits) return;
       const cast = {
         shape: record.shape,
         origin: ability.origin,
@@ -757,7 +771,7 @@ export class Duel {
       return 'ignore';
     }
     const uid = blow?.uid ?? null;
-    const known = uid ? ROLE_BY_UID[uid] : null;
+    const known = uid ? combatRole(uid) : null;
     const role = known?.role ?? 'strike';
     const shape = known?.shape ?? 0.4;
     // A guard or a buff does not chip. A conditional only reaches kill() when
@@ -813,6 +827,10 @@ export class Duel {
     adapter.__duelWrapped = true;
     const apply = adapter._applyEffect.bind(adapter);
     adapter._applyEffect = (effect) => {
+      if (this.mode === 'duel' && effect.kind === 'heal' && effect.targetId === 'caster' &&
+          effect.abilityUid?.startsWith('eteru/') && this.round && !this.round.over) {
+        this.round.hp.player = Math.min(this.round.max.player, this.round.hp.player + effect.amount * 22);
+      }
       if (this.mode === 'duel' && effect.kind === 'damage') {
         // Framework outputs (a composed reaction, a passive) count like a mechanic.
         const mechanic = /^(mechanics|fusion|passive)\//.test(String(effect.abilityUid));

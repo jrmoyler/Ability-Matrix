@@ -1,3 +1,4 @@
+import { eteruEffects } from '../eteru/landing.js';
 /**
  * The Ability Framework, live in the sandbox.
  *
@@ -95,7 +96,8 @@ export function presetForUid(app, uid) {
   let element = elementOf(uid);
   if (ref.native) {
     const expansion = app?.expansionLive?.byUid?.get(uid);
-    block = nativeSettings[ref.id];
+    const row = app?.eteru?.rows.get(uid);
+    block = nativeSettings[ref.id] ?? (row && app.eteru.eteruSettings(row));
     meta = ELEMENT_META[ref.id] ?? expansion?.config?.meta ?? {};
     element ??= expansion?.config?.meta?.element ?? null;
     if (!block && !expansion) return null;
@@ -117,6 +119,7 @@ export function presetForUid(app, uid) {
     id: ref.id,
     label: meta.label ?? ref.id,
     hint: meta.hint ?? '',
+    ...(meta.pack === 'eteru' ? { effects: eteruEffects(meta, block.lifetime) } : {}),
     ...(meta.kind ? { kind: meta.kind } : {}),
     ...(meta.key ? { key: meta.key } : {}),
     ...(element && isElement(element) ? { element } : {}),
@@ -788,7 +791,10 @@ export class SandboxFramework {
       this._stats[holder] = id && this._instances.size ? this.passives.statsFor(id) : {};
     }
     // Live stats: the aim's reach, and the wizard's brain cooldowns.
-    if (this.app?.aim) this.app.aim.rangeScale = this.rangeScale('player');
+    if (this.app?.aim) {
+      const empowered = this.app.abilities?.active?.some(a => a.eteruAction === 'empower');
+      this.app.aim.rangeScale = this.rangeScale('player') * (empowered ? 1.2 : 1);
+    }
     const brain = this.app?.duel?.brain;
     if (brain) brain.cooldownScale = this.cooldownScale('wizard');
   }

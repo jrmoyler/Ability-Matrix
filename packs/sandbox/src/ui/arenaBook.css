@@ -16,7 +16,7 @@
 .arena-book strong { font-size: 19px; }
 .arena-book header button { margin-left: auto; }
 .arena-book :is(button, input, select) {
-  min-height: 42px;
+  min-height: 44px;
   background: #151e34;
   border: 1px solid #46536b;
   color: inherit;
@@ -28,7 +28,7 @@
 .arena-book button { cursor: pointer; }
 .arena-book button:is(:hover, :focus-visible) { border-color: #00d9b5; color: #00d9b5; }
 .arena-book input { flex: 1; min-width: 0; }
-.arena-book select { max-width: 45%; }
+.arena-book select { flex: 1; min-width: 0; max-width: 50%; }
 .arena-book ul { padding: 0; margin: 0; overflow-y: auto; overscroll-behavior: contain; }
 .arena-book li { padding: 9px 2px; border-top: 1px solid #283047; }
 .arena-book li div { flex: 1; overflow-wrap: anywhere; border-left: 3px solid var(--tone, #d4a843); padding-left: 8px; }

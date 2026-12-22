@@ -335,6 +335,7 @@ export class App {
         break;
       case 'toggleEditor':
         this.editor.toggle();
+        this.eteru?.edit(this.eteru.rows.get(this.slot?.uid));
         break;
       case 'clear':
         this.clearEffects();
@@ -360,6 +361,7 @@ export class App {
           if (runtime) for (const id of runtime.ids) all.push(`${pack}/${id}`);
           else all.push(`${pack}/*`);
         }
+        if (this.eteru) all.push(...this.eteru.rows.keys());
         const at = all.indexOf(this.slot?.uid);
         const next = all[(at + slot + all.length) % all.length];
         const pick = async () => {
@@ -466,6 +468,7 @@ export class App {
     const out = ELEMENTS.map((id) => this.uidOf(id));
     if (this.expansionLive) out.push(...this.expansionLive.byUid.keys());
     for (const [pack, runtime] of this.runtimes) for (const id of runtime.ids) out.push(`${pack}/${id}`);
+    if (this.eteru) out.push(...this.eteru.rows.keys());
     return out;
   }
 
@@ -490,15 +493,20 @@ export class App {
     const ref = this.parse(uid);
     const selection = this.pendingSelection = Symbol();
     const previous = this.activeAim;
+    const row = this.eteru?.rows.get(uid);
+    if (row) {
+      await this.eteru.prepareCast(this.abilities, row);
+      if (selection !== this.pendingSelection) return null;
+    }
 
     if (ref.native) {
-      if (!this.abilities.elements.includes(ref.id)) throw new Error(`Unknown ability ${uid}`);
+      if (!this.abilities.pools.has(ref.id)) throw new Error(`Unknown ability ${uid}`);
       if (ref.pack === 'matrix-atelier') this.atelierCache?.select(ref.id, this.abilities, this._warmed);
       this.slot = { ...ref, runtime: null };
       this.abilities.select(ref.id);
       this.aim.setElement(ref.id);
       this.hud.setElement(ref.id, options);
-      if (options.prepare !== false) this._prepare(uid, () => this.abilities.prewarm(ref.id));
+      if (!row && options.prepare !== false) this._prepare(uid, () => this.abilities.prewarm(ref.id));
     } else {
       if (!VENDOR_PACKS[ref.pack]) throw new Error(`Unknown pack ${ref.pack}`);
       const runtime = await this.loadRuntime(ref.pack);
@@ -509,6 +517,7 @@ export class App {
       if (options.prepare !== false) this._prepare(uid, () => runtime.prewarm(ref.id));
     }
 
+    this.eteru?.edit(row);
     if (previous !== this.activeAim) {
       previous.cancel();
       previous.object3D.visible = false;
@@ -524,7 +533,7 @@ export class App {
     const ref = this.parse(uid);
     if (ref.native) {
       const meta = ELEMENT_META[ref.id] ?? {};
-      const block = settings[ref.id] ?? {};
+      const block = settings[ref.id] ?? this.eteru?.rows.get(uid) ?? {};
       return { uid, pack: ref.pack, id: ref.id, label: meta.label, hint: meta.hint, cast: meta.cast, castAnim: block.castAnim, cooldown: block.cooldown };
     }
     const runtime = this.runtimes.get(ref.pack);
@@ -578,7 +587,8 @@ export class App {
         console.warn(`[warm] ${pack}`, error);
       }
     }
-    const uids = this.uids;
+    // Eteru builds its procedural geometry on demand, with no retained meshes.
+    const uids = this.uids.filter(uid => !this.eteru?.rows.has(uid));
     this.warmup.total = uids.length;
     const warmOne = async (uid) => {
       if (this._warmed.has(uid)) {
@@ -982,7 +992,8 @@ export class App {
     this.locomotion.update(dt, {
       accelerationScale: territory?.acceleration ?? 1,
       localGravity: territory?.gravityVector,
-      speedMultiplier: this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') * (territory?.movementSpeed ?? 1) : 1,
+      speedMultiplier: (this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') * (territory?.movementSpeed ?? 1) : 1)
+        * (this.abilities.active.some(a => a.eteruAction === 'haste' || a.eteruAction === 'dash') ? 1.35 : 1),
       traction: Math.min(
         this.combat?.enabled ? this.combat.mechanics.systems.worldshape.tractionAt(moveFrom) : 1,
         worldTraction
@@ -1070,7 +1081,8 @@ export class App {
     this.shake.update(raw);
     this.flash.update(raw);
     const framed = focus && this.slot?.uid;
-    this.rig.update(raw, verticalCasts.get(framed), floorCasts.get(framed));
+    const tallEteru = focus?.row?.pack === 'eteru' && focus.row.scale === 'epic';
+    this.rig.update(raw, tallEteru ? 2.4 : verticalCasts.get(framed), floorCasts.get(framed));
     this.foundryLive?.update();
     this.foundryTraining?.update(dt);
 
@@ -1151,6 +1163,7 @@ export class App {
     this.duelPanel?.dispose();
     this.duel?.dispose();
     this.expansionDev?.dispose();
+    this.eteru?.dispose();
     this.expansionLive?.dispose();
     this.framework?.dispose();
     this.foundryLive?.dispose();
