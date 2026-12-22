@@ -1,3 +1,4 @@
+import { activeBonus, duelRecovery } from '../../../../presets/eteru/gameplay.js';
 import { secondPolish } from './secondPolish.js';
 import { firstPolish } from './firstPolish.js';
 import { AtelierCache, hasLimitedGraphicsMemory } from '../atelier/AtelierCache.js';
@@ -640,6 +641,11 @@ export class App {
       this.hud.showToast('Suppressed in this territory');
       return false;
     }
+    const recovery = duelRecovery(this, uid);
+    if (recovery > 0) {
+      this.hud.showToast('Recovering · ' + recovery.toFixed(1) + ' s');
+      return false;
+    }
     if (this.freeCast) this.cooldowns.set(uid, 0);
     else if ((this.cooldowns.get(uid) ?? 0) > 0) {
       this.hud.showToast('Not ready');
@@ -686,6 +692,7 @@ export class App {
 
   _cast(origin, direction, distance) {
     const element = this.element;
+    if (duelRecovery(this, this.uidOf(element)) > 0) return;
     if (this.territory && !this.territory.allowed(this.uidOf(element))) return;
     this.territory?.aim(direction);
     this.abilities.cast(origin, direction, distance, element);
@@ -993,7 +1000,7 @@ export class App {
       accelerationScale: territory?.acceleration ?? 1,
       localGravity: territory?.gravityVector,
       speedMultiplier: (this.combat?.enabled ? this.combat.mechanics.systems.speed('caster') * (territory?.movementSpeed ?? 1) : 1)
-        * (this.abilities.active.some(a => a.eteruAction === 'haste' || a.eteruAction === 'dash') ? 1.35 : 1),
+        * (1 + activeBonus(this.abilities.active, 'haste')),
       traction: Math.min(
         this.combat?.enabled ? this.combat.mechanics.systems.worldshape.tractionAt(moveFrom) : 1,
         worldTraction

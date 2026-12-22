@@ -97,7 +97,7 @@ function createBook({ arenaEntries, findEntries, playEntry, practiceEntries, cre
       name.append(meta);
       if (entry.pack === 'eteru') {
         const effect = document.createElement('small');
-        effect.textContent = describeEteru(entry);
+        effect.textContent = describeEteru(entry) + ' · ' + entry.cooldown + ' s cooldown';
         name.append(effect);
       }
       row.append(name);

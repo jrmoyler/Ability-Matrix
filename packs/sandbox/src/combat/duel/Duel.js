@@ -1,4 +1,5 @@
-import { attackBudget } from '../../eteru/landing.js';
+import { duelRecovery } from '../../../../../presets/eteru/gameplay.js';
+import { attackBudget, wizardDamage } from '../../eteru/landing.js';
 import { bindGlassReflection } from '../ucsm/mechanics/GlassReflection.js';
 import { circuitAim } from '../ucsm/mechanics/WeaveFinal.js';
 import { Color, MathUtils, Quaternion, Vector3 } from 'three';
@@ -514,9 +515,10 @@ export class Duel {
       record.hit = true;
       if (this.round.since.player < this.round.grace) return;
       const combat = this.app.combat;
+      const damage = wizardDamage(this.app.eteru?.rows.get(record.uid), this.difficulty.damage);
       if (combat?.enabled && combat.manager.entities.has(this.ownerId)) {
-        submitWizardContact(combat.manager, this.ownerId, record, ability.origin, player, ELEMENT_OF[record.uid], this.difficulty.damage);
-      } else this._hitPlayer(this.difficulty.damage, record.label, ability.direction);
+        submitWizardContact(combat.manager, this.ownerId, record, ability.origin, player, ELEMENT_OF[record.uid], damage);
+      } else this._hitPlayer(damage, record.label, ability.direction);
     };
     for (const ability of this.cpu.active) check(ability, this._records.get(ability));
     for (const [ability, record] of this.owned) check(ability, record);
@@ -669,7 +671,7 @@ export class Duel {
 
   _usable(id) {
     const entry = this.entries.find((e) => e.id === id);
-    if (entry?.kind !== 'mechanic') return true;
+    if (entry?.kind !== 'mechanic') return duelRecovery(this.app, id, this.brain.cooldowns) <= 0;
     return !!this.app.combat?.enabled && !!this.ownerId;
   }
 
@@ -763,6 +765,15 @@ export class Duel {
   /** A blow on the wizard (from any cast, via `WizardBody#kill`). */
   _struck(blow) {
     if (this.mode !== 'duel' || !this.round || this.round.over) return 'ignore';
+    const uid = blow?.uid ?? null;
+    const known = uid ? combatRole(uid) : null;
+    if (known?.damage != null) {
+      // A swept Eteru line can leave the body and cross it again. Spend the
+      // one hit on first contact, including a parry or invulnerable frame.
+      const prior = this._blowLedger.get(uid);
+      if (!known.damage || (blow.castId ? prior?.castId === blow.castId : this.clock - prior?.last <= 0.8)) return 'ignore';
+      this._blowLedger.set(uid, { castId: blow.castId, last: this.clock });
+    }
     if (this.clock < this.counterUntil) {
       // Parried: the guard turns it, and half of it goes back.
       this.counterUntil = -1;
@@ -770,8 +781,7 @@ export class Duel {
       this._hitPlayer(this.difficulty.damage * 0.5, 'Parry');
       return 'ignore';
     }
-    const uid = blow?.uid ?? null;
-    const known = uid ? combatRole(uid) : null;
+    if (known?.damage != null) return this._hitWizard(known.damage);
     const role = known?.role ?? 'strike';
     const shape = known?.shape ?? 0.4;
     // A guard or a buff does not chip. A conditional only reaches kill() when
@@ -847,7 +857,10 @@ export class Duel {
         }
         const cpuContact = String(effect.castId).startsWith('duel:contact:');
         if (effect.targetId === 'caster' && (mechanic || cpuContact)) {
-          const amount = settledRoundDamage(effect, cpuContact ? this.difficulty.damage : Math.max(6, effect.rawAmount * 22));
+          const nominal = cpuContact
+            ? wizardDamage(this.app.eteru?.rows.get(effect.abilityUid), this.difficulty.damage)
+            : Math.max(6, effect.rawAmount * 22);
+          const amount = settledRoundDamage(effect, nominal);
           if (amount > 0) this._hitPlayer(amount, MECHANIC_VARIANTS[effect.abilityUid]?.name ?? labelOf(effect.abilityUid));
           return;
         }

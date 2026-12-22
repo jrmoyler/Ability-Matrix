@@ -1,3 +1,4 @@
+import { activeBonus } from '../../../../presets/eteru/gameplay.js';
 import { eteruEffects } from '../eteru/landing.js';
 /**
  * The Ability Framework, live in the sandbox.
@@ -792,8 +793,7 @@ export class SandboxFramework {
     }
     // Live stats: the aim's reach, and the wizard's brain cooldowns.
     if (this.app?.aim) {
-      const empowered = this.app.abilities?.active?.some(a => a.eteruAction === 'empower');
-      this.app.aim.rangeScale = this.rangeScale('player') * (empowered ? 1.2 : 1);
+      this.app.aim.rangeScale = this.rangeScale('player') * (1 + activeBonus(this.app.abilities?.active, 'empower'));
     }
     const brain = this.app?.duel?.brain;
     if (brain) brain.cooldownScale = this.cooldownScale('wizard');

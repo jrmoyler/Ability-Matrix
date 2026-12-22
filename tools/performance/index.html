@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena performance · Ability Matrix</title>
+<style>
+  :root{color-scheme:dark;font:16px/1.45 system-ui;background:#080f1e;color:#f1f6ff}
+  body{margin:0} main{max-width:36rem;margin:auto;padding:1.25rem}
+  h1{font-size:1.7rem;line-height:1.15} h2{font-size:1.15rem}
+  p{color:#b9c8db} label{display:block;margin:1rem 0}
+  input,select,button,a{font:inherit;color:inherit}
+  input,select{box-sizing:border-box;display:block;width:100%;background:#142139;border:1px solid #516583;border-radius:.5rem;margin-top:.25rem;padding:.6rem}
+  input[type=checkbox]{display:inline;width:1em;height:1em}
+  button,#save{background:#81ecd0;color:#06172a;border:0;border-radius:.5rem;font-weight:650;padding:.65rem 1rem;cursor:pointer;text-decoration:none}
+  a{color:#81ecd0} #save:not([hidden]){display:inline-block}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+  #progress{position:fixed;bottom:1rem;left:1rem;right:1rem;background:#080f1ef0;padding:.5rem;border-radius:.75rem}
+  #progress:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+  #status{color:#ffcd97} table{border-collapse:collapse;width:100%;margin-top:1rem}
+  td,th{padding:.35rem 0;border-bottom:1px solid #344566;text-align:right;font-variant-numeric:tabular-nums}
+  :is(td,th):first-child{text-align:left}
+</style>
+<main>
+  <a href="../">Ability Matrix</a>
+  <h1>Arena performance</h1>
+  <div id="status" role="status"></div>
+  <section id="results" hidden>
+    <h2>Frame pacing</h2>
+    <p id="summary"></p>
+    <a id="save" download="matrix-eteru-performance.json">Save JSON</a>
+    <table>
+      <thead><tr><th>Scene</th><th>FPS</th><th>p95 ms</th><th>p99 ms</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>FPS here measures animation callbacks. See the export for frame intervals, delayed casts, resource counts and build details.</p>
+  </section>
+  <form>
+    <p>Keep the screen visible and orientation fixed. Each pass runs six live casts with motion and flashes.</p>
+    <label>Test environment
+      <select id="environment">
+        <option value="unknown">Unspecified</option>
+        <option value="hardware">I’m testing on a physical device</option>
+        <option value="emulated">Emulated or software rendering</option>
+      </select>
+    </label>
+    <label>Device model and OS <input id="model" maxlength="80" placeholder="e.g. Galaxy A15, Android 15"></label>
+    <label>Frame rate target
+      <select id="target"><option value="30">Mobile · 30 FPS</option><option value="60">Desktop · 60 FPS</option></select>
+    </label>
+    <label>Duration after loading
+      <select id="duration">
+        <option value="replay">First pass + replay · ~30 s</option>
+        <option value="sustained">Repeated passes · 5+ min</option>
+        <option value="single">One pass · ~15 s</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="warm" checked> Include background catalog warm-up</label>
+    <p>Reports stay local and include model, browser, renderer and timing data.</p>
+    <button>Run benchmark</button>
+  </form>
+</main>
+<div id="progress" hidden><span role="status"></span><button id="stop">Stop</button></div>
+<script type="module" src="./run.js"></script>
+</html>

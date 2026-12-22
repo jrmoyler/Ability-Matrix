@@ -404,7 +404,9 @@ export class PackAdapter {
       const o = ability.origin;
       shape = { kind: 'capsule', ax: o.x, az: o.z, bx: _p.x, bz: _p.z, r: 1.1 };
     }
-    this.manager.submit({ type: 'terrain-impact', element: meta.element, abilityUid: meta.uid, castId: meta.castId, ownerId: CASTER, teamId: PLAYER, position: [_p.x, 0, _p.z], shape });
+    const durationTicks = row && (row.role === 'ambient' || row.role === 'environment')
+      ? this.manager.ticksFor(row.power) : 0;
+    this.manager.submit({ type: 'terrain-impact', element: meta.element, abilityUid: meta.uid, castId: meta.castId, ownerId: CASTER, teamId: PLAYER, position: [_p.x, 0, _p.z], shape, durationTicks });
   }
 
   _applyEffect(effect) {

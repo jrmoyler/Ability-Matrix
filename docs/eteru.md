@@ -2,6 +2,8 @@
 
 Search the spellbook for **#4767** to cast Heart of the Tide, **#1083** to fire Winter’s Point, or **#4926** for Angel Strike. Use **Ultimate moves** for the 18 finishers. A filter can combine the Matrix element with the source category or combat role. An exact number distinguishes variants that share a name. The in-arena book and the outer Matrix picker read the same data.
 
+See [individual combat tuning](eteru-balance.md), [the three-pose review and retakes](eteru-review/README.md) and [the in-arena performance test](eteru-performance.md).
+
 ## Roster
 
 The [source revision](https://github.com/SunneV/Eteru-ThreeJS-VFX/tree/3b8ed653adbe334631e3e8b8bbf98122016b8641) contains 4,930 procedural effects. The first 4,804 retain their original release identities. Each row in [the catalog](../presets/eteru/catalog.json) records its source key, renderer kind, text, school, category, scale, duration and stable Matrix UID from `eteru/1` through `eteru/4930`. Use that UID for saves, replays and imports. The arena accepts `?ability=eteru/4926&cast=1` and the outer book accepts `#eteru_4926`.
@@ -29,12 +31,12 @@ There are 1,325 line casts, 2,423 ground circles and 1,182 self activations. The
 | Debuff | 213 | A circle applies the Matrix element’s status to living targets and leaves a reactive footprint. |
 | Defense | 248 | Refreshes a shield without stacking over a stronger ward. |
 | Support | 449 | Healing, wards, sanctuary fields, haste, reach or cooldown recovery according to the effect. |
-| Movement | 435 | Increases movement speed by 35% while active. Portals and rifts also request a normal dash. |
-| Feedback | 50 | Shortens other running cooldowns by half a second. Enable cooldowns to see the change. |
+| Movement | 435 | Increases movement speed by 28–42% while active, depending on the cast. Portals and rifts also request a normal dash. |
+| Feedback | 50 | Shortens eligible running cooldowns by the individual focus value. Enable cooldowns to see the change. |
 | Environment | 482 | Seeds an elemental field at the chosen point. |
 | Ambient | 185 | Places a reactive field without a direct hit. |
 
-These are Matrix adaptations of effect presets. A weapon or wing summon can be a ward or strike. It does not automatically create a controllable companion. Status names use the existing combat vocabulary. Turn on combat mechanics for fields, wards, healing, debuffs and reactions. The sandbox retains free casting by default. Use `?cooldowns=1` in the arena to enforce cooldowns. The legacy measured balance table and the separate Mutation Lab study roster remain unchanged.
+These are Matrix adaptations of effect presets. A weapon or wing summon can be a ward or strike. It does not automatically create a controllable companion. Status names use the existing combat vocabulary. Turn on combat mechanics for fields, wards, healing, debuffs and reactions. Practice retains free casting by default. Use `?cooldowns=1` to enforce cooldowns in practice. Duels enforce Eteru recovery on both sides and share recovery between related variants. The legacy measured balance table and the separate Mutation Lab study roster remain unchanged.
 
 The native ability manager owns the lifetime and concurrent cast limit. Selection loads a shared renderer and the requested procedural components. Only active casts own live effect trees. A volley lands once at the first authored projectile contact. The remaining missiles finish their choreography. Ambient loops end with their configured lifetime. Reduced motion holds a representative authored pose and skips additional combo accents.
 
@@ -49,6 +51,7 @@ node scripts/eteru-catalog.mjs ../Eteru-ThreeJS-VFX --check
 node tools/vendor-eteru.mjs ../Eteru-ThreeJS-VFX
 npm run build
 npm test
+node tools/check-eteru-balance.mjs
 node tools/check-eteru-combat.mjs
 ```
 

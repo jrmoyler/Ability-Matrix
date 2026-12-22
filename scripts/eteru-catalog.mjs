@@ -5,6 +5,7 @@
  * identities and facets derive from SunneV's Apache-2.0 licensed catalog.
  * The Matrix element refinements, targeting, cooldowns and ranges are local.
  */
+import { tune } from './eteru-balance.mjs';
 import { strict as assert } from 'node:assert';
 import { readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -155,12 +156,9 @@ function targeting(effect, { type, scale }, role, ultimate) {
     : ['environment','ambient','debuff'].includes(role) ? 'zone' : 'self';
   const reach = cast === 'self' ? 0 : cast === 'zone' ? 16 + size * 2
     : type === 'slash' ? 8 + size * 2 : 18 + size * 3;
-  const base = { movement:1, feedback:1, attack:1.8, defense:2.8, support:2.8,
-    debuff:2.5, ambient:1.5, environment:2 }[role];
   return {
     cast,
     castAnim: { self:'cast1', zone:'cast2', line:'cast3' }[cast],
-    cooldown: round(base + size * 0.45 + Math.min(5, effect.duration) * 0.25 + (ultimate ? 4 : 0)),
     range: reach,
     minRange: cast === 'self' ? 0 : 0.6,
     zoneRadius: cast === 'zone' ? round(2.2 + size * 0.8 + (ultimate ? 1 : 0)) : null,
@@ -178,13 +176,14 @@ function entry([id, { key }]) {
   // The original "Ultimates, bosses & loot" shelf changes from finishers to
   // boss cues at #966. Keep the latter (and loot pickups) out of Ultimates.
   const ultimate = (effect.id >= 951 && effect.id <= 965) || facets.tags.includes('ultimate');
-  return {
+  const row = {
     uid: 'eteru/' + id, pack: 'eteru', id, kind: 'ability', label: effect.short, hint: effect.name,
     element, accent: effect.colors[1], category: categories[effect.cat], school: facets.element,
     type, role, ...(role !== facets.role && {sourceRole: facets.role}), scale, playback,
     duration: round(effect.duration), ultimate, sourceKind: effect.kind, sourceKey: key,
     ...targeting(effect, facets, role, ultimate), status: 'live',
   };
+  return { ...row, ...tune(row, effect) };
 }
 
 const abilities = Object.entries(lock).map(entry);

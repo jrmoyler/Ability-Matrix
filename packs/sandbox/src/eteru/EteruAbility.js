@@ -33,7 +33,7 @@ export class EteruAbility extends Ability {
     const scale = this.config.scale * (this.row.cast === 'zone' ? this.config.zoneRadius / this.row.zoneRadius : 1);
     this.group.scale.setScalar(scale);
     this.group.rotation.y = Math.atan2(this.direction.x, this.direction.z);
-    this.lead = this.line ? (this.spans ? this.fx.impactFraction : 0.46) : this.self ? 0 : 0.16;
+    this.lead = this.line ? (this.spans ? this.fx.impactFraction : 0.46) : this.self ? 0 : (this.row.contact ?? 0.16);
     this.tail = Math.max(0.2, this.duration * (1 - this.lead));
     this.draw(0);
   }

@@ -1,33 +1,33 @@
 import { actionOf } from '../../../../presets/eteru/gameplay.js';
 import { STATUS_OF } from '../combat/ucsm/ontology.js';
-import { marginalBlow } from '../combat/balance/budgets.js';
 
 export function attackBudget(row) {
   return {
     role: row.ultimate ? 'ultimate' : row.cast === 'zone' ? 'zone' : 'strike',
-    shape: Math.min(1, (row.zoneRadius || 1) / 12 + row.cooldown / 16)
+    damage: row.role === 'attack' ? row.power : 0
   };
 }
 
+// Retain the difficulty curve with a 35 HP strike as the CPU's baseline.
+export function wizardDamage(row, standard) {
+  return row ? Math.round(standard * attackBudget(row).damage / 35) : standard;
+}
 // The simulator and duel use the same role budget. Never let the framework
 // guess offensive damage from the names of footsteps, wards or other utility.
 export function eteruEffects(row, duration) {
   const action = actionOf(row);
   switch (action) {
     case 'line':
-    case 'zone': {
-      const { role, shape } = attackBudget(row);
-      return [{ op: 'damage', amount: marginalBlow(role, 0, shape) }];
-    }
-    case 'terrain': return [{ op: 'terrain', duration }];
-    case 'debuff': return [{ op: 'status', status: STATUS_OF[row.element], duration }];
-    case 'ward': return [{ op: 'shield', amount: row.scale === 'epic' ? 0.65 : 0.4, duration }];
-    case 'sanctuary': return [{ op: 'shield', amount: 0.25, duration }, { op: 'terrain', duration }];
-    case 'heal': return [{ op: 'heal', amount: row.ultimate ? 0.8 : 0.32 }];
-    case 'focus': return [{ op: 'resource', amount: 0.5 }];
-    case 'empower': return [{ op: 'status', status: 'amplified', target: 'ally', duration }];
+    case 'zone': return [{ op: 'damage', amount: row.power }];
+    case 'terrain': return [{ op: 'terrain', duration: row.power }];
+    case 'debuff': return [{ op: 'status', status: STATUS_OF[row.element], duration: row.power }];
+    case 'ward': return [{ op: 'shield', amount: row.power }];
+    case 'sanctuary': return [{ op: 'shield', amount: row.power }, { op: 'terrain', duration: 3 }];
+    case 'heal': return [{ op: 'heal', amount: row.power }];
+    case 'focus': return [{ op: 'resource', amount: row.power }];
+    case 'empower': return [{ op: 'status', status: 'amplified', target: 'ally', amount: row.power, duration }];
     case 'dash':
-    case 'haste': return [{ op: 'haste', amount: 0.35, duration }];
+    case 'haste': return [{ op: 'haste', amount: row.power, duration }];
     default: throw new Error('Unhandled Eteru role: ' + row.role);
   }
 }
@@ -61,7 +61,10 @@ export function resolveEteruLanding(adapter, row, meta, point, radius) {
         break;
       case 'focus':
         for (const [uid, seconds] of app.cooldowns) {
-          if (uid !== row.uid && seconds > 0) app.cooldowns.set(uid, Math.max(0, seconds - effect.amount));
+          if (seconds <= 0 || uid === row.uid) continue;
+          const other = app.eteru?.rows.get(uid);
+          if (other && actionOf(other) === 'focus') continue;
+          app.cooldowns.set(uid, Math.max(0, seconds - effect.amount));
         }
         break;
       // Haste and reach track active casts, so cancellation also ends them.
@@ -75,7 +78,7 @@ export function resolveEteruLanding(adapter, row, meta, point, radius) {
       const { position } = dummy;
       if (Math.hypot(position.x - point.x, position.z - point.z) <= radius) targetIds.push(id);
     }
-    if (targetIds.length) manager.submit({ ...event, type: 'status', targetIds });
+    if (targetIds.length) manager.submit({ ...event, type: 'status', targetIds, durationTicks: manager.ticksFor(row.power) });
   }
   return false;
 }

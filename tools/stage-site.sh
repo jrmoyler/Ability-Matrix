@@ -11,6 +11,7 @@ trap 'rm -f "$ARCHIVE"' EXIT HUP INT TERM
 rm -rf "$OUT" && mkdir -p "$OUT/packs"
 cp "$ROOT/index.html" "$ROOT/manifest.webmanifest" "$ROOT/sw.js" "$OUT/"
 cp -r "$ROOT/icons" "$OUT/icons"
+cp -r "$ROOT/tools/performance" "$OUT/performance"
 cp -r "$ROOT/presets" "$OUT/presets"
 for p in sandbox; do
   mkdir -p "$OUT/packs/$p"

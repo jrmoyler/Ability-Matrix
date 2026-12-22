@@ -1,3 +1,5 @@
+import { collectionArt } from './CollectionArt.js';
+import { classicArt } from './ClassicArt.js';
 import { Group } from 'three';
 import { LAYER } from '../core/Layers.js';
 
@@ -44,7 +46,7 @@ function instantiate(createVFX, state, impactFraction, {
   state.repeat = false; // Arena lifetimes own the last frame, including environmental loops.
   state.lod = reducedMotion ? 3 : mobile ? 2 : 1;
   if (reducedMotion) state.wind = state.gusts = state.turbulence = 0;
-  const fx = createVFX(state);
+  const fx = state.id <= 1000 ? classicArt(state, createVFX) : collectionArt(state, createVFX);
   const { duration } = fx;
   const group = new Group();
   group.name = 'Eteru #' + state.id + ' · ' + state.short;

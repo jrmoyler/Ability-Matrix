@@ -109,7 +109,7 @@ test('healing, shield refresh, focus, movement and debuffs resolve without frien
   land(918);
   assert.ok(caster.health > 0.5 && caster.health <= 1);
   land(394);
-  assert.equal(app.cooldowns.get('test/attack'), 1.5);
+  assert.equal(app.cooldowns.get('test/attack'), 2 - eteruRow('eteru/394').power);
   assert.equal(app.cooldowns.get('eteru/394'), 1);
   assert.equal(land(903), false);
   manager.step(0.1);

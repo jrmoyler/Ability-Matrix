@@ -11,6 +11,7 @@
  *   window   window.matrix.cast('casting/dragon')
  *   message  { matrix: 'cast', uid: 'casting/dragon' }
  */
+import { duelRecovery } from '../../../../presets/eteru/gameplay.js';
 import { Raycaster, Plane, Vector2, Vector3 } from 'three';
 import { settings, DEFAULT_SETTINGS, applySettings } from '../config/settings.js';
 import { MECHANIC_PRESETS, MECHANIC_VARIANTS } from '../combat/ucsm/mechanics/presets.js';
@@ -121,7 +122,8 @@ export function installMatrixBridge(app, packId = 'sandbox') {
     cancelInitial();
     castRequest = null;
     await app.select(uid);
-    if (app.slot.uid === uid && !app.activeAim.isArmed) await app.arm(uid);
+    if (app.slot.uid !== uid || duelRecovery(app, uid) > 0) return false;
+    return app.activeAim.isArmed || app.arm(uid);
   }
 
   // Mechanics use the same spellbook but retain their own ground/self input.
@@ -177,7 +179,8 @@ export function installMatrixBridge(app, packId = 'sandbox') {
       return fired;
     }
     if (app.paused) app.input.emit('action', 'togglePause');
-    // The sandbox casts on demand: a cooldown never holds a cast back.
+    // Check duel recovery before the practice shortcut clears the timer.
+    if (duelRecovery(app, uid) > 0) return false;
     if (app.freeCast) app.cooldowns.set(uid, 0);
     else for (let i = 0; i < 600 && current() && (app.cooldowns.get(uid) ?? 0) > 0; i++) await wait(50);
     if (!current()) return false;
