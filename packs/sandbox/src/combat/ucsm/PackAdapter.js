@@ -1,3 +1,4 @@
+import { resolveEteruLanding } from '../../eteru/landing.js';
 import { bindGlassReflection } from './mechanics/GlassReflection.js';
 import { Color, Vector3 } from 'three';
 import { Dummy } from '../Dummy.js';
@@ -127,6 +128,9 @@ export class PackAdapter {
     app.abilities.cast = (origin, direction, distance, element = app.abilities.selected) => {
       const before = new Set(app.abilities.active);
       const result = nativeCast(origin, direction, distance, element);
+      // At the concurrent limit, a fifth cast of one type may immediately
+      // reuse the oldest instance. Its identity is old, its cast is new.
+      if (result) before.delete(result);
       adapter._tagNew(app.abilities.active, before, (ability) => app.uidOf(ability.element));
       return result;
     };
@@ -169,7 +173,8 @@ export class PackAdapter {
   /** Expansion queries must not find disabled or removed sandbox bodies. */
   _expansionTargetable(id) {
     const dummy = this._byId.get(id);
-    return !dummy || (settings.dummies.enabled && this.app.dummies.slots.some((slot) => slot.dummy === dummy));
+    // An external duel opponent remains active with the practice formation hidden.
+    return !dummy || this.app.dummies.slots.some(slot => slot.dummy === dummy && (slot.external || settings.dummies.enabled));
   }
 
   /** Hosted runtimes load lazily; wrap each the first time it is seen. */
@@ -390,6 +395,8 @@ export class PackAdapter {
     const shapeOf = meta.runtime ? meta.runtime.castShapeOf : castShapeOf;
     const id = ability.element;
     ability.pointAt(1, _p);
+    const row = this.app.eteru?.rows.get(meta.uid);
+    if (row && resolveEteruLanding(this, row, meta, _p, zoneRadiusOf(id))) return;
     let shape;
     if (shapeOf(id) === CastShape.ZONE) {
       const r = meta.runtime ? meta.runtime.meta(id).zoneRadius ?? 3 : zoneRadiusOf(id);
@@ -398,7 +405,9 @@ export class PackAdapter {
       const o = ability.origin;
       shape = { kind: 'capsule', ax: o.x, az: o.z, bx: _p.x, bz: _p.z, r: 1.1 };
     }
-    this.manager.submit({ type: 'terrain-impact', element: meta.element, abilityUid: meta.uid, castId: meta.castId, ownerId: CASTER, teamId: PLAYER, position: [_p.x, 0, _p.z], shape });
+    const durationTicks = row && (row.role === 'ambient' || row.role === 'environment')
+      ? this.manager.ticksFor(row.power) : 0;
+    this.manager.submit({ type: 'terrain-impact', element: meta.element, abilityUid: meta.uid, castId: meta.castId, ownerId: CASTER, teamId: PLAYER, position: [_p.x, 0, _p.z], shape, durationTicks });
   }
 
   _applyEffect(effect) {

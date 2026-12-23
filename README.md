@@ -1,6 +1,8 @@
 # Collective Ability Matrix
 
-**423 castables** (418 abilities, 3 buffs, 2 summons) from 13 groups: the original 230, **sorted into 23 elements, ten each**, 58 Matrix Expansion casts, **115 Elemental Atelier casts (five per element)** and the 20 cinematic **VFX Shots** (WebGPU + TSL, sorted into the same elements on top of their ten), plus 11 character moves (walk, run and dash among them) and 7 archived effects, all in **one sandbox**: one scene, one character and one set of target dummies.
+**5,353 castables across 23 elements** share one sandbox, one character and the same target dummies. The original 423 include 418 abilities, 3 buffs and 2 summons. The [Eteru collection](docs/eteru.md) adds 4,930 casts, including 18 ultimate moves.
+
+Search for `#4926` to cast Angel Strike, `#4767` for Heart of the Tide or `#1083` for a three-way ice volley. Filter by source category, role or element. Use **Cast** to fire immediately or **Arm** to aim manually. The Arch-Wizard can equip any of the 2,868 direct Eteru attacks.
 
 Search for `matrix-atelier` in the spellbook to see the 115 new casts. Select **Details** to read how a cast attacks, then use **Cast** for automatic aim or **Arm** to place it yourself. The editor exposes reach, duration, cooldown and the footprint of zone casts. Each spell has its own portable preset under `presets/atelier/`. [Gameplay review and scores](docs/castables/handoff/atelier-review/README.md)
 
@@ -16,7 +18,7 @@ The hosted matrix is a PWA: it installs on phones, tablets and desktops and can 
 
 - **First visit** opens a short guide (reopen it any time from **Guide**) that covers casting, moving, presets, and installing.
 - **Install.** Chrome, Edge and Android show **Install app** in the header. On iPhone and iPad use Share, then Add to Home Screen. Safari on macOS uses File, then Add to Dock. Firefox on desktop cannot install web apps.
-- **Offline.** The guide's last step has **Download for offline** (about 65 MB: every model, texture and preset). The page, catalog and anything you have already cast are also cached as you use them. The download is resumable.
+- **Offline.** The guide's last step has **Download for offline** (about 90 MB including models, textures and presets). The page, catalog and anything you have already cast are also cached as you use them. The download is resumable.
 - **Updates.** Each deploy is a new release. Installed copies notice it, keep only the files that changed, and show a **Reload** bar so a new version never lands mid-cast.
 
 How it fits together:

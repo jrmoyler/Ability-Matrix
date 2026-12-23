@@ -1,3 +1,4 @@
+import { ReactionAccent } from '../eteru/ReactionAccent.js';
 import { Color, Group, Vector3 } from 'three';
 import { ParticleShape } from '../particles/ParticleSystem.js';
 import { DecalType } from './GroundDecals.js';
@@ -83,6 +84,8 @@ class Scene {
     /** 0..1 flash shared by all layers: a bolt striking, a fusion, a reaction pulse. */
     this.pulse = 0;
     this.fused = new Set();
+    const prepare = spectacle.app.eteru?.prepareAccent;
+    if (prepare && !this.framed && !spectacle.reduced) this.accent = new ReactionAccent(this, prepare);
   }
 
   _palette() {
@@ -132,6 +135,7 @@ class Scene {
   sync() {
     this.orderedElements = [...this.elements].sort();
     this._palette();
+    this.accent?.sync(this.orderedElements);
     const plan = planSpectacle(this.orderedElements);
     this.plan = plan;
     for (let i = this.layers.length - 1; i >= 0; i--) {
@@ -199,6 +203,7 @@ class Scene {
     this.pulse = Math.max(0, this.pulse - dt * 4.5);
     for (const l of this.layers) l.update(dt, this);
     this._accents(dt);
+    this.accent?.update(dt);
     for (let i = this.layers.length - 1; i >= 0; i--) {
       if (this.layers[i].done) { this.layers[i].dispose(this); this.layers.splice(i, 1); }
     }
@@ -211,6 +216,7 @@ class Scene {
 
   dispose() {
     this._releaseLight();
+    this.accent?.clear();
     for (const l of this.layers) l.dispose(this);
     this.layers.length = 0;
     this.group.parent?.remove(this.group);

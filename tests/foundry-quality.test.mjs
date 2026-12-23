@@ -146,7 +146,9 @@ test('inside the Matrix page there is one spellbook and the Labs row only create
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   for (const value of ['creation', 'foundry', 'reaction', 'mutation']) assert.match(html, new RegExp(`<option value="${value}">`));
   assert.match(html, /matrix: 'openLab', uid: a\.uid/);
-  assert.match(html, /d\.matrix === 'labCatalog' && e\.source === frame\.contentWindow && e\.origin === location\.origin/);
+  // All messages now share a single source and origin guard.
+  const receive = html.slice(html.indexOf("window.addEventListener('message', (e) => {"));
+  assert.match(receive, /if \(e\.origin !== location\.origin \|\| e\.source !== frame\.contentWindow\) return;[\s\S]*?if \(d\.matrix === 'labCatalog'\)/);
   assert.match(html, /const CREATIONS_KEY = 'ability-matrix\/creations@1';/);
   assert.equal(KEY, 'ability-matrix/creations@1');
   const editor = readFileSync(new URL('../packs/sandbox/src/foundry/editor.js', import.meta.url), 'utf8');
